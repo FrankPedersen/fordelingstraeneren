@@ -10,6 +10,11 @@
 //   node scripts/tjek-bred-layout.mjs --billeder=mappe    gemmer også skærmbillederne til Frank i mappen
 //   node scripts/tjek-bred-layout.mjs --modspil --udspil-billeder=mappe   gemmer også skærmbillederne af øvelse 8 (S1 opgave 55)
 //   node scripts/tjek-bred-layout.mjs --modspil           kun Modspil og pixelsammenligningen af forsiden og vejledningen
+//   node scripts/tjek-bred-layout.mjs --modelvalg         kun Håndevaluerings nye skærme fra SPEC-modelvalg.md (vandret scroll)
+//
+// Modelvalget (SPEC-modelvalg.md, accepttest 9): Håndevaluerings Indstillinger med kortet Model og skærmen "Hvilken
+// model?" (fra Indstillinger og fra adressen #haandevaluering/hvilken-model) har ingen vandret scroll ved 320, 390 og
+// 1280 px, på dansk og engelsk. Med --modelvalg køres kun det tjek og ingen pixelsammenligning.
 //
 // Ved 1280 px står bordet til venstre og opgaven til højre med toppene ud for hinanden, og indholdet er højst 1120 px
 // bredt i midten. Bordet står kun fast i en skærm med to spalter, og kun når det er lavere end vinduet. Ved 1280 × 900
@@ -58,6 +63,8 @@ const TAG = 'v47-foer-udspil-skaerme';
 const KUN = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 // --modspil: kun Modspils tjek og pixelsammenligningen af de to skærme, Modspil ændrer (forsiden og vejledningen).
 const KUN_MODSPIL = process.argv.includes('--modspil');
+// --modelvalg: kun tjekket af modelvalgets nye skærme i Håndevaluering (SPEC-modelvalg.md, accepttest 9).
+const KUN_MODELVALG = process.argv.includes('--modelvalg');
 const UDSPIL_BILLEDER = process.argv.find((a) => a.startsWith('--udspil-billeder='))?.slice('--udspil-billeder='.length);
 const BILLEDER = process.argv.find((a) => a.startsWith('--billeder='))?.slice('--billeder='.length);
 const FORSKELLE = join(tmpdir(), 'tjek-bred-layout');
@@ -1198,6 +1205,46 @@ async function tjekModspil() {
   await tjekFindUdspil();
 }
 
+/**
+ * Modelvalget (SPEC-modelvalg.md, accepttest 9): ingen vandret scroll på Håndevaluerings nye skærme ved 320, 390 og
+ * 1280 px, på dansk og engelsk. Skærmene er Indstillinger med kortet Model (radioknapperne "hp og støttepoint
+ * (standard)" og "P-modellen") og "Hvilken model?", åbnet fra Indstillinger og fra adressen. Rødt, indtil skærmene
+ * findes (session 2).
+ */
+async function tjekModelvalg() {
+  const ud = () => s.kør('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+  const overskrift = (navn) => s.kør(`[...document.querySelectorAll('h1, h2')].some((h) => h.textContent.trim() === ${JSON.stringify(navn)})`);
+  let s;
+  for (const [sprog, t] of [
+    ['da', { indstillinger: 'Indstillinger', model: 'Hvilken model?', radio: 'hp og støttepoint (standard)' }],
+    ['en', { indstillinger: 'Settings', model: 'Which model?', radio: 'HCP and support points (default)' }],
+  ]) {
+    for (const bredde of [320, 390, 1280]) {
+      const navn = `Modelvalget på ${sprog === 'da' ? 'dansk' : 'engelsk'} ved ${bredde} px`;
+      s = await b.fane(bredde, 900);
+      await del(navn, async () => {
+        await s.gå(NU);
+        if (sprog === 'en') await s.klik('Skift sprog til engelsk');
+        await s.gå(`${NU}#haandevaluering`);
+        await s.klik(t.indstillinger);
+        const radio = await s.kør(`[...document.querySelectorAll('input[type="radio"]')].some((r) => (r.labels?.[0]?.textContent || '').includes(${JSON.stringify(t.radio)}))`);
+        tjek(radio, `${navn}: Indstillinger har kortet Model`, `radioknappen "${t.radio}" findes ikke`);
+        const iIndstillinger = await ud();
+        tjek(iIndstillinger <= 0, `${navn}: Indstillinger uden vandret scroll`, `${iIndstillinger} px`);
+        await s.klik(t.model);
+        tjek(await overskrift(t.model), `${navn}: "${t.model}" åbnes fra Indstillinger`);
+        const fraIndstillinger = await ud();
+        tjek(fraIndstillinger <= 0, `${navn}: "${t.model}" uden vandret scroll`, `${fraIndstillinger} px`);
+        await s.gå(`${NU}#haandevaluering/hvilken-model`);
+        tjek(await overskrift(t.model), `${navn}: "${t.model}" åbnes fra adressen #haandevaluering/hvilken-model`);
+        const fraAdressen = await ud();
+        tjek(fraAdressen <= 0, `${navn}: "${t.model}" fra adressen uden vandret scroll`, `${fraAdressen} px`);
+      });
+      await s.luk();
+    }
+  }
+}
+
 // Appen før: en worktree af tagget med node_modules lånt fra arbejdsmappen (en junction på Windows).
 function lavFør() {
   const mappe = mkdtempSync(join(tmpdir(), 'bred-foer-'));
@@ -1233,7 +1280,8 @@ const åbn = async (skærm, bredde, højde, url = NU) => {
 
 try {
   let s;
-  if (!KUN_MODSPIL) {
+  if (KUN_MODELVALG) await tjekModelvalg();
+  if (!KUN_MODSPIL && !KUN_MODELVALG) {
   // Træning ved 1280 px: bordet til venstre, opgaven til højre, højst 1120 px i midten; overskrift og faner i fuld bredde.
   s = await åbn('træning', 1280, 900);
   await toSpalter(s, '.fb-task', 'Træning', { toppe: true });
@@ -1496,12 +1544,12 @@ try {
   }
 
   // Modspil (SPEC-modspil.md, trin 2): skærmene som mock-up'en, bredt layout, rødt og tastaturet.
-  await tjekModspil();
+  if (!KUN_MODELVALG) await tjekModspil();
 
   // Under 1000 px er intet ændret. Chrome kan en sjælden gang kantutjævne en enkelt pixel tekst anderledes, når maskinen
   // har travlt, så en forskel prøves én gang til med nye faner; en rigtig forskel kommer igen. Med --modspil kun de to
   // skærme, Modspil ændrer: forsiden (gruppen) og vejledningen (afsnittet), begge med Modspil skjult.
-  const sammenlignes = KUN_MODSPIL ? ['forside', 'vejledning'] : Object.keys(SKÆRME);
+  const sammenlignes = KUN_MODELVALG ? [] : KUN_MODSPIL ? ['forside', 'vejledning'] : Object.keys(SKÆRME);
   for (const skærm of sammenlignes.filter((k) => !KUN.length || KUN.includes(k))) {
     for (const bredde of [999, 390]) {
       let forskel, billeder;
