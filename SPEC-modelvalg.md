@@ -1,6 +1,6 @@
 # SPEC-modelvalg
 
-26. november 2026 · rådgiveren efter Franks valg · version 3 (27. nov.: Claude Codes syv uklarheder fra gennemlæsningen er afklaret)
+26. november 2026 · rådgiveren efter Franks valg · version 4 (27. nov.: Claude Codes syv uklarheder fra gennemlæsningen og de to bemærkninger efter session 1 er afklaret)
 
 Opgave F i `PLAN-aabne-opgaver.md`. Håndevaluering får et modelvalg mellem **den normale model** (hp + støttepoint) og **P-modellen**, og en ny skærm "Hvilken model?" viser de to modeller side om side med tallene fra opgave E. Den normale model er standardvalget (beslutning 4).
 
@@ -33,11 +33,11 @@ Grundlaget er opgave E: `../bridge-model/SPEC-normal-model.md` (Franks valg unde
 | `../bridge-model/scripts/normal_model.py` | flaget `--app`, der skriver JSON-filen (tilføjelsen er godkendt med denne spec; E's regel om kun tre nye filer gjaldt E's kørsel) | ændre regningen, resultaterne eller `resultater-normal-model.md` |
 | `docs/MODEL.md` | nyt afsnit "Den normale model" med grænserne, tabellerne pr. værdi og henvisning til `bridge-model` (Franks ja med denne spec) | ændre de eksisterende afsnit |
 | `../bridge-model/scripts/normal_model_test.py` | nye tests 11–13 (frisk kørsel med `--app`, md5 af `resultater-normal-model.md`, JSON-filens tal) | ændre de eksisterende 10 tests |
-| `scripts/tjek-bred-layout.mjs` | flaget `--modelvalg` (som `--modspil`), der tjekker vandret scroll på de nye skærme ved 320, 390 og 1280 px | ændre de eksisterende tjek |
+| `scripts/tjek-bred-layout.mjs` | Håndevaluerings sammenligning med `v47` (uden flag) sætter `settings.model: 'p'` i localStorage før skærmbillederne, så P-skærmene stadig sammenlignes med de gamle; flaget `--modelvalg` (som `--modspil`), der tjekker vandret scroll på de nye skærme ved 320, 390 og 1280 px | ændre de eksisterende tjek |
 | `CLAUDE.md` | undtagelsen fra "intet tal tastes ind" udvides til `normal-model.json` | andet |
 | `SPEC-haandevaluering.md` | nyt afsnit "Modelvalg"; ankrene, opgave 2–5, 7 og 9 og Husketeknikker får en linje om den normale model | ændre P-modellens regler |
 | `src/app/screens/GuideScreen.tsx` | afsnittet om Håndevaluering nævner modelvalget | andre afsnit |
-| `src/app/tracks.ts` | sporets korttekst, hvis den kun nævner P-modellen | andre linjer |
+| `src/app/tracks.ts` | sporets korttekst, sporets ⓘ og gruppen Vurderings ⓘ i `GROUPS`, når de kun nævner P-modellen (ⓘ-teksterne er Franks: de nye står i "Tekster til gennemgang") | andre linjer |
 | Lagring `haandevaluering:v1` | det valgfrie felt `settings.model` og valgfri `model` i svarloggen | ny skemaversion, andre nøgler |
 | Eksisterende tests | tests, der forudsætter P som eneste model, får P sat eksplicit | P-facit ændres |
 
@@ -164,3 +164,4 @@ Claude Code stopper efter hver session og skriver under Afklaret: valg, afvigels
   - Eksisterende tests, der forudsætter P (fx forsidens "Stik ≈ P/3" og sessionens 3 kort i `HaandevalueringScreen.test.tsx`), skal have P sat, når standardvalget bliver den normale model.
   - `../SYSTEM.md` opdateres i Afslutningen (specens tabel), også med `normal_model.py --app`.
 - **Tokenforbrug** (session 1, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 114, skrevet til cachen 146 998, læst fra cachen 19 344 554, output 91 333. Med gennemlæsningen af version 2 er tallene 148, 570 837, 21 501 674 og 121 202.
+- **Version 4 (27. nov., rådgiverens svar på session 1's to bemærkninger):** sporets ⓘ og Vurderings ⓘ i `tracks.ts` må rettes, så de nævner begge modeller; teksterne er Franks og står i "Tekster til gennemgang". `tjek-bred-layout.mjs` uden flag sammenligner Håndevaluering med `v47` med P-modellen valgt, så den sammenligning ikke bliver rød af, at den normale model er standard; de nye skærme dækkes af `--modelvalg`.
