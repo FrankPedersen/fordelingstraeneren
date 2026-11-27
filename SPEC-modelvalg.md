@@ -194,13 +194,19 @@ Claude Code stopper efter hver session og skriver under Afklaret: valg, afvigels
   - **Set, men ikke ændret:** facit viser ikke hænderne, så venstre spalte er tom ved 1280 px. Sådan var det også før grenen (`v52-foer-modelvalg`).
   - **Tokenforbrug** (session 3, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 86, skrevet til cachen 140 401, læst fra cachen 7 521 879, output 40 063.
 
+- **Afslutning (27. nov., rådgiverchatten, Opus 5.5, efter Franks svar):**
+  - **Franks ja:** de to vagttests er rettet som foreslået i session 3. `forside.test.tsx` holder Vurderings ⓘ, sporets ⓘ og kortteksten for Håndevaluering uden for sammenligningen med `v43`. `raadanalyse.test.ts` lader afsnit 9 slutte før "---" og "## 10.". Kortteksten er "Hp og støttepoint eller P-modellen" / "HCP and support points or the P model". De øvrige tekster i "Tekster til gennemgang" er godkendt.
+  - **Testene** (kopi af repoet i Linux-miljøet med egen `npm install`): `tsc --noEmit` er grøn, og hele Vitest er kørt i 8 bidder (`--shard`). Alt består, også de to rettede vagttests, på nær `src/modspil/udspil/varianter.test.ts` (S1-1nt-3nt). Den starter `tools/udspil/.venv/Scripts/python.exe`, som er Windows-Python og ikke kan køre i Linux. Grenen rører ikke generatoren, og testen var grøn i session 3 på Franks pc.
+  - **Godkendt af Frank 27. nov.** ("er alt grønt, er F godkendt"). Grenen er flettet ind på `main` fra rådgiverchatten. Push, live-tjek og sletning af grenen laver Frank, fordi der ikke kan pushes til GitHub herfra.
+  - **Tokenforbrug:** kan ikke læses i rådgiverchatten.
+
 ### Tekster til gennemgang
 
 De nye og ændrede tekster fra session 2, skrevet ud af appens egen kode (`texts.ts`, `tracks.ts`, vejledningen i `GuideScreen.tsx` og facit regnet på opgaver med den normale model, seed 1–3). Frank godkender dem før fletning. Tal i teksterne kommer fra `normal-model.json` (grænserne og støttepoint). Rækkerne med "Facit …" viser meldingernes linje og facits sætninger adskilt af ·.
 
 | Sted | Dansk | Engelsk |
 | --- | --- | --- |
-| tracks.ts: kortets tekst | Håndvurdering med hp og støttepoint eller P-modellen | Hand evaluation with HCP and support points or the P model |
+| tracks.ts: kortets tekst | Hp og støttepoint eller P-modellen (rettet efter Franks svar 27. nov.; før "Håndvurdering med hp og støttepoint eller P-modellen") | HCP and support points or the P model |
 | tracks.ts: sporets ⓘ | Et selvstændigt spor om at vurdere hånden med hp og støttepoint (standard) eller Franks P-model: hvordan hånden regnes, hvornår fordelingen må lægges til, og niveaubeslutningen ud fra parrets samlede point. Med egen daglig session, streak og XP. | A separate track about valuing your hand with HCP and support points (the default) or Frank's P model: how the hand is counted, when distribution may be added, and the level decision from the pair's total points. With its own daily session, streak and XP. |
 | tracks.ts: Vurderings ⓘ | Træner vurdering af egen og makkers hånd i Håndevaluering med hp og støttepoint eller Franks P-model: hvordan hånden regnes, hvornår fordelingen må lægges til, og niveaubeslutningen ud fra parrets samlede point. | Trains evaluating your own and your partner's hand in Hand evaluation with HCP and support points or Frank's P model: how the hand is counted, when distribution may be added, and the level decision from the pair's total points. |
 | Vejledningen: indledningen | Håndevaluering er et selvstændigt spor i gruppen Vurdering. Det træner at regne din hånd med hp og støttepoint eller Franks P-model og at vælge niveau ud fra parrets samlede styrke. Det har sin egen daglige session, streak og XP. | Hand evaluation is a separate track with its own group on the front page. It trains valuing your hand with HCP and support points or Frank's P model and choosing the level from the pair's total strength. It has its own daily session, streak and XP. |

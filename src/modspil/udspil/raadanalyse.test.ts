@@ -374,8 +374,12 @@ describe('MODEL.md (accepttest 7)', () => {
     expect(i9foer).toBeGreaterThan(-1);
     expect(rest.slice(0, i9)).toBe(foer.slice(0, i9foer));
     // Afsnit 9: de samme linjer (tomme linjer tæller ikke) og præcis én ny.
+    // Afsnit 9 slutter før "---" og "## 10." (afsnit 10, den normale model, kom med SPEC-modelvalg.md; Franks ja 27. nov.).
+    const i10 = rest.indexOf('\n## 10. ', i9);
+    const streg = i10 < 0 ? -1 : rest.lastIndexOf('\n---', i10);
+    const slut9 = i10 < 0 ? rest.length : streg > i9 ? streg : i10;
     const a = ikkeTomme(foer.slice(i9foer));
-    const b = ikkeTomme(rest.slice(i9));
+    const b = ikkeTomme(rest.slice(i9, slut9));
     expect(b).toHaveLength(a.length + 1);
     const ny = b.findIndex((l, i) => l !== a[i]);
     expect([...b.slice(0, ny), ...b.slice(ny + 1)]).toEqual(a);
