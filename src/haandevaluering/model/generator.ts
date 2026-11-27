@@ -3,6 +3,7 @@ import { dealWith, type Hands } from '../../domain/dealer';
 import { patternOf } from '../../domain/patterns';
 import { mulberry32, type Rng } from '../../engine/rng';
 import { chooseCall, hcpOf } from '../../system/interpreter';
+import { NORMAL_LIMITS, normalPoints, type Model } from './normalmodel';
 import {
   contractFor,
   gameThreshold,
@@ -20,6 +21,7 @@ import {
 } from './pmodel';
 
 export { P_RANGE };
+export type { Model };
 
 /**
  * Generatoren (SPEC-haandevaluering.md, Generator): fordelinger fra motorens kortgiver med en seedbar PRNG. Du er Syd,
@@ -65,15 +67,27 @@ export const LEVEL_EXERCISES: Record<Level, readonly Exercise[]> = {
   5: EXERCISES,
 };
 
-/** De øvelser, niveauet giver nu. */
-export function exercisesFor(level: Level): Exercise[] {
-  return LEVEL_EXERCISES[level].filter((e) => GENERATED.includes(e));
+/**
+ * Med den normale model trækkes opgave 7 (Spildte værdier) og 9 (Turneringsform) aldrig (SPEC-modelvalg.md): niveau 3
+ * er kun opgave 4, og niveau 5 kun blandede opgaver.
+ */
+export const NORMAL_EXERCISES: readonly Exercise[] = EXERCISES.filter((e) => e !== 'wasted' && e !== 'form');
+
+/** De øvelser, niveauet giver nu med modellen (uden model: P-modellen). */
+export function exercisesFor(level: Level, model: Model = 'p'): Exercise[] {
+  const all = LEVEL_EXERCISES[level].filter((e) => GENERATED.includes(e));
+  return model === 'p' ? all : all.filter((e) => NORMAL_EXERCISES.includes(e));
 }
 
 interface Base {
   seed: number;
   /** Alle fire hænder fra kortgiveren; Syd er dig, Nord er makker. */
   hands: Hands;
+  /**
+   * Opgaven er lavet med den normale model (SPEC-modelvalg.md). Uden feltet er den lavet med P-modellen, så P's opgaver
+   * og gemte seeds er de samme som før modelvalget.
+   */
+  model?: 'normal';
 }
 
 /** Opgave 1: hvor mange honnørpoint har du? */
@@ -110,7 +124,7 @@ export interface AddTask extends Base {
 export interface DecisionTask extends Base {
   exercise: 'decision';
   trump: number;
-  /** Grænsen, opgaven er valgt omkring: udgang (28½) eller lilleslem (35). */
+  /** Grænsen, opgaven er valgt omkring: udgang (28½) eller lilleslem (35); med den normale model 25 eller 31. */
   limit: number;
 }
 
@@ -233,6 +247,33 @@ function find<T>(rng: Rng, accept: (hands: Hands) => T | null): { hands: Hands; 
 const hasRank = (hand: readonly Card[], suit: number, ranks: readonly number[]) =>
   hand.some((c) => Math.floor(c / 13) === suit && ranks.includes(c % 13));
 
+/** Sanshænderne i opgave 6: intet majorfit, to balancerede hænder med 24–26 hp i alt og alle fire farver stoppede. */
+function isNotrumpPair(h: Hands): boolean {
+  if (majorFit(h.S, h.N) !== null || !isBalanced(h.S) || !isBalanced(h.N)) return false;
+  const hcp = hcpOf(h.S) + hcpOf(h.N);
+  return hcp >= NOTRUMP_HCP[0] && hcp <= NOTRUMP_HCP[1] && stoppedSuits(h.S, h.N).length === 4;
+}
+
+/**
+ * Opgave 3: makkers åbning og situationen. I situationen `fit` åbner makker 1♥ eller 1♠ (5+), og du har mindst 3 og
+ * højst `fitMax` kort i farven (med den normale model 3–4, så du altid er bordet med mindst 3 trumf).
+ */
+function addTask(rng: Rng, seed: number, fitMax: number): AddTask {
+  const scenario = (['no-fit', 'fit', 'notrump'] as const)[rng.int(3)];
+  const { hands, value } = find(rng, (h) => {
+    const opening = chooseCall('opening', h.N)?.call;
+    const lengths = suitLengths(h.S);
+    const major = opening === '1S' ? 0 : opening === '1H' ? 1 : null;
+    if (scenario === 'no-fit') {
+      if (!opening || !/^1[SHDC]$/.test(opening)) return null;
+      return major === null || lengths[major] <= 2 ? opening : null;
+    }
+    if (scenario === 'fit') return major !== null && lengths[major] >= 3 && lengths[major] <= fitMax ? opening! : null;
+    return opening === '1NT' && isBalanced(h.S) && lengths[0] <= 3 && lengths[1] <= 3 ? opening : null;
+  });
+  return { exercise: 'add', seed, hands, scenario, opening: value };
+}
+
 export function makeTask(exercise: Exercise, seed: number, limits: Limits = LIMITS): HandTask {
   const rng = mulberry32(seed);
   switch (exercise) {
@@ -242,21 +283,8 @@ export function makeTask(exercise: Exercise, seed: number, limits: Limits = LIMI
       const { hands, value } = find(rng, (h) => majorFit(h.S, h.N));
       return { exercise, seed, hands, trump: value };
     }
-    case 'add': {
-      const scenario = (['no-fit', 'fit', 'notrump'] as const)[rng.int(3)];
-      const { hands, value } = find(rng, (h) => {
-        const opening = chooseCall('opening', h.N)?.call;
-        const lengths = suitLengths(h.S);
-        const major = opening === '1S' ? 0 : opening === '1H' ? 1 : null;
-        if (scenario === 'no-fit') {
-          if (!opening || !/^1[SHDC]$/.test(opening)) return null;
-          return major === null || lengths[major] <= 2 ? opening : null;
-        }
-        if (scenario === 'fit') return major !== null && lengths[major] >= 3 ? opening! : null;
-        return opening === '1NT' && isBalanced(h.S) && lengths[0] <= 3 && lengths[1] <= 3 ? opening : null;
-      });
-      return { exercise, seed, hands, scenario, opening: value };
-    }
+    case 'add':
+      return addTask(rng, seed, 13);
     case 'decision': {
       // Grænserne udgang og lilleslem vælges lige ofte; P bliver dermed højst 35 + 2 = 37.
       const allowed = [limits.game, limits.slam];
@@ -287,9 +315,7 @@ export function makeTask(exercise: Exercise, seed: number, limits: Limits = LIMI
           const P = pairP(h, fit);
           return P >= limits.game && P < limits.slam ? fit : null;
         }
-        if (fit !== null || !isBalanced(h.S) || !isBalanced(h.N)) return null;
-        const hcp = hcpOf(h.S) + hcpOf(h.N);
-        return hcp >= NOTRUMP_HCP[0] && hcp <= NOTRUMP_HCP[1] && stoppedSuits(h.S, h.N).length === 4 ? -1 : null;
+        return isNotrumpPair(h) ? -1 : null;
       });
       return { exercise, seed, hands, trump: value < 0 ? null : value };
     }
@@ -332,5 +358,78 @@ export function makeTask(exercise: Exercise, seed: number, limits: Limits = LIMI
       });
       return { exercise, seed, hands, trump: value, form };
     }
+  }
+}
+
+/** Opgaven med modellen: P-modellens opgaver er præcis `makeTask`'s, den normale models er `makeNormalTask`'s. */
+export function makeTaskFor(model: Model, exercise: Exercise, seed: number): HandTask {
+  return model === 'p' ? makeTask(exercise, seed) : makeNormalTask(exercise, seed);
+}
+
+/**
+ * Opgaverne med den normale model (SPEC-modelvalg.md, Opgaverne med den normale model). Pointene er parrets hp +
+ * støttepoint (`normalPoints`), og opgaven har `model: 'normal'`. Opgave 7 og 9 trækkes ikke med den normale model.
+ */
+export function makeNormalTask(exercise: Exercise, seed: number): HandTask {
+  const rng = mulberry32(seed);
+  const model = 'normal' as const;
+  const points = (h: Hands, trump: number) => normalPoints(h.N, h.S, trump);
+  switch (exercise) {
+    case 'honors':
+      return { exercise, seed, hands: dealWith(rng), model };
+    case 'distribution': {
+      // "Du har færrest" og "du har flest" trumf lige ofte; lige mange springes over, så antallet afgør, hvem der er
+      // bordet. 6-2 er med: har du 2 trumf, er svaret kun hp.
+      const fewest = rng.int(2) === 0;
+      const { hands, value } = find(rng, (h) => {
+        const fit = majorFit(h.S, h.N);
+        if (fit === null) return null;
+        const you = suitLengths(h.S)[fit];
+        const partner = suitLengths(h.N)[fit];
+        return you !== partner && (you < partner) === fewest ? fit : null;
+      });
+      return { exercise, seed, hands, trump: value, model };
+    }
+    case 'add':
+      return { ...addTask(rng, seed, 4), model };
+    case 'decision': {
+      // Grænsen vælges først (25 eller 31 lige ofte), og parrets point ligger inden for ±2 af den: 23–27 eller 29–33.
+      const allowed = [NORMAL_LIMITS.game, NORMAL_LIMITS.slam];
+      const limit = allowed[rng.int(allowed.length)];
+      const { hands, value } = find(rng, (h) => {
+        const fit = majorFit(h.S, h.N);
+        if (fit === null) return null;
+        return Math.abs(points(h, fit).total - limit) <= DECISION_WINDOW ? fit : null;
+      });
+      return { exercise, seed, hands, trump: value, limit, model };
+    }
+    case 'partner': {
+      // Dine point er din del af parrets point (hp, plus støttepoint når du er bordet med mindst 3 trumf), 10–24.
+      const { hands, value } = find(rng, (h) => {
+        const fit = majorFit(h.S, h.N);
+        if (fit === null) return null;
+        const you = points(h, fit).you;
+        return you >= PARTNER_RANGE.min && you <= PARTNER_RANGE.max ? fit : null;
+      });
+      return { exercise, seed, hands, trump: value, model };
+    }
+    case 'strain': {
+      // Farvehænderne i den normale models udgangszone (25 ≤ point < 31); sanshænderne som med P.
+      const major = rng.int(2) === 0;
+      const { hands, value } = find(rng, (h) => {
+        if (!major) return isNotrumpPair(h) ? -1 : null;
+        const fit = majorFit(h.S, h.N);
+        if (fit === null) return null;
+        const p = points(h, fit).total;
+        return p >= NORMAL_LIMITS.game && p < NORMAL_LIMITS.slam ? fit : null;
+      });
+      return { exercise, seed, hands, trump: value < 0 ? null : value, model };
+    }
+    case 'compare':
+      // Sammenlign metoder er uændret (hp, Zar og P), uanset modelvalget.
+      return { ...makeTask('compare', seed), model };
+    case 'wasted':
+    case 'form':
+      throw new Error(`Opgave ${EXERCISES.indexOf(exercise) + 1} trækkes ikke med den normale model`);
   }
 }

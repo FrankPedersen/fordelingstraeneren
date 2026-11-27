@@ -47,11 +47,11 @@ describe('Accepttest 1: regningen på faste hænder', () => {
   it('Nord er bordet (4 trumf mod 6) og tæller doubleton ♠ 1: 15 + 1 = 16; Syds singleton ♣ tæller ikke', () => {
     const b = normalPoints(H('T6.A985.K962.AT8'), H('842.KJT762.T53.6'), HEARTS);
     expect(b).toMatchObject<Partial<NormalBreakdown>>({
-      N: { hp: 11, trumps: 4, shortness: 2 },
+      N: { hp: 11, trumps: 4, shortness: 1 },
       S: { hp: 4, trumps: 6, shortness: 3 },
       dummy: 'N',
       counts: true,
-      support: 2,
+      support: 1,
       total: 16,
       you: 4,
     });

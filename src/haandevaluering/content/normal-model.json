@@ -1,0 +1,175 @@
+{
+  "kilde": {
+    "resultater": "bridge-model/resultater-normal-model.md",
+    "script": "bridge-model/scripts/normal_model.py --app",
+    "data": "bridge-model/data/fit_deals.csv",
+    "dato": "2026-11-26"
+  },
+  "model": "sp_bord3",
+  "stoettepoint": {
+    "renonce": 5,
+    "singleton": 3,
+    "doubleton": 1,
+    "mindstTrumf": 3
+  },
+  "graenser": {
+    "4M": 25,
+    "3NT": 25,
+    "lilleslem": 31,
+    "storeslem": 35
+  },
+  "kontroltjek": {
+    "3NT": "stoppere",
+    "lilleslem": {
+      "hoejstManglendeNoeglekort": 1
+    },
+    "storeslem": {
+      "hoejstManglendeNoeglekort": 0
+    }
+  },
+  "prVaerdi": {
+    "4M": [
+      {
+        "vaerdi": 20,
+        "fordelinger": 827,
+        "holder": 85
+      },
+      {
+        "vaerdi": 21,
+        "fordelinger": 842,
+        "holder": 152
+      },
+      {
+        "vaerdi": 22,
+        "fordelinger": 910,
+        "holder": 245
+      },
+      {
+        "vaerdi": 23,
+        "fordelinger": 858,
+        "holder": 314
+      },
+      {
+        "vaerdi": 24,
+        "fordelinger": 846,
+        "holder": 442
+      },
+      {
+        "vaerdi": 25,
+        "fordelinger": 702,
+        "holder": 441
+      },
+      {
+        "vaerdi": 26,
+        "fordelinger": 608,
+        "holder": 468
+      },
+      {
+        "vaerdi": 27,
+        "fordelinger": 504,
+        "holder": 433
+      },
+      {
+        "vaerdi": 28,
+        "fordelinger": 377,
+        "holder": 345
+      },
+      {
+        "vaerdi": 29,
+        "fordelinger": 291,
+        "holder": 284
+      },
+      {
+        "vaerdi": 30,
+        "fordelinger": 193,
+        "holder": 187
+      }
+    ],
+    "lilleslem": [
+      {
+        "vaerdi": 28,
+        "fordelinger": 377,
+        "holder": 95
+      },
+      {
+        "vaerdi": 29,
+        "fordelinger": 291,
+        "holder": 114
+      },
+      {
+        "vaerdi": 30,
+        "fordelinger": 193,
+        "holder": 89
+      },
+      {
+        "vaerdi": 31,
+        "fordelinger": 147,
+        "holder": 100
+      },
+      {
+        "vaerdi": 32,
+        "fordelinger": 103,
+        "holder": 71
+      },
+      {
+        "vaerdi": 33,
+        "fordelinger": 60,
+        "holder": 49
+      },
+      {
+        "vaerdi": 34,
+        "fordelinger": 32,
+        "holder": 25
+      },
+      {
+        "vaerdi": 35,
+        "fordelinger": 15,
+        "holder": 14
+      },
+      {
+        "vaerdi": 36,
+        "fordelinger": 9,
+        "holder": 9
+      }
+    ]
+  },
+  "sammenligning": {
+    "fordelinger": 11168,
+    "udgang": {
+      "normal": {
+        "graense": 25,
+        "rigtige": 9269
+      },
+      "P": {
+        "graense": 28.5,
+        "rigtige": 9777
+      }
+    },
+    "lilleslem": {
+      "holder": 844,
+      "normal": {
+        "graense": 31,
+        "over": 376,
+        "holder": 278
+      },
+      "P": {
+        "graense": 35,
+        "over": 661,
+        "holder": 482
+      }
+    },
+    "storeslem": {
+      "holder": 196,
+      "normal": {
+        "graense": 35,
+        "over": 34,
+        "holder": 25
+      },
+      "P": {
+        "graense": 41,
+        "over": 47,
+        "holder": 31
+      }
+    }
+  }
+}

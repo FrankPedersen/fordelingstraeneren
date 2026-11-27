@@ -1,6 +1,7 @@
 import { PATTERNS } from '../../domain/patterns';
 import { isDue, newItem, review, type Item, type Outcome } from '../../engine/leitner';
 import { shuffle, type Rng } from '../../engine/rng';
+import { NORMAL_LIMITS, type Model } from '../model/normalmodel';
 import { expectedTricks, LIMITS, P_RANGE, partnerNeeds, SHORTCUT, SHORTNESS_BY_PATTERN, shortnessOfLength } from '../model/pmodel';
 
 /**
@@ -40,12 +41,42 @@ const groups: string[][] = [
   ['stik'],
 ];
 
-/** Rækkefølgen, kortene introduceres i: grupperne på skift, så hver session har lidt af det hele. */
-export const DECK_ORDER: readonly string[] = (() => {
+/** Grupperne på skift, så hver session har lidt af det hele. */
+const interleave = (gs: readonly (readonly string[])[]): readonly string[] => {
   const out: string[] = [];
-  for (let i = 0; out.length < groups.flat().length; i++) for (const g of groups) if (g[i]) out.push(g[i]);
+  for (let i = 0; out.length < gs.flat().length; i++) for (const g of gs) if (g[i]) out.push(g[i]);
   return out;
-})();
+};
+
+/** Rækkefølgen, P-modellens kort introduceres i. */
+export const DECK_ORDER: readonly string[] = interleave(groups);
+
+/**
+ * Reglen for støttepoint som kort med fire valg (SPEC-modelvalg.md): "Hvem tæller støttepoint?" Valgene er begge
+ * hænder, kun bordet, kun bordet med mindst 3 trumf og ingen; det rigtige er det tredje. Kortet har valgenes numre
+ * (0–3) som svarmuligheder.
+ */
+export const RULE_CHOICES = ['both', 'dummy', 'dummy3', 'none'] as const;
+export type RuleChoice = (typeof RULE_CHOICES)[number];
+export const RULE_ANSWER: RuleChoice = 'dummy3';
+
+/**
+ * Den normale models bunke: ankrene 25 – 31 – 35, reglen, korthed 5-3-1, kortfarvepoint pr. mønster og makkers krav
+ * (25 − dine point). Emner, der kun gælder den normale model, har præfikset `normal:`; korthed og mønstrene er fælles
+ * med P-modellen. Genvejen og stikformlen er kun med P-modellen.
+ */
+const normalGroups: string[][] = [
+  ANCHORS.map((a) => `normal:anker:${a}`),
+  SHORTNESS_LENGTHS.map((l) => `korthed:${l}`),
+  ['normal:regel'],
+  DECK_PATTERNS.map((id) => `moenster:${id}`),
+  PARTNER_ROWS.map((p) => `normal:makker:${p}`),
+];
+
+export const NORMAL_DECK_ORDER: readonly string[] = interleave(normalGroups);
+
+/** Bunkens rækkefølge med modellen. */
+export const deckOrder = (model: Model): readonly string[] => (model === 'p' ? DECK_ORDER : NORMAL_DECK_ORDER);
 
 /** Højst så mange nye kort pr. session. */
 export const NEW_PER_SESSION = 3;
@@ -64,7 +95,25 @@ const SHORTCUT_OPTIONS = [1, 0.5, 0.25, 0, -0.25, -0.5, -1];
 
 const roundTenth = (x: number) => Math.round(x * 10) / 10;
 
+/** Den normale models egne kort (præfikset `normal:`). */
+function normalDeckTask(key: string): DeckTask | null {
+  const [, kind, arg] = key.split(':');
+  if (kind === 'anker' && ANCHORS.includes(arg as Anchor)) return { kind: 'number', key, answer: NORMAL_LIMITS[arg as Anchor] };
+  if (kind === 'makker' && PARTNER_ROWS.includes(Number(arg))) {
+    return { kind: 'number', key, answer: Math.max(0, NORMAL_LIMITS.game - Number(arg)) };
+  }
+  if (kind === 'regel' && arg === undefined) {
+    return { kind: 'choice', key, options: RULE_CHOICES.map((_, i) => i), answer: RULE_CHOICES.indexOf(RULE_ANSWER) };
+  }
+  return null;
+}
+
 export function deckTask(key: string, rng: Rng): DeckTask {
+  if (key.startsWith('normal:')) {
+    const task = normalDeckTask(key);
+    if (task) return task;
+    throw new Error(`Ukendt kort: ${key}`);
+  }
   const [kind, arg] = key.split(':');
   switch (kind) {
     case 'anker': {
@@ -105,13 +154,17 @@ export function deckCorrect(task: DeckTask, answer: number): boolean {
   return answer === task.answer;
 }
 
-/** Opvarmningens kø: forfaldne kort (ældste først) og derefter nye kort i bunkens rækkefølge. */
-export function warmupQueue(items: Record<string, Item>, today: string): string[] {
+/**
+ * Opvarmningens kø: forfaldne kort (ældste først) og derefter nye kort i bunkens rækkefølge. Kun modellens kort kommer
+ * med, så emner med præfikset `normal:` kun oprettes med den normale model (uden model: P-modellen).
+ */
+export function warmupQueue(items: Record<string, Item>, today: string, model: Model = 'p'): string[] {
+  const order = deckOrder(model);
   const due = Object.entries(items)
-    .filter(([key, item]) => DECK_ORDER.includes(key) && isDue(item, today))
-    .sort(([ka, a], [kb, b]) => a.due.localeCompare(b.due) || DECK_ORDER.indexOf(ka) - DECK_ORDER.indexOf(kb))
+    .filter(([key, item]) => order.includes(key) && isDue(item, today))
+    .sort(([ka, a], [kb, b]) => a.due.localeCompare(b.due) || order.indexOf(ka) - order.indexOf(kb))
     .map(([key]) => key);
-  const fresh = DECK_ORDER.filter((key) => !(key in items)).slice(0, NEW_PER_SESSION);
+  const fresh = order.filter((key) => !(key in items)).slice(0, NEW_PER_SESSION);
   return [...due, ...fresh];
 }
 
