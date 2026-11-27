@@ -17,6 +17,10 @@ interface SessionProps {
   saved: HeSaved;
   update(next: HeSaved): void;
   onExit(): void;
+  /** Skjult, mens skærmen "Hvilken model?" er åbnet fra facit; sessionen fortsætter, når den lukkes. */
+  hidden?: boolean;
+  /** Åbner skærmen "Hvilken model?" fra facit i opgave 4. */
+  onModel?(): void;
 }
 
 const SESSION_MS = HE_PHASE_MS.warmup + HE_PHASE_MS.lightning + HE_PHASE_MS.level + HE_PHASE_MS.status;
@@ -24,7 +28,7 @@ const SESSION_MS = HE_PHASE_MS.warmup + HE_PHASE_MS.lightning + HE_PHASE_MS.leve
 type Result = { kind: 'deck'; ok: boolean; xp: number } | { kind: 'task'; answer: HandAnswer; graded: Graded };
 
 /** Den daglige session: opvarmning, lynrunde, niveauopgaver og status. Status registrerer sessionen og streaken. */
-export function Session({ saved, update, onExit }: SessionProps) {
+export function Session({ saved, update, onExit, hidden = false, onModel }: SessionProps) {
   const [session, setSession] = useState<HeSession>(() => {
     const now = Date.now();
     return nextHeStep(startHeSession(saved, now, randomSeed()), saved, now).session;
@@ -44,7 +48,7 @@ export function Session({ saved, update, onExit }: SessionProps) {
   if (step.kind === 'status') {
     const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
     return (
-      <section className="card" aria-labelledby="he-status">
+      <section className="card" aria-labelledby="he-status" hidden={hidden}>
         <div className="with-info">
           <h2 id="he-status">{TEXT.sessionDone}</h2>
           <Info topic={TEXT.phases.status}>{TEXT.help.status}</Info>
@@ -63,7 +67,7 @@ export function Session({ saved, update, onExit }: SessionProps) {
         </div>
         <p>
           {levelBefore !== saved.level && '↕ '}
-          {TEXT.levelNow(saved.level, TEXT.levelNames[saved.level])}
+          {TEXT.levelNow(saved.level, (session.model === 'normal' ? TEXT.normal.levelNames : TEXT.levelNames)[saved.level])}
         </p>
         <button type="button" className="btn primary wide" onClick={onExit}>
           {TEXT.toHome}
@@ -78,6 +82,7 @@ export function Session({ saved, update, onExit }: SessionProps) {
       <Opvarmning
         key={session.count}
         task={step.task}
+        model={session.model}
         result={result?.kind === 'deck' ? result : undefined}
         onAnswer={(a) => {
           const r = answerDeck(session, saved, a, Date.now());
@@ -89,7 +94,7 @@ export function Session({ saved, update, onExit }: SessionProps) {
       />
     );
   } else if (result?.kind === 'task') {
-    content = <Facit task={step.task} answer={result.answer} graded={result.graded} onNext={advance} />;
+    content = <Facit task={step.task} answer={result.answer} graded={result.graded} onNext={advance} onModel={onModel} />;
   } else {
     content = (
       <Opgave
@@ -106,7 +111,7 @@ export function Session({ saved, update, onExit }: SessionProps) {
   }
   const progress = Math.min(100, (100 * (now - session.started)) / SESSION_MS);
   return (
-    <div className="he-session">
+    <div className="he-session" hidden={hidden}>
       <div className="session-bar">
         <span className="phase">{TEXT.phases[session.phase]}</span>
         <span className="session-meta">{TEXT.sessionMeta(session.xp)}</span>

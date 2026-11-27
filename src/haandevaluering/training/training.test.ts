@@ -108,7 +108,8 @@ describe('Facit og scoring (SPEC-haandevaluering.md, Session, scoring og data)',
     let both = 0;
     for (const task of tasks.filter((t) => t.exercise === 'decision')) {
       const facit = facitOf(task);
-      if (facit.exercise !== 'decision') throw new Error();
+      // P-modellens facit (SPEC-modelvalg.md): opgaverne her er P's, så facit har ikke den normale models felt model.
+      if (facit.exercise !== 'decision' || 'model' in facit) throw new Error();
       expect(facit.P).toBe(pairP(task.hands, task.trump));
       const near = Math.abs(facit.P - 28.5) <= 0.5 || (Math.abs(facit.P - 35) <= 0.5 && missingKeyCards(facit.controls) <= 1);
       expect(facit.right.length, `P = ${facit.P}`).toBe(near ? 2 : 1);
@@ -188,7 +189,9 @@ describe('Sessionen (5 minutter)', () => {
   }
 
   it('opvarmning, lynrunde, niveauopgaver og status; sessionen og streaken registreres', () => {
-    const { session, saved, phases } = run(defaultHeSaved(), 5_000);
+    // P-modellens bunke og opgaver (SPEC-modelvalg.md: uden settings.model er modellen den normale).
+    const withP = defaultHeSaved();
+    const { session, saved, phases } = run({ ...withP, settings: { ...withP.settings, model: 'p' } }, 5_000);
     expect(phases).toEqual(['warmup', 'lightning', 'level', 'status']);
     expect(saved.sessions).toHaveLength(1);
     // 30 rigtige svar i niveaufasen: efter de første 20 rykker niveauet op.

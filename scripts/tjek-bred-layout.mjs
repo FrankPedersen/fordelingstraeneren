@@ -14,7 +14,9 @@
 //
 // Modelvalget (SPEC-modelvalg.md, accepttest 9): Håndevaluerings Indstillinger med kortet Model og skærmen "Hvilken
 // model?" (fra Indstillinger og fra adressen #haandevaluering/hvilken-model) har ingen vandret scroll ved 320, 390 og
-// 1280 px, på dansk og engelsk. Med --modelvalg køres kun det tjek og ingen pixelsammenligning.
+// 1280 px, på dansk og engelsk. Med --modelvalg køres kun det tjek og ingen pixelsammenligning. Uden flag sammenlignes
+// Håndevalueringens skærme med tagget med P-modellen valgt i begge apps (version 4 af specen), så de stadig er de gamle;
+// kortet Model i Indstillinger er nyt, så heIndstillinger er forskellig fra tagget.
 //
 // Ved 1280 px står bordet til venstre og opgaven til højre med toppene ud for hinanden, og indholdet er højst 1120 px
 // bredt i midten. Bordet står kun fast i en skærm med to spalter, og kun når det er lavere end vinduet. Ved 1280 × 900
@@ -256,6 +258,25 @@ async function svarIndtil(s, selector) {
   }
   throw new Error(`Kom ikke frem til ${selector}`);
 }
+// Håndevaluering sammenlignes med tagget med P-modellen valgt (SPEC-modelvalg.md, version 4): uden settings.model er
+// modellen den normale, så Håndevalueringens data med model 'p' lægges i localStorage, før sporet åbnes. Tagget kender
+// ikke feltet og lader det stå; resten er standardværdierne fra defaultHeSaved().
+const HE_MED_P = JSON.stringify({
+  version: 1,
+  settings: { sessionSeconds: 300, dayStartsAtHour: 4, model: 'p' },
+  level: 1,
+  levelLog: [],
+  accuracy: {},
+  items: {},
+  xp: 0,
+  streak: { current: 0, best: 0, lastDay: '' },
+  sessions: [],
+});
+async function heMedP(s, u) {
+  await s.gå(u);
+  await s.kør(`localStorage.setItem('haandevaluering:v1', ${JSON.stringify(HE_MED_P)}); true`);
+  await s.gå(`${u}#haandevaluering`);
+}
 const SKÆRME = {
   forside: async (s, u) => { await s.gå(u); },
   fordeling: async (s, u) => { await s.gå(`${u}#fordeling`); },
@@ -266,8 +287,8 @@ const SKÆRME = {
   paladset: async (s, u) => { await s.gå(`${u}#farvebehandling`); await s.klik('Paladset'); },
   fbKlubaften: async (s, u) => { await s.gå(`${u}#farvebehandling`); await s.klik('Klubaften'); },
   pointregnskabStart: async (s, u) => { await s.gå(`${u}#pointregnskab`); },
-  håndevalueringStart: async (s, u) => { await s.gå(`${u}#haandevaluering`); },
-  heIndstillinger: async (s, u) => { await s.gå(`${u}#haandevaluering`); await s.klik('Indstillinger'); },
+  håndevalueringStart: async (s, u) => { await heMedP(s, u); },
+  heIndstillinger: async (s, u) => { await heMedP(s, u); await s.klik('Indstillinger'); },
   tastatur: async (s, u) => { await s.gå(`${u}#fordeling`); await s.klik('Start dagens session'); await s.klik('Videre'); },
   // Fordelings første opgave er Fuldfør ("Øst har vist 4♦ og 4♣"); svaret 4-4-3-2 giver dommen med mønsterkortet.
   ledetråd: async (s, u) => { await SKÆRME.tastatur(s, u); await s.klik('Vis ledetråd'); },
@@ -294,7 +315,7 @@ const SKÆRME = {
   prOpvarmning: async (s, u) => { await s.gå(`${u}#pointregnskab`); await s.klik('Start dagens session'); },
   pointregnskab: async (s, u) => { await SKÆRME.prOpvarmning(s, u); await svarIndtil(s, '.pr-hand'); },
   prIndstillinger: async (s, u) => { await s.gå(`${u}#pointregnskab`); await s.klik('Indstillinger'); },
-  heOpvarmning: async (s, u) => { await s.gå(`${u}#haandevaluering`); await s.klik('Start dagens session'); },
+  heOpvarmning: async (s, u) => { await heMedP(s, u); await s.klik('Start dagens session'); },
   håndevaluering: async (s, u) => { await SKÆRME.heOpvarmning(s, u); await svarIndtil(s, '.he-hands'); },
 };
 

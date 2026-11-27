@@ -569,3 +569,84 @@ node tools/udspil/raadanalyse.mjs --markdown  # afsnit 7a (Fordelingstrænerens 
 
 Scripterne forventer at ligge i samme mappe som datafilerne, eller at
 stierne i toppen af hvert script rettes til.
+
+---
+
+## 10. Den normale model (hp og støttepoint)
+
+Håndevaluering i Fordelingstræneren kan regne med to modeller
+(SPEC-modelvalg.md): P-modellen fra afsnit 1 og den normale model, som de
+fleste makkere bruger. Den normale model er standardvalget. Den er `sp_bord3`
+fra Franks kørsel i `bridge-model` (opgave E: valgene står i
+`bridge-model/SPEC-normal-model.md`, resultaterne i
+`bridge-model/resultater-normal-model.md`, og regningen i
+`bridge-model/scripts/normal_model.py`) på de samme 11 168
+dobbeltdummy-fordelinger med majorfit (`fit_deals.csv`) som P-modellen.
+
+### Regnereglen
+
+```text
+point = hp + støttepoint
+støttepoint: renonce 5, singleton 3, doubleton 1 (kun bordet, kun med mindst 3 trumf, kun i sidefarverne)
+```
+
+Bordet er hånden med færrest trumf. Har begge hænder lige mange trumf, er
+bordet den hånd, der giver flest støttepoint (ved lighed Nord). Den lange hånd
+tæller kun hp, og der er ingen længdepoint. Alle point er heltal.
+
+### Grænserne
+
+| Kontrakt | Grænse | Kontroltjek |
+| --- | --- | --- |
+| 4M | 25 | – |
+| 3NT | 25 hp (sansmodellen, afsnit 2) | stoppere |
+| Lilleslem | 31 | højst ét manglende nøglekort |
+| Storeslem i farve | 35 | alle fem nøglekort |
+
+Delkontrakt er under 25. Lilleslem var 33 i E's faste grænser; Frank valgte
+31, E's 50 %-punkt (30–31). I appen giver værdien lige under en grænse (24 og
+30) begge nabovalg rigtige, fordi pointene er heltal.
+
+### Tabellerne pr. værdi
+
+Andelen, hvor kontrakten holder, og antallet af fordelinger med værdien
+(`sp_bord3`, dobbeltdummy, uden nøglekortreglen, fordi dataene ingen
+nøglekort har). Appen læser tallene som antal fra
+`src/haandevaluering/content/normal-model.json`, som
+`normal_model.py --app` skriver; tabellerne her er de samme tal, og en test
+i appen holder dem ens.
+
+<!-- normal-model:4M -->
+| Point | 4M holder | Fordelinger |
+| --- | --- | --- |
+| 20 | 10,3 % | 827 |
+| 21 | 18,1 % | 842 |
+| 22 | 26,9 % | 910 |
+| 23 | 36,6 % | 858 |
+| 24 | 52,2 % | 846 |
+| 25 | 62,8 % | 702 |
+| 26 | 77,0 % | 608 |
+| 27 | 85,9 % | 504 |
+| 28 | 91,5 % | 377 |
+| 29 | 97,6 % | 291 |
+| 30 | 96,9 % | 193 |
+<!-- /normal-model:4M -->
+
+<!-- normal-model:lilleslem -->
+| Point | Lilleslem holder | Fordelinger |
+| --- | --- | --- |
+| 28 | 25,2 % | 377 |
+| 29 | 39,2 % | 291 |
+| 30 | 46,1 % | 193 |
+| 31 | 68,0 % | 147 |
+| 32 | 68,9 % | 103 |
+| 33 | 81,7 % | 60 |
+| 34 | 78,1 % | 32 |
+| 35 | 93,3 % | 15 |
+| 36 | 100,0 % | 9 |
+<!-- /normal-model:lilleslem -->
+
+Facit i appen bruger rækken for parrets point; over tabellens højeste værdi
+med mindst 50 fordelinger bruges den række. Ved storeslem er der for få
+fordelinger til en chance. Skærmen "Hvilken model?" i appen sammenligner de
+to modeller med tallene fra samme kørsel.

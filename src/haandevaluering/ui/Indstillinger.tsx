@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { Info } from '../../ui/Info';
-import { heExportFileName, parseHeImport, type HeSaved } from '../storage';
+import { heExportFileName, modelOf, parseHeImport, type HeSaved } from '../storage';
+import { MODEL_CHOICES } from './HvilkenModel';
 import { TEXT } from './texts';
 
 /** Gemmer en kopi af dataene som fil og giver dagen tilbage, så den kan gemmes som `lastExport`. */
@@ -23,10 +24,17 @@ interface IndstillingerProps {
   saved: HeSaved;
   update(next: HeSaved): void;
   onBack(): void;
+  /** Åbner skærmen "Hvilken model?". */
+  onModel(): void;
 }
 
-/** Indstillinger: niveauet og Håndevalueringens egen eksport og import. Andre spors data røres ikke. */
-export function Indstillinger({ saved, update, onBack }: IndstillingerProps) {
+/**
+ * Indstillinger: modellen (SPEC-modelvalg.md), niveauet og Håndevalueringens egen eksport og import. Andre spors data
+ * røres ikke. Et skift af model ændrer kun `settings.model`; niveau, XP, streak, sessioner og træfsikkerhed er fælles.
+ */
+export function Indstillinger({ saved, update, onBack, onModel }: IndstillingerProps) {
+  const model = modelOf(saved);
+  const levelNames = model === 'normal' ? TEXT.normal.levelNames : TEXT.levelNames;
   const [incoming, setIncoming] = useState<HeSaved | null>(null);
   const [message, setMessage] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
@@ -57,10 +65,33 @@ export function Indstillinger({ saved, update, onBack }: IndstillingerProps) {
         <h2>{TEXT.settings}</h2>
         <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>
       </header>
+      <section className="card" aria-labelledby="he-model">
+        <div className="with-info">
+          <h3 id="he-model">{TEXT.modelCard}</h3>
+          <Info topic={TEXT.modelCard}>{TEXT.help.model}</Info>
+        </div>
+        <div className="he-models" role="radiogroup" aria-labelledby="he-model">
+          {MODEL_CHOICES.map((m) => (
+            <label key={m} className="he-model">
+              <input
+                type="radio"
+                name="he-model"
+                value={m}
+                checked={m === model}
+                onChange={() => update({ ...saved, settings: { ...saved.settings, model: m } })}
+              />
+              <span>{m === 'normal' ? TEXT.standardModel(TEXT.models.normal) : TEXT.models.p}</span>
+            </label>
+          ))}
+        </div>
+        <button type="button" className="btn" onClick={onModel}>
+          {TEXT.whichModel}
+        </button>
+      </section>
       <section className="card">
         <div className="with-info">
-          <h3>{TEXT.levelNow(saved.level, TEXT.levelNames[saved.level])}</h3>
-          <Info topic={TEXT.levelInfo}>{TEXT.help.level}</Info>
+          <h3>{TEXT.levelNow(saved.level, levelNames[saved.level])}</h3>
+          <Info topic={TEXT.levelInfo}>{model === 'normal' ? TEXT.normal.help.level : TEXT.help.level}</Info>
         </div>
       </section>
       <section className="card" aria-labelledby="he-data">

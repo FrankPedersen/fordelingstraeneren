@@ -4,6 +4,7 @@ import { formatDecimal } from '../../engine/format';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
 import type { HandTask } from '../model/generator';
+import { NORMAL_LIMITS, NORMAL_MODEL, normalContract, type NormalBreakdown } from '../model/normalmodel';
 import {
   contractFor,
   DECISION_MARGIN,
@@ -14,14 +15,15 @@ import {
   notrumpChance,
   P_MODEL,
   SHORTCUT,
+  shortcut,
   type Limits,
   type PBreakdown,
 } from '../model/pmodel';
-import { facitOf, type Graded, type HandAnswer } from '../training/scoring';
+import { facitOf, type Graded, type HandAnswer, type NormalFacit, type PFacit } from '../training/scoring';
 import { pointsText, signedText, tricksText } from './format';
 import { gameIn, methodLines, strainSuit } from './Opgave';
-import { Regnskab } from './Regnskab';
-import { TEXT, type ShortcutKind } from './texts';
+import { NormalRegnskab, Regnskab } from './Regnskab';
+import { TEXT, type HonorKind, type ShortcutKind, type Who } from './texts';
 
 const signed = (v: number) => `${v > 0 ? '+' : '−'} ${pointsText(Math.abs(v))}`;
 
@@ -48,7 +50,7 @@ function pParts(hand: readonly Card[], b: PBreakdown, trump: number, short?: num
 const pSentence = (task: HandTask, b: PBreakdown, trump: number, short?: number) => TEXT.pFacit(pParts(task.hands.S, b, trump, short), pointsText(b.p));
 
 /** Niveaubeslutningens sætninger efter grænserne (opgave 4 de faste, opgave 9 turneringsformens). */
-function levelSentences(trump: number, facit: Extract<ReturnType<typeof facitOf>, { exercise: 'decision' | 'form' }>, limits: Limits): string[] {
+function levelSentences(trump: number, facit: Extract<PFacit, { exercise: 'decision' | 'form' }>, limits: Limits): string[] {
   const { P, contract, chances } = facit;
   const level = contract === 'grand' ? 7 : contract === 'slam' ? 6 : 4;
   const chance = level === 7 ? chances.grand : level === 6 ? chances.slam : chances.game;
@@ -72,9 +74,83 @@ function levelSentences(trump: number, facit: Extract<ReturnType<typeof facitOf>
   return out;
 }
 
+/** Korte sidefarver (højst 2 kort) i en hånd, fx "singleton i ♣". */
+function shortSuits(hand: readonly Card[], trump: number): string[] {
+  const lengths = suitLengths(hand);
+  return [0, 1, 2, 3].filter((s) => s !== trump && lengths[s] <= 2).map((s) => TEXT.shortSuit(lengths[s], SUIT_SYMBOLS[s]));
+}
+
+/**
+ * Den normale models regnestykke for parret (SPEC-modelvalg.md, Facit), fx "Dig 10 hp; makker 17 hp; du er bordet, men
+ * har kun 2 trumf, så der er ingen støttepoint".
+ */
+export function normalCountText(hands: { S: readonly Card[]; N: readonly Card[] }, trump: number, count: NormalBreakdown): string {
+  const who: Who = count.dummy === 'S' ? 'you' : 'partner';
+  const dummy = count[count.dummy];
+  const rule = !count.counts
+    ? TEXT.normal.tooFewTrumps(who, dummy.trumps)
+    : count.support === 0
+      ? TEXT.normal.noShortness(who, dummy.trumps)
+      : TEXT.normal.support(who, dummy.trumps, pointsText(count.support), shortSuits(hands[count.dummy], trump));
+  return `${TEXT.normal.hands(count.S.hp, count.N.hp)}; ${rule}`;
+}
+
+/** Facits sætninger med den normale model: hp, støttepoint, parrets point, chancen fra normal-model.json og forbeholdet. */
+function normalSentences(task: HandTask, facit: NormalFacit): string[] {
+  switch (facit.exercise) {
+    case 'honors': {
+      const s = shortcut(task.hands.S);
+      const hcp = P_MODEL.sans.hcp;
+      const counts: [HonorKind, number, number][] = [
+        ['ace', s.aces, hcp.A],
+        ['king', s.kings, hcp.K],
+        ['queen', s.queens, hcp.Q],
+        ['jack', s.jacks, hcp.J],
+      ];
+      const parts = counts.filter(([, n]) => n > 0).map(([kind, n, value]) => TEXT.normal.hpPart(kind, n, n * value));
+      return [TEXT.normal.hpFacit(parts, facit.points)];
+    }
+    case 'distribution': {
+      if (task.exercise !== 'distribution') return [];
+      const { count } = facit;
+      const [you, partner, hp] = [count.S.trumps, count.N.trumps, count.S.hp];
+      const t = TEXT.normal.distributionFacit;
+      if (count.dummy !== 'S') return [t.long(you, partner, hp)];
+      if (!count.counts) return [t.tooFew(you, partner, hp)];
+      if (count.support === 0) return [t.noShortness(you, partner, hp)];
+      return [t.dummy(you, partner, hp, pointsText(count.support), shortSuits(task.hands.S, task.trump), count.you)];
+    }
+    case 'partner':
+      return [TEXT.partnerFacit(String(NORMAL_LIMITS.game), String(facit.you), String(facit.points))];
+    case 'decision': {
+      if (task.exercise !== 'decision') return [];
+      const { points, controls, contract, chance } = facit;
+      const out = [TEXT.normal.decisionFacit(normalCountText(task.hands, task.trump, facit.count), points, TEXT.decisions[contract].toLowerCase())];
+      if (chance) {
+        const { k, n } = naturalFrequency(chance.percent);
+        out.push(TEXT.chanceLine(`${contract === 'slam' ? 6 : 4}${SUIT_SYMBOLS[task.trump]}`, k, n));
+      } else out.push(TEXT.normal.noGrandChance);
+      if (facit.right.length > 1) {
+        const limit = [NORMAL_LIMITS.game, NORMAL_LIMITS.slam, NORMAL_LIMITS.grand].find((l) => points === l - 1)!;
+        out.push(TEXT.normal.neighbours(points, limit, TEXT.decisions[normalContract(limit - 1, controls)], TEXT.decisions[normalContract(limit, controls)]));
+      }
+      const missing = missingKeyCards(controls);
+      if (points >= NORMAL_LIMITS.slam - 1 && missing > NORMAL_MODEL.kontroltjek.lilleslem.hoejstManglendeNoeglekort) {
+        const king = controls.trumpKing ? null : TEXT.card(task.trump * 13 + KING);
+        out.push(TEXT.keyCardsNote(missing, king, 4 - controls.aces));
+      }
+      const [lo, hi] = P_MODEL.dobbeltdummy.stik;
+      out.push(TEXT.caveat(formatDecimal(lo, 1), formatDecimal(hi, 1)));
+      return out;
+    }
+  }
+}
+
 /** Facits sætninger, regnet af modellen (SPEC-haandevaluering.md, Layout: én sætning med begrundelsen og chancen). */
 export function facitSentences(task: HandTask): string[] {
   const facit = facitOf(task);
+  if ('model' in facit) return normalSentences(task, facit);
+  if (task.model === 'normal' && facit.exercise === 'add') return [TEXT.normal.addFacit[facit.terms]];
   switch (facit.exercise) {
     case 'honors': {
       const s = facit.shortcut;
@@ -148,7 +224,7 @@ export function facitSentences(task: HandTask): string[] {
 export function answerText(task: HandTask, answer: HandAnswer): string {
   switch (answer.exercise) {
     case 'add':
-      return TEXT.terms[answer.terms];
+      return (task.model === 'normal' ? TEXT.normal.terms : TEXT.terms)[answer.terms];
     case 'decision':
     case 'form':
       return TEXT.decisions[answer.decision];
@@ -166,14 +242,19 @@ interface FacitProps {
   answer: HandAnswer;
   graded: Graded;
   onNext(): void;
+  /** Åbner skærmen "Hvilken model?" fra facit i opgave 4 (SPEC-modelvalg.md); uden den vises knappen ikke. */
+  onModel?(): void;
 }
 
 /** Facit: rigtigt eller forkert, dit svar, begrundelsen, chancen som naturlig frekvens og regnskabet. */
-export function Facit({ task, answer, graded, onNext }: FacitProps) {
+export function Facit({ task, answer, graded, onNext, onModel }: FacitProps) {
   const facit = facitOf(task);
   const title = graded.right ? (graded.inTime ? TEXT.right : TEXT.rightSlow) : TEXT.wrong;
   let count = null;
-  if (facit.exercise === 'decision' || facit.exercise === 'form' || facit.exercise === 'compare') {
+  if ('model' in facit) {
+    if (facit.exercise === 'decision') count = <NormalRegnskab count={facit.count} both />;
+    else if (facit.exercise === 'distribution') count = <NormalRegnskab count={facit.count} />;
+  } else if (facit.exercise === 'decision' || facit.exercise === 'form' || facit.exercise === 'compare') {
     count = <Regnskab you={facit.you} partner={facit.partner} total={{ P: facit.P, tricks: facit.tricks }} />;
   }
   else if (facit.exercise === 'distribution' || facit.exercise === 'wasted') count = <Regnskab you={facit.you} />;
@@ -184,7 +265,7 @@ export function Facit({ task, answer, graded, onNext }: FacitProps) {
           <p className="feedback-title">
             {title} · {TEXT.gained(graded.xp)}
           </p>
-          <Info topic={TEXT.facit}>{TEXT.help.facit}</Info>
+          <Info topic={TEXT.facit}>{task.model === 'normal' ? TEXT.normal.help.facit : TEXT.help.facit}</Info>
         </div>
         <p className="he-note">
           <SuitText text={TEXT.yourAnswer(answerText(task, answer))} />
@@ -194,6 +275,11 @@ export function Facit({ task, answer, graded, onNext }: FacitProps) {
             <SuitText text={sentence} />
           </p>
         ))}
+        {onModel && task.exercise === 'decision' && (
+          <button type="button" className="btn small-btn" onClick={onModel}>
+            {TEXT.whichModel}
+          </button>
+        )}
         <button type="button" className="btn primary wide" onClick={onNext}>
           {TEXT.next}
         </button>

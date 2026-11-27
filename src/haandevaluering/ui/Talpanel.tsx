@@ -4,6 +4,8 @@ import { TEXT } from './texts';
 
 interface TalpanelProps {
   onSubmit(value: number): void;
+  /** Med den normale model er svaret et heltal, så ½ og ¼ er slået fra (SPEC-modelvalg.md). Standard: med brøker. */
+  fractions?: boolean;
 }
 
 /** Højst så mange cifre før brøken. */
@@ -13,7 +15,7 @@ const DIGITS = 2;
  * Sporets eget talpanel med ½ og ¼ (SPEC-haandevaluering.md, opgave 1): 12¾ tastes som 1, 2, ½ og ¼. Brøken er
  * højst ¾, og ⌫ sletter brøken før cifrene. Appens fælles talpanel ændres ikke.
  */
-export function Talpanel({ onSubmit }: TalpanelProps) {
+export function Talpanel({ onSubmit, fractions = true }: TalpanelProps) {
   const [digits, setDigits] = useState('');
   const [quarters, setQuarters] = useState(0);
   const empty = digits === '' && quarters === 0;
@@ -30,7 +32,7 @@ export function Talpanel({ onSubmit }: TalpanelProps) {
       type="button"
       className="key"
       aria-label={q === 2 ? TEXT.half : TEXT.quarter}
-      disabled={quarters + q > 3}
+      disabled={!fractions || quarters + q > 3}
       onClick={() => setQuarters(quarters + q)}
     >
       {q === 2 ? '½' : '¼'}

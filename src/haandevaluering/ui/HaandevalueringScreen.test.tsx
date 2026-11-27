@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../app/App';
 import { setLang } from '../../i18n';
-import { HE_STORAGE_KEY, type HeSaved } from '../storage';
+import { defaultHeSaved, HE_STORAGE_KEY, type HeSaved } from '../storage';
 import HaandevalueringScreen from './HaandevalueringScreen';
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
@@ -35,6 +35,9 @@ describe('Håndevaluering', () => {
   }, 30_000);
 
   it('forsiden viser dagens plan, husketeknikkerne og indstillinger; et kig skriver intet', () => {
+    // P-modellens husketeknikker (SPEC-modelvalg.md: uden settings.model er modellen den normale).
+    const withP = JSON.stringify({ ...defaultHeSaved(), settings: { ...defaultHeSaved().settings, model: 'p' } });
+    localStorage.setItem(HE_STORAGE_KEY, withP);
     render(<HaandevalueringScreen onBack={() => {}} />);
     expect(screen.getByRole('heading', { name: 'Håndevaluering', level: 1 })).toBeTruthy();
     expect(screen.getByText(/3 kort til opvarmning · lynrunde med honnørpoint · niveau 1/)).toBeTruthy();
@@ -43,7 +46,7 @@ describe('Håndevaluering', () => {
     expect(screen.getByRole('heading', { name: 'Dine data' })).toBeTruthy();
     click('Tilbage til Håndevaluering');
     expect(button('Start dagens session')).toBeTruthy();
-    expect(localStorage.getItem(HE_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(HE_STORAGE_KEY)).toBe(withP);
   });
 
   it('en hel session: opvarmning, lynrunde, niveau og status; kun haandevaluering:v1 skrives', () => {

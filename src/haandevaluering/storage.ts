@@ -2,6 +2,7 @@ import { daysBetween } from '../engine/dates';
 import type { Item } from '../engine/leitner';
 import { emptyStreak, type Streak } from '../engine/streak';
 import { EXERCISES, type Exercise, type Level } from './model/generator';
+import { STANDARD_MODEL, type Model } from './model/normalmodel';
 
 /**
  * Håndevalueringens tilstand under sin egen nøgle (SPEC-haandevaluering.md, Session, scoring og data). Andre nøgler
@@ -38,7 +39,15 @@ export interface HeAnswerEntry {
   /** Opgavens seed, så den kan genskabes (SPEC, Generator 4). */
   seed: number;
   phase: 'lightning' | 'level';
+  /**
+   * Modellen, svaret er givet med (SPEC-modelvalg.md). Valgfrit felt: et svar uden feltet er givet med P-modellen (alle
+   * svar fra før modelvalget).
+   */
+  model?: Model;
 }
+
+/** Modellen, et svar i loggen er givet med: uden feltet P-modellen. */
+export const answerModel = (entry: HeAnswerEntry): Model => entry.model ?? 'p';
 
 /** Svarloggen gemmer de seneste så mange svar. */
 export const ANSWER_LOG_SIZE = 2000;
@@ -48,6 +57,11 @@ export interface HeSaved {
   settings: {
     sessionSeconds: 300;
     dayStartsAtHour: 4;
+    /**
+     * Modellen i opgaverne (SPEC-modelvalg.md): hp og støttepoint (`'normal'`) eller P-modellen (`'p'`). Valgfrit felt:
+     * uden det er modellen den normale (standardvalget), også i gemte data fra før modelvalget.
+     */
+    model?: Model;
   };
   /** Det aktuelle niveau, 1–5. */
   level: Level;
@@ -57,7 +71,9 @@ export interface HeSaved {
   accuracy: Partial<Record<Exercise, number[]>>;
   /**
    * Leitner-bunken: ankrene ("anker:game"), korthed 5-3-1 ("korthed:0"), genvejens led ("genvej:queen"), kortfarvepoint
-   * pr. mønster ("moenster:5-4-3-1"), makkers krav ("makker:16") og stikformlen ("stik").
+   * pr. mønster ("moenster:5-4-3-1"), makkers krav ("makker:16") og stikformlen ("stik"). Emner, der kun gælder den
+   * normale model, har præfikset `normal:` ("normal:anker:game", "normal:regel", "normal:makker:16"); korthed og
+   * mønstrene er fælles for de to modeller (SPEC-modelvalg.md).
    */
   items: Record<string, Item>;
   xp: number;
@@ -68,6 +84,12 @@ export interface HeSaved {
   /** Dagen for den seneste eksport; til påmindelsen om at gemme en kopi. Valgfrit felt. */
   lastExport?: string;
 }
+
+/** Modellen i opgaverne: `settings.model`, ellers standardvalget (den normale model). */
+export const modelOf = (saved: HeSaved): Model => saved.settings.model ?? STANDARD_MODEL;
+
+const MODELS: readonly Model[] = ['normal', 'p'];
+const isModel = (v: unknown): v is Model => MODELS.includes(v as Model);
 
 export function defaultHeSaved(): HeSaved {
   return {
@@ -122,7 +144,8 @@ const isAnswer = (v: unknown): v is HeAnswerEntry =>
   Number.isInteger(v.seed) &&
   (v.seed as number) >= 0 &&
   (v.seed as number) < 2 ** 32 &&
-  (v.phase === 'lightning' || v.phase === 'level');
+  (v.phase === 'lightning' || v.phase === 'level') &&
+  (v.model === undefined || isModel(v.model));
 
 const isSession = (v: unknown): v is HeSessionRecord =>
   isObject(v) &&
@@ -174,7 +197,9 @@ export function readHeSaved(input: unknown): { saved: HeSaved; problems: string[
   }
 
   if (raw.version !== HE_SCHEMA_VERSION) problems.push('version er ugyldig');
-  const settingsIn = check<Raw>('settings', raw.settings, isObject, {});
+  const { model: modelIn, ...settingsIn } = check<Raw>('settings', raw.settings, isObject, {});
+  // Modellen er valgfri; et ukendt navn er ugyldigt og giver standardvalget.
+  const model = modelIn === undefined ? undefined : check<Model | undefined>('settings.model', modelIn, isModel, undefined);
   const accuracyIn = record<number[]>('accuracy', raw.accuracy, isScores);
   const accuracy: Partial<Record<Exercise, number[]>> = {};
   for (const [key, log] of Object.entries(accuracyIn)) {
@@ -188,7 +213,7 @@ export function readHeSaved(input: unknown): { saved: HeSaved; problems: string[
   const saved: HeSaved = {
     ...rest,
     version: 1,
-    settings: { ...settingsIn, sessionSeconds: 300, dayStartsAtHour: 4 },
+    settings: { ...settingsIn, sessionSeconds: 300, dayStartsAtHour: 4, ...(model ? { model } : {}) },
     level: check('level', raw.level, isLevel, fallback.level),
     levelLog: check('levelLog', raw.levelLog, isScores, []),
     accuracy,

@@ -1,5 +1,15 @@
+import { hcpOf } from '../../system/interpreter';
 import type { Exercise, HandTask, Method, MethodCount } from '../model/generator';
 import { compareMethods, pairP } from '../model/generator';
+import {
+  NORMAL_LIMITS,
+  normalChance,
+  normalContract,
+  normalPoints,
+  normalRightDecisions,
+  type NormalBreakdown,
+  type NormalChance,
+} from '../model/normalmodel';
 import {
   chances,
   contractFor,
@@ -57,7 +67,8 @@ interface DecisionFacit {
   right: Decision[];
 }
 
-export type Facit =
+/** Facit med P-modellen; uændret af modelvalget (SPEC-modelvalg.md, accepttest 6). */
+export type PFacit =
   | { exercise: 'honors'; points: number; shortcut: Shortcut }
   | { exercise: 'distribution' | 'wasted'; points: number; you: PBreakdown }
   | { exercise: 'partner'; you: number; points: number }
@@ -94,7 +105,66 @@ export type Facit =
       gain: number | null;
     };
 
+/**
+ * Facit med den normale model (SPEC-modelvalg.md, Opgaverne med den normale model): hp, plus bordets støttepoint, når
+ * det har mindst 3 trumf. Opgave 3, 6 og 8 har P-modellens facit (sansmodellen, "Fit først" og hp, Zar og P), og opgave
+ * 7 og 9 trækkes ikke med den normale model.
+ */
+export type NormalFacit =
+  | { exercise: 'honors'; model: 'normal'; points: number }
+  /** Opgave 2: dine point, din del af parrets point. */
+  | { exercise: 'distribution'; model: 'normal'; points: number; count: NormalBreakdown }
+  /** Opgave 5: dine point og makkers krav, 25 − dine point. */
+  | { exercise: 'partner'; model: 'normal'; you: number; points: number; count: NormalBreakdown }
+  | {
+      exercise: 'decision';
+      model: 'normal';
+      /** Parrets point. */
+      points: number;
+      count: NormalBreakdown;
+      controls: Controls;
+      contract: Decision;
+      /** De rigtige svar: kontrakten og, præcis én værdi under en grænse, også valget på grænsen. */
+      right: Decision[];
+      /** Chancen for kontrakten fra tabellerne pr. værdi; ingen ved storeslem. */
+      chance: NormalChance | null;
+    };
+
+export type Facit = PFacit | NormalFacit;
+
 export function facitOf(task: HandTask): Facit {
+  return task.model === 'normal' ? normalFacitOf(task) : pFacitOf(task);
+}
+
+function normalFacitOf(task: HandTask): Facit {
+  const { S, N } = task.hands;
+  switch (task.exercise) {
+    case 'honors':
+      return { exercise: 'honors', model: 'normal', points: hcpOf(S) };
+    case 'distribution': {
+      const count = normalPoints(N, S, task.trump);
+      return { exercise: 'distribution', model: 'normal', points: count.you, count };
+    }
+    case 'partner': {
+      const count = normalPoints(N, S, task.trump);
+      return { exercise: 'partner', model: 'normal', you: count.you, points: NORMAL_LIMITS.game - count.you, count };
+    }
+    case 'decision': {
+      const count = normalPoints(N, S, task.trump);
+      const controls = controlsOf(S, N, task.trump);
+      const contract = normalContract(count.total, controls);
+      const chance = contract === 'grand' ? null : normalChance(count.total, contract === 'partscore' ? 'game' : contract);
+      return { exercise: 'decision', model: 'normal', points: count.total, count, controls, contract, right: normalRightDecisions(count.total, controls), chance };
+    }
+    case 'wasted':
+    case 'form':
+      throw new Error(`Opgave ${task.exercise} trækkes ikke med den normale model`);
+    default:
+      return pFacitOf(task);
+  }
+}
+
+function pFacitOf(task: HandTask): PFacit {
   const { S, N } = task.hands;
   switch (task.exercise) {
     case 'honors': {
