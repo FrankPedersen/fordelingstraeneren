@@ -110,9 +110,14 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
   it('de andre grupper, menupunkter og kort er som i tagget', async (ctx) => {
     if (!harTag()) ctx.skip(`Tagget ${TAG} findes ikke her (fx i GitHub Actions), så sammenligningen kører kun lokalt.`);
     const foer = await tracksFoer();
-    expect(GROUPS.filter((g) => g.id !== ('defense' as never))).toEqual(foer.GROUPS);
-    expect(TRACK_ITEMS.filter((i) => i.group !== ('defense' as never))).toEqual(foer.TRACK_ITEMS);
-    expect(TRACK_CARDS.filter((c) => c.group !== ('defense' as never))).toEqual(foer.TRACK_CARDS);
+    // Vurderings ⓘ, sporets ⓘ og kortteksten for Håndevaluering er ændret med SPEC-modelvalg.md (Franks ja 27. nov.)
+    // og holdes uden for sammenligningen; resten sammenlignes som før.
+    const g = (x: { id: string }) => (x.id === 'evaluation' ? { ...x, help: undefined } : x);
+    const i = (x: { id: string }) => (x.id === 'haandevaluering' ? { ...x, help: undefined } : x);
+    const c = (x: { track: string }) => (x.track === 'haandevaluering' ? { ...x, description: undefined, help: undefined } : x);
+    expect(GROUPS.filter((x) => x.id !== ('defense' as never)).map(g)).toEqual(foer.GROUPS.map(g));
+    expect(TRACK_ITEMS.filter((x) => x.group !== ('defense' as never)).map(i)).toEqual(foer.TRACK_ITEMS.map(i));
+    expect(TRACK_CARDS.filter((x) => x.group !== ('defense' as never)).map(c)).toEqual(foer.TRACK_CARDS.map(c));
   });
 
   it('forsiden: Modspil står mellem Spilføring og Vurdering med ét menupunkt og ⓘ til gruppen og kortet på dansk og engelsk', () => {

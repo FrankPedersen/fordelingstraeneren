@@ -2,8 +2,9 @@ import { dayOf } from '../../engine/dates';
 import { mulberry32, type Rng } from '../../engine/rng';
 import { completeDay } from '../../engine/streak';
 import { addXp } from '../../engine/xp';
-import { exercisesFor, makeTask, type Exercise, type HandTask } from '../model/generator';
-import { ANSWER_LOG_SIZE, type HeAnswerEntry, type HeSaved } from '../storage';
+import { exercisesFor, makeTaskFor, type Exercise, type HandTask } from '../model/generator';
+import type { Model } from '../model/normalmodel';
+import { ANSWER_LOG_SIZE, modelOf, type HeAnswerEntry, type HeSaved } from '../storage';
 import { DECK_FAST_MS, deckCorrect, deckTask, reviewCard, warmupQueue, type DeckTask } from './deck';
 import { nextLevel, pushAccuracy } from './progression';
 import { grade, XP, type Graded, type HandAnswer } from './scoring';
@@ -24,6 +25,11 @@ export type HeStep =
 
 export interface HeSession {
   seed: number;
+  /**
+   * Modellen, sessionen bruges med (SPEC-modelvalg.md): `settings.model` ved starten. Skiftes modellen undervejs (fra
+   * skærmen "Hvilken model?" i facit), gælder det fra næste session.
+   */
+  model: Model;
   started: number;
   phase: HePhase;
   /** Hvornår den aktuelle fase startede. */
@@ -45,12 +51,14 @@ export interface HeSession {
 const todayOf = (saved: HeSaved, now: number) => dayOf(now, saved.settings.dayStartsAtHour);
 
 export function startHeSession(saved: HeSaved, now: number, seed: number): HeSession {
+  const model = modelOf(saved);
   return {
     seed,
+    model,
     started: now,
     phase: 'warmup',
     phaseStarted: now,
-    queue: warmupQueue(saved.items, todayOf(saved, now)),
+    queue: warmupQueue(saved.items, todayOf(saved, now), model),
     count: 0,
     xp: 0,
     correct: 0,
@@ -99,12 +107,12 @@ export function nextHeStep(session: HeSession, saved: HeSaved, now: number): { s
   const rng = rngFor(s);
   let step: HeStep;
   if (s.phase === 'warmup') step = { kind: 'deck', task: deckTask(s.queue[0], rng) };
-  else if (s.phase === 'lightning') step = { kind: 'task', phase: 'lightning', task: makeTask('honors', rng.uint32()) };
+  else if (s.phase === 'lightning') step = { kind: 'task', phase: 'lightning', task: makeTaskFor(s.model, 'honors', rng.uint32()) };
   else {
-    const all = exercisesFor(saved.level);
+    const all = exercisesFor(saved.level, s.model);
     const choices = all.length > 1 ? all.filter((e) => e !== s.lastExercise) : all;
     const exercise = choices[rng.int(choices.length)];
-    step = { kind: 'task', phase: 'level', task: makeTask(exercise, rng.uint32()) };
+    step = { kind: 'task', phase: 'level', task: makeTaskFor(s.model, exercise, rng.uint32()) };
     s = { ...s, lastExercise: exercise };
   }
   return { session: { ...s, step, count: s.count + 1, shownAt: now }, saved };
@@ -131,7 +139,10 @@ export function answerDeck(
   };
 }
 
-/** Svar på en opgave: XP, træfsikkerhed pr. øvelse og svarloggen. Kun niveaufasens svar tilpasser niveauet. */
+/**
+ * Svar på en opgave: XP, træfsikkerhed pr. øvelse og svarloggen med opgavens model. Kun niveaufasens svar tilpasser
+ * niveauet. Niveauet og træfsikkerheden er fælles for de to modeller (SPEC-modelvalg.md).
+ */
 export function answerHeTask(
   s: HeSession,
   saved: HeSaved,
@@ -150,6 +161,7 @@ export function answerHeTask(
     ms,
     seed: task.seed,
     phase,
+    model: task.model ?? 'p',
   };
   let next: HeSaved = {
     ...saved,

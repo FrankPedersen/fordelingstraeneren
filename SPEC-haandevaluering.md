@@ -109,17 +109,28 @@ Tabellen beregnes i koden af mønstrene i `src/domain/` (alle 39 mønstre; de 13
 4. **Turneringsform og zone:** et avanceret niveau. Ved IMP i zonen er udgang rigtig fra ca. 37 % chance (P ≈ 27½), uden for zonen fra ca. 45 % (P ≈ 28), ved parturnering ved 50 % (P = 28½).
 5. **Kontroltjek ved slem:** simpelt i første version. Lilleslem kræver, at parret højst mangler ét nøglekort (de fire es og trumfkongen); storeslem kræver alle fem (rettet fra "højst ét es" i SPEC-haandevaluering-kalibrering.md). Kontrolspørgsmål som konventioner trænes i konventionstræneren.
 
+## Modelvalg
+
+Fra SPEC-modelvalg.md (opgave F, bygget på grenen `modelvalg`, november 2026) regner Håndevaluering med en af to modeller: **den normale model** (hp og støttepoint) og **P-modellen** ovenfor, hvis regler er uændrede. Den normale model er standardvalget. P-modellen vælges under Indstillinger i kortet Model ("hp og støttepoint (standard)" og "P-modellen"), og skærmen "Hvilken model?" (adressen `#haandevaluering/hvilken-model`, også fra facit i opgave 4) viser de to modeller side om side med tallene fra Franks simuleringer.
+
+- **Den normale model** er `sp_bord3` fra opgave E (`docs/MODEL.md` afsnit 10): point = hp + støttepoint. Kun bordet tæller støttepoint, og kun med mindst 3 trumf: renonce 5, singleton 3 og doubleton 1 i sidefarverne. Bordet er hånden med færrest trumf; har begge lige mange, er bordet den hånd, der giver flest støttepoint (ved lighed Nord). Den lange hånd tæller kun hp, og der er ingen længdepoint. Alle point er heltal.
+- **Grænserne:** udgang 25, lilleslem 31 (højst ét manglende nøglekort) og storeslem 35 (alle fem nøglekort); 3NT er som før sansmodellen. Delkontrakt er under 25. Tallene ligger i `src/haandevaluering/content/normal-model.json`, som `bridge-model/scripts/normal_model.py --app` skriver.
+- **Nabovalg:** pointene er heltal, så værdien lige under en grænse (24 og 30, ved 30 kun med nøglekortene i orden) giver begge nabovalg rigtige. ½-reglen nedenfor gælder kun P-modellen.
+- **Facit** viser parrets point med regnestykket, chancen for kontrakten som naturlig frekvens fra tabellerne pr. værdi i `normal-model.json` og forbeholdet om dobbeltdummy. Over tabellens højeste værdi med mindst 50 fordelinger bruges den række; ved storeslem er der for få fordelinger til en chance.
+- **Lagringen:** `settings.model` (`'normal'` eller `'p'`) er valgfrit; uden feltet, også i data fra før modelvalget, er modellen den normale. Svarloggen har det valgfrie felt `model`; et svar uden feltet er givet med P-modellen. Niveau, `levelLog`, XP, streak, sessioner og træfsikkerheden pr. øvelse er fælles for de to modeller. Leitner-emner, der kun gælder den normale model, har præfikset `normal:` (`normal:anker:game`, `normal:regel`, `normal:makker:16`); korthed og kortfarvepoint pr. mønster er fælles.
+- **Opgaverne:** opgave 7 og 9 trækkes kun med P-modellen, så med den normale model er niveau 3 kun opgave 4 og niveau 5 kun blandede opgaver. Opgave 8 er uændret (hp, Zar og P), og opgave 6 har samme facit; farvehænderne ligger i den normale models udgangszone (25 ≤ point < 31).
+
 ## Øvelser og niveauer
 
 1. **Honnørpoint:** en hånd vises; brugeren taster honnørpointene (genvejen må bruges). Lynøvelse. Tastaturet har ½ og ¼ (fx 12¾), så sporet får sit eget talpanel; appens fælles talpanel ændres ikke.
-2. **Fordelingsled:** fittet er bekræftet; "Hvad er din p nu?" med trumflængde og kortfarvepoint.
-3. **Må det lægges til?** Et kort meldeforløb vises; brugeren vælger, hvilke led der gælder: kun honnørpoint, honnørpoint + fordeling, eller sansmodellen.
-4. **Niveaubeslutningen:** begge hænder vises med bekræftet fit; brugeren vælger delkontrakt, udgang, lilleslem eller storeslem. Facit viser P, stikforventning og chancen som naturlig frekvens, fx "4♠ holder ca. 3 ud af 5 gange".
-5. **Hvad makker skal have:** "Du har 16. Hvad skal makker have til udgang?"
+2. **Fordelingsled:** fittet er bekræftet; "Hvad er din p nu?" med trumflængde og kortfarvepoint. Med den normale model: "Hvad er dine point nu?", og linjen viser begge antal trumf ("Fit fundet i ♠: du har 3, makker 5"); har du færrest trumf og mindst 3, er du bordet, og svaret er hp + støttepoint, ellers hp. Lige mange trumf forekommer ikke, og "du har færrest" og "du har flest" kommer lige ofte.
+3. **Må det lægges til?** Et kort meldeforløb vises; brugeren vælger, hvilke led der gælder: kun honnørpoint, honnørpoint + fordeling, eller sansmodellen. Med den normale model er valgene kun hp, hp + støttepoint og sansmodellen, og i situationen fit har du 3–4 kort i makkers major, så du altid er bordet med mindst 3 trumf.
+4. **Niveaubeslutningen:** begge hænder vises med bekræftet fit; brugeren vælger delkontrakt, udgang, lilleslem eller storeslem. Facit viser P, stikforventning og chancen som naturlig frekvens, fx "4♠ holder ca. 3 ud af 5 gange". Med den normale model gælder grænserne 25 – 31 – 35: grænsen vælges først (25 eller 31 lige ofte), parrets point ligger inden for ±2 af den (23–27 eller 29–33), og facit viser regnestykket med hp og støttepoint.
+5. **Hvad makker skal have:** "Du har 16. Hvad skal makker have til udgang?" Med den normale model: "Du har X point. Hvad skal makker have til udgang?", hvor X er din del af parrets point (10–24), og svaret er 25 − X.
 6. **Farve eller sans:** to hænder med 8+ fit og/eller stoppere; brugeren vælger 4M eller 3NT. Facit (Claude Codes valg): 4M, når der er et 8+ major-fit ("Fit først"); 3NT, når der ikke er et major-fit og alle fire farver er stoppede.
-7. **Spildte værdier:** makker har vist korthed; brugeren regner p igen. Kun kongen koster.
+7. **Spildte værdier:** makker har vist korthed; brugeren regner p igen. Kun kongen koster. Kun med P-modellen; med den normale model trækkes opgaven ikke.
 8. **Sammenlign metoder:** samme hånd regnet med hp, Zar og P; brugeren vælger, hvilken der giver den rigtige kontrakt, og facit forklarer hvorfor. I første version er "den rigtige kontrakt" P-modellens beslutning; med dobbeltdummy-facit i version 2 bliver den fordelingens faktiske resultat. Hp-metoden bruger udgangsgrænsen fra Franks simulering: 23 hp (SPEC-haandevaluering-kalibrering.md).
-9. **Turneringsform:** som opgave 4, men med zone og IMP eller parturnering.
+9. **Turneringsform:** som opgave 4, men med zone og IMP eller parturnering. Kun med P-modellen; med den normale model trækkes opgaven ikke.
 
 | Niveau | Indhold |
 | --- | --- |
@@ -133,12 +144,13 @@ Sværheden tilpasses efter de seneste 20 svar: over 90 % rigtige rykker et nivea
 
 ## Husketeknikker
 
-- **Ankre:** udgang, slem, storeslem = 28½ – 35 – 41.
+- **Ankre:** udgang, slem, storeslem = 28½ – 35 – 41. Med den normale model 25 – 31 – 35 point.
 - **Stik ≈ P/3** som huskeversion. Den ligger inden for 0,2 stik af tabellen fra P = 24 til 32.
 - **Genvejen:** hp + 1 pr. es − ½ pr. dame − ½ pr. knægt + ¼ pr. tier.
 - **Korthed:** 5-3-1 og tælles i begge hænder.
 - **Tre huskeregler:** "Fit først", "Kun kongen spildes" og "Sans tæller stoppere, ikke længde".
 - **Kobling til fordeling:** kortfarvepoint pr. mønster trænes som en lille Leitner-bunke sammen med nøgletallene. Bunken (Claude Codes valg, 30 kort): de 13 mønstre i tabellen, ankrene (28½, 35, 41), stikforventningen, genvejens fire led, korthed 5-3-1 og de seks rækker i tabellen over, hvad makker skal have.
+- **Med den normale model** (SPEC-modelvalg.md) har forsiden og bunken ankrene 25 – 31 – 35, reglen som et kort med fire valg ("Hvem tæller støttepoint?": begge hænder, kun bordet, kun bordet med mindst 3 trumf eller ingen; det tredje er rigtigt), korthed 5-3-1, de 13 mønstre og de seks rækker for makkers krav (12 → 13, 14 → 11, 16 → 9, 18 → 7, 21 → 4, 24 → 1). Genvejen, stikformlen og "Kun kongen spildes" er kun med P-modellen.
 
 ## Generator
 

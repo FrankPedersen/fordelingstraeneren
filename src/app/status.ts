@@ -9,7 +9,7 @@ import type { Saved } from '../engine/storage';
 import { streakOn, type Streak } from '../engine/streak';
 import type { Grade } from '../domain/patterns';
 import { FB_STORAGE_KEY, readFbSaved } from '../farvebehandling/storage';
-import { HE_STORAGE_KEY, readHeSaved } from '../haandevaluering/storage';
+import { HE_STORAGE_KEY, modelOf as heModelOf, readHeSaved } from '../haandevaluering/storage';
 import { warmupQueue as heWarmup } from '../haandevaluering/training/deck';
 import { MS_STORAGE_KEY, readMsSaved, type MsSaved } from '../modspil/storage';
 import { warmupQueue as msWarmup } from '../modspil/training/deck';
@@ -124,7 +124,8 @@ export function trackStatuses(saved: Saved, storage: ReadOnlyStorage, now: numbe
     pointregnskab: pr ? withDeck(common('pointregnskab', pr, now), pr, prWarmup, now) : notStarted('pointregnskab'),
     farvebehandling: fb ? common('farvebehandling', fb, now) : notStarted('farvebehandling'),
     modspil: ms ? withFindUdspil(withDeck(common('modspil', ms, now), ms, msWarmup, now), ms, now) : notStarted('modspil'),
-    haandevaluering: he ? withDeck(common('haandevaluering', he, now), he, heWarmup, now) : notStarted('haandevaluering'),
+    // Håndevaluering: bunken med sporets model (SPEC-modelvalg.md; uden settings.model den normale).
+    haandevaluering: he ? withDeck(common('haandevaluering', he, now), he, (items, today) => heWarmup(items, today, heModelOf(he)), now) : notStarted('haandevaluering'),
   };
 }
 

@@ -207,12 +207,16 @@ function sections(): Section[] {
         <>
           <p>
             {tx(
-              'Håndevaluering er et selvstændigt spor i gruppen Vurdering. Det træner at regne din hånd med Franks P-model og at vælge niveau ud fra parrets samlede styrke. Det har sin egen daglige session, streak og XP.',
-              "Hand evaluation is a separate track with its own group on the front page. It trains valuing your hand with Frank's P-model and choosing the level from the pair's total strength. It has its own daily session, streak and XP.",
+              'Håndevaluering er et selvstændigt spor i gruppen Vurdering. Det træner at regne din hånd med hp og støttepoint eller Franks P-model og at vælge niveau ud fra parrets samlede styrke. Det har sin egen daglige session, streak og XP.',
+              "Hand evaluation is a separate track with its own group on the front page. It trains valuing your hand with HCP and support points or Frank's P model and choosing the level from the pair's total strength. It has its own daily session, streak and XP.",
             )}
           </p>
           <List
             items={[
+              tx(
+                'Modellen vælges under Håndevaluering → Indstillinger: hp og støttepoint (standard) eller P-modellen. Med hp og støttepoint tæller begge hænder hp, og kun bordet (hånden med færrest trumf) lægger støttepoint til, når det har mindst 3 trumf: renonce 5, singleton 3 og doubleton 1. Grænserne er 25 – 31 – 35 for udgang, lilleslem og storeslem. Spildte værdier og Turneringsform er kun med P-modellen. Skærmen "Hvilken model?" viser de to modeller side om side med tallene fra Franks simuleringer. Punkterne nedenfor gælder P-modellen.',
+                'The model is chosen under Hand evaluation → Settings: HCP and support points (the default) or the P model. With HCP and support points both hands count HCP, and only dummy (the hand with fewer trumps) adds support points when it has at least 3 trumps: void 5, singleton 3 and doubleton 1. The limits are 25 – 31 – 35 for game, small slam and grand slam. Wasted values and Form of scoring are only with the P model. The screen "Which model?" shows the two models side by side with the figures from Frank’s simulations. The points below apply to the P model.',
+              ),
               tx('Honnørpoint: E 5, K 3, D 1½, B ½ og 10 ¼, eller genvejen hp + 1 pr. es − ½ pr. dame − ½ pr. knægt + ¼ pr. tier. Sporets talpanel har ½ og ¼.', 'Honour points: A 5, K 3, Q 1½, J ½ and 10 ¼, or the shortcut HCP + 1 per ace − ½ per queen − ½ per jack + ¼ per ten. The track’s keypad has ½ and ¼.'),
               tx('Når fittet er bekræftet: 1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4, og korthed 5-3-1 i sidefarverne, minus 1 pr. konge over for makkers viste korthed. Det giver din p. Eksempel med 5-3-fit: den med 5 trumf får +1½, den med 3 trumf −1½, så parret får 0.', 'Once the fit is confirmed: 1½ per trump beyond 4, minus 1½ per trump short of 4, and shortness 5-3-1 in the side suits, minus 1 per king opposite partner’s shown shortness. That gives your p. Example with a 5-3 fit: the hand with 5 trumps gets +1½, the hand with 3 trumps −1½, so the pair gets 0.'),
               tx('P er din p plus makkers. Udgang ved P ≥ 28½, lilleslem ved 35 og storeslem ved 41; stik ≈ P/3. Lilleslem kræver, at parret højst mangler ét af de fem nøglekort (de fire es og trumfkongen), og storeslem alle fem. I sans tæller hp + ¼ pr. tier og stoppere, ikke længde.', 'P is your p plus partner’s. Game at P ≥ 28½, small slam at 35 and grand slam at 41; tricks ≈ P/3. Small slam needs the pair to miss at most one of the five key cards (the four aces and the trump king), and grand slam all five. In notrump, HCP + ¼ per ten and stoppers count, not length.'),

@@ -45,9 +45,12 @@ type Screen =
  */
 const TRACKS: readonly Screen[] = ['fordeling', 'pointregnskab', 'farvebehandling', 'haandevaluering', 'modspil', 'analyse'];
 
-/** Skærmen for en adresse: et spor, eller forsiden uden (eller med en ukendt) hash. */
+/**
+ * Skærmen for en adresse: et spor, eller forsiden uden (eller med en ukendt) hash. Delen før "/" vælger sporet, så en
+ * underadresse som #haandevaluering/hvilken-model åbner sporet, der selv viser skærmen (SPEC-modelvalg.md).
+ */
 function screenOf(hash: string): Screen {
-  const name = decodeURIComponent(hash.replace(/^#/, '')) as Screen;
+  const name = decodeURIComponent(hash.replace(/^#/, '')).split('/')[0] as Screen;
   return TRACKS.includes(name) ? name : 'home';
 }
 

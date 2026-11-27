@@ -33,6 +33,14 @@
   gap: var(--space-12);
 }
 
+/*
+ * Sessionen er skjult (hidden), mens skærmen "Hvilken model?" er åbnet fra facit (SPEC-modelvalg.md); klassernes
+ * display (.he-session, .card) må ikke vinde over attributten.
+ */
+.he-screen [hidden] {
+  display: none !important;
+}
+
 .he-actions {
   display: flex;
   flex-wrap: wrap;
@@ -160,6 +168,58 @@
 
 .he-facit-line {
   margin: 0;
+}
+
+/* Modelvalget (SPEC-modelvalg.md): kortet Model i Indstillinger og tabellen på skærmen "Hvilken model?" */
+
+.he-models {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.he-model {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--choice-height);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Appens fælles felter er 100 % brede; radioknappen har sin egen størrelse, så navnet får resten af pladsen. */
+.he-model input {
+  flex: none;
+  width: var(--space-20);
+  height: var(--space-20);
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* Valgt som andre valgte elementer: flade i accent-soft og en kant på 2 px i accent-line (1px kant + 1px skygge). */
+.he-model:has(input:checked) {
+  border-color: var(--accent-line);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.he-model-table th,
+.he-model-table td {
+  vertical-align: top;
+}
+
+.he-model-table td {
+  padding-left: var(--space-4);
+}
+
+.he-model-table th[scope='row'] {
+  font-weight: 400;
+}
+
+.he-nowrap {
+  white-space: nowrap;
 }
 
 /* Husketeknikkerne */

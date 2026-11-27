@@ -1,9 +1,15 @@
 import type { Card } from '../../domain/cards';
 import { getLang } from '../../i18n';
 import type { Exercise } from '../model/generator';
+import { NORMAL_LIMITS, NORMAL_MODEL, type Model } from '../model/normalmodel';
 import type { Decision, Form } from '../model/pmodel';
 import type { HeImportError } from '../storage';
+import type { RuleChoice } from '../training/deck';
 import type { Terms } from '../training/scoring';
+
+/** Den normale models grænser og støttepoint fra normal-model.json, så teksterne følger filen. */
+const NL = NORMAL_LIMITS;
+const SP = NORMAL_MODEL.stoettepoint;
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
@@ -23,6 +29,18 @@ export type ShortcutKind = 'ace' | 'queen' | 'jack' | 'ten';
 
 /** Leitner-bunkens grupper (nøglens første del). */
 export type DeckGroup = 'anker' | 'korthed' | 'genvej' | 'moenster' | 'makker' | 'stik';
+
+/** Den normale models grupper: nøglens del efter `normal:` og de fælles grupper korthed og moenster. */
+export type NormalDeckGroup = 'anker' | 'korthed' | 'regel' | 'moenster' | 'makker';
+
+/** Honnørerne i hp med den normale model (4-3-2-1). */
+export type HonorKind = 'ace' | 'king' | 'queen' | 'jack';
+
+/** Hvorfra skærmen "Hvilken model?" er åbnet; tilbage-knappen fører dertil. */
+export type ModelFrom = 'home' | 'settings' | 'session';
+
+/** Bordet i den normale models regnestykke: dig eller makker. */
+export type Who = 'you' | 'partner';
 
 /** Al ordlyd i Håndevalueringens brugerflade på dansk. EN nedenfor har samme type. */
 const DA = {
@@ -222,6 +240,153 @@ const DA = {
     return `${d}. ${MONTHS_DA[m - 1]} ${y}`;
   },
 
+  // Modelvalget (SPEC-modelvalg.md): kortet Model i Indstillinger og skærmen "Hvilken model?"
+  models: { normal: 'hp og støttepoint', p: 'P-modellen' } as Record<Model, string>,
+  modelCard: 'Model',
+  standardModel: (name: string) => `${name} (standard)`,
+  whichModel: 'Hvilken model?',
+  modelBack: { home: 'Tilbage til Håndevaluering', settings: 'Tilbage til Indstillinger', session: 'Tilbage til sessionen' } as Record<ModelFrom, string>,
+  modelNextSession: 'Det nye valg gælder fra næste session.',
+  modelScreen: {
+    intro: 'Håndevaluering kan regne med to modeller. Begge vurderer parrets samlede point, når fittet er fundet, og vælger niveau efter faste grænser.',
+    how: {
+      normal: `Hp for begge hænder. Bordet, hånden med færrest trumf, lægger støttepoint til, når det har mindst ${SP.mindstTrumf} trumf: renonce ${SP.renonce}, singleton ${SP.singleton} og doubleton ${SP.doubleton} i sidefarverne. Den lange hånd tæller kun hp, og der er ingen længdepoint.`,
+      p: 'Honnørpoint (E 5, K 3, D 1½, B ½ og 10 ¼) for begge hænder, og når fittet er fundet, lægger begge trumflængde (1½ pr. trumf ud over 4) og korthed 5-3-1 i sidefarverne til. Parrets P er de to p lagt sammen.',
+    } as Record<Model, string>,
+    limits: (game: string, slam: string, grand: string) => `Udgang, lilleslem og storeslem: ${game} – ${slam} – ${grand}.`,
+    exampleTitle: 'Eksemplet',
+    example: (suit: string) => `De samme to hænder med fit i ${suit}, regnet med hver model:`,
+    numbersTitle: 'Tallene fra Franks simuleringer',
+    rows: {
+      // Blød bindestreg: uden den er tabellen bredere end kortet ved 320 px.
+      game: 'Rigtige udgangs­beslutninger (4M)',
+      slamPrecision: 'Lilleslem: holder, når modellen melder den',
+      slamCoverage: 'Lilleslem: andel af de slemmer, der holder, som modellen finder',
+      grand: 'Storeslem over grænsen',
+    },
+    atLimit: (percent: string, limit: string) => `${percent} % ved ${limit}`,
+    overLimit: (percent: string, limit: string) => `${percent} % (≥ ${limit})`,
+    percent: (percent: string) => `${percent} %`,
+    ofTotal: (k: number, n: number, percent: string) => `${k} af ${n} (${percent} %)`,
+    withoutKeyCards:
+      'Alle tal i tabellen er regnet uden nøglekortreglen: dataene har ingen nøglekort, så alle modeller, også P, er regnet uden den. I opgaverne er nøglekortreglen en regneregel, som ved bordet. Ved storeslem er tallene fordelinger over grænsen, ikke en chance.',
+    source: (deals: string, date: string) => `Kilde: Franks simuleringer (bridge-model, resultater-normal-model.md, ${date}) med ${deals} dobbeltdummy-fordelinger med majorfit.`,
+    meaningTitle: 'Hvad tallene betyder',
+    meaning: (points: string) =>
+      `P giver ca. ${points} procentpoint flere rigtige udgangsbeslutninger og finder næsten dobbelt så mange lilleslemmer med samme præcision. Den normale model er lettere at regne ved bordet og er den, de fleste makkere bruger.`,
+    caveatsTitle: 'Forbehold',
+    caveats: 'Tallene er dobbeltdummy (perfekt spil med alle kort synlige), dataene har kun majorfit, nøglekortene er ikke med i dataene, og ved storeslem er der få fordelinger.',
+  },
+
+  /** Ordlyden med den normale model, hp og støttepoint (SPEC-modelvalg.md); resten er fælles med P-modellen. */
+  normal: {
+    levelNames: {
+      1: 'hp og makkers krav',
+      2: 'støttepoint, og hvornår de må lægges til',
+      3: 'niveaubeslutningen',
+      4: 'farve eller sans og sammenlign metoder',
+      5: 'blandede opgaver',
+    } as Record<number, string>,
+    todayPlan: (cards: number, level: number) => `${cards === 1 ? '1 kort' : `${cards} kort`} til opvarmning · lynrunde med hp · niveau ${level}`,
+    techniqueList: [
+      { key: 'anchors', name: 'Ankre', text: `Udgang, lilleslem og storeslem ved ${NL.game} – ${NL.slam} – ${NL.grand} point.` },
+      {
+        key: 'dummy',
+        name: 'Kun bordet',
+        text: `Kun bordet tæller støttepoint, og kun med mindst ${SP.mindstTrumf} trumf. Bordet er hånden med færrest trumf; den lange hånd tæller kun hp.`,
+      },
+      { key: 'shortness', name: 'Støttepoint 5-3-1', text: 'Renonce 5, singleton 3 og doubleton 1, kun i sidefarverne.' },
+      { key: 'rules', name: 'To huskeregler', text: '"Fit først" og "Sans tæller stoppere, ikke længde".' },
+      { key: 'patterns', name: 'Kortfarvepoint pr. mønster', text: 'Koblingen til fordelingssporet: 4-4-3-2 giver 1, 5-4-3-1 giver 3 og 6-4-3-0 giver 5.' },
+    ],
+
+    // Opgaverne
+    honorsPrompt: 'Hvor mange hp har du?',
+    fitCounts: (suit: string, you: number, partner: number) => `Fit fundet i ${suit}: du har ${you}, makker ${partner}`,
+    distributionPrompt: 'Hvad er dine point nu?',
+    terms: { honors: 'Kun hp', distribution: 'hp + støttepoint', notrump: 'Sansmodellen' } as Record<Terms, string>,
+    partnerPrompt: (points: number) => `Du har ${points} point. Hvad skal makker have til udgang?`,
+
+    // Facit
+    hpFacit: (parts: readonly string[], hp: number) => (parts.length ? `${parts.join(' + ')} = ${hp} hp.` : 'Ingen honnører: 0 hp.'),
+    hpPart: (kind: HonorKind, count: number, value: number) => {
+      const names = { ace: ['es', 'es'], king: ['konge', 'konger'], queen: ['dame', 'damer'], jack: ['knægt', 'knægte'] }[kind];
+      return `${count} ${count === 1 ? names[0] : names[1]} (${value})`;
+    },
+    distributionFacit: {
+      dummy: (you: number, partner: number, hp: number, support: string, suits: readonly string[], total: number) =>
+        `Du har ${you} trumf og makker ${partner}, så du er bordet: ${hp} hp + støttepoint ${support} (${suits.join(', ')}) = ${total} point.`,
+      noShortness: (you: number, partner: number, hp: number) =>
+        `Du har ${you} trumf og makker ${partner}, så du er bordet, men har ingen korthed i sidefarverne: ${hp} point.`,
+      tooFew: (you: number, partner: number, hp: number) =>
+        `Du har ${you} trumf og makker ${partner}, så du er bordet, men med kun ${you} trumf tæller du ingen støttepoint: ${hp} point.`,
+      long: (you: number, partner: number, hp: number) => `Du har ${you} trumf og makker ${partner}, så makker er bordet, og du tæller kun hp: ${hp} point.`,
+    },
+    addFacit: {
+      honors: 'Fittet er ikke bekræftet, så kun hp tæller. Støttepoint lægges først til, når fittet er fundet.',
+      distribution: `Makker har mindst 5 kort i farven, og du har 3–4, så fittet er bekræftet, og du er bordet med mindst ${SP.mindstTrumf} trumf: hp + støttepoint.`,
+      notrump: 'Efter 1NT og uden firekortsmajor spilles der sans: hp + ¼ pr. tier, ingen længdepoint, og stopperne tæller.',
+    } as Record<Terms, string>,
+    hands: (you: number, partner: number) => `Dig ${you} hp; makker ${partner} hp`,
+    support: (who: Who, trumps: number, support: string, suits: readonly string[]) =>
+      `${who === 'you' ? 'du' : 'makker'} er bordet med ${trumps} trumf og tæller støttepoint ${support} (${suits.join(', ')})`,
+    noShortness: (who: Who, trumps: number) => `${who === 'you' ? 'du' : 'makker'} er bordet med ${trumps} trumf, men har ingen korthed i sidefarverne`,
+    tooFewTrumps: (who: Who, trumps: number) => `${who === 'you' ? 'du' : 'makker'} er bordet, men har kun ${trumps} trumf, så der er ingen støttepoint`,
+    decisionFacit: (parts: string, points: number, decision: string) => `${parts}: ${points} point. Kontrakten er ${decision}.`,
+    neighbours: (points: number, limit: number, below: string, at: string) =>
+      `${points} point ligger lige under grænsen ${limit}, så både ${below.toLowerCase()} og ${at.toLowerCase()} er rigtige.`,
+    noGrandChance: 'Storeslem: for få fordelinger til en chance. Storeslem kræver alle fem nøglekort.',
+
+    // Regnskabet
+    rows: { hp: 'Hp', trumps: 'Trumf', support: 'Støttepoint', points: 'Point' },
+    total: (points: number, who: string) => `Parrets point = ${points} · bordet: ${who}`,
+    dummyWho: { you: 'dig', partner: 'makker' } as Record<Who, string>,
+
+    // Opvarmningen
+    deckGroups: {
+      anker: 'Ankre',
+      korthed: 'Støttepoint 5-3-1',
+      regel: 'Reglen for støttepoint',
+      moenster: 'Kortfarvepoint pr. mønster',
+      makker: 'Hvad makker skal have',
+    } as Record<NormalDeckGroup, string>,
+    anchorPrompt: { game: 'Grænsen for udgang: point ≥ ?', slam: 'Grænsen for lilleslem: point ≥ ?', grand: 'Grænsen for storeslem: point ≥ ?' } as Record<string, string>,
+    shortnessPrompt: (length: number) => `Støttepoint for en ${['renonce', 'singleton', 'doubleton'][length]}?`,
+    rulePrompt: 'Hvem tæller støttepoint?',
+    ruleChoices: {
+      both: 'Begge hænder',
+      dummy: 'Kun bordet',
+      dummy3: `Kun bordet med mindst ${SP.mindstTrumf} trumf`,
+      none: 'Ingen',
+    } as Record<RuleChoice, string>,
+
+    help: {
+      screen: `Håndevaluering træner at regne din hånd og at vælge niveau ud fra parrets point. Modellen er hp og støttepoint: hp for begge hænder, og bordet tæller støttepoint, når det har mindst ${SP.mindstTrumf} trumf. Under Indstillinger kan Franks P-model vælges i stedet. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.`,
+      today:
+        'Dagens plan: opvarmning med nøgletal og kortfarvepoint pr. mønster (de kort, Leitner-systemet har sat til i dag, og op til 3 nye), en lynrunde med hp og opgaver på dit niveau.',
+      techniques:
+        'Nøgletallene og huskereglerne med hp og støttepoint. Ankrene, reglen for støttepoint, korthed, kortfarvepoint pr. mønster og hvad makker skal have øves i opvarmningen.',
+      level:
+        'Niveau 1: hp og hvad makker skal have. 2: støttepoint, og hvornår de må lægges til. 3: niveaubeslutningen. 4: farve eller sans og sammenlign metoder. 5: blandede opgaver. Spildte værdier og Turneringsform er kun med P-modellen.',
+      exercises: {
+        honors: 'Hp er E 4, K 3, D 2 og B 1. Inden for 8 s giver 10 XP, ellers 5.',
+        distribution: `Fittet er bekræftet. Bordet er hånden med færrest trumf; har du færrest trumf og mindst ${SP.mindstTrumf}, er du bordet og lægger støttepoint til dine hp: renonce 5, singleton 3 og doubleton 1 i sidefarverne. Ellers er svaret dine hp. Inden for 20 s giver 10 XP.`,
+        add: `Støttepoint må først lægges til, når fittet er bekræftet, og kun af bordet med mindst ${SP.mindstTrumf} trumf. Uden fit tæller kun hp, og i sans gælder sansmodellen: hp + ¼ pr. tier og stoppere i stedet for længde.`,
+        decision: `Parrets point er begge hænders hp plus bordets støttepoint. Under ${NL.game} er delkontrakt, fra ${NL.game} udgang, fra ${NL.slam} lilleslem (højst ét nøglekort må mangle: de fire es og trumfkongen) og fra ${NL.grand} storeslem (alle fem nøglekort). Lige under en grænse (${NL.game - 1} og ${NL.slam - 1}) er begge nabovalg rigtige.`,
+        partner: `Udgang kræver ${NL.game} point, så makker skal have ${NL.game} minus dine point. Dine point er dine hp, plus støttepoint, når du er bordet med mindst ${SP.mindstTrumf} trumf.`,
+      } as Partial<Record<Exercise, string>>,
+      count: `Regnskabet med hp og støttepoint: hp for dig og makker, antal trumf og støttepoint. Bordet er hånden med færrest trumf (ved lige mange den, der giver flest støttepoint); det tæller støttepoint i sidefarverne, når det har mindst ${SP.mindstTrumf} trumf. Den lange hånd tæller kun hp. Parrets point er summen.`,
+      facit: `Facit regnes med hp og støttepoint: hp, bordets støttepoint og parrets point mod grænserne ${NL.game} – ${NL.slam} – ${NL.grand}. Chancen er dobbeltdummy fra Franks simuleringer og vises som naturlig frekvens, fx 3 ud af 5 gange.`,
+      deck: {
+        anker: `Ankrene for niveaubeslutningen med hp og støttepoint: udgang ved ${NL.game} point, lilleslem ved ${NL.slam} og storeslem ved ${NL.grand}.`,
+        korthed: `Støttepoint: renonce 5, singleton 3 og doubleton 1. Kun bordet tæller dem, kun med mindst ${SP.mindstTrumf} trumf og kun i sidefarverne.`,
+        regel: `Bordet er hånden med færrest trumf. Kun bordet tæller støttepoint, og kun med mindst ${SP.mindstTrumf} trumf; den lange hånd tæller kun hp.`,
+        moenster: 'Kortfarvepoint pr. mønster er summen over farverne: 5 for en renonce, 3 for en singleton og 1 for en doubleton.',
+        makker: `Udgang kræver ${NL.game} point, så makker skal have ${NL.game} minus dine point.`,
+      } as Record<NormalDeckGroup, string>,
+    },
+  },
+
   help: {
     screen:
       'Håndevaluering træner at regne din hånd med Franks P-model: honnørpoint (E 5, K 3, D 1½, B ½, 10 ¼), og når fittet er fundet også trumflængde og korthed. Parrets P afgør niveauet. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.',
@@ -230,7 +395,13 @@ const DA = {
     start:
       'En session tager ca. 5 minutter: opvarmning (45 s), lynrunde (45 s), niveauopgaver (150 s) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i streaken, når status vises.',
     techniques: 'Nøgletallene og huskereglerne fra P-modellen. Ankrene, genvejen, korthed, stikforventningen og kortfarvepoint pr. mønster øves i opvarmningen.',
-    settings: 'Dit niveau og Håndevalueringens egen eksport og import.',
+    settings: 'Modellen, dit niveau og Håndevalueringens egen eksport og import.',
+    model:
+      'Modellen, opgaverne regnes med. Hp og støttepoint er standard: hp for begge hænder og støttepoint for bordet. Franks P-model regner med honnørpoint, trumflængde og korthed i begge hænder og giver flere rigtige udgangsbeslutninger. Niveau, XP, streak og træfsikkerhed er fælles for de to modeller.',
+    whichModel:
+      'De to modeller side om side: hvordan point regnes, grænserne og tallene fra Franks simuleringer. Knapperne vælger modellen i opgaverne; det samme valg står under Indstillinger.',
+    modelNumbers:
+      'Rigtige udgangsbeslutninger er de fordelinger, hvor modellen melder 4M, og 4M holder, eller ikke melder den, og 4M går ned. Ved lilleslem er første række andelen af de meldte slemmer, der holder, og anden række andelen af de slemmer, der holder, som modellen finder.',
     data: 'Håndevaluering har sine egne data. En kopi kan eksporteres som fil; en import viser først et resumé og erstatter så dataene her. De andre spors data røres ikke.',
     level:
       'Niveau 1: honnørpoint og hvad makker skal have. 2: fordelingsled, og hvornår de må lægges til. 3: niveaubeslutningen og spildte værdier. 4: farve eller sans og sammenlign metoder. 5: turneringsform og blandede opgaver.',
@@ -454,6 +625,148 @@ const EN: Texts = {
     return `${d} ${MONTHS_EN[m - 1]} ${y}`;
   },
 
+  models: { normal: 'HCP and support points', p: 'The P model' },
+  modelCard: 'Model',
+  standardModel: (name: string) => `${name} (default)`,
+  whichModel: 'Which model?',
+  modelBack: { home: 'Back to Hand evaluation', settings: 'Back to Settings', session: 'Back to the session' },
+  modelNextSession: 'The new choice applies from the next session.',
+  modelScreen: {
+    intro: "Hand evaluation can count with two models. Both value the pair's total points once the fit is found and choose the level by fixed limits.",
+    how: {
+      normal: `HCP for both hands. Dummy, the hand with fewer trumps, adds support points when it has at least ${SP.mindstTrumf} trumps: void ${SP.renonce}, singleton ${SP.singleton} and doubleton ${SP.doubleton} in the side suits. The long hand counts only HCP, and there are no length points.`,
+      p: "Honour points (A 5, K 3, Q 1½, J ½ and 10 ¼) for both hands, and once the fit is found, both add trump length (1½ per trump beyond 4) and shortness 5-3-1 in the side suits. The pair's P is the two p added together.",
+    },
+    limits: (game: string, slam: string, grand: string) => `Game, small slam and grand slam: ${game} – ${slam} – ${grand}.`,
+    exampleTitle: 'The example',
+    example: (suit: string) => `The same two hands with a fit in ${suit}, counted with each model:`,
+    numbersTitle: "The figures from Frank's simulations",
+    rows: {
+      game: 'Right game decisions (4M)',
+      slamPrecision: 'Small slam: makes when the model bids it',
+      slamCoverage: 'Small slam: share of the making slams that the model finds',
+      grand: 'Grand slam above the limit',
+    },
+    atLimit: (percent: string, limit: string) => `${percent}% at ${limit}`,
+    overLimit: (percent: string, limit: string) => `${percent}% (≥ ${limit})`,
+    percent: (percent: string) => `${percent}%`,
+    ofTotal: (k: number, n: number, percent: string) => `${k} of ${n} (${percent}%)`,
+    withoutKeyCards:
+      'All figures in the table are counted without the key card rule: the data has no key cards, so all models, P included, are counted without it. In the tasks the key card rule is a counting rule, as at the table. For grand slam the figures are deals above the limit, not a chance.',
+    source: (deals: string, date: string) => `Source: Frank's simulations (bridge-model, resultater-normal-model.md, ${date}) with ${deals} double-dummy deals with a major fit.`,
+    meaningTitle: 'What the figures mean',
+    meaning: (points: string) =>
+      `P gives about ${points} percentage points more right game decisions and finds almost twice as many small slams with the same precision. The normal model is easier to count at the table and is the one most partners use.`,
+    caveatsTitle: 'Caveats',
+    caveats: 'The figures are double dummy (perfect play with all cards visible), the data has only major fits, the key cards are not in the data, and for grand slam there are few deals.',
+  },
+
+  normal: {
+    levelNames: {
+      1: 'HCP and what partner needs',
+      2: 'support points, and when they may be added',
+      3: 'the level decision',
+      4: 'suit or notrump and compare methods',
+      5: 'mixed tasks',
+    },
+    todayPlan: (cards: number, level: number) => `${cards === 1 ? '1 card' : `${cards} cards`} in the warm-up · lightning round with HCP · level ${level}`,
+    techniqueList: [
+      { key: 'anchors', name: 'Anchors', text: `Game, small slam and grand slam at ${NL.game} – ${NL.slam} – ${NL.grand} points.` },
+      {
+        key: 'dummy',
+        name: 'Only dummy',
+        text: `Only dummy counts support points, and only with at least ${SP.mindstTrumf} trumps. Dummy is the hand with fewer trumps; the long hand counts only HCP.`,
+      },
+      { key: 'shortness', name: 'Support points 5-3-1', text: 'Void 5, singleton 3 and doubleton 1, only in the side suits.' },
+      { key: 'rules', name: 'Two rules', text: '"Fit first" and "Notrump counts stoppers, not length".' },
+      { key: 'patterns', name: 'Shortness points per pattern', text: 'The link to the distribution track: 4-4-3-2 gives 1, 5-4-3-1 gives 3 and 6-4-3-0 gives 5.' },
+    ],
+
+    honorsPrompt: 'How many HCP do you have?',
+    fitCounts: (suit: string, you: number, partner: number) => `Fit found in ${suit}: you have ${you}, partner ${partner}`,
+    distributionPrompt: 'What are your points now?',
+    terms: { honors: 'HCP only', distribution: 'HCP + support points', notrump: 'The notrump model' },
+    partnerPrompt: (points: number) => `You have ${points} points. What does partner need for game?`,
+
+    hpFacit: (parts: readonly string[], hp: number) => (parts.length ? `${parts.join(' + ')} = ${hp} HCP.` : 'No honours: 0 HCP.'),
+    hpPart: (kind: HonorKind, count: number, value: number) => {
+      const names = { ace: ['ace', 'aces'], king: ['king', 'kings'], queen: ['queen', 'queens'], jack: ['jack', 'jacks'] }[kind];
+      return `${count} ${count === 1 ? names[0] : names[1]} (${value})`;
+    },
+    distributionFacit: {
+      dummy: (you: number, partner: number, hp: number, support: string, suits: readonly string[], total: number) =>
+        `You have ${you} trumps and partner ${partner}, so you are dummy: ${hp} HCP + support points ${support} (${suits.join(', ')}) = ${total} points.`,
+      noShortness: (you: number, partner: number, hp: number) =>
+        `You have ${you} trumps and partner ${partner}, so you are dummy, but you have no shortness in the side suits: ${hp} points.`,
+      tooFew: (you: number, partner: number, hp: number) =>
+        `You have ${you} trumps and partner ${partner}, so you are dummy, but with only ${you} trumps you count no support points: ${hp} points.`,
+      long: (you: number, partner: number, hp: number) => `You have ${you} trumps and partner ${partner}, so partner is dummy, and you count only HCP: ${hp} points.`,
+    },
+    addFacit: {
+      honors: 'The fit is not confirmed, so only HCP count. Support points are added only once the fit is found.',
+      distribution: `Partner has at least 5 cards in the suit and you have 3–4, so the fit is confirmed and you are dummy with at least ${SP.mindstTrumf} trumps: HCP + support points.`,
+      notrump: 'After 1NT and without a four-card major you play notrump: HCP + ¼ per ten, no length points, and the stoppers count.',
+    },
+    hands: (you: number, partner: number) => `You ${you} HCP; partner ${partner} HCP`,
+    support: (who: Who, trumps: number, support: string, suits: readonly string[]) =>
+      `${who === 'you' ? 'you are dummy' : 'partner is dummy'} with ${trumps} trumps and ${who === 'you' ? 'count' : 'counts'} support points ${support} (${suits.join(', ')})`,
+    noShortness: (who: Who, trumps: number) =>
+      `${who === 'you' ? 'you are dummy' : 'partner is dummy'} with ${trumps} trumps, but ${who === 'you' ? 'have' : 'has'} no shortness in the side suits`,
+    tooFewTrumps: (who: Who, trumps: number) =>
+      `${who === 'you' ? 'you are dummy' : 'partner is dummy'}, but ${who === 'you' ? 'have' : 'has'} only ${trumps} trumps, so there are no support points`,
+    decisionFacit: (parts: string, points: number, decision: string) => `${parts}: ${points} points. The contract is ${decision}.`,
+    neighbours: (points: number, limit: number, below: string, at: string) =>
+      `${points} points is just below the limit ${limit}, so both ${below.toLowerCase()} and ${at.toLowerCase()} are right.`,
+    noGrandChance: 'Grand slam: too few deals for a chance. Grand slam needs all five key cards.',
+
+    rows: { hp: 'HCP', trumps: 'Trumps', support: 'Support points', points: 'Points' },
+    total: (points: number, who: string) => `The pair's points = ${points} · dummy: ${who}`,
+    dummyWho: { you: 'you', partner: 'partner' },
+
+    deckGroups: {
+      anker: 'Anchors',
+      korthed: 'Support points 5-3-1',
+      regel: 'The rule for support points',
+      moenster: 'Shortness points per pattern',
+      makker: 'What partner needs',
+    },
+    anchorPrompt: { game: 'The limit for game: points ≥ ?', slam: 'The limit for small slam: points ≥ ?', grand: 'The limit for grand slam: points ≥ ?' },
+    shortnessPrompt: (length: number) => `Support points for a ${['void', 'singleton', 'doubleton'][length]}?`,
+    rulePrompt: 'Who counts support points?',
+    ruleChoices: {
+      both: 'Both hands',
+      dummy: 'Only dummy',
+      dummy3: `Only dummy with at least ${SP.mindstTrumf} trumps`,
+      none: 'Neither',
+    },
+
+    help: {
+      screen: `Hand evaluation trains valuing your hand and choosing the level from the pair's points. The model is HCP and support points: HCP for both hands, and dummy counts support points when it has at least ${SP.mindstTrumf} trumps. Frank's P model can be chosen under Settings instead. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.`,
+      today:
+        "Today's plan: a warm-up with key numbers and shortness points per pattern (the cards the Leitner system has scheduled for today, and up to 3 new ones), a lightning round with HCP and tasks at your level.",
+      techniques:
+        'The key numbers and rules with HCP and support points. The anchors, the rule for support points, shortness, shortness points per pattern and what partner needs are practised in the warm-up.',
+      level:
+        'Level 1: HCP and what partner needs. 2: support points, and when they may be added. 3: the level decision. 4: suit or notrump and compare methods. 5: mixed tasks. Wasted values and Form of scoring are only with the P model.',
+      exercises: {
+        honors: 'HCP are A 4, K 3, Q 2 and J 1. Within 8 s gives 10 XP, otherwise 5.',
+        distribution: `The fit is confirmed. Dummy is the hand with fewer trumps; if you have fewer trumps and at least ${SP.mindstTrumf}, you are dummy and add support points to your HCP: void 5, singleton 3 and doubleton 1 in the side suits. Otherwise the answer is your HCP. Within 20 s gives 10 XP.`,
+        add: `Support points may be added only once the fit is confirmed, and only by dummy with at least ${SP.mindstTrumf} trumps. Without a fit only HCP count, and in notrump the notrump model applies: HCP + ¼ per ten and stoppers instead of length.`,
+        decision: `The pair's points are both hands' HCP plus dummy's support points. Below ${NL.game} is partscore, from ${NL.game} game, from ${NL.slam} small slam (at most one key card missing: the four aces and the trump king) and from ${NL.grand} grand slam (all five key cards). Just below a limit (${NL.game - 1} and ${NL.slam - 1}) both neighbouring choices are right.`,
+        partner: `Game needs ${NL.game} points, so partner needs ${NL.game} minus your points. Your points are your HCP, plus support points when you are dummy with at least ${SP.mindstTrumf} trumps.`,
+      },
+      count: `The count with HCP and support points: HCP for you and partner, the number of trumps and support points. Dummy is the hand with fewer trumps (with equal numbers the one giving more support points); it counts support points in the side suits when it has at least ${SP.mindstTrumf} trumps. The long hand counts only HCP. The pair's points are the sum.`,
+      facit: `The answer is worked out with HCP and support points: HCP, dummy's support points and the pair's points against the limits ${NL.game} – ${NL.slam} – ${NL.grand}. The chance is double dummy from Frank's simulations and is shown as a natural frequency, e.g. 3 times in 5.`,
+      deck: {
+        anker: `The anchors of the level decision with HCP and support points: game at ${NL.game} points, small slam at ${NL.slam} and grand slam at ${NL.grand}.`,
+        korthed: `Support points: void 5, singleton 3 and doubleton 1. Only dummy counts them, only with at least ${SP.mindstTrumf} trumps and only in the side suits.`,
+        regel: `Dummy is the hand with fewer trumps. Only dummy counts support points, and only with at least ${SP.mindstTrumf} trumps; the long hand counts only HCP.`,
+        moenster: 'Shortness points per pattern are the sum over the suits: 5 for a void, 3 for a singleton and 1 for a doubleton.',
+        makker: `Game needs ${NL.game} points, so partner needs ${NL.game} minus your points.`,
+      },
+    },
+  },
+
   help: {
     screen:
       "Hand evaluation trains valuing your hand with Frank's P-model: honour points (A 5, K 3, Q 1½, J ½, 10 ¼), and once the fit is found also trump length and shortness. The pair's P decides the level. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.",
@@ -462,7 +775,13 @@ const EN: Texts = {
     start:
       'A session takes about 5 minutes: warm-up (45 s), lightning round (45 s), level tasks (150 s) and status. The timer is soft, so the task you are working on is always finished. The day counts in your streak when the status is shown.',
     techniques: 'The key numbers and rules of the P-model. The anchors, the shortcut, shortness, the expected tricks and shortness points per pattern are practised in the warm-up.',
-    settings: 'Your level and the separate export and import of your Hand evaluation data.',
+    settings: 'The model, your level and the separate export and import of your Hand evaluation data.',
+    model:
+      "The model the tasks are counted with. HCP and support points is the default: HCP for both hands and support points for dummy. Frank's P model counts honour points, trump length and shortness in both hands and gives more right game decisions. Level, XP, streak and accuracy are shared by the two models.",
+    whichModel:
+      "The two models side by side: how points are counted, the limits and the figures from Frank's simulations. The buttons choose the model in the tasks; the same choice is under Settings.",
+    modelNumbers:
+      'Right game decisions are the deals where the model bids 4M and 4M makes, or does not bid it and 4M fails. For small slam the first row is the share of the bid slams that make, and the second row the share of the making slams that the model finds.',
     data: 'Hand evaluation has its own data. A copy can be exported as a file; an import first shows a summary and then replaces the data here. The data of the other tracks is not touched.',
     level:
       "Level 1: honour points and what partner needs. 2: distribution points, and when they may be added. 3: the level decision and wasted values. 4: suit or notrump and compare methods. 5: form of scoring and mixed tasks.",
