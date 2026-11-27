@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { SUIT_SYMBOLS } from '../../domain/cards';
 import { formatDecimal, formatInt } from '../../engine/format';
 import { Info } from '../../ui/Info';
@@ -49,6 +50,12 @@ function tableRows(): { key: keyof typeof TEXT.modelScreen.rows; cells: Record<M
     { key: 'grand', cells: both(c.grand, (x) => s.ofTotal(x.k, x.n, pct(x))) },
   ];
 }
+
+/**
+ * Tabellens celler må kun brydes foran "ved", "at" og parentesen, så et tal ikke skilles fra % eller ≥ i de smalle
+ * kolonner. Teksten er uændret: delene står hver for sig med mellemrummet imellem.
+ */
+const CELL_BREAK = / (?=\(|ved |at )/;
 
 interface HvilkenModelProps {
   saved: HeSaved;
@@ -125,7 +132,14 @@ export function HvilkenModel({ saved, update, from, onBack }: HvilkenModelProps)
               <tr key={row.key}>
                 <th scope="row">{s.rows[row.key]}</th>
                 {MODEL_CHOICES.map((m) => (
-                  <td key={m}>{row.cells[m]}</td>
+                  <td key={m}>
+                    {row.cells[m].split(CELL_BREAK).map((part, i) => (
+                      <Fragment key={part}>
+                        {i > 0 && ' '}
+                        <span className="he-nowrap">{part}</span>
+                      </Fragment>
+                    ))}
+                  </td>
                 ))}
               </tr>
             ))}

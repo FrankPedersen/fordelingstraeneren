@@ -78,11 +78,10 @@ export default function HaandevalueringScreen({ onBack, start = false }: { onBac
 
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
-  const wide = modelOpen || view === 'settings' ? ' wide-screen settings-grid' : view === 'session' ? ' wide-screen' : '';
   return (
     <>
       {frame && <TopBar />}
-      <main className={`screen he-screen${wide}`}>
+      <main className={`screen he-screen${modelOpen || view === 'settings' ? ' wide-screen settings-grid' : view === 'session' ? ' wide-screen' : ''}`}>
         <header className="screen-head">
           <button type="button" className="round" aria-label={TEXT.back} onClick={onBack}>
             ←

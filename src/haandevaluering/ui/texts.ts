@@ -258,7 +258,8 @@ const DA = {
     example: (suit: string) => `De samme to hænder med fit i ${suit}, regnet med hver model:`,
     numbersTitle: 'Tallene fra Franks simuleringer',
     rows: {
-      game: 'Rigtige udgangsbeslutninger (4M)',
+      // Blød bindestreg: uden den er tabellen bredere end kortet ved 320 px.
+      game: 'Rigtige udgangs­beslutninger (4M)',
       slamPrecision: 'Lilleslem: holder, når modellen melder den',
       slamCoverage: 'Lilleslem: andel af de slemmer, der holder, som modellen finder',
       grand: 'Storeslem over grænsen',

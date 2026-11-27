@@ -189,6 +189,15 @@
   cursor: pointer;
 }
 
+/* Appens fælles felter er 100 % brede; radioknappen har sin egen størrelse, så navnet får resten af pladsen. */
+.he-model input {
+  flex: none;
+  width: var(--space-20);
+  height: var(--space-20);
+  margin: 0;
+  accent-color: var(--accent);
+}
+
 /* Valgt som andre valgte elementer: flade i accent-soft og en kant på 2 px i accent-line (1px kant + 1px skygge). */
 .he-model:has(input:checked) {
   border-color: var(--accent-line);
@@ -202,11 +211,15 @@
 }
 
 .he-model-table td {
-  padding-left: var(--space-8);
+  padding-left: var(--space-4);
 }
 
 .he-model-table th[scope='row'] {
   font-weight: 400;
+}
+
+.he-nowrap {
+  white-space: nowrap;
 }
 
 /* Husketeknikkerne */
