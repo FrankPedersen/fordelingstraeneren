@@ -1,6 +1,6 @@
 # SPEC – Spilplan v1: tæl stik, tæl tabere, find kilden
 
-2. december 2026 · rådgiveren · version 2 (Franks svar og den kritiske rådgivers præciseringer er indarbejdet, se Afklaret)
+2. december 2026 · rådgiveren · version 3 (svarene på session 1a's tre spørgsmål er indarbejdet, se Afklaret)
 
 Opgave H i `PLAN-aabne-opgaver.md` (bølge 4, Fordelingstræneren). Et nyt spor **Spilplan** i gruppen Spilføring, ved siden af Farvebehandling. Sporet træner andet skridt i Franks bog *Planen der vinder* (kapitel 2, Regnskabet):
 
@@ -31,8 +31,8 @@ Facit regnes i koden; intet tal tastes ind. Definitionerne:
 | Spil | Kontrakt | Regnskab | Kilder |
 | --- | --- | --- | --- |
 | 1 (♠E D 5 ♥8 7 4 ♦K 9 8 ♣E D 6 5 / ♠K 4 3 ♥E 5 2 ♦E D 7 6 ♣10 8 2) | 3NT af Syd | 8 sikre stik: ♠3 ♥1 ♦3 ♣1 | ♦ etablering (3-3), ♣ kipning |
-| 2 (♠D 8 3 ♥K 8 5 4 ♦K D 7 3 ♣6 4 / ♠E K B 9 5 ♥7 3 ♦E 6 4 ♣E 8 2) | 4♠ af Syd | 4 tabere: ♠0 ♥2 ♦0 ♣2; råd til 3 | ♣ trumfning på bordet (sikker), ♥ spil mod kongen (50 %) |
-| 5 (♠K 7 3 ♥6 5 4 2 ♦K 9 2 ♣E B 3 / ♠E 6 4 ♥E K 7 ♦E D 8 3 ♣D 10 5) | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♦ etablering (ca. 36 %), ♣ kipning (ca. 50 %) |
+| 2 (♠D 8 3 ♥K 8 5 4 ♦K D 7 3 ♣6 4 / ♠E K B 9 5 ♥7 3 ♦E 6 4 ♣E 8 2) | 4♠ af Syd | 4 tabere: ♠0 ♥2 ♦0 ♣2; råd til 3 | ♣ trumfning på bordet (sikker), ♥ spil mod kongen (50 %), ♦ afkast på bordets fjerde ruder ved 3-3 (ca. 36 %) |
+| 5 (♠K 7 3 ♥6 5 4 2 ♦K 9 2 ♣E B 3 / ♠E 6 4 ♥E K 7 ♦E D 8 3 ♣D 10 5) | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ kipning (ca. 50 %), ♦ etablering (ca. 36 %), ♥ etablering (ca. 36 %) |
 
 Bordet (Nord) står først. Chancerne i testen er løserens eksakte tal; "ca." er bogens.
 
@@ -108,8 +108,8 @@ Gren `spilplan-model`, tag `v54-foer-spilplan-model`.
 ## Accepttest for trin 2 (skrives først og skal være røde)
 
 1. Bogens spil 1, 2 og 5 giver tallene og kilderne i tabellen ovenfor.
-2. Faste farver: E K D x x / x x x = 3 sikre; E D 5 / K 4 3 = 3; E K x x x x x / x x x x = 7; 7 3 / K 8 5 4 = 2 tabere; E 8 2 / 6 4 = 2 tabere; E K B 9 5 / D 8 3 = 0 tabere; E K x x x / x x x = 1 taber; K D x / x x = 1 taber; E D x / x x = 2 tabere. Kilder: E K D x x / x x i 3NT har +1 og +2 med løserens chancer; en 4M-hånd med Nord som trumfhånd har trumfningen i Syd; to sidefarver med plads til i alt tre trumfninger og to trumf i den korte trumfhånd giver højst to.
-3. Modellen og den uafhængige gennemregning giver samme sikre stik og tabere for alle farver i datasættet.
+2. Faste farver: E K D x x / x x x = 3 sikre; E D 5 / K 4 3 = 3; E K x x x x x / x x x x = 7; 7 3 / K 8 5 4 = 2 tabere; E 8 2 / 6 4 = 2 tabere; E K B 9 5 / D 8 3 = 0 tabere; E K x x x / x x x = 1 taber; K D x / x x = 2 tabere (esset kan tage en honnør, og det tredje kort taber til knægten); E D x / x x = 2 tabere. Kilder: E K D x x / x x i 3NT har +1 og +2 med løserens chancer; en 4M-hånd med Nord som trumfhånd har trumfningen i Syd; to sidefarver med plads til i alt tre trumfninger og to trumf i den korte trumfhånd giver højst to.
+3. Modellen og den uafhængige gennemregning giver samme sikre stik og tabere for alle farver i datasættet, og `spilplan-facit.ts` finder samme G med Farvebehandlings spiltræ for de farver, det regner (kørslen stopper ved en uenighed).
 4. Python og TS er enige om sikre stik og tabere for alle opgaver.
 5. Hver kildes chancer er løserens; typen (etablering eller kipning) følger reglen med Vest og Øst byttet om; ingen kilde under 20 % for +1; kilderne står sorteret efter chancen.
 6. **Realitetstjek (rapport, ikke krav):** i hvor stor en del af de 50 fordelinger pr. 3NT-opgave dobbeltdummy giver mindst de sikre stik; afvigelserne listes i "Tekster og tal til gennemgang" med årsag (fx blokering eller kast).
@@ -223,3 +223,27 @@ Tagget `v53-foer-spilplan-data` står på `main` (`c42cda3`), og grenen `spilpla
 **Tokenforbrug** (session 1a, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 154, skrevet til cachen 296 750, læst fra cachen 17 399 443, output 168 639.
 
 **Næste:** Frank kører generatoren (`tools/spilplan/README.md`); session 1b kører `kontrol.py` og hele `npm test` og skriver under Afklaret. Der er ikke flettet eller pushet.
+
+### Rådgiverens svar på session 1a (2. december 2026)
+
+Numrene følger Claude Codes spørgsmål. Frank afgør; rådgiveren anbefaler.
+
+1. **K D x / x x:** Claude Code har ret, og definitionen står. Esset tager den ene honnør, og det tredje kort taber til modpartens knægt, så der er 2 tabere; en trumfning af tredje runde i den korte trumfhånd er en kilde, ikke en dækning. Fejlen lå i specens eksempel, og accepttest 2 i trin 2 er rettet til 2.
+2. **Bogens kilder:** definitionen står, og tabellen er rettet. Spil 2 får ♦ (bordets fjerde ruder til afkast ved 3-3), og spil 5 får ♥ (det fjerde hjerter ved 3-3). Begge er rigtige kilder; bogen nævner dem ikke, fordi kapitlet viser én pointe pr. spil. Tabellen står i facits rækkefølge: de sikre først, så efter chancen.
+3. **Margen til opgave 3:** 150 som anbefalet. Finder trin 2 færre end 150 med en kilde på mindst 20 %, rapporterer trin 2 tallet, og der laves en supplerende kørsel; datasættet laves ikke om.
+4. **Afvigelsen (eget spil til G i stedet for `solve`):** rådgiveren anbefaler at godtage den, fordi løserens CFR er for langsom i `npm test`, og de to uafhængige metoder er enige om 4001 farver. Trin 2 skal stadig regne kildernes chancer med Farvebehandlings løser i `scripts/spilplan-facit.ts`. Session 2a måler tiden pr. farve og foreslår, hvordan chancerne regnes i rimelig tid (fx spiltræet `buildGame` i stedet for CFR, eller dubletter og x-kort slået sammen). Samme script kontrollerer G mod spiltræet for de farver, det regner, og stopper ved en uenighed.
+
+### Session 1b (2. december 2026, Claude Code)
+
+**Kontrollen:** `kontrol.py` gav **0 afvigelser** (33 opgaver: hver tyvende i begge kontrakttyper, 15 + 15, og bogens spil 1, 2 og 5; ca. 6 minutter). Hele `npm test` er grøn: 185 testfiler, 1472 tests bestået og 2 sprunget over (ca. 10 minutter).
+
+**Datasættet:** 300 opgaver i 3NT og 300 i 4M, hertil bogens tre spil.
+
+- **Opgave 3-hænder:** 150 i 3NT og 150 i 4M, i alt **300** (bogens spil ikke talt med; generatoren mærker også alle tre som opgave 3). Tallet bygger på generatorens filter; trin 2 regner kilderne med løseren.
+- **4M-opgaver med Nord som trumfhånd:** **118 af 300** (39 %; kravet er mindst en fjerdedel). 57 af dem er opgave 3-hænder.
+
+**Afvigelser:** `tools/spilplan/generer.py` havde en ucommittet rettelse fra kørslen, som er committet med: `skriv` prøver igen i op til 10 s, hvis Windows nægter at erstatte filen (`PermissionError`). `npm test` blev startet i forgrunden, men tog over værktøjets grænse på 10 minutter og kørte færdig i baggrunden.
+
+**Tokenforbrug** (session 1b, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 18, skrevet til cachen 85 156, læst fra cachen 666 662, output 2 953.
+
+**Næste:** Franks godkendelse; derefter fletning (Afslutning). Der er ikke flettet eller pushet.

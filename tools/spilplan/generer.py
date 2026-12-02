@@ -100,7 +100,15 @@ def skriv(sti: Path, data: dict) -> None:
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-    tmp.replace(sti)
+    # Windows: et andet program (fx VS Code eller antivirus) kan holde filen et øjeblik.
+    for forsoeg in range(20):
+        try:
+            tmp.replace(sti)
+            return
+        except PermissionError:
+            if forsoeg == 19:
+                raise
+            time.sleep(0.5)
 
 
 def hoved(type_: str, seed: int, antal_fordelinger: int) -> dict:
