@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { valoerer } from '../data/hjaelp';
 import type { FarverFil } from './farver';
-import { alleOpgaver, basisRaa, farveFra, laesFarver, typeEfterReglen } from './hjaelp';
+import { alleOpgaver, basisRaa, farveFra, laesFarver, noegle, PROEVE_FARVER, typeEfterReglen } from './hjaelp';
 import { KILDE_GRAENSE, kilder, type Kilde } from './kilder';
 import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
 
@@ -15,9 +15,18 @@ import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
  * - kilderne står sorteret: de sikre først, så efter chancen for +1 (ved lige chance ♠ ♥ ♦ ♣).
  * Testen skriver også, hvor mange opgaver med underskud 1 der har en kilde (specen, Afklaret 3: færre end 150 pr.
  * kontrakttype rapporteres, og der laves en supplerende kørsel).
+ *
+ * Mod en prøvekørsel (SPILPLAN_FARVER) tjekkes kun de opgaver, hvis fire farver står i prøven.
  */
 
-const ALLE = alleOpgaver();
+const ALLE = (() => {
+  const alle = alleOpgaver();
+  if (!PROEVE_FARVER) return alle;
+  const fil = laesFarver();
+  const i = alle.filter((o) => [0, 1, 2, 3].every((f) => fil.farver[noegle(valoerer(o.nord, f), valoerer(o.syd, f))]));
+  console.log(`Prøvekørsel (${PROEVE_FARVER}): ${i.length} af ${alle.length} opgaver har alle fire farver i prøven.`);
+  return i;
+})();
 const TUNG = { timeout: 120_000 };
 const FARVE = '♠♥♦♣';
 

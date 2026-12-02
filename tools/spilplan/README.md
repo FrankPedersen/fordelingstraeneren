@@ -22,6 +22,33 @@ Den slutter med `0 afvigelser`, og så skal accepttestene være grønne: `npx vi
 
 En prøvekørsel i en anden mappe: `generer.py --alle --antal 2 --ud C:\temp\spilplan-proeve` og `kontrol.py --raa C:\temp\spilplan-proeve\raa`. Testene kan køres mod den med `$env:SPILPLAN_PROEVE = "C:/temp/spilplan-proeve"; $env:SPILPLAN_ANTAL = "2"`; kravet om Nord som trumfhånd i en fjerdedel af 4M-opgaverne kan ikke opfyldes med 2 opgaver.
 
+## Kildernes chancer (trin 2): spilplan-facit.ts
+
+`scripts/spilplan-facit.ts` regner hver farvekombination i datasættet (2403, bogens spil med) én gang med Farvebehandlings spiltræ og løser og skriver `src/spilplan/content/farver.json` (SPEC-spilplan.md, trin 2). Filen rettes aldrig i hånden. Scriptet er Node (TypeScript direkte, som `scripts/solve.ts`), ikke Python.
+
+**Kørslen** tager ca. 8 timer (5–10) med 8 processer, så den køres bedst om natten: løseren mangler højst 1377 mål med 863 mio. items (grænserne, 2. december 2026), og en proces regner ca. 250–300 µs pr. item, når alle 8 regner. Maskinen (i7-1355U, 32 GB) har 2 ydelseskerner og 8 effektivitetskerner; under fuld belastning regner hver proces ca. 2,8 gange langsommere end alene, så flere processer giver næsten ikke mere fart, men mere hukommelse. Hver proces får sit eget vindue:
+
+```powershell
+cd C:\Users\frank\Kontraktbridge\Fordelingstræneren
+0..7 | ForEach-Object { Start-Process powershell -ArgumentList '-NoExit', '-Command', "cd C:\Users\frank\Kontraktbridge\Fordelingstræneren; node scripts/spilplan-facit.ts --shard $_/8" }
+```
+
+Hvert vindue regner først grænserne: G kontrolleret mod spiltræet og dobbeltdummy for hvert mål (ca. 20 minutter; målt 2. december 2026 med 8 processer: 18 minutter uden uenigheder). Så skriver det, hvor mange mål løseren højst mangler, og regner dem med de tungeste farver først. Hver linje viser målet, løserens chance, tiden, den forventede tid tilbage og hukommelsen (nu og højst). Den forventede tid er "højst": den falder, når et +1 viser sig ikke at være en kilde, så +2 ikke skal regnes. En proces bruger højst ca. 3 GB (det største træ, 7,6 mio. items, tager 2,5 GB at bygge), så 8 processer bruger højst ca. 24 GB.
+
+Kørslen kan afbrydes med Ctrl+C (eller ved at lukke vinduet) og startes igen med samme kommando. Mellemlageret (`%TEMP%\fordelingstraeneren-spilplan-facit`, én fil pr. farvekombination, eller mappen i `$env:FB_SPILPLAN_CACHE`) skrives efter hvert mål, så højst det mål, der var i gang, regnes igen. Antallet af processer kan ændres mellem to kørsler.
+
+Når alle vinduer har skrevet "færdig", samles filen:
+
+```powershell
+node scripts/spilplan-facit.ts --saml
+```
+
+Den skriver antallet af mål efter art (umulig, G, dobbeltdummy og løseren). Mangler noget i mellemlageret, stopper den med en liste og skriver ikke filen. Bagefter kører session 2c testene (`npx vitest run src/spilplan` og hele `npm test`).
+
+Stopper en proces med "G = … er uenig med spiltræet", er modellens G og Farvebehandlings spiltræ uenige (accepttest 3), og kørslen fortsættes først, når årsagen er fundet.
+
+**Flere valg** (øverst i scriptet): `--kun-graenser` regner kun grænserne og skriver, hvor meget løseren mangler; `--uden-dobbeltdummy` lader løseren regne alle mål over G; `--kun NØGLE,…` og `--farve NØGLE:B` vælger farvekombinationer; `--ud MAPPE` skriver farver.json i en anden mappe (en prøvekørsel). Testene kan køres mod en prøve med `$env:SPILPLAN_FARVER = "<mappe>/farver.json"`; så tjekker accepttest 5 kun de opgaver, hvis fire farver står i prøven. Vitest køres fra PowerShell (fra Git Bash fejler den her med "Cannot read properties of undefined (reading 'config')").
+
 ## Hvad generatoren gør
 
 - **Opgaverne:** `mulberry32` med kontrakttypens seed i `opsaetning.json` giver en række seeds, og `deal(seed)` giver de fire hænder. Nords og Syds hænder skal opfylde kravene i `regnskab.py` (3NT: ingen 8-korts majorfit, 24–28 hp, ingen singleton eller renonce, 6–9 sikre stik; 4M: 8+ korts fit i ♥ eller ♠, 22–28 hp, trumfhånden har 3–6 tabere). En hånd med underskud 1 og mindst én kilde (opgave 3) tages altid, en anden kun, mens der er færre end 150 af dem. Så har hver kontrakttype 300 opgaver, og 150 kan bruges til opgave 3.
@@ -39,4 +66,4 @@ En prøvekørsel i en anden mappe: `generer.py --alle --antal 2 --ud C:\temp\spi
 - `kontrol.py`: dobbeltdummy for hver tyvende opgave og bogens spil igen med DDS-tabellen (`calc_dd_table`); skriver `raa/kontrol.json`.
 - Fra `tools/udspil/` bruges `rng.py`, `dealer.py` og `dds.py` (porte af appens `rng.ts` og `deal`); de ændres ikke.
 
-Accepttestene står i `src/spilplan/data/`; `hjaelp.ts` kontrollerer kravene med egen TS-kode.
+Accepttestene står i `src/spilplan/data/` (trin 1) og `src/spilplan/model/` (trin 2); `data/hjaelp.ts` kontrollerer kravene med egen TS-kode.

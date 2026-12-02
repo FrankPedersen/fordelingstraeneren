@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import type { Card } from '../../domain/cards';
+import { binomial } from '../../domain/combinatorics';
 import { solve } from '../../farvebehandling/solver/solve';
 import { ROOT } from '../../sprog/danskTekst';
 import { appSti, fraPbn, laes, raaSti, TYPER, valoerer, type AppData, type Raa, type RaaFarve, type RaaSans, type Type } from '../data/hjaelp';
@@ -12,9 +13,13 @@ import type { OpgaveRef } from './opgaver';
  * Fælles kode til accepttestene for Spilplan, trin 2 (SPEC-spilplan.md). Kun til testene. Testene læser
  * src/spilplan/content/farver.json, som `node scripts/spilplan-facit.ts` skriver, og slår selv op i den med deres egen
  * nøgle; de regner kun de farver igen med løseren, som session 2a målte til få sekunder (DIREKTE), og en lille stikprøve.
+ *
+ * En prøvekørsel af scriptet (`--ud <mappe>`) kan testes med SPILPLAN_FARVER=<mappe>/farver.json; så tjekker accepttest 5
+ * kun de opgaver, hvis fire farver står i prøven.
  */
 
-export const FARVER_STI = `${ROOT}src/spilplan/content/farver.json`;
+export const PROEVE_FARVER = process.env.SPILPLAN_FARVER;
+export const FARVER_STI = PROEVE_FARVER ?? `${ROOT}src/spilplan/content/farver.json`;
 
 /** farver.json, eller en læsbar fejl, når scriptet ikke har kørt. */
 export function laesFarver(sti = FARVER_STI): FarverFil {
@@ -49,16 +54,27 @@ export function sidninger(dele: readonly number[]): number[][] {
 }
 
 /**
- * Typen efter specens regel (definition 4): etablering, når sidningerne, linjen vinder i, er de samme med Vest og Øst
- * byttet om; ellers kipning. `vinder` er "1"/"0" pr. sidning; uden `vinder` (målet er højst G) vinder linjen i alle.
+ * Typen efter specens regel (definition 4, Franks svar på session 2a, punkt 1): etablering, når mindst halvdelen af
+ * løserens chance kommer fra sidninger, linjen vinder i, også med Vest og Øst byttet om; ellers kipning. Chancen er
+ * sidningernes vægt a priori, C(26 − m, 13 − k) · ∏ C(del, w). `vinder` er "1"/"0" pr. sidning; uden `vinder` (målet er
+ * højst G) vinder linjen i alle sidninger.
  */
 export function typeEfterReglen(dele: readonly number[], vinder: string | undefined): 'etablering' | 'kipning' {
   const alle = sidninger(dele);
   if (vinder === undefined) return 'etablering';
   if (vinder.length !== alle.length) throw new Error(`vinder har ${vinder.length} sidninger, delene giver ${alle.length}`);
+  const m = dele.reduce((a, b) => a + b, 0);
+  const vaegt = (s: number[]) => s.reduce((p, w, d) => p * binomial(dele[d], w), binomial(26 - m, 13 - s.reduce((a, b) => a + b, 0)));
   const vinderSaet = new Set(alle.filter((_, i) => vinder[i] === '1').map((s) => s.join(',')));
   const byttet = (s: number[]) => s.map((w, p) => dele[p] - w).join(',');
-  return alle.every((s, i) => (vinder[i] === '1') === vinderSaet.has(byttet(s))) ? 'etablering' : 'kipning';
+  let chance = 0n;
+  let begge = 0n;
+  alle.forEach((s, i) => {
+    if (vinder[i] !== '1') return;
+    chance += vaegt(s);
+    if (vinderSaet.has(byttet(s))) begge += vaegt(s);
+  });
+  return 2n * begge >= chance ? 'etablering' : 'kipning';
 }
 
 // ---------------------------------------------------------------- løseren direkte

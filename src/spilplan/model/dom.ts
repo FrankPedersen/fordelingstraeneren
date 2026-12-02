@@ -1,5 +1,4 @@
-import type { Tekst } from './forklaring';
-import { ikkeBygget } from './ikkeBygget';
+import { kildeDom, talDom, type Tekst } from './forklaring';
 import type { SpilplanOpgave } from './opgaver';
 
 /**
@@ -18,6 +17,16 @@ export interface Bedoemmelse {
 }
 
 export function bedoem(opgave: SpilplanOpgave, svar: Svar): Bedoemmelse {
-  void opgave, svar;
-  return ikkeBygget('bedoem');
+  if (opgave.nr === 3) {
+    if (!('farver' in svar)) throw new Error('Opgaven Find kilden svares med farver.');
+    const kilderne = opgave.svar as number[];
+    const valgt = [...new Set(svar.farver)].sort((a, b) => a - b);
+    const forkert = valgt.some((f) => !kilderne.includes(f));
+    const dom: Dom = forkert || valgt.length === 0 ? 'forkert' : valgt.length === kilderne.length ? 'rigtigt' : 'halvt';
+    return { dom, tekst: kildeDom(dom, kilderne, valgt) };
+  }
+  if (!('tal' in svar)) throw new Error('Opgaven svares med et tal.');
+  const rigtigt = svar.tal === opgave.svar;
+  const hvad = opgave.nr === 1 || opgave.spoergsmaal === 'sikre' ? 'sikre' : 'tabere';
+  return { dom: rigtigt ? 'rigtigt' : 'forkert', tekst: talDom(rigtigt, opgave.svar as number, svar.tal, hvad, opgave.farve) };
 }

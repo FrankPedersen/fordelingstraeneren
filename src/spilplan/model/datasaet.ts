@@ -1,6 +1,5 @@
 import type { Card } from '../../domain/cards';
 import type { FarverFil } from './farver';
-import { ikkeBygget } from './ikkeBygget';
 import type { Kontrakt, Kontrakttype } from './regnskab';
 
 /**
@@ -46,13 +45,24 @@ export interface Haender {
   vest: Card[];
 }
 
+const VALOERER = '23456789TJQKA';
+
 /** De fire hænder fra PBN-linjen, hver sorteret stigende. */
 export function haender(pbn: string): Haender {
-  void pbn;
-  return ikkeBygget('haender');
+  const dele = pbn.startsWith('N:') ? pbn.slice(2).split(' ') : [];
+  if (dele.length !== 4) throw new Error(`PBN-linjen skal starte med N: og have fire hænder: ${pbn}`);
+  const [nord, oest, syd, vest] = dele.map((d) => {
+    const farver = d.split('.');
+    if (farver.length !== 4) throw new Error(`PBN-hånden skal have fire farver: ${d}`);
+    return farver.flatMap((f, s) => [...f].map((r) => s * 13 + VALOERER.indexOf(r))).sort((a, b) => a - b);
+  });
+  return { nord, oest, syd, vest };
 }
 
-/** Henter de tre filer (dovent). */
-export function hentDatasaet(): Promise<Datasaet> {
-  return ikkeBygget('hentDatasaet');
+/** Henter de tre filer (dovent). farver.json findes først, når spilplan-facit.ts har kørt. */
+export async function hentDatasaet(): Promise<Datasaet> {
+  const farver = import.meta.glob<FarverFil>('../content/farver.json', { import: 'default' })['../content/farver.json'];
+  if (!farver) throw new Error('farver.json mangler (SPEC-spilplan.md, trin 2: node scripts/spilplan-facit.ts).');
+  const [sans, farve, f] = await Promise.all([import('../content/3NT.json'), import('../content/4M.json'), farver()]);
+  return { '3NT': sans.default as unknown as DataFil, '4M': farve.default as unknown as DataFil, farver: f };
 }

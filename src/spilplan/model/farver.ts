@@ -1,5 +1,4 @@
 import type { Valoerer } from './farve';
-import { ikkeBygget } from './ikkeBygget';
 
 /**
  * `src/spilplan/content/farver.json`: kildernes chancer pr. farvekombination (SPEC-spilplan.md, trin 2). Filen skrives af
@@ -72,14 +71,17 @@ export interface FarverFil {
   farver: Record<string, FarveFacit>;
 }
 
+const NAVN = '..23456789TJQKA';
+
 /** Nøglen til en farvekombination i farver.json. */
 export function farveNoegle(nord: Valoerer, syd: Valoerer): string {
-  void nord, syd;
-  return ikkeBygget('farveNoegle');
+  const tekst = (v: Valoerer) => (v.length ? [...v].sort((a, b) => b - a).map((r) => NAVN[r]).join('') : '-');
+  return `${tekst(nord)}/${tekst(syd)}`;
 }
 
 /** Farvekombinationen i farver.json; en fejl, hvis den mangler. */
 export function slaaOp(fil: FarverFil, nord: Valoerer, syd: Valoerer): FarveFacit {
-  void fil, nord, syd;
-  return ikkeBygget('slaaOp');
+  const f = fil.farver[farveNoegle(nord, syd)];
+  if (!f) throw new Error(`Farven ${farveNoegle(nord, syd)} står ikke i farver.json.`);
+  return f;
 }

@@ -8,29 +8,31 @@ import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
 
 /*
  * Accepttest 1 i SPEC-spilplan.md, trin 2: bogens spil 1, 2 og 5 (Planen der vinder, kapitel 1, 2 og 5) giver tallene og
- * kilderne i specens tabel (version 3, med ♦ i spil 2 og ♥ i spil 5). Bordet (Nord) står først.
+ * kilderne i specens tabel (med Franks svar på session 2a). Bordet (Nord) står først.
  *
  * | Spil | Kontrakt | Regnskab | Kilder |
  * | 1 | 3NT af Syd | 8 sikre stik: ♠3 ♥1 ♦3 ♣1 | ♦ etablering (3-3), ♣ kipning |
  * | 2 | 4♠ af Syd | 4 tabere: ♠0 ♥2 ♦0 ♣2; råd til 3 | ♣ trumfning på bordet (sikker), ♥ spil mod kongen (50 %),
  *   ♦ afkast på bordets fjerde ruder ved 3-3 (ca. 36 %) |
- * | 5 | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ kipning (ca. 50 %), ♦ etablering (ca. 36 %), ♥ etablering (ca. 36 %) |
+ * | 5 | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ sikker, når kongen drives ud (etablering); +2 ved kipning (50 %),
+ *   ♦ etablering (ca. 36 %), ♥ etablering (ca. 36 %) |
  *
  * Chancerne er løserens eksakte tal (tæller og nævner), aldrig tastet ind: farverne, som session 2a målte til få
  * sekunder (DIREKTE i hjaelp.ts), regnes her med Farvebehandlings `solve`; resten tages fra farver.json, som
- * spilplan-facit.ts skriver og selv kontrollerer. Tabellens rækkefølge er facits (de sikre først, så efter chancen) i
- * spil 2 og 5; i spil 1 kendes ♣'s chance først fra farver.json (over 60 s i session 2a), så kun kilderne tjekkes.
+ * spilplan-facit.ts skriver og selv kontrollerer. Tabellen viser kilderne, ikke rækkefølgen (Franks svar 3): facit
+ * sorterer efter specens regel (de sikre først, så efter chancen), og i spil 2 og 5 er det tabellens rækkefølge; i spil 1
+ * kendes ♣'s chance først fra farver.json, så kun kilderne tjekkes.
  *
- * Kendte uenigheder mellem tabellen og specens definitioner (session 2a, Afklaret, spørgsmål til Frank og rådgiveren):
- * ♦ i spil 1 og 5 er kipning efter typereglen (løserens linje til 4 stik vinder også i nogle 4-2-sidninger i én
- * retning), og ♣ E B 3 / D 10 5 i spil 5 giver +1 sikkert (G = 2: kongen drives ud) og +2 med 50 % (kipning). Testen
- * følger tabellen, indtil det er afgjort.
+ * Typen følger reglen fra Franks svar 1 (etablering, når mindst halvdelen af chancen kommer fra sidninger, linjen vinder
+ * i begge veje). ♣ E B 3 / D 10 5 i spil 5 giver +1 sikkert (G = 2) og +2 ved kipning (Franks svar 2).
  */
 
 interface ForventetKilde {
   farve: number;
   type: KildeType;
   sikker?: boolean;
+  /** Typen af +2 efter reglen (kun ♣ i spil 5). */
+  plus2?: 'etablering' | 'kipning';
 }
 
 const BOG: { bog: number; type: '3NT' | '4M'; kontrakt: Kontrakt; regnskab: number[]; kilder: ForventetKilde[]; orden: boolean }[] = [
@@ -48,7 +50,7 @@ const BOG: { bog: number; type: '3NT' | '4M'; kontrakt: Kontrakt; regnskab: numb
     type: '3NT',
     kontrakt: '3NT',
     regnskab: [2, 2, 3, 1],
-    kilder: [{ farve: 3, type: 'kipning' }, { farve: 2, type: 'etablering' }, { farve: 1, type: 'etablering' }],
+    kilder: [{ farve: 3, type: 'etablering', sikker: true, plus2: 'kipning' }, { farve: 2, type: 'etablering' }, { farve: 1, type: 'etablering' }],
     orden: true,
   },
 ];
@@ -98,7 +100,7 @@ describe.each(BOG.map((b) => [b.bog, b] as const))('Bogens spil %i (accepttest 1
     const fil = laesFarver();
     const k: Kilde[] = kilder(r, h.N, h.S, (n, s) => farveFra(fil, n, s));
     const fundet = k.map((x) => ({ farve: x.farve, type: x.type, ...(x.sikker ? { sikker: true } : {}) }));
-    const forventet = b.kilder.map((x) => ({ ...x }));
+    const forventet = b.kilder.map(({ plus2: _, ...x }) => x);
     if (b.orden) expect(fundet).toEqual(forventet);
     else expect([...fundet].sort((p, q) => p.farve - q.farve)).toEqual([...forventet].sort((p, q) => p.farve - q.farve));
 
@@ -121,6 +123,13 @@ describe.each(BOG.map((b) => [b.bog, b] as const))('Bogens spil %i (accepttest 1
       const plus1 = loeserensTal(nord, syd, r.basis[kilde.farve] + 1);
       const dele = farveFra(fil, nord, syd).dele;
       expect(typeEfterReglen(dele, plus1 === 'G' || plus1 === 0 ? undefined : plus1.vinder), `typen af ${'♠♥♦♣'[kilde.farve]}`).toBe(kilde.type);
+      const plus2 = b.kilder.find((x) => x.farve === kilde.farve)?.plus2;
+      if (plus2) {
+        const tal = loeserensTal(nord, syd, r.basis[kilde.farve] + 2);
+        expect(tal === 'G' || tal === 0, `${'♠♥♦♣'[kilde.farve]} +2 er løserens`).toBe(false);
+        expect(typeEfterReglen(dele, (tal as LoeserTal).vinder), `typen af +2 i ${'♠♥♦♣'[kilde.farve]}`).toBe(plus2);
+        expect(kilde.chancer.map((c) => c.ekstra)).toEqual([1, 2]);
+      }
     }
   });
 
