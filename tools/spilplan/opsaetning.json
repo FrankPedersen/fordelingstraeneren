@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kilde": "SPEC-spilplan.md, trin 1 (Generatoren); bogens spil fra Planen der vinder, kapitel 1, 2 og 5",
+  "opgaver": 300,
+  "opgave3": 150,
+  "fordelinger": 50,
+  "kontrakter": [
+    { "id": "3NT", "seed": 2026120203 },
+    { "id": "4M", "seed": 2026120204 }
+  ],
+  "faste": [
+    { "bog": 1, "type": "3NT", "kontrakt": "3NT", "seed": 1, "pbn": "N:AQ5.874.K98.AQ65 8762.QT.J42.KJ73 K43.A52.AQ76.T82 JT9.KJ963.T53.94" },
+    { "bog": 2, "type": "4M", "kontrakt": "4S", "seed": 2, "pbn": "N:Q83.K854.KQ73.64 762.A962.52.KJT3 AKJ95.73.A64.A82 T4.QJT.JT98.Q975" },
+    { "bog": 5, "type": "3NT", "kontrakt": "3NT", "seed": 5, "pbn": "N:K73.6542.K92.AJ3 Q52.QJT8.J4.K964 A64.AK7.AQ83.QT5 JT98.93.T765.872" }
+  ]
+}
