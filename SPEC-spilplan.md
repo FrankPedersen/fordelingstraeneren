@@ -251,3 +251,97 @@ Numrene følger Claude Codes spørgsmål. Frank afgør; rådgiveren anbefaler.
 ### Trin 1 flettet (2. december 2026)
 
 Frank har godkendt trin 1. `spilplan-data` er flettet ind på `main` uden fast-forward i `37caad4` (før: `v53-foer-spilplan-data`), og grenen er slettet. Specen bliver i roden indtil trin 3.
+
+### Session 2a (2. december 2026, Claude Code)
+
+Tagget `v54-foer-spilplan-model` står på `main` (`9445f76`), og grenen `spilplan-model` er oprettet. Måleskripterne ligger i `../_lab/spilplan-tid/` uden for repoet (`kombinationer.ts`, `stikproeve.ts`, `maal.ts` med `et-kald.ts`, `byg.ts`, `dd.py` og `rapport.ts`; resultaterne i `kombinationer.txt` og `rapport.txt`).
+
+#### Del 1: løserens tid
+
+**Kombinationerne.** Datasættet har 2412 farver (603 opgaver × 4, bogens spil med). Med nøgle (a), de præcise kort, er det **2403** kombinationer; med nøgle (b), hvor Nord–Syds kort under modpartens laveste kort er x, er det **2402**. 1110 kombinationer har x-kort, men kun to falder sammen: modparten har næsten altid et af de laveste kort, og x-kortene fordeler sig sjældent ens på Nord og Syd.
+
+| Farvens længde (N + S) | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Nøgle (a) | 3 | 32 | 152 | 414 | 635 | 584 | 365 | 162 | 47 | 9 |
+| Nøgle (b) | 3 | 32 | 152 | 413 | 635 | 584 | 365 | 162 | 47 | 9 |
+
+**Målene** (nøgle (a); +1 og +2 fra 3NT og 4M, hvert mål én gang pr. kombination): 4806 par (kombination, mål). **1439** mål er over den længste hånd (chancen 0, løseren kaldes ikke), og **505** kombinationer har derfor intet mål tilbage. 551 mål er højst G (chancen 1; G er nok), og i 157 kombinationer er G nok til alle mål. Tilbage er **2816 mål i 1741 kombinationer**, der kræver CFR (nøgle (b): 2814 i 1740):
+
+| Længde | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10–11 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kombinationer / mål med CFR | 3 / 4 | 31 / 49 | 142 / 243 | 374 / 674 | 550 / 908 | 459 / 703 | 175 / 228 | 7 / 7 | 0 / 0 |
+
+**Tiden.** Stikprøven er 30 kombinationer: 1–5 pr. længde fra 2 til 9 kort, de to med flest sidninger blandt 8- og 9-korts farverne og 7 3 / K 8 5 4 (målene 1, 2 og 3 stik). Det gav 44 CFR-kald og 30 G-kald, hvert i sin egen proces med et loft på 60 s og tre processer ad gangen.
+
+- **CFR** (`solve` med målene i punkt 2, `buildGame` medregnet) pr. kombination: **median 13,9 s, 90 %-fraktil over 60 s, største over 60 s**; 8 af 30 kombinationer gik over 60 s. Pr. kald: median 12,9 s, og 10 af 44 gik over 60 s. Farver med 2–5 kort tog højst 18 s, 6–7 kort 13 s til over 60 s, og 4 af 5 farver med 8 kort gik over 60 s.
+- **G** (`buildGame` med 100 %-målet for G og G + 1 og et rent sikret-tjek i træet) pr. kombination: **median 0,6 s, 90 %-fraktil 3,7 s, største 11,5 s** (8 6 4 / E K B 9 2). G fra trin 1's kontrol var enig med spiltræet i alle 60 G-kald.
+- **Kaldene over 60 s:** træerne har 0,4–2,6 mio. items (bygget uden CFR). De færdige kald med over 100.000 items brugte 66–195 µs pr. item (median 125), så et tungt kald skønnes til ½–8 minutter.
+- **Nøgle (b) mod (a):** de 10 kombinationer med x-kort i begge hænder er regnet igen med den anden fordeling af x-valørerne. 26 kald gav præcis de samme tal (tæller, nævner, certificering og de vindende sidninger), og 4 gik over 60 s i begge.
+
+**Forventet samlet tid for `spilplan-facit.ts`** (middel pr. længde i stikprøven gange antallet; et kald over 60 s regnet som 60 s til den nedre grænse og som items × tid pr. item til skønnet): de 2816 CFR-kald tager **mindst 18 procestimer, skønnet 35** (49 med 90 %-tiden pr. item), og ca. 570 kald ventes over 60 s. G mod spiltræet for alle 2403 kombinationer tager ca. 0,7 procestimer.
+
+**Bogens farver** (tiden for ét kald med CFR; "over" betyder over den længste hånd):
+
+| Spil | Farve (Nord / Syd) | +1 | +2 |
+| --- | --- | --- | --- |
+| 1 | ♠ E D 5 / K 4 3 | over | over |
+| 1 | ♥ 8 7 4 / E 5 2 | 0 % (6,2 s) | 0 % (0,3 s) |
+| 1 | ♦ K 9 8 / E D 7 6 | 47,74 % (4,7 s) | over |
+| 1 | ♣ E D 6 5 / 10 8 2 | over 60 s | over 60 s |
+| 2 | ♠ D 8 3 / E K B 9 5 | over | over |
+| 2 | ♥ K 8 5 4 / 7 3 | 50,48 % (43,3 s) | 0 % (48,6 s) |
+| 2 | ♦ K D 7 3 / E 6 4 | 35,53 % (23,5 s) | over |
+| 2 | ♣ 6 4 / E 8 2 | 0 % (16,1 s); trumfningen er kilden | 0 % (0,9 s) |
+| 5 | ♠ K 7 3 / E 6 4 | 0 % (6,5 s) | over |
+| 5 | ♥ 6 5 4 2 / E K 7 | 35,53 % (2,0 s) | 0 % (0,4 s) |
+| 5 | ♦ K 9 2 / E D 8 3 | 47,74 % (23,5 s) | over |
+| 5 | ♣ E B 3 / D 10 5 | 100 % (G = 2) | 50,00 % (17,4 s) |
+
+Specens faste farver: E K D x x / x x (som E K D 5 4 / 3 2) +1 83,98 % og +2 35,53 % på 0,1 s; 7 3 / K 8 5 4 med 1 stik 50,48 % (38,2 s), 2 stik 0 % (43,0 s) og 3 stik 0 % (2,8 s); G for de seks taberfarver på højst 0,8 s.
+
+**Direkte i en test** (højst 30 s pr. testfil; målt med tre processer ad gangen, så under hele `npm test` kan det tage dobbelt så lang tid, og grænsen er derfor 5 s pr. kald): ♦ K 9 8 / E D 7 6 i spil 1 (4,7 s), ♥ 6 5 4 2 / E K 7 i spil 5 (2,4 s), E K D x x / x x (0,1 s) og G for alle bogens og specens faste farver (højst 2,3 s). Fra farver.json: ♣ i spil 1, ♥ og ♦ i spil 2, ♦ og ♣'s +2 i spil 5, 7 3 / K 8 5 4 som kilde og målene med chancen 0.
+
+#### Forslaget
+
+1. **Nøgle (a).** Nøgle (b) giver de samme tal, men sparer kun én kombination, så farver.json bruger de præcise kort.
+2. **`buildGame`, hvor det er nok:** et mål over den længste hånd har chancen 0, og et mål højst G har chancen 1. G kontrolleres med spiltræet (100 %-målet for G og G + 1) for hver kombination, og kørslen stopper ved en uenighed (accepttest 3).
+3. **Dobbeltdummy i spiltræet som øvre grænse** (`buildGame`, sidning for sidning med åbne kort, uden CFR): løserens chance er højst dobbeltdummy-chancen. Er den for +1 under 20 %, er farven ikke en kilde, og løseren kaldes ikke; +2 regnes kun for kilder, og er dobbeltdummy-chancen 0, er chancen 0. Alle kilders chancer er stadig løserens, og farver.json skriver grænsen som `kilde: 'dobbeltdummy'`. Det halverer kaldene til **1377 mål i 1079 kombinationer** (regnet med generatorens dobbeltdummy i `farve.py`) og giver **mindst 12 procestimer, skønnet 25** (36), med ca. 440 kald over 60 s. Prisen: farver.json har kun løserens chance for +1 i de farver, der kan være kilder.
+4. **Kørslen hos Frank i PowerShell** som generatoren og `scripts/solve.ts`: `node scripts/spilplan-facit.ts --shard i/n` i fx 10 processer med et mellemlager (én fil pr. kombination), så den kan afbrydes og fortsætter, med fremdrift og forventet tid; `--saml` skriver farver.json. Med 10 processer ventes **ca. 2½ time** (1¼–3½) med punkt 3 og ca. 3½ time (2–5) uden. Sessionsplanen får så "(Frank) kørslen af `spilplan-facit.ts`" efter 2b og en session 2c med kontrollen, hele `npm test` og Afklaret, som i trin 1.
+5. **`npm test`** kører ikke CFR på hele datasættet: testene læser farver.json, regner tælleren igen ud fra sidningerne og regner kun en stikprøve med løseren (25 mål med højst 3000 knuder) og de tre farver ovenfor.
+
+Chancerne regnes dermed med Farvebehandlings løser inden for specen, og sessionen er fortsat med del 2. Punkt 3 og 4 venter på Franks ja; testene virker med og uden punkt 3 (farver.json skriver valget i `valg`).
+
+#### Del 2: accepttest 1–8 (røde)
+
+Testene ligger i `src/spilplan/model/`: `bog.test.ts` (1), `faste.test.ts` (2), `gennemregning.test.ts` (3), `python.test.ts` (4), `kilder.test.ts` (5), `realitet.test.ts` (6, rapport), `niveauer.test.ts` (7) og `sprog.test.ts` (8). Scriptets test er `spilplan-facit.test.ts`, og `intet-andet.test.ts` er vagttesten for trin 2. Testhjælpen er `hjaelp.ts`, og den uafhængige gennemregning er `bruteforce.ts`.
+
+**Claude Codes valg:**
+
+1. **Scriptets test** står ved siden af modellens tests, fordi Afgrænsningen kun tillader `scripts/spilplan-facit.ts` i `scripts/`.
+2. **Modulerne** er stubbe med færdige typer, der kaster "ikke bygget": `farve.ts` (sikre stik, G og tabere), `regnskab.ts` (regnskabet med `basis`, regnskabets stik pr. farve, og trumfningerne pr. farve og i alt), `farver.ts` (farver.json's format), `chancer.ts` (regningen bag farver.json; kun til scriptet og testene, fordi den bruger løseren), `kilder.ts`, `datasaet.ts`, `opgaver.ts` (niveauerne, puljen og opgaven), `dom.ts` og `forklaring.ts`. `ikkeBygget.ts` slettes i 2b.
+3. **farver.json:** nøglen er de præcise kort (AKQJT…, "/" imellem og "-" for en renonce). Hvert mål har `kilde` (umulig, G, dobbeltdummy eller loeser), chancen, løserens tæller og nævner, certificeringen, de vindende sidninger som "1"/"0" i spiltræets orden og træets antal knuder. `dele` gør det muligt at opregne sidningerne og deres vægte uden løseren, og scriptets test regner tælleren igen med binomialkoefficienter.
+4. **Den uafhængige gennemregning:** sikre stik i hver sidning, hvor modspillerne lægger deres laveste kort først, og et stik er sikkert, når parret slår modspillernes højeste kort, der stadig er ude; G som et spil, hvor mængden af sidninger, der stemmer med de spillede kort, føres med. Den er enig med trin 1's kontrol om sikre stik, hele G og tabere for alle 2403 kombinationer (ca. 9 s; den del af accepttest 3 er grøn).
+5. **Opgave 0** spørger om sikre stik i en farve fra en 3NT-opgave og om tabere i en farve fra en 4M-opgave, hvor trumfhånden kendes. **Niveau 5** bruger alle fire arter: opgave 1 (3NT), opgave 2 (4M) og opgave 3 i begge.
+6. **Kilderne:** én pr. farve; kan en farve både trumfes og etableres, står den som trumfning (sikker). Sorteringen er de sikre først, så chancen for +1, og ved lige chance ♠ ♥ ♦ ♣. +2 står kun med, når chancen er over 0.
+7. **Trumfningstestene** bruger en konstrueret hånd med Nord og med Syd som trumfhånd (trumfhånden ♠ E K D B 3 2 ♥ E 6 5 ♦ E 6 ♣ E K; den korte ♠ 5 4 ♥ – ♦ 2 ♣ D B 10 9 8 7 6 5 4 3): ♥ har plads til 2 trumfninger og ♦ til 1, men den korte trumfhånd har kun 2 trumf. Farverne er små, så scriptets regning bruges direkte.
+8. **Accepttest 6** skriver rapporten i testens udskrift; session 2b sætter afvigelserne ind under Afklaret.
+
+**Afvigelser:**
+
+- Målingen kørte tre processer ad gangen (fire i én bid), så tiderne kan være op til ca. 20 % længere end alene: A 8 4 / D 6 5 3 2 med 4 stik tog 49,6 s i den ene fordeling af x-kortene og over 60 s i den anden, med samme træ.
+- Til skønnet byggede `byg.ts` træerne bag kaldene over 60 s uden CFR (i forgrunden). Dobbeltdummy-tallene i forslagets punkt 3 er regnet med generatorens `farve.py`, ikke med spiltræet.
+- Session 1a målte 7 3 / K 8 5 4 til 138 s; her tog de tre mål 38 s, 43 s og 3 s.
+- Accepttest 1 følger tabellen, selv om typereglen og definitionerne giver noget andet i tre farver (spørgsmål 1 og 2 nedenfor), så den bliver rød for dem, indtil det er afgjort.
+
+**Testenes status** (`npx vitest run src/spilplan`): 13 testfiler, 9 røde og 4 grønne; **40 røde tests** og 28 grønne. 23 er røde, fordi modellen ikke er bygget ("ikke bygget"), 16, fordi farver.json mangler ("farver.json mangler – kør spilplan-facit.ts"), og 1, fordi "Tekster og tal til gennemgang" endnu ikke står under Afklaret. Grønne er trin 1's tests, de to vagttests, selvkontrollen af gennemregningen og testen af fejlbeskeden. Fagordstesten og bydeformstesten (`npx vitest run src/sprog`) er grønne, `node scripts/sprogtjek.ts` finder ingen ukendte ord, og `tsc` er ren. Hele `npm test` er ikke kørt.
+
+**Spørgsmål til Frank og rådgiveren (før 2b):**
+
+1. **Typen af ♦ i spil 1 og 5.** Specens regel (etablering, når sidningerne, linjen vinder i, er de samme med Vest og Øst byttet om) giver kipning for ♦ K 9 8 / E D 7 6 og ♦ K 9 2 / E D 8 3: løserens linje til 4 stik (47,74 %) vinder også i nogle 4-2-sidninger i kun én retning, og de symmetriske sidninger giver 24,55 af de 47,74 procentpoint (51 %). Tabellen siger etablering. Reglen er streng: E K 8 7 4 / D 9 5 3 med 5 stik (95,22 %) er også kipning, fordi linjen tager kipningen mod knægten ved 4-0, selv om 95 % af chancen er symmetrisk. Mulighederne: (a) reglen står, og tabellen får kipning; (b) reglen bliver "etablering, når mindst halvdelen af chancen kommer fra sidninger, linjen vinder i begge veje". (b) giver etablering for ♦ i spil 1 og 5, mens K 8 5 4 / 7 3 (2 % symmetrisk) og kipningen til +2 i ♣ E B 3 / D 10 5 (0 %) stadig er kipning; men ♦ ligger lige over grænsen. Anbefaling: (b).
+2. **♣ E B 3 / D 10 5 i spil 5.** Efter definitionerne giver ♣ +1 sikkert: G = 2, fordi kongen kan drives ud (sikre stik 1). +2 er kipningen med 50,00 %. Tabellen siger "♣ kipning (ca. 50 %)"; bogens pointe er tempoet (stikket må ikke afgives), som ikke er med i v1. Mulighederne: (a) tabellen får "♣ sikker (kongen drives ud), +2 kipning 50 %", og typen er etablering; (b) en kilde i sans må ikke afgive stikket, hvilket er tempo og hører til v2. Anbefaling: (a).
+3. **Rækkefølgen i spil 1.** Chancen for +1 i ♣ E D 6 5 / 10 8 2 kendes først fra farver.json. Er den over 47,74 % (♦'s), står ♣ før ♦ i facit, modsat tabellen. Accepttest 1 tjekker derfor kun kilderne i spil 1, og rækkefølgen tjekkes generelt i accepttest 5.
+4. **Forslagets punkt 3 og 4:** dobbeltdummy som øvre grænse og kørslen hos Frank med en session 2c.
+
+**Tokenforbrug** (session 2a, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 142, skrevet til cachen 381 031, læst fra cachen 17 953 581, output 201 296.
+
+**Næste:** Frank og rådgiveren afgør spørgsmål 1–4; session 2b bygger modellen og `spilplan-facit.ts`. Der er ikke flettet eller pushet.
