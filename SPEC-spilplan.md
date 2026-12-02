@@ -247,3 +247,7 @@ Numrene følger Claude Codes spørgsmål. Frank afgør; rådgiveren anbefaler.
 **Tokenforbrug** (session 1b, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 18, skrevet til cachen 85 156, læst fra cachen 666 662, output 2 953.
 
 **Næste:** Franks godkendelse; derefter fletning (Afslutning). Der er ikke flettet eller pushet.
+
+### Trin 1 flettet (2. december 2026)
+
+Frank har godkendt trin 1. `spilplan-data` er flettet ind på `main` uden fast-forward i `37caad4` (før: `v53-foer-spilplan-data`), og grenen er slettet. Specen bliver i roden indtil trin 3.
