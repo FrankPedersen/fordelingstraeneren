@@ -129,6 +129,13 @@ Gren `spilplan-skaerme`, tag `v55-foer-spilplan-skaerme`.
 - Appen: én linje i `src/app/tracks.ts` (kortet i Spilføring efter Analyse, `TRACK_ITEMS` med ⓘ), ruten i `App.tsx` (indlæses dovent), `status.ts` (læser `spilplan:v1` uden at skrive) og afsnittet i `GuideScreen.tsx`. Forsiden får seks spor, og Spilplan tæller med i I dag.
 - `SPEC.md` får ikke sporet (som de andre spor); `CLAUDE.md` får afsnittet Spilplan.
 
+Fire rettelser fra gennemgangen af session 2c (Franks svar 4. december 2026) laves i 3b, og 3a skriver tests for dem:
+
+1. Noten i spil 1 (`BOG_NOTER` i `forklaring.ts`) bliver: "Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her." / "Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here."
+2. Holder dobbeltdummy i under 5 af 10 fordelinger, får facit linjen: "Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet)." / "The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo)."
+3. "sikker for ét stik mere …, sikker for to stik mere" skrives sammen til "sikker for ét og to stik mere" (engelsk tilsvarende).
+4. Ved underskud over 2 i opgave 1 og 2 får facit linjen: "Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver." / "The odds are computed for up to two more tricks per suit; a larger deficit needs several suits."
+
 ## Accepttest for trin 3 (skrives først og skal være røde)
 
 1. Spilplan står på forsiden i Spilføring med streak, niveau og ⓘ, og tæller med i I dag.
@@ -796,3 +803,13 @@ Nord ♠ K 9 7 5 4 ♥ 8 ♦ E K B 5 2 ♣ K 9; Syd ♠ 2 ♥ E K B 6 5 4 2 ♦ 
 **Tokenforbrug** (session 2c med de to stoppede forsøg, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 60, skrevet til cachen 469 145, læst fra cachen 4 369 295, output 25 449.
 
 **Næste:** Franks godkendelse; derefter fletning (Afslutning) og mock-up. Der er ikke flettet eller pushet.
+
+### Franks svar på session 2c (4. december 2026)
+
+Trin 2 er godkendt, når testene er grønne. De fire punkter under "Til gennemgang" rettes i trin 3 (3b), og 3a skriver tests for dem; ordlyden står i trin 3's beskrivelse.
+
+1. **Noten i spil 1** (`BOG_NOTER`): ny tekst om, at Vest med hjerterne ikke må komme ind, og at den farlige hånd ikke er med.
+2. **Dobbeltdummy under 5 af 10 fordelinger:** facit får en linje om, at kontrakten går ned i de fleste fordelinger på grund af tempoet.
+3. **"sikker for ét og to stik mere"** erstatter gentagelsen, på begge sprog.
+4. **Underskud over 2 i opgave 1 og 2:** facit får en linje om, at chancerne er regnet for op til to stik mere pr. farve.
+
