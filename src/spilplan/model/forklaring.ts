@@ -1,5 +1,6 @@
+import type { Card } from '../../domain/cards';
 import type { Kilde } from './kilder';
-import type { Kontrakt, Regnskab } from './regnskab';
+import { farvensValoerer, type Kontrakt, type Regnskab } from './regnskab';
 
 /**
  * Teksterne i Spilplan (SPEC-spilplan.md, trin 2): al tekst som `{ da, en }`, i beskrivende form og husets ord
@@ -91,7 +92,8 @@ export function underskudTekst(r: Regnskab): Tekst {
 /**
  * Én kilde med type og chance, fx "♥ kipning: 50,48 % for ét stik mere." En trumfning siger kun "på bordet", når den
  * korte trumfhånd er Nord; ellers "i hånden". En sikker kilde i sans kan koste et stik til modparten, fordi sikre stik
- * tages uden at afgive stikket.
+ * tages uden at afgive stikket. Er både ét og to stik mere sikre, står de sammen: "sikker for ét og to stik mere"
+ * (rettelse 3, Franks svar 4. december 2026).
  */
 export function kildeTekst(k: Kilde, r: Regnskab): Tekst {
   const f = FARVE[k.farve];
@@ -104,15 +106,26 @@ export function kildeTekst(k: Kilde, r: Regnskab): Tekst {
     };
   }
   const afgiver = r.art === 'sans' && k.sikker;
-  const dele = k.chancer.map((c) => ({
-    da: `${c.chance === 1 ? 'sikker' : procent(c.chance)} for ${stik(c.ekstra)} mere${c.ekstra === 1 && afgiver ? ' (modparten kan få et stik i farven)' : ''}`,
-    en: `${c.chance === 1 ? 'sure' : procentEn(c.chance)} for ${flereEn(c.ekstra)}${c.ekstra === 1 && afgiver ? ' (the opponents may win a trick in the suit)' : ''}`,
-  }));
+  const modparten = { da: afgiver ? ' (modparten kan få et stik i farven)' : '', en: afgiver ? ' (the opponents may win a trick in the suit)' : '' };
+  const [et, to] = k.chancer;
+  const begge = et?.ekstra === 1 && et.chance === 1 && to?.ekstra === 2 && to.chance === 1;
+  const dele = begge
+    ? [
+        { da: `sikker for ét og to stik mere${modparten.da}`, en: `sure for one and two more tricks${modparten.en}` },
+        ...k.chancer.slice(2).map((c) => ({ da: `${c.chance === 1 ? 'sikker' : procent(c.chance)} for ${stik(c.ekstra)} mere`, en: `${c.chance === 1 ? 'sure' : procentEn(c.chance)} for ${flereEn(c.ekstra)}` })),
+      ]
+    : k.chancer.map((c) => ({
+        da: `${c.chance === 1 ? 'sikker' : procent(c.chance)} for ${stik(c.ekstra)} mere${c.ekstra === 1 ? modparten.da : ''}`,
+        en: `${c.chance === 1 ? 'sure' : procentEn(c.chance)} for ${flereEn(c.ekstra)}${c.ekstra === 1 ? modparten.en : ''}`,
+      }));
   return {
     da: `${f} ${k.type === 'etablering' ? 'etablering' : 'kipning'}: ${dele.map((d) => d.da).join(', ')}.`,
     en: `${f} ${k.type === 'etablering' ? 'establishment' : 'finesse'}: ${dele.map((d) => d.en).join(', ')}.`,
   };
 }
+
+/** Reglen ved flere kilder; skærmen viser den altid under I ord (SPEC-spilplan.md, trin 3, facit punkt 3). */
+export const VED_FLERE: Tekst = { da: 'Ved flere kilder vælges den sikreste.', en: 'With several sources, the safest one is chosen.' };
 
 /** Kilderne i facit: overskriften og en linje pr. kilde, eller at der ingen er. */
 export function kildeLinjer(k: readonly Kilde[], r: Regnskab): Tekst[] {
@@ -120,7 +133,7 @@ export function kildeLinjer(k: readonly Kilde[], r: Regnskab): Tekst[] {
     return [{ da: 'Ingen farve giver ét stik mere med en chance på mindst 20 %.', en: 'No suit gives one more trick with odds of at least 20%.' }];
   }
   const ud: Tekst[] = [{ da: 'Kilderne, den sikreste først:', en: 'The sources, safest first:' }, ...k.map((x) => kildeTekst(x, r))];
-  if (k.length > 1) ud.push({ da: 'Ved flere kilder vælges den sikreste.', en: 'With several sources, the safest one is chosen.' });
+  if (k.length > 1) ud.push(VED_FLERE);
   if (r.art === 'farve' && k.some((x) => x.type !== 'trumfning')) {
     ud.push({ da: 'I en farvekontrakt er et stik mere i en farve en taber mindre eller et afkast.', en: 'In a suit contract, one more trick in a suit is one loser fewer or a discard.' });
   }
@@ -136,11 +149,15 @@ export function kildeLinjer(k: readonly Kilde[], r: Regnskab): Tekst[] {
 
 // ---------------------------------------------------------------- dobbeltdummy og forbehold
 
+/** Fordelingerne i datasættet, hvor kontrakten holder med dobbeltdummy, og antallet af fordelinger. */
+function holderI(r: Regnskab, dd: { fordelinger: number[] }): { holder: number; n: number } {
+  const kraevet = r.art === 'sans' ? r.kraevet : 13 - r.raad;
+  return { holder: dd.fordelinger.filter((x) => x >= kraevet).length, n: dd.fordelinger.length };
+}
+
 /** Dobbeltdummy fra datasættet: i hvor mange af 10 fordelinger kontrakten holder (rundet), og stikkene i den viste. */
 export function dobbeltdummyLinjer(r: Regnskab, dd: { faktisk: number; fordelinger: number[] }): Tekst[] {
-  const kraevet = r.art === 'sans' ? r.kraevet : 13 - r.raad;
-  const n = dd.fordelinger.length;
-  const holder = dd.fordelinger.filter((x) => x >= kraevet).length;
+  const { holder, n } = holderI(r, dd);
   const tiendedele = n ? Math.round((10 * holder) / n) : 0;
   const hvor =
     holder === n
@@ -177,24 +194,110 @@ export function forbehold(r: Regnskab): Tekst[] {
   return ud;
 }
 
-/** Noter til bogens spil (Franks svar på session 2a, punkt 2, og på session 2b, spørgsmål 1). */
+/**
+ * Noter til bogens spil (Franks svar på session 2a, punkt 2, og på session 2b, spørgsmål 1). Spil 1's note er rettelse 1
+ * (Franks svar 4. december 2026); skærmen viser noten i boksen Bogens pointe.
+ */
 const tempoNote = (spil: number): Tekst => ({
   da: `Bogens spil ${spil} viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.`,
   en: `Deal ${spil} in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here.`,
 });
-const BOG_NOTER: Record<number, Tekst> = { 1: tempoNote(1), 5: tempoNote(5) };
+export const BOG_NOTER: Readonly<Record<number, Tekst>> = {
+  1: {
+    da: 'Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her.',
+    en: 'Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here.',
+  },
+  5: tempoNote(5),
+};
 
-/** Hele facits forklaring linje for linje: reglen, regnskabet, underskuddet, kilderne, dobbeltdummy og forbeholdene. */
+/**
+ * Rettelse 2 (Franks svar 4. december 2026): holder kontrakten med dobbeltdummy i under 5 af 10 fordelinger (under 25 af
+ * 50), får facit boksen Tempoet med linjen.
+ */
+export const TEMPO_LINJE: Tekst = {
+  da: 'Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet).',
+  en: 'The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo).',
+};
+export function tempoGaelder(r: Regnskab, dd: { fordelinger: number[] }): boolean {
+  const { holder, n } = holderI(r, dd);
+  return n > 0 && 2 * holder < n;
+}
+
+/** Rettelse 4 (Franks svar 4. december 2026): ved underskud over 2 står linjen under tabellen over kilderne. */
+export const UNDERSKUD_LINJE: Tekst = {
+  da: 'Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver.',
+  en: 'The odds are computed for up to two more tricks per suit; a larger deficit needs several suits.',
+};
+export const underskudGaelder = (r: Regnskab): boolean => r.underskud > 2;
+
+/**
+ * Hele facits forklaring linje for linje: reglen, regnskabet, underskuddet, kilderne, linjen om op til to stik mere
+ * (rettelse 4), Tempoet (rettelse 2), noten til bogens spil, dobbeltdummy og forbeholdene.
+ */
 export function facitForklaring(r: Regnskab, k: readonly Kilde[], dd: { faktisk: number; fordelinger: number[] }, bog?: number): Tekst[] {
   return [
     regelTekst(r),
     ...regnskabsLinjer(r),
     underskudTekst(r),
     ...kildeLinjer(k, r),
+    ...(underskudGaelder(r) ? [UNDERSKUD_LINJE] : []),
+    ...(tempoGaelder(r, dd) ? [TEMPO_LINJE] : []),
     ...(bog !== undefined && BOG_NOTER[bog] ? [BOG_NOTER[bog]] : []),
     ...dobbeltdummyLinjer(r, dd),
     ...forbehold(r),
   ];
+}
+
+// ---------------------------------------------------------------- opgave 0: linjen, der forklarer farven
+
+const HONNOER = { 14: 'E', 13: 'K', 12: 'D', 11: 'B' } as Record<number, string>;
+const HONNOER_EN = { 14: 'A', 13: 'K', 12: 'Q', 11: 'J' } as Record<number, string>;
+
+/** Kortene i farven som "D986" ("Q986" på engelsk); en renonce er "–". */
+function kortTekst(valoerer: readonly number[], en: boolean): string {
+  if (valoerer.length === 0) return '–';
+  return valoerer.map((v) => (en ? HONNOER_EN : HONNOER)[v] ?? String(v)).join('');
+}
+
+/**
+ * Facit i opgave 0 (SPEC-spilplan.md, trin 3, Franks valg): linjen, der forklarer farven efter reglen. Sikre stik:
+ * "♦ D986 / E52: 1 stik kan tages fra toppen uden at afgive stikket, også i den værste sidning." Tabere: "Syd har 2 kort
+ * i ♥, og farven giver 0 garanterede stik med bordets ♥ 9654 som dækning. Af Syds 2 første kort er 2 tabere."
+ * Trumfhånden og den anden hånd navngives efter, hvem der er trumfhånd.
+ */
+export function farveForklaring(r: Regnskab, farve: number, nord: readonly Card[], syd: readonly Card[]): Tekst {
+  const f = FARVE[farve];
+  const n = farvensValoerer(nord, farve);
+  const s = farvensValoerer(syd, farve);
+  if (r.art === 'sans') {
+    const x = r.sikre[farve];
+    return {
+      da: `${f} ${kortTekst(n, false)} / ${kortTekst(s, false)}: ${x} stik kan tages fra toppen uden at afgive stikket, også i den værste sidning.`,
+      en: `${f} ${kortTekst(n, true)} / ${kortTekst(s, true)}: ${x} ${x === 1 ? 'trick' : 'tricks'} can be cashed from the top without losing the lead, even in the worst split.`,
+    };
+  }
+  const nordTrumf = r.trumfhaand === 'N';
+  const lang = nordTrumf ? n : s;
+  const anden = nordTrumf ? s : n;
+  const g = r.garanti[farve];
+  const t = r.tabere[farve];
+  const m = Math.min(lang.length, 3);
+  const haand = nordTrumf ? { da: 'Nord', genitiv: 'Nords', en: 'North', genitivEn: 'North’s' } : { da: 'Syd', genitiv: 'Syds', en: 'South', genitivEn: 'South’s' };
+  const daekning =
+    anden.length > 0
+      ? { da: `med ${nordTrumf ? 'håndens' : 'bordets'} ${f} ${kortTekst(anden, false)} som dækning`, en: `with ${nordTrumf ? 'declarer’s' : 'dummy’s'} ${f} ${kortTekst(anden, true)} as cover` }
+      : { da: `uden dækning fra ${nordTrumf ? 'hånden' : 'bordet'}`, en: `without cover from ${nordTrumf ? 'declarer’s hand' : 'dummy'}` };
+  const tabere =
+    m === 1
+      ? { da: `${haand.genitiv} ene kort er ${t === 1 ? 'en taber' : 'ingen taber'}.`, en: `${haand.genitivEn} single card ${t === 1 ? 'is a loser' : 'is not a loser'}.` }
+      : {
+          da: `Af ${haand.genitiv} ${m} første kort er ${t} ${t === 1 ? 'taber' : 'tabere'}.`,
+          en: `Of ${haand.genitivEn} first ${m} cards, ${t} ${t === 1 ? 'is a loser' : 'are losers'}.`,
+        };
+  return {
+    da: `${haand.da} har ${lang.length} kort i ${f}, og farven giver ${g} ${g === 1 ? 'garanteret stik' : 'garanterede stik'} ${daekning.da}. ${tabere.da}`,
+    en: `${haand.en} has ${lang.length} ${lang.length === 1 ? 'card' : 'cards'} in ${f}, and the suit gives ${g} guaranteed ${g === 1 ? 'trick' : 'tricks'} ${daekning.en}. ${tabere.en}`,
+  };
 }
 
 // ---------------------------------------------------------------- spørgsmålene og dommene

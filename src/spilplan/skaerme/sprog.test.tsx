@@ -8,7 +8,7 @@ import { fund } from '../../sprog/fagord';
 import type { Svar } from '../model/dom';
 import { bogensOpgave, type SpilplanOpgave } from '../model/opgaver';
 import SpilplanScreen from '../ui/SpilplanScreen';
-import { BOG_TYPE, data, haandTekst, klik, opgaveFra, opgaveRef, taet, visOpgave } from './hjaelp';
+import { BOG_TYPE, data, haandTekst, klik, opgaveFra, opgaveRef, sporNavn, taet, visOpgave } from './hjaelp';
 
 /*
  * Accepttest 9 i SPEC-spilplan.md, trin 3: ingen dansk tekst på de engelske skærme; fagordstesten, bydeformstesten og
@@ -64,7 +64,7 @@ async function hverSkaerm(sprog: 'da' | 'en', tjek: (hvor: string) => void): Pro
   let n = 0;
   setLang(sprog);
   render(<SpilplanScreen onBack={ingenting} />);
-  await screen.findByRole('heading', { name: 'Spilplan', level: 1 }, { timeout: 10_000 });
+  await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 });
   aabnHjaelp();
   tjek('sporets forside');
   klik(sprog === 'da' ? 'Indstillinger' : 'Settings');

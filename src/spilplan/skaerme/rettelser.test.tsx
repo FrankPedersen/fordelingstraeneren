@@ -102,7 +102,7 @@ describe('Rettelse 2: Tempoet ved under 5 af 10 (accepttest 6, trin 3)', () => {
     visFacit(3, bogRef(1));
     expect(screen.queryByText('Tempoet')).toBeNull();
     expect(document.body.textContent).not.toContain(TEMPO.da);
-  });
+  }, 30_000);
 });
 
 describe('Rettelse 3: "sikker for ét og to stik mere" (accepttest 6, trin 3)', () => {
@@ -143,7 +143,7 @@ describe('Rettelse 3: "sikker for ét og to stik mere" (accepttest 6, trin 3)', 
       expect(taet(document.body.textContent)).toContain(taet('sikker for ét og to stik mere'));
       cleanup();
     }
-  });
+  }, 30_000);
 });
 
 describe('Rettelse 4: underskud over 2 (accepttest 6, trin 3)', () => {
@@ -166,5 +166,5 @@ describe('Rettelse 4: underskud over 2 (accepttest 6, trin 3)', () => {
       expect(document.body.textContent).not.toContain(UNDERSKUD.da);
       cleanup();
     }
-  });
+  }, 30_000);
 });

@@ -9,7 +9,7 @@ import { defaultSaved, STORAGE_KEY } from '../../engine/storage';
 import { setLang } from '../../i18n';
 import { defaultSpSaved, SP_STORAGE_KEY } from '../storage';
 import SpilplanScreen from '../ui/SpilplanScreen';
-import { klik } from './hjaelp';
+import { klik, sporNavn } from './hjaelp';
 
 /*
  * Accepttest 1 i SPEC-spilplan.md, trin 3: Spilplan står på appens forside i Spilføring med streak og ⓘ og tæller med i
@@ -149,6 +149,8 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     klik('Skift sprog til engelsk');
     expect(screen.getByText(/The app has six tracks, and each track has its own daily session/)).toBeTruthy();
     cleanup();
+    // Sproget står i lagringen, så vejledningen åbnes på dansk efter en tom lagring.
+    localStorage.clear();
     render(<App />);
     klik('Læs vejledningen');
     expect(document.body.textContent).toMatch(/hvor mange af de seks spor du har trænet i dag/);
@@ -168,7 +170,7 @@ describe('Intet niveau på sporets forside og i Indstillinger (accepttest 3, tri
     it(`${lang === 'da' ? 'dansk' : 'engelsk'}: forsiden med alle ⓘ åbne, og Indstillinger med kun Dine data, eksport og import`, async () => {
       setLang(lang);
       render(<SpilplanScreen onBack={() => {}} />);
-      expect(await screen.findByRole('heading', { name: 'Spilplan', level: 1 }, { timeout: 10_000 })).toBeTruthy();
+      expect(await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 })).toBeTruthy();
       expect(screen.getByRole('button', { name: lang === 'da' ? 'Start dagens session' : "Start today's session" })).toBeTruthy();
       if (lang === 'da') for (const navn of [/^Én farve/, /^Tæl stikkene/, /^Tæl taberne/, /^Find kilden/]) expect(screen.getByRole('button', { name: navn })).toBeTruthy();
       for (const b of screen.queryAllByRole('button', { name: /^(Hjælp|Help): / })) if (b.getAttribute('aria-expanded') !== 'true') fireEvent.click(b);

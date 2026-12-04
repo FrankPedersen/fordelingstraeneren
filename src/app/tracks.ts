@@ -43,8 +43,8 @@ export const GROUPS: readonly Group[] = [
     id: 'play',
     title: { da: 'Spilføring', en: 'Declarer play' },
     help: {
-      da: 'Træner spilføring: hvilken linje i én farve, der giver størst chance for de stik, du skal bruge.',
-      en: 'Trains declarer play: which line in one suit gives the best chance of the tricks you need.',
+      da: 'Træner spilføring: hvilken linje i én farve, der giver størst chance for de stik, du skal bruge, og i Spilplan regnskabet før første stik med de sikre stik, taberne og kilden til det manglende stik.',
+      en: 'Trains declarer play: which line in one suit gives the best chance of the tricks you need, and in Game plan the count before the first trick with the sure tricks, the losers and the source of the missing trick.',
     },
   },
   {
@@ -76,6 +76,7 @@ export const TRACK_ITEMS: readonly TrackItem[] = [
   { id: 'curves', track: 'fordeling', group: 'counting', screen: 'curves', title: { da: 'Kurver', en: 'Charts' }, help: { da: 'Kurverne viser din udvikling uge for uge: rigtige svar pr. minut i lynrunden og træfsikkerheden pr. grad.', en: 'The charts show your progress week by week: correct answers per minute in the lightning round and accuracy per grade.' } },
   { id: 'pointregnskab', track: 'pointregnskab', group: 'counting', screen: 'pointregnskab', title: { da: 'Pointregnskab', en: 'Point count' }, help: { da: 'Et selvstændigt spor om at tælle honnørpoint under spillet: hvor mange point har modparten, hvem har vist hvad, og hvor sidder de manglende honnører? Med egen daglig session, streak og XP.', en: 'A separate track about counting high-card points during play: how many points do the opponents have, who has shown what, and where are the missing honours? With its own daily session, streak and XP.' } },
   { id: 'farvebehandling', track: 'farvebehandling', group: 'play', screen: 'farvebehandling', title: { da: 'Farvebehandling', en: 'Suit combinations' }, help: { da: 'Et selvstændigt spor om at spille én farve: hvilken linje giver størst chance for de stik, du skal bruge? Med egen daglig session, streak og XP, selvvalgt træning, analyse af 657 kombinationer og en løser.', en: 'A separate track about playing one suit: which line gives the best chance of the tricks you need? With its own daily session, streak and XP, free practice, analysis of 657 combinations and a solver.' } },
+  { id: 'spilplan', track: 'spilplan', group: 'play', screen: 'spilplan', title: { da: 'Spilplan', en: 'Game plan' }, help: { da: 'Et selvstændigt spor om regnskabet før første stik efter kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Med egen daglig session, streak og XP.', en: 'A separate track about the count before the first trick, after chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. With its own daily session, streak and XP.' } },
   { id: 'modspil', track: 'modspil', group: 'defense', screen: 'modspil', title: { da: 'Modspil', en: 'Defence' }, help: { da: 'Et selvstændigt spor om at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger. Med egen daglig session, streak og XP.', en: "A separate track about counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose. With its own daily session, streak and XP." } },
   { id: 'haandevaluering', track: 'haandevaluering', group: 'evaluation', screen: 'haandevaluering', title: { da: 'Håndevaluering', en: 'Hand evaluation' }, help: { da: 'Et selvstændigt spor om at vurdere hånden med hp og støttepoint (standard) eller Franks P-model: hvordan hånden regnes, hvornår fordelingen må lægges til, og niveaubeslutningen ud fra parrets samlede point. Med egen daglig session, streak og XP.', en: "A separate track about valuing your hand with HCP and support points (the default) or Frank's P model: how the hand is counted, when distribution may be added, and the level decision from the pair's total points. With its own daily session, streak and XP." } },
 ];
@@ -119,6 +120,7 @@ export const TRACK_CARDS: readonly TrackCard[] = [
     },
     status: false,
   },
+  { track: 'spilplan', group: 'play', screen: 'spilplan', title: { da: 'Spilplan', en: 'Game plan' }, description: { da: 'Sikre stik, tabere og kilden til det manglende stik', en: 'Sure tricks, losers and the source of the missing trick' }, help: helpOf('spilplan') },
   { track: 'modspil', group: 'defense', screen: 'modspil', title: { da: 'Modspil', en: 'Defence' }, description: { da: 'Aflæsning og markeringer som modspiller', en: 'Reading the cards and signalling as a defender' }, help: helpOf('modspil') },
   { track: 'haandevaluering', group: 'evaluation', screen: 'haandevaluering', title: { da: 'Håndevaluering', en: 'Hand evaluation' }, description: { da: 'Hp og støttepoint eller P-modellen', en: 'HCP and support points or the P model' }, help: helpOf('haandevaluering') },
 ];

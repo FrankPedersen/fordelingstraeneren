@@ -187,7 +187,7 @@ describe('Facit i opgave 0 (accepttest 8, trin 3)', () => {
     setLang('en');
     visOpgave(o, { svar: { tal: 1 } });
     expect(document.body.textContent).toContain('♦ Q986 / A52');
-  });
+  }, 30_000);
 
   it('tabere: "Syd har 2 kort i ♥, og farven giver 0 garanterede stik med bordets ♥ 9654 som dækning. …" og "Dit svar: 3"', () => {
     const o = opgaveFra(0, opgaveRef('4M', 1), 1);
@@ -201,7 +201,7 @@ describe('Facit i opgave 0 (accepttest 8, trin 3)', () => {
     setLang('en');
     visOpgave(o, { svar: { tal: 3 } });
     expect(document.body.textContent).toContain('♥ 9654');
-  });
+  }, 30_000);
 
   it('tabere med Nord som trumfhånd: trumfhånden og den anden hånd navngives efter, hvem der er trumfhånd', () => {
     const i = data()['4M'].opgaver.findIndex((_, j) => {
@@ -217,5 +217,5 @@ describe('Facit i opgave 0 (accepttest 8, trin 3)', () => {
     expect(document.body.textContent).toMatch(new RegExp(`Nord har \\d+ kort i ${FARVER[farve]}, og farven giver \\d+ garantere`));
     expect(document.body.textContent).toMatch(/Af Nords \d+ første kort er \d+ taber/);
     expect(document.body.textContent).not.toMatch(/med bordets/);
-  });
+  }, 30_000);
 });

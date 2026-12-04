@@ -45,8 +45,8 @@ function sections(): Section[] {
         <List
           items={[
             tx(
-              'Forsiden er delt i grupper efter, hvad sporene træner: Optælling (Fordeling og Pointregnskab), Spilføring (Farvebehandling) og Vurdering (Håndevaluering). Hvert spor har sit eget kort. Grupper uden spor vises ikke.',
-              'The front page is divided into groups by what the tracks train: Counting (Distribution and Point count), Declarer play (Suit combinations) and Hand evaluation (the track of the same name). Each track has its own card. Groups without a track are not shown.',
+              'Forsiden er delt i grupper efter, hvad sporene træner: Optælling (Fordeling og Pointregnskab), Spilføring (Farvebehandling og Spilplan) og Vurdering (Håndevaluering). Hvert spor har sit eget kort. Grupper uden spor vises ikke.',
+              'The front page is divided into groups by what the tracks train: Counting (Distribution and Point count), Declarer play (Suit combinations and Game plan) and Hand evaluation (the track of the same name). Each track has its own card. Groups without a track are not shown.',
             ),
             tx(
               'Modspil er gruppen mellem Spilføring og Vurdering med sporet af samme navn, der træner at tælle og aflæse som modspiller.',
@@ -70,8 +70,8 @@ function sections(): Section[] {
         <List
           items={[
             tx(
-              'I dag øverst viser, hvor mange af de fem spor du har trænet i dag, og hvilket spor der er det næste: det første spor på forsiden, der ikke er trænet. Knappen starter dets session. Første gang står Velkommen i stedet.',
-              'Today at the top shows how many of the five tracks you have trained today and which track is next: the first track on the front page that is not yet trained. The button starts its session. On your first visit, Welcome is shown instead.',
+              'I dag øverst viser, hvor mange af de seks spor du har trænet i dag, og hvilket spor der er det næste: det første spor på forsiden, der ikke er trænet. Knappen starter dets session. Første gang står Velkommen i stedet.',
+              'Today at the top shows how many of the six tracks you have trained today and which track is next: the first track on the front page that is not yet trained. The button starts its session. On your first visit, Welcome is shown instead.',
             ),
             tx(
               'Hvert spor har sit eget kort med streak, niveau og ét mærke: trænet i dag, emner til repetition eller ikke startet endnu. Et tryk på kortet åbner sporet.',
@@ -270,6 +270,45 @@ function sections(): Section[] {
               ),
               tx('Sessionen: fire opgaver, først højst to øvelser til repetition og så opgaver på dit niveau. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.', 'The session: four tasks, first at most two exercises for review and then tasks at your level. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.'),
               tx('Profil, metoder og eksport ligger under Modspil → Indstillinger.', 'Profile, methods and export are under Defence → Settings.'),
+            ]}
+          />
+        </>
+      ),
+    },
+    {
+      // Spilplan (SPEC-spilplan.md, trin 3).
+      title: tx('Spilplan', 'Game plan'),
+      body: (
+        <>
+          <p>
+            {tx(
+              'Spilplan er et selvstændigt spor i gruppen Spilføring efter kapitel 2 i Planen der vinder. Det træner regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Det har sin egen daglige session, streak og XP.',
+              'Game plan is a separate track in the group Declarer play, after chapter 2 of Planen der vinder. It trains the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. It has its own daily session, streak and XP.',
+            )}
+          </p>
+          <List
+            items={[
+              tx(
+                'Opgavetyperne: Én farve (sikre stik eller tabere i én farve), Tæl stikkene (sikre stik i 3NT), Tæl taberne (trumfhåndens tabere i 4♥ og 4♠) og Find kilden (farverne, der kan give det manglende stik, i 3NT og 4♥/4♠).',
+                'The task types: One suit (sure tricks or losers in one suit), Count the tricks (sure tricks in 3NT), Count the losers (the trump hand’s losers in 4♥ and 4♠) and Find the source (the suits that can provide the missing trick, in 3NT and 4♥/4♠).',
+              ),
+              tx(
+                'Dagens session har fire opgaver, én af hver type i tilfældig rækkefølge. Med Vælg selv på sporets forside er alle fire opgaver af samme type.',
+                'Today’s session has four tasks, one of each type in random order. With Choose a type on the track’s front page, all four tasks are of the same type.',
+              ),
+              tx(
+                'Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil 5, 2 og 1. Bagefter kommer hænderne fra et datasæt med 300 hænder i 3NT og 300 i 4♥/4♠.',
+                'The first time Count the tricks, Count the losers and Find the source are trained, the first task is deal 5, 2 and 1 from the book. After that the hands come from a data set with 300 hands in 3NT and 300 in 4♥/4♠.',
+              ),
+              tx(
+                'Et forkert eller halvt rigtigt svar lægger hånden i bunken til repetition, og den kommer igen efter 1, 2, 4, 8 og 16 dage. Rigtigt giver 10 XP og halvt rigtigt 5 XP; Spilplan har ingen niveauer.',
+                'A wrong or half-right answer puts the hand in the review deck, and it comes back after 1, 2, 4, 8 and 16 days. Right gives 10 XP and half right 5 XP; Game plan has no levels.',
+              ),
+              tx(
+                'Facit viser regnskabet farve for farve, kilderne med chancen for ét og to stik mere fra Farvebehandlings løser, alle fire hænder og dobbeltdummy på 50 fordelinger af Øst–Vests kort. Om tallene forklarer, hvad tallene ikke regner med.',
+                'The solution shows the count suit by suit, the sources with the odds of one and two more tricks from the Suit combinations solver, all four hands and double dummy on 50 deals of the East–West cards. About the numbers explains what the numbers do not take into account.',
+              ),
+              tx('Eksport og import ligger under Spilplan → Indstillinger.', 'Export and import are under Game plan → Settings.'),
             ]}
           />
         </>

@@ -102,6 +102,10 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Vælg afkastet',
   // Modspil v2, øvelse 8 (SPEC-modspil-v2.md, trin 3).
   'Find udspillet',
+  // Spilplans opgavetyper (SPEC-spilplan.md, trin 3; Franks svar på session 3a, spørgsmål 2).
+  'Tæl stikkene',
+  'Tæl taberne',
+  'Find kilden',
 ];
 
 /** Sætninger, der begynder med et af ordene, men ikke er bydeform: meldingen pas, en knap eller opgave som grundled og lister med navne. */

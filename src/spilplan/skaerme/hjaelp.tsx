@@ -63,7 +63,8 @@
  */
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, vi } from 'vitest';
-import { setLang } from '../../i18n';
+import { TRACK_CARDS } from '../../app/tracks';
+import { getLang, setLang } from '../../i18n';
 import type { Datasaet } from '../model/datasaet';
 import type { Svar } from '../model/dom';
 import { datasaet } from '../model/hjaelp';
@@ -97,7 +98,7 @@ export const BOG_TYPE: Record<number, 1 | 2 | 3> = { 5: 1, 2: 2, 1: 3 };
 export const refTekst = (ref: OpgaveRef): string => `${ref.type}:${ref.liste}:${ref.indeks}`;
 export function fraRefTekst(t: string): OpgaveRef {
   const [type, liste, indeks] = t.split(':');
-  if (!['3NT', '4M'].includes(type) || !['opgaver', 'faste'].includes(liste) || !/^\d+$/.test(indeks)) throw new Error(`data-ref "${t}" er ugyldig`);
+  if (!['3NT', '4M'].includes(type) || !['opgaver', 'faste'].includes(liste) || !/^\d+$/.test(indeks)) throw new Error(`Referencen "${t}" er ugyldig`);
   return { type: type as Kontrakttype, liste: liste as OpgaveRef['liste'], indeks: Number(indeks) };
 }
 
@@ -156,7 +157,7 @@ export function taster(n: number, sprog: 'da' | 'en' = 'da') {
 /** Farveknapperne i Find kilden: de fire knapper med aria-pressed, i rækkefølgen ♠ ♥ ♦ ♣. */
 export function farveKnapper(): HTMLElement[] {
   const k = screen.queryAllByRole('button').filter((b) => b.hasAttribute('aria-pressed'));
-  expect(k.map((b) => FARVER.find((f) => (b.textContent ?? '').includes(f))), 'fire farveknapper ♠ ♥ ♦ ♣ med aria-pressed').toEqual([...FARVER]);
+  expect(k.map((b) => FARVER.find((f) => (b.textContent ?? '').includes(f))), 'fire farveknapper ♠ ♥ ♦ ♣, der slås til og fra').toEqual([...FARVER]);
   return k;
 }
 
@@ -172,7 +173,7 @@ export function svarPaa(opgave: SpilplanOpgave, handling: () => void): Svar {
   let svar: Svar | undefined;
   visOpgave(opgave, { onSvar: (s) => (svar = s) });
   handling();
-  expect(svar, 'svaret kommer med onSvar').toBeDefined();
+  expect(svar, 'skærmen sender svaret').toBeDefined();
   return svar!;
 }
 
@@ -215,6 +216,7 @@ export const haandTekst = (kort: readonly number[], sprog: 'da' | 'en' = 'da'): 
 export const opgaveRod = (): HTMLElement | null => document.querySelector<HTMLElement>('[data-opgavetype]');
 
 export const STATUS = { da: 'Sessionen er gennemført', en: 'The session is complete' } as const;
+const NAESTE = { da: 'Næste opgave', en: 'Next task' } as const;
 export const status = (sprog: 'da' | 'en' = 'da') => screen.queryByRole('heading', { name: STATUS[sprog] });
 
 /** Det rigtige svar på opgaven på skærmen, regnet med modellen ud fra rodens data. */
@@ -273,7 +275,7 @@ export async function koerSession(svar: 'rigtigt' | 'forkert', sprog: 'da' | 'en
     await vi.waitFor(() => expect(domElement(), `facit efter svaret på ${o.ref}`).not.toBeNull(), { timeout: 10_000, interval: 25 });
     o.dom = dom();
     vist.push(o);
-    klik(sprog === 'da' ? 'Næste opgave' : 'Next task');
+    klik(NAESTE[sprog]);
   }
   throw new Error('Sessionen sluttede ikke med status');
 }
@@ -285,6 +287,9 @@ export function laasSeed(seed: number) {
     return a;
   }) as never);
 }
+
+/** Sporets navn på det aktuelle sprog: "Spilplan" på dansk og titlen i `TRACK_CARDS` på engelsk ("Game plan"). */
+export const sporNavn = (): string => TRACK_CARDS.find((c) => c.track === 'spilplan')!.title[getLang()];
 
 /** Sproget for de næste skærme. */
 export const sprog = (s: 'da' | 'en') => setLang(s);

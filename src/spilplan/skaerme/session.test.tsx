@@ -6,7 +6,7 @@ import { lavTypeOpgave, type OpgaveNr } from '../model/opgaver';
 import { defaultSpSaved, parseSpImport, readSpSaved, SP_STORAGE_KEY, type SpSaved } from '../storage';
 import { ANTAL_OPGAVER, sessionensTyper } from '../training/session';
 import SpilplanScreen from '../ui/SpilplanScreen';
-import { data, fraRefTekst, klik, koerSession, laasSeed, refTekst, type VistOpgave } from './hjaelp';
+import { data, fraRefTekst, klik, koerSession, laasSeed, refTekst, sporNavn, type VistOpgave } from './hjaelp';
 
 /*
  * Accepttest 2 i SPEC-spilplan.md, trin 3: Dagens session kører fra start til status i jsdom på dansk og engelsk og
@@ -50,7 +50,7 @@ const gemt = (): SpSaved => {
 async function session(svar: 'rigtigt' | 'forkert', sprog: 'da' | 'en' = 'da', vaelg?: RegExp): Promise<VistOpgave[]> {
   setLang(sprog);
   render(<SpilplanScreen onBack={() => {}} />);
-  await screen.findByRole('heading', { name: 'Spilplan', level: 1 }, { timeout: 10_000 });
+  await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 });
   if (vaelg) klik(vaelg);
   else klik(sprog === 'da' ? 'Start dagens session' : "Start today's session");
   const vist = await koerSession(svar, sprog);
