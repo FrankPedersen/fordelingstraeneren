@@ -1,4 +1,5 @@
 import { mulberry32 } from '../../engine/rng';
+import { ikkeBygget } from '../ikkeBygget';
 import { haender, type DataOpgave, type Datasaet, type Haender } from './datasaet';
 import { slaaOp } from './farver';
 import { facitForklaring, farveSpoergsmaal, haandSpoergsmaal, type Tekst } from './forklaring';
@@ -129,6 +130,23 @@ export function pulje(nr: OpgaveNr, type: Kontrakttype, data: Datasaet): OpgaveR
       : alle;
   l.puljer.set(noegle, ud);
   return ud;
+}
+
+/**
+ * Trin 3 (stub fra session 3a, bygges i 3b): en opgave af typen fra seedet, uden niveauer, til Dagens session og Vælg
+ * selv. Opgave 0 blander sikre stik (3NT) og tabere (4♥/4♠), opgave 3 blander 3NT og 4♥/4♠ (begge kun med underskud 1
+ * og mindst én kilde, som `pulje`), opgave 1 er 3NT og opgave 2 er 4♥/4♠. Samme seed giver samme opgave.
+ */
+export function lavTypeOpgave(_nr: OpgaveNr, _seed: number, _data: Datasaet): SpilplanOpgave {
+  return ikkeBygget('lavTypeOpgave');
+}
+
+/**
+ * Trin 3 (stub fra session 3a, bygges i 3b): bogens spil som opgave, første gang typen trænes: opgave 1 er spil 5, opgave
+ * 2 er spil 2 og opgave 3 er spil 1 (`ref.liste` er 'faste').
+ */
+export function bogensOpgave(_nr: 1 | 2 | 3, _data: Datasaet): SpilplanOpgave {
+  return ikkeBygget('bogensOpgave');
 }
 
 /** En opgave på niveauet fra seedet. */

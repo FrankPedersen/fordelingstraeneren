@@ -1,6 +1,6 @@
 // Accepttest (SPEC-bred-layout.md og Del 2 af SPEC-design-som-forsiden.md): det brede layout fra 1000 px i en rigtig
-// browser. Appen startes med Vite fra arbejdsmappen, og referencen (appen før øvelse 8's skærme, tagget
-// v47-foer-udspil-skaerme; før det v43-foer-modspil-skaerme og v38-foer-moensterkort-bred)
+// browser. Appen startes med Vite fra arbejdsmappen, og referencen (appen før Spilplans skærme, tagget
+// v55-foer-spilplan-skaerme; før det v47-foer-udspil-skaerme, v43-foer-modspil-skaerme og v38-foer-moensterkort-bred)
 // lægges i en midlertidig git worktree og startes ved siden af. Begge åbnes i Chrome eller Edge uden vindue;
 // tilfældighederne og tiden er låst, så opgaverne er de samme hver gang, og hver skærm får sin egen tomme lagring.
 //
@@ -11,6 +11,12 @@
 //   node scripts/tjek-bred-layout.mjs --modspil --udspil-billeder=mappe   gemmer også skærmbillederne af øvelse 8 (S1 opgave 55)
 //   node scripts/tjek-bred-layout.mjs --modspil           kun Modspil og pixelsammenligningen af forsiden og vejledningen
 //   node scripts/tjek-bred-layout.mjs --modelvalg         kun Håndevaluerings nye skærme fra SPEC-modelvalg.md (vandret scroll)
+//   node scripts/tjek-bred-layout.mjs --spilplan          kun Spilplan og pixelsammenligningen af forsiden og vejledningen
+//
+// Spilplan (SPEC-spilplan.md, trin 3, accepttest 10): sporets forside, Indstillinger og hver type i Vælg selv før og
+// efter svaret har ingen vandret scroll ved 320, 390 og 1280 px på dansk og engelsk; ved 1280 px står opgaven og facit
+// i to spalter, og HTML'en er den samme som ved 390 px (tjekSpilplan). Spilplans kort og afsnit er nye og skjules i
+// billedet i begge apps, og "seks spor" skrives om til fire som de fem, så resten sammenlignes med tagget.
 //
 // Modelvalget (SPEC-modelvalg.md, accepttest 9): Håndevaluerings Indstillinger med kortet Model og skærmen "Hvilken
 // model?" (fra Indstillinger og fra adressen #haandevaluering/hvilken-model) har ingen vandret scroll ved 320, 390 og
@@ -50,7 +56,7 @@
 // "Dit svar … koster", tabellen med de rigtige rækker i grøn kant og dit svar stiplet, forklaringen, Ved bordet og Næste
 // opgave. Fra 1000 px står meldeforløbet og hånden til venstre og spørgsmålet og facit til højre, spalten dækker intet,
 // og HTML'en er den samme som ved 390 px. Rødt kun på ♥ og ♦, og tastaturet når svarknapperne og Næste opgave, også i en
-// session, hvor øvelse 8 trækkes. Pixelsammenligningen er mod v47-foer-udspil-skaerme; Modspils gruppe og afsnit og
+// session, hvor øvelse 8 trækkes. Pixelsammenligningen var mod v47-foer-udspil-skaerme (nu v55); Modspils gruppe og afsnit og
 // sidefoden er stadig skjult i begge apps, så vejledningens nye linjer om øvelse 8 ikke tæller med.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -60,13 +66,15 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const ROD = fileURLToPath(new URL('..', import.meta.url));
-const TAG = 'v47-foer-udspil-skaerme';
+const TAG = 'v55-foer-spilplan-skaerme';
 // Skærmnavne som argumenter begrænser pixelsammenligningen til dem; en forskel gemmes som billeder her.
 const KUN = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 // --modspil: kun Modspils tjek og pixelsammenligningen af de to skærme, Modspil ændrer (forsiden og vejledningen).
 const KUN_MODSPIL = process.argv.includes('--modspil');
 // --modelvalg: kun tjekket af modelvalgets nye skærme i Håndevaluering (SPEC-modelvalg.md, accepttest 9).
 const KUN_MODELVALG = process.argv.includes('--modelvalg');
+// --spilplan: kun Spilplans tjek og pixelsammenligningen af forsiden og vejledningen (SPEC-spilplan.md, trin 3).
+const KUN_SPILPLAN = process.argv.includes('--spilplan');
 const UDSPIL_BILLEDER = process.argv.find((a) => a.startsWith('--udspil-billeder='))?.slice('--udspil-billeder='.length);
 const BILLEDER = process.argv.find((a) => a.startsWith('--billeder='))?.slice('--billeder='.length);
 const FORSKELLE = join(tmpdir(), 'tjek-bred-layout');
@@ -211,9 +219,17 @@ async function chrome() {
           // Modspils gruppe på forsiden og afsnit i vejledningen er nye (SPEC-modspil.md, trin 2) og skjules i begge apps.
           // Velkomsten og vejledningen siger fem spor (Franks svar 2); i begge apps står der fire i billedet. I tagget
           // findes de fem spor ikke, så dér ændres intet.
+          // Spilplan (SPEC-spilplan.md, trin 3): kortet i Spilføring og afsnittet i vejledningen skjules på samme måde, og
+          // velkomsten og vejledningen siger seks spor, der også skrives om til fire. Pixelsammenligningen er på dansk.
           await kør(`window.scrollTo(0, 0); document.head.insertAdjacentHTML('beforeend', '<style>.site-footer, section.home-group[aria-labelledby="group-defense"] { display: none !important; }</style>');
             for (const d of document.querySelectorAll('details')) if (['Modspil', 'Defence'].includes(d.querySelector('summary')?.textContent.trim())) d.style.setProperty('display', 'none', 'important');
-            const fem = [['Appen har fem spor', 'Appen har fire spor'], ['The app has five tracks', 'The app has four tracks'], ['af de fem spor', 'af de fire spor'], ['of the five tracks', 'of the four tracks']];
+            for (const k of document.querySelectorAll('button.track-card[aria-label="Spilplan"]')) k.closest('.with-info')?.style.setProperty('display', 'none', 'important');
+            for (const d of document.querySelectorAll('details')) if (d.querySelector('summary')?.textContent.trim() === 'Spilplan') {
+              d.style.setProperty('display', 'none', 'important');
+              document.querySelector('a[href="#' + d.id + '"]')?.closest('li')?.style.setProperty('display', 'none', 'important');
+            }
+            const fem = [['Appen har fem spor', 'Appen har fire spor'], ['The app has five tracks', 'The app has four tracks'], ['af de fem spor', 'af de fire spor'], ['of the five tracks', 'of the four tracks'],
+              ['Appen har seks spor', 'Appen har fire spor'], ['The app has six tracks', 'The app has four tracks'], ['af de seks spor', 'af de fire spor'], ['of the six tracks', 'of the four tracks']];
             const tekster = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             for (let t = tekster.nextNode(); t; t = tekster.nextNode()) for (const [nu, før] of fem) if (t.data.includes(nu)) t.data = t.data.replace(nu, før);
             true`);
@@ -1266,6 +1282,124 @@ async function tjekModelvalg() {
   }
 }
 
+/**
+ * Spilplan (SPEC-spilplan.md, trin 3, accepttest 10): ingen vandret scroll ved 320, 390 og 1280 px på dansk og engelsk
+ * på sporets forside (også med ⓘ åbne), i Indstillinger og i hver type i Vælg selv, før og efter svaret med Om tallene
+ * foldet ud. Hver type åbnes i en tom fane, så første opgave i Tæl stikkene, Tæl taberne og Find kilden er bogens spil
+ * 5, 2 og 1; den anden opgave er fra datasættet. Fra 1000 px står opgaven og facit i to spalter (`.wide-left` med bordet
+ * til venstre, og i facit også Alle fire hænder; resten til højre), og bordets spalte dækker intet. Rødt står kun på ♥ og ♦, og HTML'en i
+ * opgaven og facit er den samme ved 390 og 1280 px. Grænsefladen står øverst i src/spilplan/skaerme/hjaelp.tsx (Vælg
+ * selvs knapper har `data-vaelg` 0–3, opgavens rod `data-opgavetype`, dommen `data-dom`). Rødt, indtil skærmene findes
+ * (session 3b).
+ */
+async function tjekSpilplan() {
+  const TYPER = ['Én farve', 'Tæl stikkene', 'Tæl taberne', 'Find kilden'];
+  const TEKST = { da: { indstillinger: 'Indstillinger', svar: 'Svar', næste: 'Næste opgave' }, en: { indstillinger: 'Settings', svar: 'Answer', næste: 'Next task' } };
+  const OPGAVE_HTML = `document.querySelector('[data-opgavetype]').outerHTML`;
+  const ingenScroll = async (s, navn) => {
+    const px = await s.kør('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+    tjek(px <= 0, `${navn}: ingen vandret scroll`, `${px} px for bredt`);
+  };
+  /** En tom fane (tom lagring) med Spilplans forside på sproget; sproget skiftes med knappen på appens forside. */
+  const åbnSpilplan = async (bredde, sprog) => {
+    const s = await b.fane(bredde, 900);
+    await s.gå(NU);
+    if (sprog === 'en') await s.klik('Skift sprog til engelsk');
+    await s.gå(`${NU}#spilplan`);
+    await venteTil(s, '[data-vaelg]', `Spilplans forside (#spilplan) med Vælg selvs knapper (data-vaelg)`);
+    return s;
+  };
+  const åbnInfo = (s) => s.kør(`(() => { for (const k of document.querySelectorAll('button[aria-label^="Hjælp: "], button[aria-label^="Help: "]')) if (k.getAttribute('aria-expanded') !== 'true') k.click(); return true; })()`);
+  /** Svarer (0 i talpanelet; i Find kilden Svar uden valg), venter på facit og folder Om tallene ud. */
+  const svar = async (s, sprog, nr) => {
+    if (nr !== 3) await s.klik('0');
+    await s.klik(TEKST[sprog].svar);
+    await venteTil(s, '[data-dom]', 'Facit');
+    await s.kør(`(() => { for (const d of document.querySelectorAll('details')) d.open = true; return true; })()`);
+    await vent(300);
+  };
+  const opgaven = async (s, navn, bredde, sprog, facit) => {
+    await ingenScroll(s, navn);
+    await rødtKunPåSymbolerne(s, navn);
+    if (bredde < 1000) return;
+    await toSpalter(s, '[data-opgavetype]', navn);
+    await ingenOverlap(s, navn);
+    // Alle fire hænder i venstre spalte i facit for opgave 1–3; etiketten kendes kun på dansk, før 3b har skrevet teksterne.
+    if (facit && sprog === 'da' && (await s.kør(`document.querySelector('[data-opgavetype]').dataset.opgavetype !== '0'`))) {
+      const iVenstre = await s.kør(`(() => {
+        // HTML'en følger rækkefølgen ved 390 px, så hænderne placeres med CSS; derfor måles kassen mod venstre spalte.
+        const e = [...document.querySelectorAll('[data-opgavetype] *')].find((x) => [...x.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() === 'Alle fire hænder'));
+        const v = document.querySelector('[data-opgavetype] > .wide-left');
+        if (!e || !v) return { e: !!e, v: !!v };
+        const k = e.getBoundingClientRect(), l = v.getBoundingClientRect();
+        return k.left >= l.left - 1 && k.right <= l.right + 1 ? true : { hænder: [Math.round(k.left), Math.round(k.right)], spalte: [Math.round(l.left), Math.round(l.right)] };
+      })()`);
+      tjek(iVenstre === true, `${navn}: Alle fire hænder står i venstre spalte`, JSON.stringify(iVenstre));
+    }
+  };
+  for (const sprog of ['da', 'en']) {
+    const på = sprog === 'da' ? 'dansk' : 'engelsk';
+    for (const bredde of [320, 390, 1280]) {
+      await del(`Spilplan på ${på} ved ${bredde} px: forsiden og Indstillinger`, async () => {
+        const s = await åbnSpilplan(bredde, sprog);
+        try {
+          await ingenScroll(s, `Spilplans forside på ${på} ved ${bredde} px`);
+          await rødtKunPåSymbolerne(s, `Spilplans forside på ${på} ved ${bredde} px`);
+          await åbnInfo(s);
+          await ingenScroll(s, `Spilplans forside med ⓘ på ${på} ved ${bredde} px`);
+          await s.kør('document.body.click(), true');
+          await s.klik(TEKST[sprog].indstillinger);
+          await ingenScroll(s, `Spilplans Indstillinger på ${på} ved ${bredde} px`);
+          await åbnInfo(s);
+          await ingenScroll(s, `Spilplans Indstillinger med ⓘ på ${på} ved ${bredde} px`);
+        } finally {
+          await s.luk();
+        }
+      });
+      for (const nr of [0, 1, 2, 3]) {
+        await del(`Spilplan på ${på} ved ${bredde} px: ${TYPER[nr]} i Vælg selv`, async () => {
+          const s = await åbnSpilplan(bredde, sprog);
+          try {
+            await s.kør(`document.querySelector('[data-vaelg="${nr}"]').click(), true`);
+            for (const hvilken of ['første opgave', 'anden opgave']) {
+              const navn = `Spilplan, ${TYPER[nr]}, ${hvilken} på ${på} ved ${bredde} px`;
+              await venteTil(s, 'body:not(:has([data-dom])) [data-opgavetype]', navn);
+              if (hvilken === 'første opgave' && nr > 0) {
+                const ref = await s.kør(`document.querySelector('[data-opgavetype]').dataset.ref`);
+                tjek(/:faste:/.test(ref ?? ''), `${navn}: bogens spil første gang`, `data-ref ${ref}`);
+              }
+              await opgaven(s, `${navn}: opgaven`, bredde, sprog, false);
+              await svar(s, sprog, nr);
+              await opgaven(s, `${navn}: facit`, bredde, sprog, true);
+              if (hvilken === 'første opgave') await s.klik(TEKST[sprog].næste);
+            }
+          } finally {
+            await s.luk();
+          }
+        });
+      }
+    }
+  }
+  // Kun CSS skifter: HTML'en i opgaven og facit er den samme ved 390 og 1280 px (Find kilden, bogens spil 1).
+  await del('Spilplan: samme HTML ved 390 og 1280 px', async () => {
+    const html = async (bredde) => {
+      const s = await åbnSpilplan(bredde, 'da');
+      try {
+        await s.kør(`document.querySelector('[data-vaelg="3"]').click(), true`);
+        await venteTil(s, '[data-opgavetype]', 'Find kilden');
+        const før = await s.kør(OPGAVE_HTML);
+        await svar(s, 'da', 3);
+        return [før, await s.kør(OPGAVE_HTML)];
+      } finally {
+        await s.luk();
+      }
+    };
+    const [smal, bred] = [await html(390), await html(1280)];
+    tjek(smal[0] === bred[0], 'Spilplan-opgaven: samme HTML ved 390 og 1280 px');
+    tjek(smal[1] === bred[1], 'Spilplans facit: samme HTML ved 390 og 1280 px');
+  });
+}
+
 // Appen før: en worktree af tagget med node_modules lånt fra arbejdsmappen (en junction på Windows).
 function lavFør() {
   const mappe = mkdtempSync(join(tmpdir(), 'bred-foer-'));
@@ -1302,7 +1436,7 @@ const åbn = async (skærm, bredde, højde, url = NU) => {
 try {
   let s;
   if (KUN_MODELVALG) await tjekModelvalg();
-  if (!KUN_MODSPIL && !KUN_MODELVALG) {
+  if (!KUN_MODSPIL && !KUN_MODELVALG && !KUN_SPILPLAN) {
   // Træning ved 1280 px: bordet til venstre, opgaven til højre, højst 1120 px i midten; overskrift og faner i fuld bredde.
   s = await åbn('træning', 1280, 900);
   await toSpalter(s, '.fb-task', 'Træning', { toppe: true });
@@ -1565,12 +1699,15 @@ try {
   }
 
   // Modspil (SPEC-modspil.md, trin 2): skærmene som mock-up'en, bredt layout, rødt og tastaturet.
-  if (!KUN_MODELVALG) await tjekModspil();
+  if (!KUN_MODELVALG && !KUN_SPILPLAN) await tjekModspil();
+
+  // Spilplan (SPEC-spilplan.md, trin 3): ingen vandret scroll, to spalter fra 1000 px, rødt og samme HTML.
+  if (!KUN_MODELVALG && !KUN_MODSPIL) await tjekSpilplan();
 
   // Under 1000 px er intet ændret. Chrome kan en sjælden gang kantutjævne en enkelt pixel tekst anderledes, når maskinen
-  // har travlt, så en forskel prøves én gang til med nye faner; en rigtig forskel kommer igen. Med --modspil kun de to
-  // skærme, Modspil ændrer: forsiden (gruppen) og vejledningen (afsnittet), begge med Modspil skjult.
-  const sammenlignes = KUN_MODELVALG ? [] : KUN_MODSPIL ? ['forside', 'vejledning'] : Object.keys(SKÆRME);
+  // har travlt, så en forskel prøves én gang til med nye faner; en rigtig forskel kommer igen. Med --modspil og
+  // --spilplan kun de to skærme, sporet ændrer: forsiden (kortet) og vejledningen (afsnittet), begge med sporet skjult.
+  const sammenlignes = KUN_MODELVALG ? [] : KUN_MODSPIL || KUN_SPILPLAN ? ['forside', 'vejledning'] : Object.keys(SKÆRME);
   for (const skærm of sammenlignes.filter((k) => !KUN.length || KUN.includes(k))) {
     for (const bredde of [999, 390]) {
       let forskel, billeder;
