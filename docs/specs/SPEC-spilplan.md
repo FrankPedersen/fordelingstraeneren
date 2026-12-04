@@ -1176,3 +1176,13 @@ Tabellerne under "Tekster til gennemgang" i session 3b viser ordlyden før de to
 3. **Den mørke kant** i venstre side af boksene Tempoet og Bogens pointe fjernes.
 
 Er hele suiten, sprogtjekket og `--spilplan` derefter grønne, er trin 3 godkendt.
+
+### Trin 3 flettet og udgivet (4. december 2026, Claude Code)
+
+- Efter Franks svar på session 3c: `npx tsc --noEmit -p .` ren; suiten i forgrunden: shard 1/4: 408 grønne; 2/4: 407; 3/4: 398 og 1 sprunget over; 4/4: 358 og 1 sprunget over (1571 grønne, 2 sprunget over, ingen røde); `node scripts/sprogtjek.ts`: ingen ukendte ord; `node scripts/tjek-bred-layout.mjs --spilplan`: alt grønt.
+- Flettet i `main` uden fast-forward (`f7b0df2`) og pushet sammen med tagget `v55-foer-spilplan-skaerme`. Udgivelsen (Actions #95) lykkedes.
+- Live-tjekket på www.kontraktbridge.dk/fordelingstraeneren/ ved 390 og 1280 px: alt grønt (56 punkter): kortet på appens forside, sporets forside og ⓘ, fire opgaver af hver type uden vandret scroll i facit, Tempoets nye tekst og boksene uden kant. Skærmbilleder og log i `../skaermbilleder/spilplan/live/`.
+- Specen er arkiveret i `docs/specs/`, grenen `spilplan-skaerme` slettet og `../SYSTEM.md` opdateret. `model/sprog.test.ts` læser nu specen i `docs/specs/`.
+- **Til næste ændring:** vagttesten `skaerme/intet-andet.test.ts` sammenligner arbejdsmappen med `v55-foer-spilplan-skaerme`. Den bliver derfor rød lokalt ved næste ændring uden for Spilplan, indtil den afgrænses til et fast commit (`f7b0df2`).
+
+**Tokenforbrug** (fra sessionens log, talt én gang pr. svar, efter optællingen i session 3c og til og med optællingen før dette afsnit, så resten af 3c's afrapportering er med): nye input 34, skrevet til cachen 48 429, læst fra cachen 2 485 882, output 12 679.

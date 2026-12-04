@@ -49,7 +49,7 @@ describe('Sproget (accepttest 8)', () => {
   });
 
   it('"Tekster og tal til gennemgang" står under Afklaret i specen', () => {
-    const spec = readFileSync(`${ROOT}SPEC-spilplan.md`, 'utf8');
+    const spec = readFileSync(`${ROOT}docs/specs/SPEC-spilplan.md`, 'utf8');
     const afklaret = spec.slice(spec.indexOf('## Afklaret'));
     expect(spec.includes('## Afklaret')).toBe(true);
     expect(afklaret).toMatch(/^#+ .*Tekster og tal til gennemgang/m);
