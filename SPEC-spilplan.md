@@ -1168,3 +1168,11 @@ Tabellerne under "Tekster til gennemgang" i session 3b viser ordlyden før de to
 **Tokenforbrug** (session 3c, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 50, skrevet til cachen 122 019, læst fra cachen 2 667 496, output 16 894.
 
 **Næste:** Frank prøver sporet og svarer på punkt 1. Der er ikke flettet eller pushet.
+
+### Franks svar på session 3c (4. december 2026)
+
+1. **Boksen Tempoet** får teksten "Kontrakten går ned i de fleste fordelinger (dobbeltdummy). En typisk årsag er tempoet: modparten kommer først til og tager sine stik." / "The contract fails in most deals (double dummy). A typical cause is tempo: the opponents get in first and take their tricks." Den er også rettet i rettelse 2 og i testene.
+2. **ⓘ ved Bogens regel** får sin tekst fra 3b tilbage ("Reglerne fra kapitel 2, som facit …" og den engelske).
+3. **Den mørke kant** i venstre side af boksene Tempoet og Bogens pointe fjernes.
+
+Er hele suiten, sprogtjekket og `--spilplan` derefter grønne, er trin 3 godkendt.
