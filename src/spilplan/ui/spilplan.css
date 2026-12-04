@@ -483,7 +483,6 @@
   display: grid;
   gap: var(--space-6);
   padding: var(--space-14) var(--space-16);
-  border-left: 4px solid var(--accent-line);
   border-radius: var(--radius-12);
   background: var(--accent-soft);
 }

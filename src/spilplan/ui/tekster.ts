@@ -139,7 +139,7 @@ const DA = {
     iDag: 'Dagens session har fire opgaver, én af hver type i tilfældig rækkefølge. En hånd, der gik galt, kommer igen til repetition efter 1, 2, 4, 8 og 16 dage. Sessionen tæller i din streak, når status vises.',
     vaelgSelv:
       'Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil. Sessionerne i Vælg selv giver også XP og tæller i streaken.',
-    bogensRegel: 'Reglerne bygget på kapitel 2 i Planen der vinder, som facit i alle fire opgavetyper følger. Chancerne for kilderne er regnet for farven for sig med Farvebehandlings løser.',
+    bogensRegel: 'Reglerne fra kapitel 2, som facit i alle fire opgavetyper følger. Chancerne for kilderne er regnet for farven for sig med Farvebehandlings løser.',
     data: 'En eksport gemmer Spilplans data som en fil; en import viser først et resumé, før dine data erstattes.',
     status: 'Resultatet af sessionen. Streak og XP hører til Spilplan, adskilt fra de andre spor.',
   },
@@ -267,7 +267,7 @@ const EN: Tekster = {
     iDag: 'Today’s session has four tasks, one of each type in random order. A hand that went wrong comes back for review after 1, 2, 4, 8 and 16 days. The session counts in your streak when the status is shown.',
     vaelgSelv:
       'Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a deal from the book. Sessions of one type also give XP and count in the streak.',
-    bogensRegel: 'The rules based on chapter 2 of Planen der vinder, which the solution in all four task types follows. The odds for the sources are computed for the suit on its own with the Suit combinations solver.',
+    bogensRegel: 'The rules from chapter 2, which the solution in all four task types follows. The odds for the sources are computed for the suit on its own with the Suit combinations solver.',
     data: 'An export saves Game plan’s data as a file; an import first shows a summary before your data are replaced.',
     status: 'The result of the session. The streak and XP belong to Game plan, separate from the other tracks.',
   },
