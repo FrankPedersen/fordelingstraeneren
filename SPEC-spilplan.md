@@ -1,6 +1,6 @@
 # SPEC – Spilplan v1: tæl stik, tæl tabere, find kilden
 
-2. december 2026 · rådgiveren · version 4 (Franks svar på session 2a's fire spørgsmål er indarbejdet, se Afklaret)
+2. december 2026 · rådgiveren · version 5 (4. december: trin 3 rettet efter mock-up'en og Franks valg, se Afklaret; version 4 indarbejdede Franks svar på session 2a)
 
 Opgave H i `PLAN-aabne-opgaver.md` (bølge 4, Fordelingstræneren). Et nyt spor **Spilplan** i gruppen Spilføring, ved siden af Farvebehandling. Sporet træner andet skridt i Franks bog *Planen der vinder* (kapitel 2, Regnskabet):
 
@@ -60,6 +60,8 @@ Syd er spilfører, Nord er bordet. Opgaven viser Nords og Syds hænder og kontra
 | 3 | 2 (4M) |
 | 4 | 3 i 3NT |
 | 5 | 3 i 4M og blandet 1–3 |
+
+Niveauerne findes i modellen (trin 2), men brugerfladen har ingen niveauer: forsiden har Dagens session og Vælg selv (Franks valg 4. december 2026, se Trin 3).
 
 Sessionen, Leitner, streak, XP, niveauskift, lagring, eksport og import følger Modspil v1 (`src/modspil/training/` og `storage.ts`) som mønster, men koden ligger i sporets egen mappe.
 
@@ -124,26 +126,54 @@ Mock-up af skærmene laves i rådgiverchatten efter trin 2 (som Modspil v2).
 
 Gren `spilplan-skaerme`, tag `v55-foer-spilplan-skaerme`.
 
-- `src/spilplan/ui/`: sporets forside, sessionen, opgaven og facit i samme HTML ved alle bredder, to spalter fra 1000 px (bordet til venstre), Indstillinger (niveau, eksport og import) og ⓘ på begge sprog. Bordet er klassisk med Nord øverst og Syd nederst.
-- Lagring i `spilplan:v1` (nyt skema, godkendes af Frank i 3a).
-- Appen: én linje i `src/app/tracks.ts` (kortet i Spilføring efter Analyse, `TRACK_ITEMS` med ⓘ), ruten i `App.tsx` (indlæses dovent), `status.ts` (læser `spilplan:v1` uden at skrive) og afsnittet i `GuideScreen.tsx`. Forsiden får seks spor, og Spilplan tæller med i I dag.
+**Forbilledet** er mock-up'en "Spilplan – mockup" (Claude-artefakt, https://claude.ai/artifact/HTu7Av1kW7cDSyfCapJWqQ; kopi i `docs/specs/design/spilplan/`, lagt af rådgiveren 4. december og committet i 3a). Board 11C er facit; 11A og 11B er fravalgte varianter, og de andre facit-boards er tegnet med B's tabel, men skal bygges som 11C. Streak, XP og tider i mock-up'en er pynt. Er mock-up'en og specen uenige, gælder specen.
+
+## Skærmene
+
+- **Fælles:** `src/spilplan/ui/` med forsiden, sessionen, opgaven, facit og Indstillinger i samme HTML ved alle bredder. Under 1000 px én kolonne; fra 1000 px to spalter som de andre spor (bordet i venstre spalte på `board-column`, spørgsmålet og facit til højre). Bordet er klassisk med Nord · bordet øverst og Syd · dig nederst; i opgaven står Vest og Øst som "?", i facit med deres kort. ⓘ på begge sprog. Kun ♥ og ♦ er røde. Ingen hp ved hænderne i v1.
+- **Ingen niveauer i brugerfladen** (Franks valg). Modellens niveauer (`src/spilplan/model/`) bliver liggende og bruges ikke af skærmene.
+- **Forsiden** (board 1 og 13): overskriften Spilplan med ⓘ og en indledning; streak, XP og antallet af opgaver til repetition; kortet **I dag** med Start dagens session: fire opgaver blandet fra alle fire typer, med repetition (Leitner) som i Modspil; kortet **Vælg selv** med fire knapper (Én farve, Tæl stikkene, Tæl taberne, Find kilden), der hver starter en session med fire opgaver af den type, hvor Find kilden blander 3NT og 4♥/4♠; kortet **Bogens regel** med tre linjer (sans, farve, underskuddet; teksten i mock-up'en er rådgiverens forslag) og knappen Indstillinger. Begge slags sessioner giver XP og tæller i streak og i appens I dag, når status vises.
+- **Opgavens hoved:** "Dagens session · opgave 2 af 4" eller "Vælg selv · opgave 1 af 4", og opgavetypen som mærke.
+- **Bogens spil:** første gang Tæl stikkene, Tæl taberne og Find kilden trænes (i Dagens session eller Vælg selv), er første opgave af typen bogens spil 5, 2 og 1, med "bogens spil N" ved kontrakten. `spilplan:v1` husker, at spillet er vist, og det kommer ikke igen af sig selv.
+- **Svarene:** opgave 0–2 med talpanelet (som Håndevalueringens `Talpanel`: display, 1–9, ⌫, 0 og Svar). Opgave 3 med fire farveknapper (flervalg, `aria-pressed`) og Svar. Svar er aktiv, også uden valg, og intet valg giver forkert (Franks valg).
+- **Dommen:** rigtigt med ✓ i ok-farverne; forkert med ✕ på `fb-miss`-fladen som Modspil v2; halvt rigtigt med ½ på `fb-hit`-fladen (Franks valg, selv om `fb-hit` ellers kun bruges i Farvebehandling). Under dommen står "Dit svar: N" (opgave 0–2) eller "Dit valg: ♣" (opgave 3). I opgave 3 viser de fire farver efter svaret "✓ kilde" (valgt kilde, ok-kant), "kilde · mangler" (ikke valgt kilde, stiplet ok-kant), "ikke kilde" (ikke valgt) eller "ikke kilde · valgt" (stiplet grå kant på `bad-bg`).
+- **Facit i opgave 1–3** (board 11C), i denne rækkefølge ved 390 px:
+  1. dommen;
+  2. **Regnskabet:** modellens intro-linje, en tabel med farve, Nord, Syd og sikre stik eller tabere ("(trumf)" ved trumffarven), rækken I alt og modellens sumlinje;
+  3. **Kilderne, den sikreste først:** en tabel med farve, type, "+1 stik" og "+2 stik" med to decimaler eller "sikker" ("–", når der ikke er en chance), og i opgave 3 markeringen af de valgte farver. "(modparten kan få et stik i farven)" står som undertekst ved typen. En linje under tabellen forklarer kolonnerne. Derefter **I ord** med modellens sætninger, "Ved flere kilder vælges den sikreste." og i farve linjen om afkast;
+  4. boksen **Tempoet** (rettelse 2) eller **Bogens pointe** (noterne i spil 1 og 5);
+  5. **Alle fire hænder** med dobbeltdummy-linjerne;
+  6. **Om tallene** foldet sammen (`<details>`) med forbeholdene;
+  7. Næste opgave.
+
+  Fra 1000 px står Alle fire hænder i venstre spalte og resten til højre i samme rækkefølge.
+- **Facit i opgave 0** (board 4): dommen, reglen (modellens intro-linje) og en ny linje, der forklarer farven (Franks valg). Tabere: "Syd har 2 kort i ♥, og farven giver 0 garanterede stik med bordets ♥ 9654 som dækning. Af Syds 2 første kort er 2 tabere." (trumfhånden og den anden hånd navngives efter, hvem der er trumfhånd). Sikre stik: "♦ D986 / E52: 1 stik kan tages fra toppen uden at afgive stikket, også i den værste sidning." Engelsk tilsvarende.
+- **Indstillinger** (board 2): kun Dine data med eksport og import (resumé før erstatning, seneste eksport) som Modspil. Intet niveauvalg.
+- **Lagring** i `spilplan:v1` (nyt skema, godkendes af Frank i 3a): bunken til repetition, streak, XP, sessionerne, hvilke af bogens spil der er vist, og seneste eksport.
+- **Appen:** én linje i `src/app/tracks.ts` (kortet i Spilføring efter Analyse, `TRACK_ITEMS` med ⓘ), ruten i `App.tsx` (indlæses dovent), `status.ts` (læser `spilplan:v1` uden at skrive) og afsnittet i `GuideScreen.tsx`. Forsiden får seks spor, og Spilplan tæller med i I dag.
 - `SPEC.md` får ikke sporet (som de andre spor); `CLAUDE.md` får afsnittet Spilplan.
+- **Tekster til gennemgang:** alle nye tekster (forsiden, Vælg selv, Bogens regel, kolonnerne, I ord, Tempoet, Bogens pointe, Om tallene, farvernes tilstande, opgave 0-linjerne og ⓘ) står på dansk og engelsk under Afklaret i 3b, og Frank godkender dem før fletning. ⓘ-teksterne er Franks.
 
 Fire rettelser fra gennemgangen af session 2c (Franks svar 4. december 2026) laves i 3b, og 3a skriver tests for dem:
 
-1. Noten i spil 1 (`BOG_NOTER` i `forklaring.ts`) bliver: "Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her." / "Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here."
-2. Holder dobbeltdummy i under 5 af 10 fordelinger, får facit linjen: "Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet)." / "The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo)."
-3. "sikker for ét stik mere …, sikker for to stik mere" skrives sammen til "sikker for ét og to stik mere" (engelsk tilsvarende).
-4. Ved underskud over 2 i opgave 1 og 2 får facit linjen: "Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver." / "The odds are computed for up to two more tricks per suit; a larger deficit needs several suits."
+1. Noten i spil 1 (`BOG_NOTER` i `forklaring.ts`) bliver: "Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her." / "Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here." Den står i boksen Bogens pointe.
+2. Holder dobbeltdummy i under 5 af 10 fordelinger (under 25 af 50), får facit boksen Tempoet med linjen: "Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet)." / "The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo)."
+3. "sikker for ét stik mere …, sikker for to stik mere" skrives sammen til "sikker for ét og to stik mere" (engelsk tilsvarende), med "(modparten kan få et stik i farven)" efter, når den gælder. I tabellen står "sikker" i begge kolonner.
+4. Ved underskud over 2 i opgave 1 og 2 får facit linjen: "Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver." / "The odds are computed for up to two more tricks per suit; a larger deficit needs several suits." Den står under tabellen over kilderne.
 
 ## Accepttest for trin 3 (skrives først og skal være røde)
 
-1. Spilplan står på forsiden i Spilføring med streak, niveau og ⓘ, og tæller med i I dag.
-2. En session kører fra start til status i jsdom på dansk og engelsk; svarene gemmes i `spilplan:v1`, og eksport og import bevarer dem.
-3. Facit viser regnskabet farve for farve, kilderne og alle fire hænder.
-4. Ingen dansk tekst på de engelske skærme; fagord og bydeform er grønne.
-5. `node scripts/tjek-bred-layout.mjs --spilplan` finder ingen vandret scroll ved 320, 390 og 1280 px, og de eksisterende sammenligninger er uændrede.
-6. `npm test` er grøn, og de andre spor er uændrede (vagttest som `intet-andet.test.ts`).
+1. Spilplan står på appens forside i Spilføring med streak og ⓘ og tæller med i I dag.
+2. Dagens session kører fra start til status i jsdom på dansk og engelsk og trækker fra alle fire typer (1000 seeds); Vælg selv trækker kun den valgte type, og Find kilden både 3NT og 4♥/4♠. Svarene gemmes i `spilplan:v1`, og eksport og import bevarer dem.
+3. Forsiden og Indstillinger viser intet niveau, og svarene ændrer ikke, hvilke typer der trækkes.
+4. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil 5, 2 og 1 med "bogens spil N"; anden gang kommer spillet ikke af sig selv.
+5. Facit for bogens spil 1, 2 og 5 viser regnskabet farve for farve, kilderne i tabellen med to decimaler (fx 95,16 % og 26,48 % i spil 1), I ord, alle fire hænder og dobbeltdummy, i rækkefølgen ovenfor; Om tallene er foldet sammen.
+6. De fire rettelser: spil 1's nye note; Tempoet ved under 5 af 10 (3NT-opgave 10 og 3NT-opgave 2, 4M-opgave 2) og ikke ved 5 af 10 eller mere (spil 1); "sikker for ét og to stik mere" (3NT-opgave 1 og 3NT-opgave 10); linjen ved underskud over 2 (3NT-opgave 1) og ikke ved 1–2.
+7. Find kilden: rigtigt, halvt og forkert med farvernes fire tilstande; Svar uden valg giver forkert.
+8. Facit i opgave 0 har den nye linje (♦ D986 / E52 og ♥ 9654 / 87 som ovenfor).
+9. Ingen dansk tekst på de engelske skærme; fagordstesten, bydeformstesten og sprogtjekket er grønne.
+10. `node scripts/tjek-bred-layout.mjs --spilplan` finder ingen vandret scroll ved 320, 390 og 1280 px, og de eksisterende sammenligninger er uændrede.
+11. `npm test` er grøn, og de andre spor er uændrede (vagttest som `intet-andet.test.ts`).
 
 ---
 
@@ -156,6 +186,8 @@ Fire rettelser fra gennemgangen af session 2c (Franks svar 4. december 2026) lav
 | `src/farvebehandling/`, `src/modspil/`, `tools/udspil/` | bruges som bibliotek | ændres |
 | `src/app/tracks.ts`, `App.tsx`, `status.ts`, `screens/GuideScreen.tsx` | trin 3: sporet som beskrevet | andre spor |
 | `scripts/tjek-bred-layout.mjs` | trin 3: flaget `--spilplan` | de eksisterende tjek |
+| `docs/specs/design/spilplan/` | trin 3: mock-up'ens kopi (committes i 3a) | – |
+| `src/spilplan/model/` (trin 2's tests) | trin 3: de fire rettelser, opgave 0-linjen og bogens spil i sessionen; trin 2's tests rettes kun for dem | andre ændringer af regnskab, kilder og chancer |
 | `CLAUDE.md` | undtagelsen for datasættet og afsnittet Spilplan | andet |
 | Eksisterende tests | kun tests, der tæller sporene på forsiden (fem → seks) | andre |
 | `../SYSTEM.md` | en linje pr. flettet trin og datoen | hemmeligheder |
@@ -184,6 +216,10 @@ Claude Code stopper efter hver session og skriver under Afklaret: valg, afvigels
 ## Besked til Claude Code (session 1a)
 
 > Læs `SPEC-spilplan.md`, `CLAUDE.md`, `../CLAUDE.md`, `tools/udspil/README.md` og kapitel 2 i `../planen-der-vinder.html`. Tag `main` som `v53-foer-spilplan-data`, og opret grenen `spilplan-data`. Lav session 1a: accepttest 1–5 for trin 1 (de skal være røde), generatoren og kontrollen i `tools/spilplan/` og en prøvekørsel med 2 opgaver pr. kontrakt i en midlertidig mappe. Kør testene i forgrunden. Skriv under Afklaret, og stop.
+
+## Besked til Claude Code (session 3a)
+
+> Læs `SPEC-spilplan.md` (Trin 3 og "Franks svar på mock-up'en" under Afklaret), `CLAUDE.md`, `../CLAUDE.md` og mock-up'en i `docs/specs/design/spilplan/` (board 11C er facit; 11A og 11B er fravalgt). Tag `main` som `v55-foer-spilplan-skaerme`, og opret grenen `spilplan-skaerme`. Commit specen og mock-up'ens kopi på grenen. Lav session 3a: accepttest 1–11 for trin 3 (de skal være røde) og forslaget til skemaet `spilplan:v1` til Franks godkendelse. Kør testene i forgrunden. Skriv under Afklaret (valg, afvigelser og tokenforbruget i fire tal), og stop.
 
 ## Afklaret
 
@@ -816,3 +852,19 @@ Trin 2 er godkendt, når testene er grønne. De fire punkter under "Til gennemga
 ### Trin 2 flettet (4. december 2026)
 
 Godkendt af Frank. `npx vitest run src/spilplan src/sprog` (15 filer, 82 tests) og `tsc` var grønne. `spilplan-model` er flettet ind på `main` uden fast-forward i `27efc7f`; `main` og tagget `v54-foer-spilplan-model` er pushet, og grenen er slettet. Specen bliver i roden til trin 3.
+
+### Franks svar på mock-up'en (4. december 2026)
+
+Mock-up'en "Spilplan – mockup" blev lavet i rådgiverchatten 4. december med 16 boards (forsiden, Indstillinger, opgave 0–3 med facit og tre boards ved 1280 px) og to varianter af facit. Franks svar:
+
+1. **Facit:** begge varianter, altså tabellen og modellens sætninger (board 11C). Om tallene er foldet sammen (rådgiverens valg; Frank kan rette det).
+2. **Procenterne** med to decimaler, også i tabellen.
+3. **Bogens spil** 5, 2 og 1 er første opgave første gang typen trænes (først formuleret som "når niveau 2–4 nås"; med punkt 8 bliver det første gang typen trænes).
+4. **Tempoet** i en fremhævet boks lige efter kilderne; noterne til bogens spil i samme form med overskriften Bogens pointe.
+5. **Rækkefølgen i facit** som i mock-up'en.
+6. **Halvt rigtigt** med ½ på blå flade og farvernes tilstande.
+7. **Svar i Find kilden** er aktiv, også uden valg; intet valg giver forkert.
+8. **Ingen niveauer:** Dagens session (blandet) og Vælg selv (én type) på forsiden; Indstillinger har kun eksport og import.
+9. **Kortet Bogens regel** er med på forsiden.
+10. **Den ekstra linje** i facit for opgave 0 er med.
+11. **Ingen hp** ved hænderne i v1.

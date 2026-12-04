@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T06:50:00Z"
+ },
+ "title": "Spilplan – mockup",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1520,
+   "title": "1 · Sporets forside"
+  },
+  "Indstillinger.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "2 · Indstillinger"
+  },
+  "Opgave0.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "3 · Opgave 0: Én farve (sikre stik i ♦)"
+  },
+  "Opgave0Facit.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "4 · Opgave 0, facit (tabere i ♥, svar 3)"
+  },
+  "Opgave1.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 390,
+   "h": 1080,
+   "title": "5 · Opgave 1 (bogens spil 5)"
+  },
+  "Opgave1Facit.dc.html": {
+   "x": 470,
+   "y": 1880,
+   "w": 390,
+   "h": 2030,
+   "title": "6 · Facit, spil 5 (rigtigt)"
+  },
+  "Opgave1FacitData.dc.html": {
+   "x": 940,
+   "y": 1880,
+   "w": 390,
+   "h": 1990,
+   "title": "7 · Facit, 3NT-opgave 1 (underskud 3)"
+  },
+  "Opgave2.dc.html": {
+   "x": 0,
+   "y": 4270,
+   "w": 390,
+   "h": 1100,
+   "title": "8 · Opgave 2 (bogens spil 2)"
+  },
+  "Opgave2Facit.dc.html": {
+   "x": 470,
+   "y": 4270,
+   "w": 390,
+   "h": 2050,
+   "title": "9 · Facit, spil 2 (svar 3)"
+  },
+  "Opgave3.dc.html": {
+   "x": 0,
+   "y": 6680,
+   "w": 390,
+   "h": 1120,
+   "title": "10 · Opgave 3 (bogens spil 1, ♣ valgt)"
+  },
+  "Opgave3FacitA.dc.html": {
+   "x": 470,
+   "y": 6680,
+   "w": 390,
+   "h": 2110,
+   "title": "11A · Facit, variant A: modellens sætninger"
+  },
+  "Opgave3FacitB.dc.html": {
+   "x": 940,
+   "y": 6680,
+   "w": 390,
+   "h": 2010,
+   "title": "11B · Facit, variant B: tabel"
+  },
+  "Opgave3FacitData.dc.html": {
+   "x": 1410,
+   "y": 6680,
+   "w": 390,
+   "h": 2030,
+   "title": "12 · Facit, 3NT-opgave 10 (0 af 50)"
+  },
+  "BredForside.dc.html": {
+   "x": 0,
+   "y": 9150,
+   "w": 1280,
+   "h": 1120,
+   "title": "13 · Forsiden ved 1280 px",
+   "expand": "fill"
+  },
+  "BredOpgave2.dc.html": {
+   "x": 1360,
+   "y": 9150,
+   "w": 1280,
+   "h": 820,
+   "title": "14 · Tæl taberne ved 1280 px",
+   "expand": "fill"
+  },
+  "BredFacit.dc.html": {
+   "x": 2720,
+   "y": 9150,
+   "w": 1280,
+   "h": 1400,
+   "title": "15 · Find kilden, facit ved 1280 px (variant B)",
+   "expand": "fill"
+  },
+  "Opgave3FacitC.dc.html": {
+   "x": 2320,
+   "y": 6680,
+   "w": 390,
+   "h": 2110,
+   "title": "11C · Facit, begge: tabel med decimaler og sætningerne"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Indstillinger.dc.html",
+  "Opgave0.dc.html",
+  "Opgave0Facit.dc.html",
+  "Opgave1.dc.html",
+  "Opgave1Facit.dc.html",
+  "Opgave1FacitData.dc.html",
+  "Opgave2.dc.html",
+  "Opgave2Facit.dc.html",
+  "Opgave3.dc.html",
+  "Opgave3FacitA.dc.html",
+  "Opgave3FacitB.dc.html",
+  "Opgave3FacitC.dc.html",
+  "Opgave3FacitData.dc.html",
+  "BredForside.dc.html",
+  "BredOpgave2.dc.html",
+  "BredFacit.dc.html"
+ ],
+ "notes": {
+  "titel": {
+   "x": 0,
+   "y": -300,
+   "text": "Spilplan v1 · trin 3 · mockup af skærmene",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "row1": {
+   "x": 0,
+   "y": 1640,
+   "text": "Opgave 1 · Tæl stikkene",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "row2": {
+   "x": 0,
+   "y": 4030,
+   "text": "Opgave 2 · Tæl taberne",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "row3": {
+   "x": 0,
+   "y": 6440,
+   "text": "Opgave 3 · Find kilden",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "row4": {
+   "x": 0,
+   "y": 8910,
+   "text": "1280 px · to spalter, bordet til venstre",
+   "kind": "title1",
+   "maxW": 4000
+  },
+  "eksempler": {
+   "x": 1880,
+   "y": 0,
+   "w": 360,
+   "fill": "orange",
+   "text": "Eksemplerne: bogens spil 1 (Find kilden), 2 (Tæl taberne) og 5 (Tæl stikkene) og fra datasættet 3NT-opgave 1 (underskud 3), 3NT-opgave 10 (Find kilden, dobbeltdummy 0 af 50) og 4M-opgave 1 (♥ 9654 / 87 i opgave 0). Hænder, regnskab, kilder og dobbeltdummy er taget fra \"Tekster og tal til gennemgang\" i SPEC-spilplan.md (session 2b og 2c). Streak, XP og tider er kun pynt."
+  },
+  "nye": {
+   "x": 1410,
+   "y": 1880,
+   "w": 360,
+   "fill": "green",
+   "text": "De fire rettelser fra 2c:\n1. Noten i spil 1 (Vest med hjerterne): board 11A, 11B og 15 (\"Bogens pointe\").\n2. Dobbeltdummy under 5 af 10: board 12 (boksen \"Tempoet\").\n3. \"sikker for ét og to stik mere\": board 7 (♠) og 12 (♦); i tabellen står det som \"sikker\" i begge kolonner.\n4. Underskud over 2: board 7 (fed linje under kilderne)."
+  },
+  "aabne": {
+   "x": 940,
+   "y": 4270,
+   "w": 360,
+   "fill": "gray",
+   "text": "Småting i mock-up'en: opgave 0's forklaring i board 4 (\"Begge kort er tabere …\") er et forslag; modellen har kun dommen og reglen. Rødt kun på ♥ og ♦. Rigtigt = grøn kant, forkert = ✕ på orange flade som i Modspil v2, halvt = ½ på blå flade (nyt). En kilde, der ikke er valgt, står med stiplet grøn kant og \"mangler\"."
+  },
+  "varianter": {
+   "x": 1880,
+   "y": 6680,
+   "w": 360,
+   "fill": "blue",
+   "text": "Frank vælger: A, B eller C.\nA: kilderne som modellens sætninger med to decimaler, og \"Om tallene\" altid synligt.\nB: kilderne som tabel (type, +1, +2 i hele procent, dit valg markeret), og \"Om tallene\" foldet sammen.\nC (Franks svar 4. dec.: begge, med decimaler): tabellen med to decimaler og sætningerne under den; \"Om tallene\" foldet sammen.\nBoard 6, 7, 9, 12 og 15 er tegnet med B; procenterne bliver med decimaler."
+  },
+  "bred": {
+   "x": 4080,
+   "y": 9150,
+   "w": 360,
+   "fill": "blue",
+   "text": "Fra 1000 px: bordet (alle fire hænder i facit) i venstre spalte på 420 px, spørgsmålet og facit til højre. Samme HTML og rækkefølge som på mobil; kun CSS skifter. Ved 390 px står bordet med alle fire hænder efter kilderne."
+  },
+  "franks_valg": {
+   "x": 2320,
+   "y": 0,
+   "w": 380,
+   "fill": "green",
+   "text": "Franks svar 4. dec.: ingen niveauer. Forsiden har Dagens session (fire opgaver blandet fra alle fire typer, med repetition) og Vælg selv (fire opgavetyper, Find kilden blander 3NT og 4♥/4♠). Streak og XP bliver; Indstillinger har kun eksport og import. Svar i Find kilden er aktiv uden valg (intet valg = forkert). Kortet \"Bogens regel\" er med, og det samme er den ekstra linje i opgave 0's facit. Ingen hp ved hænderne. Facit som 11C med to decimaler."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Fordelingstræneren",
+   "namespace": "fordelingstraeneren",
+   "artifact": "b04aa107-9ceb-4eab-b388-d482ea19de3a",
+   "version": null,
+   "copiedAt": "2026-12-04T06:46:37Z"
+  }
+ ]
+}
