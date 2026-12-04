@@ -510,6 +510,19 @@
   margin: 0;
 }
 
+/* På de smalleste skærme (320 px) skal regnskabets og kildernes tabeller være inden for kortet (accepttest 10). */
+@media (max-width: 359.98px) {
+  .sp-tabel {
+    font-size: var(--type-small);
+  }
+
+  .sp-tabel th,
+  .sp-tabel td {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+}
+
 /* Under 1000 px står Indstillinger sidst på sporets forside (board 1). */
 @media (max-width: 999.98px) {
   .sp-forside > .sp-indstillinger {

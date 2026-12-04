@@ -35,8 +35,8 @@ const SPIL1 = {
 const SPIL1_FOER = 'Bogens spil 1 viser, hvorfor kipningen i ♣ vælges alligevel';
 const SPIL5 = 'Bogens spil 5 viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.';
 const TEMPO = {
-  da: 'Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet).',
-  en: 'The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo).',
+  da: 'Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik.',
+  en: 'The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks.',
 };
 const UNDERSKUD = {
   da: 'Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver.',

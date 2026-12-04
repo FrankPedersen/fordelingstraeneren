@@ -157,7 +157,7 @@ Gren `spilplan-skaerme`, tag `v55-foer-spilplan-skaerme`.
 Fire rettelser fra gennemgangen af session 2c (Franks svar 4. december 2026) laves i 3b, og 3a skriver tests for dem:
 
 1. Noten i spil 1 (`BOG_NOTER` i `forklaring.ts`) bliver: "Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her." / "Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here." Den står i boksen Bogens pointe.
-2. Holder dobbeltdummy i under 5 af 10 fordelinger (under 25 af 50), får facit boksen Tempoet med linjen: "Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet)." / "The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo)."
+2. Holder dobbeltdummy i under 5 af 10 fordelinger (under 25 af 50), får facit boksen Tempoet med linjen: "Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik." / "The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks."
 3. "sikker for ét stik mere …, sikker for to stik mere" skrives sammen til "sikker for ét og to stik mere" (engelsk tilsvarende), med "(modparten kan få et stik i farven)" efter, når den gælder. I tabellen står "sikker" i begge kolonner.
 4. Ved underskud over 2 i opgave 1 og 2 får facit linjen: "Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver." / "The odds are computed for up to two more tricks per suit; a larger deficit needs several suits." Den står under tabellen over kilderne.
 
@@ -1129,3 +1129,42 @@ Alle nye tekster på dansk og engelsk, som de står i koden (`src/spilplan/ui/te
 **Tokenforbrug** (session 3b, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit, minus 3a's tal): nye input 342, skrevet til cachen 708 386, læst fra cachen 38 870 852, output 211 187.
 
 **Næste:** Frank gennemgår teksterne og svarer på spørgsmål 1. Derefter kører session 3c hele suiten, sprogtjekket, `--spilplan` og skærmbillederne. Der er ikke flettet eller pushet.
+
+### Franks svar på session 3b (4. december 2026)
+
+1. **`src/app/forside-bred.test.tsx`:** ja, testen venter 7 kort og kommer på listen over rettede tests i `src/spilplan/skaerme/intet-andet.test.ts`; ingen anden ændring.
+2. **Teksterne er godkendt med to rettelser:**
+   - (a) "efter kapitel 2 i Planen der vinder" bliver "bygget på kapitel 2 i Planen der vinder" (engelsk "based on chapter 2 of Planen der vinder") i kortets ⓘ, vejledningen, sporets ⓘ og ⓘ ved Bogens regel. Indledningen på sporets forside er uændret.
+   - (b) "(tempoet)" og "(tempo)" fjernes sidst i boksen Tempoet, også i specens rettelse 2 og i testen.
+3. **ⓘ-teksterne** er godkendt med rettelse (a).
+
+Tabellerne under "Tekster til gennemgang" i session 3b viser ordlyden før de to rettelser.
+
+### Session 3c (4. december 2026, Claude Code)
+
+#### Rettelserne efter svarene
+
+- `forside-bred.test.tsx` venter 7 kort og står i `RETTEDE_TESTE`.
+- (a) er rettet i `tracks.ts`, `GuideScreen.tsx` og `tekster.ts`. **ⓘ ved Bogens regel** havde ikke ordene "efter kapitel 2 i Planen der vinder", men "Reglerne fra kapitel 2". Den begynder nu "Reglerne bygget på kapitel 2 i Planen der vinder, som facit …" (engelsk "The rules based on chapter 2 of Planen der vinder, which …").
+- (b) er rettet i `forklaring.ts`, `rettelser.test.tsx` og rettelse 2 ovenfor.
+
+#### Resultaterne
+
+- `npx tsc --noEmit -p .` er ren.
+- Hele suiten i forgrunden: shard 1/4: 51 filer, 408 grønne; 2/4: 51 filer, 407 grønne; 3/4: 51 filer, 398 grønne og 1 sprunget over; 4/4: 50 filer, 358 grønne og 1 sprunget over. I alt 1571 grønne, 2 sprunget over og ingen røde.
+- `node scripts/sprogtjek.ts`: ingen ukendte ord.
+- `node scripts/tjek-bred-layout.mjs --spilplan`: første kørsel **rød med 11 fejl**, alle vandret scroll ved 320 px i facit (6–51 px). Beskeden er gemt i `../skaermbilleder/spilplan/fejl-tjek-bred-layout-foer-rettelse.log`. Efter rettelsen nedenfor er alt grønt (`../skaermbilleder/spilplan/tjek-bred-layout.log`).
+- Efter CSS-rettelsen: `npx vitest run src/spilplan src/sprog src/ui src/architecture.test.ts`: 26 filer, 143 grønne. Hele suiten er ikke kørt igen efter den.
+- Skærmbilleder i `../skaermbilleder/spilplan/` ved 390 og 1280 px: sporets forside, opgave 0–3 og facit (opgave 1, 2 og 3 er bogens spil 5, 2 og 1) og et facit med boksen Tempoet (3NT, opgaven med indeks 197).
+
+#### Afvigelser
+
+- **CSS-rettelse i `spilplan.css`:** regnskabets og kildernes tabeller var for brede til 320 px. Under 360 px har de nu mindre skrift og 4 px i siderne. Fra 360 px er intet ændret.
+
+#### Til Frank før fletning
+
+1. **Boksen Tempoet siger "selv om kilden er sikker"**, men reglen (rettelse 2) ser kun på dobbeltdummy. Af de 202 hænder i datasættet, hvor boksen vises, har 70 ingen sikker kilde; 4 af dem har slet ingen kilde. For dem passer sætningen ikke. Teksten er ikke ændret. Forslag: "selv om kilden er sikker" udgår, så linjen bliver "Kontrakten går ned i de fleste fordelinger: modparten kommer typisk først til og tager sine stik." Forklaringen om modparten er heller ikke efterprøvet hånd for hånd.
+
+**Tokenforbrug** (session 3c, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 50, skrevet til cachen 122 019, læst fra cachen 2 667 496, output 16 894.
+
+**Næste:** Frank prøver sporet og svarer på punkt 1. Der er ikke flettet eller pushet.

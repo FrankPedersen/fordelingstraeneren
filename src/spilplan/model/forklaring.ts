@@ -215,8 +215,8 @@ export const BOG_NOTER: Readonly<Record<number, Tekst>> = {
  * 50), får facit boksen Tempoet med linjen.
  */
 export const TEMPO_LINJE: Tekst = {
-  da: 'Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet).',
-  en: 'The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo).',
+  da: 'Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik.',
+  en: 'The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks.',
 };
 export function tempoGaelder(r: Regnskab, dd: { fordelinger: number[] }): boolean {
   const { holder, n } = holderI(r, dd);

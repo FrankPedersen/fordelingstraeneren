@@ -282,8 +282,8 @@ function sections(): Section[] {
         <>
           <p>
             {tx(
-              'Spilplan er et selvstændigt spor i gruppen Spilføring efter kapitel 2 i Planen der vinder. Det træner regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Det har sin egen daglige session, streak og XP.',
-              'Game plan is a separate track in the group Declarer play, after chapter 2 of Planen der vinder. It trains the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. It has its own daily session, streak and XP.',
+              'Spilplan er et selvstændigt spor i gruppen Spilføring bygget på kapitel 2 i Planen der vinder. Det træner regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Det har sin egen daglige session, streak og XP.',
+              'Game plan is a separate track in the group Declarer play, based on chapter 2 of Planen der vinder. It trains the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. It has its own daily session, streak and XP.',
             )}
           </p>
           <List

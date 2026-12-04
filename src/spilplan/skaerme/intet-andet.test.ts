@@ -14,7 +14,8 @@ import { ROOT } from '../../sprog/danskTekst';
  * - Under forudsætning af Franks ja (spørgsmål under Afklaret, session 3a): `src/app/screens/HomeScreen.tsx`
  *   (velkomsten og "Alle seks spor"), `src/sprog/bydeform.ts` (opgavenavnene Tæl stikkene, Tæl taberne og Find kilden
  *   på undtagelseslisten) og `scripts/ordliste.txt` (ord, hunspell ikke kender). Siger Frank nej, fjernes de her.
- * - Eksisterende testfiler må kun rettes, når de tæller sporene på forsiden (fem → seks): de fire i `RETTEDE_TESTE`.
+ * - Eksisterende testfiler må kun rettes, når de tæller sporene på forsiden (fem → seks): dem i `RETTEDE_TESTE` (forside-bred efter Franks svar på
+ *   session 3b).
  *   Ingen eksisterende testfil må slettes eller flyttes.
  * - I src/spilplan/ er datasættet, farver.json, generatoren og trin 1's tests uændrede; modellen må kun ændres for de
  *   fire rettelser, opgave 0-linjen og bogens spil i sessionen (det tjekkes ved gennemsynet, ikke her).
@@ -39,7 +40,7 @@ const FILER = [
   'scripts/ordliste.txt',
 ];
 /** Eksisterende tests, der tæller sporene på forsiden (fem → seks); de må kun ændres. */
-const RETTEDE_TESTE = ['src/app/status.test.ts', 'src/app/forside.test.tsx', 'src/app/analyse-modul.test.tsx', 'src/modspil/ui/forside.test.tsx'];
+const RETTEDE_TESTE = ['src/app/status.test.ts', 'src/app/forside.test.tsx', 'src/app/analyse-modul.test.tsx', 'src/modspil/ui/forside.test.tsx', 'src/app/forside-bred.test.tsx'];
 /** Datasættet og trin 1's dele i src/spilplan/, der ikke må ændres. */
 const URØRTE = ['src/spilplan/content/', 'src/spilplan/data/'];
 
