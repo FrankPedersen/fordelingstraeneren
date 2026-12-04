@@ -131,25 +131,25 @@ export function pulje(nr: OpgaveNr, type: Kontrakttype, data: Datasaet): OpgaveR
   return ud;
 }
 
-/** En opgave på niveauet fra seedet. */
-export function lavOpgave(niveau: Niveau, seed: number, data: Datasaet): SpilplanOpgave {
-  const rng = mulberry32(seed);
-  const arter = OPGAVER[niveau];
-  const art = arter[rng.int(arter.length)];
-  const p = pulje(art.nr, art.type, data);
-  if (p.length === 0) throw new Error(`Ingen hænder til opgave ${art.nr} i ${art.type}.`);
-  const ref = p[rng.int(p.length)];
+/** Farverne, opgave 0 kan spørge om: i sans, hvor parret har kort; i farve, hvor trumfhånden har kort. */
+function farverTilOpgave0(r: Regnskab, h: Haender): number[] {
+  const lang = r.art === 'farve' && r.trumfhaand === 'N' ? h.nord : h.syd;
+  const harKort = (f: number) => (r.art === 'sans' ? [...h.nord, ...h.syd] : lang).some((c) => Math.floor(c / 13) === f);
+  return [0, 1, 2, 3].filter(harKort);
+}
+
+/**
+ * Opgave nr på hånden ref (i opgave 0 om farven). Bruges af generatoren og af sessionen i trin 3, når en post i bunken
+ * kommer igen (nøglen har typen, hånden og farven).
+ */
+export function opgavePaaHaand(nr: OpgaveNr, ref: OpgaveRef, farve: number | null, seed: number, niveau: Niveau, data: Datasaet): SpilplanOpgave {
   const o = opgaveFor(ref, data);
   const h = haender(o.pbn);
   const facit = haandFacit(ref, data);
   const r = facit.regnskab;
-
-  if (art.nr === 0) {
+  if (nr === 0) {
+    if (farve === null || !farverTilOpgave0(r, h).includes(farve)) throw new Error(`Opgave 0 kan ikke spørge om farven ${farve} i ${ref.type} ${ref.liste} ${ref.indeks}.`);
     const spoergsmaal: FarveSpoergsmaal = r.art === 'sans' ? 'sikre' : 'tabere';
-    const lang = r.art === 'farve' && r.trumfhaand === 'N' ? h.nord : h.syd;
-    const harKort = (f: number) => (r.art === 'sans' ? [...h.nord, ...h.syd] : lang).some((c) => Math.floor(c / 13) === f);
-    const farver = [0, 1, 2, 3].filter(harKort);
-    const farve = farver[rng.int(farver.length)];
     return {
       nr: 0,
       niveau,
@@ -164,8 +164,6 @@ export function lavOpgave(niveau: Niveau, seed: number, data: Datasaet): Spilpla
       facit,
     };
   }
-
-  const nr = art.nr;
   return {
     nr,
     niveau,
@@ -179,4 +177,59 @@ export function lavOpgave(niveau: Niveau, seed: number, data: Datasaet): Spilpla
     svar: nr === 3 ? facit.kilder.map((k) => k.farve).sort((a, b) => a - b) : r.iAlt,
     facit,
   };
+}
+
+/** Modellens niveau for en opgave uden niveau (feltet er påkrævet; skærmene i trin 3 viser det ikke). */
+const NIVEAU_FOR: Record<OpgaveNr, (type: Kontrakttype) => Niveau> = { 0: () => 1, 1: () => 2, 2: () => 3, 3: (type) => (type === '3NT' ? 4 : 5) };
+
+/**
+ * Trin 3: en opgave af typen fra seedet, uden niveauer, til Dagens session og Vælg selv. Opgave 0 blander sikre stik
+ * (3NT) og tabere (4♥/4♠), opgave 3 blander 3NT og 4♥/4♠ (begge kun med underskud 1 og mindst én kilde, som `pulje`),
+ * opgave 1 er 3NT og opgave 2 er 4♥/4♠. Kontrakttypen trækkes med lige stor chance. Samme seed giver samme opgave.
+ */
+export function lavTypeOpgave(nr: OpgaveNr, seed: number, data: Datasaet): SpilplanOpgave {
+  const rng = mulberry32(seed);
+  const type: Kontrakttype = nr === 1 ? '3NT' : nr === 2 ? '4M' : rng.int(2) === 0 ? '3NT' : '4M';
+  const p = pulje(nr, type, data);
+  if (p.length === 0) throw new Error(`Ingen hænder til opgave ${nr} i ${type}.`);
+  const ref = p[rng.int(p.length)];
+  let farve: number | null = null;
+  if (nr === 0) {
+    const h = haender(opgaveFor(ref, data).pbn);
+    const farver = farverTilOpgave0(haandFacit(ref, data).regnskab, h);
+    farve = farver[rng.int(farver.length)];
+  }
+  return opgavePaaHaand(nr, ref, farve, seed, NIVEAU_FOR[nr](type), data);
+}
+
+/** Bogens spil, der er første opgave første gang typen trænes: opgave 1 spil 5, opgave 2 spil 2 og opgave 3 spil 1. */
+export const BOGENS_SPIL: Readonly<Record<1 | 2 | 3, number>> = { 1: 5, 2: 2, 3: 1 };
+
+/**
+ * Trin 3: bogens spil som opgave, første gang typen trænes: opgave 1 er spil 5, opgave 2 er spil 2 og opgave 3 er spil 1
+ * (`ref.liste` er 'faste'). Seedet er 0, fordi hånden ligger fast.
+ */
+export function bogensOpgave(nr: 1 | 2 | 3, data: Datasaet): SpilplanOpgave {
+  const spil = BOGENS_SPIL[nr];
+  for (const type of ['3NT', '4M'] as const) {
+    const indeks = data[type].faste.findIndex((o) => o.bog === spil);
+    if (indeks >= 0) return opgavePaaHaand(nr, { type, liste: 'faste', indeks }, null, 0, NIVEAU_FOR[nr](type), data);
+  }
+  throw new Error(`Bogens spil ${spil} står ikke i datasættet.`);
+}
+
+/** En opgave på niveauet fra seedet. */
+export function lavOpgave(niveau: Niveau, seed: number, data: Datasaet): SpilplanOpgave {
+  const rng = mulberry32(seed);
+  const arter = OPGAVER[niveau];
+  const art = arter[rng.int(arter.length)];
+  const p = pulje(art.nr, art.type, data);
+  if (p.length === 0) throw new Error(`Ingen hænder til opgave ${art.nr} i ${art.type}.`);
+  const ref = p[rng.int(p.length)];
+  let farve: number | null = null;
+  if (art.nr === 0) {
+    const farver = farverTilOpgave0(haandFacit(ref, data).regnskab, haender(opgaveFor(ref, data).pbn));
+    farve = farver[rng.int(farver.length)];
+  }
+  return opgavePaaHaand(art.nr, ref, farve, seed, niveau, data);
 }

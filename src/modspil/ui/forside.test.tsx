@@ -111,13 +111,15 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     if (!harTag()) ctx.skip(`Tagget ${TAG} findes ikke her (fx i GitHub Actions), så sammenligningen kører kun lokalt.`);
     const foer = await tracksFoer();
     // Vurderings ⓘ, sporets ⓘ og kortteksten for Håndevaluering er ændret med SPEC-modelvalg.md (Franks ja 27. nov.)
-    // og holdes uden for sammenligningen; resten sammenlignes som før.
-    const g = (x: { id: string }) => (x.id === 'evaluation' ? { ...x, help: undefined } : x);
+    // og holdes uden for sammenligningen; resten sammenlignes som før. Spilplans menupunkt og kort og Spilførings ⓘ, der
+    // nævner Spilplan, er nye med SPEC-spilplan.md, trin 3 (Franks svar 5 på session 3a), og holdes også udenfor.
+    const g = (x: { id: string }) => (x.id === 'evaluation' || x.id === 'play' ? { ...x, help: undefined } : x);
     const i = (x: { id: string }) => (x.id === 'haandevaluering' ? { ...x, help: undefined } : x);
     const c = (x: { track: string }) => (x.track === 'haandevaluering' ? { ...x, description: undefined, help: undefined } : x);
+    const udenSpilplan = (x: { track: string }) => x.track !== 'spilplan';
     expect(GROUPS.filter((x) => x.id !== ('defense' as never)).map(g)).toEqual(foer.GROUPS.map(g));
-    expect(TRACK_ITEMS.filter((x) => x.group !== ('defense' as never)).map(i)).toEqual(foer.TRACK_ITEMS.map(i));
-    expect(TRACK_CARDS.filter((x) => x.group !== ('defense' as never)).map(c)).toEqual(foer.TRACK_CARDS.map(c));
+    expect(TRACK_ITEMS.filter((x) => x.group !== ('defense' as never)).filter(udenSpilplan).map(i)).toEqual(foer.TRACK_ITEMS.map(i));
+    expect(TRACK_CARDS.filter((x) => x.group !== ('defense' as never)).filter(udenSpilplan).map(c)).toEqual(foer.TRACK_CARDS.map(c));
   });
 
   it('forsiden: Modspil står mellem Spilføring og Vurdering med ét menupunkt og ⓘ til gruppen og kortet på dansk og engelsk', () => {
@@ -218,8 +220,8 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
       expect(s).toMatchObject({ track: 'modspil', started: true, streak: 3, level: 2, doneToday: true, due: 1 });
       render(<App />);
       expect(beskrivelse('Modspil')).toMatch(/3 dage i træk ?Niveau 2 ?✓ Trænet i dag$/);
-      // I dag tæller fem spor, og Modspil er det ene, der er trænet.
-      expect(screen.getByRole('heading', { name: '1 af 5 spor er trænet' })).toBeTruthy();
+      // I dag tæller seks spor (med Spilplan, SPEC-spilplan.md), og Modspil er det ene, der er trænet.
+      expect(screen.getByRole('heading', { name: '1 af 6 spor er trænet' })).toBeTruthy();
       expect(JSON.stringify(Object.entries(localStorage).sort())).toBe(foer);
       cleanup();
       // Næste dag: emner til repetition som Pointregnskabs mærke.
@@ -231,28 +233,28 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     }
   });
 
-  it('velkomsten siger fem spor på dansk og engelsk (Franks svar 2, 18. nov. 2026)', () => {
+  it('velkomsten siger seks spor på dansk og engelsk (Franks svar 2, 18. nov. 2026; seks med Spilplan, SPEC-spilplan.md)', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Velkommen' })).toBeTruthy();
-    expect(screen.getByText(/Appen har fem spor, og hvert spor har sin egen daglige session/)).toBeTruthy();
-    expect(screen.queryByText(/fire spor/)).toBeNull();
+    expect(screen.getByText(/Appen har seks spor, og hvert spor har sin egen daglige session/)).toBeTruthy();
+    expect(screen.queryByText(/fem spor/)).toBeNull();
     click('Skift sprog til engelsk');
-    expect(screen.getByText(/The app has five tracks, and each track has its own daily session/)).toBeTruthy();
-    expect(screen.queryByText(/four tracks/)).toBeNull();
+    expect(screen.getByText(/The app has six tracks, and each track has its own daily session/)).toBeTruthy();
+    expect(screen.queryByText(/five tracks/)).toBeNull();
   });
 
-  it('vejledningen siger fem spor i I dag på dansk og engelsk (Franks svar 2, 18. nov. 2026)', () => {
+  it('vejledningen siger seks spor i I dag på dansk og engelsk (Franks svar 2, 18. nov. 2026; seks med Spilplan, SPEC-spilplan.md)', () => {
     const forsiden = () => [...document.querySelectorAll('details')].find((d) => /^(Forsiden, sporenes kort og sidefoden|The front page, the track cards and the footer)$/.test(d.querySelector('summary')?.textContent?.trim() ?? ''))!;
     render(<App />);
     click('Læs vejledningen');
-    expect(forsiden().textContent).toMatch(/I dag øverst viser, hvor mange af de fem spor du har trænet i dag/);
-    expect(document.body.textContent).not.toMatch(/fire spor/);
+    expect(forsiden().textContent).toMatch(/I dag øverst viser, hvor mange af de seks spor du har trænet i dag/);
+    expect(document.body.textContent).not.toMatch(/fem spor/);
     cleanup();
     render(<App />);
     click('Skift sprog til engelsk');
     click('Read the guide');
-    expect(forsiden().textContent).toMatch(/Today at the top shows how many of the five tracks you have trained today/);
-    expect(document.body.textContent).not.toMatch(/four tracks/);
+    expect(forsiden().textContent).toMatch(/Today at the top shows how many of the six tracks you have trained today/);
+    expect(document.body.textContent).not.toMatch(/five tracks/);
   });
 
   it('vejledningens eksisterende afsnit er uændrede: GuideScreen.tsx har kun nye linjer siden tagget, bortset fra fem spor i I dag', (ctx) => {

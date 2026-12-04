@@ -15,6 +15,7 @@ import { MS_STORAGE_KEY, readMsSaved, type MsSaved } from '../modspil/storage';
 import { warmupQueue as msWarmup } from '../modspil/training/deck';
 import { PR_STORAGE_KEY, readPrSaved } from '../pointregnskab/storage';
 import { warmupQueue as prWarmup } from '../pointregnskab/training/deck';
+import { readSpSaved, SP_STORAGE_KEY } from '../spilplan/storage';
 import { dueItemKeys, gradeProgress, newPatternsToday } from './progression';
 
 type ReadOnlyStorage = { getItem(key: string): string | null };
@@ -95,7 +96,7 @@ function withFindUdspil(status: TrackStatus, data: MsSaved, now: number): TrackS
   return isDue(data.findUdspil, today) ? { ...status, due: status.due + 1 } : status;
 }
 
-/** Status for de fem spor i forsidens rækkefølge. Fordelingssporets data er dem, appen allerede har indlæst. */
+/** Status for de seks spor i forsidens rækkefølge. Fordelingssporets data er dem, appen allerede har indlæst. */
 export function trackStatuses(saved: Saved, storage: ReadOnlyStorage, now: number): Record<string, TrackStatus> {
   const today = dayOf(now, saved.settings.dayStartsAtHour);
   const progress = gradeProgress(saved);
@@ -119,10 +120,13 @@ export function trackStatuses(saved: Saved, storage: ReadOnlyStorage, now: numbe
   const he = readTrack(storage, HE_STORAGE_KEY, readHeSaved);
   // Modspil (SPEC-modspil.md, trin 2, Franks svar 18. nov. 2026 og svar 2): streak og niveau som Pointregnskab.
   const ms = readTrack(storage, MS_STORAGE_KEY, readMsSaved);
+  // Spilplan (SPEC-spilplan.md, trin 3): streak og de forfaldne poster i bunken; ingen niveauer.
+  const sp = readTrack(storage, SP_STORAGE_KEY, readSpSaved);
   return {
     fordeling,
     pointregnskab: pr ? withDeck(common('pointregnskab', pr, now), pr, prWarmup, now) : notStarted('pointregnskab'),
     farvebehandling: fb ? common('farvebehandling', fb, now) : notStarted('farvebehandling'),
+    spilplan: sp ? common('spilplan', sp, now) : notStarted('spilplan'),
     modspil: ms ? withFindUdspil(withDeck(common('modspil', ms, now), ms, msWarmup, now), ms, now) : notStarted('modspil'),
     // Håndevaluering: bunken med sporets model (SPEC-modelvalg.md; uden settings.model den normale).
     haandevaluering: he ? withDeck(common('haandevaluering', he, now), he, (items, today) => heWarmup(items, today, heModelOf(he)), now) : notStarted('haandevaluering'),

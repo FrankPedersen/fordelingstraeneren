@@ -22,6 +22,8 @@ import { KILDE_GRAENSE } from './kilder';
  */
 
 const TUNG = { timeout: 30_000 };
+/** Løseren i stikprøverne kan tage minutter, når hele suiten kører parallelt (Franks svar 6 på session 3a, SPEC-spilplan.md). */
+const LOESER = { timeout: 300_000 };
 const ALLE = alleOpgaver();
 
 /** Hver farvekombination i datasættet med regnskabets stik fra hver opgave. */
@@ -132,7 +134,7 @@ describe('Kontrollen af G (accepttest 3)', () => {
 });
 
 describe('Stikprøven regnes igen med løseren', () => {
-  it('små mål i farver.json er løserens tal', TUNG, () => {
+  it('små mål i farver.json er løserens tal', LOESER, () => {
     const fil = laesFarver();
     const smaa = Object.values(fil.farver).flatMap((f) => f.maal.filter((m) => m.kilde === 'loeser' && (m.knuder ?? Infinity) <= 3000).map((m) => ({ f, m })));
     const proeve = smaa.filter((_, i) => i % Math.max(1, Math.floor(smaa.length / 25)) === 0).slice(0, 25);
@@ -143,7 +145,7 @@ describe('Stikprøven regnes igen med løseren', () => {
     }
   });
 
-  it('regnFarve giver farver.json for små farver', TUNG, () => {
+  it('regnFarve giver farver.json for små farver', LOESER, () => {
     const fil = laesFarver();
     const smaa = BESTILLINGER.filter((b) => b.nord.length + b.syd.length <= 4).slice(0, 5);
     expect(smaa.length).toBe(5);

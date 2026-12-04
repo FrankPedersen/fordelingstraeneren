@@ -22,8 +22,8 @@ const NOON = new Date(2026, 9, 17, 12).getTime(); // lørdag 17. oktober 2026 kl
 const ORDER = TRACK_CARDS.filter((c) => c.status !== false).map((c) => c.track);
 
 describe('Status fra sporene (SPEC-forside-spor.md)', () => {
-  it('uden data er alle fem spor "ikke startet" uden tal', () => {
-    expect(ORDER).toEqual(['fordeling', 'pointregnskab', 'farvebehandling', 'modspil', 'haandevaluering']);
+  it('uden data er alle seks spor "ikke startet" uden tal', () => {
+    expect(ORDER).toEqual(['fordeling', 'pointregnskab', 'farvebehandling', 'spilplan', 'modspil', 'haandevaluering']);
     const statuses = trackStatuses(defaultSaved(), storageOf({}), NOON);
     expect(Object.keys(statuses)).toEqual(ORDER);
     for (const track of ORDER) expect(statuses[track], track).toMatchObject({ started: false, streak: 0, level: null, doneToday: false, due: 0 });
@@ -47,7 +47,7 @@ describe('Status fra sporene (SPEC-forside-spor.md)', () => {
     expect(s.haandevaluering).toMatchObject({ started: true, streak: 1, level: 1, doneToday: true, due: 0 });
     expect(s.modspil).toMatchObject({ started: true, streak: 4, level: 2, doneToday: false, due: 1 });
     expect(storage.setItem).not.toHaveBeenCalled();
-    expect(todayOverview(ORDER, s)).toEqual({ done: 2, total: 5, next: 'fordeling' });
+    expect(todayOverview(ORDER, s)).toEqual({ done: 2, total: 6, next: 'fordeling' });
   });
 
   it('Modspil tæller øvelse 8 med (findUdspil) med i emner til repetition', () => {
@@ -74,8 +74,8 @@ describe('Status fra sporene (SPEC-forside-spor.md)', () => {
 
   it('det næste spor er det første i forsidens rækkefølge, der ikke er trænet i dag', () => {
     const status = (doneToday: boolean) => ({ track: '', started: true, streak: 1, level: null, grade: null, doneToday, due: 0, fresh: 0 });
-    expect(todayOverview(ORDER, { fordeling: status(true), pointregnskab: status(true), farvebehandling: status(false), modspil: status(false), haandevaluering: status(false) }).next).toBe('farvebehandling');
-    expect(todayOverview(ORDER, { fordeling: status(true), pointregnskab: status(true), farvebehandling: status(true), modspil: status(false), haandevaluering: status(false) }).next).toBe('modspil');
-    expect(todayOverview(ORDER, { fordeling: status(true), pointregnskab: status(true), farvebehandling: status(true), modspil: status(true), haandevaluering: status(true) })).toEqual({ done: 5, total: 5, next: null });
+    expect(todayOverview(ORDER, { fordeling: status(true), pointregnskab: status(true), farvebehandling: status(false), spilplan: status(false), modspil: status(false), haandevaluering: status(false) }).next).toBe('farvebehandling');
+    expect(todayOverview(ORDER, { fordeling: status(true), pointregnskab: status(true), farvebehandling: status(true), spilplan: status(true), modspil: status(false), haandevaluering: status(false) }).next).toBe('modspil');
+    expect(todayOverview(ORDER, { fordeling: status(true), pointregnskab: status(true), farvebehandling: status(true), spilplan: status(true), modspil: status(true), haandevaluering: status(true) })).toEqual({ done: 6, total: 6, next: null });
   });
 });

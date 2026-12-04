@@ -1,0 +1,432 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { dayOf } from '../../engine/dates';
+import { formatInt } from '../../engine/format';
+import { isDue } from '../../engine/leitner';
+import { randomSeed } from '../../engine/rng';
+import { streakOn } from '../../engine/streak';
+import { Footer } from '../../ui/Footer';
+import { Info } from '../../ui/Info';
+import { SuitText } from '../../ui/SuitText';
+import { TopBar } from '../../ui/TopBar';
+import { hentDatasaet, type Datasaet } from '../model/datasaet';
+import type { Svar } from '../model/dom';
+import { BOGENS_SPIL, type OpgaveNr } from '../model/opgaver';
+import { fraPostNoegle, loadSpSaved, parseSpImport, saveSpSaved, spExportDue, spExportFileName, SP_STORAGE_KEY, type SpSaved } from '../storage';
+import { ANTAL_OPGAVER, answerSpTask, forfaldne, nextSpStep, startSpSession, type SpSession, type SpValg } from '../training/session';
+import { Opgave } from './Opgave';
+import { T } from './tekster';
+import '../../farvebehandling/ui/tokens.css';
+import './spilplan.css';
+
+type Storage = { getItem(key: string): string | null; setItem(key: string, value: string): void };
+
+/** Browserens lagring under `spilplan:v1`; er den spærret (fx privat vindue), bruges en midlertidig i hukommelsen. */
+function browserStorage(): Storage {
+  try {
+    const storage = window.localStorage;
+    storage.getItem(SP_STORAGE_KEY);
+    return storage;
+  } catch {
+    const memory = new Map<string, string>();
+    return { getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => void memory.set(k, v) };
+  }
+}
+
+/** Datasættet hentes dovent én gang pr. indlæsning, så facit og puljer regnes én gang (de gemmes pr. datasæt). */
+let datasaetLoefte: Promise<Datasaet> | null = null;
+function hentEngang(): Promise<Datasaet> {
+  datasaetLoefte ??= hentDatasaet().catch((e: unknown) => {
+    datasaetLoefte = null;
+    throw e;
+  });
+  return datasaetLoefte;
+}
+
+/** Gemmer en kopi af dataene som fil og giver dagen tilbage, så den kan gemmes som `lastExport`. */
+export function downloadSpExport(saved: SpSaved, now = Date.now()): string {
+  const today = dayOf(now, saved.settings.dayStartsAtHour);
+  const blob = new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = spExportFileName(today);
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return today;
+}
+
+type View = 'home' | 'session' | 'settings';
+
+/**
+ * Spilplan (SPEC-spilplan.md, trin 3): sporets forside med I dag, Vælg selv og Bogens regel, sessionen med fire
+ * opgaver og status, og Indstillinger med Dine data. `start`: skærmen begynder i Dagens session (forsidens "Start
+ * dagens session i …", SPEC-forside-spor.md). Intet skrives, før brugeren svarer.
+ */
+export default function SpilplanScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
+  const storage = useMemo(browserStorage, []);
+  const [saved, setSaved] = useState<SpSaved>(() => loadSpSaved(storage));
+  const [failed, setFailed] = useState(false);
+  const [view, setView] = useState<View>(start ? 'session' : 'home');
+  const [data, setData] = useState<Datasaet | null>(null);
+  const [dataFejl, setDataFejl] = useState(false);
+  /** Sessionen, der venter på datasættet (valget og seedet), før den første opgave kan laves. */
+  const [venter, setVenter] = useState<{ valg: SpValg; seed: number } | null>(() => (start ? { valg: 'dagens', seed: randomSeed() } : null));
+  const [session, setSession] = useState<SpSession | null>(null);
+  const [svar, setSvar] = useState<Svar | null>(null);
+  const savedRef = useRef(saved);
+  savedRef.current = saved;
+
+  useEffect(() => {
+    let aktiv = true;
+    hentEngang().then(
+      (d) => aktiv && setData(d),
+      () => aktiv && setDataFejl(true),
+    );
+    return () => {
+      aktiv = false;
+    };
+  }, []);
+
+  const update = useCallback(
+    (next: SpSaved) => {
+      setSaved(next);
+      setFailed(!saveSpSaved(storage, next));
+    },
+    [storage],
+  );
+
+  // Den første opgave laves, når datasættet er hentet; intet gemmes, før brugeren svarer.
+  useEffect(() => {
+    if (!venter || !data) return;
+    const now = Date.now();
+    setSession(nextSpStep(startSpSession(venter.valg, now, venter.seed), savedRef.current, data, now).session);
+    setVenter(null);
+  }, [venter, data]);
+
+  const vis = (v: View) => {
+    setView(v);
+    window.scrollTo(0, 0);
+  };
+  const hjem = () => {
+    setSession(null);
+    setVenter(null);
+    setSvar(null);
+    vis('home');
+  };
+  const startSession = (valg: SpValg) => {
+    setSession(null);
+    setSvar(null);
+    setVenter({ valg, seed: randomSeed() });
+    vis('session');
+  };
+
+  function svarPaa(s: Svar) {
+    if (!session) return;
+    const r = answerSpTask(session, saved, s, Date.now());
+    update(r.saved);
+    setSession(r.session);
+    setSvar(s);
+  }
+
+  function naeste() {
+    if (!session || !data) return;
+    const r = nextSpStep(session, saved, data, Date.now());
+    if (r.saved !== saved) update(r.saved);
+    setSession(r.session);
+    setSvar(null);
+    window.scrollTo(0, 0);
+  }
+
+  const frame = view !== 'session';
+  let indhold;
+  if (view === 'settings') {
+    indhold = <Indstillinger saved={saved} update={update} onBack={() => vis('home')} />;
+  } else if (view === 'session') {
+    indhold =
+      session?.done ? (
+        <Status saved={saved} session={session} onExit={hjem} />
+      ) : (
+        <>
+          <div className="session-bar">
+            <span className="phase">{T.titel}</span>
+            <span className="session-meta">{T.sessionMeta(session?.xp ?? 0)}</span>
+            <button type="button" className="round" aria-label={T.afbryd} onClick={hjem}>
+              ✕
+            </button>
+          </div>
+          {session?.opgave ? (
+            <Opgave
+              key={session.count}
+              opgave={session.opgave}
+              art={session.valg === 'dagens' ? 'dagens' : 'vaelg'}
+              nummer={session.count}
+              antal={ANTAL_OPGAVER}
+              svar={svar ?? undefined}
+              onSvar={svarPaa}
+              onNaeste={naeste}
+            />
+          ) : dataFejl ? (
+            <section className="card">
+              <p role="alert">{T.hentFejl}</p>
+              <button type="button" className="btn wide" onClick={hjem}>
+                {T.tilbageTilSporet}
+              </button>
+            </section>
+          ) : (
+            <p className="sp-note" role="status">
+              {T.henter}
+            </p>
+          )}
+        </>
+      );
+  } else {
+    indhold = <Forside saved={saved} update={update} onBack={onBack} onStart={startSession} onSettings={() => vis('settings')} />;
+  }
+
+  return (
+    <>
+      {frame && <TopBar />}
+      <main className={`screen sp-screen wide-screen${view === 'settings' ? ' settings-grid' : ''}`}>
+        {failed && (
+          <p role="alert" className="sp-note">
+            {T.gemFejl}
+          </p>
+        )}
+        {indhold}
+        {frame && <Footer />}
+      </main>
+    </>
+  );
+}
+
+/** Pladserne i Dagens session, der bliver repetition: typer uden bogens spil til gode og med en forfalden post. */
+function repetitionIDag(saved: SpSaved, today: string): number {
+  const typer = new Set<OpgaveNr>();
+  for (const [key, item] of Object.entries(saved.items)) {
+    const p = fraPostNoegle(key);
+    if (!p || !isDue(item, today)) continue;
+    if (p.nr !== 0 && !saved.bogensSpil.includes(BOGENS_SPIL[p.nr])) continue;
+    typer.add(p.nr);
+  }
+  return typer.size;
+}
+
+interface ForsideProps {
+  saved: SpSaved;
+  update(next: SpSaved): void;
+  onBack(): void;
+  onStart(valg: SpValg): void;
+  onSettings(): void;
+}
+
+/** Sporets forside (board 1 og 13): hovedet, streak, XP og repetition, I dag, Vælg selv, Bogens regel og Indstillinger. */
+function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
+  const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
+  const streak = streakOn(saved.streak, today).current;
+  const tilRepetition = forfaldne(saved, today);
+  return (
+    <div className="sp-forside">
+      <header className="sp-forside-hoved">
+        <div className="screen-head">
+          <button type="button" className="round" aria-label={T.tilbage} onClick={onBack}>
+            ←
+          </button>
+          <h1>{T.titel}</h1>
+          <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
+        </div>
+        <p className="sp-intro">
+          {T.intro} <em>{T.bog}</em>.
+        </p>
+      </header>
+      <div className="stats sp-stats">
+        <div className="stat">
+          <span className="stat-value">{streak}</span> <span className="stat-label">{T.dageITraek(streak)}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value">{formatInt(saved.xp)}</span> <span className="stat-label">{T.xp}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value">{tilRepetition}</span> <span className="stat-label">{T.tilRepetition}</span>
+        </div>
+      </div>
+      <section className="card sp-idag" aria-labelledby="sp-i-dag">
+        <div className="with-info">
+          <h2 id="sp-i-dag" className="eyebrow">
+            {T.iDag}
+          </h2>
+          <Info topic={T.iDag}>{T.hjaelp.iDag}</Info>
+        </div>
+        <p className="sp-fed">{T.dagensSession}</p>
+        <p>{T.dagensPlan(repetitionIDag(saved, today))}</p>
+        {saved.streak.lastDay === today && <p className="sp-note">{T.gennemfoertIDag}</p>}
+        <button type="button" className="btn primary wide" onClick={() => onStart('dagens')}>
+          {T.start}
+        </button>
+        <p className="sp-note">{T.egetSpor}</p>
+      </section>
+      {spExportDue(saved, today) && (
+        <section className="card sp-paamindelse" aria-label={T.data}>
+          <p className="sp-note">{T.eksportPaamindelse}</p>
+          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadSpExport(saved) })}>
+            {T.eksportNu}
+          </button>
+        </section>
+      )}
+      <section className="card sp-vaelg" aria-labelledby="sp-vaelg-selv">
+        <div className="with-info">
+          <h2 id="sp-vaelg-selv" className="eyebrow">
+            {T.vaelgSelv}
+          </h2>
+          <Info topic={T.vaelgSelv}>{T.hjaelp.vaelgSelv}</Info>
+        </div>
+        <p>{T.vaelgSelvTekst}</p>
+        <div className="sp-typer">
+          {([0, 1, 2, 3] as OpgaveNr[]).map((nr) => (
+            <button key={nr} type="button" className="sp-typeknap" data-vaelg={nr} onClick={() => onStart(nr)}>
+              <span className="sp-typenavn">{T.typer[nr]}</span>{' '}
+              <span className="sp-typetekst">
+                <SuitText text={T.typeTekst[nr]} />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="card sp-regel" aria-labelledby="sp-bogens-regel">
+        <div className="with-info">
+          <h2 id="sp-bogens-regel" className="eyebrow">
+            {T.bogensRegel}
+          </h2>
+          <Info topic={T.bogensRegel}>{T.hjaelp.bogensRegel}</Info>
+        </div>
+        {T.regler.map((r) => (
+          <p key={r.navn}>
+            <strong>{r.navn}:</strong> {r.tekst}
+          </p>
+        ))}
+      </section>
+      <div className="sp-indstillinger">
+        <button type="button" className="btn wide" onClick={onSettings}>
+          {T.indstillinger}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Status efter sessionens sidste opgave: resultatet, streak og XP. Sessionen er registreret. */
+function Status({ saved, session, onExit }: { saved: SpSaved; session: SpSession; onExit(): void }) {
+  const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
+  const streak = streakOn(saved.streak, today).current;
+  return (
+    <section className="card sp-status" aria-labelledby="sp-status">
+      <div className="with-info">
+        <h1 id="sp-status">{T.sessionGennemfoert}</h1>
+        <Info topic={T.sessionGennemfoert}>{T.hjaelp.status}</Info>
+      </div>
+      <p>{T.sessionScore(session.correct, session.half, session.total)}</p>
+      <p>{T.sessionXp(session.xp)}</p>
+      <div className="stats">
+        <div className="stat">
+          <span className="stat-value">{streak}</span> <span className="stat-label">{T.dageITraek(streak)}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value">{formatInt(saved.xp)}</span> <span className="stat-label">{T.xp}</span>
+        </div>
+      </div>
+      <button type="button" className="btn primary wide" onClick={onExit}>
+        {T.tilbageTilSporet}
+      </button>
+    </section>
+  );
+}
+
+/** Indstillinger (board 2): kun Dine data med eksport og import (resumé før erstatning) som Modspil. Intet niveauvalg. */
+function Indstillinger({ saved, update, onBack }: { saved: SpSaved; update(next: SpSaved): void; onBack(): void }) {
+  const fil = useRef<HTMLInputElement>(null);
+  const [besked, setBesked] = useState('');
+  const [indkommende, setIndkommende] = useState<SpSaved | null>(null);
+
+  function eksporter() {
+    update({ ...saved, lastExport: downloadSpExport(saved) });
+    setBesked(T.eksporteret);
+  }
+
+  async function laesFil(f: File | undefined) {
+    if (!f) return;
+    const r = parseSpImport(await f.text());
+    if (r.ok) {
+      setIndkommende(r.saved);
+      setBesked('');
+    } else {
+      setIndkommende(null);
+      setBesked(T.importFejl[r.error]);
+    }
+  }
+
+  return (
+    <>
+      <header className="screen-head">
+        <button type="button" className="round" aria-label={T.tilbageTilSporet} onClick={onBack}>
+          ←
+        </button>
+        <h1>{T.indstillinger}</h1>
+      </header>
+      <section className="card" aria-labelledby="sp-data">
+        <div className="with-info">
+          <h2 id="sp-data">{T.data}</h2>
+          <Info topic={T.data}>{T.hjaelp.data}</Info>
+        </div>
+        <p className="sp-note">{T.dataHjaelp}</p>
+        <div className="sp-handlinger">
+          <button type="button" className="btn" onClick={eksporter}>
+            {T.eksporter}
+          </button>
+          <button type="button" className="btn" onClick={() => fil.current?.click()}>
+            {T.importer}
+          </button>
+        </div>
+        <input
+          ref={fil}
+          type="file"
+          accept="application/json,.json"
+          aria-label={T.importFil}
+          hidden
+          onChange={(e) => {
+            void laesFil(e.target.files?.[0]);
+            e.target.value = '';
+          }}
+        />
+        {besked && (
+          <p role="status" className="sp-note">
+            {besked}
+          </p>
+        )}
+        <p className="sp-note">{saved.lastExport ? T.senesteEksport(T.datoTekst(saved.lastExport)) : T.aldrigEksporteret}</p>
+      </section>
+      {indkommende && (
+        <section className="card" aria-label={T.importer}>
+          <p>{T.importResume(indkommende.xp, Object.keys(indkommende.items).length, indkommende.sessions.length, indkommende.streak.current)}</p>
+          <div className="sp-handlinger">
+            <button type="button" className="btn small-btn" onClick={() => setIndkommende(null)}>
+              {T.annuller}
+            </button>
+            <button
+              type="button"
+              className="btn small-btn primary"
+              onClick={() => {
+                update(indkommende);
+                setIndkommende(null);
+                setBesked(T.importeret);
+              }}
+            >
+              {T.erstat}
+            </button>
+          </div>
+        </section>
+      )}
+      <p className="sp-note">{T.andreSpor}</p>
+    </>
+  );
+}

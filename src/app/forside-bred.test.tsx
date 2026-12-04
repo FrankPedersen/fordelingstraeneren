@@ -87,7 +87,7 @@ describe('Forsiden fra 1000 px (SPEC-forside-bred.md, del 2)', () => {
   it('sporets kort, dets ⓘ og forklaringen står i samme rækkefølge som før: kortet, ⓘ og forklaringen under kortet', () => {
     render(<App />);
     const rows = [...document.querySelectorAll('.home-groups section.home-group > .with-info:not(:first-child)')];
-    expect(rows.length).toBe(6);
+    expect(rows.length).toBe(7);
     for (const row of rows) {
       const [card, info] = [...row.children];
       expect(card.matches('button.track-card')).toBe(true);

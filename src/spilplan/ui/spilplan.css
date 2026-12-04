@@ -1,0 +1,587 @@
+/*
+ * Spilplan (SPEC-spilplan.md, trin 3, og mock-up'en i docs/specs/design/spilplan/; board 11C er facit). Farver, skrift
+ * og hjørner kommer fra appens tokens (styles.css og farvebehandlingens tokens.css); ingen nye tokens. Kun symbolerne ♥
+ * og ♦ er røde (.suit-red). Opgaven er `.cols` som de andre spors opgaver (styles.css): fra 1000 px står bordet eller
+ * Alle fire hænder i venstre spalte og spørgsmålet og facit til højre. HTML'en er den samme ved alle bredder.
+ */
+
+.sp-screen .screen-head h1 {
+  flex: 1;
+  margin: 0;
+}
+
+.sp-note {
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+
+.sp-fed {
+  font-weight: 600;
+}
+
+/* Sporets forside */
+
+.sp-forside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.sp-forside-hoved {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.sp-intro {
+  margin: 0;
+  font-size: var(--type-note);
+}
+
+.sp-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sp-stats .stat-label {
+  text-align: center;
+}
+
+.sp-typer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.sp-typeknap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 88px;
+  padding: var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.sp-typenavn {
+  font-weight: 600;
+}
+
+.sp-typetekst {
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+
+.sp-regel p {
+  margin: 0;
+  font-size: var(--type-note);
+}
+
+.sp-handlinger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* Opgaven */
+
+.sp-opgave {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.sp-hoved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--muted);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.sp-maerke {
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: var(--type-eyebrow);
+}
+
+.sp-bordkort,
+.sp-alle {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.sp-kontrakt {
+  font-weight: 600;
+}
+
+/* Bordet som klassisk diagram: Nord øverst, Vest og Øst ved siderne af kompasset og Syd nederst. */
+.sp-bord {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    '. nord .'
+    'vest kompas oest'
+    '. syd .';
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.sp-nord {
+  grid-area: nord;
+}
+
+.sp-vest {
+  grid-area: vest;
+}
+
+.sp-oest {
+  grid-area: oest;
+}
+
+.sp-syd {
+  grid-area: syd;
+}
+
+.sp-plads {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.sp-navn {
+  color: var(--muted);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--letter-eyebrow);
+  text-transform: uppercase;
+}
+
+.sp-haand {
+  display: grid;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sp-farvelinje {
+  font-weight: 600;
+}
+
+.sp-skjult {
+  color: var(--muted);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.sp-kompas {
+  grid-area: kompas;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    '. n .'
+    'v midte oe'
+    '. s .';
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-2);
+  width: calc(var(--touch-min) * 3);
+  min-height: calc(var(--touch-min) * 3);
+  padding: var(--space-6);
+  border-radius: var(--radius-12);
+  background: var(--table);
+  color: var(--table-text);
+  font-weight: 600;
+}
+
+.sp-k-n {
+  grid-area: n;
+}
+
+.sp-k-v {
+  grid-area: v;
+}
+
+.sp-k-oe {
+  grid-area: oe;
+}
+
+.sp-k-s {
+  grid-area: s;
+}
+
+.sp-k-midte {
+  grid-area: midte;
+  font-size: var(--type-eyebrow);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Spørgsmålet og svarene */
+
+.sp-spoergsmaal,
+.sp-facit {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.sp-spm {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.sp-talpanel {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.sp-display {
+  display: block;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface-2);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-taster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.sp-tast {
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.sp-tast.sp-svar {
+  border-color: transparent;
+}
+
+.sp-farveknapper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.sp-farveknap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.sp-farvesymbol {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.sp-farveknap[aria-pressed='true'] {
+  border: 2px solid var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.sp-farveknap:disabled {
+  opacity: 1;
+}
+
+.sp-tilstand {
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Farvernes tilstand efter svaret: kilde (ok-kant), mangler (stiplet ok-kant), ikke kilde og valgt, men ikke kilde. */
+.sp-farveknap[data-tilstand='kilde'] {
+  border: 2px solid var(--ok);
+  background: var(--ok-bg);
+}
+
+.sp-farveknap[data-tilstand='mangler'] {
+  border: 2px dashed var(--ok);
+  background: var(--surface);
+}
+
+.sp-farveknap[data-tilstand='ikke-kilde'] {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.sp-farveknap[data-tilstand='valgt-ikke-kilde'] {
+  border: 2px dashed var(--muted);
+  background: var(--bad-bg);
+}
+
+/* Facit */
+
+.sp-dom {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.sp-dom-linje {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.sp-dom-tekst {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sp-dom-ikon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  font-weight: 600;
+}
+
+.sp-dom[data-dom='rigtigt'] .sp-dom-ikon {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.sp-dom[data-dom='halvt'] .sp-dom-ikon {
+  background: var(--fb-hit);
+  color: var(--fb-hit-text);
+}
+
+.sp-dom[data-dom='forkert'] .sp-dom-ikon {
+  background: var(--fb-miss);
+  color: var(--fb-miss-text);
+}
+
+.sp-dit-svar {
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+
+.sp-sektion {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.sp-sektion p,
+.sp-facit p,
+.sp-boks p,
+.sp-alle p,
+.sp-om p {
+  margin: 0;
+}
+
+.sp-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius-12);
+  background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-tabel th,
+.sp-tabel td {
+  padding: var(--space-4) var(--space-10);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sp-tabel thead th {
+  padding-top: var(--space-10);
+  color: var(--muted);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+}
+
+.sp-tabel tbody tr:last-child > * {
+  padding-bottom: var(--space-10);
+}
+
+.sp-tabel .sp-tal {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sp-tabel thead th:nth-child(n + 3) {
+  text-align: right;
+}
+
+.sp-regnskab thead th:nth-child(3) {
+  text-align: left;
+}
+
+.sp-regnskab .sp-sum > * {
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.sp-trumf > * {
+  background: var(--accent-soft);
+}
+
+.sp-under,
+.sp-markering {
+  display: block;
+  color: var(--muted);
+  font-size: var(--type-eyebrow);
+}
+
+.sp-markering.sp-ja {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.sp-iord {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.sp-iord ul {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding-left: var(--space-20);
+}
+
+/* Tempoet og Bogens pointe: en fremhævet boks lige efter kilderne. */
+.sp-boks {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-14) var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--accent-soft);
+}
+
+.sp-om summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-om[open] {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Status */
+
+.sp-status {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.sp-status h1 {
+  flex: 1;
+  margin: 0;
+}
+
+/* På de smalleste skærme (320 px) skal regnskabets og kildernes tabeller være inden for kortet (accepttest 10). */
+@media (max-width: 359.98px) {
+  .sp-tabel {
+    font-size: var(--type-small);
+  }
+
+  .sp-tabel th,
+  .sp-tabel td {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+}
+
+/* Under 1000 px står Indstillinger sidst på sporets forside (board 1). */
+@media (max-width: 999.98px) {
+  .sp-forside > .sp-indstillinger {
+    order: 1;
+  }
+}
+
+/* Fra 1000 px: forsiden i to spalter (board 13) og opgaven med bordet til venstre (board 14–15). Kun CSS skifter. */
+@media (min-width: 1000px) {
+  .sp-forside {
+    display: grid;
+    grid-template-columns: var(--board-column) minmax(400px, 1fr);
+    grid-template-areas:
+      'hoved hoved'
+      'stats vaelg'
+      'idag vaelg'
+      'paamindelse regel'
+      'indstillinger regel';
+    grid-template-rows: auto auto auto auto 1fr;
+    align-items: start;
+    gap: var(--space-14) 24px;
+  }
+
+  .sp-forside-hoved {
+    grid-area: hoved;
+  }
+
+  .sp-stats {
+    grid-area: stats;
+  }
+
+  .sp-idag {
+    grid-area: idag;
+  }
+
+  .sp-paamindelse {
+    grid-area: paamindelse;
+  }
+
+  .sp-vaelg {
+    grid-area: vaelg;
+  }
+
+  .sp-regel {
+    grid-area: regel;
+  }
+
+  .sp-indstillinger {
+    grid-area: indstillinger;
+  }
+
+  .sp-opgave.cols {
+    gap: 0 24px;
+  }
+
+  .sp-spm {
+    font-size: 1.5rem;
+  }
+
+  .sp-haand {
+    font-size: 1.05rem;
+  }
+}

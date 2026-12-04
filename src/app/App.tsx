@@ -22,6 +22,8 @@ const PointregnskabScreen = lazy(() => import('../pointregnskab/ui/Pointregnskab
 const HaandevalueringScreen = lazy(() => import('../haandevaluering/ui/HaandevalueringScreen'));
 // Modspil er et selvstændigt spor i gruppen Modspil (SPEC-modspil.md, trin 2); det hentes dovent som Pointregnskab.
 const ModspilScreen = lazy(() => import('../modspil/ui/ModspilScreen'));
+// Spilplan er et selvstændigt spor i gruppen Spilføring (SPEC-spilplan.md, trin 3); det hentes dovent som Modspil.
+const SpilplanScreen = lazy(() => import('../spilplan/ui/SpilplanScreen'));
 
 type Screen =
   | 'home'
@@ -37,13 +39,14 @@ type Screen =
   | 'pointregnskab'
   | 'haandevaluering'
   | 'modspil'
+  | 'spilplan'
   | 'analyse';
 
 /**
  * Sporenes skærme og modulet Analyse (SPEC-analyse-modul.md); de åbnes fra forsiden med `onOpen`, og navnet er også
  * skærmens adresse (#fordeling, #analyse osv.).
  */
-const TRACKS: readonly Screen[] = ['fordeling', 'pointregnskab', 'farvebehandling', 'haandevaluering', 'modspil', 'analyse'];
+const TRACKS: readonly Screen[] = ['fordeling', 'pointregnskab', 'farvebehandling', 'haandevaluering', 'modspil', 'spilplan', 'analyse'];
 
 /**
  * Skærmen for en adresse: et spor, eller forsiden uden (eller med en ukendt) hash. Delen før "/" vælger sporet, så en
@@ -185,6 +188,12 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
       return (
         <Suspense fallback={<main className="screen" aria-busy="true" />}>
           <ModspilScreen onBack={home} start={autoStart === 'modspil'} />
+        </Suspense>
+      );
+    case 'spilplan':
+      return (
+        <Suspense fallback={<main className="screen" aria-busy="true" />}>
+          <SpilplanScreen onBack={home} start={autoStart === 'spilplan'} />
         </Suspense>
       );
     default:
