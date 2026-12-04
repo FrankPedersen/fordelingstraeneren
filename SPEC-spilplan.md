@@ -868,3 +868,76 @@ Mock-up'en "Spilplan – mockup" blev lavet i rådgiverchatten 4. december med 1
 9. **Kortet Bogens regel** er med på forsiden.
 10. **Den ekstra linje** i facit for opgave 0 er med.
 11. **Ingen hp** ved hænderne i v1.
+
+### Session 3a (4. december 2026, Claude Code)
+
+Tagget `v55-foer-spilplan-skaerme` står på `main` (`84f82d2`), og grenen `spilplan-skaerme` er oprettet. Commits på grenen: `d2b3476` (specen i version 5 og mock-up'ens kopi i `docs/specs/design/spilplan/`) og `e574a52` (testene, stubbene, skemaforslaget og `--spilplan`).
+
+#### Accepttest 1–11 (røde)
+
+Testene ligger i den nye mappe `src/spilplan/skaerme/`, så trin 2's tests i `model/` er urørte: `forside.test.tsx` (1 og 3: kortet, I dag, ruten, vejledningen, de seks spor og intet niveau), `session.test.tsx` (2 og 3), `bogens-spil.test.tsx` (4), `facit.test.tsx` (5 og 8), `rettelser.test.tsx` (6, med specens ordlyd), `find-kilden.test.tsx` (7), `sprog.test.tsx` (9) og `intet-andet.test.ts` (11, vagttesten siden tagget). Accepttest 10 er flaget `--spilplan` i `scripts/tjek-bred-layout.mjs`. Øverst i testhjælpen `hjaelp.tsx` står den grænseflade, 3b skal bygge: skærmenes rødder og `data-`-attributter, etiketterne, knapnavnene og tabellernes celler.
+
+Stubbe med færdige typer, der kaster "ikke bygget" (`src/spilplan/ikkeBygget.ts`, slettes i 3b): `storage.ts` (læsning, gem og import), `training/session.ts` (`sessionensTyper`), `ui/SpilplanScreen.tsx`, `ui/Opgave.tsx` og de to nye funktioner `lavTypeOpgave` og `bogensOpgave` i `model/opgaver.ts`. De eksisterende funktioner i `model/` er uændrede.
+
+#### Forslaget til skemaet `spilplan:v1` (til Franks godkendelse)
+
+Typerne og standardværdierne står i `src/spilplan/storage.ts`.
+
+| Felt | Indhold |
+| --- | --- |
+| `version` | 1 |
+| `settings` | `{ dayStartsAtHour: 4 }`: dagen skifter kl. 04 som i resten af appen |
+| `items` | bunken til repetition (motorens Leitner, kasse 1–5 med 1, 2, 4, 8 og 16 dage): én post pr. opgave med nøglen "type:kontrakttype:indeks", i opgave 0 også farven, fx "1:3NT:41" og "0:4M:0:1" |
+| `xp` | 10 pr. rigtigt svar og 5 pr. halvt rigtigt |
+| `streak` | motorens streak med joker |
+| `sessions` | dag, tid, art (Dagens session eller Vælg selv), typen i Vælg selv, rigtige, halve, antal og XP |
+| `answers` | de seneste 2000 svar: dag, type, kontrakt, bogens spil eller postens nøgle, score (1, ½ eller 0) og svartid |
+| `bogensSpil` | bogens spil, der er besvaret (5, 2 og 1) |
+| `lastExport` | valgfrit: dagen for den seneste eksport |
+
+- En post oprettes, når en opgave fra datasættet besvares forkert eller halvt rigtigt (kasse 1, forfalden i morgen). Bogens spil får ingen post.
+- Et svar flytter posten med motorens `review`: forkert og halvt rigtigt til kasse 1, rigtigt inden for 60 s én kasse op, når posten er forfalden. En post i kasse 5, der besvares rigtigt, mens den er forfalden, fjernes, så bunken ikke vokser uden ende.
+- En plads af typen T i en session tager bogens spil første gang typen trænes, ellers den ældste forfaldne post af typen T og ellers en ny opgave fra seedet. Forsiden viser antallet af forfaldne poster.
+- Læsning med kopi af ulæselige data under `spilplan:v1:kopi`, gem, eksport (`spilplan-2026-12-04.json`) og import med resumé før erstatning som Modspil; ukendte felter bevares. Andre nøgler skrives ikke.
+
+#### Claude Codes valg
+
+1. **Én post pr. opgave, ikke pr. type** (Modspil har én pr. øvelse): Dagens session har altid de fire typer, og svarene må ikke ændre typerne (accepttest 3), så en post pr. type ville ikke ændre noget. Med en post pr. opgave kommer netop de hænder igen, der gik galt.
+2. **Dagens session** har hver type præcis én gang i en rækkefølge fra seedet; Vælg selv har fire af den valgte type, og forfaldne poster af typen kommer også dér. Seedet er `randomSeed()` som i Modspil.
+3. **Halvt rigtigt** sender posten i kasse 1 (en kilde er overset) og giver 5 XP. Det er strengere end Fordelings Fuldfør, hvor halv score lader emnet blive stående.
+4. **Bogens spil** markeres, når det er besvaret, ikke når det er vist, så et spil i en afbrudt session kommer igen.
+5. **`answers` er påkrævet**, fordi skemaet er nyt og ikke har gamle data at læse.
+6. **De fire rettelser** står i `haandFacit(ref, data).forklaring` som noterne til bogens spil i trin 2, og rettelse 3 i `kildeTekst`; skærmen viser dem som bokse og linjer.
+7. **Tabellerne** er rigtige `<table>` af hensyn til skærmlæsere, og testene finder etiketterne på deres egen tekst.
+8. **Accepttest 10** tjekker ud over vandret scroll også to spalter fra 1000 px, at bordets spalte intet dækker, rødt kun på ♥ og ♦ og samme HTML ved 390 og 1280 px, som `--modspil`. Vælg selvs knapper får `data-vaelg` (0–3), så scriptet finder dem på engelsk, før de engelske navne er skrevet. Alle fire hænder måles mod venstre spalte i stedet for at skulle ligge i `.wide-left`, fordi HTML'en følger rækkefølgen ved 390 px.
+9. **Referencen** i `tjek-bred-layout.mjs` er nu `v55-foer-spilplan-skaerme` (main før trin 3; før `v47-foer-udspil-skaerme`). Spilplans kort og afsnit skjules i billedet i begge apps, og "seks spor" skrives om til fire som de fem. Uden flag kører Spilplans tjek også.
+10. **Sprogtesten på engelsk** søger efter danske ord og efter danske honnører efter et farvesymbol (♠ ED5) uden i-flaget, så "♠ Establishment" i en tabelrække ikke tæller. "chance" er ikke på ordlisten, fordi ordet også er engelsk.
+
+#### Spørgsmål til Frank (før 3b)
+
+Trin 3 kræver ændringer, som Afgrænsningen ikke nævner. Vagttesten tillader dem allerede; siger Frank nej, fjerner 3b dem fra listen.
+
+1. **`src/app/screens/HomeScreen.tsx`:** velkomsten siger "Appen har fem spor", og "Alle fem spor er trænet i dag." bliver til "Alle 6 spor …", fordi teksten kun skriver tallet med bogstaver ved 5. Forslag: begge tekster siger seks på dansk og engelsk, som ved Modspil 18. november.
+2. **`src/sprog/bydeform.ts`:** "Tæl stikkene", "Tæl taberne" og "Find kilden" er opgavenavne i bydeform og skal på undtagelseslisten som "Find hullet" og "Find udspillet", ellers fejler `src/sprog/bydeform.test.ts`. Forslag: ja.
+3. **`scripts/ordliste.txt`:** nye ord, stavekontrollen ikke kender (fx "Spilplan"). Forslag: ja, kun nye ord.
+4. **Sidefoden** (`src/ui/Footer.tsx`): kolonnen Trænere har ikke Spilplan, og specen siger intet. Modspil kom med efter dit svar 11 i SPEC-modspil-v2.md, og forsidens sidefod i `../Forside` er et andet repo. Forslag: ikke i trin 3, men i en lille spec bagefter for begge sidefødder.
+5. **Eksisterende tests, der tæller sporene:** `src/app/status.test.ts` (rækkefølgen og "5 af 5"), `src/app/forside.test.tsx` ("Alle fem spor er trænet i dag."), `src/app/analyse-modul.test.tsx` (alle fem spor trænet) og `src/modspil/ui/forside.test.tsx`. Den sidste ligger i `src/modspil/`, som ikke må ændres, og den tjekker også, at alle kort uden for Modspil er som i `v43-foer-modspil-skaerme`, og at `GuideScreen.tsx` kun har nye linjer bortset fra "fem spor". Begge dele fejler, når Spilplans kort kommer i Spilføring, og vejledningen siger seks spor. Forslag: de fire filer rettes kun for antallet af spor og Spilplans kort og linjer, og ingen test slettes.
+6. **Tidsgrænsen i trin 2's `spilplan-facit.test.ts`:** i hele suiten (9,7 min) blev to tests røde ("små mål i farver.json er løserens tal" og "regnFarve giver farver.json for små farver"). Alene tager de 16,5 og 17,6 s mod en grænse på 30 s, så de rammer sandsynligvis grænsen, når alt kører parallelt; fejlbeskeden er ikke gemt. Afgrænsningen tillader kun ændringer i trin 2's tests for de fire rettelser. Forslag: grænsen bliver 300 s for de to tests, som Modspils kontroltests.
+
+#### Afvigelser
+
+- Sessionstabellen nævner accepttest 1–6 for 3a; beskeden siger 1–11, og alle 11 er skrevet.
+- `lavTypeOpgave` og `bogensOpgave` er nye funktioner i `model/opgaver.ts` (bogens spil i sessionen og opgaver uden niveau, fordi skærmene ikke bruger modellens niveauer). Regnskab, kilder og chancer er uændrede.
+- Ud over flaget har `tjek-bred-layout.mjs` fået en ny reference og skjuler Spilplan i pixelsammenligningen (valg 9); de eksisterende tjek er ellers uændrede.
+
+#### Testenes status
+
+- `npx tsc --noEmit` er ren.
+- `src/spilplan/skaerme` (i hele kørslen nedenfor): 8 testfiler, 50 røde og 3 grønne. De grønne er vagttestens to tests og sprogtestens "testen kan se forskel". De røde fejler, fordi skærmene og stubbene ikke er bygget, og rettelsernes modeltests, fordi rettelserne mangler i `forklaring.ts`.
+- `npx vitest run src/spilplan src/sprog` uden `skaerme/`: 15 testfiler og 82 tests, alle grønne.
+- Hele `npx vitest run` (9,7 min): 203 testfiler, 1519 grønne, 52 røde og 2 sprunget over. De 50 er accepttestene ovenfor, og de 2 er tidsgrænsen i spørgsmål 6.
+- `node scripts/tjek-bred-layout.mjs --spilplan` (7,2 min): 31 fejl, alle Spilplans, fordi `#spilplan` ikke findes endnu. Forsiden og vejledningen er som tagget ved 999 og 390 px.
+
+**Tokenforbrug** (session 3a, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 172, skrevet til cachen 539 325, læst fra cachen 17 427 603, output 157 302.
+
+**Næste:** Frank godkender skemaet `spilplan:v1` og svarer på spørgsmål 1–6. Derefter bygger session 3b skærmene og appens linjer. Der er ikke flettet eller pushet.
