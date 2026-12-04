@@ -177,13 +177,12 @@ export function forbehold(r: Regnskab): Tekst[] {
   return ud;
 }
 
-/** Noter til bogens spil (Franks svar på session 2a, punkt 2). */
-const BOG_NOTER: Record<number, Tekst> = {
-  5: {
-    da: 'Bogens spil 5 viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.',
-    en: 'Deal 5 in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here.',
-  },
-};
+/** Noter til bogens spil (Franks svar på session 2a, punkt 2, og på session 2b, spørgsmål 1). */
+const tempoNote = (spil: number): Tekst => ({
+  da: `Bogens spil ${spil} viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.`,
+  en: `Deal ${spil} in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here.`,
+});
+const BOG_NOTER: Record<number, Tekst> = { 1: tempoNote(1), 5: tempoNote(5) };
 
 /** Hele facits forklaring linje for linje: reglen, regnskabet, underskuddet, kilderne, dobbeltdummy og forbeholdene. */
 export function facitForklaring(r: Regnskab, k: readonly Kilde[], dd: { faktisk: number; fordelinger: number[] }, bog?: number): Tekst[] {

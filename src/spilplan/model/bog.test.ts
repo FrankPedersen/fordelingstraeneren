@@ -11,7 +11,7 @@ import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
  * kilderne i specens tabel (med Franks svar på session 2a). Bordet (Nord) står først.
  *
  * | Spil | Kontrakt | Regnskab | Kilder |
- * | 1 | 3NT af Syd | 8 sikre stik: ♠3 ♥1 ♦3 ♣1 | ♦ etablering (3-3), ♣ kipning |
+ * | 1 | 3NT af Syd | 8 sikre stik: ♠3 ♥1 ♦3 ♣1 | ♣ etablering, ♦ etablering (3-3) |
  * | 2 | 4♠ af Syd | 4 tabere: ♠0 ♥2 ♦0 ♣2; råd til 3 | ♣ trumfning på bordet (sikker), ♥ spil mod kongen (50 %),
  *   ♦ afkast på bordets fjerde ruder ved 3-3 (ca. 36 %) |
  * | 5 | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ sikker, når kongen drives ud (etablering); +2 ved kipning (50 %),
@@ -20,8 +20,8 @@ import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
  * Chancerne er løserens eksakte tal (tæller og nævner), aldrig tastet ind: farverne, som session 2a målte til få
  * sekunder (DIREKTE i hjaelp.ts), regnes her med Farvebehandlings `solve`; resten tages fra farver.json, som
  * spilplan-facit.ts skriver og selv kontrollerer. Tabellen viser kilderne, ikke rækkefølgen (Franks svar 3): facit
- * sorterer efter specens regel (de sikre først, så efter chancen), og i spil 2 og 5 er det tabellens rækkefølge; i spil 1
- * kendes ♣'s chance først fra farver.json, så kun kilderne tjekkes.
+ * sorterer efter specens regel (de sikre først, så efter chancen); testen tjekker rækkefølgen i alle tre spil. I spil 1 står
+ * ♣ (95,16 %) før ♦ og er etablering (Franks svar på session 2b, spørgsmål 1).
  *
  * Typen følger reglen fra Franks svar 1 (etablering, når mindst halvdelen af chancen kommer fra sidninger, linjen vinder
  * i begge veje). ♣ E B 3 / D 10 5 i spil 5 giver +1 sikkert (G = 2) og +2 ved kipning (Franks svar 2).
@@ -36,7 +36,7 @@ interface ForventetKilde {
 }
 
 const BOG: { bog: number; type: '3NT' | '4M'; kontrakt: Kontrakt; regnskab: number[]; kilder: ForventetKilde[]; orden: boolean }[] = [
-  { bog: 1, type: '3NT', kontrakt: '3NT', regnskab: [3, 1, 3, 1], kilder: [{ farve: 2, type: 'etablering' }, { farve: 3, type: 'kipning' }], orden: false },
+  { bog: 1, type: '3NT', kontrakt: '3NT', regnskab: [3, 1, 3, 1], kilder: [{ farve: 3, type: 'etablering' }, { farve: 2, type: 'etablering' }], orden: true },
   {
     bog: 2,
     type: '4M',

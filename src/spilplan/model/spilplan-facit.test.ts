@@ -122,7 +122,7 @@ describe('farver.json (scriptets resultat)', () => {
 });
 
 describe('Kontrollen af G (accepttest 3)', () => {
-  it('stopper ved en uenighed med spiltræet', () => {
+  it('stopper ved en uenighed med spiltræet', TUNG, () => {
     // 7 3 / K 8 5 4: G = 0 (esset kan sidde efter kongen, og 7 kort ude giver intet længdestik).
     expect(garantiAlle([7, 3], [13, 8, 5, 4])).toBe(0);
     expect(() => kontrollerG([7, 3], [13, 8, 5, 4], 0)).not.toThrow();
