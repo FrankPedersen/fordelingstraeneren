@@ -1,6 +1,6 @@
 # SPEC – Spilplan v1: tæl stik, tæl tabere, find kilden
 
-2. december 2026 · rådgiveren · version 3 (svarene på session 1a's tre spørgsmål er indarbejdet, se Afklaret)
+2. december 2026 · rådgiveren · version 4 (Franks svar på session 2a's fire spørgsmål er indarbejdet, se Afklaret)
 
 Opgave H i `PLAN-aabne-opgaver.md` (bølge 4, Fordelingstræneren). Et nyt spor **Spilplan** i gruppen Spilføring, ved siden af Farvebehandling. Sporet træner andet skridt i Franks bog *Planen der vinder* (kapitel 2, Regnskabet):
 
@@ -20,8 +20,8 @@ Facit regnes i koden; intet tal tastes ind. Definitionerne:
 2. **Tabere i en farve (farvekontrakt):** set fra **trumfhånden** (den hånd i parret, der har flest trumf; ved lige mange Syd). I hver farve ses kun på trumfhåndens første tre kort: tabere = min(L, 3) − min(min(L, 3), G), hvor L er trumfhåndens længde i farven og G er farvens **garanterede stik**: det højeste antal stik, en linje giver i alle sidninger (100 %-målet i Farvebehandlings løser, med den anden hånds kort som dækning). Kipninger regnes derfor som mislykkede. Kort ud over det tredje er ikke tabere (bogens regel; trumfning og længde behandles som kilder). Inden for de tre første runder kan en skæv sidning (fx 5-0) ikke koste et stik, som en normal sidning ikke også koster, så G regnes i den værste sidning uden undtagelser: E K B 9 5 / D 8 3 = 0 tabere, og E K x x x / x x x = 1 taber (damen).
 3. **Underskuddet:** sans: stikkene, kontrakten kræver, minus de sikre stik. Farve: tabere minus det antal, kontrakten har råd til (13 − stik, kontrakten kræver).
 4. **Kilderne** til det manglende stik. En farve er en kilde, når den kan give mindst ét stik mere end regnskabet med en chance på mindst **20 %**. En kilde har chancen pr. antal ekstra stik (+1, +2 …), fx E K D x x / x x i sans: +1 og +2 med hver sin chance fra løseren. Facit viser kilderne sorteret efter chancen for +1, de sikre først, og forklaringen siger, at den sikreste kilde vælges ved bordet. For hver kilde viser facit typen og chancerne:
-   - **Etablering af en lang farve** (sans: farven giver stik nr. sikre + 1; farve: bordets farve giver vindere, der kan bruges til afkast af tabere): chancen regnes med Farvebehandlings løser; typen er etablering, når de sidninger, linjen vinder i, er de samme med Vest og Øst byttet om (fordelingen afgør).
-   - **Kipning og andre positionelle chancer:** samme regning; typen er kipning, når de vindende sidninger ikke er de samme med Vest og Øst byttet om (honnørernes plads afgør).
+   - **Etablering af en lang farve** (sans: farven giver stik nr. sikre + 1; farve: bordets farve giver vindere, der kan bruges til afkast af tabere): chancen regnes med Farvebehandlings løser; typen er etablering, når mindst halvdelen af løserens chance kommer fra sidninger, linjen vinder i, også med Vest og Øst byttet om (fordelingen afgør). Er +1 sikkert (højst G), er typen etablering.
+   - **Kipning og andre positionelle chancer:** samme regning; typen er kipning, når mindre end halvdelen af chancen kommer fra sidninger, linjen vinder i begge veje (honnørernes plads afgør).
    - **Trumfning i den korte trumfhånd** (kun farve): en sidefarve, hvor trumfhånden har tabere blandt de første tre kort, og hvor den korte trumfhånd (den med færrest trumf) har færre kort i farven og mindst én trumf. Antal trumfninger i farven = min(tabere i farven over den korte trumfhånds længde, den korte trumfhånds trumf), og summen over alle sidefarver er højst den korte trumfhånds trumf. Trumfhånden og den korte trumfhånd bestemmes af trumfen, ikke af, hvem der er spilfører: Nord kan være trumfhånden, og teksten siger kun "på bordet", når den korte trumfhånd er Nord. Afkast regnes på samme måde relativt til trumfhånden. Trumfningen regnes som sikker; overtrumfning og trumfudtræk regnes ikke med i v1 (forbehold i facit).
 
    Chancerne regnes a priori med Farvebehandlings løser (`solve` i `src/farvebehandling/solver/solve.ts`) som bibliotek; løseren ændres ikke. Hver farve regnes for sig.
@@ -30,11 +30,11 @@ Facit regnes i koden; intet tal tastes ind. Definitionerne:
 
 | Spil | Kontrakt | Regnskab | Kilder |
 | --- | --- | --- | --- |
-| 1 (♠E D 5 ♥8 7 4 ♦K 9 8 ♣E D 6 5 / ♠K 4 3 ♥E 5 2 ♦E D 7 6 ♣10 8 2) | 3NT af Syd | 8 sikre stik: ♠3 ♥1 ♦3 ♣1 | ♦ etablering (3-3), ♣ kipning |
+| 1 (♠E D 5 ♥8 7 4 ♦K 9 8 ♣E D 6 5 / ♠K 4 3 ♥E 5 2 ♦E D 7 6 ♣10 8 2) | 3NT af Syd | 8 sikre stik: ♠3 ♥1 ♦3 ♣1 | ♣ etablering, ♦ etablering (3-3) |
 | 2 (♠D 8 3 ♥K 8 5 4 ♦K D 7 3 ♣6 4 / ♠E K B 9 5 ♥7 3 ♦E 6 4 ♣E 8 2) | 4♠ af Syd | 4 tabere: ♠0 ♥2 ♦0 ♣2; råd til 3 | ♣ trumfning på bordet (sikker), ♥ spil mod kongen (50 %), ♦ afkast på bordets fjerde ruder ved 3-3 (ca. 36 %) |
-| 5 (♠K 7 3 ♥6 5 4 2 ♦K 9 2 ♣E B 3 / ♠E 6 4 ♥E K 7 ♦E D 8 3 ♣D 10 5) | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ kipning (ca. 50 %), ♦ etablering (ca. 36 %), ♥ etablering (ca. 36 %) |
+| 5 (♠K 7 3 ♥6 5 4 2 ♦K 9 2 ♣E B 3 / ♠E 6 4 ♥E K 7 ♦E D 8 3 ♣D 10 5) | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ sikker, når kongen drives ud (etablering); +2 ved kipning (50 %), ♦ etablering (ca. 36 %), ♥ etablering (ca. 36 %) |
 
-Bordet (Nord) står først. Chancerne i testen er løserens eksakte tal; "ca." er bogens.
+Bordet (Nord) står først. Chancerne i testen er løserens eksakte tal; "ca." er bogens. Tabellen viser kilderne, ikke rækkefølgen: facit sorterer efter definition 4 (de sikre først, så efter chancen for +1). I spil 1 og 5 nævner forklaringen, at bogens spil viser, hvorfor kipningen i ♣ vælges, når modparten har tempoet (tempo er v2).
 
 ## Opgaverne
 
@@ -101,7 +101,7 @@ Gren `spilplan-data`, tag `v53-foer-spilplan-data`.
 Gren `spilplan-model`, tag `v54-foer-spilplan-model`.
 
 - `src/spilplan/model/`: sikre stik, tabere, underskud, kilderne med type og chance, opgavegeneratoren til opgave 0–3, niveauerne, dommen og forklaringerne (al tekst som `{ da, en }`, beskrivende form, husets ord).
-- **Chancerne regnes ikke i browseren:** `node scripts/spilplan-facit.ts` regner hver farve i datasættet med Farvebehandlings løser (dubletter én gang) og skriver `src/spilplan/content/farver.json` (genereres, rettes aldrig i hånden). Appen slår op.
+- **Chancerne regnes ikke i browseren:** `node scripts/spilplan-facit.ts` regner hver farve i datasættet med Farvebehandlings løser (dubletter én gang) og skriver `src/spilplan/content/farver.json` (genereres, rettes aldrig i hånden). Appen slår op. Dobbeltdummy i spiltræet er en øvre grænse: er den under 20 % for +1, kaldes løseren ikke, og farven er ikke en kilde (Franks svar på session 2a, punkt 4). Frank kører scriptet i PowerShell med `--shard` (`tools/spilplan/README.md`), og `--saml` skriver farver.json.
 - **Uafhængig gennemregning** (kun til testene, som `bruteforce.ts` i Modspil): sikre stik og tabere regnes igen ved at gennemløbe alle sidninger af modpartens kort i farven, uden løseren.
 - **Python og TS skal være enige:** generatorens sikre stik og tabere er lig med modellens for alle opgaver.
 
@@ -128,6 +128,13 @@ Gren `spilplan-skaerme`, tag `v55-foer-spilplan-skaerme`.
 - Lagring i `spilplan:v1` (nyt skema, godkendes af Frank i 3a).
 - Appen: én linje i `src/app/tracks.ts` (kortet i Spilføring efter Analyse, `TRACK_ITEMS` med ⓘ), ruten i `App.tsx` (indlæses dovent), `status.ts` (læser `spilplan:v1` uden at skrive) og afsnittet i `GuideScreen.tsx`. Forsiden får seks spor, og Spilplan tæller med i I dag.
 - `SPEC.md` får ikke sporet (som de andre spor); `CLAUDE.md` får afsnittet Spilplan.
+
+Fire rettelser fra gennemgangen af session 2c (Franks svar 4. december 2026) laves i 3b, og 3a skriver tests for dem:
+
+1. Noten i spil 1 (`BOG_NOTER` i `forklaring.ts`) bliver: "Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her." / "Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here."
+2. Holder dobbeltdummy i under 5 af 10 fordelinger, får facit linjen: "Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet)." / "The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo)."
+3. "sikker for ét stik mere …, sikker for to stik mere" skrives sammen til "sikker for ét og to stik mere" (engelsk tilsvarende).
+4. Ved underskud over 2 i opgave 1 og 2 får facit linjen: "Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver." / "The odds are computed for up to two more tricks per suit; a larger deficit needs several suits."
 
 ## Accepttest for trin 3 (skrives først og skal være røde)
 
@@ -163,7 +170,9 @@ Kræver noget andet en ændring, stopper Claude Code og spørger.
 | (Frank) | – | kørslen af generatoren i PowerShell |
 | 1b | Sonnet, medium | `kontrol.py`, hele `npm test`, Afklaret; stop til godkendelse |
 | 2a | Opus, high | tag og gren; accepttest 1–8 (røde) |
-| 2b | Opus, high | modellen, `spilplan-facit.ts`, "Tekster og tal til gennemgang" |
+| 2b | Opus, high | modellen, `spilplan-facit.ts` med prøvekørsel, realitetstjekket (accepttest 6) |
+| (Frank) | – | kørslen af `spilplan-facit.ts` i PowerShell |
+| 2c | Sonnet, medium | `--saml`, kontrollen, hele `npm test` og "Tekster og tal til gennemgang" med chancerne; stop til godkendelse |
 | (rådgiveren) | – | mock-up |
 | 3a | Opus, high | tag og gren; accepttest 1–6 (røde); skemaet til Franks godkendelse |
 | 3b | Opus, high | skærmene og appens linjer |
@@ -251,3 +260,556 @@ Numrene følger Claude Codes spørgsmål. Frank afgør; rådgiveren anbefaler.
 ### Trin 1 flettet (2. december 2026)
 
 Frank har godkendt trin 1. `spilplan-data` er flettet ind på `main` uden fast-forward i `37caad4` (før: `v53-foer-spilplan-data`), og grenen er slettet. Specen bliver i roden indtil trin 3.
+
+### Session 2a (2. december 2026, Claude Code)
+
+Tagget `v54-foer-spilplan-model` står på `main` (`9445f76`), og grenen `spilplan-model` er oprettet. Måleskripterne ligger i `../_lab/spilplan-tid/` uden for repoet (`kombinationer.ts`, `stikproeve.ts`, `maal.ts` med `et-kald.ts`, `byg.ts`, `dd.py` og `rapport.ts`; resultaterne i `kombinationer.txt` og `rapport.txt`).
+
+#### Del 1: løserens tid
+
+**Kombinationerne.** Datasættet har 2412 farver (603 opgaver × 4, bogens spil med). Med nøgle (a), de præcise kort, er det **2403** kombinationer; med nøgle (b), hvor Nord–Syds kort under modpartens laveste kort er x, er det **2402**. 1110 kombinationer har x-kort, men kun to falder sammen: modparten har næsten altid et af de laveste kort, og x-kortene fordeler sig sjældent ens på Nord og Syd.
+
+| Farvens længde (N + S) | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Nøgle (a) | 3 | 32 | 152 | 414 | 635 | 584 | 365 | 162 | 47 | 9 |
+| Nøgle (b) | 3 | 32 | 152 | 413 | 635 | 584 | 365 | 162 | 47 | 9 |
+
+**Målene** (nøgle (a); +1 og +2 fra 3NT og 4M, hvert mål én gang pr. kombination): 4806 par (kombination, mål). **1439** mål er over den længste hånd (chancen 0, løseren kaldes ikke), og **505** kombinationer har derfor intet mål tilbage. 551 mål er højst G (chancen 1; G er nok), og i 157 kombinationer er G nok til alle mål. Tilbage er **2816 mål i 1741 kombinationer**, der kræver CFR (nøgle (b): 2814 i 1740):
+
+| Længde | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10–11 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kombinationer / mål med CFR | 3 / 4 | 31 / 49 | 142 / 243 | 374 / 674 | 550 / 908 | 459 / 703 | 175 / 228 | 7 / 7 | 0 / 0 |
+
+**Tiden.** Stikprøven er 30 kombinationer: 1–5 pr. længde fra 2 til 9 kort, de to med flest sidninger blandt 8- og 9-korts farverne og 7 3 / K 8 5 4 (målene 1, 2 og 3 stik). Det gav 44 CFR-kald og 30 G-kald, hvert i sin egen proces med et loft på 60 s og tre processer ad gangen.
+
+- **CFR** (`solve` med målene i punkt 2, `buildGame` medregnet) pr. kombination: **median 13,9 s, 90 %-fraktil over 60 s, største over 60 s**; 8 af 30 kombinationer gik over 60 s. Pr. kald: median 12,9 s, og 10 af 44 gik over 60 s. Farver med 2–5 kort tog højst 18 s, 6–7 kort 13 s til over 60 s, og 4 af 5 farver med 8 kort gik over 60 s.
+- **G** (`buildGame` med 100 %-målet for G og G + 1 og et rent sikret-tjek i træet) pr. kombination: **median 0,6 s, 90 %-fraktil 3,7 s, største 11,5 s** (8 6 4 / E K B 9 2). G fra trin 1's kontrol var enig med spiltræet i alle 60 G-kald.
+- **Kaldene over 60 s:** træerne har 0,4–2,6 mio. items (bygget uden CFR). De færdige kald med over 100.000 items brugte 66–195 µs pr. item (median 125), så et tungt kald skønnes til ½–8 minutter.
+- **Nøgle (b) mod (a):** de 10 kombinationer med x-kort i begge hænder er regnet igen med den anden fordeling af x-valørerne. 26 kald gav præcis de samme tal (tæller, nævner, certificering og de vindende sidninger), og 4 gik over 60 s i begge.
+
+**Forventet samlet tid for `spilplan-facit.ts`** (middel pr. længde i stikprøven gange antallet; et kald over 60 s regnet som 60 s til den nedre grænse og som items × tid pr. item til skønnet): de 2816 CFR-kald tager **mindst 18 procestimer, skønnet 35** (49 med 90 %-tiden pr. item), og ca. 570 kald ventes over 60 s. G mod spiltræet for alle 2403 kombinationer tager ca. 0,7 procestimer.
+
+**Bogens farver** (tiden for ét kald med CFR; "over" betyder over den længste hånd):
+
+| Spil | Farve (Nord / Syd) | +1 | +2 |
+| --- | --- | --- | --- |
+| 1 | ♠ E D 5 / K 4 3 | over | over |
+| 1 | ♥ 8 7 4 / E 5 2 | 0 % (6,2 s) | 0 % (0,3 s) |
+| 1 | ♦ K 9 8 / E D 7 6 | 47,74 % (4,7 s) | over |
+| 1 | ♣ E D 6 5 / 10 8 2 | over 60 s | over 60 s |
+| 2 | ♠ D 8 3 / E K B 9 5 | over | over |
+| 2 | ♥ K 8 5 4 / 7 3 | 50,48 % (43,3 s) | 0 % (48,6 s) |
+| 2 | ♦ K D 7 3 / E 6 4 | 35,53 % (23,5 s) | over |
+| 2 | ♣ 6 4 / E 8 2 | 0 % (16,1 s); trumfningen er kilden | 0 % (0,9 s) |
+| 5 | ♠ K 7 3 / E 6 4 | 0 % (6,5 s) | over |
+| 5 | ♥ 6 5 4 2 / E K 7 | 35,53 % (2,0 s) | 0 % (0,4 s) |
+| 5 | ♦ K 9 2 / E D 8 3 | 47,74 % (23,5 s) | over |
+| 5 | ♣ E B 3 / D 10 5 | 100 % (G = 2) | 50,00 % (17,4 s) |
+
+Specens faste farver: E K D x x / x x (som E K D 5 4 / 3 2) +1 83,98 % og +2 35,53 % på 0,1 s; 7 3 / K 8 5 4 med 1 stik 50,48 % (38,2 s), 2 stik 0 % (43,0 s) og 3 stik 0 % (2,8 s); G for de seks taberfarver på højst 0,8 s.
+
+**Direkte i en test** (højst 30 s pr. testfil; målt med tre processer ad gangen, så under hele `npm test` kan det tage dobbelt så lang tid, og grænsen er derfor 5 s pr. kald): ♦ K 9 8 / E D 7 6 i spil 1 (4,7 s), ♥ 6 5 4 2 / E K 7 i spil 5 (2,4 s), E K D x x / x x (0,1 s) og G for alle bogens og specens faste farver (højst 2,3 s). Fra farver.json: ♣ i spil 1, ♥ og ♦ i spil 2, ♦ og ♣'s +2 i spil 5, 7 3 / K 8 5 4 som kilde og målene med chancen 0.
+
+#### Forslaget
+
+1. **Nøgle (a).** Nøgle (b) giver de samme tal, men sparer kun én kombination, så farver.json bruger de præcise kort.
+2. **`buildGame`, hvor det er nok:** et mål over den længste hånd har chancen 0, og et mål højst G har chancen 1. G kontrolleres med spiltræet (100 %-målet for G og G + 1) for hver kombination, og kørslen stopper ved en uenighed (accepttest 3).
+3. **Dobbeltdummy i spiltræet som øvre grænse** (`buildGame`, sidning for sidning med åbne kort, uden CFR): løserens chance er højst dobbeltdummy-chancen. Er den for +1 under 20 %, er farven ikke en kilde, og løseren kaldes ikke; +2 regnes kun for kilder, og er dobbeltdummy-chancen 0, er chancen 0. Alle kilders chancer er stadig løserens, og farver.json skriver grænsen som `kilde: 'dobbeltdummy'`. Det halverer kaldene til **1377 mål i 1079 kombinationer** (regnet med generatorens dobbeltdummy i `farve.py`) og giver **mindst 12 procestimer, skønnet 25** (36), med ca. 440 kald over 60 s. Prisen: farver.json har kun løserens chance for +1 i de farver, der kan være kilder.
+4. **Kørslen hos Frank i PowerShell** som generatoren og `scripts/solve.ts`: `node scripts/spilplan-facit.ts --shard i/n` i fx 10 processer med et mellemlager (én fil pr. kombination), så den kan afbrydes og fortsætter, med fremdrift og forventet tid; `--saml` skriver farver.json. Med 10 processer ventes **ca. 2½ time** (1¼–3½) med punkt 3 og ca. 3½ time (2–5) uden. Sessionsplanen får så "(Frank) kørslen af `spilplan-facit.ts`" efter 2b og en session 2c med kontrollen, hele `npm test` og Afklaret, som i trin 1.
+5. **`npm test`** kører ikke CFR på hele datasættet: testene læser farver.json, regner tælleren igen ud fra sidningerne og regner kun en stikprøve med løseren (25 mål med højst 3000 knuder) og de tre farver ovenfor.
+
+Chancerne regnes dermed med Farvebehandlings løser inden for specen, og sessionen er fortsat med del 2. Punkt 3 og 4 venter på Franks ja; testene virker med og uden punkt 3 (farver.json skriver valget i `valg`).
+
+#### Del 2: accepttest 1–8 (røde)
+
+Testene ligger i `src/spilplan/model/`: `bog.test.ts` (1), `faste.test.ts` (2), `gennemregning.test.ts` (3), `python.test.ts` (4), `kilder.test.ts` (5), `realitet.test.ts` (6, rapport), `niveauer.test.ts` (7) og `sprog.test.ts` (8). Scriptets test er `spilplan-facit.test.ts`, og `intet-andet.test.ts` er vagttesten for trin 2. Testhjælpen er `hjaelp.ts`, og den uafhængige gennemregning er `bruteforce.ts`.
+
+**Claude Codes valg:**
+
+1. **Scriptets test** står ved siden af modellens tests, fordi Afgrænsningen kun tillader `scripts/spilplan-facit.ts` i `scripts/`.
+2. **Modulerne** er stubbe med færdige typer, der kaster "ikke bygget": `farve.ts` (sikre stik, G og tabere), `regnskab.ts` (regnskabet med `basis`, regnskabets stik pr. farve, og trumfningerne pr. farve og i alt), `farver.ts` (farver.json's format), `chancer.ts` (regningen bag farver.json; kun til scriptet og testene, fordi den bruger løseren), `kilder.ts`, `datasaet.ts`, `opgaver.ts` (niveauerne, puljen og opgaven), `dom.ts` og `forklaring.ts`. `ikkeBygget.ts` slettes i 2b.
+3. **farver.json:** nøglen er de præcise kort (AKQJT…, "/" imellem og "-" for en renonce). Hvert mål har `kilde` (umulig, G, dobbeltdummy eller loeser), chancen, løserens tæller og nævner, certificeringen, de vindende sidninger som "1"/"0" i spiltræets orden og træets antal knuder. `dele` gør det muligt at opregne sidningerne og deres vægte uden løseren, og scriptets test regner tælleren igen med binomialkoefficienter.
+4. **Den uafhængige gennemregning:** sikre stik i hver sidning, hvor modspillerne lægger deres laveste kort først, og et stik er sikkert, når parret slår modspillernes højeste kort, der stadig er ude; G som et spil, hvor mængden af sidninger, der stemmer med de spillede kort, føres med. Den er enig med trin 1's kontrol om sikre stik, hele G og tabere for alle 2403 kombinationer (ca. 9 s; den del af accepttest 3 er grøn).
+5. **Opgave 0** spørger om sikre stik i en farve fra en 3NT-opgave og om tabere i en farve fra en 4M-opgave, hvor trumfhånden kendes. **Niveau 5** bruger alle fire arter: opgave 1 (3NT), opgave 2 (4M) og opgave 3 i begge.
+6. **Kilderne:** én pr. farve; kan en farve både trumfes og etableres, står den som trumfning (sikker). Sorteringen er de sikre først, så chancen for +1, og ved lige chance ♠ ♥ ♦ ♣. +2 står kun med, når chancen er over 0.
+7. **Trumfningstestene** bruger en konstrueret hånd med Nord og med Syd som trumfhånd (trumfhånden ♠ E K D B 3 2 ♥ E 6 5 ♦ E 6 ♣ E K; den korte ♠ 5 4 ♥ – ♦ 2 ♣ D B 10 9 8 7 6 5 4 3): ♥ har plads til 2 trumfninger og ♦ til 1, men den korte trumfhånd har kun 2 trumf. Farverne er små, så scriptets regning bruges direkte.
+8. **Accepttest 6** skriver rapporten i testens udskrift; session 2b sætter afvigelserne ind under Afklaret.
+
+**Afvigelser:**
+
+- Målingen kørte tre processer ad gangen (fire i én bid), så tiderne kan være op til ca. 20 % længere end alene: A 8 4 / D 6 5 3 2 med 4 stik tog 49,6 s i den ene fordeling af x-kortene og over 60 s i den anden, med samme træ.
+- Til skønnet byggede `byg.ts` træerne bag kaldene over 60 s uden CFR (i forgrunden). Dobbeltdummy-tallene i forslagets punkt 3 er regnet med generatorens `farve.py`, ikke med spiltræet.
+- Session 1a målte 7 3 / K 8 5 4 til 138 s; her tog de tre mål 38 s, 43 s og 3 s.
+- Accepttest 1 følger tabellen, selv om typereglen og definitionerne giver noget andet i tre farver (spørgsmål 1 og 2 nedenfor), så den bliver rød for dem, indtil det er afgjort.
+
+**Testenes status** (`npx vitest run src/spilplan`): 13 testfiler, 9 røde og 4 grønne; **40 røde tests** og 28 grønne. 23 er røde, fordi modellen ikke er bygget ("ikke bygget"), 16, fordi farver.json mangler ("farver.json mangler – kør spilplan-facit.ts"), og 1, fordi "Tekster og tal til gennemgang" endnu ikke står under Afklaret. Grønne er trin 1's tests, de to vagttests, selvkontrollen af gennemregningen og testen af fejlbeskeden. Fagordstesten og bydeformstesten (`npx vitest run src/sprog`) er grønne, `node scripts/sprogtjek.ts` finder ingen ukendte ord, og `tsc` er ren. Hele `npm test` er ikke kørt.
+
+**Spørgsmål til Frank og rådgiveren (før 2b):**
+
+1. **Typen af ♦ i spil 1 og 5.** Specens regel (etablering, når sidningerne, linjen vinder i, er de samme med Vest og Øst byttet om) giver kipning for ♦ K 9 8 / E D 7 6 og ♦ K 9 2 / E D 8 3: løserens linje til 4 stik (47,74 %) vinder også i nogle 4-2-sidninger i kun én retning, og de symmetriske sidninger giver 24,55 af de 47,74 procentpoint (51 %). Tabellen siger etablering. Reglen er streng: E K 8 7 4 / D 9 5 3 med 5 stik (95,22 %) er også kipning, fordi linjen tager kipningen mod knægten ved 4-0, selv om 95 % af chancen er symmetrisk. Mulighederne: (a) reglen står, og tabellen får kipning; (b) reglen bliver "etablering, når mindst halvdelen af chancen kommer fra sidninger, linjen vinder i begge veje". (b) giver etablering for ♦ i spil 1 og 5, mens K 8 5 4 / 7 3 (2 % symmetrisk) og kipningen til +2 i ♣ E B 3 / D 10 5 (0 %) stadig er kipning; men ♦ ligger lige over grænsen. Anbefaling: (b).
+2. **♣ E B 3 / D 10 5 i spil 5.** Efter definitionerne giver ♣ +1 sikkert: G = 2, fordi kongen kan drives ud (sikre stik 1). +2 er kipningen med 50,00 %. Tabellen siger "♣ kipning (ca. 50 %)"; bogens pointe er tempoet (stikket må ikke afgives), som ikke er med i v1. Mulighederne: (a) tabellen får "♣ sikker (kongen drives ud), +2 kipning 50 %", og typen er etablering; (b) en kilde i sans må ikke afgive stikket, hvilket er tempo og hører til v2. Anbefaling: (a).
+3. **Rækkefølgen i spil 1.** Chancen for +1 i ♣ E D 6 5 / 10 8 2 kendes først fra farver.json. Er den over 47,74 % (♦'s), står ♣ før ♦ i facit, modsat tabellen. Accepttest 1 tjekker derfor kun kilderne i spil 1, og rækkefølgen tjekkes generelt i accepttest 5.
+4. **Forslagets punkt 3 og 4:** dobbeltdummy som øvre grænse og kørslen hos Frank med en session 2c.
+
+**Tokenforbrug** (session 2a, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 142, skrevet til cachen 381 031, læst fra cachen 17 953 581, output 201 296.
+
+**Næste:** Frank og rådgiveren afgør spørgsmål 1–4; session 2b bygger modellen og `spilplan-facit.ts`. Der er ikke flettet eller pushet.
+
+### Franks svar på session 2a (2. december 2026)
+
+1. **Typen:** etablering, når mindst halvdelen af løserens chance kommer fra sidninger, linjen vinder i, også med Vest og Øst byttet om; ellers kipning. Definition 4 er rettet.
+2. **♣ E B 3 / D 10 5 i spil 5:** tabellen får "♣ sikker, når kongen drives ud (etablering); +2 ved kipning (50 %)". Forklaringen nævner, at bogens spil viser, hvorfor kipningen vælges, når modparten har tempoet (tempo er v2).
+3. **Rækkefølgen i spil 1:** tabellen viser kilderne, ikke rækkefølgen (noten under tabellen); facit sorterer efter specens regel.
+4. **Forslagets punkt 3 og 4** er godkendt: dobbeltdummy som øvre grænse, regnet med spiltræet i scriptet (ikke `farve.py`), og kørslen hos Frank i PowerShell med `--shard`, mellemlager, fremdrift, forventet tid og hukommelsen pr. proces; `--saml` skriver farver.json. Sessionsplanen har fået "(Frank) kørslen af `spilplan-facit.ts`" og session 2c (Sonnet, medium): `--saml`, kontrollen, hele `npm test` og "Tekster og tal til gennemgang" med chancerne.
+
+### Session 2b (2. december 2026, Claude Code)
+
+Modellen står i `src/spilplan/model/` (stubbene er erstattet, og `ikkeBygget.ts` er slettet), `scripts/spilplan-facit.ts` er skrevet, og `tools/spilplan/README.md` har afsnittet "Kildernes chancer (trin 2)" om kørslen. Specen er rettet efter Franks svar (definition 4, tabellen med noten under, Trin 2 og sessionsplanen), og linjen om datasættet i `CLAUDE.md` nævner farver.json. Lab-scripts til målingerne ligger uden for repoet i `../_lab/spilplan-2b/` og `../_lab/spilplan-realitet/`.
+
+#### Modellen og scriptet
+
+- `farve.ts`: sikre stik (den værste sidning er, at én modspiller har alle modpartens kort; en lille tabel fordeler vinderne og de små kort på runderne), G (et spil, hvor modparten først afgør, hvem af dem der har et kort, når det spilles) og tabere. Modulet bruger hverken løseren eller spiltræet, så appen kan regne regnskabet i browseren.
+- `regnskab.ts`: regnskabet i 3NT og 4♥/4♠ med `basis` og trumfningerne, som `regnskab.py`.
+- `kilder.ts`: kilderne med typen efter Franks svar 1 (sidningernes vægt a priori med BigInt; den byttede sidning har samme vægt) og sorteringen.
+- `chancer.ts` (kun scriptet og testene): spiltræet, G-kontrollen, dobbeltdummy pr. sidning i træet, løseren (`solveGame`) og reglen for målene (`regnMaalene`), som scriptet og `regnFarve` deler, så de giver de samme tal.
+- `farver.ts`, `datasaet.ts` (PBN og den dovne hentning; farver.json hentes med `import.meta.glob`, så appen kan bygges, før filen findes), `opgaver.ts`, `dom.ts` og `forklaring.ts` (al tekst som `{ da, en }`).
+- `scripts/spilplan-facit.ts`: del 1 regner grænserne (sikre stik, G kontrolleret mod spiltræet, delene og dobbeltdummy for hvert mål, der kan blive brug for), del 2 løseren for de mål, der kan være kilder, de tungeste først. Mellemlageret har én fil pr. farvekombination og skrives efter hvert mål. `--saml` regner reglen igen ud fra mellemlageret og skriver farver.json med én linje pr. farvekombination; mangler noget, skrives filen ikke. Flere valg: `--kun-graenser`, `--uden-dobbeltdummy`, `--kun`, `--farve` og `--ud`.
+
+#### Claude Codes valg
+
+1. **Grænsen for +2:** +2 regnes kun, når +1 er en kilde (G eller løserens chance på mindst 20 %), og løseren springes over, når dobbeltdummy for +2 er 0. Er det samme mål +1 for én basis og +2 for en anden, gælder den strengeste regel (løseren kaldes, når dobbeltdummy er over 0). Målene regnes stigende, så +1 altid er afgjort, før +2 vurderes.
+2. **G i en farve, hvor trumfhånden er renonce:** `garanti` er 0 som i `regnskab.py`, fordi farven ikke har tabere; accepttest 4 sammenligner feltet.
+3. **Trumfning:** chancerne er +1 … +n med chancen 1, hvor n er trumfningerne i farven, og `stik` er antallet af trumfninger. En farve, der både kan trumfes og etableres, står som trumfning.
+4. **Puljerne:** de 300 opgaver pr. kontrakttype; bogens spil står ikke i dem, fordi de ikke skal opfylde kravene (spil 5 har 30 hp). Opgave 0 spørger kun om en farve, hvor parret har kort (3NT), eller hvor trumfhånden har kort (4♥/4♠). Facit og puljer regnes én gang pr. datasæt.
+5. **Teksterne:** dobbeltdummy siger "i alle 50 fordelinger", "over 9 af 10" og "under 1 af 10" i stedet for "ca. 10 af 10" og "ca. 0 af 10". En sikker kilde i sans har "(modparten kan få et stik i farven)", fordi sikre stik tages uden at afgive stikket. Facit i 3NT har forbeholdet om tempoet, og spil 5 har noten fra Franks svar 2. "Ved bordet" (spil i praksis) er undgået, fordi bordet er Nord; forklaringen siger "Ved flere kilder vælges den sikreste."
+6. **Sprogtjekket:** hunspell kender ikke "overtrumfning", "trumfninger" og "Trumfningerne", og `scripts/ordliste.txt` ligger uden for specens afgrænsning, så teksterne er skrevet om ("trumfning giver højst to stik i alt", "at modparten trumfer over").
+7. **Testene:** `typeEfterReglen` i `hjaelp.ts` følger Franks svar 1 med testens egne vægte; `bog.test.ts` følger den rettede tabel (♣ i spil 5 er sikker etablering, og +2 er kipning efter reglen); `SPILPLAN_FARVER` lader testene læse en prøve, og så tjekker accepttest 5 kun de opgaver, hvis fire farver står i prøven.
+8. **Rækkefølgen i scriptet:** farvekombinationerne fordeles på processerne efter længde og antal sidninger, så de tunge spredes, og hver proces regner løseren for de tungeste først, så hukommelsen og tiden ses tidligt.
+9. **Vitest** køres fra PowerShell: fra Git Bash fejler hver testfil med "Cannot read properties of undefined (reading 'config')", også trin 1's tests.
+
+#### Prøvekørslen
+
+I en midlertidig mappe: bogens farver (11 af 12; ♣ E D 6 5 / 10 8 2 i spil 1 tog over 60 s i 2a) og specens faste farver uden for datasættet (`--farve AKQ32/654:3`, `AK97654/QJT8:7`, `732/AK654:4`, `43/KQ2:1`, `43/AQ2:1` og `AKQ54/32:3`): 17 farvekombinationer og 27 mål (6 umulige, 1 G, 8 dobbeltdummy og 12 til løseren) på 89 s, højst 0,8 GB. Alle løserens kald var under 60 s (højst 25,8 s, K 8 5 4 / 7 3), og chancerne er 2a's (fx 50,48 %, 47,74 %, 35,53 % og 50,00 %).
+
+Bagefter blev ♣ E D 6 5 / 10 8 2 regnet for sig som måling af et tungt kald: +1 (2 stik) 95,16 % på 539 s med 1,67 mio. items og +2 (3 stik) 26,48 % på 702 s med 2,42 mio. items, højst 1,3 GB, mens 8 andre processer regnede grænserne.
+
+Mod prøven (`$env:SPILPLAN_FARVER`, 18 farvekombinationer):
+
+- **Accepttest 1:** grøn for spil 2 og 5 (regnskabet, kilderne, typerne, løserens tæller og nævner, rækkefølgen og "på bordet"). Spil 1's regnskab er grønt, men kilderne er røde, fordi ♣ er etablering efter reglen (spørgsmål 1 nedenfor).
+- **Accepttest 2:** grøn (alle 13 tests; den regner selv med løseren og bruger ikke farver.json).
+- **Accepttest 5:** grøn for de 3 opgaver, prøven dækker (bogens spil 1, 2 og 5).
+
+#### Grænserne for hele datasættet
+
+Del 1 af kørslen (`--kun-graenser`, 8 processer, i en midlertidig mappe) tog 18 minutter og højst 3,0 GB i én proces:
+
+- **G mod spiltræet:** ingen uenighed i de 2403 farvekombinationer (anden halvdel af accepttest 3; den endelige kontrol er farver.json i 2c).
+- **Dobbeltdummy:** spiltræets dobbeltdummy er lig med `farve.py`'s i alle 2405 mål med en grænse (uafhængig kontrol).
+- **Løseren mangler højst 1377 mål** (som skønnet i 2a) med 862,9 mio. items: 40 mål under 10.000 items, 249 op til 100.000, 344 op til 300.000, 462 op til 1 mio., 247 op til 3 mio. og 35 over 3 mio. Det største er K 7 4 / B 9 6 3 med 2 stik (7,6 mio. items); træet tager 2,5 GB at bygge.
+- **Opgave 3-hænder med en kilde på mindst 20 % efter dobbeltdummy-grænsen:** 150 af 150 i 3NT og 150 af 150 i 4M; generatorens filter er det samme. Løserens chance er højst grænsen, så det endelige tal (2c) kan blive lavere.
+- **Attrappen:** med grænsen som chance (en farver.json kun til prøven, ikke appdata) trak niveauerne kun deres opgaver, og dommene og teksterne var grønne (accepttest 7 og 8 mod attrappen).
+
+#### Afvigelser
+
+- **Tiden:** 2a skønnede ca. 2½ time med 10 processer. Målt nu regner en proces ca. 290–320 µs pr. item, når 9–10 processer regner samtidig, mod ca. 110 µs alene, fordi maskinen (i7-1355U) har 2 ydelseskerner og 8 effektivitetskerner. Med 863 mio. items bliver kørslen ca. 8 timer (5–10) med 8 processer. Tallet er "højst", fordi +2 springes over, når løserens +1 er under 20 %.
+- **Grænserne** tog 18 minutter med 8 processer (2,4 procestimer for G og dobbeltdummy) mod 0,7 procestimer for G alene i 2a.
+- **Realitetstjekket** har flere afvigelser end ventet (73 af 302 3NT-opgaver), men næsten alle skyldes tempoet (nedenfor).
+- **Rækkefølgen i spil 1** (2a's spørgsmål 3): ♣ står før ♦ (95,16 % mod 47,74 %), som noten under tabellen tillader.
+
+#### Testenes status
+
+`npx vitest run src/spilplan` uden farver.json: 13 testfiler, **48 grønne og 20 røde tests**. Alle 20 er røde, fordi farver.json mangler ("farver.json mangler – kør spilplan-facit.ts"). Grønne er trin 1's tests, vagttesten for trin 2, accepttest 2 (specens faste farver), accepttest 4 (Python og TS er enige om alle 603 opgaver), accepttest 6 (realitetstjekket), modellen mod den uafhængige gennemregning for alle 2403 farvekombinationer (første halvdel af accepttest 3), kontrollen af G, der stopper ved en uenighed, og overskriften "Tekster og tal til gennemgang". Mod prøven og attrappen: se ovenfor.
+
+Venter på kørslen: accepttest 1 (spil 1 også på spørgsmål 1), anden halvdel af accepttest 3 (farver.json's G), accepttest 5 (alle 603 opgaver), accepttest 7 og 8 (opgaverne trækkes fra farver.json) og scriptets test (`spilplan-facit.test.ts`). Fagordstesten og bydeformstesten (`npx vitest run src/sprog`) er grønne, `node scripts/sprogtjek.ts` finder ingen ukendte ord, og `tsc` er ren. Hele `npm test` er ikke kørt (2c).
+
+#### Franks kørsel
+
+```powershell
+cd C:\Users\frank\Kontraktbridge\Fordelingstræneren
+0..7 | ForEach-Object { Start-Process powershell -ArgumentList '-NoExit', '-Command', "cd C:\Users\frank\Kontraktbridge\Fordelingstræneren; node scripts/spilplan-facit.ts --shard $_/8" }
+```
+
+**8 processer** anbefales: en proces bruger højst ca. 3 GB, så 8 bruger højst ca. 24 GB af 32, og flere processer giver næsten ikke mere fart på 2 ydelseskerner og 8 effektivitetskerner. Grænserne tager ca. 20 minutter og løseren ca. 8 timer (5–10), så kørslen kan med fordel startes om aftenen; den kan afbrydes og startes igen med samme kommando. Når alle 8 vinduer har skrevet "færdig", samles filen med `node scripts/spilplan-facit.ts --saml`. Detaljerne står i `tools/spilplan/README.md`.
+
+#### Tekster og tal til gennemgang (del 1: teksterne og realitetstjekket)
+
+Chancerne for hele datasættet kommer i 2c (del 2). Teksterne er regnet fra prøven.
+
+**Bogens spil 2, facit**
+
+| Dansk | Engelsk |
+| --- | --- |
+| Taberne tælles fra trumfhånden (Syd) i de tre første kort i hver farve, med bordets kort som dækning. | Losers are counted from the trump hand (South) in the first three cards of each suit, with dummy’s cards as cover. |
+| ♠ 0 tabere (trumf) | ♠ 0 losers (trumps) |
+| ♥ 2 tabere | ♥ 2 losers |
+| ♦ 0 tabere | ♦ 0 losers |
+| ♣ 2 tabere | ♣ 2 losers |
+| 4 tabere i alt, og kontrakten har råd til 3: én taber for meget. | 4 losers in total, and the contract can afford 3: one loser too many. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♣ trumfning på bordet: sikker for ét stik mere. | ♣ ruff in dummy: sure for one more trick. |
+| ♥ kipning: 50,48 % for ét stik mere. | ♥ finesse: 50.48% for one more trick. |
+| ♦ etablering: 35,53 % for ét stik mere. | ♦ establishment: 35.53% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| I en farvekontrakt er et stik mere i en farve en taber mindre eller et afkast. | In a suit contract, one more trick in a suit is one loser fewer or a discard. |
+| Dobbeltdummy: kontrakten holder i over 9 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in over 9 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 10 stik. | With the hands shown, double dummy gives 10 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Trumfning regnes som sikker: det er ikke regnet med, at modparten trumfer over, eller at trumfen skal trækkes først. | Ruffs count as sure: overruffs and drawing trumps first are not taken into account. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+| 4♠: Trumfhånden har 4 tabere, og kontrakten har råd til 3. Hvilke farver kan give det manglende stik? | 4♠: The trump hand has 4 losers, and the contract can afford 3. Which suits can provide the missing trick? |
+| Rigtigt: kilderne er ♥, ♦ og ♣. | Correct: the sources are ♥, ♦ and ♣. |
+| Halvt rigtigt: ♦ og ♣ er kilder, men ♥ mangler. | Half right: ♦ and ♣ are sources, but ♥ is missing. |
+| Forkert: ♠ er ikke en kilde. Kilderne er ♥, ♦ og ♣. | Wrong: ♠ is not a source. The sources are ♥, ♦ and ♣. |
+| Forkert: ingen farve er valgt. Kilderne er ♥, ♦ og ♣. | Wrong: no suit is chosen. The sources are ♥, ♦ and ♣. |
+
+**Bogens spil 5, facit**
+
+| Dansk | Engelsk |
+| --- | --- |
+| Sikre stik er de stik, der kan tages fra toppen uden at afgive stikket, også i den værste sidning. | Sure tricks are the tricks that can be cashed from the top without losing the lead, even in the worst split. |
+| ♠ 2 sikre stik | ♠ 2 sure tricks |
+| ♥ 2 sikre stik | ♥ 2 sure tricks |
+| ♦ 3 sikre stik | ♦ 3 sure tricks |
+| ♣ 1 sikkert stik | ♣ 1 sure trick |
+| 8 sikre stik i alt, og kontrakten kræver 9: der mangler ét stik. | 8 sure tricks in total, and the contract needs 9: one trick is missing. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♣ etablering: sikker for ét stik mere (modparten kan få et stik i farven), 50,00 % for to stik mere. | ♣ establishment: sure for one more trick (the opponents may win a trick in the suit), 50.00% for two more tricks. |
+| ♦ etablering: 47,74 % for ét stik mere. | ♦ establishment: 47.74% for one more trick. |
+| ♥ etablering: 35,53 % for ét stik mere. | ♥ establishment: 35.53% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| Bogens spil 5 viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her. | Deal 5 in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here. |
+| Dobbeltdummy: kontrakten holder i alle 50 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in all 50 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 9 stik. | With the hands shown, double dummy gives 9 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Tempoet er ikke med: kilderne regnes, som om der er tid til at afgive et stik. | Tempo is not included: the sources count as if there is time to lose a trick. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+| 3NT: Du har 8 sikre stik og skal bruge 9. Hvilke farver kan give det manglende stik? | 3NT: You have 8 sure tricks and need 9. Which suits can provide the missing trick? |
+| Rigtigt: kilderne er ♥, ♦ og ♣. | Correct: the sources are ♥, ♦ and ♣. |
+| Halvt rigtigt: ♦ og ♣ er kilder, men ♥ mangler. | Half right: ♦ and ♣ are sources, but ♥ is missing. |
+| Forkert: ♠ er ikke en kilde. Kilderne er ♥, ♦ og ♣. | Wrong: ♠ is not a source. The sources are ♥, ♦ and ♣. |
+| Forkert: ingen farve er valgt. Kilderne er ♥, ♦ og ♣. | Wrong: no suit is chosen. The sources are ♥, ♦ and ♣. |
+
+**Opgave 0–2 (4M-opgave 1, 4S)**
+
+| Dansk | Engelsk |
+| --- | --- |
+| 4♠ med Syd som trumfhånd: Hvor mange tabere har trumfhånden i ♥? | 4♠ with South as the trump hand: How many losers does the trump hand have in ♥? |
+| Forkert: trumfhånden har 2 tabere i ♥, ikke 3. | Wrong: the trump hand has 2 losers in ♥, not 3. |
+| 4♠: Hvor mange tabere har trumfhånden? | 4♠: How many losers does the trump hand have? |
+| Rigtigt: trumfhånden har 4 tabere. | Correct: the trump hand has 4 losers. |
+| Hvor mange sikre stik giver ♦ i sans? | How many sure tricks does ♦ give in notrump? |
+| Rigtigt: ♦ giver 1 sikkert stik. | Correct: ♦ gives 1 sure trick. |
+| 3NT: Hvor mange sikre stik har du? | 3NT: How many sure tricks do you have? |
+| Forkert: der er 6 sikre stik, ikke 5. | Wrong: there are 6 sure tricks, not 5. |
+
+Bogens spil 1 har kilderne "♣ etablering: 95,16 % for ét stik mere, 26,48 % for to stik mere." og "♦ etablering: 47,74 % for ét stik mere." (♣ først, se spørgsmål 1), og dobbeltdummy holder i over 9 af 10 fordelinger.
+
+**Realitetstjekket (accepttest 6).** For hver af de 302 3NT-opgaver (300 og bogens spil 1 og 5) er det talt, i hvor mange af de 50 fordelinger dobbeltdummy (Vest i udspil) giver Syd mindst de sikre stik. 229 opgaver har 50 af 50, og 73 har afvigelser i i alt 1037 fordelinger (6,9 % af 15.100). Årsagen er fundet ved at regne DDS-tabellen igen med Nord–Syd i udspil (`../_lab/spilplan-realitet/aarsag.py`):
+
+| Årsag | Fordelinger | Opgaver |
+| --- | --- | --- |
+| **Tempo:** modparten kommer først til og tager sine stik i en farve, hvor Nord–Syd ikke har hold, så spilføreren må kaste vindere eller ikke når sine stik. Med Nord–Syd i udspil når parret de sikre stik. | 1027 | 72, og 20 af afvigelserne i opgave 294 |
+| **Blokering:** heller ikke med Nord–Syd i udspil. Opgave 294 (♥ E D / K B 9 7 6 og ♦ E K D / B 7 5 4) har ingen indgang til Syd uden for farverne, og regnskabet regner med ubegrænsede forbindelser. | 10 | 1 (opgave 294) |
+
+30 opgaver har 1–5 afvigende fordelinger, 29 har 6–25 og 14 over 25. De 5 værste (opgave 125, 197, 264, 269 og 291 med 0 eller 1 af 50) har en lang, stærk farve hos modparten uden hold hos Nord–Syd, fx ♠ 8 4 / 9 2 mod ni spar i opgave 291. Regnskabets sikre stik holder altså med dobbeltdummy i 93 % af fordelingerne, og resten er næsten kun tempo, som er v2's emne.
+
+#### Spørgsmål til Frank og rådgiveren
+
+1. **♣ E D 6 5 / 10 8 2 i spil 1.** +1 (2 stik) er 95,16 %, og 94,9 % af chancen kommer fra sidninger, linjen vinder i begge veje, så typen er etablering efter Franks svar 1: linjen må gerne afgive et stik og får længden, og kun 4,8 procentpoint kommer fra sidninger i én retning. Tabellen siger "♣ kipning"; bogens pointe er kipningen mod kongen, der ikke afgiver stikket, altså tempoet som i spil 5. Mulighederne: (a) tabellen får "♣ etablering (95 %); kipningen vælges, når modparten har tempoet", og forklaringen får en note som i spil 5; (b) en anden typeregel. Anbefaling: (a), samme løsning som Franks svar 2. Accepttest 1 følger tabellen, så spil 1 er rød, indtil det er afgjort. Ved (a) retter 2c tabellen, `bog.test.ts` og noterne i `forklaring.ts` (`BOG_NOTER`).
+
+**Tokenforbrug** (session 2b, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 246, skrevet til cachen 419 215, læst fra cachen 37 724 078, output 211 296.
+
+**Næste:** Frank svarer på spørgsmål 1 og kører `spilplan-facit.ts`; session 2c samler farver.json og kører kontrollen, hele `npm test` og del 2 af "Tekster og tal til gennemgang". Der er ikke flettet eller pushet.
+
+### Session 2c (4. december 2026, Claude Code)
+
+#### Franks svar på session 2b
+
+1. **♣ E D 6 5 / 10 8 2 i spil 1** er etablering (95,16 %). Tabellen siger "♣ etablering", og forklaringen har samme note om tempoet som ♣ i spil 5 (`BOG_NOTER` i `forklaring.ts`). Kilderne står efter chancen, så ♣ står før ♦; `bog.test.ts` tjekker nu også rækkefølgen i spil 1.
+
+#### farver.json
+
+Franks kørsel (8 processer, mellemlageret `../_lab/spilplan-mellemlager`, 3. december kl. ca. 16 til 4. december kl. 00.12; ca. 61 procestimer i løseren) er samlet med `--saml`: **2403 farvekombinationer og 3651 mål, ingen mangler.**
+
+| Kilde | Mål |
+| --- | --- |
+| umulig | 701 |
+| G | 551 |
+| dobbeltdummy | 1022 |
+| loeser | 1377 |
+
+Af løserens 1377 mål har 1200 en chance på mindst 20 %, og 11 er ikke certificerede (værdien er midten af løserens grænser, se CLAUDE.md, Blandet spil). Ingen af løserens chancer er over dobbeltdummy-grænsen.
+
+#### Opgave 3-hænderne efter løseren
+
+| Kontrakttype | Underskud 1 | Med en kilde på mindst 20 % | 1 kilde | 2 kilder | 3 kilder | 4 kilder |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3NT | 150 | **150** | 19 | 81 | 47 | 3 |
+| 4M | 152 | **150** | 27 | 62 | 58 | 3 |
+
+Begge kontrakttyper har 150, så der er ikke brug for en supplerende kørsel. Kilderne efter type: i 3NT 248 etableringer og 86 kipninger; i 4M 150 etableringer, 108 trumfninger og 79 kipninger.
+
+#### Testenes status
+
+- `npx vitest run src/spilplan src/sprog` (accepttest 1–8, fagord og bydeform): 15 testfiler, 82 tests, alle grønne.
+- `tsc` er ren, og `node scripts/sprogtjek.ts` finder ingen ukendte ord.
+- Hele suiten i forgrunden med `--shard=1/4` … `4/4`: 195 testfiler og 1520 tests; 1518 grønne og 2 sprunget over. I første kørsel af bid 3 fejlede "stopper ved en uenighed med spiltræet" på 5068 ms mod standardens 5 s; den bestod alene og i en ny kørsel af bidden. Testen har nu filens grænse på 30 s.
+
+#### Afvigelser
+
+- Sessionen blev stoppet to gange, før kørslen var lavet: mellemlageret havde ingen resultater fra løseren. Mellemlageret med 2b's grænser blev kopieret fra sessionens midlertidige mappe til `../_lab/spilplan-mellemlager`.
+- Kørslen er regnet til ca. 61 procestimer i løseren; session 2a skønnede 25 (36).
+- Tidsgrænsen i `spilplan-facit.test.ts` (ovenfor) er den eneste ændring ud over Franks svar og `farver.json` (ca. 630 kB).
+
+#### Tekster og tal til gennemgang (del 2: chancerne)
+
+Teksterne er regnet fra den endelige `farver.json`.
+
+**Bogens spil 1, 3NT**
+
+Nord ♠ E D 5 ♥ 8 7 4 ♦ K 9 8 ♣ E D 6 5; Syd ♠ K 4 3 ♥ E 5 2 ♦ E D 7 6 ♣ 10 8 2. Øst ♠ 8 7 6 2 ♥ D 10 ♦ B 4 2 ♣ K B 7 3; Vest ♠ B 10 9 ♥ K B 9 6 3 ♦ 10 5 3 ♣ 9 4.
+
+| Dansk | Engelsk |
+| --- | --- |
+| Sikre stik er de stik, der kan tages fra toppen uden at afgive stikket, også i den værste sidning. | Sure tricks are the tricks that can be cashed from the top without losing the lead, even in the worst split. |
+| ♠ 3 sikre stik | ♠ 3 sure tricks |
+| ♥ 1 sikkert stik | ♥ 1 sure trick |
+| ♦ 3 sikre stik | ♦ 3 sure tricks |
+| ♣ 1 sikkert stik | ♣ 1 sure trick |
+| 8 sikre stik i alt, og kontrakten kræver 9: der mangler ét stik. | 8 sure tricks in total, and the contract needs 9: one trick is missing. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♣ etablering: 95,16 % for ét stik mere, 26,48 % for to stik mere. | ♣ establishment: 95.16% for one more trick, 26.48% for two more tricks. |
+| ♦ etablering: 47,74 % for ét stik mere. | ♦ establishment: 47.74% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| Bogens spil 1 viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her. | Deal 1 in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here. |
+| Dobbeltdummy: kontrakten holder i over 9 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in over 9 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 10 stik. | With the hands shown, double dummy gives 10 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Tempoet er ikke med: kilderne regnes, som om der er tid til at afgive et stik. | Tempo is not included: the sources count as if there is time to lose a trick. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Bogens spil 2, 4♠**
+
+Nord ♠ D 8 3 ♥ K 8 5 4 ♦ K D 7 3 ♣ 6 4; Syd ♠ E K B 9 5 ♥ 7 3 ♦ E 6 4 ♣ E 8 2. Øst ♠ 7 6 2 ♥ E 9 6 2 ♦ 5 2 ♣ K B 10 3; Vest ♠ 10 4 ♥ D B 10 ♦ B 10 9 8 ♣ D 9 7 5.
+
+| Dansk | Engelsk |
+| --- | --- |
+| Taberne tælles fra trumfhånden (Syd) i de tre første kort i hver farve, med bordets kort som dækning. | Losers are counted from the trump hand (South) in the first three cards of each suit, with dummy’s cards as cover. |
+| ♠ 0 tabere (trumf) | ♠ 0 losers (trumps) |
+| ♥ 2 tabere | ♥ 2 losers |
+| ♦ 0 tabere | ♦ 0 losers |
+| ♣ 2 tabere | ♣ 2 losers |
+| 4 tabere i alt, og kontrakten har råd til 3: én taber for meget. | 4 losers in total, and the contract can afford 3: one loser too many. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♣ trumfning på bordet: sikker for ét stik mere. | ♣ ruff in dummy: sure for one more trick. |
+| ♥ kipning: 50,48 % for ét stik mere. | ♥ finesse: 50.48% for one more trick. |
+| ♦ etablering: 35,53 % for ét stik mere. | ♦ establishment: 35.53% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| I en farvekontrakt er et stik mere i en farve en taber mindre eller et afkast. | In a suit contract, one more trick in a suit is one loser fewer or a discard. |
+| Dobbeltdummy: kontrakten holder i over 9 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in over 9 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 10 stik. | With the hands shown, double dummy gives 10 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Trumfning regnes som sikker: det er ikke regnet med, at modparten trumfer over, eller at trumfen skal trækkes først. | Ruffs count as sure: overruffs and drawing trumps first are not taken into account. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Bogens spil 5, 3NT**
+
+Nord ♠ K 7 3 ♥ 6 5 4 2 ♦ K 9 2 ♣ E B 3; Syd ♠ E 6 4 ♥ E K 7 ♦ E D 8 3 ♣ D 10 5. Øst ♠ D 5 2 ♥ D B 10 8 ♦ B 4 ♣ K 9 6 4; Vest ♠ B 10 9 8 ♥ 9 3 ♦ 10 7 6 5 ♣ 8 7 2.
+
+| Dansk | Engelsk |
+| --- | --- |
+| Sikre stik er de stik, der kan tages fra toppen uden at afgive stikket, også i den værste sidning. | Sure tricks are the tricks that can be cashed from the top without losing the lead, even in the worst split. |
+| ♠ 2 sikre stik | ♠ 2 sure tricks |
+| ♥ 2 sikre stik | ♥ 2 sure tricks |
+| ♦ 3 sikre stik | ♦ 3 sure tricks |
+| ♣ 1 sikkert stik | ♣ 1 sure trick |
+| 8 sikre stik i alt, og kontrakten kræver 9: der mangler ét stik. | 8 sure tricks in total, and the contract needs 9: one trick is missing. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♣ etablering: sikker for ét stik mere (modparten kan få et stik i farven), 50,00 % for to stik mere. | ♣ establishment: sure for one more trick (the opponents may win a trick in the suit), 50.00% for two more tricks. |
+| ♦ etablering: 47,74 % for ét stik mere. | ♦ establishment: 47.74% for one more trick. |
+| ♥ etablering: 35,53 % for ét stik mere. | ♥ establishment: 35.53% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| Bogens spil 5 viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her. | Deal 5 in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here. |
+| Dobbeltdummy: kontrakten holder i alle 50 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in all 50 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 9 stik. | With the hands shown, double dummy gives 9 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Tempoet er ikke med: kilderne regnes, som om der er tid til at afgive et stik. | Tempo is not included: the sources count as if there is time to lose a trick. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Opgave 1: 3NT-opgave 1, 3NT**
+
+Nord ♠ D 6 ♥ 4 3 2 ♦ D 9 8 6 ♣ E K 9 2; Syd ♠ K B 8 ♥ E B 8 6 ♦ E 5 2 ♣ D B 10. Øst ♠ E 10 7 4 ♥ K 7 ♦ K B 10 7 4 ♣ 7 6; Vest ♠ 9 5 3 2 ♥ D 10 9 5 ♦ 3 ♣ 8 5 4 3.
+
+| Dansk | Engelsk |
+| --- | --- |
+| 3NT: Hvor mange sikre stik har du? | 3NT: How many sure tricks do you have? |
+| Rigtigt: der er 6 sikre stik. | Correct: there are 6 sure tricks. |
+| Sikre stik er de stik, der kan tages fra toppen uden at afgive stikket, også i den værste sidning. | Sure tricks are the tricks that can be cashed from the top without losing the lead, even in the worst split. |
+| ♠ 0 sikre stik | ♠ 0 sure tricks |
+| ♥ 1 sikkert stik | ♥ 1 sure trick |
+| ♦ 1 sikkert stik | ♦ 1 sure trick |
+| ♣ 4 sikre stik | ♣ 4 sure tricks |
+| 6 sikre stik i alt, og kontrakten kræver 9: der mangler tre stik. | 6 sure tricks in total, and the contract needs 9: three tricks are missing. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♠ etablering: sikker for ét stik mere (modparten kan få et stik i farven), sikker for to stik mere. | ♠ establishment: sure for one more trick (the opponents may win a trick in the suit), sure for two more tricks. |
+| ♦ etablering: 90,78 % for ét stik mere, 22,20 % for to stik mere. | ♦ establishment: 90.78% for one more trick, 22.20% for two more tricks. |
+| ♥ etablering: 61,30 % for ét stik mere, 7,11 % for to stik mere. | ♥ establishment: 61.30% for one more trick, 7.11% for two more tricks. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| Dobbeltdummy: kontrakten holder i over 9 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in over 9 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 8 stik. | With the hands shown, double dummy gives 8 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Tempoet er ikke med: kilderne regnes, som om der er tid til at afgive et stik. | Tempo is not included: the sources count as if there is time to lose a trick. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Opgave 1: 3NT-opgave 2, 3NT**
+
+Nord ♠ D 5 3 2 ♥ K D ♦ D 8 6 3 ♣ B 8 2; Syd ♠ E 9 ♥ E 6 3 2 ♦ 10 9 5 ♣ E K 6 5. Øst ♠ 10 8 6 ♥ B 9 8 7 4 ♦ E K 2 ♣ 9 3; Vest ♠ K B 7 4 ♥ 10 5 ♦ B 7 4 ♣ D 10 7 4.
+
+| Dansk | Engelsk |
+| --- | --- |
+| 3NT: Hvor mange sikre stik har du? | 3NT: How many sure tricks do you have? |
+| Rigtigt: der er 6 sikre stik. | Correct: there are 6 sure tricks. |
+| Sikre stik er de stik, der kan tages fra toppen uden at afgive stikket, også i den værste sidning. | Sure tricks are the tricks that can be cashed from the top without losing the lead, even in the worst split. |
+| ♠ 1 sikkert stik | ♠ 1 sure trick |
+| ♥ 3 sikre stik | ♥ 3 sure tricks |
+| ♦ 0 sikre stik | ♦ 0 sure tricks |
+| ♣ 2 sikre stik | ♣ 2 sure tricks |
+| 6 sikre stik i alt, og kontrakten kræver 9: der mangler tre stik. | 6 sure tricks in total, and the contract needs 9: three tricks are missing. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♦ etablering: sikker for ét stik mere (modparten kan få et stik i farven), 36,27 % for to stik mere. | ♦ establishment: sure for one more trick (the opponents may win a trick in the suit), 36.27% for two more tricks. |
+| ♣ etablering: 73,66 % for ét stik mere. | ♣ establishment: 73.66% for one more trick. |
+| ♠ kipning: 50,48 % for ét stik mere. | ♠ finesse: 50.48% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| Dobbeltdummy: kontrakten holder i ca. 3 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in about 3 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 8 stik. | With the hands shown, double dummy gives 8 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Tempoet er ikke med: kilderne regnes, som om der er tid til at afgive et stik. | Tempo is not included: the sources count as if there is time to lose a trick. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Opgave 2: 4M-opgave 1, 4♠**
+
+Nord ♠ K D 6 2 ♥ 9 6 5 4 ♦ D 9 2 ♣ B 3; Syd ♠ E B 5 4 ♥ 8 7 ♦ E 5 ♣ E K 8 7 5. Øst ♠ 3 ♥ E K B 2 ♦ 10 8 7 6 4 ♣ 9 6 2; Vest ♠ 10 9 8 7 ♥ D 10 3 ♦ K B 3 ♣ D 10 4.
+
+| Dansk | Engelsk |
+| --- | --- |
+| 4♠: Hvor mange tabere har trumfhånden? | 4♠: How many losers does the trump hand have? |
+| Rigtigt: trumfhånden har 4 tabere. | Correct: the trump hand has 4 losers. |
+| Taberne tælles fra trumfhånden (Syd) i de tre første kort i hver farve, med bordets kort som dækning. | Losers are counted from the trump hand (South) in the first three cards of each suit, with dummy’s cards as cover. |
+| ♠ 0 tabere (trumf) | ♠ 0 losers (trumps) |
+| ♥ 2 tabere | ♥ 2 losers |
+| ♦ 1 taber | ♦ 1 loser |
+| ♣ 1 taber | ♣ 1 loser |
+| 4 tabere i alt, og kontrakten har råd til 3: én taber for meget. | 4 losers in total, and the contract can afford 3: one loser too many. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♣ trumfning på bordet: sikker for ét stik mere. | ♣ ruff in dummy: sure for one more trick. |
+| ♦ kipning: 50,48 % for ét stik mere. | ♦ finesse: 50.48% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| I en farvekontrakt er et stik mere i en farve en taber mindre eller et afkast. | In a suit contract, one more trick in a suit is one loser fewer or a discard. |
+| Dobbeltdummy: kontrakten holder i ca. 7 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in about 7 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 10 stik. | With the hands shown, double dummy gives 10 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Trumfning regnes som sikker: det er ikke regnet med, at modparten trumfer over, eller at trumfen skal trækkes først. | Ruffs count as sure: overruffs and drawing trumps first are not taken into account. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Opgave 2: 4M-opgave 2, 4♠**
+
+Nord ♠ 10 8 4 2 ♥ B 9 5 4 ♦ D B 8 2 ♣ 8; Syd ♠ E D 6 3 ♥ E K D 2 ♦ 9 4 ♣ K D 6. Øst ♠ B 9 5 ♥ 10 7 3 ♦ 7 5 3 ♣ E B 9 3; Vest ♠ K 7 ♥ 8 6 ♦ E K 10 6 ♣ 10 7 5 4 2.
+
+| Dansk | Engelsk |
+| --- | --- |
+| 4♠: Hvor mange tabere har trumfhånden? | 4♠: How many losers does the trump hand have? |
+| Rigtigt: trumfhånden har 4 tabere. | Correct: the trump hand has 4 losers. |
+| Taberne tælles fra trumfhånden (Syd) i de tre første kort i hver farve, med bordets kort som dækning. | Losers are counted from the trump hand (South) in the first three cards of each suit, with dummy’s cards as cover. |
+| ♠ 1 taber (trumf) | ♠ 1 loser (trumps) |
+| ♥ 0 tabere | ♥ 0 losers |
+| ♦ 1 taber | ♦ 1 loser |
+| ♣ 2 tabere | ♣ 2 losers |
+| 4 tabere i alt, og kontrakten har råd til 3: én taber for meget. | 4 losers in total, and the contract can afford 3: one loser too many. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♣ trumfning på bordet: sikker for to stik mere. | ♣ ruff in dummy: sure for two more tricks. |
+| ♦ kipning: 20,77 % for ét stik mere. | ♦ finesse: 20.77% for one more trick. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| I en farvekontrakt er et stik mere i en farve en taber mindre eller et afkast. | In a suit contract, one more trick in a suit is one loser fewer or a discard. |
+| Dobbeltdummy: kontrakten holder i under 1 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in under 1 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 9 stik. | With the hands shown, double dummy gives 9 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Trumfning regnes som sikker: det er ikke regnet med, at modparten trumfer over, eller at trumfen skal trækkes først. | Ruffs count as sure: overruffs and drawing trumps first are not taken into account. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Opgave 3: 3NT-opgave 10, 3NT**
+
+Nord ♠ 7 2 ♥ D 8 2 ♦ E D B 9 8 4 ♣ E 2; Syd ♠ 8 3 ♥ E K B 4 ♦ 3 2 ♣ K D 8 6 3. Øst ♠ E D B 6 5 ♥ 10 9 7 6 ♦ K 5 ♣ B 9; Vest ♠ K 10 9 4 ♥ 5 3 ♦ 10 7 6 ♣ 10 7 5 4.
+
+| Dansk | Engelsk |
+| --- | --- |
+| 3NT: Du har 8 sikre stik og skal bruge 9. Hvilke farver kan give det manglende stik? | 3NT: You have 8 sure tricks and need 9. Which suits can provide the missing trick? |
+| Rigtigt: kilderne er ♦ og ♣. | Correct: the sources are ♦ and ♣. |
+| Sikre stik er de stik, der kan tages fra toppen uden at afgive stikket, også i den værste sidning. | Sure tricks are the tricks that can be cashed from the top without losing the lead, even in the worst split. |
+| ♠ 0 sikre stik | ♠ 0 sure tricks |
+| ♥ 4 sikre stik | ♥ 4 sure tricks |
+| ♦ 1 sikkert stik | ♦ 1 sure trick |
+| ♣ 3 sikre stik | ♣ 3 sure tricks |
+| 8 sikre stik i alt, og kontrakten kræver 9: der mangler ét stik. | 8 sure tricks in total, and the contract needs 9: one trick is missing. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♦ etablering: sikker for ét stik mere (modparten kan få et stik i farven), sikker for to stik mere. | ♦ establishment: sure for one more trick (the opponents may win a trick in the suit), sure for two more tricks. |
+| ♣ etablering: 83,98 % for ét stik mere, 35,53 % for to stik mere. | ♣ establishment: 83.98% for one more trick, 35.53% for two more tricks. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| Dobbeltdummy: kontrakten holder ikke i nogen af de 50 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in none of the 50 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 8 stik. | With the hands shown, double dummy gives 8 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Tempoet er ikke med: kilderne regnes, som om der er tid til at afgive et stik. | Tempo is not included: the sources count as if there is time to lose a trick. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Opgave 3: 4M-opgave 3, 4♥**
+
+Nord ♠ K 9 7 5 4 ♥ 8 ♦ E K B 5 2 ♣ K 9; Syd ♠ 2 ♥ E K B 6 5 4 2 ♦ 10 8 ♣ B 5 2. Øst ♠ E B 10 3 ♥ 7 ♦ D 6 4 ♣ D 10 7 4 3; Vest ♠ D 8 6 ♥ D 10 9 3 ♦ 9 7 3 ♣ E 8 6.
+
+| Dansk | Engelsk |
+| --- | --- |
+| 4♥: Trumfhånden har 4 tabere, og kontrakten har råd til 3. Hvilke farver kan give det manglende stik? | 4♥: The trump hand has 4 losers, and the contract can afford 3. Which suits can provide the missing trick? |
+| Rigtigt: kilderne er ♠, ♦ og ♣. | Correct: the sources are ♠, ♦ and ♣. |
+| Taberne tælles fra trumfhånden (Syd) i de tre første kort i hver farve, med bordets kort som dækning. | Losers are counted from the trump hand (South) in the first three cards of each suit, with dummy’s cards as cover. |
+| ♠ 1 taber | ♠ 1 loser |
+| ♥ 0 tabere (trumf) | ♥ 0 losers (trumps) |
+| ♦ 0 tabere | ♦ 0 losers |
+| ♣ 3 tabere | ♣ 3 losers |
+| 4 tabere i alt, og kontrakten har råd til 3: én taber for meget. | 4 losers in total, and the contract can afford 3: one loser too many. |
+| Kilderne, den sikreste først: | The sources, safest first: |
+| ♦ etablering: sikker for ét stik mere, 87,61 % for to stik mere. | ♦ establishment: sure for one more trick, 87.61% for two more tricks. |
+| ♣ trumfning på bordet: sikker for ét stik mere. | ♣ ruff in dummy: sure for one more trick. |
+| ♠ etablering: 81,81 % for ét stik mere, 31,98 % for to stik mere. | ♠ establishment: 81.81% for one more trick, 31.98% for two more tricks. |
+| Ved flere kilder vælges den sikreste. | With several sources, the safest one is chosen. |
+| I en farvekontrakt er et stik mere i en farve en taber mindre eller et afkast. | In a suit contract, one more trick in a suit is one loser fewer or a discard. |
+| Dobbeltdummy: kontrakten holder i ca. 6 af 10 fordelinger af Øst–Vests kort. | Double dummy: the contract makes in about 6 of 10 deals of the East–West cards. |
+| Med de viste hænder giver dobbeltdummy 8 stik. | With the hands shown, double dummy gives 8 tricks. |
+| Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser. | The odds apply to the suit on its own, a priori and with unlimited entries. |
+| Trumfning regnes som sikker: det er ikke regnet med, at modparten trumfer over, eller at trumfen skal trækkes først. | Ruffs count as sure: overruffs and drawing trumps first are not taken into account. |
+| Dobbeltdummy ser alle fire hænder, så tallene viser det bedst mulige spil, ikke hvad spilføreren kan regne med. | Double dummy sees all four hands, so the numbers show the best possible play, not what declarer can count on. |
+
+**Realitetstjekket (accepttest 6)** er uændret fra del 1, fordi det ikke bruger farver.json (kørt igen: 229 opgaver har 50 af 50, og 73 har afvigelser):
+
+| Årsag | Fordelinger | Opgaver |
+| --- | --- | --- |
+| Tempo: modparten kommer først til og tager sine stik i en farve, hvor Nord–Syd ikke har hold | 1027 | 72, og 20 af afvigelserne i opgave 294 |
+| Blokering: Syd har ingen indgang, og regnskabet regner med ubegrænsede forbindelser | 10 | 1 (opgave 294) |
+
+#### Til gennemgang
+
+1. **Noten i spil 1** er den samme som i spil 5 ("så stikket må ikke afgives"). I bogens spil 1 må kipningen gerne tabes til Øst, som ikke har flere hjerter; det er Vest, der ikke må komme ind. Anbefaling til spil 1: "Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning: Vest må ikke få stikket. Tempoet er ikke med her." Teksten er ikke ændret.
+2. **Sikker kilde og dobbeltdummy 0 af 50:** i opgave 3 (3NT-opgave 10) er ♦ sikker, men kontrakten holder ikke i nogen fordeling. Det er tempoet; forbeholdet står i facit, men mock-up'en kan overveje, hvor tydeligt.
+3. **Gentaget "sikker":** "sikker for ét stik mere (…), sikker for to stik mere" læses tungt. Det kan skrives sammen i trin 3.
+4. **Opgave 1 og 2** trækkes også blandt hænder med større underskud end 1 (opgave 1a og 1b mangler tre stik), og facit viser alligevel kilderne til ét og to stik mere.
+
+**Tokenforbrug** (session 2c med de to stoppede forsøg, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 60, skrevet til cachen 469 145, læst fra cachen 4 369 295, output 25 449.
+
+**Næste:** Franks godkendelse; derefter fletning (Afslutning) og mock-up. Der er ikke flettet eller pushet.
+
+### Franks svar på session 2c (4. december 2026)
+
+Trin 2 er godkendt, når testene er grønne. De fire punkter under "Til gennemgang" rettes i trin 3 (3b), og 3a skriver tests for dem; ordlyden står i trin 3's beskrivelse.
+
+1. **Noten i spil 1** (`BOG_NOTER`): ny tekst om, at Vest med hjerterne ikke må komme ind, og at den farlige hånd ikke er med.
+2. **Dobbeltdummy under 5 af 10 fordelinger:** facit får en linje om, at kontrakten går ned i de fleste fordelinger på grund af tempoet.
+3. **"sikker for ét og to stik mere"** erstatter gentagelsen, på begge sprog.
+4. **Underskud over 2 i opgave 1 og 2:** facit får en linje om, at chancerne er regnet for op til to stik mere pr. farve.
+
