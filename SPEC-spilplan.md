@@ -813,3 +813,6 @@ Trin 2 er godkendt, når testene er grønne. De fire punkter under "Til gennemga
 3. **"sikker for ét og to stik mere"** erstatter gentagelsen, på begge sprog.
 4. **Underskud over 2 i opgave 1 og 2:** facit får en linje om, at chancerne er regnet for op til to stik mere pr. farve.
 
+### Trin 2 flettet (4. december 2026)
+
+Godkendt af Frank. `npx vitest run src/spilplan src/sprog` (15 filer, 82 tests) og `tsc` var grønne. `spilplan-model` er flettet ind på `main` uden fast-forward i `27efc7f`; `main` og tagget `v54-foer-spilplan-model` er pushet, og grenen er slettet. Specen bliver i roden til trin 3.
