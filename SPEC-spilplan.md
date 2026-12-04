@@ -941,3 +941,191 @@ Trin 3 kræver ændringer, som Afgrænsningen ikke nævner. Vagttesten tillader 
 **Tokenforbrug** (session 3a, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit): nye input 172, skrevet til cachen 539 325, læst fra cachen 17 427 603, output 157 302.
 
 **Næste:** Frank godkender skemaet `spilplan:v1` og svarer på spørgsmål 1–6. Derefter bygger session 3b skærmene og appens linjer. Der er ikke flettet eller pushet.
+
+### Franks svar på session 3a (4. december 2026)
+
+Skemaet `spilplan:v1` er godkendt som foreslået i 3a. Svarene på spørgsmål 1–6:
+
+1. **`src/app/screens/HomeScreen.tsx`:** ja, velkomsten og "Alle seks spor er trænet i dag." siger seks på begge sprog.
+2. **`src/sprog/bydeform.ts`:** ja, "Tæl stikkene", "Tæl taberne" og "Find kilden" kommer på undtagelseslisten.
+3. **`scripts/ordliste.txt`:** ja, kun nye ord.
+4. **Sidefoden** kommer ikke i trin 3, men i en senere spec.
+5. **De fire eksisterende tests** (`src/app/status.test.ts`, `src/app/forside.test.tsx`, `src/app/analyse-modul.test.tsx` og `src/modspil/ui/forside.test.tsx`) rettes kun for antallet af spor og Spilplans kort og linjer, og ingen test slettes.
+6. **Tidsgrænsen** er 300 s for de to tests i `spilplan-facit.test.ts`.
+
+`CLAUDE.md` får i afsnittet Spilplan, at bunkens nøgler bygger på opgavernes indeks i datasættet, så et nyt datasæt kræver `spilplan:v2`.
+
+### Session 3b (4. december 2026, Claude Code)
+
+Bygget på grenen `spilplan-skaerme` efter Franks svar på session 3a. Commit på grenen: `cb27a9f` (skærmene, appens linjer, de fire rettelser, testrettelserne og afsnittet Spilplan i `CLAUDE.md`); dette afsnit står i den næste commit.
+
+#### Det byggede
+
+- **`src/spilplan/storage.ts`:** skemaet `spilplan:v1` som godkendt, med læsning, kopi af ulæselige data under `spilplan:v1:kopi`, gem, eksport, import med resumé og påmindelsen om eksport efter 30 dage.
+- **`src/spilplan/training/session.ts`:** Dagens session og Vælg selv med fire opgaver, bogens spil, repetitionen, XP og status, der registrerer sessionen og streaken.
+- **`src/spilplan/model/`:** de fire rettelser (`BOG_NOTER`, `TEMPO_LINJE`, `kildeTekst` og `UNDERSKUD_LINJE` i `forklaring.ts`), opgave 0-linjen (`farveForklaring`) og i `opgaver.ts` `lavTypeOpgave`, `bogensOpgave` og `opgavePaaHaand`. `ikkeBygget.ts` er slettet. Regnskab, kilder og chancer er uændrede.
+- **`src/spilplan/ui/`:** `SpilplanScreen.tsx` (sporets forside, sessionen, status og Indstillinger), `Opgave.tsx` (opgaven og facit i samme HTML ved alle bredder), al ordlyd i `tekster.ts` og `spilplan.css` med appens tokens (ingen nye).
+- **Appen:** kortet og menupunktet i `tracks.ts`, ruten i `App.tsx` (indlæses dovent), `status.ts` (læser `spilplan:v1` med `readSpSaved` uden at skrive), afsnittet i `GuideScreen.tsx`, seks spor i `HomeScreen.tsx` og de tre opgavenavne i `bydeform.ts` (Franks svar 1 og 2).
+- **`CLAUDE.md`:** afsnittet Spilplan med kortet over koden, bunkens nøgler (et nyt datasæt kræver `spilplan:v2` med en migrering) og testene.
+- **Testene:** de fire eksisterende tests er rettet for seks spor og Spilplans kort og linjer, og de to tests med løseren i `spilplan-facit.test.ts` har 300 s (Franks svar 5 og 6). Ingen test er slettet.
+- **`scripts/ordliste.txt`** er uændret: `node scripts/sprogtjek.ts` kender alle de nye ord.
+
+#### Claude Codes valg
+
+1. **Det engelske navn er "Game plan"** på kortet, i overskriften, i vejledningen og i Indstillinger. Bogens titel står på dansk på begge sprog ("after chapter 2 of Planen der vinder").
+2. **Spilføringens ⓘ** nævner nu Spilplan, og vejledningens afsnit om forsidens grupper siger "Spilføring (Farvebehandling og Spilplan)", på samme måde som Vurderings ⓘ blev skrevet færdig med Håndevaluering.
+3. **Menupunktet** står i `TRACK_ITEMS` efter Farvebehandling, og kortet står i `TRACK_CARDS` efter Analyse (specen).
+4. **Bogens spil** bruger seed 0 og markeres som vist, når det er besvaret (3a, valg 4). I samme session kommer det ikke to gange.
+5. **En ny opgave fra seedet:** Én farve og Find kilden vælger 3NT eller 4♥/4♠ med lige stor chance og derefter hånden med lige stor chance (i Én farve også farven blandt de farver, opgaven kan stilles i). Tæl stikkene er altid 3NT, og Tæl taberne er altid 4♥/4♠.
+6. **Repetitionen** tager den ældste forfaldne post af typen (efter forfaldsdato og derefter nøgle) med `opgavePaaHaand`, en ny funktion i `opgaver.ts`, der bygger opgaven på en bestemt hånd og farve. En post, som datasættet ikke har, springes over.
+7. **Talpanelet** tager højst to cifre, og Svar er inaktiv, indtil der er et tal; i Find kilden er Svar altid aktiv (Franks valg). Tastaturet virker også: cifrene, Backspace og Enter.
+8. **"Ved flere kilder vælges den sikreste."** står altid under I ord, når der er mindst én kilde (specens facit, punkt 3), også når modellen kun skriver linjen ved flere kilder. Teksten står ét sted, som `VED_FLERE` i `forklaring.ts`.
+9. **Linjen om op til to stik mere** (rettelse 4) står lige under tabellen over kilderne og før I ord. Tempoet og Bogens pointe er fremhævede bokse efter kilderne.
+10. **Farveknapperne** har ingen aria-label, så en skærmlæser læser symbolet og tilstanden, som de står ("♦ kilde · mangler").
+11. **Kompasset i bordet** har bogstaverne før midten i HTML og placeres med grid. Ellers stod kontrakten op ad Østs bogstav i teksten, og "4♠E" lignede et dansk kort på den engelske skærm.
+12. **Sporets forside fra 1000 px** er et grid med to spalter som BredForside i mock-up'en: til venstre tallene, I dag, påmindelsen og Indstillinger, til højre Vælg selv og Bogens regel. Under 1000 px følger rækkefølgen board 1, og Indstillinger står sidst.
+13. **Tabellernes hjørnecelle** er et tomt `<th>`, fordi appen ikke har en klasse til tekst, som kun skærmlæsere ser.
+
+#### Afvigelser
+
+- **3a's egne tests:** tre tests ventede på overskriften "Spilplan" også på engelsk. Nu venter de på sporets titel på det valgte sprog (`sporNavn()` i `hjaelp.tsx`). Desuden tømmer `forside.test.tsx` lagringen, før vejledningen åbnes på dansk igen, fordi sproget stod i lagringen. Seks tests, der leder efter et seed med trin 2's generator, har fået 30 s, fordi de nåede grænsen på 5 s i en parallel kørsel (repoets `CLAUDE.md`, tunge tests). Fire beskeder i `hjaelp.tsx` er skrevet om, så stavekontrollen ikke læser engelske ord og attributnavne som dansk. Testene kræver det samme som før.
+- **`src/app/forside-bred.test.tsx`** tæller kortene på forsiden og fejler med Spilplans kort (7 i stedet for 6). Testen er ikke blandt de fire i Franks svar 5, så den er ikke rettet; se spørgsmålet nedenfor.
+- **`opgavePaaHaand`** (valg 6) og **`VED_FLERE`** (valg 8) er nye eksporter i `model/`.
+
+#### Spørgsmål til Frank (før 3c)
+
+1. **`src/app/forside-bred.test.tsx`** (SPEC-forside-bred.md): testen "sporets kort, dets ⓘ og forklaringen står i samme rækkefølge som før" tæller rækkerne med et kort i forsidens grupper og forventer 6 (fem spor og Analyse). Med Spilplan er der 7. Resten af testen er grøn. Testen tæller sporene på forsiden ligesom de fire, men den blev overset i 3a. Forslag: tallet bliver 7, og filen kommer på listen over rettede tests i `src/spilplan/skaerme/intet-andet.test.ts`; ingen anden ændring.
+
+#### Testenes status
+
+- `npx tsc --noEmit -p .` er ren.
+- `npx vitest run src/spilplan src/sprog src/app` (PowerShell, 82 s): 36 testfiler, 255 grønne og 1 rød. Den røde er `forside-bred.test.tsx` i spørgsmål 1. Alle accepttest i `src/spilplan/skaerme/` er grønne, også vagttesten.
+- `node scripts/sprogtjek.ts`: ingen ukendte ord.
+- Hele suiten, `--spilplan` og skærmbillederne venter til 3c (Franks besked).
+
+#### Tekster til gennemgang (trin 3)
+
+Alle nye tekster på dansk og engelsk, som de står i koden (`src/spilplan/ui/tekster.ts`, `src/spilplan/model/forklaring.ts`, `src/app/tracks.ts`, `src/app/screens/GuideScreen.tsx` og `HomeScreen.tsx`). N står for et tal. Teksterne til ⓘ er Claude Codes forslag; ifølge specen er ⓘ-teksterne Franks, så de skrives om efter Franks ordlyd.
+
+**Appens forside og vejledningen**
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Kortets titel | Spilplan | Game plan |
+| Kortets tekst | Sikre stik, tabere og kilden til det manglende stik | Sure tricks, losers and the source of the missing trick |
+| Kortets ⓘ | Et selvstændigt spor om regnskabet før første stik efter kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Med egen daglig session, streak og XP. | A separate track about the count before the first trick, after chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. With its own daily session, streak and XP. |
+| Spilførings ⓘ | Træner spilføring: hvilken linje i én farve, der giver størst chance for de stik, du skal bruge, og i Spilplan regnskabet før første stik med de sikre stik, taberne og kilden til det manglende stik. | Trains declarer play: which line in one suit gives the best chance of the tricks you need, and in Game plan the count before the first trick with the sure tricks, the losers and the source of the missing trick. |
+| Velkomsten | Bridgetræning fem minutter om dagen. Appen har seks spor, og hvert spor har sin egen daglige session, streak og XP. | Bridge practice five minutes a day. The app has six tracks, and each track has its own daily session, streak and XP. |
+| I dag | Alle seks spor er trænet i dag. | All six tracks are trained today. |
+| Vejledningen, forsidens grupper | … Spilføring (Farvebehandling og Spilplan) … | … Declarer play (Suit combinations and Game plan) … |
+| Vejledningen, I dag | I dag øverst viser, hvor mange af de seks spor du har trænet i dag, … | Today at the top shows how many of the six tracks you have trained today … |
+| Vejledningen, Spilplan | Spilplan er et selvstændigt spor i gruppen Spilføring efter kapitel 2 i Planen der vinder. Det træner regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Det har sin egen daglige session, streak og XP. | Game plan is a separate track in the group Declarer play, after chapter 2 of Planen der vinder. It trains the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. It has its own daily session, streak and XP. |
+| – punkt 1 | Opgavetyperne: Én farve (sikre stik eller tabere i én farve), Tæl stikkene (sikre stik i 3NT), Tæl taberne (trumfhåndens tabere i 4♥ og 4♠) og Find kilden (farverne, der kan give det manglende stik, i 3NT og 4♥/4♠). | The task types: One suit (sure tricks or losers in one suit), Count the tricks (sure tricks in 3NT), Count the losers (the trump hand’s losers in 4♥ and 4♠) and Find the source (the suits that can provide the missing trick, in 3NT and 4♥/4♠). |
+| – punkt 2 | Dagens session har fire opgaver, én af hver type i tilfældig rækkefølge. Med Vælg selv på sporets forside er alle fire opgaver af samme type. | Today’s session has four tasks, one of each type in random order. With Choose a type on the track’s front page, all four tasks are of the same type. |
+| – punkt 3 | Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil 5, 2 og 1. Bagefter kommer hænderne fra et datasæt med 300 hænder i 3NT og 300 i 4♥/4♠. | The first time Count the tricks, Count the losers and Find the source are trained, the first task is deal 5, 2 and 1 from the book. After that the hands come from a data set with 300 hands in 3NT and 300 in 4♥/4♠. |
+| – punkt 4 | Et forkert eller halvt rigtigt svar lægger hånden i bunken til repetition, og den kommer igen efter 1, 2, 4, 8 og 16 dage. Rigtigt giver 10 XP og halvt rigtigt 5 XP; Spilplan har ingen niveauer. | A wrong or half-right answer puts the hand in the review deck, and it comes back after 1, 2, 4, 8 and 16 days. Right gives 10 XP and half right 5 XP; Game plan has no levels. |
+| – punkt 5 | Facit viser regnskabet farve for farve, kilderne med chancen for ét og to stik mere fra Farvebehandlings løser, alle fire hænder og dobbeltdummy på 50 fordelinger af Øst–Vests kort. Om tallene forklarer, hvad tallene ikke regner med. | The solution shows the count suit by suit, the sources with the odds of one and two more tricks from the Suit combinations solver, all four hands and double dummy on 50 deals of the East–West cards. About the numbers explains what the numbers do not take into account. |
+| – punkt 6 | Eksport og import ligger under Spilplan → Indstillinger. | Export and import are under Game plan → Settings. |
+
+**Sporets forside**
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Overskrift | Spilplan | Game plan |
+| Indledning | Regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve, og hvor det manglende stik kan komme fra. Efter kapitel 2 i *Planen der vinder*. | The count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract, and where the missing trick can come from. After chapter 2 of *Planen der vinder*. |
+| Tallene | N dag i træk / N dage i træk · N XP · N til repetition | N day in a row / N days in a row · N XP · N to review |
+| I dag | I dag · Dagens session | Today · Today’s session |
+| Planen | 4 opgaver blandet fra alle fire typer, heraf én til repetition. (uden repetition slutter sætningen efter "typer") | 4 tasks mixed from all four types, one of them for review. |
+| Trænet i dag | Spilplan er trænet i dag; en ekstra session giver mere XP. | Game plan is trained today; an extra session gives more XP. |
+| Knappen | Start dagens session | Start today's session |
+| Noten | Spilplan har sin egen streak og XP, adskilt fra de andre spor. | Game plan has its own streak and XP, separate from the other tracks. |
+| Påmindelsen | Det er over 30 dage siden, Spilplans data sidst blev gemt som en fil. · Eksportér nu | It is more than 30 days since Game plan’s data were last saved as a file. · Export now |
+| Fejl | Dine svar kunne ikke gemmes i browseren, så de forsvinder, når siden lukkes. | Your answers could not be saved in the browser, so they are lost when the page is closed. |
+| Tilbage | Tilbage til forsiden · Tilbage til Spilplan | Back to the front page · Back to Game plan |
+
+**Vælg selv**
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Overskrift og tekst | Vælg selv · En session med fire opgaver af én type. | Choose a type · A session with four tasks of one type. |
+| Knap 0 | Én farve · sikre stik og tabere i én farve | One suit · sure tricks and losers in one suit |
+| Knap 1 | Tæl stikkene · sikre stik i 3NT | Count the tricks · sure tricks in 3NT |
+| Knap 2 | Tæl taberne · trumfhåndens tabere i 4♥ og 4♠ | Count the losers · the trump hand’s losers in 4♥ and 4♠ |
+| Knap 3 | Find kilden · det manglende stik i 3NT og 4♥/4♠ | Find the source · the missing trick in 3NT and 4♥/4♠ |
+
+**Bogens regel** (teksten fra mock-up'en, rådgiverens forslag)
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Overskrift | Bogens regel | The book’s rule |
+| Sans | **Sans:** de sikre stik er de stik, der kan tages lige nu uden at afgive stikket. | **Notrump:** the sure tricks are the tricks that can be cashed right now without losing the lead. |
+| Farve | **Farve:** taberne tælles fra trumfhånden, korthold for korthold i de tre første kort, med bordets kort som dækning. | **Suit contract:** the losers are counted from the trump hand, holding by holding in the first three cards, with dummy’s cards as cover. |
+| Underskuddet | **Underskuddet:** mangler der et stik, skal der en kilde til: etablering af en lang farve, trumfning i den korte hånd eller en kipning. | **The deficit:** if a trick is missing, a source is needed: establishing a long suit, a ruff in the short hand or a finesse. |
+| Knappen | Indstillinger | Settings |
+
+**Opgaven**
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Hovedet | Dagens session · opgave 2 af 4 / Vælg selv · opgave 1 af 4 (mærket er typens navn) | Today’s session · task 2 of 4 / Choose a type · task 1 of 4 |
+| Kontrakten | 3NT af Syd · bogens spil 5 | 3NT by South · deal 5 in the book |
+| Bordet | Nord · bordet / Vest / Øst / Syd · dig; kompasset N V Ø S | North · dummy / West / East / South · you; N W E S |
+| Trumfhånden (4♥/4♠) | Syd er trumfhånd (flest trumf). / Nord er trumfhånd (lige mange trumf). | South is the trump hand (most trumps). / North is the trump hand (equal trumps). |
+| Opgave 0, overskrift | Farven (sans) / Farven · 4♥, Nord er trumfhånd | The suit / The suit · 4♥, North is the trump hand |
+| Opgave 0, midten | K B 7 mangler / ingen kort mangler | K J 7 missing / no cards missing |
+| Opgave 0, noten | Sans. Kun ♦ vises; forbindelserne regnes ubegrænsede. (i 4♥/4♠ uden "Sans.") | Notrump. Only ♦ is shown; entries count as unlimited. |
+| Talpanelet | Svar · ⌫ (Slet) · display "Dit tal" | Answer · ⌫ (Delete) · "Your number" |
+| Find kilden | Én eller flere farver. · knapgruppen "Farverne" · Svar | One or more suits. · "The suits" · Answer |
+| Sessionen | Afbryd sessionen (✕) · Opgaverne hentes … · Opgaverne kunne ikke hentes, så sessionen kan ikke starte lige nu. | Stop the session · Loading the tasks … · The tasks could not be loaded, so the session cannot start right now. |
+
+**Facit** (dommene, regellinjen, regnskabets linjer, I ords linjer om kilderne, dobbeltdummy og forbeholdene er trin 2's og uændrede, bortset fra rettelserne)
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Under dommen | Dit svar: N / Dit valg: ♦ ♣ (uden valg: "Dit valg: ingen farve") | Your answer: N / Your choice: ♦ ♣ (no suit) |
+| Farvernes tilstande | ✓ kilde · kilde · mangler · ikke kilde · ikke kilde · valgt | ✓ source · source · missing · not a source · not a source · chosen |
+| Regnskabet | Regnskabet; kolonnerne Nord, Syd og Sikre eller Tabere; "(trumf)" ved trumffarven; I alt | The count; North, South, Sure or Losers; "(trumps)"; Total |
+| Kilderne | Kilderne, den sikreste først; kolonnerne Type, +1 stik og +2 stik; etablering, kipning, trumfning; "95,16 %", "sikker" eller "–" | The sources, safest first; Type, +1 trick, +2 tricks; establishment, finesse, ruff; "95.16%", "sure" or "–" |
+| Undertekster i Type | (modparten kan få et stik i farven) · ✓ valgt · ikke valgt | (the opponents may win a trick in the suit) · ✓ chosen · not chosen |
+| Kolonnerne | Chancen for ét og to stik mere end regnskabet, regnet for farven for sig (Farvebehandlings løser). | The odds of one and two more tricks than the count, computed for the suit on its own (the Suit combinations solver). |
+| Rettelse 4 (underskud over 2) | Chancerne er regnet for op til to stik mere pr. farve; et større underskud kræver flere farver. | The odds are computed for up to two more tricks per suit; a larger deficit needs several suits. |
+| I ord | I ord · Ved flere kilder vælges den sikreste. | In words · With several sources, the safest one is chosen. |
+| Rettelse 3 | ♠ etablering: sikker for ét og to stik mere (modparten kan få et stik i farven). | ♠ establishment: sure for one and two more tricks (the opponents may win a trick in the suit). |
+| Tempoet (rettelse 2) | **Tempoet:** Kontrakten går ned i de fleste fordelinger, selv om kilden er sikker: modparten kommer typisk først til og tager sine stik (tempoet). | **Tempo:** The contract fails in most deals even though the source is sure: the opponents typically get in first and take their tricks (tempo). |
+| Bogens pointe, spil 1 (rettelse 1) | **Bogens pointe:** Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her. | **The book’s point:** Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here. |
+| Bogens pointe, spil 5 (uændret fra trin 2) | Bogens spil 5 viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her. | Deal 5 in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here. |
+| Alle fire hænder | Alle fire hænder · 3NT af Syd | All four hands · 3NT by South |
+| Om tallene | Om tallene (foldet sammen) | About the numbers |
+| Knappen | Næste opgave | Next task |
+| Opgave 0, sans | ♦ D986 / E52: 1 stik kan tages fra toppen uden at afgive stikket, også i den værste sidning. | ♦ Q986 / A52: 1 trick can be cashed from the top without losing the lead, even in the worst split. |
+| Opgave 0, farve | Syd har 2 kort i ♥, og farven giver 0 garanterede stik med bordets ♥ 9654 som dækning. Af Syds 2 første kort er 2 tabere. | South has 2 cards in ♥, and the suit gives 0 guaranteed tricks with dummy’s ♥ 9654 as cover. Of South’s first 2 cards, 2 are losers. |
+| Opgave 0, Nord er trumfhånd | Nord har … med håndens ♥ … som dækning. Af Nords … | North has … with declarer’s ♥ … as cover. Of North’s … |
+| Opgave 0, uden dækning eller ét kort | … uden dækning fra bordet (hånden). / Syds ene kort er en taber (ingen taber). | … without cover from dummy (declarer’s hand). / South’s single card is a loser (is not a loser). |
+
+**Status og Indstillinger**
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Status | Sessionen er gennemført · 3 af 4 rigtige, 1 halvt rigtigt. · Sessionen gav N XP. | The session is complete · 3 of 4 right, 1 half right. · The session gave N XP. |
+| Dine data | Dine data · Spilplans data ligger kun i denne browser. En eksport gemmer dem som en fil, og en import erstatter dem. | Your data · Game plan’s data are stored only in this browser. An export saves them as a file, and an import replaces them. |
+| Knapperne | Eksportér data · Importér data (filvælgeren: "Vælg en fil med Spilplans data") | Export data · Import data ("Choose a file with Game plan data") |
+| Beskederne | Dataene er gemt som en fil. · Dataene er importeret. | The data are saved as a file. · The data are imported. |
+| Importfejl | Filen kunne ikke læses som data. · Filen er ikke Spilplans data. · Filen er fra en nyere version af appen. · Filen har ugyldige data, så intet er ændret. | The file could not be read as data. · The file is not Game plan data. · The file is from a newer version of the app. · The file has invalid data, so nothing is changed. |
+| Resuméet | Filen har N XP, N hænder i bunken, N sessioner og en streak på N. Dine nuværende data i Spilplan erstattes. · Annullér · Erstat mine data | The file has N XP, N hands in the deck, N sessions and a streak of N. Your current Game plan data are replaced. · Cancel · Replace my data |
+| Seneste eksport | Seneste eksport: 4. december 2026. / Der er ikke eksporteret endnu. | Last export: December 4, 2026. / Nothing has been exported yet. |
+| Noten | Andre spors data røres ikke. Spilplan har ingen profil eller metoder; facit følger bogens regel. | Other tracks’ data are not touched. Game plan has no profile or methods; the solutions follow the book’s rule. |
+
+**ⓘ** (Claude Codes forslag til Franks tekster)
+
+| Sted | Dansk | Engelsk |
+| --- | --- | --- |
+| Sporets overskrift | Spilplan træner regnskabet før første stik efter kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Facit viser regnskabet farve for farve, kilderne med chancer fra Farvebehandlings løser og dobbeltdummy med alle fire hænder. | Game plan trains the count before the first trick, after chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. The solution shows the count suit by suit, the sources with odds from the Suit combinations solver and double dummy with all four hands. |
+| I dag | Dagens session har fire opgaver, én af hver type i tilfældig rækkefølge. En hånd, der gik galt, kommer igen til repetition efter 1, 2, 4, 8 og 16 dage. Sessionen tæller i din streak, når status vises. | Today’s session has four tasks, one of each type in random order. A hand that went wrong comes back for review after 1, 2, 4, 8 and 16 days. The session counts in your streak when the status is shown. |
+| Vælg selv | Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil. Sessionerne i Vælg selv giver også XP og tæller i streaken. | Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a deal from the book. Sessions of one type also give XP and count in the streak. |
+| Bogens regel | Reglerne fra kapitel 2, som facit i alle fire opgavetyper følger. Chancerne for kilderne er regnet for farven for sig med Farvebehandlings løser. | The rules from chapter 2, which the solution in all four task types follows. The odds for the sources are computed for the suit on its own with the Suit combinations solver. |
+| Dine data | En eksport gemmer Spilplans data som en fil; en import viser først et resumé, før dine data erstattes. | An export saves Game plan’s data as a file; an import first shows a summary before your data are replaced. |
+| Status | Resultatet af sessionen. Streak og XP hører til Spilplan, adskilt fra de andre spor. | The result of the session. The streak and XP belong to Game plan, separate from the other tracks. |
+
+**Tokenforbrug** (session 3b, fra sessionens log, talt én gang pr. svar, til og med optællingen før dette afsnit, minus 3a's tal): nye input 342, skrevet til cachen 708 386, læst fra cachen 38 870 852, output 211 187.
+
+**Næste:** Frank gennemgår teksterne og svarer på spørgsmål 1. Derefter kører session 3c hele suiten, sprogtjekket, `--spilplan` og skærmbillederne. Der er ikke flettet eller pushet.
