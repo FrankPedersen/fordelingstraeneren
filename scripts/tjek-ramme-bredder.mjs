@@ -11,16 +11,20 @@
 //   node scripts/tjek-ramme-bredder.mjs --billeder=mappe   gemmer også sporforsiderne og de smalle skærme ved 1280 og
 //                                                          390 px til Frank
 //
-// 1. Bred: ved 1000, 1280 og 1920 px står de fem sporforsider i to spalter inden for --wide-width (1120 px) med 32 px
-//    sidemargen. Spalterne er minmax(0, 1fr) og minmax(0, 1.4fr) med 24 px imellem, og hvert element står i den spalte,
-//    fordelingen i specens Afklaret (Del 3) giver det: et kort fylder sin spalte, andet står i spaltens venstre kant og
-//    inden for den. Sidehovedet står over begge spalter. Hver spalte har mindst ét element, og intet overlapper. Ved 1280
-//    px også med påmindelsen om eksport, som står i venstre spalte.
+// 1. Bred: ved 1000, 1280 og 1920 px står de fem sporforsider i to spalter i samme ramme som appens forside
+//    (--home-width med 32 px sidemargen, 1136 px ved 1280 px; rådgiverens svar 6 på fordelingen i del 3, før
+//    --wide-width). Spalterne er minmax(0, 1fr) og minmax(0, 1.4fr) med 24 px imellem, og hvert element står i den
+//    spalte, fordelingen i specens Afklaret (Del 3) giver det: et kort fylder sin spalte, andet står i spaltens venstre
+//    kant og inden for den. Sidehovedet står over begge spalter. Hver spalte har mindst ét element, og intet overlapper.
+//    Spalternes yderkanter flugter med sidefodens (±1 px). Ved 1280 px også med påmindelsen om eksport, som står i
+//    venstre spalte.
 // 2. Smal: ved 1000, 1280 og 1920 px står appens og sporenes Indstillinger og "Hvilken model?" i én spalte: kortene er
 //    70ch brede (højst 70ch; fra 1000 px er der altid plads til 70ch), centreret med samme margen til venstre og højre
 //    (±1 px), under hinanden med 16 px mellemrum, og intet andet på siden stikker ud over dem.
 // 3. Sidefoden står nederst: ved 1280 × 900 er dens underkant vinduets underkant på en kort side (Spilplans
-//    Indstillinger og Modspils forside), og siden ruller ikke.
+//    Indstillinger og Modspils forside), og siden ruller ikke. Sidefoden har samme bredde på alle skærme med ramme
+//    (topbjælke og sidefod; alle skærme i listerne undtagen sessionerne): ved 1280 px er den 1136 px bred og centreret
+//    som på appens forside (rådgiverens svar 6 på fordelingen i del 3).
 // 4. Under 1000 px (999 og 390 px) er sporforsiderne, Indstillinger og "Hvilken model?" pixel for pixel som tagget.
 // 5. Uændret: appens forside, Farvebehandling, Analyse, vejledningen, sessionerne, huskepaladset, albummet,
 //    klubaftenerne og kurverne er pixel for pixel som tagget ved 1280 og 390 px.
@@ -299,6 +303,8 @@ const UÆNDREDE = {
   msSession: session('modspil', 'Modspil', `document.querySelector('[data-ovelse]')`),
   spSession: session('spilplan', 'Spilplan', `document.querySelector('.session-bar, .sp-opgave')`),
 };
+/** Skærmene i en session: ingen topbjælke og ingen sidefod, og derfor ingen ramme. */
+const UDEN_RAMME = ['fordelingSession', 'fbSession', 'fbOpgave', 'prSession', 'heSession', 'msSession', 'spSession'];
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Fordelingen fra 1000 px (specens Afklaret, Del 3). Hvert element findes ud fra indholdet, ikke ud fra klasser, som
@@ -367,7 +373,8 @@ function kasser(def, medPåmindelse) {
   return `(() => {
     ${FIND}
     const k = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY, kort: e.classList.contains('card') }; };
-    return { vw: document.documentElement.clientWidth, over: ${del(grupper.over)}, venstre: ${del(grupper.venstre)}, højre: ${del(grupper.højre)} };
+    const f = document.querySelector('.site-footer');
+    return { vw: document.documentElement.clientWidth, fod: f && f.getClientRects().length ? k(f) : null, over: ${del(grupper.over)}, venstre: ${del(grupper.venstre)}, højre: ${del(grupper.højre)} };
   })()`;
 }
 
@@ -375,7 +382,8 @@ async function tjekBred(s, spor, bredde, medPåmindelse = false) {
   const def = SPOR[spor];
   const navn = `1 · ${def.titel}${medPåmindelse ? ' med påmindelsen' : ''} ved ${bredde} px`;
   const d = await s.kør(kasser(def, medPåmindelse));
-  const W = Math.min(1120, d.vw - 64);
+  // Rammen er appens forsides: højst --home-width (1200 px) med 32 px sidemargen, dvs. 1136 px indhold ved 1280 px.
+  const W = Math.min(1136, d.vw - 64);
   const L0 = (d.vw - W) / 2;
   const v = (W - 24) / 2.4;
   const spalter = { venstre: [L0, L0 + v], højre: [L0 + v + 24, L0 + W] };
@@ -404,6 +412,13 @@ async function tjekBred(s, spor, bredde, medPåmindelse = false) {
   tjek(!mangler.length, `${navn}: alle elementer fra fordelingen findes`, mangler.join(', '));
   tjek(Object.values(d.venstre).some(Boolean) && Object.values(d.højre).some(Boolean), `${navn}: hver spalte har mindst ét element`);
   tjek(!forkert.length, `${navn}: to spalter inden for ${W} px (${r1(v)} og ${r1(W - v - 24)} px) med fordelingen fra Afklaret`, forkert.join('; '));
+  // Yderkanterne: venstre spaltes venstre kant og højre spaltes højre kant (kortene fylder spalten) mod sidefodens.
+  const venstreKant = Math.min(...Object.values(d.venstre).filter(Boolean).map((e) => e.left));
+  const højreKort = Object.values(d.højre).filter((e) => e?.kort);
+  const højreKant = højreKort.length ? Math.max(...højreKort.map((e) => e.right)) : null;
+  tjek(d.fod && højreKant !== null && Math.abs(venstreKant - d.fod.left) <= 1 && Math.abs(højreKant - d.fod.right) <= 1,
+    `${navn}: spalternes yderkanter flugter med sidefodens (±1 px)`,
+    !d.fod ? 'ingen sidefod' : højreKant === null ? 'intet kort i højre spalte' : `spalterne står ${r1(venstreKant)}–${r1(højreKant)}, sidefoden ${r1(d.fod.left)}–${r1(d.fod.right)}`);
 }
 
 /**
@@ -458,6 +473,20 @@ async function tjekSmal(s, navn, bredde) {
   });
   for (const e of d.andre) if (e.left < L - 1 || e.right > R + 1) forkert.push(`${e.hvad} står ${r1(e.left)}–${r1(e.right)}, uden for ${r1(L)}–${r1(R)}`);
   tjek(!forkert.length, `2 · ${navn} ved ${bredde} px: én spalte på 70ch (${r1(E)} px), centreret, kortene med 16 px imellem`, forkert.slice(0, 4).join('; ') + (forkert.length > 4 ? ` … (${forkert.length} i alt)` : ''));
+}
+
+/** Accepttest 3: ved 1280 px er sidefoden 1136 px bred og centreret på en skærm med ramme. */
+async function tjekSidefodsbredde(s, navn) {
+  const d = await s.kør(`(() => {
+    const f = document.querySelector('.site-footer');
+    const r = f && f.getClientRects().length ? f.getBoundingClientRect() : null;
+    return { vw: document.documentElement.clientWidth, bjælke: !!document.getElementById('topbjaelke'), fod: r && { left: r.left, right: r.right, width: r.width } };
+  })()`);
+  const B = Math.min(1136, d.vw - 64);
+  const L = (d.vw - B) / 2;
+  tjek(d.bjælke && d.fod && Math.abs(d.fod.width - B) <= 1 && Math.abs(d.fod.left - L) <= 1,
+    `3 · ${navn} ved 1280 px: sidefoden er ${B} px bred og centreret (${r1(L)}–${r1(L + B)})`,
+    !d.bjælke ? 'ingen topbjælke' : !d.fod ? 'ingen sidefod' : `sidefoden står ${r1(d.fod.left)}–${r1(d.fod.right)} og er ${r1(d.fod.width)} px bred`);
 }
 
 /** Accepttest 3: sidefodens underkant er vinduets underkant, og siden ruller ikke. */
@@ -553,11 +582,19 @@ try {
     }
   }
 
-  // 3. Sidefoden nederst på en kort side ved 1280 × 900.
+  // 3. Sidefoden nederst på en kort side ved 1280 × 900 og 1136 px bred ved 1280 px på alle skærme med ramme.
   if (KØR(3)) {
     for (const [, navn, skærm] of [['spIndstillinger', 'Spilplans Indstillinger', SMALLE.spIndstillinger], ['modspil', 'Modspils forside', FORSIDER.modspil]].filter(([n]) => MED(n))) {
       const s = await åbn(skærm, 1280, 900, nu.url);
       await tjekSidefod(s, navn);
+      await s.luk();
+    }
+    // Sidefodens bredde på alle skærme med ramme: alle i listerne undtagen sessionerne, som hverken har topbjælke eller
+    // sidefod (Modspils Indstillinger fra profilmærket står i sessionen og er derfor heller ikke med).
+    const medRamme = Object.entries({ ...FORSIDER, ...SMALLE, ...UÆNDREDE }).filter(([n]) => !UDEN_RAMME.includes(n) && MED(n));
+    for (const [navn, skærm] of medRamme) {
+      const s = await åbn(skærm, 1280, 900, nu.url);
+      await tjekSidefodsbredde(s, navn);
       await s.luk();
     }
   }
