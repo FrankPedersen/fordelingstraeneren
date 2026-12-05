@@ -4,8 +4,9 @@ import { ROOT } from '../../sprog/danskTekst';
 
 /*
  * Accepttest 11 i SPEC-spilplan.md, trin 3: `npm test` er grøn, og de andre spor er uændrede. "Grøn" er `npm test`
- * selv; denne vagttest sikrer Afgrænsningen siden `v55-foer-spilplan-skaerme` (main før trin 3), med ikke-committede
- * ændringer og nye filer, som git ikke ignorerer:
+ * selv; denne vagttest sikrer Afgrænsningen fra `v55-foer-spilplan-skaerme` (main før trin 3) til fletningen `f7b0df2`
+ * (trin 3, som det blev udgivet 4. december 2026). Sammenligningen er fastfrosset ved fletningen, så testen stadig
+ * tjekker trin 3, men ikke stopper senere ændringer (SPEC-navigation-og-layout.md, del 1, Småting):
  *
  * - Nyt og ændret er tilladt i src/spilplan/ og docs/specs/design/spilplan/ (mock-up'ens kopi).
  * - Uden for dem kun: specen (og dens arkivering i docs/specs/ efter trin 3), CLAUDE.md, `scripts/tjek-bred-layout.mjs`
@@ -19,10 +20,12 @@ import { ROOT } from '../../sprog/danskTekst';
  *   Ingen eksisterende testfil må slettes eller flyttes.
  * - I src/spilplan/ er datasættet, farver.json, generatoren og trin 1's tests uændrede; modellen må kun ændres for de
  *   fire rettelser, opgave 0-linjen og bogens spil i sessionen (det tjekkes ved gennemsynet, ikke her).
- * - Mangler tagget (GitHub Actions henter ingen tags), springes testen over med en besked.
+ * - Mangler tagget eller fletningen (GitHub Actions henter ingen tags), springes testen over med en besked.
  */
 
 const TAG = 'v55-foer-spilplan-skaerme';
+/** Fletningen af trin 3 på `main` (f7b0df2): trin 3, som det blev udgivet. */
+const EFTER = 'f7b0df25d5518b526fc3db3b88a0713c35adcca3';
 const MAPPER = ['src/spilplan/', 'docs/specs/design/spilplan/'];
 const FILER = [
   'SPEC-spilplan.md',
@@ -49,6 +52,7 @@ const git = (...args: string[]): string => execFileSync('git', args, { cwd: ROOT
 function harTag(): boolean {
   try {
     git('rev-parse', '--verify', '--quiet', `refs/tags/${TAG}^{commit}`);
+    git('rev-parse', '--verify', '--quiet', `${EFTER}^{commit}`);
     return true;
   } catch {
     return false;
@@ -57,12 +61,11 @@ function harTag(): boolean {
 
 const erTest = (f: string) => /\.test\.tsx?$/.test(f);
 
-/** Ændringerne siden tagget: [status, fil], med nye filer, som git ikke ignorerer (status "A"). */
+/** Ændringerne fra tagget til fletningen: [status, fil]. */
 function aendringer(): [string, string][] {
-  const felter = git('diff', '--name-status', '-z', '--no-renames', TAG, '--').split('\0').filter(Boolean);
+  const felter = git('diff', '--name-status', '-z', '--no-renames', TAG, EFTER, '--').split('\0').filter(Boolean);
   const ud: [string, string][] = [];
   for (let i = 0; i < felter.length; i += 2) ud.push([felter[i], felter[i + 1]]);
-  for (const f of git('ls-files', '--others', '--exclude-standard', '-z').split('\0').filter(Boolean)) ud.push(['A', f]);
   return ud;
 }
 
@@ -80,8 +83,8 @@ export function fejl(liste: [string, string][]): string[] {
 }
 
 describe('Intet andet er ændret (accepttest 11, trin 3)', () => {
-  it('kun de tilladte filer er ændret siden main før trin 3', (ctx) => {
-    if (!harTag()) ctx.skip(`Tagget ${TAG} findes ikke her (fx i GitHub Actions, der henter uden tags), så testen kører kun lokalt.`);
+  it('kun de tilladte filer er ændret fra main før trin 3 til fletningen', (ctx) => {
+    if (!harTag()) ctx.skip(`Tagget ${TAG} eller fletningen findes ikke her (fx i GitHub Actions, der henter uden tags), så testen kører kun lokalt.`);
     expect(fejl(aendringer())).toEqual([]);
   });
 
