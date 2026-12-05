@@ -13,12 +13,14 @@ import { aabnFraForsiden, FORSIDE, klikNaar, klikTekstlink, nulstil, roligHistor
 /*
  * Accepttest 7 for del 1 i ../SPEC-navigation-og-layout.md: `npm test` er grøn (testen selv), og lagringen er uændret,
  * samme nøgler og samme skema:
- * - lagringens filer (nøglerne, skemaerne og migreringerne) er uændrede siden `v56-foer-adresser-tilbage` (main før
- *   del 1), med ikke-committede ændringer; mangler tagget (GitHub Actions henter ingen tags), springes den del over;
+ * - lagringens filer (nøglerne, skemaerne og migreringerne) er uændrede fra `v56-foer-adresser-tilbage` (main før
+ *   del 1) til fletningen `ca50542`; mangler tagget (GitHub Actions henter ingen tags), springes den del over;
  * - en tur gennem alle skærme med topbjælke frem og tilbage med tekstlinket skriver intet i lagringen.
  */
 
 const TAG = 'v56-foer-adresser-tilbage';
+/** Fletningen af del 1 på `main`: sammenligningen er fastfrosset her, så senere ændringer ikke stoppes (del 2c). */
+const EFTER = 'ca50542';
 /** Lagringens filer: appens og hvert spors nøgle, skema, indlæsning, migrering, eksport og import. */
 const LAGRING = [
   'src/engine/storage.ts',
@@ -58,9 +60,9 @@ describe('Accepttest 7: lagringen er uændret', () => {
     ]);
   });
 
-  it('lagringens filer er uændrede siden main før del 1', (ctx) => {
+  it('lagringens filer er uændrede fra main før del 1 til fletningen', (ctx) => {
     if (!harTag()) ctx.skip(`Tagget ${TAG} findes ikke her (fx i GitHub Actions, der henter uden tags), så testen kører kun lokalt.`);
-    expect(git('diff', '--name-only', TAG, '--', ...LAGRING).trim()).toBe('');
+    expect(git('diff', '--name-only', TAG, EFTER, '--', ...LAGRING).trim()).toBe('');
   });
 
   it('en tur gennem alle skærme med topbjælke og tilbage med tekstlinket skriver intet', async () => {

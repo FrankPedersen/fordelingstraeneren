@@ -75,7 +75,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     expect(screen.queryByRole('button', { name: 'Træning' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Selvvalgt' })).toBeNull();
     expect(screen.getByRole('heading', { name: 'Situationen' })).toBeTruthy();
-    expect(document.querySelector('header.topbar')).toBeTruthy();
+    expect(document.getElementById('topbjaelke')).toBeTruthy();
     expect(document.querySelector('footer.site-footer')).toBeTruthy();
     // Ingen ⓘ i titellinjen: Guide er hjælpen til skærmen (SPEC-design-som-forsiden.md, Del 3).
     expect(document.querySelector('header.fb-header .info-btn')).toBeNull();
@@ -86,7 +86,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     render(<App />);
     await moduleReady();
     tilbage('Trænere');
-    expect(screen.getByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Trænere' })).toBeTruthy();
     expect(window.location.hash).toBe('');
   });
 
@@ -96,7 +96,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     expect(window.location.hash).toBe('#analyse');
     await moduleReady();
     tilbage('Trænere');
-    expect(await screen.findByRole('heading', { name: 'Fordelingstræneren' }, WAIT)).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Trænere' }, WAIT)).toBeTruthy();
     // Browserens skridt tilbage sker bagefter; testen venter på det, så det ikke rammer den næste test.
     await waitFor(() => expect(window.location.hash).toBe(''));
   });
@@ -145,7 +145,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     expect(current()).toMatch(/^3\. /);
     click('Vis alle sidninger');
     tilbage('Trænere');
-    await screen.findByRole('heading', { name: 'Fordelingstræneren' }, WAIT);
+    await screen.findByRole('heading', { level: 1, name: 'Trænere' }, WAIT);
     await waitFor(() => expect(window.location.hash).toBe(''));
     expect(describedBy('Farvebehandling')).toBe(before);
     expect(snapshot()).toBe(stored);
@@ -189,17 +189,18 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
   });
 
   it('trin 2: sidefodens link "Analyse" åbner modulet', async () => {
+    window.history.replaceState(null, '', '/fordelingstraeneren/');
     render(<App />);
     const footer = document.querySelector('footer.site-footer') as HTMLElement;
     const link = within(footer).getByRole('link', { name: 'Analyse' });
-    expect(link.getAttribute('href')).toBe('#analyse');
+    expect(link.getAttribute('href')).toBe('/fordelingstraeneren/#analyse');
     fireEvent.click(link);
     await moduleReady();
   });
 
   it('på engelsk: kortet og modulets hoved uden dansk', async () => {
     render(<App />);
-    click('Skift sprog til engelsk');
+    click('English');
     const play = screen.getByRole('region', { name: 'Declarer play' });
     expect(describedBy('Analysis')).toBe('Combination look-up · lines, chances and layouts');
     fireEvent.click(within(play).getByRole('button', { name: 'Help: Analysis' }));

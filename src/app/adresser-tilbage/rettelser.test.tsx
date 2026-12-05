@@ -50,7 +50,7 @@ const MODEL = skaermAf('haandevaluering/hvilken-model');
 const HE_INDSTILLINGER = skaermAf('haandevaluering/indstillinger');
 const pModellen = () => screen.queryByRole('radio', { name: /P-modellen/ });
 const afbrydSessionen = () => screen.queryByRole('button', { name: 'Afbryd sessionen' });
-const topbjaelke = () => document.querySelector('header.topbar');
+const topbjaelke = () => document.getElementById('topbjaelke');
 const sidefod = () => document.querySelector('footer.site-footer');
 /** Opgaven, der står i sessionen: teksten (fase, XP, nummer, hånd og spørgsmål) og opgavens øvelse og seed. */
 function opgaveAf() {

@@ -102,8 +102,8 @@ const MÅL = `(() => {
   };
 })()`;
 const KOLONNER = JSON.stringify([
-  { titel: 'Trænere', links: [['Konventionstræner', '/konventionstraener/'], ['Fordeling', '#fordeling'], ['Pointregnskab', '#pointregnskab'], ['Farvebehandling', '#farvebehandling'], ['Håndevaluering', '#haandevaluering'], ['Modspil', '#modspil']] },
-  { titel: 'Opslag', links: [['Analyse', '#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
+  { titel: 'Trænere', links: [['Konventionstræner', '/konventionstraener/'], ['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Modspil', '/fordelingstraeneren/#modspil'], ['Post Mortem', '/postmortem/']] },
+  { titel: 'Opslag', links: [['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
 ]);
 
 try {
@@ -138,7 +138,7 @@ try {
       const ud = await kør(`(() => { const f = document.querySelector('footer.site-footer'); const r = f.getBoundingClientRect().right - parseFloat(getComputedStyle(f).paddingRight); return Math.round(f.querySelector('.site-footer-cta').getBoundingClientRect().right - r); })()`);
       tjek(ud <= 0, `Knappen ved ${bredde} px på ${sprog}: inden for polstringen`, `${ud} px`);
     }
-    await kør(`document.querySelector('.home-head button').click()`);
+    await kør(`document.getElementById('langBtn').click()`);
     await vent(400);
   }
   // Ens i mørk tilstand.
@@ -158,7 +158,7 @@ try {
         writeFileSync(join(BILLEDER, `${bredde}-fordelingstraeneren-sidefod${navn}.png`), Buffer.from(b.result.data, 'base64'));
       }
       if (!navn) {
-        await kør(`document.querySelector('.home-head button').click()`);
+        await kør(`document.getElementById('langBtn').click()`);
         await vent(400);
       }
     }

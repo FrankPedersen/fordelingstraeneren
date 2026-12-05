@@ -140,7 +140,7 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     fireEvent.click(kortetsInfo);
     expect(within(gruppe).getByText(TRACK_CARDS.find((c) => c.track === 'modspil')!.help.da)).toBeTruthy();
 
-    click('Skift sprog til engelsk');
+    click('English');
     expect(gruppeTitler()).toEqual(['Counting', 'Declarer play', 'Defence', 'Hand evaluation']);
     const engelsk = modspilGruppe()!;
     expect(engelsk.querySelector('button.track-card')?.getAttribute('aria-label')).toBe('Defence');
@@ -183,7 +183,7 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     window.history.replaceState(null, '', '/');
     // App sætter sproget fra lagringen, når den tegnes, så det engelske skiftes med knappen på forsiden.
     render(<App />);
-    click('Skift sprog til engelsk');
+    click('English');
     click('Read the guide');
     expect(titler()).toContain('Defence');
   });
@@ -202,7 +202,7 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     window.history.replaceState(null, '', '/');
     // App sætter sproget fra lagringen, når den tegnes, så det engelske skiftes med knappen på forsiden.
     render(<App />);
-    click('Skift sprog til engelsk');
+    click('English');
     click('Read the guide');
     const groups = afsnit('The groups on the front page');
     expect([...groups.querySelectorAll('li')].filter((li) => /Defence/.test(li.textContent ?? ''))).toHaveLength(1);
@@ -245,7 +245,7 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     expect(screen.getByRole('heading', { name: 'Velkommen' })).toBeTruthy();
     expect(screen.getByText(/Appen har seks spor, og hvert spor har sin egen daglige session/)).toBeTruthy();
     expect(screen.queryByText(/fem spor/)).toBeNull();
-    click('Skift sprog til engelsk');
+    click('English');
     expect(screen.getByText(/The app has six tracks, and each track has its own daily session/)).toBeTruthy();
     expect(screen.queryByText(/five tracks/)).toBeNull();
   });
@@ -259,7 +259,7 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     cleanup();
     window.history.replaceState(null, '', '/');
     render(<App />);
-    click('Skift sprog til engelsk');
+    click('English');
     click('Read the guide');
     expect(forsiden().textContent).toMatch(/Today at the top shows how many of the six tracks you have trained today/);
     expect(document.body.textContent).not.toMatch(/five tracks/);

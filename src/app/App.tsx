@@ -1,7 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { dovent } from './dovent';
 import { dayOf } from '../engine/dates';
-import { setLang, type Lang } from '../i18n';
+import { setLang, startSprog, vaelgSprog, type Lang } from '../i18n';
 import { aabn, aktuelAdresse, erSession, erstat, foraelderAf, forladSession, gaaTil, useAdresse } from '../ui/adresse';
+import { Footer } from '../ui/Footer';
+import { SprogSkift, TopBar } from '../ui/TopBar';
 import { useLang } from '../ui/useLang';
 import { ensureItems } from './progression';
 import { AlbumScreen } from './screens/AlbumScreen';
@@ -16,15 +19,15 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { useSaved } from './useSaved';
 
 // Farvebehandling er et selvstændigt spor; det hentes først, når menupunktet bruges.
-const FarvebehandlingScreen = lazy(() => import('../farvebehandling/ui/FarvebehandlingScreen'));
+const FarvebehandlingScreen = dovent(() => import('../farvebehandling/ui/FarvebehandlingScreen'));
 // Pointregnskab er også et selvstændigt spor (SPEC-pointregnskab.md).
-const PointregnskabScreen = lazy(() => import('../pointregnskab/ui/PointregnskabScreen'));
+const PointregnskabScreen = dovent(() => import('../pointregnskab/ui/PointregnskabScreen'));
 // Håndevaluering er et selvstændigt spor i gruppen Vurdering (SPEC-haandevaluering.md); forsiden åbner det med onOpen.
-const HaandevalueringScreen = lazy(() => import('../haandevaluering/ui/HaandevalueringScreen'));
+const HaandevalueringScreen = dovent(() => import('../haandevaluering/ui/HaandevalueringScreen'));
 // Modspil er et selvstændigt spor i gruppen Modspil (SPEC-modspil.md, trin 2); det hentes dovent som Pointregnskab.
-const ModspilScreen = lazy(() => import('../modspil/ui/ModspilScreen'));
+const ModspilScreen = dovent(() => import('../modspil/ui/ModspilScreen'));
 // Spilplan er et selvstændigt spor i gruppen Spilføring (SPEC-spilplan.md, trin 3); det hentes dovent som Modspil.
-const SpilplanScreen = lazy(() => import('../spilplan/ui/SpilplanScreen'));
+const SpilplanScreen = dovent(() => import('../spilplan/ui/SpilplanScreen'));
 
 /** Sporene og modulet Analyse; et sporskærm viser selv sine underskærme (sporets indstillinger, session …). */
 const TRACKS = ['fordeling', 'pointregnskab', 'farvebehandling', 'haandevaluering', 'modspil', 'spilplan', 'analyse'] as const;
@@ -49,9 +52,9 @@ interface AppProps {
 
 export default function App({ updateReady = false, onUpdate }: AppProps) {
   const [saved, setSaved] = useSaved();
-  // Sproget fra lagringen sættes, før noget tegnes; skifter det, tegnes hele appen igen.
-  useState(() => setLang(saved.settings.language ?? 'da'));
-  useLang();
+  // Sproget (?lang=, lang eller lagringen) sættes, før noget tegnes; skifter det, tegnes hele appen igen.
+  useState(() => setLang(startSprog(saved.settings.language)));
+  const sprog = useLang();
   // Adressen bestemmer skærmen (SPEC-navigation-og-layout.md, del 1): browserens Tilbage, links og appen selv.
   useState(startAdresse);
   const adresse = useAdresse();
@@ -83,9 +86,12 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
     if (start && track !== 'analyse') aabn(`${track}/session`);
   }
 
+  /** Sprogknappen i topbjælken: både `lang` og `settings.language` skrives. */
   function changeLanguage(language: Lang) {
+    // Skærmen bygges forfra på det nye sprog, så en start af en session, der allerede er brugt, må ikke ske igen.
+    setAutoStart(null);
     setSaved({ ...saved, settings: { ...saved.settings, language } });
-    setLang(language);
+    vaelgSprog(language);
   }
 
   function startSession() {
@@ -104,106 +110,116 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
     forladSession('fordeling');
   }
 
-  // Fordelings session står, til den er afsluttet, også når browserens Tilbage har forladt dens adresse: så beder den om
-  // bekræftelsen som Afbryd sessionen, og fortryder brugeren, lægges posten tilbage.
-  if (session) {
-    return (
-      <SessionScreen
-        saved={saved}
-        onSave={setSaved}
-        onExit={endSession}
-        tilbage={adresse !== 'fordeling/session'}
-        onFortsaet={() => aabn('fordeling/session')}
-      />
-    );
-  }
+  // Skærmen bygges forfra ved et sprogskift (som en genindlæsning på resten af sitet), så intet bliver stående på det
+  // gamle sprog.
+  return (
+    <SprogSkift value={changeLanguage}>
+      <Fragment key={sprog}>{skaerm()}</Fragment>
+    </SprogSkift>
+  );
 
-  const tilForsiden = () => gaaTil('');
-  const screen = adresse === 'fordeling/session' ? 'fordeling' : adresse;
-  switch (screen) {
-    case 'fordeling/huskepalads':
-      return <PalaceScreen saved={saved} onSave={setSaved} />;
-    case 'fordeling/album':
-      return <AlbumScreen saved={saved} onSave={setSaved} />;
-    case 'fordeling/klubaften':
-      return <KlubaftenScreen til="fordeling" />;
-    case 'klubaften':
-      return <KlubaftenScreen til="" />;
-    case 'fordeling/kurver':
-      return <CurvesScreen saved={saved} />;
-    case 'indstillinger':
-      return <SettingsScreen saved={saved} onSave={setSaved} />;
-    case 'vejledning':
-      return <GuideScreen />;
-    case 'fordeling':
+  function skaerm() {
+    // Fordelings session står, til den er afsluttet, også når browserens Tilbage har forladt dens adresse: så beder den om
+    // bekræftelsen som Afbryd sessionen, og fortryder brugeren, lægges posten tilbage.
+    if (session) {
       return (
-        <DistributionScreen
+        <SessionScreen
           saved={saved}
-          onStart={startSession}
-          onPalace={() => aabn('fordeling/huskepalads')}
-          onAlbum={() => aabn('fordeling/album')}
-          onClub={() => aabn('fordeling/klubaften')}
-          onCurves={() => aabn('fordeling/kurver')}
-          onBack={tilForsiden}
+          onSave={setSaved}
+          onExit={endSession}
+          tilbage={adresse !== 'fordeling/session'}
+          onFortsaet={() => aabn('fordeling/session')}
         />
       );
-  }
-  switch (forste) {
-    case 'farvebehandling':
-      return (
-        <Suspense fallback={<main className="screen" aria-busy="true" />}>
-          <FarvebehandlingScreen onBack={tilForsiden} start={autoStart === 'farvebehandling'} />
-        </Suspense>
+    }
+
+    const tilForsiden = () => gaaTil('');
+    // Mens et spor hentes, står topbjælken og sidefoden allerede, så de ikke blinker væk; ikke på vej ind i en session.
+    const venter =
+      autoStart || erSession(adresse) ? (
+        <main className="screen" aria-busy="true" />
+      ) : (
+        <>
+          <TopBar />
+          <main className="screen" aria-busy="true">
+            <div style={{ minHeight: '100dvh' }} />
+            <Footer />
+          </main>
+        </>
       );
-    case 'analyse':
-      // Analyse som selvstændigt modul: samme skærm og data som fanen, uden fanerne Træning og Selvvalgt.
-      return (
-        <Suspense fallback={<main className="screen" aria-busy="true" />}>
-          <FarvebehandlingScreen onBack={tilForsiden} analysisOnly />
-        </Suspense>
-      );
-    case 'pointregnskab':
-      return (
-        <Suspense fallback={<main className="screen" aria-busy="true" />}>
-          <PointregnskabScreen onBack={tilForsiden} start={autoStart === 'pointregnskab'} />
-        </Suspense>
-      );
-    case 'haandevaluering':
-      return (
-        <Suspense fallback={<main className="screen" aria-busy="true" />}>
-          <HaandevalueringScreen onBack={tilForsiden} start={autoStart === 'haandevaluering'} />
-        </Suspense>
-      );
-    case 'modspil':
-      return (
-        <Suspense fallback={<main className="screen" aria-busy="true" />}>
-          <ModspilScreen onBack={tilForsiden} start={autoStart === 'modspil'} />
-        </Suspense>
-      );
-    case 'spilplan':
-      return (
-        <Suspense fallback={<main className="screen" aria-busy="true" />}>
-          <SpilplanScreen onBack={tilForsiden} start={autoStart === 'spilplan'} />
-        </Suspense>
-      );
-    default:
-      return (
-        <HomeScreen
-          saved={saved}
-          updateReady={updateReady}
-          onUpdate={onUpdate}
-          onStart={startSession}
-          onClub={() => aabn('klubaften')}
-          onSettings={() => aabn('indstillinger')}
-          onLanguage={changeLanguage}
-          onGuide={() => aabn('vejledning')}
-          onOpen={(target) => {
-            if (isTrack(target)) openTrack(target);
-          }}
-          onStartTrack={(target) => {
-            if (isTrack(target)) openTrack(target, true);
-          }}
-        />
-      );
+    const screen = adresse === 'fordeling/session' ? 'fordeling' : adresse;
+    switch (screen) {
+      case 'fordeling/huskepalads':
+        return <PalaceScreen saved={saved} onSave={setSaved} />;
+      case 'fordeling/album':
+        return <AlbumScreen saved={saved} onSave={setSaved} />;
+      case 'fordeling/klubaften':
+        return <KlubaftenScreen til="fordeling" />;
+      case 'klubaften':
+        return <KlubaftenScreen til="" />;
+      case 'fordeling/kurver':
+        return <CurvesScreen saved={saved} />;
+      case 'indstillinger':
+        return <SettingsScreen saved={saved} onSave={setSaved} />;
+      case 'vejledning':
+        return <GuideScreen />;
+      case 'fordeling':
+        return (
+          <DistributionScreen
+            saved={saved}
+            onStart={startSession}
+            onPalace={() => aabn('fordeling/huskepalads')}
+            onAlbum={() => aabn('fordeling/album')}
+            onClub={() => aabn('fordeling/klubaften')}
+            onCurves={() => aabn('fordeling/kurver')}
+            onBack={tilForsiden}
+          />
+        );
+    }
+    switch (forste) {
+      case 'farvebehandling':
+        return (
+          <FarvebehandlingScreen key="farvebehandling" onBack={tilForsiden} start={autoStart === 'farvebehandling'} venter={venter} />
+        );
+      case 'analyse':
+        // Analyse som selvstændigt modul: samme skærm og data som fanen, uden fanerne Træning og Selvvalgt.
+        return (
+          <FarvebehandlingScreen key="analyse" onBack={tilForsiden} analysisOnly venter={venter} />
+        );
+      case 'pointregnskab':
+        return (
+          <PointregnskabScreen onBack={tilForsiden} start={autoStart === 'pointregnskab'} venter={venter} />
+        );
+      case 'haandevaluering':
+        return (
+          <HaandevalueringScreen onBack={tilForsiden} start={autoStart === 'haandevaluering'} venter={venter} />
+        );
+      case 'modspil':
+        return (
+          <ModspilScreen onBack={tilForsiden} start={autoStart === 'modspil'} venter={venter} />
+        );
+      case 'spilplan':
+        return (
+          <SpilplanScreen onBack={tilForsiden} start={autoStart === 'spilplan'} venter={venter} />
+        );
+      default:
+        return (
+          <HomeScreen
+            saved={saved}
+            updateReady={updateReady}
+            onUpdate={onUpdate}
+            onStart={startSession}
+            onClub={() => aabn('klubaften')}
+            onSettings={() => aabn('indstillinger')}
+            onGuide={() => aabn('vejledning')}
+            onOpen={(target) => {
+              if (isTrack(target)) openTrack(target);
+            }}
+            onStartTrack={(target) => {
+              if (isTrack(target)) openTrack(target, true);
+            }}
+          />
+        );
+    }
   }
 }

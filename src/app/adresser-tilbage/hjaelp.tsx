@@ -13,8 +13,8 @@ import App from '../App';
 
 export const APP = '/fordelingstraeneren/';
 export const UDE = '/ordbog/';
-/** Forsidens overskrift (appens forside hedder "Trænere" i bjælken og i tekstlinket). */
-export const FORSIDEN = 'Fordelingstræneren';
+/** Forsidens overskrift; appens forside hedder Trænere, også i bjælken og i tekstlinket. */
+export const FORSIDEN = 'Trænere';
 
 export interface Skaerm {
   /** Adressen uden #; '' er appens forside. */
@@ -110,7 +110,7 @@ export async function vises(s: Skaerm) {
     () => {
       expect(window.location.pathname).toBe(APP);
       expect(window.location.hash).toBe(hashAf(s.adresse));
-      expect(screen.getAllByRole('heading', { name: s.overskrift }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('heading', { name: s.overskrift, ...(s.adresse === '' ? { level: 1 } : {}) }).length).toBeGreaterThan(0);
     },
     s.tung ? VENT : { timeout: 5_000 },
   );

@@ -264,7 +264,7 @@ export function parseImport(text: string): ImportResult {
     return { ok: false, error: 'Filen er ikke gyldig JSON.' };
   }
   if (!isObject(parsed) || !isNumber(parsed.version)) {
-    return { ok: false, error: 'Filen indeholder ikke data fra Fordelingstræneren.' };
+    return { ok: false, error: 'Filen indeholder ikke data fra trænerne.' };
   }
   if (parsed.version > SCHEMA_VERSION) {
     return { ok: false, error: 'Filen er fra en nyere version af appen.' };

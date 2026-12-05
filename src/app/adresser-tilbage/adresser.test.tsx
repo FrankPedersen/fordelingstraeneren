@@ -100,7 +100,7 @@ describe('Accepttest 5: de gamle adresser', () => {
 
   it('en ukendt adresse viser appens forside som før', async () => {
     startApp('ukendt');
-    await waitFor(() => expect(screen.getByRole('heading', { name: FORSIDE.overskrift })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: FORSIDE.overskrift })).toBeTruthy());
   });
 
   it('sidefodens links åbner sporet i appen, og tekstlinket fører derfra til Trænere uden en ny post', async () => {

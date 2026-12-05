@@ -70,14 +70,15 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     expect(screen.getByRole('button', { name: 'Afbryd sessionen' })).toBeTruthy();
   }, 30_000);
 
-  it('sprogknappen står øverst og gemmer kun settings.language', () => {
+  it('sprogknappen står i topbjælken og gemmer kun settings.language og lang', () => {
     render(<App />);
-    const language = screen.getByRole('button', { name: 'Skift sprog til engelsk' });
-    expect(language.closest('header')).toBe(document.querySelector('main > header'));
+    const language = screen.getByRole('button', { name: 'English' });
+    expect(language.closest('#topbjaelke')).toBeTruthy();
     const old = JSON.parse(localStorage.getItem(STORAGE_KEY)!);
     const keys = Object.keys(localStorage);
     fireEvent.click(language);
-    expect(Object.keys(localStorage)).toEqual(keys);
+    expect(Object.keys(localStorage).sort()).toEqual([...keys, 'lang'].sort());
+    expect(localStorage.getItem('lang')).toBe('en');
     const now = JSON.parse(localStorage.getItem(STORAGE_KEY)!);
     expect(now).toEqual({ ...old, settings: { ...old.settings, language: 'en' } });
   });
@@ -143,7 +144,7 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     fireEvent.click(screen.getByRole('button', { name: 'Hjælp: Optælling' }));
     expect(screen.getByText(GROUPS[0].help.da)).toBeTruthy();
     expect(GROUPS[0].help.da).toMatch(/13-sudoku/);
-    click('Skift sprog til engelsk');
+    click('English');
     expect(groupTitles()).toEqual(['Counting', 'Declarer play', 'Defence', 'Hand evaluation']);
     fireEvent.click(screen.getByRole('button', { name: 'Help: Declarer play' }));
     expect(screen.getByText(GROUPS[1].help.en)).toBeTruthy();

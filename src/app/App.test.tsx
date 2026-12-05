@@ -21,7 +21,7 @@ afterEach(() => {
 describe('App', () => {
   it('viser forsiden på dansk ved første besøg', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Trænere' })).toBeTruthy();
     expect(screen.getByText('Velkommen')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Start med Fordeling' })).toBeTruthy();
     // Fordelingssporets plan står på Fordeling-skærmen (SPEC-forside-spor.md).

@@ -1,7 +1,7 @@
 import { dayOf } from '../../engine/dates';
 import type { Saved } from '../../engine/storage';
 import { GRADE_LABEL } from '../../domain/patterns';
-import { getLang, tx, type Lang } from '../../i18n';
+import { getLang, tx } from '../../i18n';
 import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { TopBar } from '../../ui/TopBar';
@@ -16,8 +16,6 @@ interface HomeScreenProps {
   onStart(): void;
   onClub(): void;
   onSettings(): void;
-  /** Skifter appens sprog (dansk/engelsk). */
-  onLanguage?(lang: Lang): void;
   /** Den samlede vejledning. */
   onGuide?(): void;
   /** Åbner et spors skærm (kortene). Uden onOpen vises sporene ikke. */
@@ -60,13 +58,12 @@ function dayText(day: string): string {
  * elementer står på Fordeling-skærmen (`DistributionScreen.tsx`). Forsiden læser sporenes data, men skriver intet.
  */
 export function HomeScreen(props: HomeScreenProps) {
-  const { saved, updateReady, onUpdate, onStart, onClub, onSettings, onLanguage, onGuide, onOpen, onStartTrack } = props;
+  const { saved, updateReady, onUpdate, onStart, onClub, onSettings, onGuide, onOpen, onStartTrack } = props;
   const cards = props.cards ?? TRACK_CARDS;
   // Sporene med status; kun de tæller i I dag og Velkomst og kan foreslås til dagens session.
   const tracked = cards.filter((card) => card.status !== false);
   const statuses = props.statuses ?? trackStatuses(saved, readableStorage(), Date.now());
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
-  const other: Lang = getLang() === 'da' ? 'en' : 'da';
   const both = (b: Both) => tx(b.da, b.en);
   const statusOf = (track: string): TrackStatus =>
     statuses[track] ?? { track, started: false, streak: 0, level: null, grade: null, doneToday: false, due: 0, fresh: 0 };
@@ -138,18 +135,7 @@ export function HomeScreen(props: HomeScreenProps) {
       <TopBar />
       <main className="screen home">
         <header className="home-head">
-          <h1>Fordelingstræneren</h1>
-          {onLanguage && (
-            <button
-              type="button"
-              className="btn small-btn"
-              lang={other}
-              aria-label={tx('Skift sprog til engelsk', 'Switch language to Danish')}
-              onClick={() => onLanguage(other)}
-            >
-              {tx('English', 'Dansk')}
-            </button>
-          )}
+          <h1>{tx('Trænere', 'Trainers')}</h1>
         </header>
 
         {updateReady && (

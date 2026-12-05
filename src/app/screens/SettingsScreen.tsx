@@ -13,7 +13,9 @@ import { READ_MS } from '../../modes/read/task';
 import { secondsText } from '../../ui/text';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
+import { Footer } from '../../ui/Footer';
 import { Tilbagelink } from '../../ui/Tilbagelink';
+import { TopBar } from '../../ui/TopBar';
 
 interface SettingsScreenProps {
   saved: Saved;
@@ -23,7 +25,7 @@ interface SettingsScreenProps {
 /** Importens fejlbeskeder fra lagringen på det aktuelle sprog. */
 const IMPORT_ERRORS_EN: Record<string, string> = {
   'Filen er ikke gyldig JSON.': 'The file is not valid JSON.',
-  'Filen indeholder ikke data fra Fordelingstræneren.': 'The file does not contain data from Fordelingstræneren.',
+  'Filen indeholder ikke data fra trænerne.': 'The file does not contain data from the trainers.',
   'Filen er fra en nyere version af appen.': 'The file is from a newer version of the app.',
 };
 const importError = (message: string) => tx(message, IMPORT_ERRORS_EN[message] ?? message);
@@ -76,124 +78,128 @@ export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
   }
 
   return (
-    <main className="screen wide-screen settings-grid">
-      <header className="screen-head">
-        <Tilbagelink til="" />
-        <h1>{tx('Indstillinger', 'Settings')}</h1>
-      </header>
+    <>
+      <TopBar />
+      <main className="screen wide-screen settings-grid">
+        <header className="screen-head">
+          <Tilbagelink til="" />
+          <h1>{tx('Indstillinger', 'Settings')}</h1>
+        </header>
 
-      <section className="card">
-        <div className="with-info">
-          <h2>{tx('Sikkerhedskopi', 'Backup')}</h2>
-          <Info topic={tx('Sikkerhedskopi', 'Backup')}>
+        <section className="card">
+          <div className="with-info">
+            <h2>{tx('Sikkerhedskopi', 'Backup')}</h2>
+            <Info topic={tx('Sikkerhedskopi', 'Backup')}>
+              {tx(
+                'Eksportér gemmer alle fordelingssporets data i en fil (farvebehandling har sin egen eksport under Træning → Dine data). Importér viser først, hvad filen indeholder, og erstatter først dine data, når du bekræfter.',
+                'Export saves all the distribution track’s data in a file (suit combinations has its own export under Training → Your data). Import first shows what the file contains and only replaces your data when you confirm.',
+              )}
+            </Info>
+          </div>
+          <p className="muted small">
             {tx(
-              'Eksportér gemmer alle fordelingssporets data i en fil (farvebehandling har sin egen eksport under Træning → Dine data). Importér viser først, hvad filen indeholder, og erstatter først dine data, når du bekræfter.',
-              'Export saves all the distribution track’s data in a file (suit combinations has its own export under Training → Your data). Import first shows what the file contains and only replaces your data when you confirm.',
+              'Dine data ligger kun i denne browser på denne enhed. En jævnlig eksport sikrer dem, og filen kan importeres, hvis du skifter enhed eller browser.',
+              'Your data is stored only in this browser on this device. A regular export keeps it safe, and the file can be imported if you change device or browser.',
             )}
-          </Info>
-        </div>
-        <p className="muted small">
-          {tx(
-            'Dine data ligger kun i denne browser på denne enhed. En jævnlig eksport sikrer dem, og filen kan importeres, hvis du skifter enhed eller browser.',
-            'Your data is stored only in this browser on this device. A regular export keeps it safe, and the file can be imported if you change device or browser.',
-          )}
-        </p>
-        <button type="button" className="btn" onClick={exportData}>
-          {tx('Eksportér data', 'Export data')}
-        </button>
-        <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
-          {tx('Importér data', 'Import data')}
-        </button>
-        <input
-          ref={fileInput}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          onChange={(e) => {
-            void readFile(e.target.files?.[0]);
-            e.target.value = '';
-          }}
-        />
-        {message && (
-          <p role="status" className="note">
-            {message}
           </p>
-        )}
-      </section>
-
-      {incoming && (
-        <ImportSummary
-          current={summarize(saved)}
-          incoming={summarize(incoming)}
-          onConfirm={confirmImport}
-          onCancel={() => setIncoming(null)}
-        />
-      )}
-
-      <section className="card">
-        <div className="with-info">
-          <h2>{tx('Hurtige svar', 'Fast answers')}</h2>
-          <Info topic={tx('Hurtige svar', 'Fast answers')}>
-            {tx(
-              'Tærsklen er den tid, et svar højst må tage for at tælle som hurtigt. Kun hurtige rigtige svar rykker emnet op i Leitner-systemet; langsomme rigtige svar bliver stående. − og + justerer tærsklen.',
-              'The threshold is the longest time an answer may take to count as fast. Only fast right answers move the item up in the Leitner system; slow right answers stay where they are. − and + adjust the threshold.',
-            )}
-          </Info>
-        </div>
-        <p className="muted small">{tx('Et rigtigt svar under tærsklen rykker emnet op i næste kasse.', 'A right answer below the threshold moves the item up to the next box.')}</p>
-        <Stepper
-          label={tx('Højere/lavere', 'Higher/lower')}
-          value={saved.settings.fastMs.compare}
-          onChange={(ms) => setFast('compare', ms)}
-        />
-        <Stepper
-          label={tx('Fuldfør mønsteret', 'Complete the pattern')}
-          value={saved.settings.fastMs.complete}
-          onChange={(ms) => setFast('complete', ms)}
-        />
-        <Stepper
-          label={tx('Lynaflæsning', 'Lightning reading')}
-          value={saved.settings.fastMs.read}
-          onChange={(ms) => setFast('read', ms)}
-        />
-      </section>
-
-      <section className="card">
-        <div className="with-info">
-          <h2>{tx('Lynaflæsning', 'Lightning reading')}</h2>
-          <Info topic={tx('Lynaflæsning', 'Lightning reading')}>
-            {tx(
-              '"Til jeg trykker Klar": hånden står, til du er klar, og svartiden måles derfra. "Kort tid": hånden vises kun et øjeblik, og tiden tilpasser sig dig. "Sorteret efter farve" er en hjælp i starten.',
-              '"Until I tap Ready": the hand stays until you are ready, and the answer time is measured from then. "Short time": the hand is shown only for a moment, and the time adapts to you. "Sorted by suit" is a help at the start.',
-            )}
-          </Info>
-        </div>
-        <p className="muted small">
-          {tx(
-            'Svartiden måles fra, hånden er skjult. Med kort visningstid bliver tiden 10 % kortere efter et rigtigt svar og 15 % længere efter en fejl (0,8–5 s).',
-            'The answer time is measured from when the hand is hidden. With a short display time, the time gets 10 % shorter after a right answer and 15 % longer after a mistake (0.8–5 s).',
+          <button type="button" className="btn" onClick={exportData}>
+            {tx('Eksportér data', 'Export data')}
+          </button>
+          <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
+            {tx('Importér data', 'Import data')}
+          </button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={(e) => {
+              void readFile(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
+          {message && (
+            <p role="status" className="note">
+              {message}
+            </p>
           )}
-        </p>
-        <Choice
-          label={tx('Hånden vises', 'The hand is shown')}
-          options={[
-            ['tap', tx('Til jeg trykker Klar', 'Until I tap Ready')],
-            ['timed', tx(`Kort tid (nu ${secondsText(saved.readMs ?? READ_MS.start)})`, `Short time (now ${secondsText(saved.readMs ?? READ_MS.start)})`)],
-          ]}
-          value={saved.settings.readShow ?? 'tap'}
-          onChange={(readShow) => onSave({ ...saved, settings: { ...saved.settings, readShow } })}
-        />
-        <Choice
-          label={tx('Kortene', 'The cards')}
-          options={[
-            ['unsorted', tx('Usorteret', 'Unsorted')],
-            ['sorted', tx('Sorteret efter farve', 'Sorted by suit')],
-          ]}
-          value={saved.settings.readSorted ? 'sorted' : 'unsorted'}
-          onChange={(v) => onSave({ ...saved, settings: { ...saved.settings, readSorted: v === 'sorted' } })}
-        />
-      </section>
-    </main>
+        </section>
+
+        {incoming && (
+          <ImportSummary
+            current={summarize(saved)}
+            incoming={summarize(incoming)}
+            onConfirm={confirmImport}
+            onCancel={() => setIncoming(null)}
+          />
+        )}
+
+        <section className="card">
+          <div className="with-info">
+            <h2>{tx('Hurtige svar', 'Fast answers')}</h2>
+            <Info topic={tx('Hurtige svar', 'Fast answers')}>
+              {tx(
+                'Tærsklen er den tid, et svar højst må tage for at tælle som hurtigt. Kun hurtige rigtige svar rykker emnet op i Leitner-systemet; langsomme rigtige svar bliver stående. − og + justerer tærsklen.',
+                'The threshold is the longest time an answer may take to count as fast. Only fast right answers move the item up in the Leitner system; slow right answers stay where they are. − and + adjust the threshold.',
+              )}
+            </Info>
+          </div>
+          <p className="muted small">{tx('Et rigtigt svar under tærsklen rykker emnet op i næste kasse.', 'A right answer below the threshold moves the item up to the next box.')}</p>
+          <Stepper
+            label={tx('Højere/lavere', 'Higher/lower')}
+            value={saved.settings.fastMs.compare}
+            onChange={(ms) => setFast('compare', ms)}
+          />
+          <Stepper
+            label={tx('Fuldfør mønsteret', 'Complete the pattern')}
+            value={saved.settings.fastMs.complete}
+            onChange={(ms) => setFast('complete', ms)}
+          />
+          <Stepper
+            label={tx('Lynaflæsning', 'Lightning reading')}
+            value={saved.settings.fastMs.read}
+            onChange={(ms) => setFast('read', ms)}
+          />
+        </section>
+
+        <section className="card">
+          <div className="with-info">
+            <h2>{tx('Lynaflæsning', 'Lightning reading')}</h2>
+            <Info topic={tx('Lynaflæsning', 'Lightning reading')}>
+              {tx(
+                '"Til jeg trykker Klar": hånden står, til du er klar, og svartiden måles derfra. "Kort tid": hånden vises kun et øjeblik, og tiden tilpasser sig dig. "Sorteret efter farve" er en hjælp i starten.',
+                '"Until I tap Ready": the hand stays until you are ready, and the answer time is measured from then. "Short time": the hand is shown only for a moment, and the time adapts to you. "Sorted by suit" is a help at the start.',
+              )}
+            </Info>
+          </div>
+          <p className="muted small">
+            {tx(
+              'Svartiden måles fra, hånden er skjult. Med kort visningstid bliver tiden 10 % kortere efter et rigtigt svar og 15 % længere efter en fejl (0,8–5 s).',
+              'The answer time is measured from when the hand is hidden. With a short display time, the time gets 10 % shorter after a right answer and 15 % longer after a mistake (0.8–5 s).',
+            )}
+          </p>
+          <Choice
+            label={tx('Hånden vises', 'The hand is shown')}
+            options={[
+              ['tap', tx('Til jeg trykker Klar', 'Until I tap Ready')],
+              ['timed', tx(`Kort tid (nu ${secondsText(saved.readMs ?? READ_MS.start)})`, `Short time (now ${secondsText(saved.readMs ?? READ_MS.start)})`)],
+            ]}
+            value={saved.settings.readShow ?? 'tap'}
+            onChange={(readShow) => onSave({ ...saved, settings: { ...saved.settings, readShow } })}
+          />
+          <Choice
+            label={tx('Kortene', 'The cards')}
+            options={[
+              ['unsorted', tx('Usorteret', 'Unsorted')],
+              ['sorted', tx('Sorteret efter farve', 'Sorted by suit')],
+            ]}
+            value={saved.settings.readSorted ? 'sorted' : 'unsorted'}
+            onChange={(v) => onSave({ ...saved, settings: { ...saved.settings, readSorted: v === 'sorted' } })}
+          />
+        </section>
+        <Footer />
+      </main>
+    </>
   );
 }
 

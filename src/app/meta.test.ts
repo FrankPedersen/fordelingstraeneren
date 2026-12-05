@@ -15,7 +15,7 @@ describe('sidehovedet', () => {
   });
 
   it('beholder titel, beskrivelse og adresse', () => {
-    expect(og('title')).toBe('Fordelingstræneren – fordeling, point og spilføring i bridge');
+    expect(og('title')).toBe('Trænere – fordeling, point, spilføring og modspil i bridge');
     expect(og('url')).toBe('https://www.kontraktbridge.dk/fordelingstraeneren/');
     expect(og('description')).toMatch(/^Bridgetræning fem minutter om dagen/);
     expect(beskrivelse).toBe(og('description'));

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { cleanup, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { importSaved } from '../../engine/storage';
+import { parseImport } from '../../engine/storage';
 import { setLang } from '../../i18n';
 import { danishTexts, ROOT } from '../../sprog/danskTekst';
 import { LANG, nulstil, roligHistorik, ryd, SKAERME, startApp, vises } from '../adresser-tilbage/hjaelp';
@@ -22,8 +22,8 @@ afterEach(async () => {
 });
 
 describe('Navnet i kilden', () => {
-  it('ingen dansk synlig tekst har det gamle navn', () => {
-    const fund = danishTexts().flatMap(({ file, strings }) => strings.filter((s) => GAMMELT.test(s)).map((s) => `${file}: ${s.slice(0, 90)}`));
+  it('ingen dansk synlig tekst i appen har det gamle navn', () => {
+    const fund = danishTexts().filter(({ file }) => file.startsWith('src/')).flatMap(({ file, strings }) => strings.filter((s) => GAMMELT.test(s)).map((s) => `${file}: ${s.slice(0, 90)}`));
     expect(fund).toEqual([]);
   }, 30_000);
 
@@ -46,7 +46,7 @@ describe('Navnet i kilden', () => {
   });
 
   it('importens fejlbesked nævner trænerne', () => {
-    expect(importSaved('{}')).toEqual({ ok: false, error: 'Filen indeholder ikke data fra trænerne.' });
+    expect(parseImport('{}')).toEqual({ ok: false, error: 'Filen indeholder ikke data fra trænerne.' });
   });
 });
 

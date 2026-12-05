@@ -18,7 +18,7 @@ const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('butto
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const snapshot = () => JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 const describedBy = (name: string) => document.getElementById(screen.getByRole('button', { name }).getAttribute('aria-describedby')!)!.textContent;
-const topbar = () => document.querySelector('header.topbar');
+const topbar = () => document.getElementById('topbjaelke');
 const footer = () => document.querySelector('footer.site-footer');
 
 const TODAY = '2026-10-17';
@@ -118,7 +118,7 @@ describe('Adresser pr. spor', () => {
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Farvebehandling', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     tilbage('Trænere');
-    expect(screen.getByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Trænere' })).toBeTruthy();
     expect(window.location.hash).toBe('');
   }, 30_000);
 
@@ -127,11 +127,13 @@ describe('Adresser pr. spor', () => {
     click('Fordeling');
     expect(window.location.hash).toBe('#fordeling');
     window.history.back();
-    expect(await screen.findByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Trænere' })).toBeTruthy();
     expect(window.location.hash).toBe('');
   });
 
   it('sidefodens links til sporene åbner sporets skærm i appen', async () => {
+    // Linkene er /fordelingstraeneren/#…, så appen står dér som i den udgivne udgave.
+    window.history.replaceState(null, '', '/fordelingstraeneren/');
     render(<App />);
     fireEvent.click(within(footer() as HTMLElement).getByRole('link', { name: 'Håndevaluering' }));
     expect(await screen.findByRole('heading', { name: 'Håndevaluering', level: 1 }, { timeout: 10_000 })).toBeTruthy();
@@ -158,23 +160,25 @@ describe('Topbjælken og sidefoden', () => {
     expect(footer()).toBeNull();
   }, 30_000);
 
-  it('topbjælken linker til www.kontraktbridge.dk; sidefodens Trænere har de samme links som www.kontraktbridge.dk', () => {
+  it('topbjælkens logo linker til forsiden; sidefodens Trænere har de samme links som www.kontraktbridge.dk', () => {
     render(<App />);
-    expect(within(topbar() as HTMLElement).getByRole('link', { name: 'Kontraktbridge' }).getAttribute('href')).toBe('https://www.kontraktbridge.dk/');
-    expect(topbar()!.textContent).toBe('7NTKontraktbridgeFordelingstræneren');
+    expect(within(topbar() as HTMLElement).getByRole('link', { name: 'Kontraktbridge' }).getAttribute('href')).toBe('/');
+    expect(topbar()!.querySelector('.tb-venstre')!.textContent).toBe('7NTKontraktbridge/Trænere');
     const trainers = within(footer() as HTMLElement).getByRole('navigation', { name: 'Trænere' });
     expect(within(trainers).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Konventionstræner', '/konventionstraener/'],
-      ['Fordeling', '#fordeling'],
-      ['Pointregnskab', '#pointregnskab'],
-      ['Farvebehandling', '#farvebehandling'],
-      ['Håndevaluering', '#haandevaluering'],
-      // Modspil efter Håndevaluering (SPEC-modspil-v2.md, trin 3; Franks valg 25. nov. 2026, session 3a).
-      ['Modspil', '#modspil'],
+      ['Fordeling', '/fordelingstraeneren/#fordeling'],
+      ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'],
+      ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'],
+      // Den fælles liste (../SPEC-navigation-og-layout.md, del 2c): Spilplan før Håndevaluering og Post Mortem sidst.
+      ['Spilplan', '/fordelingstraeneren/#spilplan'],
+      ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
+      ['Modspil', '/fordelingstraeneren/#modspil'],
+      ['Post Mortem', '/postmortem/'],
     ]);
     // Analyse som modul (SPEC-analyse-modul.md, trin 2) står under Opslag (SPEC-sidefod.md).
     const reference = within(footer() as HTMLElement).getByRole('navigation', { name: 'Opslag' });
-    expect(within(reference).getByRole('link', { name: 'Analyse' }).getAttribute('href')).toBe('#analyse');
+    expect(within(reference).getByRole('link', { name: 'Analyse' }).getAttribute('href')).toBe('/fordelingstraeneren/#analyse');
     expect(within(footer() as HTMLElement).queryByText('Aftaler og notater')).toBeNull();
     // Kontaktformularen står på Om mig; sidefoden har kun knappen dertil (SPEC-sidefod.md).
     expect(within(footer() as HTMLElement).getByRole('link', { name: 'Om mig og kontakt' }).getAttribute('href')).toBe('/om-mig/');

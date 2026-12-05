@@ -25,6 +25,7 @@ const DATA = [
   /^src\/haandevaluering\/content\/p-model\.json$/,
   /^src\/pointregnskab\/content\/pas-regler\.json$/,
   /^src\/system\/dk-2over1\.json$/,
+  /^src\/ui\/topbjaelke\.json$/,
 ];
 const MARKDOWN = [/^src\/farvebehandling\/content\/guide-analyse\.md$/, /^docs\/MODEL\.md$/];
 
@@ -130,7 +131,12 @@ export function danishTexts(): DanishText[] {
     if (SKIP.some((r) => r.test(file))) continue;
     const read = () => readFileSync(ROOT + file, 'utf8');
     if (/\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file)) out.push({ file, strings: danishStrings(read(), file.endsWith('.tsx')) });
-    else if (DATA.some((r) => r.test(file))) out.push({ file, strings: danishJson(JSON.parse(read())) });
+    else if (DATA.some((r) => r.test(file))) {
+      // Feltet "om" i topbjaelke.json er en kommentar til filen, ikke synlig tekst.
+      const data = JSON.parse(read()) as Record<string, unknown>;
+      if (file === 'src/ui/topbjaelke.json') delete data.om;
+      out.push({ file, strings: danishJson(data) });
+    }
     else if (MARKDOWN.some((r) => r.test(file))) out.push({ file, strings: [read()] });
   }
   return out;

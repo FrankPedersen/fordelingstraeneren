@@ -132,3 +132,15 @@ describe('Panelerne, menuen og sidefoden', () => {
     }
   });
 });
+
+describe('Menuen på tværs af skærmene', () => {
+  it('Analyse valgt fra Farvebehandling viser modulet uden fanerne Træning og Selvvalgt', async () => {
+    startApp('farvebehandling');
+    await sektionen('Farvebehandling');
+    expect(await screen.findByRole('button', { name: 'Træning' }, VENT)).toBeTruthy();
+    fireEvent.click(document.querySelector('#tb-panel-opslag a[href="/fordelingstraeneren/#analyse"]')!);
+    await sektionen('Analyse');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Farvebehandling – Analyse' }, VENT)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Træning' })).toBeNull();
+  }, LANG);
+});

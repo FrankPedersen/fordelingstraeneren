@@ -128,7 +128,8 @@ describe('Farverne (SPEC-design-som-forsiden.md, Del 1)', () => {
     const filer = fs
       .readdirSync(rod('src'), { recursive: true, encoding: 'utf8' })
       .map((f) => f.replace(/\\/g, '/'))
-      .filter((f) => /\.(css|tsx?)$/.test(f) && !/\.test\.tsx?$/.test(f))
+      // topbjaelke.css er en kopi byte for byte af Forsides (../SPEC-navigation-og-layout.md, del 2c) og rettes kun dér.
+      .filter((f) => /\.(css|tsx?)$/.test(f) && !/\.test\.tsx?$/.test(f) && f !== 'ui/topbjaelke.css')
       .map((f) => `src/${f}`);
     expect(filer.length).toBeGreaterThan(100);
     for (const sti of [...filer, 'index.html', 'vite.config.ts', 'design/tokens.json']) {
@@ -171,7 +172,7 @@ describe('Farverne (SPEC-design-som-forsiden.md, Del 1)', () => {
     }
     expect(regel(':focus-visible')).toMatch(/outline: 3px solid var\(--focus\)/);
     // På de mørke flader i topbjælken og sidefoden er ringen orange som på forsiden.
-    expect(regel('.topbar :focus-visible, .site-footer :focus-visible')).toMatch(/outline-color: var\(--footer-accent\)/);
+    expect(regel('.site-footer :focus-visible')).toMatch(/outline-color: var\(--footer-accent\)/);
   });
 
   it('valgte elementer har flade i accent-soft og en kant på 2 px i accent-line, aldrig i accent', () => {

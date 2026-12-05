@@ -69,7 +69,7 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     // Gruppens ⓘ og én pr. kort: Spilplans er den sidste.
     fireEvent.click(hjaelp[hjaelp.length - 1]);
     expect(within(gruppe()).getByText(TRACK_CARDS.find((c) => c.track === 'spilplan')!.help.da)).toBeTruthy();
-    klik('Skift sprog til engelsk');
+    klik('English');
     const engelsk = TRACK_CARDS.find((c) => c.track === 'spilplan')!.title.en;
     expect(kortIGruppen()).toEqual(['Suit combinations', 'Analysis', engelsk]);
   });
@@ -140,7 +140,7 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     // Vejledningen har sin egen adresse (SPEC-navigation-og-layout.md, del 1), så appen tegnes igen på forsiden.
     window.history.replaceState(null, '', '/');
     render(<App />);
-    klik('Skift sprog til engelsk');
+    klik('English');
     klik('Read the guide');
     expect(titler()).toContain(TRACK_CARDS.find((c) => c.track === 'spilplan')!.title.en);
   });
@@ -149,7 +149,7 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     render(<App />);
     expect(screen.getByText(/Appen har seks spor, og hvert spor har sin egen daglige session/)).toBeTruthy();
     expect(screen.queryByText(/fem spor/)).toBeNull();
-    klik('Skift sprog til engelsk');
+    klik('English');
     expect(screen.getByText(/The app has six tracks, and each track has its own daily session/)).toBeTruthy();
     cleanup();
     // Sproget står i lagringen, så vejledningen åbnes på dansk efter en tom lagring.

@@ -1,7 +1,9 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { tx } from '../../i18n';
 import { BoardColumn } from '../../ui/BoardColumn';
+import { Footer } from '../../ui/Footer';
 import { Tilbagelink } from '../../ui/Tilbagelink';
+import { TopBar } from '../../ui/TopBar';
 
 interface Section {
   title: string;
@@ -25,15 +27,15 @@ function sections(): Section[] {
         <>
           <p>
             {tx(
-              'Fordelingstræneren træner hånd-fordelinger i bridge i daglige sessioner på 5 minutter. Først lærer du de 39 mønstres rangorden og hyppighed, dernæst at tænke i mønstre under optælling: når Vest har vist 5 spar og 4 hjerter, ser du "5-4-3-1 eller 5-4-2-2" uden at regne.',
-              'Fordelingstræneren trains hand distributions in bridge in daily 5-minute sessions. First you learn the order and frequency of the 39 patterns, then to think in patterns while counting: when West has shown 5 spades and 4 hearts, you see "5-4-3-1 or 5-4-2-2" without calculating.',
+              'Fordelingssporet træner hånd-fordelinger i bridge i daglige sessioner på 5 minutter. Først lærer du de 39 mønstres rangorden og hyppighed, dernæst at tænke i mønstre under optælling: når Vest har vist 5 spar og 4 hjerter, ser du "5-4-3-1 eller 5-4-2-2" uden at regne.',
+              'The Distribution track trains hand distributions in bridge in daily 5-minute sessions. First you learn the order and frequency of the 39 patterns, then to think in patterns while counting: when West has shown 5 spades and 4 hearts, you see "5-4-3-1 or 5-4-2-2" without calculating.',
             )}
           </p>
           <List
             items={[
               tx('Knappen under I dag på forsiden starter dagens session i det næste spor. Appen vælger selv opgaverne.', 'The button under Today on the front page starts today\'s session in the next track. The app chooses the tasks.'),
               tx('ⓘ ved et element viser en kort forklaring lige der.', 'ⓘ next to an element shows a short explanation right there.'),
-              tx('Knappen øverst på forsiden skifter mellem dansk og engelsk.', 'The button at the top of the front page switches between Danish and English.'),
+              tx('Sprogknappen i topbjælken, på smalle skærme i menuen ☰, skifter mellem dansk og engelsk.', 'The language button in the top bar, on narrow screens in the ☰ menu, switches between Danish and English.'),
               tx('Alt gemmes i din browser. Ingen login og ingen server.', 'Everything is saved in your browser. No login and no server.'),
             ]}
           />
@@ -320,7 +322,7 @@ function sections(): Section[] {
       body: (
         <List
           items={[
-            tx('Knappen øverst på forsiden skifter hele appen mellem dansk og engelsk. Valget gemmes.', 'The button at the top of the front page switches the whole app between Danish and English. The choice is saved.'),
+            tx('Sprogknappen i topbjælken skifter mellem dansk og engelsk. Valget gemmes og gælder hele www.kontraktbridge.dk.', 'The language button in the top bar switches between Danish and English. The choice is saved and applies to all of www.kontraktbridge.dk.'),
             tx('På engelsk vises honnørerne som A K Q J; på dansk som E K D B.', 'In English the honours are shown as A K Q J; in Danish as E K D B.'),
             tx('Et ⓘ ved et element viser en kort forklaring; et nyt tryk skjuler den.', 'An ⓘ next to an element shows a short explanation; tap again to hide it.'),
           ]}
@@ -355,35 +357,39 @@ export function GuideScreen({ onBack }: { onBack?(): void }) {
     details.scrollIntoView?.({ block: 'start' });
   };
   return (
-    <main className="screen guide wide-screen">
-      <header className="screen-head">
-        <Tilbagelink til="" onClick={onBack} />
-        <h1>{tx('Vejledning', 'Guide')}</h1>
-      </header>
-      <div className="guide-cols">
-        <BoardColumn>
-          <nav className="guide-toc" aria-label={tx('Indhold', 'Contents')}>
-            <h2>{tx('Indhold', 'Contents')}</h2>
-            <ul>
-              {list.map((s, i) => (
-                <li key={s.title}>
-                  <a href={`#guide-${i}`} onClick={(event) => show(event, i)}>
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </BoardColumn>
-        <section className="card">
-          {list.map((s, i) => (
-            <details key={s.title} id={`guide-${i}`} open={i === 0}>
-              <summary>{s.title}</summary>
-              {s.body}
-            </details>
-          ))}
-        </section>
-      </div>
-    </main>
+    <>
+      <TopBar />
+      <main className="screen guide wide-screen">
+        <header className="screen-head">
+          <Tilbagelink til="" onClick={onBack} />
+          <h1>{tx('Vejledning', 'Guide')}</h1>
+        </header>
+        <div className="guide-cols">
+          <BoardColumn>
+            <nav className="guide-toc" aria-label={tx('Indhold', 'Contents')}>
+              <h2>{tx('Indhold', 'Contents')}</h2>
+              <ul>
+                {list.map((s, i) => (
+                  <li key={s.title}>
+                    <a href={`#guide-${i}`} onClick={(event) => show(event, i)}>
+                      {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </BoardColumn>
+          <section className="card">
+            {list.map((s, i) => (
+              <details key={s.title} id={`guide-${i}`} open={i === 0}>
+                <summary>{s.title}</summary>
+                {s.body}
+              </details>
+            ))}
+          </section>
+        </div>
+        <Footer />
+      </main>
+    </>
   );
 }

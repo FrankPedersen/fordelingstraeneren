@@ -74,7 +74,7 @@ describe('Sidefoden', () => {
       render(createElement(Footer));
       const column = screen.getByRole('navigation', { name: title });
       expect(within(column).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-        [analysis, '#analyse'],
+        [analysis, '/fordelingstraeneren/#analyse'],
         [link, '/ordbog/'],
         [scoring, '/scoring/'],
       ]);
