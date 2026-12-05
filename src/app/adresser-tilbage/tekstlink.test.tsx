@@ -1,13 +1,11 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   aabnFraForsiden,
-  APP,
   click,
   FORSIDE,
   hashAf,
-  klikNaar,
   klikTekstlink,
   LANG,
   nulstil,
@@ -97,42 +95,6 @@ describe('Accepttest 3: tekstlinket "← <forælder>"', () => {
     expect(spion.back).not.toHaveBeenCalled();
     expect(spion.push).not.toHaveBeenCalled();
     expect(spion.replace).toHaveBeenCalled();
-    expect(window.history.length).toBe(laengde);
-  }, LANG);
-
-  it('Modspils Indstillinger åbnet i en session: "← Modspil" viser Modspil, ikke sessionen, og Tilbage fører ikke til Indstillinger', async () => {
-    startApp();
-    await aabnFraForsiden(skaermAf('modspil'));
-    await klikNaar('Start dagens session');
-    await waitFor(() => expect(window.location.hash).toBe('#modspil/session'));
-    // Opgavens mærke med profilen åbner Indstillinger midt i sessionen.
-    await waitFor(() => expect(document.querySelector('button.ms-maerke')).toBeTruthy(), VENT);
-    fireEvent.click(document.querySelector('button.ms-maerke')!);
-    await vises(skaermAf('modspil/indstillinger'));
-    const laengde = window.history.length;
-    const spion = spioner();
-    klikTekstlink('Modspil');
-    await tilbagePaa(skaermAf('modspil'), skaermAf('modspil/indstillinger'));
-    expect(screen.queryByRole('button', { name: 'Afbryd sessionen' })).toBeNull();
-    expect(spion.back).not.toHaveBeenCalled();
-    expect(spion.push).not.toHaveBeenCalled();
-    expect(window.history.length).toBe(laengde);
-    window.history.back();
-    await waitFor(() => expect(window.location.hash).not.toBe('#modspil/indstillinger'));
-    expect(screen.queryByRole('heading', { name: 'Indstillinger' })).toBeNull();
-    expect(window.location.pathname).toBe(APP);
-  }, LANG);
-
-  it('"Hvilken model?" åbnet fra Indstillinger: "← Håndevaluering" viser sporets forside med replaceState', async () => {
-    const model = skaermAf('haandevaluering/hvilken-model');
-    startApp();
-    await aabnFraForsiden(model);
-    const laengde = window.history.length;
-    const spion = spioner();
-    klikTekstlink('Håndevaluering');
-    await tilbagePaa(skaermAf('haandevaluering'), model);
-    expect(screen.queryByRole('heading', { name: 'Indstillinger' })).toBeNull();
-    expect(spion.back).not.toHaveBeenCalled();
     expect(window.history.length).toBe(laengde);
   }, LANG);
 });

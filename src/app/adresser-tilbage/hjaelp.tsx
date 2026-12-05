@@ -27,8 +27,6 @@ export interface Skaerm {
   overskrift: string;
   /** Knappen på forælderen, der åbner skærmen; mangler, hvor skærmen ikke åbnes fra forælderen. */
   knap?: string;
-  /** Vejen til skærmen fra forsiden, når den ikke åbnes fra forælderen (knapperne i rækkefølge). */
-  vej?: string[];
   /** Sporet indlæses dovent (og Farvebehandling henter banken), så der ventes længere. */
   tung?: boolean;
 }
@@ -36,8 +34,8 @@ export interface Skaerm {
 export const FORSIDE: Skaerm = { adresse: '', foraelder: '', navn: '', overskrift: FORSIDEN };
 
 /**
- * Underskærmene i adressetabellen (Sidehovedet og Tilbage) med topbjælke, og Farvebehandlings underskærme i Træning
- * (Claude Codes valg i del 1, Afklaret). Sessionerne står i SESSIONER.
+ * Underskærmene i adressetabellen (Sidehovedet og Tilbage) med topbjælke og forælderen fra tabellens kolonne "Forælder
+ * (tekstlinket)", også Farvebehandlings fire underskærme i Træning. Sessionerne står i SESSIONER.
  */
 export const SKAERME: Skaerm[] = [
   { adresse: 'indstillinger', foraelder: '', navn: 'Trænere', overskrift: 'Indstillinger', knap: 'Indstillinger' },
@@ -62,13 +60,14 @@ export const SKAERME: Skaerm[] = [
   { adresse: 'modspil/indstillinger', foraelder: 'modspil', navn: 'Modspil', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
   { adresse: 'haandevaluering', foraelder: '', navn: 'Trænere', overskrift: 'Håndevaluering', knap: 'Håndevaluering', tung: true },
   { adresse: 'haandevaluering/indstillinger', foraelder: 'haandevaluering', navn: 'Håndevaluering', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
-  // "Hvilken model?" åbnes fra Indstillinger og fra facit i sessionen, ikke fra sporets forside.
+  // "Hvilken model?" ligger under #haandevaluering/ i adressen, men forælderen i tabellen er Indstillinger, som åbner den
+  // (rådgiverens svar 1). Åbnet fra facit i sessionen fører den runde ← tilbage til sessionen (rettelser.test.tsx).
   {
     adresse: 'haandevaluering/hvilken-model',
-    foraelder: 'haandevaluering',
-    navn: 'Håndevaluering',
+    foraelder: 'haandevaluering/indstillinger',
+    navn: 'Indstillinger',
     overskrift: 'Hvilken model?',
-    vej: ['Håndevaluering', 'Indstillinger', 'Hvilken model?'],
+    knap: 'Hvilken model?',
     tung: true,
   },
 ];
@@ -119,8 +118,7 @@ export async function vises(s: Skaerm) {
 
 /**
  * Venter, til forælderen står, og barnet er væk. Barnet kendes på sit tekstlink, fordi forælderen kan have en overskrift
- * med samme navn (fx kortet Vejledning på forsiden). Har de to tekstlink samme navn ("Hvilken model?" og Indstillinger
- * har begge "← Håndevaluering"), kendes barnet på sin overskrift.
+ * med samme navn (fx kortet Vejledning på forsiden). Har de to tekstlink samme navn, kendes barnet på sin overskrift.
  */
 export async function tilbagePaa(foraelder: Skaerm, barn: Skaerm) {
   await vises(foraelder);
@@ -128,17 +126,8 @@ export async function tilbagePaa(foraelder: Skaerm, barn: Skaerm) {
   else await waitFor(() => expect(screen.queryByRole('heading', { name: barn.overskrift })).toBeNull());
 }
 
-/** Åbner skærmen fra forsiden gennem appen: forælderen først og så knappen (eller vejen, hvor den er en anden). */
+/** Åbner skærmen fra forsiden gennem appen: forælderen først og så knappen. */
 export async function aabnFraForsiden(s: Skaerm): Promise<void> {
-  if (s.vej) {
-    for (const [i, knap] of s.vej.entries()) {
-      fireEvent.click(await screen.findByRole('button', { name: knap }, VENT));
-      const naesteOverskrift = i === s.vej.length - 1 ? s.overskrift : knap;
-      await waitFor(() => expect(screen.getAllByRole('heading', { name: naesteOverskrift }).length).toBeGreaterThan(0), VENT);
-    }
-    await vises(s);
-    return;
-  }
   if (s.foraelder !== '') await aabnFraForsiden(skaermAf(s.foraelder));
   // Et spor kan stå med sin overskrift, før indholdet er hentet (Farvebehandlings bank), så der ventes på knappen.
   fireEvent.click(await screen.findByRole('button', { name: s.knap! }, VENT));

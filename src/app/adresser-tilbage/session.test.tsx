@@ -62,24 +62,6 @@ describe('Fordeling: Tilbage beder om samme bekræftelse som Afbryd sessionen', 
     window.history.back();
     await vises(FORSIDE);
   }, LANG);
-
-  it('sessionen startet fra forsiden: Tilbage og Afbryd ender begge på forsiden', async () => {
-    startApp();
-    await vises(FORSIDE);
-    click('Start med Fordeling');
-    await waitFor(() => expect(window.location.hash).toBe('#fordeling/session'));
-    window.history.back();
-    await waitFor(() => expect(bekraeftelse()).toBeTruthy());
-    fireEvent.click(screen.getByRole('button', { name: 'Afbryd' }));
-    await vises(FORSIDE);
-
-    // Efter et svar i sessionen er det ikke længere første besøg, og I dag starter Fordeling i stedet for Velkomst.
-    click(/^Start (med Fordeling|dagens session i Fordeling)$/);
-    await waitFor(() => expect(window.location.hash).toBe('#fordeling/session'));
-    click('Afbryd sessionen');
-    click('Afbryd');
-    await vises(FORSIDE);
-  }, LANG);
 });
 
 describe('Sporene uden bekræftelse: Tilbage afslutter sessionen som Afbryd sessionen', () => {

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../app/App';
 import { trackStatuses } from '../../app/status';
@@ -54,27 +54,27 @@ describe('Forsiden med den normale model', () => {
 });
 
 describe('Skærmen "Hvilken model?"', () => {
-  it('adressen #haandevaluering/hvilken-model åbner skærmen gennem App, og ← fører til sporets forside', async () => {
+  it('adressen #haandevaluering/hvilken-model åbner skærmen gennem App, og "← Indstillinger" fører til Indstillinger', async () => {
+    // Forælderen i adressetabellen er Håndevaluerings Indstillinger (SPEC-navigation-og-layout.md, del 1).
     window.history.replaceState(null, '', `/${MODEL_HASH}`);
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Hvilken model?' }, { timeout: 10_000 })).toBeTruthy();
-    tilbage('Håndevaluering');
-    expect(window.location.hash).toBe('#haandevaluering');
-    expect(button('Start dagens session')).toBeTruthy();
+    tilbage('Indstillinger');
+    expect(window.location.hash).toBe('#haandevaluering/indstillinger');
+    expect(screen.getByRole('radio', { name: /P-modellen/ })).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Hvilken model?' })).toBeNull();
   }, 30_000);
 
-  it('åbnet fra Indstillinger fører "← Håndevaluering" til sporets forside (forælderen i adressetabellen), og adressen følger med', () => {
-    // Før SPEC-navigation-og-layout.md, del 1, førte ← tilbage til Indstillinger; nu fører tekstlinket altid til forælderen.
+  it('åbnet fra Indstillinger fører "← Indstillinger" tilbage til Indstillinger, og adressen følger med', async () => {
     render(<HaandevalueringScreen onBack={() => {}} />);
     click('Indstillinger');
     expect(window.location.hash).toBe('#haandevaluering/indstillinger');
     click('Hvilken model?');
     expect(window.location.hash).toBe(MODEL_HASH);
-    tilbage('Håndevaluering');
-    expect(window.location.hash).toBe('#haandevaluering');
-    expect(button('Start dagens session')).toBeTruthy();
-    expect(screen.queryByRole('radio', { name: /P-modellen/ })).toBeNull();
+    tilbage('Indstillinger');
+    // Den forrige post er Indstillinger, så linket går et skridt tilbage, og browseren tager det lidt efter.
+    await waitFor(() => expect(window.location.hash).toBe('#haandevaluering/indstillinger'));
+    expect(screen.getByRole('radio', { name: /P-modellen/ })).toBeTruthy();
   });
 
   it('en ny adresse uden skærmen lukker den (fx browserens tilbage-knap)', () => {

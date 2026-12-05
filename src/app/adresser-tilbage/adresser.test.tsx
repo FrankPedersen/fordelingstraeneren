@@ -49,14 +49,6 @@ describe('Accepttest 1: adressen, når skærmen åbnes fra appen', () => {
     expect(window.location.pathname).toBe(APP);
   }, LANG);
 
-  it('#haandevaluering/hvilken-model åbnet fra Indstillinger: adressen følger skærmen, og Tilbage viser Indstillinger', async () => {
-    const model = skaermAf('haandevaluering/hvilken-model');
-    startApp();
-    await aabnFraForsiden(model);
-    window.history.back();
-    await tilbagePaa(skaermAf('haandevaluering/indstillinger'), model);
-  }, LANG);
-
   it.each(SESSIONER)('#%s/session: sessionen har sin adresse, og Tilbage fører til sporets forside i appen', async (spor) => {
     startApp();
     await aabnFraForsiden(skaermAf(spor));
