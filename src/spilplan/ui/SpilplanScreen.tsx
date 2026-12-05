@@ -7,6 +7,8 @@ import { streakOn } from '../../engine/streak';
 import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
+import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { TopBar } from '../../ui/TopBar';
 import { hentDatasaet, type Datasaet } from '../model/datasaet';
 import type { Svar } from '../model/dom';
@@ -59,22 +61,32 @@ export function downloadSpExport(saved: SpSaved, now = Date.now()): string {
 
 type View = 'home' | 'session' | 'settings';
 
+/** Sporets adresse (#spilplan); underskærmene er #spilplan/session og #spilplan/indstillinger. */
+const SPOR = 'spilplan';
+
 /**
  * Spilplan (SPEC-spilplan.md, trin 3): sporets forside med I dag, Vælg selv og Bogens regel, sessionen med fire
  * opgaver og status, og Indstillinger med Dine data. `start`: skærmen begynder i Dagens session (forsidens "Start
- * dagens session i …", SPEC-forside-spor.md). Intet skrives, før brugeren svarer.
+ * dagens session i …", SPEC-forside-spor.md). Intet skrives, før brugeren svarer. Adressen bestemmer skærmen
+ * (SPEC-navigation-og-layout.md, del 1): sporets forside afslutter en session, og browserens Tilbage i sessionen gør det
+ * samme som ✕.
  */
 export default function SpilplanScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
   const storage = useMemo(browserStorage, []);
   const [saved, setSaved] = useState<SpSaved>(() => loadSpSaved(storage));
   const [failed, setFailed] = useState(false);
-  const [view, setView] = useState<View>(start ? 'session' : 'home');
+  // Med start står sessionen på sin adresse; App har lagt den, og ellers lægges den her.
+  useState(() => {
+    if (start && underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
+  });
+  const under = underAf(useAdresse(), SPOR);
   const [data, setData] = useState<Datasaet | null>(null);
   const [dataFejl, setDataFejl] = useState(false);
   /** Sessionen, der venter på datasættet (valget og seedet), før den første opgave kan laves. */
   const [venter, setVenter] = useState<{ valg: SpValg; seed: number } | null>(() => (start ? { valg: 'dagens', seed: randomSeed() } : null));
   const [session, setSession] = useState<SpSession | null>(null);
   const [svar, setSvar] = useState<Svar | null>(null);
+  const view: View = under === 'indstillinger' ? 'settings' : under === 'session' && (session || venter) ? 'session' : 'home';
   const savedRef = useRef(saved);
   savedRef.current = saved;
 
@@ -105,21 +117,30 @@ export default function SpilplanScreen({ onBack, start = false }: { onBack(): vo
     setVenter(null);
   }, [venter, data]);
 
-  const vis = (v: View) => {
-    setView(v);
-    window.scrollTo(0, 0);
-  };
-  const hjem = () => {
-    setSession(null);
-    setVenter(null);
-    setSvar(null);
-    vis('home');
-  };
+  // Sporets forside afslutter sessionen (✕, browserens Tilbage eller tekstlinket). Det sker, mens skærmen tegnes, så et
+  // nyt tryk på Start ikke kan nå at blive nulstillet bagefter.
+  const [forrigeUnder, setForrigeUnder] = useState(under);
+  if (under !== forrigeUnder) {
+    setForrigeUnder(under);
+    if (under === '') {
+      setSession(null);
+      setVenter(null);
+      setSvar(null);
+    }
+  }
+  // En sessionsadresse uden en session (fx browserens Frem efter ✕) viser sporets forside.
+  useEffect(() => {
+    if (under === 'session' && !session && !venter) erstat(SPOR);
+  }, [under, session, venter]);
+
+  /** ✕ og "Tilbage til Spilplan": tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
+  const hjem = () => forladSession(SPOR);
   const startSession = (valg: SpValg) => {
     setSession(null);
     setSvar(null);
     setVenter({ valg, seed: randomSeed() });
-    vis('session');
+    aabn(`${SPOR}/session`);
+    window.scrollTo(0, 0);
   };
 
   function svarPaa(s: Svar) {
@@ -142,7 +163,7 @@ export default function SpilplanScreen({ onBack, start = false }: { onBack(): vo
   const frame = view !== 'session';
   let indhold;
   if (view === 'settings') {
-    indhold = <Indstillinger saved={saved} update={update} onBack={() => vis('home')} />;
+    indhold = <Indstillinger saved={saved} update={update} />;
   } else if (view === 'session') {
     indhold =
       session?.done ? (
@@ -182,7 +203,18 @@ export default function SpilplanScreen({ onBack, start = false }: { onBack(): vo
         </>
       );
   } else {
-    indhold = <Forside saved={saved} update={update} onBack={onBack} onStart={startSession} onSettings={() => vis('settings')} />;
+    indhold = (
+      <Forside
+        saved={saved}
+        update={update}
+        onBack={onBack}
+        onStart={startSession}
+        onSettings={() => {
+          aabn(`${SPOR}/indstillinger`);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
   }
 
   return (
@@ -230,9 +262,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
     <div className="sp-forside">
       <header className="sp-forside-hoved">
         <div className="screen-head">
-          <button type="button" className="round" aria-label={T.tilbage} onClick={onBack}>
-            ←
-          </button>
+          <Tilbagelink til="" onClick={onBack} />
           <h1>{T.titel}</h1>
           <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
         </div>
@@ -343,7 +373,7 @@ function Status({ saved, session, onExit }: { saved: SpSaved; session: SpSession
 }
 
 /** Indstillinger (board 2): kun Dine data med eksport og import (resumé før erstatning) som Modspil. Intet niveauvalg. */
-function Indstillinger({ saved, update, onBack }: { saved: SpSaved; update(next: SpSaved): void; onBack(): void }) {
+function Indstillinger({ saved, update }: { saved: SpSaved; update(next: SpSaved): void }) {
   const fil = useRef<HTMLInputElement>(null);
   const [besked, setBesked] = useState('');
   const [indkommende, setIndkommende] = useState<SpSaved | null>(null);
@@ -368,9 +398,7 @@ function Indstillinger({ saved, update, onBack }: { saved: SpSaved; update(next:
   return (
     <>
       <header className="screen-head">
-        <button type="button" className="round" aria-label={T.tilbageTilSporet} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til={SPOR} />
         <h1>{T.indstillinger}</h1>
       </header>
       <section className="card" aria-labelledby="sp-data">

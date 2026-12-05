@@ -6,13 +6,13 @@ import { eveningText, oncePerDeals } from '../model/frequency';
 import type { Technique } from '../training/palace';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface KlubaftenProps {
   bank: readonly BankItem[];
   techniques: readonly Technique[];
   /** Åbner kombinationen i Analyse. */
   onOpen(id: string): void;
-  onBack(): void;
 }
 
 const holdingOf = (b: BankItem) => `${cardsText(b.south)} / ${cardsText(b.north)}`;
@@ -21,7 +21,7 @@ const holdingOf = (b: BankItem) => `${cardsText(b.south)} / ${cardsText(b.north)
  * Klubaftenen som i fordelingstræneren: de 100 hyppigste kombinationer som 10 × 10 felter i rangorden. Et felt viser
  * kombinationen og hyppigheden, tekniknapperne fremhæver deres felter, og listen nedenunder har hyppigheden for alle.
  */
-export function Klubaften({ bank, techniques, onOpen, onBack }: KlubaftenProps) {
+export function Klubaften({ bank, techniques, onOpen }: KlubaftenProps) {
   const club = useMemo(() => clubEvening(bank), [bank]);
   const [technique, setTechnique] = useState<string | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
@@ -37,9 +37,7 @@ export function Klubaften({ bank, techniques, onOpen, onBack }: KlubaftenProps) 
   return (
     <div className="fb-narrow fb-club">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={TEXT.backToTraining} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.club}</h2>
         <Info topic={TEXT.club}>{TEXT.help.club}</Info>
       </header>

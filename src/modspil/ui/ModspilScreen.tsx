@@ -6,6 +6,8 @@ import { streakOn } from '../../engine/streak';
 import { getLang } from '../../i18n';
 import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
+import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { TopBar } from '../../ui/TopBar';
 import { bedoemUdspil, hentDatasaet, lavFindUdspil, type Datasaet, type FindUdspilOpgave, type UdspilSvar } from '../model/findUdspil';
 import { profilNavn } from '../model/metoder';
@@ -36,6 +38,9 @@ function browserStorage(): Storage {
 
 type View = 'home' | 'session' | 'settings';
 
+/** Sporets adresse (#modspil); underskærmene er #modspil/session og #modspil/indstillinger. */
+const SPOR = 'modspil';
+
 /** En ny session med den første opgave; intet gemmes, før brugeren svarer. */
 function nySession(saved: MsSaved): MsSession {
   const now = Date.now();
@@ -45,15 +50,21 @@ function nySession(saved: MsSaved): MsSession {
 /**
  * Modspil (SPEC-modspil.md, trin 2): sporets forside med dagens plan, sessionen med opgaverne fra trin 1 og status, og
  * Indstillinger med profil, metoder og data. `start`: skærmen begynder i dagens session (forsidens "Start dagens
- * session i …", SPEC-forside-spor.md).
+ * session i …", SPEC-forside-spor.md). Adressen bestemmer skærmen (SPEC-navigation-og-layout.md, del 1): sporets
+ * forside afslutter en session, og browserens Tilbage i sessionen gør det samme som ✕.
  */
 export default function ModspilScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
   const storage = useMemo(browserStorage, []);
   // Intet skrives, før brugeren gør noget.
   const [saved, setSaved] = useState<MsSaved>(() => loadMsSaved(storage));
   const [failed, setFailed] = useState(false);
-  const [view, setView] = useState<View>(start ? 'session' : 'home');
+  // Med start står sessionen på sin adresse; App har lagt den, og ellers lægges den her.
+  useState(() => {
+    if (start && underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
+  });
+  const under = underAf(useAdresse(), SPOR);
   const [session, setSession] = useState<MsSession | null>(() => (start ? nySession(saved) : null));
+  const view: View = under === 'indstillinger' ? 'settings' : under === 'session' && session ? 'session' : 'home';
   const [resultat, setResultat] = useState<{ svar: Svar; xp: number } | null>(null);
   // Øvelse 8 (SPEC-modspil-v2.md, trin 3): datasættet hentes dovent første gang, øvelsen trækkes, og opgaven laves én
   // gang pr. opgave i sessionen med profilen fra det øjeblik (som v1's opgaver).
@@ -89,24 +100,35 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
     },
     [storage],
   );
-  const vis = (v: View) => {
-    setView(v);
+  // Sporets forside afslutter sessionen (✕, browserens Tilbage eller tekstlinket fra Indstillinger). Det sker, mens
+  // skærmen tegnes, så et nyt tryk på Start ikke kan nå at blive nulstillet bagefter.
+  const [forrigeUnder, setForrigeUnder] = useState(under);
+  if (under !== forrigeUnder) {
+    setForrigeUnder(under);
+    if (under === '') {
+      setSession(null);
+      setResultat(null);
+      setUdspilResultat(null);
+    }
+  }
+  // En sessionsadresse uden en session (fx browserens Frem efter ✕) viser sporets forside.
+  useEffect(() => {
+    if (under === 'session' && !session) erstat(SPOR);
+  }, [under, session]);
+
+  const indstillinger = () => {
+    aabn(`${SPOR}/indstillinger`);
     window.scrollTo(0, 0);
   };
-  const hjem = () => {
-    setSession(null);
-    setResultat(null);
-    setUdspilResultat(null);
-    vis('home');
-  };
+  /** ✕ og "Tilbage til Modspil": tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
+  const hjem = () => forladSession(SPOR);
   const startSession = () => {
     setSession(nySession(saved));
     setResultat(null);
     setUdspilResultat(null);
-    vis('session');
+    aabn(`${SPOR}/session`);
+    window.scrollTo(0, 0);
   };
-  /** Indstillinger fører tilbage til sessionen, hvis en er i gang. */
-  const fraIndstillinger = () => vis(session && !session.done ? 'session' : 'home');
 
   function svar(s: Svar) {
     if (!session) return;
@@ -141,9 +163,7 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
     indhold = (
       <>
         <header className="screen-head">
-          <button type="button" className="round" aria-label={T.tilbageTilSporet} onClick={fraIndstillinger}>
-            ←
-          </button>
+          <Tilbagelink til={SPOR} />
           <h1>{T.indstillinger}</h1>
           <Info topic={T.indstillinger}>{T.hjaelp.indstillinger}</Info>
         </header>
@@ -175,7 +195,7 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
             iTraek={resultat ? session.iTraek : undefined}
             onSvar={svar}
             onNaeste={naeste}
-            onIndstillinger={() => vis('settings')}
+            onIndstillinger={indstillinger}
           />
         )}
         {udspilRef &&
@@ -190,7 +210,7 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
               iTraek={udspilResultat ? session.iTraek : undefined}
               onSvar={svarUdspil}
               onNaeste={naeste}
-              onIndstillinger={() => vis('settings')}
+              onIndstillinger={indstillinger}
             />
           ) : udspilFejl ? (
             <section className="card">
@@ -207,7 +227,7 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
       </>
     );
   } else {
-    indhold = <Forside saved={saved} update={update} onBack={onBack} onStart={startSession} onSettings={() => vis('settings')} />;
+    indhold = <Forside saved={saved} update={update} onBack={onBack} onStart={startSession} onSettings={indstillinger} />;
   }
 
   return (
@@ -243,9 +263,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
   return (
     <>
       <header className="screen-head">
-        <button type="button" className="round" aria-label={T.tilbage} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="" onClick={onBack} />
         <h1>{T.titel}</h1>
         <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
         <span className="ms-niveau">{T.niveau(saved.level)}</span>

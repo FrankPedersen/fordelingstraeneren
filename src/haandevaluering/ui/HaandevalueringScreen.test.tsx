@@ -7,6 +7,8 @@ import { defaultHeSaved, HE_STORAGE_KEY, type HeSaved } from '../storage';
 import HaandevalueringScreen from './HaandevalueringScreen';
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
 
 beforeEach(() => {
@@ -29,7 +31,7 @@ describe('Håndevaluering', () => {
     click('Håndevaluering');
     expect(await screen.findByRole('heading', { name: 'Håndevaluering', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     expect(button('Start dagens session')).toBeTruthy();
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     expect(button('Håndevaluering')).toBeTruthy();
     expect(localStorage.getItem(HE_STORAGE_KEY)).toBeNull();
   }, 30_000);
@@ -44,7 +46,7 @@ describe('Håndevaluering', () => {
     expect(screen.getByText('Stik ≈ P/3')).toBeTruthy();
     click('Indstillinger');
     expect(screen.getByRole('heading', { name: 'Dine data' })).toBeTruthy();
-    click('Tilbage til Håndevaluering');
+    tilbage('Håndevaluering');
     expect(button('Start dagens session')).toBeTruthy();
     expect(localStorage.getItem(HE_STORAGE_KEY)).toBe(withP);
   });

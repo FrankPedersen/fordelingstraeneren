@@ -55,6 +55,8 @@ function rightAnswer(task: HandTask): HandAnswer {
 const TASKS: HandTask[] = GENERATED.flatMap((exercise) => Array.from({ length: 6 }, (_, i) => makeTask(exercise, i + 1)));
 
 beforeEach(() => {
+  // Underskærmene har adresser (SPEC-navigation-og-layout.md, del 1), så hver test starter på sporets forside.
+  window.history.replaceState(null, '', '/');
   window.scrollTo = vi.fn();
   localStorage.clear();
 });

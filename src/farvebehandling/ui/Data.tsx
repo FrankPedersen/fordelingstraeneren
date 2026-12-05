@@ -3,6 +3,7 @@ import { dayOf } from '../../engine/dates';
 import { fbExportFileName, fbSummary, parseFbImport, persistence, requestPersistence, type FbSaved, type Persistence } from '../storage';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 /** "Nye kombinationer om dagen" kan sættes fra 1 til 10 (SPEC-farvebehandling.md, Data og lagring). */
 const NEW_PER_DAY_MIN = 1;
@@ -11,7 +12,6 @@ const NEW_PER_DAY_MAX = 10;
 interface DataProps {
   saved: FbSaved;
   update(next: FbSaved): void;
-  onBack(): void;
 }
 
 /** Gemmer en kopi af dataene som fil og giver dagen tilbage, så den kan gemmes som `lastExport`. */
@@ -30,7 +30,7 @@ export function downloadFbExport(saved: FbSaved, now = Date.now()): string {
 }
 
 /** Farvebehandlingens egen eksport og import. Fordelingssporets data og eksport røres ikke. */
-export function Data({ saved, update, onBack }: DataProps) {
+export function Data({ saved, update }: DataProps) {
   const [incoming, setIncoming] = useState<FbSaved | null>(null);
   const [message, setMessage] = useState('');
   const [stored, setStored] = useState<Persistence | null>(null);
@@ -78,9 +78,7 @@ export function Data({ saved, update, onBack }: DataProps) {
   return (
     <div className="fb-narrow settings-grid">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={TEXT.backToTraining} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.data}</h2>
         <Info topic={TEXT.data}>{TEXT.help.data}</Info>
       </header>

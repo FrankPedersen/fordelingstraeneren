@@ -13,6 +13,8 @@ import { GROUPS, TRACK_CARDS, TRACK_ITEMS, type TrackCard } from './tracks';
 // med Franks godkendelse 18. nov. 2026.
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const before = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 const groupTitles = () => [...document.querySelectorAll('section.home-group > .with-info > h2')].map((h) => h.textContent);
 
@@ -44,23 +46,23 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     ] as const) {
       click(button);
       expect(screen.getByRole('heading', { name: heading, level: 1 }), button).toBeTruthy();
-      click('Tilbage');
+      tilbage('Fordeling');
       // Tilbage fører til Fordeling-skærmen, hvor menupunktet står.
       expect(screen.getByRole('heading', { name: 'Fordeling', level: 1 }), button).toBeTruthy();
     }
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     for (const [button, heading] of [
       ['Indstillinger', 'Indstillinger'],
       ['Læs vejledningen', 'Vejledning'],
     ] as const) {
       click(button);
       expect(screen.getByRole('heading', { name: heading, level: 1 }), button).toBeTruthy();
-      click('Tilbage');
+      tilbage('Trænere');
     }
     for (const track of ['Pointregnskab', 'Farvebehandling', 'Håndevaluering']) {
       click(track);
       expect(await screen.findByRole('heading', { name: track, level: 1 }, { timeout: 10_000 })).toBeTruthy();
-      click('Tilbage til forsiden');
+      tilbage('Trænere');
     }
     expect(snapshot()).toBe(stored);
     click('Fordeling');

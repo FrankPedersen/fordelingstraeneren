@@ -13,11 +13,11 @@ import { READ_MS } from '../../modes/read/task';
 import { secondsText } from '../../ui/text';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface SettingsScreenProps {
   saved: Saved;
   onSave(saved: Saved): void;
-  onBack(): void;
 }
 
 /** Importens fejlbeskeder fra lagringen på det aktuelle sprog. */
@@ -32,7 +32,7 @@ const FAST_STEP_MS = 500;
 const FAST_MIN_MS = 1000;
 const FAST_MAX_MS = 30_000;
 
-export function SettingsScreen({ saved, onSave, onBack }: SettingsScreenProps) {
+export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
   const [incoming, setIncoming] = useState<Saved | null>(null);
   const [message, setMessage] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
@@ -78,9 +78,7 @@ export function SettingsScreen({ saved, onSave, onBack }: SettingsScreenProps) {
   return (
     <main className="screen wide-screen settings-grid">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={tx('Tilbage', 'Back')} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="" />
         <h1>{tx('Indstillinger', 'Settings')}</h1>
       </header>
 

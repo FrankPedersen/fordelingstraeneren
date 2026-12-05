@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../app/App';
 import { trackStatuses } from '../../app/status';
@@ -116,8 +116,9 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     expect(window.location.hash).toBe('#spilplan');
     expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Indstillinger' })).toBeTruthy();
-    fireEvent.click(screen.getAllByRole('button', { name: /^Tilbage/ })[0]);
+    fireEvent.click(screen.getByRole('link', { name: 'Tilbage til Trænere' }));
     expect(kortIGruppen()).toContain('Spilplan');
+    await waitFor(() => expect(window.location.hash).toBe(''));
     expect(localStorage.getItem(SP_STORAGE_KEY)).toBeNull();
     expect(nøgler()).toBe(foer);
   }, 30_000);
@@ -136,6 +137,8 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     const afsnit = [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent?.trim() === 'Spilplan')!;
     expect((afsnit.textContent ?? '').length).toBeGreaterThan(200);
     cleanup();
+    // Vejledningen har sin egen adresse (SPEC-navigation-og-layout.md, del 1), så appen tegnes igen på forsiden.
+    window.history.replaceState(null, '', '/');
     render(<App />);
     klik('Skift sprog til engelsk');
     klik('Read the guide');

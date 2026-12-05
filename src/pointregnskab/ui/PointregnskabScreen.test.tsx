@@ -7,6 +7,8 @@ import { PR_STORAGE_KEY, type PrSaved } from '../storage';
 import PointregnskabScreen from './PointregnskabScreen';
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
 
 beforeEach(() => {
@@ -28,7 +30,7 @@ describe('Pointregnskab i appen', () => {
     click('Pointregnskab');
     expect(await screen.findByRole('heading', { name: 'Pointregnskab', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     expect(button('Start dagens session')).toBeTruthy();
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     expect(button('Start med Fordeling')).toBeTruthy();
     expect(button('Pointregnskab')).toBeTruthy();
     // Et kig skriver intet.

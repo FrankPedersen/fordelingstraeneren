@@ -10,14 +10,14 @@ import { patternPercent } from '../../ui/text';
 import { albumByGrade, legendaryQuiz, unlockLegendary, type QuizQuestion } from '../album';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface AlbumScreenProps {
   saved: Saved;
   onSave(saved: Saved): void;
-  onBack(): void;
 }
 
-export function AlbumScreen({ saved, onSave, onBack }: AlbumScreenProps) {
+export function AlbumScreen({ saved, onSave }: AlbumScreenProps) {
   const [open, setOpen] = useState<string | null>(null);
   const grades = albumByGrade(saved);
   const collected = grades.reduce((sum, g) => sum + g.slots.filter((s) => s.entry).length, 0);
@@ -25,9 +25,7 @@ export function AlbumScreen({ saved, onSave, onBack }: AlbumScreenProps) {
   return (
     <main className="screen wide-screen card-grid">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={tx('Tilbage', 'Back')} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="fordeling" />
         <h1>Album</h1>
         <Info topic="Album">
           {tx(

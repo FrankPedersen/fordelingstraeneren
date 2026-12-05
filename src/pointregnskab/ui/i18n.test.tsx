@@ -61,6 +61,8 @@ const TASKS: [Exercise, Level][] = [
 ];
 
 beforeEach(() => {
+  // Underskærmene har adresser (SPEC-navigation-og-layout.md, del 1), så hver test starter på sporets forside.
+  window.history.replaceState(null, '', '/');
   vi.useFakeTimers();
   window.scrollTo = vi.fn();
   localStorage.clear();

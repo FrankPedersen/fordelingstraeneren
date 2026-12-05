@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { execFileSync } from 'node:child_process';
 import { transformWithOxc } from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -70,6 +70,8 @@ async function tracksFoer() {
 }
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 /** Kortets tekst under titlen (aria-describedby): beskrivelsen, streak, niveau og mærket. */
 const beskrivelse = (navn: string) => {
   const knap = screen.getByRole('button', { name: navn });
@@ -156,8 +158,9 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     expect(window.location.hash).toBe('#modspil');
     expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Indstillinger' })).toBeTruthy();
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     expect(gruppeTitler()).toContain('Modspil');
+    await waitFor(() => expect(window.location.hash).toBe(''));
     expect(localStorage.getItem('modspil:v1')).toBeNull();
     expect(JSON.stringify(Object.keys(localStorage).sort())).toBe(foer);
   }, 30_000);
@@ -176,6 +179,8 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     const afsnit = [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent?.trim() === 'Modspil')!;
     expect((afsnit.textContent ?? '').length).toBeGreaterThan(200);
     cleanup();
+    // Vejledningen har sin egen adresse (SPEC-navigation-og-layout.md, del 1), så appen tegnes igen på forsiden.
+    window.history.replaceState(null, '', '/');
     // App sætter sproget fra lagringen, når den tegnes, så det engelske skiftes med knappen på forsiden.
     render(<App />);
     click('Skift sprog til engelsk');
@@ -193,6 +198,8 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     expect(linjer).toHaveLength(4);
     expect(linjer.filter((li) => /Modspil/.test(li.textContent ?? ''))).toHaveLength(1);
     cleanup();
+    // Vejledningen har sin egen adresse (SPEC-navigation-og-layout.md, del 1), så appen tegnes igen på forsiden.
+    window.history.replaceState(null, '', '/');
     // App sætter sproget fra lagringen, når den tegnes, så det engelske skiftes med knappen på forsiden.
     render(<App />);
     click('Skift sprog til engelsk');
@@ -250,6 +257,7 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     expect(forsiden().textContent).toMatch(/I dag øverst viser, hvor mange af de seks spor du har trænet i dag/);
     expect(document.body.textContent).not.toMatch(/fem spor/);
     cleanup();
+    window.history.replaceState(null, '', '/');
     render(<App />);
     click('Skift sprog til engelsk');
     click('Read the guide');

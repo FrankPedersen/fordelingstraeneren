@@ -18,6 +18,8 @@ import HaandevalueringScreen, { MODEL_HASH } from './HaandevalueringScreen';
 
 const TUNG = { timeout: 30_000 };
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
 const withModel = (saved: HeSaved, model: 'normal' | 'p'): HeSaved => ({ ...saved, settings: { ...saved.settings, model } });
 
@@ -56,20 +58,23 @@ describe('Skærmen "Hvilken model?"', () => {
     window.history.replaceState(null, '', `/${MODEL_HASH}`);
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Hvilken model?' }, { timeout: 10_000 })).toBeTruthy();
-    click('Tilbage til Håndevaluering');
+    tilbage('Håndevaluering');
     expect(window.location.hash).toBe('#haandevaluering');
     expect(button('Start dagens session')).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Hvilken model?' })).toBeNull();
   }, 30_000);
 
-  it('åbnet fra Indstillinger fører ← tilbage til Indstillinger, og adressen følger med', () => {
+  it('åbnet fra Indstillinger fører "← Håndevaluering" til sporets forside (forælderen i adressetabellen), og adressen følger med', () => {
+    // Før SPEC-navigation-og-layout.md, del 1, førte ← tilbage til Indstillinger; nu fører tekstlinket altid til forælderen.
     render(<HaandevalueringScreen onBack={() => {}} />);
     click('Indstillinger');
+    expect(window.location.hash).toBe('#haandevaluering/indstillinger');
     click('Hvilken model?');
     expect(window.location.hash).toBe(MODEL_HASH);
-    click('Tilbage til Indstillinger');
+    tilbage('Håndevaluering');
     expect(window.location.hash).toBe('#haandevaluering');
-    expect(screen.getByRole('radio', { name: /P-modellen/ })).toBeTruthy();
+    expect(button('Start dagens session')).toBeTruthy();
+    expect(screen.queryByRole('radio', { name: /P-modellen/ })).toBeNull();
   });
 
   it('en ny adresse uden skærmen lukker den (fx browserens tilbage-knap)', () => {

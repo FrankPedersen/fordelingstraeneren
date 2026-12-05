@@ -1,6 +1,7 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { tx } from '../../i18n';
 import { BoardColumn } from '../../ui/BoardColumn';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface Section {
   title: string;
@@ -343,7 +344,7 @@ function sections(): Section[] {
 }
 
 /** Den samlede vejledning: hvert afsnit kan foldes ud. */
-export function GuideScreen({ onBack }: { onBack(): void }) {
+export function GuideScreen({ onBack }: { onBack?(): void }) {
   const list = sections();
   // Fra 1000 px (SPEC-bred-layout.md): indholdsfortegnelsen åbner afsnittet og ruller til det uden at ændre adressen.
   const show = (event: MouseEvent, i: number) => {
@@ -356,9 +357,7 @@ export function GuideScreen({ onBack }: { onBack(): void }) {
   return (
     <main className="screen guide wide-screen">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={tx('Tilbage', 'Back')} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="" onClick={onBack} />
         <h1>{tx('Vejledning', 'Guide')}</h1>
       </header>
       <div className="guide-cols">

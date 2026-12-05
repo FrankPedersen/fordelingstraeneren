@@ -7,6 +7,7 @@ import { Skyline } from '../../ui/Skyline';
 import { gradeProgress } from '../progression';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 const roomSpan = (r: number) =>
   [
@@ -19,10 +20,9 @@ const roomSpan = (r: number) =>
 interface PalaceScreenProps {
   saved: Saved;
   onSave(saved: Saved): void;
-  onBack(): void;
 }
 
-export function PalaceScreen({ saved, onSave, onBack }: PalaceScreenProps) {
+export function PalaceScreen({ saved, onSave }: PalaceScreenProps) {
   const palace = palaceOf(saved);
   const level = gradeProgress(saved).level;
   const [editing, setEditing] = useState<number | null>(null);
@@ -47,9 +47,7 @@ export function PalaceScreen({ saved, onSave, onBack }: PalaceScreenProps) {
   return (
     <main className="screen">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={tx('Tilbage', 'Back')} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="fordeling" />
         <h1>{tx('Huskepalads', 'Memory palace')}</h1>
         <Info topic={tx('Huskepalads', 'Memory palace')}>
           {tx(

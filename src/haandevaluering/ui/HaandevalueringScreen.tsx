@@ -4,6 +4,8 @@ import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
 import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
+import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { TopBar } from '../../ui/TopBar';
 import { heExportDue, HE_STORAGE_KEY, loadHeSaved, modelOf, saveHeSaved, type HeSaved } from '../storage';
 import { warmupQueue } from '../training/deck';
@@ -28,34 +30,45 @@ function browserStorage(): Storage {
   }
 }
 
-/** Adressen på skærmen "Hvilken model?" (SPEC-modelvalg.md) og sporets egen adresse. */
+/** Sporets adresse (#haandevaluering); underskærmene er session, indstillinger og hvilken-model. */
+const SPOR = 'haandevaluering';
+/** Adressen på skærmen "Hvilken model?" (SPEC-modelvalg.md). */
 export const MODEL_HASH = '#haandevaluering/hvilken-model';
-const TRACK_HASH = '#haandevaluering';
 
-/** Håndevaluering: forsiden med dagens plan, sessionen og indstillingerne med data. */
-/** `start`: skærmen begynder i dagens session (forsidens "Start dagens session i …", SPEC-forside-spor.md). */
+/**
+ * Håndevaluering: forsiden med dagens plan, sessionen og indstillingerne med data. `start`: skærmen begynder i dagens
+ * session (forsidens "Start dagens session i …", SPEC-forside-spor.md). Adressen bestemmer skærmen
+ * (SPEC-navigation-og-layout.md, del 1): sporets forside afslutter en session, og browserens Tilbage i sessionen gør det
+ * samme som ✕.
+ */
 export default function HaandevalueringScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
   const storage = useMemo(browserStorage, []);
   // Intet skrives, før brugeren gør noget.
   const [saved, setSaved] = useState<HeSaved>(() => loadHeSaved(storage));
   const [failed, setFailed] = useState(false);
-  const [view, setView] = useState<'home' | 'session' | 'settings'>(start ? 'session' : 'home');
-  // Skærmen "Hvilken model?" ligger oven på den skærm, den er åbnet fra; åbnet fra facit skjules sessionen og
-  // fortsætter, når skærmen lukkes. Adressen følger med (uden en ny post i historikken, som Indstillinger), så den kan
-  // gemmes som bogmærke, og #haandevaluering/hvilken-model åbner skærmen direkte.
-  const [modelOpen, setModelOpen] = useState(() => window.location.hash === MODEL_HASH);
+  // Med start står sessionen på sin adresse; App har lagt den, og ellers lægges den her.
+  useState(() => {
+    if (start && underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
+  });
+  const under = underAf(useAdresse(), SPOR);
+  // Sessionen er i gang (dens tilstand ligger i Session, der står, så længe adressen er sessionens eller modellens).
+  const [iSession, setISession] = useState(start);
+  // Skærmen "Hvilken model?" har sin egen adresse, så den kan gemmes som bogmærke. Åbnet fra facit skjules sessionen og
+  // fortsætter, når skærmen lukkes; ellers er skærmen en underskærm i sporet.
+  const modelOpen = under === 'hvilken-model';
+  const view = (under === 'session' || modelOpen) && iSession ? 'session' : under === 'indstillinger' ? 'settings' : 'home';
+  // Sporets forside afslutter sessionen, mens skærmen tegnes (så et nyt tryk på Start ikke kan nå at blive nulstillet
+  // bagefter), og en sessionsadresse uden en session viser forsiden.
+  const [forrigeUnder, setForrigeUnder] = useState(under);
+  if (under !== forrigeUnder) {
+    setForrigeUnder(under);
+    if (under === '') setISession(false);
+  }
   useEffect(() => {
-    const follow = () => setModelOpen(window.location.hash === MODEL_HASH);
-    window.addEventListener('popstate', follow);
-    window.addEventListener('hashchange', follow);
-    return () => {
-      window.removeEventListener('popstate', follow);
-      window.removeEventListener('hashchange', follow);
-    };
-  }, []);
-  const showModel = (open: boolean) => {
-    window.history.replaceState(window.history.state, '', open ? MODEL_HASH : TRACK_HASH);
-    setModelOpen(open);
+    if (under === 'session' && !iSession) erstat(SPOR);
+  }, [under, iSession]);
+  const showModel = () => {
+    aabn(`${SPOR}/hvilken-model`);
     window.scrollTo(0, 0);
   };
   const update = useCallback(
@@ -65,16 +78,21 @@ export default function HaandevalueringScreen({ onBack, start = false }: { onBac
     },
     [storage],
   );
+  /** ✕ og sessionens slutning: tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
   const home = () => {
-    setView('home');
+    forladSession(SPOR);
     window.scrollTo(0, 0);
+  };
+  const startSession = () => {
+    setISession(true);
+    aabn(`${SPOR}/session`);
   };
 
   let content;
-  if (view === 'session') content = <Session saved={saved} update={update} onExit={home} hidden={modelOpen} onModel={() => showModel(true)} />;
+  if (view === 'session') content = <Session saved={saved} update={update} onExit={home} hidden={modelOpen} onModel={showModel} />;
   else if (modelOpen) content = null;
-  else if (view === 'settings') content = <Indstillinger saved={saved} update={update} onBack={home} onModel={() => showModel(true)} />;
-  else content = <Forside saved={saved} update={update} onStart={() => setView('session')} onSettings={() => setView('settings')} />;
+  else if (view === 'settings') content = <Indstillinger saved={saved} update={update} onModel={showModel} />;
+  else content = <Forside saved={saved} update={update} onStart={startSession} onSettings={() => aabn(`${SPOR}/indstillinger`)} />;
 
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
@@ -82,20 +100,21 @@ export default function HaandevalueringScreen({ onBack, start = false }: { onBac
     <>
       {frame && <TopBar />}
       <main className={`screen he-screen${modelOpen || view === 'settings' ? ' wide-screen settings-grid' : view === 'session' ? ' wide-screen' : ''}`}>
-        <header className="screen-head">
-          <button type="button" className="round" aria-label={TEXT.back} onClick={onBack}>
-            ←
-          </button>
-          <h1>{TEXT.title}</h1>
-          <Info topic={TEXT.title}>{modelOf(saved) === 'normal' ? TEXT.normal.help.screen : TEXT.help.screen}</Info>
-          <span className="he-level">{TEXT.level(saved.level)}</span>
-        </header>
+        {/* Sporets hoved står på forsiden og i sessionen; Indstillinger og "Hvilken model?" har deres eget med tekstlinket. */}
+        {(view === 'session' || (view === 'home' && !modelOpen)) && (
+          <header className="screen-head">
+            <Tilbagelink til="" onClick={onBack} />
+            <h1>{TEXT.title}</h1>
+            <Info topic={TEXT.title}>{modelOf(saved) === 'normal' ? TEXT.normal.help.screen : TEXT.help.screen}</Info>
+            <span className="he-level">{TEXT.level(saved.level)}</span>
+          </header>
+        )}
         {failed && (
           <p role="alert" className="he-note">
             {TEXT.saveFailed}
           </p>
         )}
-        {modelOpen && <HvilkenModel saved={saved} update={update} from={view} onBack={() => showModel(false)} />}
+        {modelOpen && <HvilkenModel saved={saved} update={update} from={view} onBack={() => gaaTil(`${SPOR}/session`)} />}
         {content}
         {frame && <Footer />}
       </main>

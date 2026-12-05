@@ -119,11 +119,13 @@ export async function vises(s: Skaerm) {
 
 /**
  * Venter, til forælderen står, og barnet er væk. Barnet kendes på sit tekstlink, fordi forælderen kan have en overskrift
- * med samme navn (fx kortet Vejledning på forsiden); barnets og forælderens tekstlink har altid hver sit navn.
+ * med samme navn (fx kortet Vejledning på forsiden). Har de to tekstlink samme navn ("Hvilken model?" og Indstillinger
+ * har begge "← Håndevaluering"), kendes barnet på sin overskrift.
  */
 export async function tilbagePaa(foraelder: Skaerm, barn: Skaerm) {
   await vises(foraelder);
-  await waitFor(() => expect(screen.queryByRole('link', { name: `Tilbage til ${barn.navn}` })).toBeNull());
+  if (barn.navn !== foraelder.navn) await waitFor(() => expect(screen.queryByRole('link', { name: `Tilbage til ${barn.navn}` })).toBeNull());
+  else await waitFor(() => expect(screen.queryByRole('heading', { name: barn.overskrift })).toBeNull());
 }
 
 /** Åbner skærmen fra forsiden gennem appen: forælderen først og så knappen (eller vejen, hvor den er en anden). */

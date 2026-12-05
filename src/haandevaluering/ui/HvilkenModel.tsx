@@ -3,6 +3,7 @@ import { SUIT_SYMBOLS } from '../../domain/cards';
 import { formatDecimal, formatInt } from '../../engine/format';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { parseHand } from '../model/hand';
 import { modelComparison, NORMAL_LIMITS, NORMAL_MODEL, normalContract, normalPoints, type Model, type Share } from '../model/normalmodel';
 import { contractFor, controlsOf, LIMITS, pOf } from '../model/pmodel';
@@ -60,8 +61,13 @@ const CELL_BREAK = / (?=\(|ved |at )/;
 interface HvilkenModelProps {
   saved: HeSaved;
   update(next: HeSaved): void;
-  /** Hvorfra skærmen er åbnet; tilbage-knappen fører dertil. */
+  /**
+   * Hvorfra skærmen er åbnet. Fra sessionens facit står skærmen i sessionen uden topbjælke, og knappen fører tilbage til
+   * sessionen; ellers er skærmen en underskærm i sporet med tekstlinket "← Håndevaluering" (SPEC-navigation-og-layout.md,
+   * del 1).
+   */
   from: ModelFrom;
+  /** Tilbage til sessionen (kun fra sessionen). */
   onBack(): void;
 }
 
@@ -79,13 +85,21 @@ export function HvilkenModel({ saved, update, from, onBack }: HvilkenModelProps)
   const choose = (next: Model) => update({ ...saved, settings: { ...saved.settings, model: next } });
   return (
     <>
-      <header className="screen-head">
-        <button type="button" className="round" aria-label={TEXT.modelBack[from]} onClick={onBack}>
-          ←
-        </button>
-        <h2>{TEXT.whichModel}</h2>
-        <Info topic={TEXT.whichModel}>{TEXT.help.whichModel}</Info>
-      </header>
+      {from === 'session' ? (
+        <header className="screen-head">
+          <button type="button" className="round" aria-label={TEXT.modelBack.session} onClick={onBack}>
+            ←
+          </button>
+          <h2>{TEXT.whichModel}</h2>
+          <Info topic={TEXT.whichModel}>{TEXT.help.whichModel}</Info>
+        </header>
+      ) : (
+        <header className="screen-head">
+          <Tilbagelink til="haandevaluering" />
+          <h1>{TEXT.whichModel}</h1>
+          <Info topic={TEXT.whichModel}>{TEXT.help.whichModel}</Info>
+        </header>
+      )}
       <p className="he-note">{s.intro}</p>
       {MODEL_CHOICES.map((m) => (
         <section key={m} className="card" aria-labelledby={`he-model-${m}`}>

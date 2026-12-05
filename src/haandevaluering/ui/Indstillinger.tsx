@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { heExportFileName, modelOf, parseHeImport, type HeSaved } from '../storage';
 import { MODEL_CHOICES } from './HvilkenModel';
 import { TEXT } from './texts';
@@ -23,7 +24,6 @@ export function downloadHeExport(saved: HeSaved, now = Date.now()): string {
 interface IndstillingerProps {
   saved: HeSaved;
   update(next: HeSaved): void;
-  onBack(): void;
   /** Åbner skærmen "Hvilken model?". */
   onModel(): void;
 }
@@ -32,7 +32,7 @@ interface IndstillingerProps {
  * Indstillinger: modellen (SPEC-modelvalg.md), niveauet og Håndevalueringens egen eksport og import. Andre spors data
  * røres ikke. Et skift af model ændrer kun `settings.model`; niveau, XP, streak, sessioner og træfsikkerhed er fælles.
  */
-export function Indstillinger({ saved, update, onBack, onModel }: IndstillingerProps) {
+export function Indstillinger({ saved, update, onModel }: IndstillingerProps) {
   const model = modelOf(saved);
   const levelNames = model === 'normal' ? TEXT.normal.levelNames : TEXT.levelNames;
   const [incoming, setIncoming] = useState<HeSaved | null>(null);
@@ -59,10 +59,8 @@ export function Indstillinger({ saved, update, onBack, onModel }: IndstillingerP
   return (
     <>
       <header className="screen-head">
-        <button type="button" className="round" aria-label={TEXT.backToHome} onClick={onBack}>
-          ←
-        </button>
-        <h2>{TEXT.settings}</h2>
+        <Tilbagelink til="haandevaluering" />
+        <h1>{TEXT.settings}</h1>
         <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>
       </header>
       <section className="card" aria-labelledby="he-model">

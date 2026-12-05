@@ -8,7 +8,7 @@ import { MS_STORAGE_KEY } from '../../modspil/storage';
 import { PR_STORAGE_KEY } from '../../pointregnskab/storage';
 import { SP_STORAGE_KEY } from '../../spilplan/storage';
 import { ROOT } from '../../sprog/danskTekst';
-import { aabnFraForsiden, click, FORSIDE, klikTekstlink, nulstil, roligHistorik, ryd, SKAERME, skaermAf, snapshot, startApp, tilbagePaa, vises } from './hjaelp';
+import { aabnFraForsiden, FORSIDE, klikNaar, klikTekstlink, nulstil, roligHistorik, ryd, SKAERME, skaermAf, snapshot, startApp, tilbagePaa, vises } from './hjaelp';
 
 /*
  * Accepttest 7 for del 1 i ../SPEC-navigation-og-layout.md: `npm test` er grøn (testen selv), og lagringen er uændret,
@@ -70,7 +70,7 @@ describe('Accepttest 7: lagringen er uændret', () => {
     for (const s of SKAERME.filter((x) => x.knap && x.foraelder === '')) {
       await aabnFraForsiden(s);
       for (const barn of SKAERME.filter((x) => x.knap && x.foraelder === s.adresse)) {
-        click(barn.knap!);
+        await klikNaar(barn.knap!);
         await vises(barn);
         klikTekstlink(barn.navn);
         await tilbagePaa(s, barn);

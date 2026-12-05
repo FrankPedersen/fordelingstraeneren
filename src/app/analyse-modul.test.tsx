@@ -32,6 +32,8 @@ vi.mock('../farvebehandling/solver/client', async () => {
 });
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const snapshot = () => JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 const describedBy = (name: string) => document.getElementById(screen.getByRole('button', { name }).getAttribute('aria-describedby')!)!.textContent;
 const current = () => within(screen.getByRole('list', { name: 'Banken' })).getByRole('button', { current: true }).textContent;
@@ -83,7 +85,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     window.history.replaceState(null, '', '/#analyse');
     render(<App />);
     await moduleReady();
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     expect(screen.getByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
     expect(window.location.hash).toBe('');
   });
@@ -93,7 +95,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     click('Analyse');
     expect(window.location.hash).toBe('#analyse');
     await moduleReady();
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     expect(await screen.findByRole('heading', { name: 'Fordelingstræneren' }, WAIT)).toBeTruthy();
     // Browserens skridt tilbage sker bagefter; testen venter på det, så det ikke rammer den næste test.
     await waitFor(() => expect(window.location.hash).toBe(''));
@@ -142,7 +144,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     fireEvent.click(within(screen.getByRole('list', { name: 'Banken' })).getAllByRole('button')[2]);
     expect(current()).toMatch(/^3\. /);
     click('Vis alle sidninger');
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     await screen.findByRole('heading', { name: 'Fordelingstræneren' }, WAIT);
     await waitFor(() => expect(window.location.hash).toBe(''));
     expect(describedBy('Farvebehandling')).toBe(before);
@@ -161,7 +163,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     const allowed = [...Object.keys(defaultFbSaved()), 'training', 'lastExport'];
     expect(Object.keys(data).filter((key) => !allowed.includes(key))).toEqual([]);
     // Samme linje i fanen Analyse i Farvebehandling.
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     click('Farvebehandling');
     await screen.findByRole('button', { name: 'Start dagens session' }, WAIT);
     click('Analyse');

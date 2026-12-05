@@ -14,6 +14,8 @@ import App from './App';
 // Accepttesten i SPEC-forside-spor.md for forsiden, Fordeling-skærmen, adresserne, topbjælken og sidefoden.
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const snapshot = () => JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 const describedBy = (name: string) => document.getElementById(screen.getByRole('button', { name }).getAttribute('aria-describedby')!)!.textContent;
 const topbar = () => document.querySelector('header.topbar');
@@ -115,7 +117,7 @@ describe('Adresser pr. spor', () => {
     window.history.replaceState(null, '', '/#farvebehandling');
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Farvebehandling', level: 1 }, { timeout: 10_000 })).toBeTruthy();
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     expect(screen.getByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
     expect(window.location.hash).toBe('');
   }, 30_000);
@@ -147,7 +149,7 @@ describe('Topbjælken og sidefoden', () => {
     expect(footer()).toBeNull();
     click('Afbryd sessionen');
     click('Afbryd');
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     click('Pointregnskab');
     await screen.findByRole('heading', { name: 'Pointregnskab', level: 1 }, { timeout: 10_000 });
     expect(topbar() && footer()).toBeTruthy();

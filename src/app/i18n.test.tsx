@@ -26,6 +26,8 @@ function expectEnglish(where: string) {
 }
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string, en = false) => fireEvent.click(screen.getByRole('link', { name: `${en ? 'Back to' : 'Tilbage til'} ${navn}` }));
 
 /** Spil den selv: trykker på det første kort, der kan spilles, til spillet er slut. */
 function playOut() {
@@ -95,7 +97,7 @@ describe('Engelsk', () => {
       click(button);
       expect(screen.getByRole('heading', { name: title, level: 1 })).toBeTruthy();
       expectEnglish(title);
-      click('Back');
+      tilbage('Trainers', true);
     }
     // Fordelingssporets skærme åbnes fra Fordeling-skærmen (SPEC-forside-spor.md).
     click('Distribution');
@@ -110,7 +112,7 @@ describe('Engelsk', () => {
       click(button);
       expect(screen.getByRole('heading', { name: title, level: 1 })).toBeTruthy();
       expectEnglish(title);
-      click('Back');
+      tilbage('Distribution', true);
     }
     click("Start today's session");
     expectEnglish('sessionen');
@@ -131,7 +133,7 @@ describe('Engelsk', () => {
       click(button);
       expect(screen.getByRole('heading', { name: title })).toBeTruthy();
       expectEnglish(title);
-      click('Back to Training');
+      tilbage('Training', true);
     }
     click('Free practice');
     expectEnglish('Selvvalgt');
