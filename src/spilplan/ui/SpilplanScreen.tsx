@@ -133,7 +133,7 @@ export default function SpilplanScreen({ onBack, start = false }: { onBack(): vo
     if (under === 'session' && !session && !venter) erstat(SPOR);
   }, [under, session, venter]);
 
-  /** ✕ og "Tilbage til Spilplan": tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
+  /** ✕ og "Tilbage til Spilplan": sessionen ender på sporets forside, som med browserens Tilbage. */
   const hjem = () => forladSession(SPOR);
   const startSession = (valg: SpValg) => {
     setSession(null);

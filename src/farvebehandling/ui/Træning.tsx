@@ -78,7 +78,7 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
     if (next === 'session') setISession(true);
     aabn(`${SPOR}/${ADRESSE[next]}`);
   };
-  /** ✕ og sessionens slutning: tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
+  /** ✕ og sessionens slutning: sessionen ender på sporets forside, som med browserens Tilbage. */
   const home = () => forladSession(SPOR);
   useEffect(() => {
     onSession?.(view === 'session');

@@ -69,6 +69,9 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
   // (SPEC-navigation-og-layout.md, del 1). På en underskærm er fanen Træning.
   const adresse = useAdresse();
   const under = analysisOnly ? '' : underAf(adresse, 'farvebehandling');
+  // Trænings session og underskærme vælger fanen Træning, så "← Træning", ✕ og browserens Tilbage viser den, også når
+  // skærmen er åbnet fra en anden fane (fx et bogmærke eller browserens Frem).
+  if (under !== '' && valgtFane !== 'training') setValgtFane('training');
   const tab: Tab = under !== '' ? 'training' : valgtFane;
   /** Skifter fane; fra en af Trænings underskærme først tilbage til sporets forside uden en ny post. */
   const setTab = useCallback(

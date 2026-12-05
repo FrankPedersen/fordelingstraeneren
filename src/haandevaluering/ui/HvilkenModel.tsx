@@ -63,8 +63,8 @@ interface HvilkenModelProps {
   update(next: HeSaved): void;
   /**
    * Hvorfra skærmen er åbnet. Fra sessionens facit står skærmen i sessionen uden topbjælke, og knappen fører tilbage til
-   * sessionen; ellers er skærmen en underskærm i sporet med tekstlinket "← Håndevaluering" (SPEC-navigation-og-layout.md,
-   * del 1).
+   * sessionen; ellers er skærmen en underskærm med forælderen Indstillinger og tekstlinket "← Indstillinger"
+   * (SPEC-navigation-og-layout.md, del 1, adressetabellen).
    */
   from: ModelFrom;
   /** Tilbage til sessionen (kun fra sessionen). */
@@ -95,7 +95,7 @@ export function HvilkenModel({ saved, update, from, onBack }: HvilkenModelProps)
         </header>
       ) : (
         <header className="screen-head">
-          <Tilbagelink til="haandevaluering" />
+          <Tilbagelink til="haandevaluering/indstillinger" />
           <h1>{TEXT.whichModel}</h1>
           <Info topic={TEXT.whichModel}>{TEXT.help.whichModel}</Info>
         </header>

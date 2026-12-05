@@ -3,25 +3,54 @@ import { tx } from '../i18n';
 
 /*
  * Appens adresser og historik (SPEC-navigation-og-layout.md, del 1, Sidehovedet og Tilbage). Adressen er hashen uden #:
- * '' er appens forside (Trænere), 'modspil' er et spors forside og 'modspil/indstillinger' en underskærm. Forælderen er
- * adressen før "/" (eller forsiden). Hver post, appen selv lægger, har skærmens adresse og den forrige posts adresse i
- * history.state, så tekstlinket "← <forælder>" kan gå et skridt tilbage, når den forrige post er forælderen, og ellers
- * erstatte posten. Linket lægger aldrig en ny post.
+ * '' er appens forside (Trænere), 'modspil' er et spors forside og 'modspil/indstillinger' en underskærm. Forælderen står
+ * i adressetabellen og udledes ikke af adressen ("Hvilken model?" ligger under #haandevaluering/, men forælderen er
+ * Indstillinger). Hver post, appen selv lægger, har skærmens adresse og den forrige posts adresse i history.state, så
+ * tekstlinket "← <forælder>" kan gå et skridt tilbage, når den forrige post er forælderen, og ellers erstatte posten.
+ * Linket lægger aldrig en ny post.
  */
 
 /** Sporene, hvis forside er `#<spor>`. Analyse er et modul uden underskærme. */
 export const SPOR = ['fordeling', 'pointregnskab', 'farvebehandling', 'spilplan', 'modspil', 'haandevaluering'] as const;
 
-/** De gyldige adresser: forsidens underskærme, sporenes forsider og deres underskærme. */
-const UNDER: Record<string, readonly string[]> = {
-  '': ['indstillinger', 'vejledning', 'klubaften', 'analyse', ...SPOR],
-  fordeling: ['session', 'huskepalads', 'album', 'klubaften', 'kurver'],
-  pointregnskab: ['session', 'indstillinger'],
-  farvebehandling: ['session', 'palads', 'klubaften', 'statistik', 'data'],
-  spilplan: ['session', 'indstillinger'],
-  modspil: ['session', 'indstillinger'],
-  haandevaluering: ['session', 'indstillinger', 'hvilken-model'],
+/**
+ * Adressetabellen: hver gyldig adresse og dens forælder (tekstlinkets mål, '' er appens forside). En session har intet
+ * tekstlink; dens forælder er sporets forside, hvor den ender.
+ */
+const FORAELDER: Readonly<Record<string, string>> = {
+  indstillinger: '',
+  vejledning: '',
+  klubaften: '',
+  analyse: '',
+  fordeling: '',
+  'fordeling/session': 'fordeling',
+  'fordeling/huskepalads': 'fordeling',
+  'fordeling/album': 'fordeling',
+  'fordeling/klubaften': 'fordeling',
+  'fordeling/kurver': 'fordeling',
+  pointregnskab: '',
+  'pointregnskab/session': 'pointregnskab',
+  'pointregnskab/indstillinger': 'pointregnskab',
+  farvebehandling: '',
+  'farvebehandling/session': 'farvebehandling',
+  // Farvebehandlings fire skærme i Træning: forælderen er sporets forside med fanen Træning ("← Træning").
+  'farvebehandling/palads': 'farvebehandling',
+  'farvebehandling/klubaften': 'farvebehandling',
+  'farvebehandling/statistik': 'farvebehandling',
+  'farvebehandling/data': 'farvebehandling',
+  spilplan: '',
+  'spilplan/session': 'spilplan',
+  'spilplan/indstillinger': 'spilplan',
+  modspil: '',
+  'modspil/session': 'modspil',
+  'modspil/indstillinger': 'modspil',
+  haandevaluering: '',
+  'haandevaluering/session': 'haandevaluering',
+  'haandevaluering/indstillinger': 'haandevaluering',
+  'haandevaluering/hvilken-model': 'haandevaluering/indstillinger',
 };
+
+const kendt = (adresse: string) => Object.hasOwn(FORAELDER, adresse);
 
 /** Navnet på en skærm i tekstlinket "← <navn>". */
 const NAVNE: Record<string, { da: string; en: string }> = {
@@ -32,6 +61,7 @@ const NAVNE: Record<string, { da: string; en: string }> = {
   spilplan: { da: 'Spilplan', en: 'Game plan' },
   modspil: { da: 'Modspil', en: 'Defence' },
   haandevaluering: { da: 'Håndevaluering', en: 'Hand evaluation' },
+  'haandevaluering/indstillinger': { da: 'Indstillinger', en: 'Settings' },
 };
 
 /** Skærmens navn på det aktuelle sprog, til tekstlinket. */
@@ -52,16 +82,15 @@ export function adresseAf(hash: string): string {
     return '';
   }
   const [forste, anden] = tekst.split('/');
-  if (!UNDER[''].includes(forste)) return '';
-  if (anden !== undefined && UNDER[forste]?.includes(anden)) return `${forste}/${anden}`;
+  if (!kendt(forste) || FORAELDER[forste] !== '') return '';
+  if (anden !== undefined && kendt(`${forste}/${anden}`)) return `${forste}/${anden}`;
   return forste;
 }
 
 /** Forælderen i adressetabellen; forsiden har ingen. */
 export function foraelderAf(adresse: string): string | null {
   if (adresse === '') return null;
-  const i = adresse.indexOf('/');
-  return i < 0 ? '' : adresse.slice(0, i);
+  return kendt(adresse) ? FORAELDER[adresse] : '';
 }
 
 /** Underskærmen i sporet ('' er sporets forside, også når adressen ikke hører til sporet). */
@@ -163,16 +192,15 @@ export function gaaTil(maal: string): void {
 }
 
 /**
- * Sessionens Afslut: tilbage til skærmen, sessionen blev startet fra (den forrige post), som browserens Tilbage, så
- * Tilbage og Afslut gør det samme. Uden en kendt forrige post vises sporets forside i stedet for sessionen.
+ * Sessionens ✕ og Afslut: sessionen ender på sporets forside, uanset hvorfra den er startet (rådgiverens svar 6). Er den
+ * forrige post sporets forside, går appen et skridt tilbage, så ✕ og browserens Tilbage gør det samme; ellers erstatter
+ * sporets forside sessionens post.
  */
 export function forladSession(spor: string): void {
-  const s: unknown = window.history.state;
   const fra = aktuelAdresse();
   if (fra !== `${spor}/session`) return;
   if (iKoe(() => forladSession(spor), spor)) return;
-  if (egen(s) && s.adresse === fra && s.forrige !== null) gaaTil(s.forrige);
-  else erstat(spor);
+  gaaTil(spor);
 }
 
 // Lytterne står fast, så et skridt tilbage, der lander, mens ingen skærm er tegnet, stadig rydder op.

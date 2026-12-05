@@ -6,7 +6,7 @@ import { streakOn } from '../../engine/streak';
 import { getLang } from '../../i18n';
 import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
-import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
+import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { TopBar } from '../../ui/TopBar';
 import { bedoemUdspil, hentDatasaet, lavFindUdspil, type Datasaet, type FindUdspilOpgave, type UdspilSvar } from '../model/findUdspil';
@@ -65,6 +65,10 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
   const under = underAf(useAdresse(), SPOR);
   const [session, setSession] = useState<MsSession | null>(() => (start ? nySession(saved) : null));
   const view: View = under === 'indstillinger' ? 'settings' : under === 'session' && session ? 'session' : 'home';
+  // Indstillinger åbnet inde fra en session (opgavens mærke med profilen) står i sessionen: uden topbjælke og med den runde
+  // ← tilbage til sessionen, der fortsætter (SPEC-navigation-og-layout.md, del 1, rådgiverens svar 5). En session findes
+  // kun, mens adressen er sessionens eller dens underskærms, for sporets forside afslutter den.
+  const fraSession = view === 'settings' && session !== null;
   const [resultat, setResultat] = useState<{ svar: Svar; xp: number } | null>(null);
   // Øvelse 8 (SPEC-modspil-v2.md, trin 3): datasættet hentes dovent første gang, øvelsen trækkes, og opgaven laves én
   // gang pr. opgave i sessionen med profilen fra det øjeblik (som v1's opgaver).
@@ -120,7 +124,7 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
     aabn(`${SPOR}/indstillinger`);
     window.scrollTo(0, 0);
   };
-  /** ✕ og "Tilbage til Modspil": tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
+  /** ✕ og "Tilbage til Modspil": sessionen ender på sporets forside, som med browserens Tilbage. */
   const hjem = () => forladSession(SPOR);
   const startSession = () => {
     setSession(nySession(saved));
@@ -157,13 +161,19 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
     window.scrollTo(0, 0);
   }
 
-  const frame = view !== 'session';
+  const frame = view !== 'session' && !fraSession;
   let indhold;
   if (view === 'settings') {
     indhold = (
       <>
         <header className="screen-head">
-          <Tilbagelink til={SPOR} />
+          {fraSession ? (
+            <button type="button" className="round" aria-label={T.tilbageTilSessionen} onClick={() => gaaTil(`${SPOR}/session`)}>
+              ←
+            </button>
+          ) : (
+            <Tilbagelink til={SPOR} />
+          )}
           <h1>{T.indstillinger}</h1>
           <Info topic={T.indstillinger}>{T.hjaelp.indstillinger}</Info>
         </header>

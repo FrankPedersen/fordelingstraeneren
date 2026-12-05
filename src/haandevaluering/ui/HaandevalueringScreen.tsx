@@ -78,7 +78,7 @@ export default function HaandevalueringScreen({ onBack, start = false }: { onBac
     },
     [storage],
   );
-  /** ✕ og sessionens slutning: tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
+  /** ✕ og sessionens slutning: sessionen ender på sporets forside, som med browserens Tilbage. */
   const home = () => {
     forladSession(SPOR);
     window.scrollTo(0, 0);

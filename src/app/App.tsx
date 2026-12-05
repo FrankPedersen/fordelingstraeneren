@@ -93,10 +93,12 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
     const ensured = ensureItems(saved, dayOf(Date.now(), saved.settings.dayStartsAtHour));
     if (ensured !== saved) setSaved(ensured);
     setSession(true);
+    // Sessionen ender på Fordeling, også når den startes fra Trænere, så Fordeling lægges først som i de andre spor.
+    if (aktuelAdresse() !== 'fordeling') aabn('fordeling');
     aabn('fordeling/session');
   }
 
-  /** Sessionen slutter (Afbryd eller Luk): tilbage til skærmen, den blev startet fra, medmindre browseren er der. */
+  /** Sessionen slutter (Afbryd eller Luk) på Fordeling, medmindre browserens Tilbage allerede har vist den. */
   function endSession() {
     setSession(false);
     forladSession('fordeling');

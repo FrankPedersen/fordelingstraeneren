@@ -30,6 +30,7 @@ const DA = {
   titel: 'Modspil',
   tilbage: 'Tilbage til forsiden',
   tilbageTilSporet: 'Tilbage til Modspil',
+  tilbageTilSessionen: 'Tilbage til sessionen',
   gemFejl: 'Dine data kunne ikke gemmes i browseren. En kopi kan eksporteres under Indstillinger.',
 
   // Kort, farver og pladser
@@ -307,6 +308,7 @@ const EN: Tekster = {
   titel: 'Defence',
   tilbage: 'Back to the front page',
   tilbageTilSporet: 'Back to Defence',
+  tilbageTilSessionen: 'Back to the session',
   gemFejl: 'Your data could not be saved in the browser. A copy can be exported under Settings.',
 
   farve: (f: number) => FARVE_EN[f],

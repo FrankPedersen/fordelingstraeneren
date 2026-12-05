@@ -69,7 +69,7 @@ export default function PointregnskabScreen({ onBack, start = false }: { onBack(
     },
     [storage],
   );
-  /** ✕ og sessionens slutning: tilbage til skærmen, sessionen blev startet fra, som browserens Tilbage. */
+  /** ✕ og sessionens slutning: sessionen ender på sporets forside, som med browserens Tilbage. */
   const home = () => {
     forladSession(SPOR);
     window.scrollTo(0, 0);
