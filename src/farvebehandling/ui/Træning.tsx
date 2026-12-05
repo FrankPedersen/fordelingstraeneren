@@ -27,6 +27,13 @@ import { Palads } from './Palads';
 import { Statistik } from './Statistik';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
+import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
+
+/** Sporets adresse (#farvebehandling) og Trænings underskærme som adresser (SPEC-navigation-og-layout.md, del 1). */
+const SPOR = 'farvebehandling';
+type View = 'home' | 'session' | 'palace' | 'club' | 'stats' | 'data';
+const VISNING: Record<string, View> = { session: 'session', palads: 'palace', klubaften: 'club', statistik: 'stats', data: 'data' };
+const ADRESSE: Record<Exclude<View, 'home'>, string> = { session: 'session', palace: 'palads', club: 'klubaften', stats: 'statistik', data: 'data' };
 
 interface TræningProps {
   bank: readonly BankItem[];
@@ -43,21 +50,47 @@ interface TræningProps {
   startSession?: boolean;
 }
 
-/** Træning: forsiden med dagens plan, den daglige session, paladset, klubaftenen, statistikken og dine data. */
+/**
+ * Træning: forsiden med dagens plan, den daglige session, paladset, klubaftenen, statistikken og dine data. Hver
+ * underskærm har sin adresse (#farvebehandling/palads …); sporets forside afslutter en session, og browserens Tilbage i
+ * sessionen gør det samme som ✕.
+ */
 export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOpenPractice, onSession, startSession = false }: TræningProps) {
-  const [view, setView] = useState<'home' | 'session' | 'palace' | 'club' | 'stats' | 'data'>(startSession ? 'session' : 'home');
-  const home = () => setView('home');
+  // Med startSession står sessionen på sin adresse; App har lagt den, og ellers lægges den her.
+  useState(() => {
+    if (startSession && underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
+  });
+  const under = underAf(useAdresse(), SPOR);
+  const [iSession, setISession] = useState(startSession);
+  const fundet = VISNING[under] ?? 'home';
+  const view: View = fundet === 'session' && !iSession ? 'home' : fundet;
+  // Sporets forside afslutter sessionen, mens skærmen tegnes (så et nyt tryk på Start ikke kan nå at blive nulstillet
+  // bagefter), og en sessionsadresse uden en session viser forsiden.
+  const [forrigeUnder, setForrigeUnder] = useState(under);
+  if (under !== forrigeUnder) {
+    setForrigeUnder(under);
+    if (under === '') setISession(false);
+  }
+  useEffect(() => {
+    if (under === 'session' && !iSession) erstat(SPOR);
+  }, [under, iSession]);
+  const setView = (next: Exclude<View, 'home'>) => {
+    if (next === 'session') setISession(true);
+    aabn(`${SPOR}/${ADRESSE[next]}`);
+  };
+  /** ✕ og sessionens slutning: sessionen ender på sporets forside, som med browserens Tilbage. */
+  const home = () => forladSession(SPOR);
   useEffect(() => {
     onSession?.(view === 'session');
     return () => onSession?.(false);
   }, [view, onSession]);
   if (view === 'session') return <SessionView bank={bank} saved={saved} update={update} techniques={techniques} onExit={home} />;
-  if (view === 'palace') return <Palads bank={bank} saved={saved} update={update} techniques={techniques} onBack={home} />;
-  if (view === 'club') return <Klubaften bank={bank} techniques={techniques} onOpen={(id) => onOpenAnalysis?.(id)} onBack={home} />;
+  if (view === 'palace') return <Palads bank={bank} saved={saved} update={update} techniques={techniques} />;
+  if (view === 'club') return <Klubaften bank={bank} techniques={techniques} onOpen={(id) => onOpenAnalysis?.(id)} />;
   if (view === 'stats') {
-    return <Statistik bank={bank} saved={saved} techniques={techniques} onPractice={(t) => onOpenPractice?.(t)} onBack={home} />;
+    return <Statistik bank={bank} saved={saved} techniques={techniques} onPractice={(t) => onOpenPractice?.(t)} />;
   }
-  if (view === 'data') return <Data saved={saved} update={update} onBack={home} />;
+  if (view === 'data') return <Data saved={saved} update={update} />;
 
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const due = dueItems(saved, today).filter((k) => inBank(bank, k)).length;

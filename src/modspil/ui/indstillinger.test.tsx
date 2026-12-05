@@ -34,6 +34,8 @@ const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('butto
 const PROFILNAVNE = ['Standard', 'Omvendt', 'Kompendiet'];
 
 function aabn() {
+  // Skærmen åbnes fra sporets forside; Indstillinger har sin egen adresse (SPEC-navigation-og-layout.md, del 1).
+  window.history.replaceState(null, '', '/');
   render(<ModspilScreen onBack={() => {}} />);
   click('Indstillinger');
   expect(screen.getByRole('heading', { name: 'Indstillinger', level: 1 })).toBeTruthy();
@@ -132,6 +134,7 @@ describe('Indstillinger (accepttest 3, trin 2)', () => {
     cleanup();
     setLang('en');
     try {
+      window.history.replaceState(null, '', '/');
       render(<ModspilScreen onBack={() => {}} />);
       click('Settings');
       expect(romersk()).toBe('Low = encourage; Roman v. suit');

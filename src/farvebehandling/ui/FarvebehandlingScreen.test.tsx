@@ -41,6 +41,8 @@ vi.mock('../../engine/rng', async (importOriginal) => {
 });
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+/** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
+const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const stored = (): FbSaved => JSON.parse(localStorage.getItem(FB_STORAGE_KEY)!);
 
 /** Middag lokal tid den 5. oktober 2026. */
@@ -391,7 +393,7 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
     expect(more().disabled).toBe(true);
     expect(stored().settings.newPerDay).toBe(10);
     for (let i = 0; i < 9; i++) fireEvent.click(fewer());
-    click('Tilbage til Træning');
+    tilbage('Træning');
     expect(screen.getByText('0 emner til repetition · 1 ny kombination')).toBeTruthy();
   });
 
@@ -495,7 +497,7 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
 
   it('går tilbage til forsiden', async () => {
     await openFarvebehandling();
-    click('Tilbage til forsiden');
+    tilbage('Trænere');
     expect(screen.getByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
   });
 });

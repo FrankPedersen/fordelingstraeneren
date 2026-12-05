@@ -1,14 +1,14 @@
 import { Klubaften } from '../../ui/Klubaften';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
-export function KlubaftenScreen({ onBack }: { onBack(): void }) {
+/** Klubaftenen åbnet fra appens forside (#klubaften) eller fra Fordeling (#fordeling/klubaften). */
+export function KlubaftenScreen({ til }: { til: '' | 'fordeling' }) {
   return (
     <main className="screen text-screen">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={tx('Tilbage', 'Back')} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til={til} />
         <h1>{tx('Klubaften', 'Club evening')}</h1>
         <Info topic={tx('Klubaften', 'Club evening')}>
           {tx(

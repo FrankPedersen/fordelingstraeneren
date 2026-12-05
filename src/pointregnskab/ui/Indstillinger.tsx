@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatDecimal } from '../../engine/format';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { parsePrImport, prExportFileName, type PrSaved } from '../storage';
 import { TEXT } from './texts';
 
@@ -23,11 +24,10 @@ export function downloadPrExport(saved: PrSaved, now = Date.now()): string {
 interface IndstillingerProps {
   saved: PrSaved;
   update(next: PrSaved): void;
-  onBack(): void;
 }
 
 /** Indstillinger: niveauet, visningstiden og Pointregnskabs egen eksport og import. Andre spors data røres ikke. */
-export function Indstillinger({ saved, update, onBack }: IndstillingerProps) {
+export function Indstillinger({ saved, update }: IndstillingerProps) {
   const [incoming, setIncoming] = useState<PrSaved | null>(null);
   const [message, setMessage] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
@@ -52,10 +52,8 @@ export function Indstillinger({ saved, update, onBack }: IndstillingerProps) {
   return (
     <>
       <header className="screen-head">
-        <button type="button" className="round" aria-label={TEXT.backToHome} onClick={onBack}>
-          ←
-        </button>
-        <h2>{TEXT.settings}</h2>
+        <Tilbagelink til="pointregnskab" />
+        <h1>{TEXT.settings}</h1>
         <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>
       </header>
       <section className="card">

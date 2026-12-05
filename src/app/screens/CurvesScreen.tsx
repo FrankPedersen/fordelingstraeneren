@@ -5,11 +5,12 @@ import { LineChart } from '../../ui/LineChart';
 import { weeklyCurves } from '../curves';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 const perMinute = (v: number) => formatDecimal(v, v % 1 ? 1 : 0);
 const percentText = (v: number) => `${Math.round(v * 100)} %`;
 
-export function CurvesScreen({ saved, onBack }: { saved: Saved; onBack(): void }) {
+export function CurvesScreen({ saved }: { saved: Saved }) {
   const weeks = weeklyCurves(saved);
   const lightning = [
     { title: tx('Højere/lavere', 'Higher/lower'), key: 'higherLower' as const },
@@ -20,9 +21,7 @@ export function CurvesScreen({ saved, onBack }: { saved: Saved; onBack(): void }
   return (
     <main className="screen wide-screen card-grid">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={tx('Tilbage', 'Back')} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="fordeling" />
         <h1>{tx('Kurver', 'Charts')}</h1>
         <Info topic={tx('Kurver', 'Charts')}>
           {tx(

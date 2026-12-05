@@ -189,6 +189,32 @@ p {
   gap: 12px;
 }
 
+/*
+ * Sidehovedets tekstlink "← <forælder>" over overskriften (SPEC-navigation-og-layout.md, del 1). Det står på sin egen
+ * linje i sidehovedet; trykfladen er 44 px høj, men linjen fylder kun tekstens højde.
+ */
+.tilbage {
+  flex-basis: 100%;
+  margin: -10px 0;
+}
+
+.tilbage a {
+  display: inline-flex;
+  align-items: center;
+  /* Mellemrummet efter pilen forsvinder i en flex-boks, så afstanden står her. */
+  gap: 0.3em;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.tilbage a:hover {
+  text-decoration-color: currentColor;
+}
+
 .spacer {
   flex: 1;
 }

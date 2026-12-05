@@ -8,6 +8,7 @@ import { tx } from '../../i18n';
 import { isRoomOpen, palaceOf } from '../../memory/palace';
 import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { TopBar } from '../../ui/TopBar';
 import { dueItemKeys, gradeProgress, newPatternsToday } from '../progression';
 import { DISTRIBUTION_TRACK, GROUPS, TRACK_ITEMS, type Both, type TrackItem } from '../tracks';
@@ -50,9 +51,7 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
       <TopBar />
       <main className="screen">
         <header className="screen-head">
-          <button type="button" className="round" aria-label={tx('Tilbage til forsiden', 'Back to the home screen')} onClick={onBack}>
-            ←
-          </button>
+          <Tilbagelink til="" onClick={onBack} />
           <span className="eyebrow">{both(counting.title)}</span>
         </header>
         <div>

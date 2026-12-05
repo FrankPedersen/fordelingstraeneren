@@ -78,9 +78,13 @@ interface SessionScreenProps {
   saved: Saved;
   onSave(saved: Saved): void;
   onExit(): void;
+  /** Browserens Tilbage har forladt sessionens adresse; sessionen gør det samme som ✕ (SPEC-navigation-og-layout.md, del 1). */
+  tilbage?: boolean;
+  /** Brugeren fortryder efter browserens Tilbage: sessionens post lægges tilbage. */
+  onFortsaet?(): void;
 }
 
-export function SessionScreen({ saved, onSave, onExit }: SessionScreenProps) {
+export function SessionScreen({ saved, onSave, onExit, tilbage = false, onFortsaet }: SessionScreenProps) {
   // Refs holder den nyeste tilstand, så også forsinkede kald (lynrunden) ser den.
   const savedRef = useRef(saved);
   savedRef.current = saved;
@@ -169,6 +173,14 @@ export function SessionScreen({ saved, onSave, onExit }: SessionScreenProps) {
             ? 'sudoku'
             : 'status';
   const finished = phase === 'status';
+
+  // Browserens Tilbage gør det samme som ✕: Luk, når sessionen er gennemført, og ellers bekræftelsen.
+  useEffect(() => {
+    if (!tilbage) return;
+    if (finished) onExit();
+    else setConfirmExit(true);
+    // Kun når Tilbage har forladt sessionen; finished og onExit er de aktuelle i det øjeblik.
+  }, [tilbage]);
   const inLightning = phase === 'lightning' && session.lightningStartedAt !== undefined;
   const lightningLeft = Math.min(PHASE_MS.lightning, PHASE_MS.lightning - (now - (session.lightningStartedAt ?? now)));
   const elapsed = now - session.startedAt;
@@ -289,7 +301,14 @@ export function SessionScreen({ saved, onSave, onExit }: SessionScreenProps) {
               )}
             </p>
             <div className="actions">
-              <button type="button" className="btn primary" onClick={() => setConfirmExit(false)}>
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  setConfirmExit(false);
+                  if (tilbage) onFortsaet?.();
+                }}
+              >
                 {tx('Fortsæt sessionen', 'Continue the session')}
               </button>
               <button type="button" className="btn" onClick={onExit}>

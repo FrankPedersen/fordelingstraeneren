@@ -5,19 +5,19 @@ import type { FbSaved } from '../storage';
 import { palaceRooms, setScene, setTechniqueText, type Room, type Technique } from '../training/palace';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface PaladsProps {
   bank: readonly BankItem[];
   saved: FbSaved;
   update(next: FbSaved): void;
   techniques: readonly Technique[];
-  onBack(): void;
 }
 
 type Editing = { kind: 'rule' | 'image'; technique: string; text: string } | { kind: 'scene'; combination: string; text: string };
 
 /** Paladset: de åbne rum med huskeregel, billede og stationer; brugeren kan erstatte tekster og skrive scener. */
-export function Palads({ bank, saved, update, techniques, onBack }: PaladsProps) {
+export function Palads({ bank, saved, update, techniques }: PaladsProps) {
   const [editing, setEditing] = useState<Editing | null>(null);
   const rooms = palaceRooms(saved, bank, techniques);
   const open = rooms.filter((r) => r.stations.length > 0);
@@ -79,9 +79,7 @@ export function Palads({ bank, saved, update, techniques, onBack }: PaladsProps)
   return (
     <div className="fb-narrow">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={TEXT.backToTraining} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.palace}</h2>
         <Info topic={TEXT.palace}>{TEXT.help.palace}</Info>
       </header>

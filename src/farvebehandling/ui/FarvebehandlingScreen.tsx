@@ -12,6 +12,8 @@ import './farvebehandling.css';
 import { getLang } from '../../i18n';
 import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
+import { gaaTil, underAf, useAdresse } from '../../ui/adresse';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 import { TopBar } from '../../ui/TopBar';
 
 type Tab = 'training' | 'practice' | 'analysis';
@@ -62,7 +64,23 @@ function loadAppBank(): Promise<BankItem[]> {
  * Analyse, med samme bank og lagring som fanen.
  */
 export default function FarvebehandlingScreen({ onBack, start = false, analysisOnly = false }: FarvebehandlingScreenProps) {
-  const [tab, setTab] = useState<Tab>(analysisOnly ? 'analysis' : 'training');
+  const [valgtFane, setValgtFane] = useState<Tab>(analysisOnly ? 'analysis' : 'training');
+  // Trænings underskærme har adresser (#farvebehandling/palads …); fanerne har ingen og lægger ingen post
+  // (SPEC-navigation-og-layout.md, del 1). På en underskærm er fanen Træning.
+  const adresse = useAdresse();
+  const under = analysisOnly ? '' : underAf(adresse, 'farvebehandling');
+  // Trænings session og underskærme vælger fanen Træning, så "← Træning", ✕ og browserens Tilbage viser den, også når
+  // skærmen er åbnet fra en anden fane (fx et bogmærke eller browserens Frem).
+  if (under !== '' && valgtFane !== 'training') setValgtFane('training');
+  const tab: Tab = under !== '' ? 'training' : valgtFane;
+  /** Skifter fane; fra en af Trænings underskærme først tilbage til sporets forside uden en ny post. */
+  const setTab = useCallback(
+    (next: Tab) => {
+      if (under !== '') gaaTil('farvebehandling');
+      setValgtFane(next);
+    },
+    [under],
+  );
   // Kombinationen, som Analyse åbner med, når den vælges i klubaftenen.
   const [analysisStart, setAnalysisStart] = useState<string | null>(null);
   // Tekniken, som Selvvalgt åbner med, når den vælges i statistikken.
@@ -90,16 +108,22 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
     [storage],
   );
 
-  const openAnalysis = useCallback((id: string) => {
-    setAnalysisStart(id);
-    setTab('analysis');
-    window.scrollTo(0, 0);
-  }, []);
-  const openPractice = useCallback((technique: string) => {
-    setPracticeStart(technique);
-    setTab('practice');
-    window.scrollTo(0, 0);
-  }, []);
+  const openAnalysis = useCallback(
+    (id: string) => {
+      setAnalysisStart(id);
+      setTab('analysis');
+      window.scrollTo(0, 0);
+    },
+    [setTab],
+  );
+  const openPractice = useCallback(
+    (technique: string) => {
+      setPracticeStart(technique);
+      setTab('practice');
+      window.scrollTo(0, 0);
+    },
+    [setTab],
+  );
 
   useEffect(() => {
     let alive = true;
@@ -122,9 +146,8 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
       {frame && <TopBar />}
       <main className="fb-screen">
         <header className="fb-header">
-          <button type="button" className="round" aria-label={TEXT.back} onClick={onBack}>
-            ←
-          </button>
+          {/* Trænings underskærme har deres eget tekstlink til Træning. */}
+          {(under === '' || under === 'session') && <Tilbagelink til="" onClick={onBack} />}
           {analysisOnly ? (
             <>
               <h1>{TEXT.analysisModule}</h1>

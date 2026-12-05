@@ -6,6 +6,7 @@ import type { Technique } from '../training/palace';
 import { accuracy, answerLog, byWeakness, MIN_ANSWERS, taskStats, techniqueStats, weakest, type StatRow } from '../training/stats';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
+import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface StatistikProps {
   bank: readonly BankItem[];
@@ -13,7 +14,6 @@ interface StatistikProps {
   techniques: readonly Technique[];
   /** Åbner Selvvalgt med tekniken valgt. */
   onPractice(technique: string): void;
-  onBack(): void;
 }
 
 const percent = (v: number | null) => (v === null ? '–' : `${formatInt(100 * v)} %`);
@@ -62,7 +62,7 @@ function StatList<K extends string>({ id, title, rows, name, onPractice }: StatL
 }
 
 /** Statistikken: træfsikkerhed pr. teknik og opgavetype; det svageste punkt kan øves i Selvvalgt. */
-export function Statistik({ bank, saved, techniques, onPractice, onBack }: StatistikProps) {
+export function Statistik({ bank, saved, techniques, onPractice }: StatistikProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const ordered = [...techniques].sort((a, b) => a.order - b.order);
   const nameOf = (id: string) => techniques.find((t) => t.id === id)?.name ?? id;
@@ -73,9 +73,7 @@ export function Statistik({ bank, saved, techniques, onPractice, onBack }: Stati
   return (
     <div className="fb-narrow card-grid">
       <header className="screen-head">
-        <button type="button" className="round" aria-label={TEXT.backToTraining} onClick={onBack}>
-          ←
-        </button>
+        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.stats}</h2>
         <Info topic={TEXT.stats}>{TEXT.help.stats}</Info>
       </header>
