@@ -6,10 +6,9 @@ import { streakOn } from '../../engine/streak';
 import { GRADE_LABEL } from '../../domain/patterns';
 import { tx } from '../../i18n';
 import { isRoomOpen, palaceOf } from '../../memory/palace';
-import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { dueItemKeys, gradeProgress, newPatternsToday } from '../progression';
 import { DISTRIBUTION_TRACK, GROUPS, TRACK_ITEMS, type Both, type TrackItem } from '../tracks';
 
@@ -47,26 +46,26 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
   const menu = items.filter((item) => item.track === DISTRIBUTION_TRACK && screens[item.screen]);
 
   return (
-    <>
-      <TopBar />
-      <main className="screen">
-        <header className="screen-head">
-          <Tilbagelink til="" onClick={onBack} />
-          <span className="eyebrow">{both(counting.title)}</span>
-        </header>
-        <div>
-          <div className="with-info">
-            <h1>{tx('Fordeling', 'Distribution')}</h1>
-            <Info topic={tx('Fordeling', 'Distribution')}>
-              {tx(
-                'Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og her finder du også huskepaladset, albummet, klubaftenen og kurverne.',
-                'The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and here you also find the memory palace, the album, the club evening and the charts.',
-              )}
-            </Info>
-          </div>
-          <p className="muted">{tx('De 39 mønstre og deres hyppighed – fem minutter om dagen.', 'The 39 patterns and how often they occur – five minutes a day.')}</p>
+    <Ramme className={`screen ${SPALTER}`} skabelon="bred">
+      <header className="screen-head">
+        <Tilbagelink til="" onClick={onBack} />
+        <span className="eyebrow">{both(counting.title)}</span>
+      </header>
+      <div>
+        <div className="with-info">
+          <h1>{tx('Fordeling', 'Distribution')}</h1>
+          <Info topic={tx('Fordeling', 'Distribution')}>
+            {tx(
+              'Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og her finder du også huskepaladset, albummet, klubaftenen og kurverne.',
+              'The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and here you also find the memory palace, the album, the club evening and the charts.',
+            )}
+          </Info>
         </div>
+        <p className="muted">{tx('De 39 mønstre og deres hyppighed – fem minutter om dagen.', 'The 39 patterns and how often they occur – five minutes a day.')}</p>
+      </div>
 
+      {/* Fra 1000 px: talfelterne og jokeren ved siden af Niveau, I dag og knappen ved siden af de fire knapper. */}
+      <div className={`${SPALTE.venstre} ${SPALTE.gruppe}`}>
         <section className="stats">
           <div className="stat">
             <span className="stat-value">{streak.current}</span>
@@ -91,40 +90,42 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
             )}
           </Info>
         </div>
+      </div>
 
-        <section className="card">
-          <div className="with-info">
-            <h2>
-              {tx('Niveau', 'Level')} {progress.level} · {GRADE_LABEL[progress.grade]}
-            </h2>
-            <Info topic={tx('Niveau', 'Level')}>
-              {tx(
-                'Niveauet følger mønstrenes grader: almindelig, ualmindelig, sjælden, episk og legendarisk. Næste grad låses op, når alle emner i den nuværende grad står i kasse 3 eller højere i Leitner-systemet. Bjælken viser, hvor langt du er, og et nyt rum i huskepaladset åbner med niveauet.',
-                'Your level follows the pattern grades: common, uncommon, rare, epic and legendary. The next grade unlocks when all items in the current grade are in box 3 or higher in the Leitner system. The bar shows how far you are, and a new room in the memory palace opens with each level.',
-              )}
-            </Info>
-          </div>
-          <div
-            className="meter"
-            role="meter"
-            aria-label={tx('Emner i kasse 3 eller højere', 'Items in box 3 or higher')}
-            aria-valuemin={0}
-            aria-valuemax={progress.items}
-            aria-valuenow={progress.itemsDone}
-          >
-            <span style={{ width: `${(progress.itemsDone / progress.items) * 100}%` }} />
-          </div>
-          <p className="muted small">
+      <section className={`card ${SPALTE.hoejre}`}>
+        <div className="with-info">
+          <h2>
+            {tx('Niveau', 'Level')} {progress.level} · {GRADE_LABEL[progress.grade]}
+          </h2>
+          <Info topic={tx('Niveau', 'Level')}>
             {tx(
-              `${progress.itemsDone} af ${progress.items} emner i kasse 3 eller højere · ${progress.introduced} af ${progress.patterns} mønstre introduceret`,
-              `${progress.itemsDone} of ${progress.items} items in box 3 or higher · ${progress.introduced} of ${progress.patterns} patterns introduced`,
+              'Niveauet følger mønstrenes grader: almindelig, ualmindelig, sjælden, episk og legendarisk. Næste grad låses op, når alle emner i den nuværende grad står i kasse 3 eller højere i Leitner-systemet. Bjælken viser, hvor langt du er, og et nyt rum i huskepaladset åbner med niveauet.',
+              'Your level follows the pattern grades: common, uncommon, rare, epic and legendary. The next grade unlocks when all items in the current grade are in box 3 or higher in the Leitner system. The bar shows how far you are, and a new room in the memory palace opens with each level.',
             )}
-          </p>
-          <p className="muted small">
-            {tx(`Huskepalads: ${named} af ${stations.length} stationer navngivet.`, `Memory palace: ${named} of ${stations.length} stations named.`)}
-          </p>
-        </section>
+          </Info>
+        </div>
+        <div
+          className="meter"
+          role="meter"
+          aria-label={tx('Emner i kasse 3 eller højere', 'Items in box 3 or higher')}
+          aria-valuemin={0}
+          aria-valuemax={progress.items}
+          aria-valuenow={progress.itemsDone}
+        >
+          <span style={{ width: `${(progress.itemsDone / progress.items) * 100}%` }} />
+        </div>
+        <p className="muted small">
+          {tx(
+            `${progress.itemsDone} af ${progress.items} emner i kasse 3 eller højere · ${progress.introduced} af ${progress.patterns} mønstre introduceret`,
+            `${progress.itemsDone} of ${progress.items} items in box 3 or higher · ${progress.introduced} of ${progress.patterns} patterns introduced`,
+          )}
+        </p>
+        <p className="muted small">
+          {tx(`Huskepalads: ${named} af ${stations.length} stationer navngivet.`, `Memory palace: ${named} of ${stations.length} stations named.`)}
+        </p>
+      </section>
 
+      <div className={`${SPALTE.venstre} ${SPALTE.gruppe}`}>
         <section className="card">
           <div className="with-info">
             <h2>{tx('I dag', 'Today')}</h2>
@@ -154,22 +155,21 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
             )}
           </Info>
         </div>
-        {menu.length > 0 && (
-          <div className="two">
-            {menu.map((item) => (
-              <Fragment key={item.id}>
-                <div className="with-info">
-                  <button type="button" className="btn" onClick={screens[item.screen]}>
-                    {both(item.title)}
-                  </button>
-                  <Info topic={both(item.title)}>{both(item.help)}</Info>
-                </div>
-              </Fragment>
-            ))}
-          </div>
-        )}
-        <Footer />
-      </main>
-    </>
+      </div>
+      {menu.length > 0 && (
+        <div className={`two ${SPALTE.hoejre}`}>
+          {menu.map((item) => (
+            <Fragment key={item.id}>
+              <div className="with-info">
+                <button type="button" className="btn" onClick={screens[item.screen]}>
+                  {both(item.title)}
+                </button>
+                <Info topic={both(item.title)}>{both(item.help)}</Info>
+              </div>
+            </Fragment>
+          ))}
+        </div>
+      )}
+    </Ramme>
   );
 }

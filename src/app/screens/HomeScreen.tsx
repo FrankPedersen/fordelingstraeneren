@@ -2,9 +2,8 @@ import { dayOf } from '../../engine/dates';
 import type { Saved } from '../../engine/storage';
 import { GRADE_LABEL } from '../../domain/patterns';
 import { getLang, tx } from '../../i18n';
-import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme } from '../../ui/Ramme';
 import { todayOverview, trackStatuses, type TrackStatus } from '../status';
 import { GROUPS, TRACK_CARDS, type Both, type TrackCard } from '../tracks';
 
@@ -131,139 +130,135 @@ export function HomeScreen(props: HomeScreenProps) {
   }
 
   return (
-    <>
-      <TopBar />
-      <main className="screen home">
-        <header className="home-head">
-          <h1>{tx('Trænere', 'Trainers')}</h1>
-        </header>
+    <Ramme className="screen home">
+      <header className="home-head">
+        <h1>{tx('Trænere', 'Trainers')}</h1>
+      </header>
 
-        {updateReady && (
-          <div className="banner" role="status">
-            <span>{tx('En ny version er klar.', 'A new version is ready.')}</span>
-            <button type="button" className="btn small-btn" onClick={onUpdate}>
-              {tx('Opdatér', 'Update')}
-            </button>
-          </div>
-        )}
+      {updateReady && (
+        <div className="banner" role="status">
+          <span>{tx('En ny version er klar.', 'A new version is ready.')}</span>
+          <button type="button" className="btn small-btn" onClick={onUpdate}>
+            {tx('Opdatér', 'Update')}
+          </button>
+        </div>
+      )}
 
-        {firstVisit ? (
-          <section className="card" aria-labelledby="welcome">
-            <h2 id="welcome">{tx('Velkommen', 'Welcome')}</h2>
-            <p>
-              {tx(
-                'Bridgetræning fem minutter om dagen. Appen har seks spor, og hvert spor har sin egen daglige session, streak og XP.',
-                'Bridge practice five minutes a day. The app has six tracks, and each track has its own daily session, streak and XP.',
-              )}
-            </p>
-            <p className="muted small">
-              {tx(
-                'Fordeling er et godt sted at begynde, hvis du er i tvivl. Du kan altid skifte spor her på forsiden.',
-                'Distribution is a good place to begin if you are unsure. You can always switch tracks here on the home screen.',
-              )}
-            </p>
-            <button type="button" className="btn primary" onClick={onStart}>
-              {tx('Start med Fordeling', 'Start with Distribution')}
-            </button>
-            <button type="button" className="btn small-btn" onClick={onClub}>
-              {tx('Se en klubaften: 100 hænder', 'See a club evening: 100 hands')}
-            </button>
-          </section>
-        ) : (
-          <section className="card" aria-labelledby="today">
-            <div className="with-info">
-              <span className="eyebrow">
-                {tx('I dag', 'Today')} · {dayText(today)}
-              </span>
-              <Info topic={tx('I dag', 'Today')}>
-                {tx(
-                  'Et spor er trænet, når dagens session i sporet er gennemført; dagen skifter kl. 04. Næste spor er det første spor her på forsiden, der ikke er trænet i dag, og knappen starter dets session.',
-                  "A track is trained when today's session in the track is complete; the day changes at 04:00. The next track is the first track on this screen that is not yet trained today, and the button starts its session.",
-                )}
-              </Info>
-            </div>
-            <h2 id="today">{tx(`${overview.done} af ${overview.total} spor er trænet`, `${overview.done} of ${overview.total} tracks trained`)}</h2>
-            <div
-              className="meter"
-              role="meter"
-              aria-label={tx('Spor trænet i dag', 'Tracks trained today')}
-              aria-valuemin={0}
-              aria-valuemax={overview.total}
-              aria-valuenow={overview.done}
-            >
-              <span style={{ width: `${(overview.done / overview.total) * 100}%` }} />
-            </div>
-            {nextCard ? (
-              <>
-                <p className="muted small">{nextText(nextCard)}</p>
-                <button type="button" className="btn primary" onClick={() => startTrack(nextCard)}>
-                  {tx(`Start dagens session i ${nextCard.title.da}`, `Start today's session in ${nextCard.title.en}`)}
-                </button>
-              </>
-            ) : (
-              <>
-                <p className="muted small">
-                  {tx(`Alle ${overview.total === 6 ? 'seks' : overview.total} spor er trænet i dag.`, `All ${overview.total === 6 ? 'six' : overview.total} tracks are trained today.`)}
-                </p>
-                <button type="button" className="btn primary" onClick={() => startTrack(firstCard)}>
-                  {tx(`Tag en ekstra session i ${firstCard.title.da}`, `Take an extra session in ${firstCard.title.en}`)}
-                </button>
-              </>
+      {firstVisit ? (
+        <section className="card" aria-labelledby="welcome">
+          <h2 id="welcome">{tx('Velkommen', 'Welcome')}</h2>
+          <p>
+            {tx(
+              'Bridgetræning fem minutter om dagen. Appen har seks spor, og hvert spor har sin egen daglige session, streak og XP.',
+              'Bridge practice five minutes a day. The app has six tracks, and each track has its own daily session, streak and XP.',
             )}
-          </section>
-        )}
-
-        {/* Grupperne står side om side fra 1000 px (SPEC-forside-bred.md); under det er beholderen display: contents. */}
-        {onOpen && (
-          <div className="home-groups">
-            {GROUPS.map((group) => {
-              const own = cards.filter((card) => card.group === group.id);
-              if (!own.length) return null;
-              return (
-                <section key={group.id} className="home-group" aria-labelledby={`group-${group.id}`}>
-                  <div className="with-info">
-                    <h2 id={`group-${group.id}`} className="eyebrow">
-                      {both(group.title)}
-                    </h2>
-                    <Info topic={both(group.title)}>{both(group.help)}</Info>
-                  </div>
-                  {own.map(trackCard)}
-                </section>
-              );
-            })}
-          </div>
-        )}
-
-        {onGuide && (
-          <section className="card">
-            <h2>{tx('Vejledning', 'Guide')}</h2>
-            <p className="muted small">
-              {tx(
-                'Sådan bruger du appen: sessionen, øvelserne, husketeknikkerne, farvebehandling, sprog og dine data. ⓘ ved et element giver en kort forklaring.',
-                'How to use the app: the session, the exercises, the memory techniques, suit combinations, language and your data. ⓘ next to an element gives a short explanation.',
-              )}
-            </p>
-            <button type="button" className="btn small-btn" onClick={onGuide}>
-              {tx('Læs vejledningen', 'Read the guide')}
-            </button>
-          </section>
-        )}
-
-        <div className="two">
+          </p>
+          <p className="muted small">
+            {tx(
+              'Fordeling er et godt sted at begynde, hvis du er i tvivl. Du kan altid skifte spor her på forsiden.',
+              'Distribution is a good place to begin if you are unsure. You can always switch tracks here on the home screen.',
+            )}
+          </p>
+          <button type="button" className="btn primary" onClick={onStart}>
+            {tx('Start med Fordeling', 'Start with Distribution')}
+          </button>
+          <button type="button" className="btn small-btn" onClick={onClub}>
+            {tx('Se en klubaften: 100 hænder', 'See a club evening: 100 hands')}
+          </button>
+        </section>
+      ) : (
+        <section className="card" aria-labelledby="today">
           <div className="with-info">
-            <button type="button" className="btn" onClick={onSettings}>
-              {tx('Indstillinger', 'Settings')}
-            </button>
-            <Info topic={tx('Indstillinger', 'Settings')}>
+            <span className="eyebrow">
+              {tx('I dag', 'Today')} · {dayText(today)}
+            </span>
+            <Info topic={tx('I dag', 'Today')}>
               {tx(
-                'Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.',
-                'Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.',
+                'Et spor er trænet, når dagens session i sporet er gennemført; dagen skifter kl. 04. Næste spor er det første spor her på forsiden, der ikke er trænet i dag, og knappen starter dets session.',
+                "A track is trained when today's session in the track is complete; the day changes at 04:00. The next track is the first track on this screen that is not yet trained today, and the button starts its session.",
               )}
             </Info>
           </div>
+          <h2 id="today">{tx(`${overview.done} af ${overview.total} spor er trænet`, `${overview.done} of ${overview.total} tracks trained`)}</h2>
+          <div
+            className="meter"
+            role="meter"
+            aria-label={tx('Spor trænet i dag', 'Tracks trained today')}
+            aria-valuemin={0}
+            aria-valuemax={overview.total}
+            aria-valuenow={overview.done}
+          >
+            <span style={{ width: `${(overview.done / overview.total) * 100}%` }} />
+          </div>
+          {nextCard ? (
+            <>
+              <p className="muted small">{nextText(nextCard)}</p>
+              <button type="button" className="btn primary" onClick={() => startTrack(nextCard)}>
+                {tx(`Start dagens session i ${nextCard.title.da}`, `Start today's session in ${nextCard.title.en}`)}
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="muted small">
+                {tx(`Alle ${overview.total === 6 ? 'seks' : overview.total} spor er trænet i dag.`, `All ${overview.total === 6 ? 'six' : overview.total} tracks are trained today.`)}
+              </p>
+              <button type="button" className="btn primary" onClick={() => startTrack(firstCard)}>
+                {tx(`Tag en ekstra session i ${firstCard.title.da}`, `Take an extra session in ${firstCard.title.en}`)}
+              </button>
+            </>
+          )}
+        </section>
+      )}
+
+      {/* Grupperne står side om side fra 1000 px (SPEC-forside-bred.md); under det er beholderen display: contents. */}
+      {onOpen && (
+        <div className="home-groups">
+          {GROUPS.map((group) => {
+            const own = cards.filter((card) => card.group === group.id);
+            if (!own.length) return null;
+            return (
+              <section key={group.id} className="home-group" aria-labelledby={`group-${group.id}`}>
+                <div className="with-info">
+                  <h2 id={`group-${group.id}`} className="eyebrow">
+                    {both(group.title)}
+                  </h2>
+                  <Info topic={both(group.title)}>{both(group.help)}</Info>
+                </div>
+                {own.map(trackCard)}
+              </section>
+            );
+          })}
         </div>
-        <Footer />
-      </main>
-    </>
+      )}
+
+      {onGuide && (
+        <section className="card">
+          <h2>{tx('Vejledning', 'Guide')}</h2>
+          <p className="muted small">
+            {tx(
+              'Sådan bruger du appen: sessionen, øvelserne, husketeknikkerne, farvebehandling, sprog og dine data. ⓘ ved et element giver en kort forklaring.',
+              'How to use the app: the session, the exercises, the memory techniques, suit combinations, language and your data. ⓘ next to an element gives a short explanation.',
+            )}
+          </p>
+          <button type="button" className="btn small-btn" onClick={onGuide}>
+            {tx('Læs vejledningen', 'Read the guide')}
+          </button>
+        </section>
+      )}
+
+      <div className="two">
+        <div className="with-info">
+          <button type="button" className="btn" onClick={onSettings}>
+            {tx('Indstillinger', 'Settings')}
+          </button>
+          <Info topic={tx('Indstillinger', 'Settings')}>
+            {tx(
+              'Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.',
+              'Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.',
+            )}
+          </Info>
+        </div>
+      </div>
+    </Ramme>
   );
 }

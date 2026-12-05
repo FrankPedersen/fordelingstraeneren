@@ -2849,3 +2849,121 @@ button.cell {
     font-size: 2rem;
   }
 }
+
+/*
+ * Rammen og de to skabeloner (../SPEC-navigation-og-layout.md, del 3; src/ui/Ramme.tsx). Rammen har topbjælken, main
+ * og sidefoden i en flex-kolonne, der er mindst lige så høj som vinduet, så sidefoden står nederst på en kort side. I en
+ * session er rammen usynlig (display: contents), og main står alene som før. Sidefoden står i samme bredde på alle
+ * skærme med ramme: under 1000 px i kolonnen på 480 px som før (Farvebehandling og Analyse i skærmens bredde som før)
+ * og fra 1000 px som på appens forside, højst home-width med 32 px sidemargen. Under 1000 px står den 16 px over bunden
+ * som før (margenen hører til sidefoden, så indholdet er det samme som før), og fra 1000 px står den helt nede.
+ */
+.ramme {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.ramme-skjult {
+  display: contents;
+}
+
+/* main fylder pladsen mellem bjælken og sidefoden, og rammen har mindstehøjden i stedet for skærmen. Afstanden til
+   sidefoden er mains bundmargen på 16 px som mellemrummet før; sikkerhedsmargenen står under sidefoden. */
+.ramme > main {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.ramme > main.screen {
+  padding-bottom: 16px;
+}
+
+.ramme-fod {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px env(safe-area-inset-bottom);
+}
+
+/* Under 1000 px står sidefoden 16 px over bunden som før; fra 1000 px står den helt nede. */
+.ramme-fod > .site-footer {
+  margin-bottom: 16px;
+}
+
+/* Grupperne i den brede skabelon er usynlige under 1000 px, så alt er som før dér. */
+.spalte-gruppe {
+  display: contents;
+}
+
+@media (max-width: 999.98px) {
+  .ramme-fod.ramme-fod-fb {
+    max-width: var(--analysis-width);
+  }
+}
+
+@media (min-width: 1000px) {
+  .ramme-fod {
+    max-width: var(--home-width);
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .ramme-fod > .site-footer {
+    margin-bottom: 0;
+  }
+
+  /* Den brede skabelon (sporenes forsider): rammen som på appens forside, så kortene flugter med sidefoden. */
+  .screen.skabelon-bred {
+    max-width: var(--home-width);
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  /*
+   * De to spalter. HTML'en er den samme som under 1000 px; elementerne placeres med klasserne fra Ramme.tsx. Mellemrummet
+   * står som margen under hvert element (som i .cols), så de tomme rækker efter venstre spalte ikke giver luft, og
+   * gridets egen margen tager den sidste margen tilbage.
+   */
+  .spalter.spalter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 0 24px;
+    align-items: start;
+    align-content: start;
+    grid-auto-flow: row dense;
+    margin-bottom: -16px;
+  }
+
+  .spalter > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-bottom: 16px;
+  }
+
+  .spalter > .spalte-venstre {
+    grid-column: 1;
+  }
+
+  .spalter > .spalte-hoejre {
+    grid-column: 2;
+  }
+
+  /* Højre spalte for sig: den spænder over venstre spaltes rækker, og er den højest, går resten til de tomme rækker. */
+  .spalter > .spalte-hele {
+    grid-row-end: span 40;
+  }
+
+  .spalter > .spalte-gruppe {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+
+  /* Den smalle skabelon (Indstillinger og "Hvilken model?"): én spalte på højst 70 tegn, centreret, som vejledningen. */
+  .screen.skabelon-smal {
+    max-width: calc(70ch + 64px);
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}

@@ -4,12 +4,11 @@ import { formatInt } from '../../engine/format';
 import { isDue } from '../../engine/leitner';
 import { randomSeed } from '../../engine/rng';
 import { streakOn } from '../../engine/streak';
-import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { hentDatasaet, type Datasaet } from '../model/datasaet';
 import type { Svar } from '../model/dom';
 import { BOGENS_SPIL, type OpgaveNr } from '../model/opgaver';
@@ -218,18 +217,18 @@ export default function SpilplanScreen({ onBack, start = false }: { onBack(): vo
   }
 
   return (
-    <>
-      {frame && <TopBar />}
-      <main className={`screen sp-screen wide-screen${view === 'settings' ? ' settings-grid' : ''}`}>
-        {failed && (
-          <p role="alert" className="sp-note">
-            {T.gemFejl}
-          </p>
-        )}
-        {indhold}
-        {frame && <Footer />}
-      </main>
-    </>
+    <Ramme
+      vis={frame}
+      className={`screen sp-screen${view === 'session' ? ' wide-screen' : ''}`}
+      skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
+    >
+      {failed && (
+        <p role="alert" className="sp-note">
+          {T.gemFejl}
+        </p>
+      )}
+      {indhold}
+    </Ramme>
   );
 }
 
@@ -259,7 +258,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
   const streak = streakOn(saved.streak, today).current;
   const tilRepetition = forfaldne(saved, today);
   return (
-    <div className="sp-forside">
+    <div className={`sp-forside ${SPALTER}`}>
       <header className="sp-forside-hoved">
         <div className="screen-head">
           <Tilbagelink til="" onClick={onBack} />
@@ -270,7 +269,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
           {T.intro} <em>{T.bog}</em>.
         </p>
       </header>
-      <div className="stats sp-stats">
+      <div className={`stats sp-stats ${SPALTE.venstre}`}>
         <div className="stat">
           <span className="stat-value">{streak}</span> <span className="stat-label">{T.dageITraek(streak)}</span>
         </div>
@@ -281,7 +280,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
           <span className="stat-value">{tilRepetition}</span> <span className="stat-label">{T.tilRepetition}</span>
         </div>
       </div>
-      <section className="card sp-idag" aria-labelledby="sp-i-dag">
+      <section className={`card sp-idag ${SPALTE.venstre}`} aria-labelledby="sp-i-dag">
         <div className="with-info">
           <h2 id="sp-i-dag" className="eyebrow">
             {T.iDag}
@@ -297,46 +296,49 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
         <p className="sp-note">{T.egetSpor}</p>
       </section>
       {spExportDue(saved, today) && (
-        <section className="card sp-paamindelse" aria-label={T.data}>
+        <section className={`card sp-paamindelse ${SPALTE.venstre}`} aria-label={T.data}>
           <p className="sp-note">{T.eksportPaamindelse}</p>
           <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadSpExport(saved) })}>
             {T.eksportNu}
           </button>
         </section>
       )}
-      <section className="card sp-vaelg" aria-labelledby="sp-vaelg-selv">
-        <div className="with-info">
-          <h2 id="sp-vaelg-selv" className="eyebrow">
-            {T.vaelgSelv}
-          </h2>
-          <Info topic={T.vaelgSelv}>{T.hjaelp.vaelgSelv}</Info>
-        </div>
-        <p>{T.vaelgSelvTekst}</p>
-        <div className="sp-typer">
-          {([0, 1, 2, 3] as OpgaveNr[]).map((nr) => (
-            <button key={nr} type="button" className="sp-typeknap" data-vaelg={nr} onClick={() => onStart(nr)}>
-              <span className="sp-typenavn">{T.typer[nr]}</span>{' '}
-              <span className="sp-typetekst">
-                <SuitText text={T.typeTekst[nr]} />
-              </span>
-            </button>
+      {/* Fra 1000 px: Vælg selv og Bogens regel i højre spalte for sig. */}
+      <div className={`${SPALTE.hoejreHele} ${SPALTE.gruppe}`}>
+        <section className="card sp-vaelg" aria-labelledby="sp-vaelg-selv">
+          <div className="with-info">
+            <h2 id="sp-vaelg-selv" className="eyebrow">
+              {T.vaelgSelv}
+            </h2>
+            <Info topic={T.vaelgSelv}>{T.hjaelp.vaelgSelv}</Info>
+          </div>
+          <p>{T.vaelgSelvTekst}</p>
+          <div className="sp-typer">
+            {([0, 1, 2, 3] as OpgaveNr[]).map((nr) => (
+              <button key={nr} type="button" className="sp-typeknap" data-vaelg={nr} onClick={() => onStart(nr)}>
+                <span className="sp-typenavn">{T.typer[nr]}</span>{' '}
+                <span className="sp-typetekst">
+                  <SuitText text={T.typeTekst[nr]} />
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="card sp-regel" aria-labelledby="sp-bogens-regel">
+          <div className="with-info">
+            <h2 id="sp-bogens-regel" className="eyebrow">
+              {T.bogensRegel}
+            </h2>
+            <Info topic={T.bogensRegel}>{T.hjaelp.bogensRegel}</Info>
+          </div>
+          {T.regler.map((r) => (
+            <p key={r.navn}>
+              <strong>{r.navn}:</strong> {r.tekst}
+            </p>
           ))}
-        </div>
-      </section>
-      <section className="card sp-regel" aria-labelledby="sp-bogens-regel">
-        <div className="with-info">
-          <h2 id="sp-bogens-regel" className="eyebrow">
-            {T.bogensRegel}
-          </h2>
-          <Info topic={T.bogensRegel}>{T.hjaelp.bogensRegel}</Info>
-        </div>
-        {T.regler.map((r) => (
-          <p key={r.navn}>
-            <strong>{r.navn}:</strong> {r.tekst}
-          </p>
-        ))}
-      </section>
-      <div className="sp-indstillinger">
+        </section>
+      </div>
+      <div className={`sp-indstillinger ${SPALTE.venstre}`}>
         <button type="button" className="btn wide" onClick={onSettings}>
           {T.indstillinger}
         </button>

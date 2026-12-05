@@ -228,10 +228,16 @@ const SIDEFOD = `(() => {
   return { venstre: r1(o.left), bredde: r1(o.width), højde: r1(o.height), dele };
 })()`;
 
-/** Skjuler sidefoden og fjerner mindstehøjden på main og dens forældre, så billedet kun er bjælken og indholdet. */
+/**
+ * Skjuler sidefoden og fjerner mindstehøjden på main og dens forældre, så billedet kun er bjælken og indholdet.
+ * Rullelisterne stilles op på ny: teksten i en <select> kan ellers stå 1 px forskudt fra fane til fane (Modspils
+ * Indstillinger ved 999 px, i 2 af 4 par faner med tagget i begge i session 3b; efter en ny opstilling var alle par ens).
+ * Det sker i begge apps, så sammenligningen er den samme.
+ */
 const KUN_INDHOLD = `(() => {
   document.head.insertAdjacentHTML('beforeend', '<style>.site-footer { display: none !important; }</style>');
   for (let e = document.querySelector('main'); e && e !== document.documentElement; e = e.parentElement) e.style.setProperty('min-height', '0', 'important');
+  for (const s of document.querySelectorAll('select')) { s.style.display = 'none'; void s.offsetHeight; s.style.display = ''; }
   return true;
 })()`;
 

@@ -3,8 +3,8 @@ import { dovent } from './dovent';
 import { dayOf } from '../engine/dates';
 import { setLang, startSprog, vaelgSprog, type Lang } from '../i18n';
 import { aabn, aktuelAdresse, erSession, erstat, foraelderAf, forladSession, gaaTil, useAdresse } from '../ui/adresse';
-import { Footer } from '../ui/Footer';
-import { SprogSkift, TopBar } from '../ui/TopBar';
+import { Ramme } from '../ui/Ramme';
+import { SprogSkift } from '../ui/TopBar';
 import { useLang } from '../ui/useLang';
 import { ensureItems } from './progression';
 import { AlbumScreen } from './screens/AlbumScreen';
@@ -139,13 +139,9 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
       autoStart || erSession(adresse) ? (
         <main className="screen" aria-busy="true" />
       ) : (
-        <>
-          <TopBar />
-          <main className="screen" aria-busy="true">
-            <div style={{ minHeight: '100dvh' }} />
-            <Footer />
-          </main>
-        </>
+        <Ramme className="screen" travl>
+          <div style={{ minHeight: '100dvh' }} />
+        </Ramme>
       );
     const screen = adresse === 'fordeling/session' ? 'fordeling' : adresse;
     switch (screen) {

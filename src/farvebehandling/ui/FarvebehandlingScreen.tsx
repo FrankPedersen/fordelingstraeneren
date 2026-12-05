@@ -10,11 +10,10 @@ import { Træning } from './Træning';
 import './tokens.css';
 import './farvebehandling.css';
 import { getLang } from '../../i18n';
-import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme } from '../../ui/Ramme';
 
 type Tab = 'training' | 'practice' | 'analysis';
 
@@ -142,63 +141,59 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
 
   const frame = !(tab === 'training' && inSession);
   return (
-    <>
-      {frame && <TopBar />}
-      <main className="fb-screen">
-        <header className="fb-header">
-          {/* Trænings underskærme har deres eget tekstlink til Træning. */}
-          {(under === '' || under === 'session') && <Tilbagelink til="" onClick={onBack} />}
-          {analysisOnly ? (
-            <>
-              <h1>{TEXT.analysisModule}</h1>
-            </>
-          ) : (
-            <>
-              <h1>{TEXT.title}</h1>
-              <nav className="fb-tabs" aria-label={TEXT.title}>
-                {(['training', 'practice', 'analysis'] as const).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    className={`fb-tab${tab === t ? ' fb-tab-current' : ''}`}
-                    aria-current={tab === t ? 'page' : undefined}
-                    onClick={() => {
-                      setTab(t);
-                      setAnalysisStart(null);
-                      setPracticeStart(null);
-                    }}
-                  >
-                    {TEXT.tabs[t]}
-                  </button>
-                ))}
-              </nav>
-              {/* I Analyse er Guide hjælpen til skærmen (SPEC-design-som-forsiden.md, Del 3). */}
-              {tab !== 'analysis' && <Info topic={TEXT.title}>{TEXT.help.tabs}</Info>}
-            </>
-          )}
-        </header>
-        {failed && (
-          <p role="alert" className="fb-note">
-            {TEXT.saveFailed}
-          </p>
-        )}
-        {!bank ? (
-          <p role="status" className="fb-note">
-            {loadFailed ? TEXT.loadFailed : TEXT.loading}
-          </p>
+    <Ramme vis={frame} className="fb-screen" fbFod>
+      <header className="fb-header">
+        {/* Trænings underskærme har deres eget tekstlink til Træning. */}
+        {(under === '' || under === 'session') && <Tilbagelink til="" onClick={onBack} />}
+        {analysisOnly ? (
+          <>
+            <h1>{TEXT.analysisModule}</h1>
+          </>
         ) : (
           <>
-            {tab === 'training' && (
-              <Træning bank={bank} saved={saved} update={update} techniques={techniques} onOpenAnalysis={openAnalysis} onOpenPractice={openPractice} onSession={setInSession} startSession={start} />
-            )}
-            {tab === 'practice' && (
-              <Selvvalgt bank={bank} saved={saved} update={update} techniques={techniques} startTechnique={practiceStart ?? undefined} />
-            )}
-            {tab === 'analysis' && <Analysevindue bank={bank} start={analysisStart ?? undefined} saved={saved} update={update} />}
+            <h1>{TEXT.title}</h1>
+            <nav className="fb-tabs" aria-label={TEXT.title}>
+              {(['training', 'practice', 'analysis'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  className={`fb-tab${tab === t ? ' fb-tab-current' : ''}`}
+                  aria-current={tab === t ? 'page' : undefined}
+                  onClick={() => {
+                    setTab(t);
+                    setAnalysisStart(null);
+                    setPracticeStart(null);
+                  }}
+                >
+                  {TEXT.tabs[t]}
+                </button>
+              ))}
+            </nav>
+            {/* I Analyse er Guide hjælpen til skærmen (SPEC-design-som-forsiden.md, Del 3). */}
+            {tab !== 'analysis' && <Info topic={TEXT.title}>{TEXT.help.tabs}</Info>}
           </>
         )}
-        {frame && <Footer />}
-      </main>
-    </>
+      </header>
+      {failed && (
+        <p role="alert" className="fb-note">
+          {TEXT.saveFailed}
+        </p>
+      )}
+      {!bank ? (
+        <p role="status" className="fb-note">
+          {loadFailed ? TEXT.loadFailed : TEXT.loading}
+        </p>
+      ) : (
+        <>
+          {tab === 'training' && (
+            <Træning bank={bank} saved={saved} update={update} techniques={techniques} onOpenAnalysis={openAnalysis} onOpenPractice={openPractice} onSession={setInSession} startSession={start} />
+          )}
+          {tab === 'practice' && (
+            <Selvvalgt bank={bank} saved={saved} update={update} techniques={techniques} startTechnique={practiceStart ?? undefined} />
+          )}
+          {tab === 'analysis' && <Analysevindue bank={bank} start={analysisStart ?? undefined} saved={saved} update={update} />}
+        </>
+      )}
+    </Ramme>
   );
 }
