@@ -1,34 +1,22 @@
-import { tx } from '../i18n';
+import { getLang, tx } from '../i18n';
+import DATA from './topbjaelke.json';
 
 /**
  * Sidefoden (SPEC-sidefod.md): ens med forsidens kompakte sidefod på www.kontraktbridge.dk, efter målene under Afklaret
  * i SPEC-ny-forside.md. Logo og "Om mig og kontakt", kolonnerne Trænere og Opslag og ©-linjen; Om mig og Kontakt står på
- * om-mig-siden. Den står nederst på forsiden og sporenes skærme, ikke i en session og ikke i dialoger. De fem spor og
- * modulet Analyse (SPEC-analyse-modul.md) åbnes i appen med adresse (`#fordeling`, `#analyse` osv.), så de også virker
- * offline; links ud af appen åbnes i samme vindue og virker kun online.
+ * om-mig-siden. Den står nederst på appens skærme, ikke i en session og ikke i dialoger. Listerne er de fælles fra
+ * `topbjaelke.json` (../SPEC-navigation-og-layout.md, del 2c) med de samme adresser som topbjælken: appens egne skærme
+ * er `/fordelingstraeneren/#…`, som i den udgivne app kun skifter # og derfor også virker offline. Links ud af appen
+ * åbnes i samme vindue og virker kun online.
  */
 export function Footer() {
-  const trainers = [
-    { href: '/konventionstraener/', title: tx('Konventionstræner', 'Convention trainer') },
-    { href: '#fordeling', title: tx('Fordeling', 'Distribution') },
-    { href: '#pointregnskab', title: tx('Pointregnskab', 'Point count') },
-    { href: '#farvebehandling', title: tx('Farvebehandling', 'Suit combinations') },
-    { href: '#haandevaluering', title: tx('Håndevaluering', 'Hand evaluation') },
-    // Modspil efter Håndevaluering (SPEC-modspil-v2.md, trin 3, Franks svar 11).
-    { href: '#modspil', title: tx('Modspil', 'Defence') },
-  ];
-  const reference = [
-    { href: '#analyse', title: tx('Analyse', 'Analysis') },
-    { href: '/ordbog/', title: tx('Bridgeordbog', 'Bridge dictionary') },
-    { href: '/scoring/', title: tx('Scoring i bridge', 'Scoring in bridge') },
-  ];
-  const column = (id: string, heading: string, links: { href: string; title: string }[]) => (
+  const column = (id: string, heading: string, links: typeof DATA.opslag) => (
     <nav className="site-footer-col" aria-labelledby={id}>
       <h2 id={id}>{heading}</h2>
       <ul>
         {links.map((l) => (
-          <li key={l.href}>
-            <a href={l.href}>{l.title}</a>
+          <li key={l.id}>
+            <a href={l.href}>{l.navn[getLang()]}</a>
           </li>
         ))}
       </ul>
@@ -37,7 +25,8 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer-top">
-        <div className="site-footer-about">
+        {/* "Om mig og kontakt" brydes ikke: på en smal telefon står knappen på sin egen linje. */}
+        <div className="site-footer-about" style={{ flexWrap: 'wrap' }}>
           <a className="site-footer-name" href="https://www.kontraktbridge.dk/">
             <span className="kb-logo" aria-hidden="true">
               7NT
@@ -45,13 +34,13 @@ export function Footer() {
             Kontraktbridge
           </a>
           <p>{tx('Gratis bridgetræning i browseren. Lavet af Frank Pedersen.', 'Free bridge training in the browser. Made by Frank Pedersen.')}</p>
-          <a className="site-footer-cta" href="/om-mig/">
+          <a className="site-footer-cta" href="/om-mig/" style={{ whiteSpace: 'nowrap' }}>
             {tx('Om mig og kontakt', 'About me and contact')} <span className="site-footer-arrow" aria-hidden="true">→</span>
           </a>
         </div>
         <div className="site-footer-cols">
-          {column('site-footer-trainers', tx('Trænere', 'Trainers'), trainers)}
-          {column('site-footer-reference', tx('Opslag', 'Reference'), reference)}
+          {column('site-footer-trainers', DATA.grupper.traenere[getLang()], DATA.traenere)}
+          {column('site-footer-reference', DATA.grupper.opslag[getLang()], DATA.opslag)}
         </div>
       </div>
       <p className="site-footer-legal">

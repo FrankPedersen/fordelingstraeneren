@@ -498,6 +498,6 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
   it('går tilbage til forsiden', async () => {
     await openFarvebehandling();
     tilbage('Trænere');
-    expect(screen.getByRole('heading', { name: 'Fordelingstræneren' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Trænere' })).toBeTruthy();
   });
 });

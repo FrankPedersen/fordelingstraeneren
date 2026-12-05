@@ -6,7 +6,7 @@ The analysis finds the line in one suit that gives the best chance of the tricks
 
 ## 1 Introduction and the app
 
-Suit combinations is a track in Fordelingstræneren that teaches you to play one suit as well as possible. The analysis is the track's tool: you choose the cards and the goal, and it shows the best lines with their chance, the average number of tricks and the layouts the lines win and lose on.
+Suit combinations is one of the trainers on Kontraktbridge and teaches you to play one suit as well as possible. The analysis is the track's tool: you choose the cards and the goal, and it shows the best lines with their chance, the average number of tricks and the layouts the lines win and lose on.
 
 The app is at [www.kontraktbridge.dk/fordelingstraeneren](https://www.kontraktbridge.dk/fordelingstraeneren/) and works in all modern browsers, also on phones and tablets. It can be installed as an app and used offline.
 

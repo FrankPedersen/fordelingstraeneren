@@ -6,7 +6,7 @@ Analysen finder den linje i én farve, der giver størst chance for det nødvend
 
 ## 1 Introduktion og appen
 
-Farvebehandling er et spor i Fordelingstræneren, der lærer dig at spille én farve bedst muligt. Analysen er sporets værktøj: du vælger kortene og målet, og den viser de bedste linjer med chance, gennemsnitligt antal stik og de sidninger, linjerne vinder og taber på.
+Farvebehandling er et spor blandt trænerne på Kontraktbridge, der lærer dig at spille én farve bedst muligt. Analysen er sporets værktøj: du vælger kortene og målet, og den viser de bedste linjer med chance, gennemsnitligt antal stik og de sidninger, linjerne vinder og taber på.
 
 Appen ligger på [www.kontraktbridge.dk/fordelingstraeneren](https://www.kontraktbridge.dk/fordelingstraeneren/) og virker i alle moderne browsere, også på telefon og tablet. Den kan installeres som app og bruges uden net.
 

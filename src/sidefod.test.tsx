@@ -19,15 +19,17 @@ describe('Sidefoden', () => {
     expect(screen.getByRole('link', { name: 'Om mig og kontakt' }).getAttribute('href')).toBe('/om-mig/');
     expect(links('Trænere')).toEqual([
       ['Konventionstræner', '/konventionstraener/'],
-      ['Fordeling', '#fordeling'],
-      ['Pointregnskab', '#pointregnskab'],
-      ['Farvebehandling', '#farvebehandling'],
-      ['Håndevaluering', '#haandevaluering'],
-      // Modspil efter Håndevaluering (SPEC-modspil-v2.md, trin 3, Franks svar 11; Franks ja 21. nov. 2026).
-      ['Modspil', '#modspil'],
+      ['Fordeling', '/fordelingstraeneren/#fordeling'],
+      ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'],
+      ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'],
+      // Den fælles liste (../SPEC-navigation-og-layout.md, del 2c): Spilplan før Håndevaluering og Post Mortem sidst.
+      ['Spilplan', '/fordelingstraeneren/#spilplan'],
+      ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
+      ['Modspil', '/fordelingstraeneren/#modspil'],
+      ['Post Mortem', '/postmortem/'],
     ]);
     expect(links('Opslag')).toEqual([
-      ['Analyse', '#analyse'],
+      ['Analyse', '/fordelingstraeneren/#analyse'],
       ['Bridgeordbog', '/ordbog/'],
       ['Scoring i bridge', '/scoring/'],
     ]);
@@ -49,7 +51,7 @@ describe('Sidefoden', () => {
     setLang('en');
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'About me and contact' }).getAttribute('href')).toBe('/om-mig/');
-    expect(links('Trainers').map((l) => l[0])).toEqual(['Convention trainer', 'Distribution', 'Point count', 'Suit combinations', 'Hand evaluation', 'Defence']);
+    expect(links('Trainers').map((l) => l[0])).toEqual(['Convention trainer', 'Distribution', 'Point count', 'Suit combinations', 'Game plan', 'Hand evaluation', 'Defence', 'Post Mortem']);
     expect(links('Reference').map((l) => l[0])).toEqual(['Analysis', 'Bridge dictionary', 'Scoring in bridge']);
     expect(document.querySelector('footer')?.textContent).toContain('Free bridge training in the browser. Made by Frank Pedersen.');
     expect(document.querySelector('footer')?.textContent).not.toMatch(/[æøåÆØÅ]/);

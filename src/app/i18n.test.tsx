@@ -78,11 +78,11 @@ describe('Engelsk', () => {
 
   it('skifter hele forsiden til engelsk, gemmer valget og skifter tilbage', () => {
     render(<App />);
-    click('Skift sprog til engelsk');
+    click('English');
     expect(screen.getByRole('button', { name: 'Start with Distribution' })).toBeTruthy();
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.language).toBe('en');
     expectEnglish('forsiden');
-    click('Switch language to Danish');
+    click('Dansk');
     expect(screen.getByRole('button', { name: 'Start med Fordeling' })).toBeTruthy();
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.language).toBe('da');
   });

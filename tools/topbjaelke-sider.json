@@ -1,0 +1,24 @@
+{
+  "om": "Trænernes sider til node ../Forside/tools/tjek_topbjaelke.mjs --sider=tools/topbjaelke-sider.json --url=<egen server> (../SPEC-navigation-og-layout.md, Kontrollen). Appens forside, de seks spors forsider, Analyse og et udvalg af underskærme. Felterne er forklaret i Forside/tools/topbjaelke-sider.json.",
+  "rod": "/fordelingstraeneren/",
+  "sider": [
+    { "sti": "", "sektion": "traenere", "engelsk": true, "gruppe": "traenere", "punkt": "oversigt" },
+    { "sti": "#indstillinger", "sektion": "traenere", "engelsk": true, "gruppe": "traenere", "punkt": "oversigt", "under": true },
+    { "sti": "#vejledning", "sektion": "traenere", "engelsk": true, "gruppe": "traenere", "punkt": "oversigt", "under": true },
+    { "sti": "#klubaften", "sektion": "traenere", "engelsk": true, "gruppe": "traenere", "punkt": "oversigt", "under": true },
+    { "sti": "#fordeling", "sektion": "fordeling", "engelsk": true, "gruppe": "traenere", "punkt": "fordeling" },
+    { "sti": "#fordeling/huskepalads", "sektion": "fordeling", "engelsk": true, "gruppe": "traenere", "punkt": "fordeling", "under": true },
+    { "sti": "#pointregnskab", "sektion": "pointregnskab", "engelsk": true, "gruppe": "traenere", "punkt": "pointregnskab" },
+    { "sti": "#pointregnskab/indstillinger", "sektion": "pointregnskab", "engelsk": true, "gruppe": "traenere", "punkt": "pointregnskab", "under": true },
+    { "sti": "#farvebehandling", "sektion": "farvebehandling", "engelsk": true, "gruppe": "traenere", "punkt": "farvebehandling" },
+    { "sti": "#farvebehandling/data", "sektion": "farvebehandling", "engelsk": true, "gruppe": "traenere", "punkt": "farvebehandling", "under": true },
+    { "sti": "#spilplan", "sektion": "spilplan", "engelsk": true, "gruppe": "traenere", "punkt": "spilplan" },
+    { "sti": "#spilplan/indstillinger", "sektion": "spilplan", "engelsk": true, "gruppe": "traenere", "punkt": "spilplan", "under": true },
+    { "sti": "#modspil", "sektion": "modspil", "engelsk": true, "gruppe": "traenere", "punkt": "modspil" },
+    { "sti": "#modspil/indstillinger", "sektion": "modspil", "engelsk": true, "gruppe": "traenere", "punkt": "modspil", "under": true },
+    { "sti": "#haandevaluering", "sektion": "haandevaluering", "engelsk": true, "gruppe": "traenere", "punkt": "haandevaluering" },
+    { "sti": "#haandevaluering/indstillinger", "sektion": "haandevaluering", "engelsk": true, "gruppe": "traenere", "punkt": "haandevaluering", "under": true },
+    { "sti": "#haandevaluering/hvilken-model", "sektion": "haandevaluering", "engelsk": true, "gruppe": "traenere", "punkt": "haandevaluering", "under": true },
+    { "sti": "#analyse", "sektion": "analyse", "engelsk": true, "gruppe": "opslag", "punkt": "analyse" }
+  ]
+}

@@ -14,8 +14,8 @@ export default defineConfig({
       // Skrifterne gemmes offline sammen med resten af appen (SPEC-design-som-forsiden.md).
       workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
       manifest: {
-        name: 'Fordelingstræneren',
-        short_name: 'Fordeling',
+        name: 'Kontraktbridge – Trænere',
+        short_name: 'Kontraktbridge',
         description: 'Træn hånd-fordelinger i bridge – fem minutter om dagen.',
         lang: 'da',
         display: 'standalone',

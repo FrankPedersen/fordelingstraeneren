@@ -1,18 +1,293 @@
+import { createContext, useContext, useEffect, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { getLang, vaelgSprog, type Lang } from '../i18n';
+import { adresseAf, gaaTil, useAdresse } from './adresse';
+import DATA from './topbjaelke.json';
+import './topbjaelke.css';
+import { useLang } from './useLang';
+
+type Gruppe = 'traenere' | 'opslag';
+type Sektion = keyof typeof DATA.sektioner;
+type Punkt = { id: string; navn: { da: string; en: string }; under?: { da: string; en: string }; href: string };
+
+/** Sprogknappens handling. App skriver også `settings.language`; en skærm uden App skriver kun `lang`. */
+export const SprogSkift = createContext<(lang: Lang) => void>(vaelgSprog);
+
+/** Linkene til appens forside åbnes i appen uden en ny post i historikken. */
+const FORSIDEN = DATA.sektioner.traenere.href;
+
+/** Sektionen efter skærmen: sporets navn, og Trænere på appens forside og dens underskærme. */
+function sektionAf(adresse: string): Sektion {
+  const foerste = adresse.split('/')[0];
+  return foerste in DATA.sektioner ? (foerste as Sektion) : 'traenere';
+}
+
+/** Som tekstlinket "← <forælder>": til skærmen uden en ny post (`gaaTil`); med en ændringstast er det et link. */
+function iAppen(adresse: string, foer?: () => void) {
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    foer?.();
+    gaaTil(adresse);
+  };
+}
+
+function Brand() {
+  return (
+    <a className="tb-brand" href="/" aria-label="Kontraktbridge">
+      <span className="tb-logo" aria-hidden="true">
+        7NT
+      </span>
+      <span className="tb-navn">Kontraktbridge</span>
+    </a>
+  );
+}
+
 /**
- * Topbjælken (SPEC-forside-spor.md, Topbjælken): den smalle sorte bjælke helt øverst på forsiden og sporenes skærme,
- * som på alle sider på www.kontraktbridge.dk. Ikke i en session og ikke i dialoger. Ingen menu og ingen sprogknap;
- * sprogknappen står i appens hoved. Farverne er ens i lys og mørk tilstand (`footer-bg`, `footer-text`, `footer-accent`).
+ * Den fælles topbjælke på www.kontraktbridge.dk (../SPEC-navigation-og-layout.md, del 2c): samme markup, klasser og
+ * opførsel som Forsides assets/topbjaelke.js. Stilen og listerne er kopier af Forsides (`topbjaelke.css` og
+ * `topbjaelke.json`) og rettes kun dér. Sektionen følger skærmens adresse; på en underskærm er sektionsnavnet et link
+ * til sektionens forside. Bjælken står ikke i en session.
  */
 export function TopBar() {
-  return (
-    <header className="topbar">
-      <a className="topbar-brand" href="https://www.kontraktbridge.dk/">
-        <span className="kb-logo" aria-hidden="true">
-          7NT
+  const adresse = useAdresse();
+  const lang = useLang();
+  const skiftSprog = useContext(SprogSkift);
+  const [panel, setPanel] = useState<Gruppe | null>(null);
+  const [menu, setMenu] = useState(false);
+  const rod = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const burger = useRef<HTMLButtonElement>(null);
+  const knap = (g: Gruppe) => rod.current?.querySelector<HTMLButtonElement>(`[aria-controls="tb-panel-${g}"]`);
+
+  const noegle = sektionAf(adresse);
+  const sektion = DATA.sektioner[noegle];
+  // En underskærm: alt andet end appens forside, et spors forside og Analyse.
+  const under = adresse !== '' && adresse !== noegle;
+  const t = (o: { da: string; en: string }) => o[getLang()];
+
+  const lukPanel = (fokus: boolean) => {
+    if (fokus && panel) knap(panel)?.focus();
+    setPanel(null);
+  };
+  const lukMenu = () => {
+    setMenu(false);
+    burger.current?.focus();
+  };
+
+  // Et klik uden for lukker panelet; rammer klikket intet, der selv kan få fokus, går fokus tilbage til knappen.
+  useEffect(() => {
+    if (!panel) return;
+    const klik = (e: globalThis.MouseEvent) => {
+      const maal = e.target as Element;
+      if (knap(panel)?.contains(maal) || document.getElementById(`tb-panel-${panel}`)?.contains(maal)) return;
+      lukPanel(!maal.closest?.('a, button, input, select, textarea, summary, [tabindex]'));
+    };
+    const tast = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      lukPanel(true);
+    };
+    document.addEventListener('click', klik);
+    document.addEventListener('keydown', tast);
+    return () => {
+      document.removeEventListener('click', klik);
+      document.removeEventListener('keydown', tast);
+    };
+  });
+
+  // Menu-dialogen: fokus flytter til ✕ og bliver i dialogen, Esc og et tryk uden for lukker, og siden bagved står stille.
+  useEffect(() => {
+    if (!menu) return;
+    document.documentElement.style.overflow = 'hidden';
+    dialog.current?.querySelector<HTMLElement>('.tb-luk')?.focus();
+    const tast = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        lukMenu();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialog.current) return;
+      const alle = [...dialog.current.querySelectorAll<HTMLElement>('a, button')];
+      const foerst = alle[0];
+      const sidst = alle[alle.length - 1];
+      if (!dialog.current.contains(document.activeElement)) {
+        e.preventDefault();
+        foerst.focus();
+      } else if (e.shiftKey && document.activeElement === foerst) {
+        e.preventDefault();
+        sidst.focus();
+      } else if (!e.shiftKey && document.activeElement === sidst) {
+        e.preventDefault();
+        foerst.focus();
+      }
+    };
+    const klik = (e: globalThis.MouseEvent) => {
+      if ((e.target as Element).classList.contains('tb-bag')) lukMenu();
+    };
+    document.addEventListener('keydown', tast);
+    document.addEventListener('click', klik);
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.removeEventListener('click', klik);
+      document.removeEventListener('keydown', tast);
+    };
+  }, [menu]);
+
+  // Bliver vinduet bredt, er der ingen menu-dialog, og bliver det smalt, intet panel.
+  useEffect(() => {
+    const bred = window.matchMedia?.('(min-width: 1000px)');
+    if (!bred?.addEventListener) return;
+    const skift = (m: MediaQueryListEvent) => (m.matches ? setMenu(false) : setPanel(null));
+    bred.addEventListener('change', skift);
+    return () => bred.removeEventListener('change', skift);
+  }, []);
+
+  /** Et punkt; `valg` lukker panelet eller menu-dialogen. */
+  const link = (p: Punkt, valg: (() => void) | undefined, klasse?: string) => (
+    <a
+      key={p.id}
+      className={klasse}
+      href={p.href}
+      aria-current={p.id === sektion.punkt ? 'page' : undefined}
+      onClick={p.href === FORSIDEN ? iAppen('', valg) : valg}
+    >
+      {p.under ? (
+        <>
+          <b>{t(p.navn)}</b>
+          <span>{t(p.under)}</span>
+        </>
+      ) : (
+        t(p.navn)
+      )}
+    </a>
+  );
+  const valgIPanel = () => lukPanel(true);
+  // Et valg i menu-dialogen til en adresse med # lukker den (appen bliver stående), og det gør Oversigt også.
+  const valgIMenu = (p: Punkt) => (p.href.includes('#') || p.href === FORSIDEN ? lukMenu : undefined);
+
+  const liste = (punkter: Punkt[], klasse: string) => (
+    <ul className={klasse}>
+      {punkter.map((p) => (
+        <li key={p.id}>{link(p, valgIPanel)}</li>
+      ))}
+    </ul>
+  );
+  const gruppe = (id: Gruppe, indhold: ReactNode) => (
+    <div
+      className="tb-gruppe"
+      onBlur={(e: FocusEvent) => {
+        if (panel === id && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanel(null);
+      }}
+    >
+      <button
+        className="tb-knap"
+        type="button"
+        aria-expanded={panel === id}
+        aria-controls={`tb-panel-${id}`}
+        aria-current={sektion.gruppe === id ? 'true' : undefined}
+        onClick={() => setPanel(panel === id ? null : id)}
+      >
+        {t(DATA.grupper[id])}
+        <span className="tb-pil" aria-hidden="true">
+          ▾
         </span>
-        <span className="topbar-name">Kontraktbridge</span>
-      </a>
-      <span className="topbar-app">Fordelingstræneren</span>
-    </header>
+      </button>
+      <div className={`tb-panel tb-panel-${id}`} id={`tb-panel-${id}`} hidden={panel !== id}>
+        {indhold}
+      </div>
+    </div>
+  );
+  const sprogknap = (id: string) => (
+    <button className="tb-lang" id={id} type="button" lang={lang === 'en' ? 'da' : 'en'} onClick={() => skiftSprog(lang === 'en' ? 'da' : 'en')}>
+      {t(DATA.tekster.sprog)}
+    </button>
+  );
+  const menuGruppe = (id: Gruppe, klasse: string, indhold: ReactNode) => (
+    <nav className={klasse} aria-labelledby={`tb-menu-${id}`}>
+      <div className="tb-menu-titel" id={`tb-menu-${id}`}>
+        {t(DATA.grupper[id])}
+      </div>
+      {indhold}
+    </nav>
+  );
+
+  return (
+    <div id="topbjaelke" data-sektion={noegle} data-under={under ? '' : undefined} data-sprog="" ref={rod}>
+      <nav className="tb-bar" aria-label={t(DATA.tekster.hovedmenu)}>
+        <div className="tb-venstre">
+          <Brand />
+          <span className="tb-skille" aria-hidden="true">
+            /
+          </span>
+          {under ? (
+            <a className="tb-sektion" href={sektion.href} onClick={iAppen(adresseAf(new URL(sektion.href, window.location.href).hash))}>
+              {t(sektion.navn!)}
+            </a>
+          ) : (
+            <span className="tb-sektion" aria-current="page">
+              {t(sektion.navn!)}
+            </span>
+          )}
+        </div>
+        <div className="tb-hoejre">
+          {gruppe(
+            'traenere',
+            <>
+              {liste(DATA.traenere, 'tb-liste')}
+              <div className="tb-panel-fod">{link(DATA.oversigt, valgIPanel, 'tb-oversigt')}</div>
+            </>,
+          )}
+          {gruppe('opslag', liste(DATA.opslag, 'tb-liste tb-lille'))}
+          {link(DATA.omMig, undefined, 'tb-om')}
+          {sprogknap('langBtn')}
+          <button
+            className="tb-burger"
+            type="button"
+            ref={burger}
+            aria-label={t(DATA.tekster.aabnMenu)}
+            aria-expanded={menu}
+            aria-controls="tb-menu"
+            onClick={() => {
+              setPanel(null);
+              setMenu(true);
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2f3f4" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+      {createPortal(
+        <>
+          <div className="tb-bag" hidden={!menu} />
+          <div className="tb-menu" id="tb-menu" ref={dialog} hidden={!menu} role="dialog" aria-modal="true" aria-label={t(DATA.tekster.menu)}>
+            <div className="tb-menu-top">
+              <Brand />
+              <div className="tb-menu-knapper">
+                {sprogknap('langBtnMenu')}
+                <button className="tb-luk" id="tb-luk" type="button" aria-label={t(DATA.tekster.lukMenu)} onClick={lukMenu}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            {menuGruppe(
+              'traenere',
+              'tb-menu-gruppe',
+              <>
+                {DATA.traenere.map((p) => link(p, valgIMenu(p)))}
+                {link(DATA.oversigt, valgIMenu(DATA.oversigt), 'tb-oversigt')}
+              </>,
+            )}
+            {menuGruppe('opslag', 'tb-menu-gruppe tb-lille', DATA.opslag.map((p) => link(p, valgIMenu(p))))}
+            <div className="tb-menu-bund">{link(DATA.omMig, undefined, 'tb-menu-om')}</div>
+          </div>
+        </>,
+        document.body,
+      )}
+    </div>
   );
 }

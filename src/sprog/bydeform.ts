@@ -87,6 +87,9 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   /^Øv .*i Selvvalgt$/,
   'Vælg fil',
   /^Vælg en fil med .+ data$/,
+  // Topbjælkens ☰ og ✕ (topbjaelke.json; ../SPEC-navigation-og-layout.md, del 2)
+  'Åbn menuen',
+  'Luk menuen',
   // Navne på opgaver og øvelser
   'Spil den selv',
   'Find hullet',
