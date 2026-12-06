@@ -2,11 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
-import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { heExportDue, HE_STORAGE_KEY, loadHeSaved, modelOf, saveHeSaved, type HeSaved } from '../storage';
 import { warmupQueue } from '../training/deck';
 import { HvilkenModel } from './HvilkenModel';
@@ -97,28 +96,28 @@ export default function HaandevalueringScreen({ onBack, start = false }: { onBac
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
   return (
-    <>
-      {frame && <TopBar />}
-      <main className={`screen he-screen${modelOpen || view === 'settings' ? ' wide-screen settings-grid' : view === 'session' ? ' wide-screen' : ''}`}>
-        {/* Sporets hoved står på forsiden og i sessionen; Indstillinger og "Hvilken model?" har deres eget med tekstlinket. */}
-        {(view === 'session' || (view === 'home' && !modelOpen)) && (
-          <header className="screen-head">
-            <Tilbagelink til="" onClick={onBack} />
-            <h1>{TEXT.title}</h1>
-            <Info topic={TEXT.title}>{modelOf(saved) === 'normal' ? TEXT.normal.help.screen : TEXT.help.screen}</Info>
-            <span className="he-level">{TEXT.level(saved.level)}</span>
-          </header>
-        )}
-        {failed && (
-          <p role="alert" className="he-note">
-            {TEXT.saveFailed}
-          </p>
-        )}
-        {modelOpen && <HvilkenModel saved={saved} update={update} from={view} onBack={() => gaaTil(`${SPOR}/session`)} />}
-        {content}
-        {frame && <Footer />}
-      </main>
-    </>
+    <Ramme
+      vis={frame}
+      className={`screen he-screen${modelOpen || view === 'settings' ? '' : view === 'session' ? ' wide-screen' : ` ${SPALTER}`}`}
+      skabelon={modelOpen || view === 'settings' ? 'smal' : view === 'session' ? undefined : 'bred'}
+    >
+      {/* Sporets hoved står på forsiden og i sessionen; Indstillinger og "Hvilken model?" har deres eget med tekstlinket. */}
+      {(view === 'session' || (view === 'home' && !modelOpen)) && (
+        <header className="screen-head">
+          <Tilbagelink til="" onClick={onBack} />
+          <h1>{TEXT.title}</h1>
+          <Info topic={TEXT.title}>{modelOf(saved) === 'normal' ? TEXT.normal.help.screen : TEXT.help.screen}</Info>
+          <span className="he-level">{TEXT.level(saved.level)}</span>
+        </header>
+      )}
+      {failed && (
+        <p role="alert" className="he-note">
+          {TEXT.saveFailed}
+        </p>
+      )}
+      {modelOpen && <HvilkenModel saved={saved} update={update} from={view} onBack={() => gaaTil(`${SPOR}/session`)} />}
+      {content}
+    </Ramme>
   );
 }
 
@@ -139,7 +138,7 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
   const cards = warmupQueue(saved.items, today, model).length;
   return (
     <>
-      <div className="stats">
+      <div className={`stats ${SPALTE.venstre}`}>
         <div className="stat">
           <span className="stat-value">{streak}</span>
           <span className="stat-label">{TEXT.daysInRow(streak)}</span>
@@ -149,7 +148,7 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
           <span className="stat-label">{TEXT.xp}</span>
         </div>
       </div>
-      <section className="card">
+      <section className={`card ${SPALTE.venstre}`}>
         <div className="with-info">
           <h2>{TEXT.today}</h2>
           <Info topic={TEXT.today}>{t.help.today}</Info>
@@ -165,14 +164,14 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
         <p className="he-note">{TEXT.ownTrack}</p>
       </section>
       {heExportDue(saved, today) && (
-        <section className="card" aria-label={TEXT.data}>
+        <section className={`card ${SPALTE.venstre}`} aria-label={TEXT.data}>
           <p className="he-note">{TEXT.exportReminder}</p>
           <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadHeExport(saved) })}>
             {TEXT.exportNow}
           </button>
         </section>
       )}
-      <section className="card" aria-labelledby="he-techniques">
+      <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="he-techniques">
         <div className="with-info">
           <h2 id="he-techniques">{TEXT.techniques}</h2>
           <Info topic={TEXT.techniques}>{t.help.techniques}</Info>
@@ -186,7 +185,7 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
           ))}
         </dl>
       </section>
-      <div className="with-info">
+      <div className={`with-info ${SPALTE.venstre}`}>
         <button type="button" className="btn" onClick={onSettings}>
           {TEXT.settings}
         </button>

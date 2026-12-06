@@ -4,11 +4,10 @@ import { formatInt } from '../../engine/format';
 import { randomSeed } from '../../engine/rng';
 import { streakOn } from '../../engine/streak';
 import { getLang } from '../../i18n';
-import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { bedoemUdspil, hentDatasaet, lavFindUdspil, type Datasaet, type FindUdspilOpgave, type UdspilSvar } from '../model/findUdspil';
 import { profilNavn } from '../model/metoder';
 import { loadMsSaved, msExportDue, MS_STORAGE_KEY, saveMsSaved, type MsSaved } from '../storage';
@@ -241,18 +240,18 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
   }
 
   return (
-    <>
-      {frame && <TopBar />}
-      <main className={`screen ms-screen${view === 'settings' ? ' wide-screen settings-grid' : ''}`}>
-        {failed && (
-          <p role="alert" className="ms-note">
-            {T.gemFejl}
-          </p>
-        )}
-        {indhold}
-        {frame && <Footer />}
-      </main>
-    </>
+    <Ramme
+      vis={frame}
+      className={`screen ms-screen${view === 'home' ? ` ${SPALTER}` : ''}`}
+      skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
+    >
+      {failed && (
+        <p role="alert" className="ms-note">
+          {T.gemFejl}
+        </p>
+      )}
+      {indhold}
+    </Ramme>
   );
 }
 
@@ -278,7 +277,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
         <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
         <span className="ms-niveau">{T.niveau(saved.level)}</span>
       </header>
-      <div className="stats">
+      <div className={`stats ${SPALTE.venstre}`}>
         <div className="stat">
           <span className="stat-value">{streak}</span>
           <span className="stat-label">{T.dageITraek(streak)}</span>
@@ -288,7 +287,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
           <span className="stat-label">{T.xp}</span>
         </div>
       </div>
-      <section className="card" aria-labelledby="ms-i-dag">
+      <section className={`card ${SPALTE.venstre}`} aria-labelledby="ms-i-dag">
         <div className="with-info">
           <h2 id="ms-i-dag">{T.iDag}</h2>
           <Info topic={T.iDag}>{T.hjaelp.iDag}</Info>
@@ -304,14 +303,14 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
         <p className="ms-note">{T.egetSpor}</p>
       </section>
       {msExportDue(saved, today) && (
-        <section className="card" aria-label={T.data}>
+        <section className={`card ${SPALTE.venstre}`} aria-label={T.data}>
           <p className="ms-note">{T.eksportPaamindelse}</p>
           <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadMsExport(saved) })}>
             {T.eksportNu}
           </button>
         </section>
       )}
-      <section className="card" aria-labelledby="ms-metoder">
+      <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="ms-metoder">
         <div className="with-info">
           <h2 id="ms-metoder">{T.metoder}</h2>
           <Info topic={T.metoder}>{T.hjaelp.metoder}</Info>

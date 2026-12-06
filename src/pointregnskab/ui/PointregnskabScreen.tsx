@@ -2,11 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
-import { Footer } from '../../ui/Footer';
 import { Info } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { loadPrSaved, prExportDue, PR_STORAGE_KEY, savePrSaved, type PrSaved } from '../storage';
 import { warmupQueue } from '../training/deck';
 import { isBossSession } from '../training/session';
@@ -87,27 +86,27 @@ export default function PointregnskabScreen({ onBack, start = false }: { onBack(
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
   return (
-    <>
-      {frame && <TopBar />}
-      <main className={`screen pr-screen${view === 'session' ? ' wide-screen' : view === 'settings' ? ' wide-screen settings-grid' : ''}`}>
-        {/* Sporets hoved står på forsiden og i sessionen; Indstillinger har sit eget med tekstlinket til sporet. */}
-        {view !== 'settings' && (
-          <header className="screen-head">
-            <Tilbagelink til="" onClick={onBack} />
-            <h1>{TEXT.title}</h1>
-            <Info topic={TEXT.title}>{TEXT.help.screen}</Info>
-            <span className="pr-level">{TEXT.level(saved.level)}</span>
-          </header>
-        )}
-        {failed && (
-          <p role="alert" className="pr-note">
-            {TEXT.saveFailed}
-          </p>
-        )}
-        {content}
-        {frame && <Footer />}
-      </main>
-    </>
+    <Ramme
+      vis={frame}
+      className={`screen pr-screen${view === 'session' ? ' wide-screen' : view === 'home' ? ` ${SPALTER}` : ''}`}
+      skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
+    >
+      {/* Sporets hoved står på forsiden og i sessionen; Indstillinger har sit eget med tekstlinket til sporet. */}
+      {view !== 'settings' && (
+        <header className="screen-head">
+          <Tilbagelink til="" onClick={onBack} />
+          <h1>{TEXT.title}</h1>
+          <Info topic={TEXT.title}>{TEXT.help.screen}</Info>
+          <span className="pr-level">{TEXT.level(saved.level)}</span>
+        </header>
+      )}
+      {failed && (
+        <p role="alert" className="pr-note">
+          {TEXT.saveFailed}
+        </p>
+      )}
+      {content}
+    </Ramme>
   );
 }
 
@@ -125,7 +124,7 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
   const cards = warmupQueue(saved.items, today).length;
   return (
     <>
-      <div className="stats">
+      <div className={`stats ${SPALTE.venstre}`}>
         <div className="stat">
           <span className="stat-value">{streak}</span>
           <span className="stat-label">{TEXT.daysInRow(streak)}</span>
@@ -135,7 +134,7 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
           <span className="stat-label">{TEXT.xp}</span>
         </div>
       </div>
-      <section className="card">
+      <section className={`card ${SPALTE.venstre}`}>
         <div className="with-info">
           <h2>{TEXT.today}</h2>
           <Info topic={TEXT.today}>{TEXT.help.today}</Info>
@@ -151,14 +150,14 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
         <p className="pr-note">{TEXT.ownTrack}</p>
       </section>
       {prExportDue(saved, today) && (
-        <section className="card" aria-label={TEXT.data}>
+        <section className={`card ${SPALTE.venstre}`} aria-label={TEXT.data}>
           <p className="pr-note">{TEXT.exportReminder}</p>
           <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadPrExport(saved) })}>
             {TEXT.exportNow}
           </button>
         </section>
       )}
-      <section className="card" aria-labelledby="pr-techniques">
+      <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="pr-techniques">
         <div className="with-info">
           <h2 id="pr-techniques">{TEXT.techniques}</h2>
           <Info topic={TEXT.techniques}>{TEXT.help.techniques}</Info>
@@ -176,7 +175,7 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
           ))}
         </dl>
       </section>
-      <div className="with-info">
+      <div className={`with-info ${SPALTE.venstre}`}>
         <button type="button" className="btn" onClick={onSettings}>
           {TEXT.settings}
         </button>

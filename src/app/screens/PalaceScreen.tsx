@@ -7,9 +7,8 @@ import { Skyline } from '../../ui/Skyline';
 import { gradeProgress } from '../progression';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
-import { Footer } from '../../ui/Footer';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme } from '../../ui/Ramme';
 
 const roomSpan = (r: number) =>
   [
@@ -47,103 +46,99 @@ export function PalaceScreen({ saved, onSave }: PalaceScreenProps) {
   }
 
   return (
-    <>
-      <TopBar />
-      <main className="screen">
-        <header className="screen-head">
-          <Tilbagelink til="fordeling" />
-          <h1>{tx('Huskepalads', 'Memory palace')}</h1>
-          <Info topic={tx('Huskepalads', 'Memory palace')}>
-            {tx(
-              'Et tryk på en station åbner den, så du kan navngive den og skrive dit eget billede og en scene. Rum 2, rum 3 og Loftet åbner, når du når de næste niveauer. Paladsvandring i sessionen øver ruten begge veje.',
-              'Tapping a station opens it, so you can name it and write your own image and a scene. Room 2, room 3 and the Attic open as you reach the next levels. Palace walk in the session practises the route both ways.',
-            )}
-          </Info>
-        </header>
-        <p className="muted small">
+    <Ramme className="screen">
+      <header className="screen-head">
+        <Tilbagelink til="fordeling" />
+        <h1>{tx('Huskepalads', 'Memory palace')}</h1>
+        <Info topic={tx('Huskepalads', 'Memory palace')}>
           {tx(
-            'Paladset er en rute, du kender udenad – fx dit hjem, klubben eller en fast gåtur – med 13 stationer. Station n rummer mønstret med rang n, og hver station har sin scene.',
-            'The palace is a route you know by heart – your home, the club or a regular walk – with 13 stations along it. Station n holds the pattern with rank n, and each station has its own scene.',
+            'Et tryk på en station åbner den, så du kan navngive den og skrive dit eget billede og en scene. Rum 2, rum 3 og Loftet åbner, når du når de næste niveauer. Paladsvandring i sessionen øver ruten begge veje.',
+            'Tapping a station opens it, so you can name it and write your own image and a scene. Room 2, room 3 and the Attic open as you reach the next levels. Palace walk in the session practises the route both ways.',
           )}
-        </p>
+        </Info>
+      </header>
+      <p className="muted small">
+        {tx(
+          'Paladset er en rute, du kender udenad – fx dit hjem, klubben eller en fast gåtur – med 13 stationer. Station n rummer mønstret med rang n, og hver station har sin scene.',
+          'The palace is a route you know by heart – your home, the club or a regular walk – with 13 stations along it. Station n holds the pattern with rank n, and each station has its own scene.',
+        )}
+      </p>
 
-        {palace.rooms.map((room, r) => {
-          const open = isRoomOpen(r + 1, level);
-          return (
-            <section key={r} className="card">
-              <label className="field">
-                <span className="muted small">{roomSpan(r)}</span>
-                <input
-                  value={room.name}
-                  aria-label={tx(`Navn på rum ${r + 1}`, `Name of room ${r + 1}`)}
-                  disabled={!open}
-                  onChange={(e) => setRoomName(r, e.target.value)}
-                />
-              </label>
-              {!open ? (
-                <p className="muted small">
-                  {tx(
-                    `Låses op på niveau ${r + 1}, når mønstrene fra graden ${GRADE_LABEL[GRADES[r - 1]]} er lært.`,
-                    `Unlocks at level ${r + 1}, when the patterns of the grade ${GRADE_LABEL[GRADES[r - 1]]} are learnt.`,
-                  )}
-                </p>
-              ) : r + 1 === LOFT_ROOM ? (
-                <ul className="stations">
-                  {PATTERNS.filter((p) => p.grade === 'epic').map((p) => (
-                    <li key={p.id} className="loft-row">
-                      <Skyline id={p.id} size="sm" label={false} />
-                      <label className="field grow">
-                        <span className="small">
-                          <strong>{p.id}</strong>
+      {palace.rooms.map((room, r) => {
+        const open = isRoomOpen(r + 1, level);
+        return (
+          <section key={r} className="card">
+            <label className="field">
+              <span className="muted small">{roomSpan(r)}</span>
+              <input
+                value={room.name}
+                aria-label={tx(`Navn på rum ${r + 1}`, `Name of room ${r + 1}`)}
+                disabled={!open}
+                onChange={(e) => setRoomName(r, e.target.value)}
+              />
+            </label>
+            {!open ? (
+              <p className="muted small">
+                {tx(
+                  `Låses op på niveau ${r + 1}, når mønstrene fra graden ${GRADE_LABEL[GRADES[r - 1]]} er lært.`,
+                  `Unlocks at level ${r + 1}, when the patterns of the grade ${GRADE_LABEL[GRADES[r - 1]]} are learnt.`,
+                )}
+              </p>
+            ) : r + 1 === LOFT_ROOM ? (
+              <ul className="stations">
+                {PATTERNS.filter((p) => p.grade === 'epic').map((p) => (
+                  <li key={p.id} className="loft-row">
+                    <Skyline id={p.id} size="sm" label={false} />
+                    <label className="field grow">
+                      <span className="small">
+                        <strong>{p.id}</strong>
+                      </span>
+                      <input
+                        value={saved.images[p.id] ?? ''}
+                        placeholder={tx('Dit eget billede', 'Your own image')}
+                        onChange={(e) => setImage(p.id, e.target.value)}
+                      />
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ol className="stations">
+                {palace.stations.map((station, i) =>
+                  station.room !== r + 1 ? null : (
+                    <li key={i}>
+                      <button
+                        type="button"
+                        className="station-row"
+                        aria-expanded={editing === i}
+                        onClick={() => setEditing(editing === i ? null : i)}
+                      >
+                        <span className="station-number">{i + 1}</span>
+                        <Skyline id={station.patternId} size="sm" label={false} />
+                        <span className="grow">
+                          <strong>{station.name.trim() || tx('Stationen har intet navn endnu', 'The station has no name yet')}</strong>
+                          <span className="muted small"> · {imageOf(saved, station.patternId)?.name}</span>
                         </span>
-                        <input
-                          value={saved.images[p.id] ?? ''}
-                          placeholder={tx('Dit eget billede', 'Your own image')}
-                          onChange={(e) => setImage(p.id, e.target.value)}
+                        <span aria-hidden="true">{editing === i ? '▴' : '▾'}</span>
+                      </button>
+                      {editing === i && (
+                        <StationEditor
+                          saved={saved}
+                          station={station}
+                          number={i + 1}
+                          onStation={(patch) => setStation(i, patch)}
+                          onImage={(text) => setImage(station.patternId, text)}
                         />
-                      </label>
+                      )}
                     </li>
-                  ))}
-                </ul>
-              ) : (
-                <ol className="stations">
-                  {palace.stations.map((station, i) =>
-                    station.room !== r + 1 ? null : (
-                      <li key={i}>
-                        <button
-                          type="button"
-                          className="station-row"
-                          aria-expanded={editing === i}
-                          onClick={() => setEditing(editing === i ? null : i)}
-                        >
-                          <span className="station-number">{i + 1}</span>
-                          <Skyline id={station.patternId} size="sm" label={false} />
-                          <span className="grow">
-                            <strong>{station.name.trim() || tx('Stationen har intet navn endnu', 'The station has no name yet')}</strong>
-                            <span className="muted small"> · {imageOf(saved, station.patternId)?.name}</span>
-                          </span>
-                          <span aria-hidden="true">{editing === i ? '▴' : '▾'}</span>
-                        </button>
-                        {editing === i && (
-                          <StationEditor
-                            saved={saved}
-                            station={station}
-                            number={i + 1}
-                            onStation={(patch) => setStation(i, patch)}
-                            onImage={(text) => setImage(station.patternId, text)}
-                          />
-                        )}
-                      </li>
-                    ),
-                  )}
-                </ol>
-              )}
-            </section>
-          );
-        })}
-        <Footer />
-      </main>
-    </>
+                  ),
+                )}
+              </ol>
+            )}
+          </section>
+        );
+      })}
+    </Ramme>
   );
 }
 

@@ -529,50 +529,11 @@
   }
 }
 
-/* Fra 1000 px: forsiden i to spalter (board 13) og opgaven med bordet til venstre (board 14–15). Kun CSS skifter. */
+/*
+ * Fra 1000 px: opgaven med bordet til venstre (board 14–15). Kun CSS skifter. Forsiden står i den brede skabelon
+ * (src/ui/Ramme.tsx og styles.css, ../SPEC-navigation-og-layout.md, del 3) i stedet for board 13's spalter.
+ */
 @media (min-width: 1000px) {
-  .sp-forside {
-    display: grid;
-    grid-template-columns: var(--board-column) minmax(400px, 1fr);
-    grid-template-areas:
-      'hoved hoved'
-      'stats vaelg'
-      'idag vaelg'
-      'paamindelse regel'
-      'indstillinger regel';
-    grid-template-rows: auto auto auto auto 1fr;
-    align-items: start;
-    gap: var(--space-14) 24px;
-  }
-
-  .sp-forside-hoved {
-    grid-area: hoved;
-  }
-
-  .sp-stats {
-    grid-area: stats;
-  }
-
-  .sp-idag {
-    grid-area: idag;
-  }
-
-  .sp-paamindelse {
-    grid-area: paamindelse;
-  }
-
-  .sp-vaelg {
-    grid-area: vaelg;
-  }
-
-  .sp-regel {
-    grid-area: regel;
-  }
-
-  .sp-indstillinger {
-    grid-area: indstillinger;
-  }
-
   .sp-opgave.cols {
     gap: 0 24px;
   }

@@ -10,9 +10,8 @@ import { patternPercent } from '../../ui/text';
 import { albumByGrade, legendaryQuiz, unlockLegendary, type QuizQuestion } from '../album';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
-import { Footer } from '../../ui/Footer';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme } from '../../ui/Ramme';
 
 interface AlbumScreenProps {
   saved: Saved;
@@ -25,59 +24,55 @@ export function AlbumScreen({ saved, onSave }: AlbumScreenProps) {
   const collected = grades.reduce((sum, g) => sum + g.slots.filter((s) => s.entry).length, 0);
 
   return (
-    <>
-      <TopBar />
-      <main className="screen wide-screen card-grid">
-        <header className="screen-head">
-          <Tilbagelink til="fordeling" />
-          <h1>Album</h1>
-          <Info topic="Album">
-            {tx(
-              'Et tryk på en plads viser mønstrets grad, hyppighed og placeringer, og der kan du skrive dit eget billede. Et "?" er et mønster, du ikke har mødt endnu; tallet viser, hvor sjældent det er. Legendariske pladser har knappen "Lås op med tre spørgsmål".',
-              'Tapping a slot shows the pattern’s grade, frequency and arrangements, and there you can write your own image. A "?" is a pattern you have not met yet; the number shows how rare it is. Legendary slots have the button "Unlock with three questions".',
-            )}
-          </Info>
-        </header>
-        <p className="muted small">
+    <Ramme className="screen wide-screen card-grid">
+      <header className="screen-head">
+        <Tilbagelink til="fordeling" />
+        <h1>Album</h1>
+        <Info topic="Album">
           {tx(
-            `${collected} af 39 mønstre samlet. Et mønster samles første gang, det dukker op i en tilfældig hånd i Lynaflæsning. De legendariske kan også låses op med tre rigtige svar.`,
-            `${collected} of 39 patterns collected. A pattern is collected the first time it turns up in a random hand in Lightning reading. The legendary ones can also be unlocked with three right answers.`,
+            'Et tryk på en plads viser mønstrets grad, hyppighed og placeringer, og der kan du skrive dit eget billede. Et "?" er et mønster, du ikke har mødt endnu; tallet viser, hvor sjældent det er. Legendariske pladser har knappen "Lås op med tre spørgsmål".',
+            'Tapping a slot shows the pattern’s grade, frequency and arrangements, and there you can write your own image. A "?" is a pattern you have not met yet; the number shows how rare it is. Legendary slots have the button "Unlock with three questions".',
           )}
-        </p>
-
-        {grades.map(({ grade, slots }) => (
-          <section key={grade} className="card">
-            <h2>
-              {GRADE_LABEL[grade]}{' '}
-              <span className="muted small">
-                {slots.filter((s) => s.entry).length} {tx('af', 'of')} {slots.length}
-              </span>
-            </h2>
-            <div className="album-grid">
-              {slots.map(({ pattern, entry }) => (
-                <button
-                  key={pattern.id}
-                  type="button"
-                  className={`slot${entry ? ' collected' : ''}`}
-                  onClick={() => setOpen(pattern.id)}
-                >
-                  {entry ? <Skyline id={pattern.id} size="sm" label={false} /> : <span className="slot-mark">?</span>}
-                  <strong>{pattern.id}</strong>
-                  <span className="muted small">
-                    {entry ? `× ${entry.count}` : `${tx('1 ud af', '1 in')} ${formatInt(pattern.oneIn)}`}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
-        ))}
-
-        {open && (
-          <SlotDialog saved={saved} pattern={patternById(open)} onSave={onSave} onClose={() => setOpen(null)} />
+        </Info>
+      </header>
+      <p className="muted small">
+        {tx(
+          `${collected} af 39 mønstre samlet. Et mønster samles første gang, det dukker op i en tilfældig hånd i Lynaflæsning. De legendariske kan også låses op med tre rigtige svar.`,
+          `${collected} of 39 patterns collected. A pattern is collected the first time it turns up in a random hand in Lightning reading. The legendary ones can also be unlocked with three right answers.`,
         )}
-        <Footer />
-      </main>
-    </>
+      </p>
+
+      {grades.map(({ grade, slots }) => (
+        <section key={grade} className="card">
+          <h2>
+            {GRADE_LABEL[grade]}{' '}
+            <span className="muted small">
+              {slots.filter((s) => s.entry).length} {tx('af', 'of')} {slots.length}
+            </span>
+          </h2>
+          <div className="album-grid">
+            {slots.map(({ pattern, entry }) => (
+              <button
+                key={pattern.id}
+                type="button"
+                className={`slot${entry ? ' collected' : ''}`}
+                onClick={() => setOpen(pattern.id)}
+              >
+                {entry ? <Skyline id={pattern.id} size="sm" label={false} /> : <span className="slot-mark">?</span>}
+                <strong>{pattern.id}</strong>
+                <span className="muted small">
+                  {entry ? `× ${entry.count}` : `${tx('1 ud af', '1 in')} ${formatInt(pattern.oneIn)}`}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {open && (
+        <SlotDialog saved={saved} pattern={patternById(open)} onSave={onSave} onClose={() => setOpen(null)} />
+      )}
+    </Ramme>
   );
 }
 

@@ -1,9 +1,8 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { tx } from '../../i18n';
 import { BoardColumn } from '../../ui/BoardColumn';
-import { Footer } from '../../ui/Footer';
 import { Tilbagelink } from '../../ui/Tilbagelink';
-import { TopBar } from '../../ui/TopBar';
+import { Ramme } from '../../ui/Ramme';
 
 interface Section {
   title: string;
@@ -357,39 +356,35 @@ export function GuideScreen({ onBack }: { onBack?(): void }) {
     details.scrollIntoView?.({ block: 'start' });
   };
   return (
-    <>
-      <TopBar />
-      <main className="screen guide wide-screen">
-        <header className="screen-head">
-          <Tilbagelink til="" onClick={onBack} />
-          <h1>{tx('Vejledning', 'Guide')}</h1>
-        </header>
-        <div className="guide-cols">
-          <BoardColumn>
-            <nav className="guide-toc" aria-label={tx('Indhold', 'Contents')}>
-              <h2>{tx('Indhold', 'Contents')}</h2>
-              <ul>
-                {list.map((s, i) => (
-                  <li key={s.title}>
-                    <a href={`#guide-${i}`} onClick={(event) => show(event, i)}>
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </BoardColumn>
-          <section className="card">
-            {list.map((s, i) => (
-              <details key={s.title} id={`guide-${i}`} open={i === 0}>
-                <summary>{s.title}</summary>
-                {s.body}
-              </details>
-            ))}
-          </section>
-        </div>
-        <Footer />
-      </main>
-    </>
+    <Ramme className="screen guide wide-screen">
+      <header className="screen-head">
+        <Tilbagelink til="" onClick={onBack} />
+        <h1>{tx('Vejledning', 'Guide')}</h1>
+      </header>
+      <div className="guide-cols">
+        <BoardColumn>
+          <nav className="guide-toc" aria-label={tx('Indhold', 'Contents')}>
+            <h2>{tx('Indhold', 'Contents')}</h2>
+            <ul>
+              {list.map((s, i) => (
+                <li key={s.title}>
+                  <a href={`#guide-${i}`} onClick={(event) => show(event, i)}>
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </BoardColumn>
+        <section className="card">
+          {list.map((s, i) => (
+            <details key={s.title} id={`guide-${i}`} open={i === 0}>
+              <summary>{s.title}</summary>
+              {s.body}
+            </details>
+          ))}
+        </section>
+      </div>
+    </Ramme>
   );
 }
