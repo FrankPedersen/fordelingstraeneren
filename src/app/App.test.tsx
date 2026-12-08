@@ -3,8 +3,9 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { STORAGE_KEY, defaultSaved } from '../engine/storage';
 import App from './App';
+import { knapEllerSporkort } from './info-og-knapper/klik';
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEY)!);
 
 beforeEach(() => {

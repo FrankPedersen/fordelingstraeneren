@@ -11,6 +11,7 @@ import { defaultSaved, STORAGE_KEY } from '../../engine/storage';
 import { setLang } from '../../i18n';
 import { ROOT } from '../../sprog/danskTekst';
 import { defaultMsSaved, MS_STORAGE_KEY } from '../storage';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /*
  * Accepttest 1 i SPEC-modspil.md, trin 2: forsiden viser gruppen Modspil med ét menupunkt og ⓘ på begge sprog, og de
@@ -69,12 +70,12 @@ async function tracksFoer() {
   };
 }
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 /** Kortets tekst under titlen (aria-describedby): beskrivelsen, streak, niveau og mærket. */
 const beskrivelse = (navn: string) => {
-  const knap = screen.getByRole('button', { name: navn });
+  const knap = knapEllerSporkort(navn);
   return document.getElementById(knap.getAttribute('aria-describedby') ?? '')?.textContent ?? '';
 };
 const gruppeTitler = () => [...document.querySelectorAll('section.home-group > .with-info > h2')].map((h) => h.textContent);
@@ -115,8 +116,10 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     // Vurderings ⓘ, sporets ⓘ og kortteksten for Håndevaluering er ændret med SPEC-modelvalg.md (Franks ja 27. nov.)
     // og holdes uden for sammenligningen; resten sammenlignes som før. Spilplans menupunkt og kort og Spilførings ⓘ, der
     // nævner Spilplan, er nye med SPEC-spilplan.md, trin 3 (Franks svar 5 på session 3a), og holdes også udenfor.
+    // Hjælpen til Huskepalads, Album og Klubaften har højst to sætninger fra del 4 af ../SPEC-navigation-og-layout.md
+    // (Franks valg 8. dec. 2026); den sammenlignes i src/app/info-og-knapper/info.test.tsx (rettelser.ts).
     const g = (x: { id: string }) => (x.id === 'evaluation' || x.id === 'play' ? { ...x, help: undefined } : x);
-    const i = (x: { id: string }) => (x.id === 'haandevaluering' ? { ...x, help: undefined } : x);
+    const i = (x: { id: string }) => (['haandevaluering', 'palace', 'album', 'club'].includes(x.id) ? { ...x, help: undefined } : x);
     const c = (x: { track: string }) => (x.track === 'haandevaluering' ? { ...x, description: undefined, help: undefined } : x);
     const udenSpilplan = (x: { track: string }) => x.track !== 'spilplan';
     expect(GROUPS.filter((x) => x.id !== ('defense' as never)).map(g)).toEqual(foer.GROUPS.map(g));
@@ -124,36 +127,40 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     expect(TRACK_CARDS.filter((x) => x.group !== ('defense' as never)).filter(udenSpilplan).map(c)).toEqual(foer.TRACK_CARDS.map(c));
   });
 
-  it('forsiden: Modspil står mellem Spilføring og Vurdering med ét menupunkt og ⓘ til gruppen og kortet på dansk og engelsk', () => {
+  // Fra del 4 af ../SPEC-navigation-og-layout.md er kortet et link uden ⓘ, og gruppens ene ⓘ har kun kortets tekst, fordi
+  // gruppen og sporet begge hedder Modspil og siger næsten det samme (rådgiverens svar 3, Franks valg 8. dec. 2026).
+  it('forsiden: Modspil står mellem Spilføring og Vurdering med ét menupunkt og gruppens ⓘ med kortets tekst på dansk og engelsk', () => {
     render(<App />);
     expect(gruppeTitler()).toEqual(['Optælling', 'Spilføring', 'Modspil', 'Vurdering']);
     const gruppe = modspilGruppe()!;
     expect(gruppe).toBeTruthy();
-    const kort = gruppe.querySelectorAll('button.track-card');
+    const kort = gruppe.querySelectorAll('a.track-card');
     expect(kort).toHaveLength(1);
     expect(kort[0].getAttribute('aria-label')).toBe('Modspil');
     const hjaelp = within(gruppe).getAllByRole('button', { name: /^Hjælp: / });
-    expect(hjaelp).toHaveLength(2);
-    const [gruppensInfo, kortetsInfo] = hjaelp;
-    fireEvent.click(gruppensInfo);
-    expect(within(gruppe).getByText(GROUPS.find((g) => g.id === ('defense' as never))!.help.da)).toBeTruthy();
-    fireEvent.click(kortetsInfo);
-    expect(within(gruppe).getByText(TRACK_CARDS.find((c) => c.track === 'modspil')!.help.da)).toBeTruthy();
+    expect(hjaelp).toHaveLength(1);
+    fireEvent.click(hjaelp[0]);
+    const tekst = (knap: HTMLElement) => {
+      const boks = document.getElementById(knap.getAttribute('aria-controls')!)!;
+      return (boks.querySelector('.info-box-body') ?? boks).textContent?.trim();
+    };
+    expect(gruppe.querySelectorAll('.info-item')).toHaveLength(0);
+    expect(tekst(hjaelp[0])).toBe(TRACK_CARDS.find((c) => c.track === 'modspil')!.help.da);
 
     click('English');
     expect(gruppeTitler()).toEqual(['Counting', 'Declarer play', 'Defence', 'Hand evaluation']);
     const engelsk = modspilGruppe()!;
-    expect(engelsk.querySelector('button.track-card')?.getAttribute('aria-label')).toBe('Defence');
+    expect(engelsk.querySelector('a.track-card')?.getAttribute('aria-label')).toBe('Defence');
     const help = within(engelsk).getAllByRole('button', { name: /^Help: / });
-    expect(help).toHaveLength(2);
+    expect(help).toHaveLength(1);
     if (help[0].getAttribute('aria-expanded') !== 'true') fireEvent.click(help[0]);
-    expect(within(engelsk).getByText(GROUPS.find((g) => g.id === ('defense' as never))!.help.en)).toBeTruthy();
+    expect(tekst(help[0])).toBe(TRACK_CARDS.find((c) => c.track === 'modspil')!.help.en);
   });
 
   it('menupunktet åbner Modspil (#modspil, indlæst dovent) og går tilbage til forsiden; et kig skriver intet', async () => {
     render(<App />);
     const foer = JSON.stringify(Object.keys(localStorage).sort());
-    fireEvent.click(modspilGruppe()!.querySelector('button.track-card')!);
+    fireEvent.click(modspilGruppe()!.querySelector('a.track-card')!);
     expect(await screen.findByRole('heading', { name: 'Modspil', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     expect(window.location.hash).toBe('#modspil');
     expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();

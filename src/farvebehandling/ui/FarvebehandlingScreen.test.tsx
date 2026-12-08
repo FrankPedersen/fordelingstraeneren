@@ -13,6 +13,7 @@ import { defaultFbSaved, FB_STORAGE_KEY, type FbSaved } from '../storage';
 import { filterOptions, NO_FILTER } from '../training/practice';
 import { itemKey, possibleTypes } from '../training/tasks';
 import { TEST_BANK } from '../testBank';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 // Løseren testes for sig i solver/results.test.ts. Her svarer en hurtig løser med E K B 5 / 4 3 2 fra banken, så testene
 // af brugerfladen ikke afhænger af maskinens hastighed.
@@ -40,7 +41,7 @@ vi.mock('../../engine/rng', async (importOriginal) => {
   return { ...actual, randomSeed: () => seeds.next++ };
 });
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const stored = (): FbSaved => JSON.parse(localStorage.getItem(FB_STORAGE_KEY)!);

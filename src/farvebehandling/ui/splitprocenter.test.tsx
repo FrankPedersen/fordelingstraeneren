@@ -9,6 +9,7 @@ import { TEST_BANK } from '../testBank';
 import { grade, makeSplitTask, SPLIT_CARDS, type FbTask, type SplitLevel, type SplitQuestion } from '../training/tasks';
 import { Facit } from './Facit';
 import { Opgave } from './Opgave';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /**
  * Accepttest for Splitprocenter i brugerfladen (SPEC-splitprocenter.md, Accepttest 3, 4 og 5), skrevet før byggeriet.
@@ -60,7 +61,7 @@ afterEach(() => {
   setLang('da');
 });
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const stored = (): FbSaved => JSON.parse(localStorage.getItem(FB_STORAGE_KEY)!);
 /** Sidens tekst med almindelige mellemrum. */
 const pageText = () => (document.body.textContent ?? '').replace(/\s+/g, ' ');
@@ -230,7 +231,9 @@ describe('4 og 5. Splitprocenter i Selvvalgt', () => {
     click('Farvebehandling');
     await screen.findByRole('button', { name: 'Start dagens session' }, { timeout: 10_000 });
     click('Selvvalgt');
-    expect(screen.getAllByRole('button', { name: 'Hjælp: Splitprocenter' }).length).toBeGreaterThan(0);
+    // Fra del 4 af ../SPEC-navigation-og-layout.md er Splitprocenters hjælp et emne i kortets ⓘ ved overskriften Opgavetyper.
+    click('Hjælp: Opgavetyper');
+    expect(screen.getByText('Splitprocenter', { selector: '.info-item > strong' })).toBeTruthy();
     click(/^Splitprocenter\b/);
     if (!Object.values(QUESTION).some((re) => re.test(pageText()))) click(/^Start\b/);
 

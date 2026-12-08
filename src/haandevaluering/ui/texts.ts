@@ -361,7 +361,8 @@ const DA = {
     } as Record<RuleChoice, string>,
 
     help: {
-      screen: `Håndevaluering træner at regne din hånd og at vælge niveau ud fra parrets point. Modellen er hp og støttepoint: hp for begge hænder, og bordet tæller støttepoint, når det har mindst ${SP.mindstTrumf} trumf. Under Indstillinger kan Franks P-model vælges i stedet. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.`,
+      // Niveauet står for sig i help.levelRule, så hvert emne i titlens ⓘ har højst to sætninger (../SPEC-navigation-og-layout.md, del 4).
+      screen: `Håndevaluering træner at regne din hånd og at vælge niveau ud fra parrets point med hp og støttepoint: hp for begge hænder, og bordet tæller støttepoint, når det har mindst ${SP.mindstTrumf} trumf. Under Indstillinger kan Franks P-model vælges i stedet.`,
       today:
         'Dagens plan: opvarmning med nøgletal og kortfarvepoint pr. mønster (de kort, Leitner-systemet har sat til i dag, og op til 3 nye), en lynrunde med hp og opgaver på dit niveau.',
       techniques:
@@ -389,11 +390,13 @@ const DA = {
 
   help: {
     screen:
-      'Håndevaluering træner at regne din hånd med Franks P-model: honnørpoint (E 5, K 3, D 1½, B ½, 10 ¼), og når fittet er fundet også trumflængde og korthed. Parrets P afgør niveauet. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.',
+      'Håndevaluering træner at regne din hånd med Franks P-model: honnørpoint (E 5, K 3, D 1½, B ½, 10 ¼), og når fittet er fundet også trumflængde og korthed; parrets P afgør niveauet.',
+    /** Emnet Niveau i titlens ⓘ, ens for de to modeller. */
+    levelRule: 'Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.',
     today:
       'Dagens plan: opvarmning med nøgletal og kortfarvepoint pr. mønster (de kort, Leitner-systemet har sat til i dag, og op til 3 nye), en lynrunde med honnørpoint og opgaver på dit niveau.',
     start:
-      'En session tager ca. 5 minutter: opvarmning (45 s), lynrunde (45 s), niveauopgaver (150 s) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i streaken, når status vises.',
+      'En session tager ca. 5 minutter: opvarmning (45 s), lynrunde (45 s), niveauopgaver (150 s) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i streaken, når status vises.',
     techniques: 'Nøgletallene og huskereglerne fra P-modellen. Ankrene, genvejen, korthed, stikforventningen og kortfarvepoint pr. mønster øves i opvarmningen.',
     settings: 'Modellen, dit niveau og Håndevalueringens egen eksport og import.',
     model:
@@ -741,7 +744,7 @@ const EN: Texts = {
     },
 
     help: {
-      screen: `Hand evaluation trains valuing your hand and choosing the level from the pair's points. The model is HCP and support points: HCP for both hands, and dummy counts support points when it has at least ${SP.mindstTrumf} trumps. Frank's P model can be chosen under Settings instead. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.`,
+      screen: `Hand evaluation trains valuing your hand and choosing the level from the pair's points with HCP and support points: HCP for both hands, and dummy counts support points when it has at least ${SP.mindstTrumf} trumps. Frank's P model can be chosen under Settings instead.`,
       today:
         "Today's plan: a warm-up with key numbers and shortness points per pattern (the cards the Leitner system has scheduled for today, and up to 3 new ones), a lightning round with HCP and tasks at your level.",
       techniques:
@@ -769,11 +772,12 @@ const EN: Texts = {
 
   help: {
     screen:
-      "Hand evaluation trains valuing your hand with Frank's P-model: honour points (A 5, K 3, Q 1½, J ½, 10 ¼), and once the fit is found also trump length and shortness. The pair's P decides the level. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.",
+      "Hand evaluation trains valuing your hand with Frank's P-model: honour points (A 5, K 3, Q 1½, J ½, 10 ¼), and once the fit is found also trump length and shortness; the pair's P decides the level.",
+    levelRule: 'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.',
     today:
       "Today's plan: a warm-up with key numbers and shortness points per pattern (the cards the Leitner system has scheduled for today, and up to 3 new ones), a lightning round with honour points and tasks at your level.",
     start:
-      'A session takes about 5 minutes: warm-up (45 s), lightning round (45 s), level tasks (150 s) and status. The timer is soft, so the task you are working on is always finished. The day counts in your streak when the status is shown.',
+      'A session takes about 5 minutes: warm-up (45 s), lightning round (45 s), level tasks (150 s) and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the status is shown.',
     techniques: 'The key numbers and rules of the P-model. The anchors, the shortcut, shortness, the expected tricks and shortness points per pattern are practised in the warm-up.',
     settings: 'The model, your level and the separate export and import of your Hand evaluation data.',
     model:

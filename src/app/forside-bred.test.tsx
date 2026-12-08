@@ -84,19 +84,26 @@ describe('Forsiden fra 1000 px (SPEC-forside-bred.md, del 2)', () => {
     expect(groups.nextElementSibling?.querySelector('h2')?.textContent).toBe('Vejledning');
   });
 
-  it('sporets kort, dets ⓘ og forklaringen står i samme rækkefølge som før: kortet, ⓘ og forklaringen under kortet', () => {
+  // Fra del 4 af ../SPEC-navigation-og-layout.md er sporkortene links uden ⓘ, og sporets hjælp er et emne i gruppens ⓘ
+  // (før: kortet, dets ⓘ og forklaringen under kortet).
+  it('sporkortene står som links efter gruppens overskrift, og gruppens ⓘ forklarer gruppen og dens spor', () => {
     render(<App />);
-    const rows = [...document.querySelectorAll('.home-groups section.home-group > .with-info:not(:first-child)')];
-    expect(rows.length).toBe(7);
-    for (const row of rows) {
-      const [card, info] = [...row.children];
-      expect(card.matches('button.track-card')).toBe(true);
-      const button = info.querySelector('button.info-btn') as HTMLButtonElement;
-      expect(button.getAttribute('aria-label')).toMatch(/^Hjælp: /);
+    const cards = [...document.querySelectorAll('.home-groups section.home-group > .track-card')];
+    expect(cards.length).toBe(7);
+    for (const card of cards) {
+      expect(card.matches('a.track-card')).toBe(true);
+      expect(card.querySelector('.info-btn')).toBeNull();
+      const head = card.parentElement!.firstElementChild!;
+      expect(head.matches('.with-info') && !!head.querySelector('h2')).toBe(true);
+      const button = head.querySelector('button.info-btn') as HTMLButtonElement;
       fireEvent.click(button);
-      expect(button.getAttribute('aria-expanded')).toBe('true');
-      const text = row.querySelector('.info-text')!;
-      expect(card.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const titler = [...head.querySelectorAll('.info-item > strong')].map((s) => s.textContent);
+      // Modspil: gruppen og sporet hedder det samme, så gruppens ⓘ har kun sporets tekst uden overskrift
+      // (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 3).
+      if (card.getAttribute('aria-label') === 'Modspil') {
+        expect(titler).toEqual([]);
+        expect(document.getElementById(button.getAttribute('aria-controls')!)!.textContent).toMatch(/^Et selvstændigt spor om at tælle og aflæse som modspiller/);
+      } else expect(titler).toContain(card.getAttribute('aria-label'));
       fireEvent.click(button);
     }
   });
@@ -143,21 +150,19 @@ describe('Forsiden fra 1000 px (SPEC-forside-bred.md, del 2)', () => {
     for (const selector of [".home > [aria-labelledby='welcome'] > .btn", '.home > section.card:not([aria-labelledby]) > .btn']) {
       expect(wideDecl(selector), selector).toMatch(/min-width:\s*280px/);
     }
-    // Indstillinger fylder den tredje kolonne og har sit ⓘ inde i knappen som sporenes, med en trykflade på 44 px.
+    // Indstillinger fylder den tredje kolonne. Fra del 4 af ../SPEC-navigation-og-layout.md har knappen ingen ⓘ (hjælpen
+    // står i titlens ⓘ), så reglerne for en ⓘ inde i knappen er væk.
     expect(wideDecl('.home > .two .btn')).not.toMatch(/flex:\s*0 0 auto/);
-    expect(wideDecl('.home > .two .info-btn')).toMatch(/position:\s*absolute/);
-    expect(wideDecl('.home > .two .info-btn::after')).toMatch(/inset:\s*-10px/);
+    expect(wideDecl('.home > .two .info-btn')).toBe('');
+    expect(wideDecl('.home > .two .info-btn::after')).toBe('');
   });
 
   it('sidefoden er ens på alle skærme, så forsiden har ingen særregel for den (SPEC-sidefod.md)', () => {
     expect(wide.filter(([s]) => s.includes('.home') && s.includes('site-footer'))).toEqual([]);
   });
 
-  it('fra 1000 px står sporets ⓘ i kortet med en trykflade på mindst 44 px', () => {
-    const info = wide.find(([s]) => /\.home-group\s*>\s*\.with-info:not\(:first-child\)\s*\.info-btn$/.test(s));
-    expect(info?.[1]).toMatch(/position:\s*absolute/);
-    const area = wide.find(([s]) => /\.home-group\s*>\s*\.with-info:not\(:first-child\)\s*\.info-btn::after$/.test(s));
-    // Cirklen er 26 px med en kant på 1 px; ::after regnes fra indersiden (24 px), så 10 px til hver side giver 44 px.
-    expect(area?.[1]).toMatch(/inset:\s*-10px;/);
+  // Før del 4 af ../SPEC-navigation-og-layout.md stod sporets ⓘ i kortet fra 1000 px; nu har kortet ingen ⓘ og ingen særregel.
+  it('fra 1000 px har sporkortene ingen ⓘ og derfor ingen regel for en ⓘ i kortet', () => {
+    expect(wide.filter(([s]) => /\.home-group\s*>\s*\.with-info:not\(:first-child\)/.test(s))).toEqual([]);
   });
 });

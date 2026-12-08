@@ -7,6 +7,7 @@ import { STANDARD } from '../model/situation';
 import { handleSolve } from '../solver/results';
 import { bankItem } from '../testBank';
 import { Analysevindue } from './Analysevindue';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 // SPEC-forbindelser.md, leverancetrin 2: blokken Forbindelser i panelet Situationen, chips, forudsætningslinjen og
 // beregningen i browseren. Løseren er den rigtige (handleSolve) som i Situationspanel.test.tsx.
@@ -29,7 +30,7 @@ vi.mock('../solver/client', async () => {
 // E D B 7 6 / 5 4 3 2 (hånden / bordet): kipningen mod kongen skal spilles fra bordet, så indgangene til Nord tæller.
 const START = '5432-AQJ76';
 const BANK = [bankItem(START)];
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const times = (name: string | RegExp, n: number) => {
   for (let i = 0; i < n; i++) click(name);
 };

@@ -7,6 +7,7 @@ import { profil } from '../model/metoder';
 import { MS_STORAGE_KEY, readMsSaved } from '../storage';
 import ModspilScreen from './ModspilScreen';
 import { dom, kortKnapper, svarGruppe, visOpgave, type Svar } from './testhjaelp';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /*
  * Accepttest 2 i SPEC-modspil.md, trin 2: en session kører fra start til status med øvelser fra trin 1, og profilen
@@ -31,7 +32,7 @@ import { dom, kortKnapper, svarGruppe, visOpgave, type Svar } from './testhjaelp
  *   har modellens forklaring. Grænsefladen står i src/modspil/udspil-skaerme/hjaelp.tsx.
  */
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const knap = (name: string | RegExp) => screen.queryByRole('button', { name });
 const status = () => screen.queryByRole('heading', { name: 'Sessionen er gennemført' });
 

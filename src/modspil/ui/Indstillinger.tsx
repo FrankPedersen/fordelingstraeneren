@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { getLang } from '../../i18n';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { KATEGORI_DATA, medMetode, metode, PROFILER, profil, profilNavn, type KategoriId, type Metode, type ProfilId } from '../model/metoder';
 import { msExportFileName, parseMsImport, type MsSaved } from '../storage';
 import { T } from './tekster';
@@ -125,19 +125,26 @@ export function Indstillinger({ saved, update }: IndstillingerProps) {
       <section className="card" aria-labelledby="ms-data">
         <div className="with-info">
           <h2 id="ms-data">{T.data}</h2>
-          <Info topic={T.data}>{T.hjaelp.data}</Info>
+          {/* Kortets ene ⓘ har Dine data og niveauet; niveaulinjen er almindelig tekst (../SPEC-navigation-og-layout.md, del 4). */}
+          <Info topic={T.data}>
+            <InfoList
+              topics={[
+                { id: 'data', title: T.data, text: T.hjaelp.data },
+                { id: 'niveau', title: T.niveauEmne, text: T.hjaelp.niveau },
+              ]}
+            />
+          </Info>
         </div>
-        <div className="with-info">
-          <p>{T.niveauNu(saved.level, T.niveauNavne[saved.level])}</p>
-          <Info topic={T.niveau(saved.level)}>{T.hjaelp.niveau}</Info>
-        </div>
+        <p>{T.niveauNu(saved.level, T.niveauNavne[saved.level])}</p>
         <p className="ms-note">{T.dataHjaelp}</p>
-        <button type="button" className="btn" onClick={eksporter}>
-          {T.eksporter}
-        </button>
-        <button type="button" className="btn" onClick={() => fil.current?.click()}>
-          {T.importer}
-        </button>
+        <div className="eksport-import">
+          <button type="button" className="btn" onClick={eksporter}>
+            {T.eksporter}
+          </button>
+          <button type="button" className="btn" onClick={() => fil.current?.click()}>
+            {T.importer}
+          </button>
+        </div>
         <input
           ref={fil}
           type="file"

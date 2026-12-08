@@ -1,0 +1,1816 @@
+{
+ "da · Trænere (første besøg)": [
+  "Analysen fra Farvebehandling som selvstændigt modul: enhver kombination kan slås op med linjerne, chancerne og sidningerne, også med kendte kort, hp-grænser og forbindelser. Den findes også som fanen Analyse i Farvebehandling.",
+  "Et selvstændigt spor om at spille én farve: hvilken linje giver størst chance for de stik, du skal bruge? Med egen daglig session, streak og XP, selvvalgt træning, analyse af 657 kombinationer og en løser.",
+  "Et selvstændigt spor om at tælle honnørpoint under spillet: hvor mange point har modparten, hvem har vist hvad, og hvor sidder de manglende honnører? Med egen daglig session, streak og XP.",
+  "Et selvstændigt spor om at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger. Med egen daglig session, streak og XP.",
+  "Et selvstændigt spor om at vurdere hånden med hp og støttepoint (standard) eller Franks P-model: hvordan hånden regnes, hvornår fordelingen må lægges til, og niveaubeslutningen ud fra parrets samlede point. Med egen daglig session, streak og XP.",
+  "Et selvstændigt spor om regnskabet før første stik bygget på kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Med egen daglig session, streak og XP.",
+  "Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og på sporets skærm finder du også huskepaladset, albummet, klubaftenen og kurverne.",
+  "Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.",
+  "Træner at tælle hænder ud: fordelingernes mønstre og hyppighed, 13-sudokuen i den daglige session og honnørpoint i Pointregnskab.",
+  "Træner modspil: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Modspil.",
+  "Træner spilføring: hvilken linje i én farve, der giver størst chance for de stik, du skal bruge, og i Spilplan regnskabet før første stik med de sikre stik, taberne og kilden til det manglende stik.",
+  "Træner vurdering af egen og makkers hånd i Håndevaluering med hp og støttepoint eller Franks P-model: hvordan hånden regnes, hvornår fordelingen må lægges til, og niveaubeslutningen ud fra parrets samlede point."
+ ],
+ "da · Trænere (I dag)": [
+  "Analysen fra Farvebehandling som selvstændigt modul: enhver kombination kan slås op med linjerne, chancerne og sidningerne, også med kendte kort, hp-grænser og forbindelser. Den findes også som fanen Analyse i Farvebehandling.",
+  "Et selvstændigt spor om at spille én farve: hvilken linje giver størst chance for de stik, du skal bruge? Med egen daglig session, streak og XP, selvvalgt træning, analyse af 657 kombinationer og en løser.",
+  "Et selvstændigt spor om at tælle honnørpoint under spillet: hvor mange point har modparten, hvem har vist hvad, og hvor sidder de manglende honnører? Med egen daglig session, streak og XP.",
+  "Et selvstændigt spor om at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger. Med egen daglig session, streak og XP.",
+  "Et selvstændigt spor om at vurdere hånden med hp og støttepoint (standard) eller Franks P-model: hvordan hånden regnes, hvornår fordelingen må lægges til, og niveaubeslutningen ud fra parrets samlede point. Med egen daglig session, streak og XP.",
+  "Et selvstændigt spor om regnskabet før første stik bygget på kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Med egen daglig session, streak og XP.",
+  "Et spor er trænet, når dagens session i sporet er gennemført; dagen skifter kl. 04. Næste spor er det første spor her på forsiden, der ikke er trænet i dag, og knappen starter dets session.",
+  "Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og på sporets skærm finder du også huskepaladset, albummet, klubaftenen og kurverne.",
+  "Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.",
+  "Træner at tælle hænder ud: fordelingernes mønstre og hyppighed, 13-sudokuen i den daglige session og honnørpoint i Pointregnskab.",
+  "Træner modspil: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Modspil.",
+  "Træner spilføring: hvilken linje i én farve, der giver størst chance for de stik, du skal bruge, og i Spilplan regnskabet før første stik med de sikre stik, taberne og kilden til det manglende stik.",
+  "Træner vurdering af egen og makkers hånd i Håndevaluering med hp og støttepoint eller Franks P-model: hvordan hånden regnes, hvornår fordelingen må lægges til, og niveaubeslutningen ud fra parrets samlede point."
+ ],
+ "da · indstillinger": [
+  "\"Til jeg trykker Klar\": hånden står, til du er klar, og svartiden måles derfra. \"Kort tid\": hånden vises kun et øjeblik, og tiden tilpasser sig dig. \"Sorteret efter farve\" er en hjælp i starten.",
+  "Eksportér gemmer alle fordelingssporets data i en fil (farvebehandling har sin egen eksport under Træning → Dine data). Importér viser først, hvad filen indeholder, og erstatter først dine data, når du bekræfter.",
+  "Tærsklen er den tid, et svar højst må tage for at tælle som hurtigt. Kun hurtige rigtige svar rykker emnet op i Leitner-systemet; langsomme rigtige svar bliver stående. − og + justerer tærsklen."
+ ],
+ "da · vejledning": [],
+ "da · klubaften": [
+  "Et tryk på et mønster under gitteret fremhæver dets hænder; et nyt tryk viser alle igen. Farven viser den længste farve: blå 4, grøn 5, rav 6 og violet 7+."
+ ],
+ "da · fordeling": [
+  "Albummet har 39 pladser, én pr. mønster. Et mønster samles, første gang det optræder i en tilfældig hånd i Lynaflæsning; sjældne fund fejres med deres odds. Legendariske kan også låses op med tre rigtige svar.",
+  "De 13 mest almindelige mønstre ligger på 13 stationer på en rute, du kender udenad, fx hjemmet eller klubben. Hver station får et navn og en scene med mønstrets billede. Paladset hjælper i starten og trappes ud.",
+  "En klubaften er 25 spil × 4 hænder = 100 hænder. Her ser du, hvor mange af dem der i gennemsnit har hvert mønster. Et tryk på et mønster fremhæver dets hænder.",
+  "En session tager ca. 5 minutter: repetition, niveauøvelse, lynrunde, 13-sudoku og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i din streak, når sessionen er gennemført.",
+  "Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og her finder du også huskepaladset, albummet, klubaftenen og kurverne.",
+  "Kurverne viser din udvikling uge for uge: rigtige svar pr. minut i lynrunden og træfsikkerheden pr. grad.",
+  "Niveauet følger mønstrenes grader: almindelig, ualmindelig, sjælden, episk og legendarisk. Næste grad låses op, når alle emner i den nuværende grad står i kasse 3 eller højere i Leitner-systemet. Bjælken viser, hvor langt du er, og et nyt rum i huskepaladset åbner med niveauet.",
+  "Repetition er de emner, Leitner-systemet har sat til i dag. Et rigtigt og hurtigt svar flytter emnet en kasse op, så det kommer igen om 1, 2, 4, 8 eller 16 dage; et forkert svar sender det tilbage til kasse 1. Der kommer højst 2 nye mønstre pr. dag.",
+  "Streak er antal dage i træk med en gennemført session; dagen skifter kl. 04. Én glemt dag pr. uge dækkes automatisk af ugens joker. XP: 10 for et rigtigt svar, mere for hurtige svar og for mange rigtige i træk (combo)."
+ ],
+ "da · fordeling/huskepalads": [
+  "Et tryk på en station åbner den, så du kan navngive den og skrive dit eget billede og en scene. Rum 2, rum 3 og Loftet åbner, når du når de næste niveauer. Paladsvandring i sessionen øver ruten begge veje."
+ ],
+ "da · fordeling/album": [
+  "Et tryk på en plads viser mønstrets grad, hyppighed og placeringer, og der kan du skrive dit eget billede. Et \"?\" er et mønster, du ikke har mødt endnu; tallet viser, hvor sjældent det er. Legendariske pladser har knappen \"Lås op med tre spørgsmål\"."
+ ],
+ "da · fordeling/klubaften": [
+  "Et tryk på et mønster under gitteret fremhæver dets hænder; et nyt tryk viser alle igen. Farven viser den længste farve: blå 4, grøn 5, rav 6 og violet 7+."
+ ],
+ "da · fordeling/kurver": [
+  "Hvert diagram viser én ting uge for uge. Stiger kurven for rigtige pr. minut, genkender du mønstrene hurtigere; træfsikkerheden pr. grad viser, hvilke mønstre der sidder, og hvilke der skal øves mere."
+ ],
+ "da · pointregnskab": [
+  "Dagens plan: opvarmning med blokke og intervalkort (de kort, Leitner-systemet har sat til i dag, og op til 3 nye), regnestykket og 3–4 opgaver på dit niveau. Hver 7. session er ugens boss med Fuldt regnskab og dobbelt XP.",
+  "Dit niveau, visningstiden i løbende tælling og Pointregnskabs egen eksport og import.",
+  "En session tager ca. 5 minutter: opvarmning (45 s), regnestykket (45 s), niveau (3–4 opgaver) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i streaken, når status vises.",
+  "Fire måder at holde regnskab på ved bordet. Blokkene og intervalkortene øves i opvarmningen.",
+  "Honnørerne i en farve tælles som én blok: E K = 7, E D = 6, K D = 5, E K D = 9, D B = 3. Svaret er blokkens point; inden for 5 s er hurtigt.",
+  "Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser. Kun intervallerne øves her, ikke konventionerne.",
+  "Pointregnskab træner optælling af honnørpoint (E 4, K 3, D 2, B 1) som spilfører: hvor mange point har modparten, hvem har vist hvad, og hvor sidder de manglende honnører? Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %."
+ ],
+ "da · pointregnskab/indstillinger": [
+  "Dit niveau, visningstiden i løbende tælling og Pointregnskabs egen eksport og import.",
+  "Niveau 1: ét interval og én uset honnør. 2: flere usete honnører. 3: begge modspillere har et interval, så restintervallet skal bruges. 4: honnørerne vises én ad gangen, og regnskabspanelet er skjult. 5: fuldt regnskab med længder.",
+  "Pointregnskab har sine egne data. En kopi kan eksporteres som fil; en import viser først et resumé og erstatter så dataene her. De andre spors data røres ikke."
+ ],
+ "da · farvebehandling": [
+  "De 100 kombinationer, du oftest møder, som 10 × 10 felter med hyppighed pr. klubaften. Et tryk på et felt viser detaljerne; tekniknapperne fremhæver deres felter, og listen nedenunder har hyppigheden for alle.",
+  "Eksport og import af farvebehandlings data, antallet af nye kombinationer om dagen, fast lagring og hvornår du sidst eksporterede. Fordelingssporet har sin egen eksport under Indstillinger.",
+  "Hvert rum er en teknik med en huskeregel og et billede; stationerne er kombinationerne i den rækkefølge, du har mødt dem. Du kan skrive din egen huskeregel, dit eget billede og en scene til hver station.",
+  "Repetition er emner (kombination × mål), som Leitner-systemet har sat til i dag. Nye kombinationer kommer i hyppighedsorden, højst så mange om dagen, som du har valgt under Dine data (standard 2), og øves straks i hvert mål. Før du har mødt 4, kommer der flere samme dag.",
+  "Sessionen: repetition (ca. 60 s), niveau med nye kombinationer og de senest introducerede, lynrunde med linje mod linje (60 s) og status. Dagen tæller i farvebehandlings egen streak.",
+  "Træfsikkerhed pr. teknik og opgavetype, svageste først, for alle svar og de seneste 30 dage. Dit svageste punkt kan øves direkte i Selvvalgt.",
+  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne."
+ ],
+ "da · farvebehandling/palads": [
+  "Hvert rum er en teknik med en huskeregel og et billede; stationerne er kombinationerne i den rækkefølge, du har mødt dem. Du kan skrive din egen huskeregel, dit eget billede og en scene til hver station.",
+  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne."
+ ],
+ "da · farvebehandling/klubaften": [
+  "De 100 kombinationer, du oftest møder, som 10 × 10 felter med hyppighed pr. klubaften. Et tryk på et felt viser detaljerne; tekniknapperne fremhæver deres felter, og listen nedenunder har hyppigheden for alle.",
+  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne."
+ ],
+ "da · farvebehandling/statistik": [
+  "Træfsikkerhed pr. teknik og opgavetype, svageste først, for alle svar og de seneste 30 dage. Dit svageste punkt kan øves direkte i Selvvalgt.",
+  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne."
+ ],
+ "da · farvebehandling/data": [
+  "Eksport og import af farvebehandlings data, antallet af nye kombinationer om dagen, fast lagring og hvornår du sidst eksporterede. Fordelingssporet har sin egen eksport under Indstillinger.",
+  "Så mange nye kombinationer kommer der højst om dagen (1–10). Før du har mødt 4, kommer der flere samme dag, når dagens nye er øvet i alle mål.",
+  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne."
+ ],
+ "da · analyse": [
+  "Alle første udspil i løserens resultat, også dem langt under den bedste og dem med 0 %. Hvert udspil vises med sin bedste fortsættelse.",
+  "Alle sidninger af modpartens kort med chance og resultat for hver linje. Sidningerne kan grupperes efter fordeling (Vests antal kort) eller efter honnørernes placering.",
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "De fleste honnørpoint i farven (E 4, K 3, D 2, B 1), Vest eller Øst kan have, fx efter et pas; grænserne skal tilsammen give plads til modpartens honnører. En knap er grået ud, når den ville gøre situationen umulig.",
+  "De klassiske farvebehandlinger, hyppigste først, som kan filtreres efter modpartens honnørpoint, med inspiration fra Suit Combinations in Bridge (Jethalal M. Shah). Alle chancer er regnet i appen.",
+  "Det, du ved fra meldingerne og spillet ved bordet, gør chancerne betingede: procenten er chancen givet situationen, og sidninger, situationen udelukker, står ikke i båndet og tabellen. Bankens tal er a priori, så løseren regner her i appen; det kan tage et stykke tid, og du kan stoppe den.",
+  "Din egen linje bygges trin for trin, og dens chance står ved siden af løserens. Efter sidste trin spiller løseren videre optimalt.",
+  "Feltet tager imod en kombination som bordet-hånden (EK65-B43 eller AK65-J43), en LIN-tekst eller adressen fra BBO's handviewer, og fra et spil vælger du en af de 8 kombinationer: hver farve for Nord–Syd og Øst–Vest, hvor den første hånd bliver bordet. Kun teksten læses, appen henter intet fra nettet, og situationen sætter du selv.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Her bygger du selv kombinationen: ét tryk på et kort giver det til bordet, to tryk til din hånd, og tre tryk fjerner det. Findes kombinationen ikke i banken, kan løseren regne den på telefonen.",
+  "Hvor mange kort Vest og Øst har vist i de andre farver; de ledige pladser er 13 minus de kendte kort og skal tilsammen kunne rumme farvens manglende kort. En knap er grået ud, når den ville gøre situationen umulig.",
+  "Hånden, der spiller ud til første stik i farven; feltet vises kun, når en hånd har begrænsede indgange. Vinder du et stik, er hånden med det vindende kort inde.",
+  "Linjerne giver forskelligt resultat i denne sidning.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Med præcis to linjer krydset af viser båndet og tabellen kun de to, \"afgør\" gælder dem, og over tabellen står, i hvor mange sidninger hver linje vinder alene. Ellers sammenlignes de viste linjer.",
+  "Målet er det antal stik, du skal have. Den bedste linje kan skifte med målet; det er kernen i sikkerhedsspil.",
+  "Rækken samler sidninger, der kun adskiller sig i små kort (x). Tallet i parentes er antallet af sidninger; under chancen står chancen for hver af dem.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet.",
+  "Sikre indgange til bordet (Nord) og hånden (Syd) i de andre farver; \"Ubegrænset\" står over 5 og er som i banken. Et udspil fra hånden, der er inde, er gratis, og et udspil fra den anden hånd bruger en indgang; vinder modspillet et stik, er ingen hånd inde, og næste udspil bruger en indgang."
+ ],
+ "da · spilplan": [
+  "Dagens session har fire opgaver, én af hver type i tilfældig rækkefølge. En hånd, der gik galt, kommer igen til repetition efter 1, 2, 4, 8 og 16 dage. Sessionen tæller i din streak, når status vises.",
+  "Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil. Sessionerne i Vælg selv giver også XP og tæller i streaken.",
+  "Reglerne fra kapitel 2, som facit i alle fire opgavetyper følger. Chancerne for kilderne er regnet for farven for sig med Farvebehandlings løser.",
+  "Spilplan træner regnskabet før første stik bygget på kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Facit viser regnskabet farve for farve, kilderne med chancer fra Farvebehandlings løser og dobbeltdummy med alle fire hænder."
+ ],
+ "da · spilplan/indstillinger": [
+  "En eksport gemmer Spilplans data som en fil; en import viser først et resumé, før dine data erstattes."
+ ],
+ "da · modspil": [
+  "Dagens session har fire opgaver: først højst to øvelser til repetition, så opgaver på dit niveau. Sessionen tæller i din streak, når status vises.",
+  "Modspil træner at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Indstillinger. I Find udspillet vælger du udspillet ud fra hånden og meldeforløbet. De andre øvelser har svaret \"Kan ikke afgøres\", når kortene ikke afgør det.",
+  "Profil og metoder, niveauet og Modspils egen eksport og import. Andre spors data røres ikke.",
+  "Profilen vælger én metode i hver af de syv kategorier. Under Indstillinger kan profilen skiftes og enkelte metoder rettes.",
+  "Sessionen tager få minutter. Efter hvert svar står facit med forklaringen, og Næste opgave går videre."
+ ],
+ "da · modspil/indstillinger": [
+  "En eksport gemmer Modspils data som en fil; en import viser først et resumé, før dine data erstattes.",
+  "Niveauet stiger, når over 90 % af de seneste 20 svar på niveauet er rigtige, og falder, når under 80 % er. Repetitionen tæller ikke med.",
+  "Profil og metoder, niveauet og Modspils egen eksport og import. Andre spors data røres ikke.",
+  "Profilen vælger én metode i hver af de syv kategorier. Under Indstillinger kan profilen skiftes og enkelte metoder rettes."
+ ],
+ "da · haandevaluering": [
+  "Dagens plan: opvarmning med nøgletal og kortfarvepoint pr. mønster (de kort, Leitner-systemet har sat til i dag, og op til 3 nye), en lynrunde med hp og opgaver på dit niveau.",
+  "En session tager ca. 5 minutter: opvarmning (45 s), lynrunde (45 s), niveauopgaver (150 s) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i streaken, når status vises.",
+  "Håndevaluering træner at regne din hånd og at vælge niveau ud fra parrets point. Modellen er hp og støttepoint: hp for begge hænder, og bordet tæller støttepoint, når det har mindst 3 trumf. Under Indstillinger kan Franks P-model vælges i stedet. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.",
+  "Modellen, dit niveau og Håndevalueringens egen eksport og import.",
+  "Nøgletallene og huskereglerne med hp og støttepoint. Ankrene, reglen for støttepoint, korthed, kortfarvepoint pr. mønster og hvad makker skal have øves i opvarmningen."
+ ],
+ "da · haandevaluering/indstillinger": [
+  "Håndevaluering har sine egne data. En kopi kan eksporteres som fil; en import viser først et resumé og erstatter så dataene her. De andre spors data røres ikke.",
+  "Modellen, dit niveau og Håndevalueringens egen eksport og import.",
+  "Modellen, opgaverne regnes med. Hp og støttepoint er standard: hp for begge hænder og støttepoint for bordet. Franks P-model regner med honnørpoint, trumflængde og korthed i begge hænder og giver flere rigtige udgangsbeslutninger. Niveau, XP, streak og træfsikkerhed er fælles for de to modeller.",
+  "Niveau 1: hp og hvad makker skal have. 2: støttepoint, og hvornår de må lægges til. 3: niveaubeslutningen. 4: farve eller sans og sammenlign metoder. 5: blandede opgaver. Spildte værdier og Turneringsform er kun med P-modellen."
+ ],
+ "da · haandevaluering/hvilken-model": [
+  "De to modeller side om side: hvordan point regnes, grænserne og tallene fra Franks simuleringer. Knapperne vælger modellen i opgaverne; det samme valg står under Indstillinger.",
+  "Modellen, opgaverne regnes med. Hp og støttepoint er standard: hp for begge hænder og støttepoint for bordet. Franks P-model regner med honnørpoint, trumflængde og korthed i begge hænder og giver flere rigtige udgangsbeslutninger. Niveau, XP, streak og træfsikkerhed er fælles for de to modeller.",
+  "Rigtige udgangsbeslutninger er de fordelinger, hvor modellen melder 4M, og 4M holder, eller ikke melder den, og 4M går ned. Ved lilleslem er første række andelen af de meldte slemmer, der holder, og anden række andelen af de slemmer, der holder, som modellen finder."
+ ],
+ "da · modspil (påmindelse om eksport)": [
+  "Dagens session har fire opgaver: først højst to øvelser til repetition, så opgaver på dit niveau. Sessionen tæller i din streak, når status vises.",
+  "Modspil træner at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Indstillinger. I Find udspillet vælger du udspillet ud fra hånden og meldeforløbet. De andre øvelser har svaret \"Kan ikke afgøres\", når kortene ikke afgør det.",
+  "Profil og metoder, niveauet og Modspils egen eksport og import. Andre spors data røres ikke.",
+  "Profilen vælger én metode i hver af de syv kategorier. Under Indstillinger kan profilen skiftes og enkelte metoder rettes.",
+  "Sessionen tager få minutter. Efter hvert svar står facit med forklaringen, og Næste opgave går videre."
+ ],
+ "da · farvebehandling (Selvvalgt)": [
+  "Filtrene afgrænser opgaverne; tallet i parentes er antallet af kombinationer, og valg med 0 er grået ud. Start giver opgaver af blandede typer. Svarene logges til statistikken, men ændrer ikke dagsplanen.",
+  "Spørgsmål om sidningerne med 2–8 kort ude på fire niveauer: chancen for én sidning, den hyppigste sidning, to sidninger lagt sammen og en bestemt honnør alene. Filtrene gælder ikke her, og svarene logges til statistikken, men ændrer ikke dagsplanen.",
+  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne."
+ ],
+ "da · Fordeling: Højere/lavere med facit": [
+  "Det rigtige svar er det mønster, der forekommer oftest. Er forskellen under 2 %, er \"≈ Lige hyppige\" rigtigt, fx 5-4-2-2 mod 4-3-3-3. Søjlerne er farvernes længder, længste først."
+ ],
+ "da · Fordeling: Fuldfør": [
+  "Du taster de mulige mønstre på mønstertastaturet, hyppigste først: de fire længder i vilkårlig rækkefølge, og den fjerde udfyldes selv. ↑ flytter et mønster op, ✕ fjerner det. Rigtige mønstre i rigtig rækkefølge giver fuld score, rigtige mønstre i forkert rækkefølge halv."
+ ],
+ "da · Fordeling: Fuldfør med facit": [
+  "Du taster de mulige mønstre på mønstertastaturet, hyppigste først: de fire længder i vilkårlig rækkefølge, og den fjerde udfyldes selv. ↑ flytter et mønster op, ✕ fjerner det. Rigtige mønstre i rigtig rækkefølge giver fuld score, rigtige mønstre i forkert rækkefølge halv."
+ ],
+ "da · Fordeling: Klubaften-estimat med facit": [
+  "Buddet er, hvor mange af 100 hænder (25 spil × 4) der har mønstret. Svaret er rigtigt inden for ±1 op til 10 og ±2 derover."
+ ],
+ "da · Fordeling: Paladsvandring (easy)": [
+  "Paladsvandring øver ruten i dit huskepalads begge veje: fra stationen til mønstret, der bor dér, og fra mønstret til stationen, hvor det bor. Station n rummer mønstret med rang n; de episke mønstre bor på Loftet."
+ ],
+ "da · Fordeling: Paladsvandring (hard)": [
+  "Paladsvandring øver ruten i dit huskepalads begge veje: fra stationen til mønstret, der bor dér, og fra mønstret til stationen, hvor det bor. Station n rummer mønstret med rang n; de episke mønstre bor på Loftet."
+ ],
+ "da · Fordeling: Lynaflæsning": [
+  "Mønstret er farvernes længder i hånden: de fire længder, længste først eller i vilkårlig rækkefølge. Svartiden måles fra, hånden er skjult. Under Indstillinger kan hånden vises sorteret efter farve eller kun et øjeblik."
+ ],
+ "da · Fordeling: 13-sudoku": [
+  "Du vælger en celle i Østs eller Vests række med et tryk og taster antallet af kort. \"Noter\" lader dig skrive flere muligheder i en celle. Du henter ledetråde én ad gangen, og \"Lås\" låser fordelingen, når den er udfyldt: point = grundpoint × (ledetråde tilbage + 1), og en forkert lås koster grundpointene."
+ ],
+ "da · Farvebehandling: vælg-linjen": [
+  "Opgaven er at finde den linje, der giver størst chance for målet, og gætte chancen. Rigtig linje og rigtigt interval giver fuld score, rigtig linje og forkert interval halv."
+ ],
+ "da · Farvebehandling: vælg-linjen med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: chancen": [
+  "Linjen er givet, og chancen for målet skal gættes. Grænsen hører til intervallet over: 50,0 % er 50–75 %."
+ ],
+ "da · Farvebehandling: chancen med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: linje-mod-linje": [
+  "Opgaven er at finde den bedste af to linjer. Lynrunden bruger denne opgave."
+ ],
+ "da · Farvebehandling: linje-mod-linje med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: nyt-mål": [
+  "Samme kombination, nyt mål: skifter den bedste linje med målet? Det er indgangen til sikkerhedsspil."
+ ],
+ "da · Farvebehandling: nyt-mål med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: hvad-nu": [
+  "Første runde er spillet, og et kort er faldet. Opgaven er at finde den bedste fortsættelse og gætte chancen nu. Faldt en honnør, kan begrænset valg være nøglen."
+ ],
+ "da · Farvebehandling: hvad-nu med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: find-hullet": [
+  "Linjen er givet, og svaret er den sidning (fordelingen af modpartens kort), hvor den taber."
+ ],
+ "da · Farvebehandling: find-hullet med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: spil-selv": [
+  "Du spiller ud fra bordet eller hånden og lægger 3. håndens kort, og modspillet lægger efter normalt modspil. Bagefter lyser fordelingen op i båndet, og du ser, om du fulgte en af de bedste linjer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering."
+ ],
+ "da · Farvebehandling: spil-selv med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: optælling": [
+  "Modspillernes længder i de tre andre farver er kendt. Den med flest ledige pladser har oftest et bestemt kort, så chancerne ændrer sig."
+ ],
+ "da · Farvebehandling: optælling med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: hold-eller-par": [
+  "Opgaven er at finde linjen til holdkamp (målet nås) og linjen til parturnering (flest stik i gennemsnit). Begge skal være rigtige."
+ ],
+ "da · Farvebehandling: hold-eller-par med facit": [
+  "Bedste chance for målet, bedste linje i parturnering (flest stik i gennemsnit) og hvor tit kombinationen og situationen bag den forekommer.",
+  "Gennemsnittet over alle sidninger, vægtet efter chance. Det er det tal, der tæller i parturnering.",
+  "Linjerne står med nummererede trin; \"✓ Bedste linje\" markerer den bedste, og linjer inden for 0,5 procentpoint er lige gode. Tallene forudsætter optimalt modspil og ubegrænsede forbindelser.",
+  "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
+ ],
+ "da · Farvebehandling: splitprocenter": [
+  "Hvor ofte sidder modpartens kort i farven på en bestemt måde? Chancerne er a priori med 13 ledige pladser hos hver modspiller, og de hyppigste er grundlaget for at vælge mellem at toppe farven og en kipning."
+ ],
+ "da · Farvebehandling: splitprocenter med facit": [],
+ "da · Pointregnskab: sum 1": [
+  "Modpartens honnørpoint er 40 minus Nords og Syds. Du taster svaret; inden for 5 s giver 10 XP, ellers 5."
+ ],
+ "da · Pointregnskab: sum 1 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: running 2": [
+  "Honnørerne vises én ad gangen, som de falder. Du holder regnskab i hovedet og taster til sidst, hvor mange point Vest og Øst har vist. Ét af to tal rigtigt giver halvt. Visningstiden bliver kortere efter rigtige svar og længere efter fejl."
+ ],
+ "da · Pointregnskab: running 2 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: can 1": [
+  "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
+  "Honnørerne, modspillerne har lagt, med den nyeste øverst. De tæller som vist.",
+  "Kan modspilleren have honnøren med de point, hans meldinger tillader? Svaret er ja, hvis han kan; nej kun, hvis den sikkert sidder hos den anden.",
+  "Regnskabet for hver modspiller: interval er de point, hans meldinger tillader, vist er de honnører, han har lagt, og rest er interval minus vist. Panelet viser aldrig løserens slutning, og det er skjult fra niveau 4.",
+  "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
+ ],
+ "da · Pointregnskab: can 1 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: who 2": [
+  "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
+  "Honnørerne, modspillerne har lagt, med den nyeste øverst. De tæller som vist.",
+  "Regnskabet for hver modspiller: interval er de point, hans meldinger tillader, vist er de honnører, han har lagt, og rest er interval minus vist. Panelet viser aldrig løserens slutning, og det er skjult fra niveau 4.",
+  "Svaret er Vest eller Øst, hvis honnøren sidder samme sted i alle placeringer, der passer med meldingerne og de viste point; ellers \"kan ikke afgøres\". At svare sikkert, når det ikke kan afgøres, er forkert.",
+  "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
+ ],
+ "da · Pointregnskab: who 2 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: finesse 3": [
+  "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
+  "Honnørerne, modspillerne har lagt, med den nyeste øverst. De tæller som vist.",
+  "Kipningen går mod den modspiller, der sikkert har honnøren. Sidder den ikke sikkert hos nogen af dem, er det et gæt.",
+  "Regnskabet for hver modspiller: interval er de point, hans meldinger tillader, vist er de honnører, han har lagt, og rest er interval minus vist. Panelet viser aldrig løserens slutning, og det er skjult fra niveau 4.",
+  "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
+ ],
+ "da · Pointregnskab: finesse 3 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: who 4": [
+  "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
+  "Svaret er Vest eller Øst, hvis honnøren sidder samme sted i alle placeringer, der passer med meldingerne og de viste point; ellers \"kan ikke afgøres\". At svare sikkert, når det ikke kan afgøres, er forkert.",
+  "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
+ ],
+ "da · Pointregnskab: who 4 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: can 5": [
+  "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
+  "Kan modspilleren have honnøren med de point, hans meldinger tillader? Svaret er ja, hvis han kan; nej kun, hvis den sikkert sidder hos den anden.",
+  "Vests og Østs længder i ♠♥♦♣-orden fra en 13-sudoku. Ingen modspiller kan have flere honnører i en farve, end han har kort i den.",
+  "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
+ ],
+ "da · Pointregnskab: can 5 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: full 3": [
+  "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
+  "Honnørerne, modspillerne har lagt, med den nyeste øverst. De tæller som vist.",
+  "Regnskabet for hver modspiller: interval er de point, hans meldinger tillader, vist er de honnører, han har lagt, og rest er interval minus vist. Panelet viser aldrig løserens slutning, og det er skjult fra niveau 4.",
+  "Som Hvem har den?, men Vests og Østs farvelængder fra en 13-sudoku er kendt: ingen kan have flere honnører i en farve, end han har kort i den.",
+  "Vests og Østs længder i ♠♥♦♣-orden fra en 13-sudoku. Ingen modspiller kan have flere honnører i en farve, end han har kort i den.",
+  "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
+ ],
+ "da · Pointregnskab: full 3 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: who 5": [
+  "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
+  "Svaret er Vest eller Øst, hvis honnøren sidder samme sted i alle placeringer, der passer med meldingerne og de viste point; ellers \"kan ikke afgøres\". At svare sikkert, når det ikke kan afgøres, er forkert.",
+  "Vests og Østs længder i ♠♥♦♣-orden fra en 13-sudoku. Ingen modspiller kan have flere honnører i en farve, end han har kort i den.",
+  "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
+ ],
+ "da · Pointregnskab: who 5 med facit": [
+  "Begrundelsen kommer fra løseren, der gennemgår alle måder, de usete honnører kan sidde på, og beholder dem, der passer med meldinger og viste point. Restintervallet er det, hver modspiller kan have tilbage."
+ ],
+ "da · Pointregnskab: opvarmning blok:EKD": [
+  "Honnørerne i en farve tælles som én blok: E K = 7, E D = 6, K D = 5, E K D = 9, D B = 3. Svaret er blokkens point; inden for 5 s er hurtigt."
+ ],
+ "da · Pointregnskab: opvarmning blok:EKD med facit": [
+  "Honnørerne i en farve tælles som én blok: E K = 7, E D = 6, K D = 5, E K D = 9, D B = 3. Svaret er blokkens point; inden for 5 s er hurtigt."
+ ],
+ "da · Pointregnskab: opvarmning interval:opening-1NT": [
+  "Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser. Kun intervallerne øves her, ikke konventionerne."
+ ],
+ "da · Pointregnskab: opvarmning interval:opening-1NT med facit": [
+  "Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser. Kun intervallerne øves her, ikke konventionerne."
+ ],
+ "da · Pointregnskab: opvarmning interval:two-suited": [
+  "Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser. Kun intervallerne øves her, ikke konventionerne."
+ ],
+ "da · Pointregnskab: opvarmning interval:two-suited med facit": [
+  "Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser. Kun intervallerne øves her, ikke konventionerne."
+ ],
+ "da · Håndevaluering: honors 1": [
+  "Honnørpointene er E 5, K 3, D 1½, B ½ og 10 ¼. Genvejen er hp + 1 pr. es − ½ pr. dame − ½ pr. knægt + ¼ pr. tier. Inden for 8 s giver 10 XP, ellers 5."
+ ],
+ "da · Håndevaluering: honors 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: honors 2": [
+  "Honnørpointene er E 5, K 3, D 1½, B ½ og 10 ¼. Genvejen er hp + 1 pr. es − ½ pr. dame − ½ pr. knægt + ¼ pr. tier. Inden for 8 s giver 10 XP, ellers 5."
+ ],
+ "da · Håndevaluering: honors 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: distribution 1": [
+  "Fittet er bekræftet, så fordelingen tæller: 1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4, og korthed 5-3-1 (renonce, singleton, doubleton) i sidefarverne. Svaret er din p; inden for 20 s giver 10 XP.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: distribution 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: distribution 2": [
+  "Fittet er bekræftet, så fordelingen tæller: 1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4, og korthed 5-3-1 (renonce, singleton, doubleton) i sidefarverne. Svaret er din p; inden for 20 s giver 10 XP.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: distribution 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: add 1": [
+  "Fordelingen må først lægges til, når fittet er bekræftet. Uden fit tæller kun honnørpointene, og i sans gælder sansmodellen: hp + ¼ pr. tier og stoppere i stedet for længde.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: add 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: add 2": [
+  "Fordelingen må først lægges til, når fittet er bekræftet. Uden fit tæller kun honnørpointene, og i sans gælder sansmodellen: hp + ¼ pr. tier og stoppere i stedet for længde.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: add 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: decision 1": [
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version.",
+  "Parrets P er din og makkers p lagt sammen. Under 28½ er delkontrakt, fra 28½ udgang, fra 35 lilleslem (højst ét nøglekort må mangle: de fire es og trumfkongen) og fra 41 storeslem (alle fem nøglekort). Inden for ½ point af en grænse er begge nabovalg rigtige."
+ ],
+ "da · Håndevaluering: decision 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: decision 2": [
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version.",
+  "Parrets P er din og makkers p lagt sammen. Under 28½ er delkontrakt, fra 28½ udgang, fra 35 lilleslem (højst ét nøglekort må mangle: de fire es og trumfkongen) og fra 41 storeslem (alle fem nøglekort). Inden for ½ point af en grænse er begge nabovalg rigtige."
+ ],
+ "da · Håndevaluering: decision 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: partner 1": [
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md.",
+  "Udgang kræver P = 28½, så makker skal have 28½ minus dine point. Du taster svaret med ½ og ¼."
+ ],
+ "da · Håndevaluering: partner 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: partner 2": [
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md.",
+  "Udgang kræver P = 28½, så makker skal have 28½ minus dine point. Du taster svaret med ½ og ¼."
+ ],
+ "da · Håndevaluering: partner 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: strain 1": [
+  "Fit først: med et 8+ major-fit giver farvekontrakten 2–4 stik mere end sans. Uden major-fit og med alle fire farver stoppet er 3NT rigtigt."
+ ],
+ "da · Håndevaluering: strain 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: strain 2": [
+  "Fit først: med et 8+ major-fit giver farvekontrakten 2–4 stik mere end sans. Uden major-fit og med alle fire farver stoppet er 3NT rigtigt."
+ ],
+ "da · Håndevaluering: strain 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange."
+ ],
+ "da · Håndevaluering: wasted 1": [
+  "Makker har vist korthed. En konge i den farve er spildt og koster 1; en dame eller knægt koster ikke noget. Svaret er din nye p.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: wasted 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: wasted 2": [
+  "Makker har vist korthed. En konge i den farve er spildt og koster 1; en dame eller knægt koster ikke noget. Svaret er din nye p.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: wasted 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: compare 1": [
+  "Begge hænder med fit, og hp og Zar med tal og beslutning. De to er uenige, og svaret er den metode, der giver P-modellens kontrakt. Udgang fra 23 hp, 52 ZP og P = 28½.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: compare 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: compare 2": [
+  "Begge hænder med fit, og hp og Zar med tal og beslutning. De to er uenige, og svaret er den metode, der giver P-modellens kontrakt. Udgang fra 23 hp, 52 ZP og P = 28½.",
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version."
+ ],
+ "da · Håndevaluering: compare 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: form 1": [
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version.",
+  "Niveaubeslutningen med turneringsformen: ved holdturnering i zonen er udgang rigtig fra P ≈ 27½ (ca. 37 % for 4M), uden for zonen fra 28 (45 %) og ved parturnering fra 28½ (50 %). Inden for ½ point af grænsen er begge nabovalg rigtige."
+ ],
+ "da · Håndevaluering: form 1 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: form 2": [
+  "Meldingerne viser, hvad der er kendt: et bekræftet fit, makkers åbning med hp-intervallet fra systemfilen eller makkers viste korthed. Begge hænder er synlige i denne version.",
+  "Niveaubeslutningen med turneringsformen: ved holdturnering i zonen er udgang rigtig fra P ≈ 27½ (ca. 37 % for 4M), uden for zonen fra 28 (45 %) og ved parturnering fra 28½ (50 %). Inden for ½ point af grænsen er begge nabovalg rigtige."
+ ],
+ "da · Håndevaluering: form 2 med facit": [
+  "Facit regnes af P-modellen: honnørpoint, trumflængde og korthed, parrets P og tabellen over stik og chancer. Chancen vises som naturlig frekvens, fx 3 ud af 5 gange.",
+  "Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md."
+ ],
+ "da · Håndevaluering: opvarmning anker:game": [
+  "Ankrene for niveaubeslutningen: udgang ved P = 28½, lilleslem ved 35 og storeslem ved 41. Du taster tallet med ½."
+ ],
+ "da · Håndevaluering: opvarmning korthed:1": [
+  "Kortfarvepoint i farvekontrakt: renonce 5, singleton 3 og doubleton 1. De tælles i begge hænder, men kun i sidefarverne."
+ ],
+ "da · Håndevaluering: opvarmning genvej:queen": [
+  "Genvejen fra hp til honnørpoint: + 1 pr. es, − ½ pr. dame, − ½ pr. knægt og + ¼ pr. tier. Kongen er den samme."
+ ],
+ "da · Håndevaluering: opvarmning moenster:5-4-3-1": [
+  "Kortfarvepoint pr. mønster er summen over farverne: 5 for en renonce, 3 for en singleton og 1 for en doubleton."
+ ],
+ "da · Håndevaluering: opvarmning makker:16": [
+  "Udgang kræver P = 28½, så makker skal have 28½ minus dine point."
+ ],
+ "da · Håndevaluering: opvarmning stik": [
+  "Stikforventningen er tabellen fra MODEL.md. Huskeversionen er P/3, som ligger inden for 0,2 stik fra P = 24 til 32."
+ ],
+ "da · Modspil: point, standard, niveau 1, seed 1": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, standard, niveau 1, seed 1 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, standard, niveau 1, seed 3": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, standard, niveau 1, seed 3 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, standard, niveau 4, seed 2": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, standard, niveau 4, seed 2 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: regel11, standard, niveau 1, seed 1": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, standard, niveau 1, seed 1 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, standard, niveau 1, seed 3": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, standard, niveau 1, seed 3 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, standard, niveau 4, seed 2": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, standard, niveau 4, seed 2 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: laengde, standard, niveau 1, seed 1": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, standard, niveau 1, seed 1 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, standard, niveau 1, seed 3": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, standard, niveau 1, seed 3 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, standard, niveau 4, seed 2": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, standard, niveau 4, seed 2 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: markering, standard, niveau 2, seed 1": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, standard, niveau 2, seed 1 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, standard, niveau 2, seed 3": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, standard, niveau 2, seed 3 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, standard, niveau 4, seed 2": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, standard, niveau 4, seed 2 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: vaelg-kort, standard, niveau 2, seed 1": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, standard, niveau 2, seed 1 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, standard, niveau 2, seed 3": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, standard, niveau 2, seed 3 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, standard, niveau 4, seed 2": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, standard, niveau 4, seed 2 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: afkast, standard, niveau 3, seed 1": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, standard, niveau 3, seed 1 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, standard, niveau 3, seed 3": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, standard, niveau 3, seed 3 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, standard, niveau 4, seed 2": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, standard, niveau 4, seed 2 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: laengde, standard, niveau 3, seed 7": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, standard, niveau 3, seed 7 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: point, omvendt, niveau 1, seed 1": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, omvendt, niveau 1, seed 1 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, omvendt, niveau 1, seed 3": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, omvendt, niveau 1, seed 3 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, omvendt, niveau 4, seed 2": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, omvendt, niveau 4, seed 2 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: regel11, omvendt, niveau 1, seed 1": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, omvendt, niveau 1, seed 1 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, omvendt, niveau 1, seed 3": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, omvendt, niveau 1, seed 3 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, omvendt, niveau 4, seed 2": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, omvendt, niveau 4, seed 2 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 1, seed 1": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 1, seed 1 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 1, seed 3": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 1, seed 3 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 4, seed 2": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 4, seed 2 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: markering, omvendt, niveau 2, seed 1": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, omvendt, niveau 2, seed 1 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, omvendt, niveau 2, seed 3": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, omvendt, niveau 2, seed 3 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, omvendt, niveau 4, seed 2": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, omvendt, niveau 4, seed 2 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: vaelg-kort, omvendt, niveau 2, seed 1": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, omvendt, niveau 2, seed 1 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, omvendt, niveau 2, seed 3": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, omvendt, niveau 2, seed 3 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, omvendt, niveau 4, seed 2": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, omvendt, niveau 4, seed 2 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: afkast, omvendt, niveau 3, seed 1": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, omvendt, niveau 3, seed 1 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, omvendt, niveau 3, seed 3": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, omvendt, niveau 3, seed 3 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, omvendt, niveau 4, seed 2": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, omvendt, niveau 4, seed 2 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 3, seed 7": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, omvendt, niveau 3, seed 7 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: point, kompendiet, niveau 1, seed 1": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, kompendiet, niveau 1, seed 1 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, kompendiet, niveau 1, seed 3": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, kompendiet, niveau 1, seed 3 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, kompendiet, niveau 4, seed 2": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: point, kompendiet, niveau 4, seed 2 med facit": [
+  "Makkers hp er 40 minus dine, bordets og spilførers. Spilførers interval kommer fra hans åbning, og et pas i åbningsposition viser højst 11 hp."
+ ],
+ "da · Modspil: regel11, kompendiet, niveau 1, seed 1": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, kompendiet, niveau 1, seed 1 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, kompendiet, niveau 1, seed 3": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, kompendiet, niveau 1, seed 3 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, kompendiet, niveau 4, seed 2": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: regel11, kompendiet, niveau 4, seed 2 med facit": [
+  "Med 4.-højeste har de tre andre hænder 11 minus udspillets værdi kort over udspillet; med 3.-højeste 12 minus værdien. Bordets og dine kort over udspillet trækkes fra."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 1, seed 1": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 1, seed 1 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 1, seed 3": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 1, seed 3 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 4, seed 2": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 4, seed 2 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: markering, kompendiet, niveau 2, seed 1": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, kompendiet, niveau 2, seed 1 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, kompendiet, niveau 2, seed 3": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, kompendiet, niveau 2, seed 3 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, kompendiet, niveau 4, seed 2": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: markering, kompendiet, niveau 4, seed 2 med facit": [
+  "Makkers tilspil læses efter jeres aftale om kald og afvisning, romersk kald eller længde. Et kort er lavt, når det er et af de to laveste, du ikke kan se."
+ ],
+ "da · Modspil: vaelg-kort, kompendiet, niveau 2, seed 1": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, kompendiet, niveau 2, seed 1 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, kompendiet, niveau 2, seed 3": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, kompendiet, niveau 2, seed 3 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, kompendiet, niveau 4, seed 2": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: vaelg-kort, kompendiet, niveau 4, seed 2 med facit": [
+  "Du vælger det kort, der viser makker det, du vil have, efter jeres aftale. Aftalen står under spørgsmålet."
+ ],
+ "da · Modspil: afkast, kompendiet, niveau 3, seed 1": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, kompendiet, niveau 3, seed 1 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, kompendiet, niveau 3, seed 3": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, kompendiet, niveau 3, seed 3 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, kompendiet, niveau 4, seed 2": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: afkast, kompendiet, niveau 4, seed 2 med facit": [
+  "Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast."
+ ],
+ "da · Modspil: forsinket, kompendiet, niveau 3, seed 1": [
+  "I spilførers første farve viser rækkefølgen af kortene, om modspilleren spiller passivt (lav-høj) eller aktivt (høj-lav)."
+ ],
+ "da · Modspil: forsinket, kompendiet, niveau 3, seed 1 med facit": [
+  "I spilførers første farve viser rækkefølgen af kortene, om modspilleren spiller passivt (lav-høj) eller aktivt (høj-lav)."
+ ],
+ "da · Modspil: forsinket, kompendiet, niveau 3, seed 3": [
+  "I spilførers første farve viser rækkefølgen af kortene, om modspilleren spiller passivt (lav-høj) eller aktivt (høj-lav)."
+ ],
+ "da · Modspil: forsinket, kompendiet, niveau 3, seed 3 med facit": [
+  "I spilførers første farve viser rækkefølgen af kortene, om modspilleren spiller passivt (lav-høj) eller aktivt (høj-lav)."
+ ],
+ "da · Modspil: forsinket, kompendiet, niveau 4, seed 2": [
+  "I spilførers første farve viser rækkefølgen af kortene, om modspilleren spiller passivt (lav-høj) eller aktivt (høj-lav)."
+ ],
+ "da · Modspil: forsinket, kompendiet, niveau 4, seed 2 med facit": [
+  "I spilførers første farve viser rækkefølgen af kortene, om modspilleren spiller passivt (lav-høj) eller aktivt (høj-lav)."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 3, seed 7": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Modspil: laengde, kompendiet, niveau 3, seed 7 med facit": [
+  "Udspilsreglen og de kort, du kan se, afgør, hvor mange kort makker kan have i farven. Er der flere end to muligheder, kan det ikke afgøres."
+ ],
+ "da · Spilplan: bogens spil 5": [],
+ "da · Spilplan: bogens spil 5 med facit": [],
+ "da · Spilplan: bogens spil 2": [],
+ "da · Spilplan: bogens spil 2 med facit": [],
+ "da · Spilplan: bogens spil 1": [],
+ "da · Spilplan: bogens spil 1 med facit": [],
+ "da · Spilplan: opgave 0, 3NT 1": [],
+ "da · Spilplan: opgave 0, 3NT 1 med facit": [],
+ "da · Spilplan: opgave 1, 3NT 1": [],
+ "da · Spilplan: opgave 1, 3NT 1 med facit": [],
+ "da · Spilplan: opgave 2, 4M 1": [],
+ "da · Spilplan: opgave 2, 4M 1 med facit": [],
+ "da · Spilplan: opgave 3, 3NT 10": [],
+ "da · Spilplan: opgave 3, 3NT 10 med facit": [],
+ "en · Trænere (første besøg)": [
+  "A separate track about counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose. With its own daily session, streak and XP.",
+  "A separate track about counting high-card points during play: how many points do the opponents have, who has shown what, and where are the missing honours? With its own daily session, streak and XP.",
+  "A separate track about playing one suit: which line gives the best chance of the tricks you need? With its own daily session, streak and XP, free practice, analysis of 657 combinations and a solver.",
+  "A separate track about the count before the first trick, based on chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. With its own daily session, streak and XP.",
+  "A separate track about valuing your hand with HCP and support points (the default) or Frank's P model: how the hand is counted, when distribution may be added, and the level decision from the pair's total points. With its own daily session, streak and XP.",
+  "Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.",
+  "The analysis from Suit combinations as a separate module: any combination can be looked up with the lines, the chances and the layouts, also with known cards, HCP limits and entries. It is also the Analysis tab in Suit combinations.",
+  "The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and on the track’s screen you also find the memory palace, the album, the club evening and the charts.",
+  "Trains counting out hands: the patterns and frequencies of distributions, the 13-sudoku in the daily session and high-card points in Point count.",
+  "Trains declarer play: which line in one suit gives the best chance of the tricks you need, and in Game plan the count before the first trick with the sure tricks, the losers and the source of the missing trick.",
+  "Trains defence: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Defence.",
+  "Trains evaluating your own and your partner's hand in Hand evaluation with HCP and support points or Frank's P model: how the hand is counted, when distribution may be added, and the level decision from the pair's total points."
+ ],
+ "en · Trænere (I dag)": [
+  "A separate track about counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose. With its own daily session, streak and XP.",
+  "A separate track about counting high-card points during play: how many points do the opponents have, who has shown what, and where are the missing honours? With its own daily session, streak and XP.",
+  "A separate track about playing one suit: which line gives the best chance of the tricks you need? With its own daily session, streak and XP, free practice, analysis of 657 combinations and a solver.",
+  "A separate track about the count before the first trick, based on chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. With its own daily session, streak and XP.",
+  "A separate track about valuing your hand with HCP and support points (the default) or Frank's P model: how the hand is counted, when distribution may be added, and the level decision from the pair's total points. With its own daily session, streak and XP.",
+  "A track is trained when today's session in the track is complete; the day changes at 04:00. The next track is the first track on this screen that is not yet trained today, and the button starts its session.",
+  "Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.",
+  "The analysis from Suit combinations as a separate module: any combination can be looked up with the lines, the chances and the layouts, also with known cards, HCP limits and entries. It is also the Analysis tab in Suit combinations.",
+  "The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and on the track’s screen you also find the memory palace, the album, the club evening and the charts.",
+  "Trains counting out hands: the patterns and frequencies of distributions, the 13-sudoku in the daily session and high-card points in Point count.",
+  "Trains declarer play: which line in one suit gives the best chance of the tricks you need, and in Game plan the count before the first trick with the sure tricks, the losers and the source of the missing trick.",
+  "Trains defence: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Defence.",
+  "Trains evaluating your own and your partner's hand in Hand evaluation with HCP and support points or Frank's P model: how the hand is counted, when distribution may be added, and the level decision from the pair's total points."
+ ],
+ "en · indstillinger": [
+  "\"Until I tap Ready\": the hand stays until you are ready, and the answer time is measured from then. \"Short time\": the hand is shown only for a moment, and the time adapts to you. \"Sorted by suit\" is a help at the start.",
+  "Export saves all the distribution track’s data in a file (suit combinations has its own export under Training → Your data). Import first shows what the file contains and only replaces your data when you confirm.",
+  "The threshold is the longest time an answer may take to count as fast. Only fast right answers move the item up in the Leitner system; slow right answers stay where they are. − and + adjust the threshold."
+ ],
+ "en · vejledning": [],
+ "en · klubaften": [
+  "Tapping a pattern below the grid highlights its hands; tapping again shows them all. The colour shows the longest suit: blue 4, green 5, amber 6 and violet 7+."
+ ],
+ "en · fordeling": [
+  "A club evening is 25 boards × 4 hands = 100 hands. Here you see how many of them have each pattern on average. Tapping a pattern highlights its hands.",
+  "A session takes about 5 minutes: review, level practice, lightning round, 13-sudoku and status. The timer is soft, so the task you are working on is always finished. The day counts in your streak when the session is complete.",
+  "Review is the items the Leitner system has scheduled for today. A right and fast answer moves the item up one box, so it returns in 1, 2, 4, 8 or 16 days; a wrong answer sends it back to box 1. At most 2 new patterns arrive per day.",
+  "The 13 most common patterns lie on 13 stations along a route you know by heart, such as your home or the club. Each station gets a name and a scene with the pattern’s image. The palace helps at first and is faded out.",
+  "The album has 39 slots, one per pattern. A pattern is collected the first time it appears in a random hand in Lightning reading; rare finds are celebrated with their odds. Legendary ones can also be unlocked with three right answers.",
+  "The charts show your progress week by week: correct answers per minute in the lightning round and accuracy per grade.",
+  "The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and here you also find the memory palace, the album, the club evening and the charts.",
+  "Your level follows the pattern grades: common, uncommon, rare, epic and legendary. The next grade unlocks when all items in the current grade are in box 3 or higher in the Leitner system. The bar shows how far you are, and a new room in the memory palace opens with each level.",
+  "Your streak is the number of days in a row with a completed session; the day changes at 04:00. One missed day per week is covered automatically by the weekly joker. XP: 10 for a right answer, more for fast answers and for long runs of right answers (combo)."
+ ],
+ "en · fordeling/huskepalads": [
+  "Tapping a station opens it, so you can name it and write your own image and a scene. Room 2, room 3 and the Attic open as you reach the next levels. Palace walk in the session practises the route both ways."
+ ],
+ "en · fordeling/album": [
+  "Tapping a slot shows the pattern’s grade, frequency and arrangements, and there you can write your own image. A \"?\" is a pattern you have not met yet; the number shows how rare it is. Legendary slots have the button \"Unlock with three questions\"."
+ ],
+ "en · fordeling/klubaften": [
+  "Tapping a pattern below the grid highlights its hands; tapping again shows them all. The colour shows the longest suit: blue 4, green 5, amber 6 and violet 7+."
+ ],
+ "en · fordeling/kurver": [
+  "Each chart shows one thing week by week. If the correct-per-minute curve rises, you recognise the patterns faster; accuracy per grade shows which patterns are secure and which need more practice."
+ ],
+ "en · pointregnskab": [
+  "A session takes about 5 minutes: warm-up (45 s), the sum (45 s), level (3–4 tasks) and status. The timer is soft, so the task you are working on is always finished. The day counts in your streak when the status is shown.",
+  "Four ways to keep count at the table. The blocks and range cards are practised in the warm-up.",
+  "Point count trains counting high-card points (A 4, K 3, Q 2, J 1) as declarer: how many points do the opponents have, who has shown what, and where are the missing honours? Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.",
+  "The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows. Only the ranges are practised here, not the conventions.",
+  "The honours in a suit are counted as one block: A K = 7, A Q = 6, K Q = 5, A K Q = 9, Q J = 3. The answer is the points of the block; within 5 s is fast.",
+  "Today's plan: a warm-up with blocks and range cards (the cards the Leitner system has scheduled for today, and up to 3 new ones), the sum and 3–4 tasks at your level. Every 7th session is the weekly boss with Full count and double XP.",
+  "Your level, the display time in the running count and the separate export and import of your Point count data."
+ ],
+ "en · pointregnskab/indstillinger": [
+  "Level 1: one range and one unseen honour. 2: several unseen honours. 3: both defenders have a range, so the range left must be used. 4: the honours are shown one at a time and the count panel is hidden. 5: full count with lengths.",
+  "Point count has its own data. A copy can be exported as a file; an import first shows a summary and then replaces the data here. The data of the other tracks is not touched.",
+  "Your level, the display time in the running count and the separate export and import of your Point count data."
+ ],
+ "en · farvebehandling": [
+  "Accuracy per technique and task type, weakest first, for all answers and the last 30 days. Your weakest spot can be practised directly in Free practice.",
+  "Each room is a technique with a memory rule and an image; the stations are the combinations in the order you met them. You can write your own memory rule, your own image and a scene for each station.",
+  "Export and import of the suit combinations data, the number of new combinations per day, persistent storage and when you last exported. The distribution track has its own export under Settings.",
+  "Review is the items (combination × goal) the Leitner system has scheduled for today. New combinations arrive in order of frequency, at most as many a day as you have chosen under Your data (2 by default), and are practised at once in each goal. Until you have met 4, more arrive the same day.",
+  "The 100 combinations you meet most often, as 10 × 10 fields with their frequency per club evening. Tapping a field shows the details; the technique buttons highlight their fields, and the list below has the frequency of all of them.",
+  "The session: review (about 60 s), level with new combinations and the most recently introduced ones, a lightning round with line against line (60 s) and status. The day counts in the suit combinations streak.",
+  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts."
+ ],
+ "en · farvebehandling/palads": [
+  "Each room is a technique with a memory rule and an image; the stations are the combinations in the order you met them. You can write your own memory rule, your own image and a scene for each station.",
+  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts."
+ ],
+ "en · farvebehandling/klubaften": [
+  "The 100 combinations you meet most often, as 10 × 10 fields with their frequency per club evening. Tapping a field shows the details; the technique buttons highlight their fields, and the list below has the frequency of all of them.",
+  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts."
+ ],
+ "en · farvebehandling/statistik": [
+  "Accuracy per technique and task type, weakest first, for all answers and the last 30 days. Your weakest spot can be practised directly in Free practice.",
+  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts."
+ ],
+ "en · farvebehandling/data": [
+  "At most this many new combinations arrive each day (1–10). Until you have met 4, more arrive the same day once the day’s new ones have been practised in every goal.",
+  "Export and import of the suit combinations data, the number of new combinations per day, persistent storage and when you last exported. The distribution track has its own export under Settings.",
+  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts."
+ ],
+ "en · analyse": [
+  "All first leads in the solver's result, also those far below the best and those with 0 %. Each lead is shown with its best continuation.",
+  "All layouts of the opponents' cards with the chance and result for each line. The layouts can be grouped by distribution (West's number of cards) or by where the honours are.",
+  "Here you build the combination yourself: one tap on a card gives it to dummy, two taps to your hand, and three taps remove it. If the combination is not in the bank, the solver can work it out on your phone.",
+  "How many cards West and East have shown in the other suits; the vacant places are 13 minus the known cards and must together be able to hold the missing cards of the suit. A button is greyed out when it would make the situation impossible.",
+  "Sure entries to dummy (North) and your hand (South) in the other suits; \"Unlimited\" comes after 5 and is as in the bank. A lead from the hand that is on lead is free, and a lead from the other hand uses an entry; if the defenders win a trick, neither hand is on lead, and the next lead uses an entry.",
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The classic suit combinations, most frequent first, which can be filtered by the opponents' high-card points, inspired by Suit Combinations in Bridge (Jethalal M. Shah). All chances are worked out in the app.",
+  "The field accepts a combination as dummy-hand (AK65-J43), a LIN text or the address from BBO's hand viewer, and from a deal you choose one of the 8 combinations: each suit for North–South and East–West, where the first hand becomes dummy. Only the text is read, the app fetches nothing from the internet, and you set the situation yourself.",
+  "The goal is the number of tricks you need. The best line can change with the goal; that is the heart of safety play.",
+  "The hand that leads to the first trick in the suit; the field is shown only when a hand has limited entries. When you win a trick, the hand with the winning card is on lead.",
+  "The lines give different results in this layout.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The most high-card points in the suit (A 4, K 3, Q 2, J 1) West or East can hold, for instance after a pass; together the limits must leave room for the opponents' honours. A button is greyed out when it would make the situation impossible.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table.",
+  "The row collects layouts that differ only in small cards (x). The number in brackets is the number of layouts; under the chance is the chance of each of them.",
+  "What you know from the bidding and the play at the table makes the chances conditional: the percentage is the chance given the situation, and layouts the situation rules out are left out of the band and the table. The bank figures are a priori, so the solver works it out here in the app; this can take a while, and you can stop it.",
+  "With exactly two lines ticked, the band and the table show only those two, \"decides\" applies to them, and above the table you see in how many layouts each line wins alone. Otherwise the lines shown are compared.",
+  "Your own line is built step by step, and its chance is shown next to the solver's. After the last step the solver plays on optimally."
+ ],
+ "en · spilplan": [
+  "Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a deal from the book. Sessions of one type also give XP and count in the streak.",
+  "Game plan trains the count before the first trick, based on chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. The solution shows the count suit by suit, the sources with odds from the Suit combinations solver and double dummy with all four hands.",
+  "The rules from chapter 2, which the solution in all four task types follows. The odds for the sources are computed for the suit on its own with the Suit combinations solver.",
+  "Today’s session has four tasks, one of each type in random order. A hand that went wrong comes back for review after 1, 2, 4, 8 and 16 days. The session counts in your streak when the status is shown."
+ ],
+ "en · spilplan/indstillinger": [
+  "An export saves Game plan’s data as a file; an import first shows a summary before your data are replaced."
+ ],
+ "en · modspil": [
+  "Defence trains counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Settings. In Find the lead you choose the lead from the hand and the bidding. The other exercises have the answer \"Can't tell\" when the cards do not settle it.",
+  "Profile and methods, the level and the Defence export and import. Other tracks’ data are not touched.",
+  "The profile chooses one method in each of the seven categories. Under Settings the profile can be switched and single methods changed.",
+  "The session takes a few minutes. After each answer the solution is shown with the explanation, and Next task moves on.",
+  "Today's session has four tasks: first at most two exercises for review, then tasks at your level. The session counts in your streak when the status is shown."
+ ],
+ "en · modspil/indstillinger": [
+  "An export saves the Defence data as a file; an import first shows a summary before your data are replaced.",
+  "Profile and methods, the level and the Defence export and import. Other tracks’ data are not touched.",
+  "The level rises when more than 90% of the last 20 answers at the level are right, and falls when fewer than 80% are. Review does not count.",
+  "The profile chooses one method in each of the seven categories. Under Settings the profile can be switched and single methods changed."
+ ],
+ "en · haandevaluering": [
+  "A session takes about 5 minutes: warm-up (45 s), lightning round (45 s), level tasks (150 s) and status. The timer is soft, so the task you are working on is always finished. The day counts in your streak when the status is shown.",
+  "Hand evaluation trains valuing your hand and choosing the level from the pair's points. The model is HCP and support points: HCP for both hands, and dummy counts support points when it has at least 3 trumps. Frank's P model can be chosen under Settings instead. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.",
+  "The key numbers and rules with HCP and support points. The anchors, the rule for support points, shortness, shortness points per pattern and what partner needs are practised in the warm-up.",
+  "The model, your level and the separate export and import of your Hand evaluation data.",
+  "Today's plan: a warm-up with key numbers and shortness points per pattern (the cards the Leitner system has scheduled for today, and up to 3 new ones), a lightning round with HCP and tasks at your level."
+ ],
+ "en · haandevaluering/indstillinger": [
+  "Hand evaluation has its own data. A copy can be exported as a file; an import first shows a summary and then replaces the data here. The data of the other tracks is not touched.",
+  "Level 1: HCP and what partner needs. 2: support points, and when they may be added. 3: the level decision. 4: suit or notrump and compare methods. 5: mixed tasks. Wasted values and Form of scoring are only with the P model.",
+  "The model the tasks are counted with. HCP and support points is the default: HCP for both hands and support points for dummy. Frank's P model counts honour points, trump length and shortness in both hands and gives more right game decisions. Level, XP, streak and accuracy are shared by the two models.",
+  "The model, your level and the separate export and import of your Hand evaluation data."
+ ],
+ "en · haandevaluering/hvilken-model": [
+  "Right game decisions are the deals where the model bids 4M and 4M makes, or does not bid it and 4M fails. For small slam the first row is the share of the bid slams that make, and the second row the share of the making slams that the model finds.",
+  "The model the tasks are counted with. HCP and support points is the default: HCP for both hands and support points for dummy. Frank's P model counts honour points, trump length and shortness in both hands and gives more right game decisions. Level, XP, streak and accuracy are shared by the two models.",
+  "The two models side by side: how points are counted, the limits and the figures from Frank's simulations. The buttons choose the model in the tasks; the same choice is under Settings."
+ ],
+ "en · modspil (påmindelse om eksport)": [
+  "Defence trains counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Settings. In Find the lead you choose the lead from the hand and the bidding. The other exercises have the answer \"Can't tell\" when the cards do not settle it.",
+  "Profile and methods, the level and the Defence export and import. Other tracks’ data are not touched.",
+  "The profile chooses one method in each of the seven categories. Under Settings the profile can be switched and single methods changed.",
+  "The session takes a few minutes. After each answer the solution is shown with the explanation, and Next task moves on.",
+  "Today's session has four tasks: first at most two exercises for review, then tasks at your level. The session counts in your streak when the status is shown."
+ ],
+ "en · farvebehandling (Selvvalgt)": [
+  "Questions on the splits with 2–8 cards out at four levels: the chance of one split, the most frequent split, two splits added together and a particular honour alone. The filters do not apply here, and answers are logged for the statistics but do not change the daily plan.",
+  "The filters narrow down the tasks; the number in brackets is the number of combinations, and choices with 0 are greyed out. Start gives tasks of mixed types. Answers are logged for the statistics but do not change the daily plan.",
+  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts."
+ ],
+ "en · Fordeling: Højere/lavere med facit": [
+  "The right answer is the pattern that occurs more often. If the difference is under 2 %, \"≈ Equally frequent\" is right, e.g. 5-4-2-2 against 4-3-3-3. The bars are the suit lengths, longest first."
+ ],
+ "en · Fordeling: Fuldfør": [
+  "You type the possible patterns on the pattern keypad, most frequent first: the four lengths in any order, and the fourth fills itself in. ↑ moves a pattern up, ✕ removes it. Right patterns in the right order give a full score, right patterns in the wrong order half."
+ ],
+ "en · Fordeling: Fuldfør med facit": [
+  "You type the possible patterns on the pattern keypad, most frequent first: the four lengths in any order, and the fourth fills itself in. ↑ moves a pattern up, ✕ removes it. Right patterns in the right order give a full score, right patterns in the wrong order half."
+ ],
+ "en · Fordeling: Klubaften-estimat med facit": [
+  "The estimate is how many of 100 hands (25 boards × 4) have the pattern. The answer is right within ±1 up to 10 and ±2 above."
+ ],
+ "en · Fordeling: Paladsvandring (easy)": [
+  "Palace walk practises the route in your memory palace both ways: from a station to the pattern that lives there, and from a pattern to the station where it lives. Station n holds the pattern with rank n; the epic patterns live in the Attic."
+ ],
+ "en · Fordeling: Paladsvandring (hard)": [
+  "Palace walk practises the route in your memory palace both ways: from a station to the pattern that lives there, and from a pattern to the station where it lives. Station n holds the pattern with rank n; the epic patterns live in the Attic."
+ ],
+ "en · Fordeling: Lynaflæsning": [
+  "The pattern is the lengths of the suits in the hand: the four lengths, longest first or in any order. The answer time is measured from when the hand is hidden. Under Settings the hand can be shown sorted by suit or only for a moment."
+ ],
+ "en · Fordeling: 13-sudoku": [
+  "You choose a cell in East's or West's row with a tap and type the number of cards. \"Notes\" lets you write several possibilities in a cell. You fetch clues one at a time, and \"Lock\" locks the distribution when it is filled in: points = base points × (clues left + 1), and a wrong lock costs the base points."
+ ],
+ "en · Farvebehandling: vælg-linjen": [
+  "The task is to find the line that gives the best chance of the goal and to guess the chance. Right line and right interval give a full score, right line and wrong interval half."
+ ],
+ "en · Farvebehandling: vælg-linjen med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: chancen": [
+  "The line is given, and the chance of the goal is to be guessed. A boundary belongs to the interval above: 50.0 % is 50–75 %."
+ ],
+ "en · Farvebehandling: chancen med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: linje-mod-linje": [
+  "The task is to find the better of two lines. The lightning round uses this task."
+ ],
+ "en · Farvebehandling: linje-mod-linje med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: nyt-mål": [
+  "Same combination, new goal: does the best line change with the goal? This is the way into safety play."
+ ],
+ "en · Farvebehandling: nyt-mål med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: hvad-nu": [
+  "The first round has been played, and a card has fallen. The task is to find the best continuation and guess the chance now. If an honour fell, restricted choice may be the key."
+ ],
+ "en · Farvebehandling: hvad-nu med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: find-hullet": [
+  "The line is given, and the answer is the layout (distribution of the opponents' cards) where it fails."
+ ],
+ "en · Farvebehandling: find-hullet med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: spil-selv": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "You lead from dummy or your hand and play the 3rd-hand card, and the defenders play normal defence. Afterwards the layout lights up in the band, and you see whether you followed one of the best lines."
+ ],
+ "en · Farvebehandling: spil-selv med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: optælling": [
+  "The defenders' lengths in the other three suits are known. The one with more vacant places is more likely to hold a given card, so the chances change."
+ ],
+ "en · Farvebehandling: optælling med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: hold-eller-par": [
+  "The task is to find the line for teams (making the goal) and the line for pairs (most tricks on average). Both must be right."
+ ],
+ "en · Farvebehandling: hold-eller-par med facit": [
+  "The average over all layouts, weighted by chance. This is what counts at pairs.",
+  "The best chance of the goal, the best line at pairs (most tricks on average) and how often the combination and the situation behind it occur.",
+  "The lines have numbered steps; \"✓ Best line\" marks the best one, and lines within 0.5 percentage points are equally good. The figures assume best defence and unlimited entries.",
+  "The probability band has one horizontal bar per line, divided into layouts by their chance. Dark field with ✓: goal made; light field with ✕: goal not made. Tapping a field shows the layout at the table."
+ ],
+ "en · Farvebehandling: splitprocenter": [
+  "How often do the opponents' cards in the suit split in a given way? The chances are a priori, with 13 vacant places for each defender, and the most frequent splits are the basis for choosing between playing for the drop and a finesse."
+ ],
+ "en · Farvebehandling: splitprocenter med facit": [],
+ "en · Pointregnskab: sum 1": [
+  "The opponents' high-card points are 40 minus North's and South's. You type the answer; within 5 s gives 10 XP, otherwise 5."
+ ],
+ "en · Pointregnskab: sum 1 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: running 2": [
+  "The honours are shown one at a time as they fall. You keep count in your head and at the end type how many points West and East have shown. One of two numbers right gives half. The display time gets shorter after right answers and longer after mistakes."
+ ],
+ "en · Pointregnskab: running 2 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: can 1": [
+  "Can the defender have the honour with the points his bidding allows? The answer is yes if he can; no only if it is surely with the other defender.",
+  "East and West's calls with the HCP ranges from the system file. A pass in opening position shows at most 11 HCP. Responder's pass shows 0–5 after a one-level suit opening and 0–7 after 1NT, but only when North–South passed in between. North–South's calls are not counted; only the contract is shown.",
+  "The count for each defender: range is the points his bidding allows, shown is the honours he has played, and left is range minus shown. The panel never reveals what the solver concludes, and it is hidden from level 4.",
+  "The honours the defenders have played, newest first. They count as shown.",
+  "The honours you have not seen. Tapping a chip notes W, E or ? (no points). Notes are off from level 4."
+ ],
+ "en · Pointregnskab: can 1 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: who 2": [
+  "East and West's calls with the HCP ranges from the system file. A pass in opening position shows at most 11 HCP. Responder's pass shows 0–5 after a one-level suit opening and 0–7 after 1NT, but only when North–South passed in between. North–South's calls are not counted; only the contract is shown.",
+  "The answer is West or East if the honour is in the same place in every placement that fits the bidding and the points shown; otherwise \"can't tell\". Answering as if sure when it can't be told is wrong.",
+  "The count for each defender: range is the points his bidding allows, shown is the honours he has played, and left is range minus shown. The panel never reveals what the solver concludes, and it is hidden from level 4.",
+  "The honours the defenders have played, newest first. They count as shown.",
+  "The honours you have not seen. Tapping a chip notes W, E or ? (no points). Notes are off from level 4."
+ ],
+ "en · Pointregnskab: who 2 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: finesse 3": [
+  "East and West's calls with the HCP ranges from the system file. A pass in opening position shows at most 11 HCP. Responder's pass shows 0–5 after a one-level suit opening and 0–7 after 1NT, but only when North–South passed in between. North–South's calls are not counted; only the contract is shown.",
+  "The count for each defender: range is the points his bidding allows, shown is the honours he has played, and left is range minus shown. The panel never reveals what the solver concludes, and it is hidden from level 4.",
+  "The finesse goes against the defender who surely has the honour. If it is not surely with either of them, it is a guess.",
+  "The honours the defenders have played, newest first. They count as shown.",
+  "The honours you have not seen. Tapping a chip notes W, E or ? (no points). Notes are off from level 4."
+ ],
+ "en · Pointregnskab: finesse 3 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: who 4": [
+  "East and West's calls with the HCP ranges from the system file. A pass in opening position shows at most 11 HCP. Responder's pass shows 0–5 after a one-level suit opening and 0–7 after 1NT, but only when North–South passed in between. North–South's calls are not counted; only the contract is shown.",
+  "The answer is West or East if the honour is in the same place in every placement that fits the bidding and the points shown; otherwise \"can't tell\". Answering as if sure when it can't be told is wrong.",
+  "The honours you have not seen. Tapping a chip notes W, E or ? (no points). Notes are off from level 4."
+ ],
+ "en · Pointregnskab: who 4 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: can 5": [
+  "Can the defender have the honour with the points his bidding allows? The answer is yes if he can; no only if it is surely with the other defender.",
+  "East and West's calls with the HCP ranges from the system file. A pass in opening position shows at most 11 HCP. Responder's pass shows 0–5 after a one-level suit opening and 0–7 after 1NT, but only when North–South passed in between. North–South's calls are not counted; only the contract is shown.",
+  "The honours you have not seen. Tapping a chip notes W, E or ? (no points). Notes are off from level 4.",
+  "West's and East's lengths in ♠♥♦♣ order from a 13-sudoku. No defender can have more honours in a suit than he has cards in it."
+ ],
+ "en · Pointregnskab: can 5 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: full 3": [
+  "East and West's calls with the HCP ranges from the system file. A pass in opening position shows at most 11 HCP. Responder's pass shows 0–5 after a one-level suit opening and 0–7 after 1NT, but only when North–South passed in between. North–South's calls are not counted; only the contract is shown.",
+  "Like Who has it?, but the suit lengths of West and East from a 13-sudoku are known: nobody can have more honours in a suit than he has cards in it.",
+  "The count for each defender: range is the points his bidding allows, shown is the honours he has played, and left is range minus shown. The panel never reveals what the solver concludes, and it is hidden from level 4.",
+  "The honours the defenders have played, newest first. They count as shown.",
+  "The honours you have not seen. Tapping a chip notes W, E or ? (no points). Notes are off from level 4.",
+  "West's and East's lengths in ♠♥♦♣ order from a 13-sudoku. No defender can have more honours in a suit than he has cards in it."
+ ],
+ "en · Pointregnskab: full 3 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: who 5": [
+  "East and West's calls with the HCP ranges from the system file. A pass in opening position shows at most 11 HCP. Responder's pass shows 0–5 after a one-level suit opening and 0–7 after 1NT, but only when North–South passed in between. North–South's calls are not counted; only the contract is shown.",
+  "The answer is West or East if the honour is in the same place in every placement that fits the bidding and the points shown; otherwise \"can't tell\". Answering as if sure when it can't be told is wrong.",
+  "The honours you have not seen. Tapping a chip notes W, E or ? (no points). Notes are off from level 4.",
+  "West's and East's lengths in ♠♥♦♣ order from a 13-sudoku. No defender can have more honours in a suit than he has cards in it."
+ ],
+ "en · Pointregnskab: who 5 med facit": [
+  "The reason comes from the solver, which goes through every way the unseen honours can lie and keeps those that fit the bidding and the points shown. The range left is what each defender can have left."
+ ],
+ "en · Pointregnskab: opvarmning blok:EKD": [
+  "The honours in a suit are counted as one block: A K = 7, A Q = 6, K Q = 5, A K Q = 9, Q J = 3. The answer is the points of the block; within 5 s is fast."
+ ],
+ "en · Pointregnskab: opvarmning blok:EKD med facit": [
+  "The honours in a suit are counted as one block: A K = 7, A Q = 6, K Q = 5, A K Q = 9, Q J = 3. The answer is the points of the block; within 5 s is fast."
+ ],
+ "en · Pointregnskab: opvarmning interval:opening-1NT": [
+  "The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows. Only the ranges are practised here, not the conventions."
+ ],
+ "en · Pointregnskab: opvarmning interval:opening-1NT med facit": [
+  "The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows. Only the ranges are practised here, not the conventions."
+ ],
+ "en · Pointregnskab: opvarmning interval:two-suited": [
+  "The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows. Only the ranges are practised here, not the conventions."
+ ],
+ "en · Pointregnskab: opvarmning interval:two-suited med facit": [
+  "The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows. Only the ranges are practised here, not the conventions."
+ ],
+ "en · Håndevaluering: honors 1": [
+  "The honour points are A 5, K 3, Q 1½, J ½ and 10 ¼. The shortcut is HCP + 1 per ace − ½ per queen − ½ per jack + ¼ per ten. Within 8 s gives 10 XP, otherwise 5."
+ ],
+ "en · Håndevaluering: honors 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: honors 2": [
+  "The honour points are A 5, K 3, Q 1½, J ½ and 10 ¼. The shortcut is HCP + 1 per ace − ½ per queen − ½ per jack + ¼ per ten. Within 8 s gives 10 XP, otherwise 5."
+ ],
+ "en · Håndevaluering: honors 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: distribution 1": [
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The fit is confirmed, so distribution counts: 1½ per trump beyond 4, minus 1½ per trump short of 4, and shortness 5-3-1 (void, singleton, doubleton) in the side suits. The answer is your p; within 20 s gives 10 XP."
+ ],
+ "en · Håndevaluering: distribution 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: distribution 2": [
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The fit is confirmed, so distribution counts: 1½ per trump beyond 4, minus 1½ per trump short of 4, and shortness 5-3-1 (void, singleton, doubleton) in the side suits. The answer is your p; within 20 s gives 10 XP."
+ ],
+ "en · Håndevaluering: distribution 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: add 1": [
+  "Distribution may be added only once the fit is confirmed. Without a fit only the honour points count, and in notrump the notrump model applies: HCP + ¼ per ten and stoppers instead of length.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version."
+ ],
+ "en · Håndevaluering: add 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: add 2": [
+  "Distribution may be added only once the fit is confirmed. Without a fit only the honour points count, and in notrump the notrump model applies: HCP + ¼ per ten and stoppers instead of length.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version."
+ ],
+ "en · Håndevaluering: add 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: decision 1": [
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The pair's P is your p and partner's p added together. Below 28½ is partscore, from 28½ game, from 35 small slam (at most one key card missing: the four aces and the trump king) and from 41 grand slam (all five key cards). Within ½ point of a limit both neighbouring choices are right."
+ ],
+ "en · Håndevaluering: decision 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: decision 2": [
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The pair's P is your p and partner's p added together. Below 28½ is partscore, from 28½ game, from 35 small slam (at most one key card missing: the four aces and the trump king) and from 41 grand slam (all five key cards). Within ½ point of a limit both neighbouring choices are right."
+ ],
+ "en · Håndevaluering: decision 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: partner 1": [
+  "Game needs P = 28½, so partner needs 28½ minus your points. You type the answer with ½ and ¼.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: partner 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: partner 2": [
+  "Game needs P = 28½, so partner needs 28½ minus your points. You type the answer with ½ and ¼.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: partner 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: strain 1": [
+  "Fit first: with an 8+ major fit the suit contract takes 2–4 tricks more than notrump. Without a major fit and with all four suits stopped, 3NT is right."
+ ],
+ "en · Håndevaluering: strain 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: strain 2": [
+  "Fit first: with an 8+ major fit the suit contract takes 2–4 tricks more than notrump. Without a major fit and with all four suits stopped, 3NT is right."
+ ],
+ "en · Håndevaluering: strain 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5."
+ ],
+ "en · Håndevaluering: wasted 1": [
+  "Partner has shown shortness. A king in that suit is wasted and costs 1; a queen or jack costs nothing. The answer is your new p.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version."
+ ],
+ "en · Håndevaluering: wasted 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: wasted 2": [
+  "Partner has shown shortness. A king in that suit is wasted and costs 1; a queen or jack costs nothing. The answer is your new p.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version."
+ ],
+ "en · Håndevaluering: wasted 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: compare 1": [
+  "Both hands with a fit, and HCP and Zar with their totals and decisions. The two disagree, and the answer is the method that gives the P-model's contract. Game from 23 HCP, 52 ZP and P = 28½.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version."
+ ],
+ "en · Håndevaluering: compare 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: compare 2": [
+  "Both hands with a fit, and HCP and Zar with their totals and decisions. The two disagree, and the answer is the method that gives the P-model's contract. Game from 23 HCP, 52 ZP and P = 28½.",
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version."
+ ],
+ "en · Håndevaluering: compare 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: form 1": [
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The level decision with the form of scoring: at teams vulnerable, game is right from P ≈ 27½ (about 37% for 4M), not vulnerable from 28 (45%) and at pairs from 28½ (50%). Within ½ point of the limit both neighbouring choices are right."
+ ],
+ "en · Håndevaluering: form 1 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: form 2": [
+  "The bidding shows what is known: a confirmed fit, partner's opening with the HCP range from the system file or partner's shown shortness. Both hands are visible in this version.",
+  "The level decision with the form of scoring: at teams vulnerable, game is right from P ≈ 27½ (about 37% for 4M), not vulnerable from 28 (45%) and at pairs from 28½ (50%). Within ½ point of the limit both neighbouring choices are right."
+ ],
+ "en · Håndevaluering: form 2 med facit": [
+  "The answer is worked out by the P-model: honour points, trump length and shortness, the pair's P and the table of tricks and chances. The chance is shown as a natural frequency, e.g. 3 times in 5.",
+  "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md."
+ ],
+ "en · Håndevaluering: opvarmning anker:game": [
+  "The anchors of the level decision: game at P = 28½, small slam at 35 and grand slam at 41. You type the number with ½."
+ ],
+ "en · Håndevaluering: opvarmning korthed:1": [
+  "Shortness points in a suit contract: void 5, singleton 3 and doubleton 1. They count in both hands, but only in the side suits."
+ ],
+ "en · Håndevaluering: opvarmning genvej:queen": [
+  "The shortcut from HCP to honour points: + 1 per ace, − ½ per queen, − ½ per jack and + ¼ per ten. The king is the same."
+ ],
+ "en · Håndevaluering: opvarmning moenster:5-4-3-1": [
+  "Shortness points per pattern are the sum over the suits: 5 for a void, 3 for a singleton and 1 for a doubleton."
+ ],
+ "en · Håndevaluering: opvarmning makker:16": [
+  "Game needs P = 28½, so partner needs 28½ minus your points."
+ ],
+ "en · Håndevaluering: opvarmning stik": [
+  "The expected tricks are the table from MODEL.md. The short version is P/3, which is within 0.2 tricks from P = 24 to 32."
+ ],
+ "en · Modspil: point, standard, niveau 1, seed 1": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, standard, niveau 1, seed 1 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, standard, niveau 1, seed 3": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, standard, niveau 1, seed 3 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, standard, niveau 4, seed 2": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, standard, niveau 4, seed 2 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: regel11, standard, niveau 1, seed 1": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, standard, niveau 1, seed 1 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, standard, niveau 1, seed 3": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, standard, niveau 1, seed 3 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, standard, niveau 4, seed 2": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, standard, niveau 4, seed 2 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: laengde, standard, niveau 1, seed 1": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, standard, niveau 1, seed 1 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, standard, niveau 1, seed 3": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, standard, niveau 1, seed 3 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, standard, niveau 4, seed 2": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, standard, niveau 4, seed 2 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: markering, standard, niveau 2, seed 1": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, standard, niveau 2, seed 1 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, standard, niveau 2, seed 3": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, standard, niveau 2, seed 3 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, standard, niveau 4, seed 2": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, standard, niveau 4, seed 2 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: vaelg-kort, standard, niveau 2, seed 1": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, standard, niveau 2, seed 1 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, standard, niveau 2, seed 3": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, standard, niveau 2, seed 3 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, standard, niveau 4, seed 2": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, standard, niveau 4, seed 2 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: afkast, standard, niveau 3, seed 1": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, standard, niveau 3, seed 1 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, standard, niveau 3, seed 3": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, standard, niveau 3, seed 3 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, standard, niveau 4, seed 2": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, standard, niveau 4, seed 2 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: laengde, standard, niveau 3, seed 7": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, standard, niveau 3, seed 7 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: point, omvendt, niveau 1, seed 1": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, omvendt, niveau 1, seed 1 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, omvendt, niveau 1, seed 3": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, omvendt, niveau 1, seed 3 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, omvendt, niveau 4, seed 2": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, omvendt, niveau 4, seed 2 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: regel11, omvendt, niveau 1, seed 1": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, omvendt, niveau 1, seed 1 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, omvendt, niveau 1, seed 3": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, omvendt, niveau 1, seed 3 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, omvendt, niveau 4, seed 2": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, omvendt, niveau 4, seed 2 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 1, seed 1": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 1, seed 1 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 1, seed 3": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 1, seed 3 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 4, seed 2": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 4, seed 2 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: markering, omvendt, niveau 2, seed 1": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, omvendt, niveau 2, seed 1 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, omvendt, niveau 2, seed 3": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, omvendt, niveau 2, seed 3 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, omvendt, niveau 4, seed 2": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, omvendt, niveau 4, seed 2 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: vaelg-kort, omvendt, niveau 2, seed 1": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, omvendt, niveau 2, seed 1 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, omvendt, niveau 2, seed 3": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, omvendt, niveau 2, seed 3 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, omvendt, niveau 4, seed 2": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, omvendt, niveau 4, seed 2 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: afkast, omvendt, niveau 3, seed 1": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, omvendt, niveau 3, seed 1 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, omvendt, niveau 3, seed 3": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, omvendt, niveau 3, seed 3 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, omvendt, niveau 4, seed 2": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, omvendt, niveau 4, seed 2 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 3, seed 7": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, omvendt, niveau 3, seed 7 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: point, kompendiet, niveau 1, seed 1": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, kompendiet, niveau 1, seed 1 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, kompendiet, niveau 1, seed 3": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, kompendiet, niveau 1, seed 3 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, kompendiet, niveau 4, seed 2": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: point, kompendiet, niveau 4, seed 2 med facit": [
+  "Partner's HCP are 40 minus yours, dummy's and declarer's. Declarer's range comes from his opening, and a pass in opening position shows at most 11 HCP."
+ ],
+ "en · Modspil: regel11, kompendiet, niveau 1, seed 1": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, kompendiet, niveau 1, seed 1 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, kompendiet, niveau 1, seed 3": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, kompendiet, niveau 1, seed 3 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, kompendiet, niveau 4, seed 2": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: regel11, kompendiet, niveau 4, seed 2 med facit": [
+  "With fourth highest the other three hands hold 11 minus the value of the card led above it; with third highest 12 minus the value. The cards above it in dummy and in your hand are taken off."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 1, seed 1": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 1, seed 1 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 1, seed 3": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 1, seed 3 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 4, seed 2": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 4, seed 2 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: markering, kompendiet, niveau 2, seed 1": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, kompendiet, niveau 2, seed 1 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, kompendiet, niveau 2, seed 3": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, kompendiet, niveau 2, seed 3 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, kompendiet, niveau 4, seed 2": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: markering, kompendiet, niveau 4, seed 2 med facit": [
+  "Partner’s card to the trick is read by your agreement: attitude, Roman signals or count. A card is low when it is one of the two lowest cards you cannot see."
+ ],
+ "en · Modspil: vaelg-kort, kompendiet, niveau 2, seed 1": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, kompendiet, niveau 2, seed 1 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, kompendiet, niveau 2, seed 3": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, kompendiet, niveau 2, seed 3 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, kompendiet, niveau 4, seed 2": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: vaelg-kort, kompendiet, niveau 4, seed 2 med facit": [
+  "You choose the card that shows partner what you want, by your agreement. The agreement is below the question."
+ ],
+ "en · Modspil: afkast, kompendiet, niveau 3, seed 1": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, kompendiet, niveau 3, seed 1 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, kompendiet, niveau 3, seed 3": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, kompendiet, niveau 3, seed 3 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, kompendiet, niveau 4, seed 2": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: afkast, kompendiet, niveau 4, seed 2 med facit": [
+  "The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement."
+ ],
+ "en · Modspil: forsinket, kompendiet, niveau 3, seed 1": [
+  "In declarer's first suit the order of the cards shows whether the defender plays passively (low-high) or actively (high-low)."
+ ],
+ "en · Modspil: forsinket, kompendiet, niveau 3, seed 1 med facit": [
+  "In declarer's first suit the order of the cards shows whether the defender plays passively (low-high) or actively (high-low)."
+ ],
+ "en · Modspil: forsinket, kompendiet, niveau 3, seed 3": [
+  "In declarer's first suit the order of the cards shows whether the defender plays passively (low-high) or actively (high-low)."
+ ],
+ "en · Modspil: forsinket, kompendiet, niveau 3, seed 3 med facit": [
+  "In declarer's first suit the order of the cards shows whether the defender plays passively (low-high) or actively (high-low)."
+ ],
+ "en · Modspil: forsinket, kompendiet, niveau 4, seed 2": [
+  "In declarer's first suit the order of the cards shows whether the defender plays passively (low-high) or actively (high-low)."
+ ],
+ "en · Modspil: forsinket, kompendiet, niveau 4, seed 2 med facit": [
+  "In declarer's first suit the order of the cards shows whether the defender plays passively (low-high) or actively (high-low)."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 3, seed 7": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Modspil: laengde, kompendiet, niveau 3, seed 7 med facit": [
+  "The lead rule and the cards you can see decide how many cards partner can hold in the suit. With more than two possibilities it cannot be told."
+ ],
+ "en · Spilplan: bogens spil 5": [],
+ "en · Spilplan: bogens spil 5 med facit": [],
+ "en · Spilplan: bogens spil 2": [],
+ "en · Spilplan: bogens spil 2 med facit": [],
+ "en · Spilplan: bogens spil 1": [],
+ "en · Spilplan: bogens spil 1 med facit": [],
+ "en · Spilplan: opgave 0, 3NT 1": [],
+ "en · Spilplan: opgave 0, 3NT 1 med facit": [],
+ "en · Spilplan: opgave 1, 3NT 1": [],
+ "en · Spilplan: opgave 1, 3NT 1 med facit": [],
+ "en · Spilplan: opgave 2, 4M 1": [],
+ "en · Spilplan: opgave 2, 4M 1 med facit": [],
+ "en · Spilplan: opgave 3, 3NT 10": [],
+ "en · Spilplan: opgave 3, 3NT 10 med facit": []
+}

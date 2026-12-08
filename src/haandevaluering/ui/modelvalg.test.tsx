@@ -10,6 +10,7 @@ import { facitOf, grade, type HandAnswer } from '../training/scoring';
 import { Facit } from './Facit';
 import HaandevalueringScreen from './HaandevalueringScreen';
 import { Opgave } from './Opgave';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /*
  * Accepttest 4, 7 og 8 i SPEC-modelvalg.md. De er røde efter session 1 og bliver grønne i session 2 (lagringen,
@@ -28,7 +29,7 @@ import { Opgave } from './Opgave';
 const TUNG = { timeout: 30_000 };
 type Model = 'normal' | 'p';
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
 /** "Hvilken model?" kan være en knap eller et link. */
 const linkOrButton = (name: string | RegExp) => screen.queryByRole('link', { name }) ?? screen.queryByRole('button', { name });

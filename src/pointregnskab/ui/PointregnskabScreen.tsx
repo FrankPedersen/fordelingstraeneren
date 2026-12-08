@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
@@ -96,6 +96,7 @@ export default function PointregnskabScreen({ onBack, start = false }: { onBack(
         <header className="screen-head">
           <Tilbagelink til="" onClick={onBack} />
           <h1>{TEXT.title}</h1>
+          {/* Indstillingers hjælp står ved titlen på Indstillinger (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
           <Info topic={TEXT.title}>{TEXT.help.screen}</Info>
           <span className="pr-level">{TEXT.level(saved.level)}</span>
         </header>
@@ -137,16 +138,20 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
       <section className={`card ${SPALTE.venstre}`}>
         <div className="with-info">
           <h2>{TEXT.today}</h2>
-          <Info topic={TEXT.today}>{TEXT.help.today}</Info>
+          <Info topic={TEXT.today}>
+            <InfoList
+              topics={[
+                { id: 'i-dag', title: TEXT.today, text: TEXT.help.today },
+                { id: 'start', title: TEXT.start, text: TEXT.help.start },
+              ]}
+            />
+          </Info>
         </div>
         <p>{TEXT.todayPlan(cards, saved.level, isBossSession(saved))}</p>
         {saved.streak.lastDay === today && <p className="pr-note">{TEXT.doneToday}</p>}
-        <div className="with-info">
-          <button type="button" className="btn primary wide" onClick={onStart}>
-            {TEXT.start}
-          </button>
-          <Info topic={TEXT.start}>{TEXT.help.start}</Info>
-        </div>
+        <button type="button" className="btn primary wide" onClick={onStart}>
+          {TEXT.start}
+        </button>
         <p className="pr-note">{TEXT.ownTrack}</p>
       </section>
       {prExportDue(saved, today) && (
@@ -160,26 +165,29 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
       <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="pr-techniques">
         <div className="with-info">
           <h2 id="pr-techniques">{TEXT.techniques}</h2>
-          <Info topic={TEXT.techniques}>{TEXT.help.techniques}</Info>
+          <Info topic={TEXT.techniques}>
+            <InfoList
+              topics={[
+                { id: 'husketeknikker', title: TEXT.techniques, text: TEXT.help.techniques },
+                { id: 'blokke', title: TEXT.blocks, text: TEXT.help.blocks },
+                { id: 'intervalkort', title: TEXT.rangeCards, text: TEXT.help.rangeCards },
+              ]}
+            />
+          </Info>
         </div>
         <dl className="pr-techniques">
           {TEXT.techniqueList.map((t) => (
             <div key={t.key}>
-              <dt className="with-info">
-                {t.name}
-                {t.key === 'blocks' && <Info topic={TEXT.blocks}>{TEXT.help.blocks}</Info>}
-                {t.key === 'ranges' && <Info topic={TEXT.rangeCards}>{TEXT.help.rangeCards}</Info>}
-              </dt>
+              <dt>{t.name}</dt>
               <dd>{t.text}</dd>
             </div>
           ))}
         </dl>
       </section>
-      <div className={`with-info ${SPALTE.venstre}`}>
-        <button type="button" className="btn" onClick={onSettings}>
+      <div className={SPALTE.venstre}>
+        <button type="button" className="btn wide" onClick={onSettings}>
           {TEXT.settings}
         </button>
-        <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>
       </div>
     </>
   );

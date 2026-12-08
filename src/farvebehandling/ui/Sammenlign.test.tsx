@@ -6,6 +6,7 @@ import { linesForGoal } from '../analysis';
 import { TEST_BANK } from '../testBank';
 import { Analysevindue } from './Analysevindue';
 import { allLinesForGoal } from './linjevalg';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 // SPEC-analyse-situation.md, leverancetrin 4: knappen "Vis alle udspil", afkrydsningsfelterne "Sammenlign" og de
 // unikke vindere i Analyse. Bankens tal bruges; løseren regner intet.
@@ -20,7 +21,7 @@ const ITEM = TEST_BANK.find((b) => {
   return linesForGoal(b, goal).length >= 3 && allLinesForGoal(b, goal).length > linesForGoal(b, goal).length;
 })!;
 const GOAL = ITEM.combination.goals[0];
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const lineArticles = () => screen.getAllByRole('article').filter((a) => /^(Linje|Line) [A-Z]$/.test(a.getAttribute('aria-label') ?? ''));
 const lineColumns = () => screen.getAllByRole('columnheader').map((th) => th.textContent).filter((t) => /^(Linje|Line) [A-Z]$/.test(t ?? ''));
 

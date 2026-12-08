@@ -10,14 +10,15 @@ import { defaultMsSaved, MS_STORAGE_KEY } from '../modspil/storage';
 import { defaultSpSaved, SP_STORAGE_KEY } from '../spilplan/storage';
 import { setLang } from '../i18n';
 import App from './App';
+import { knapEllerSporkort } from './info-og-knapper/klik';
 
 // Accepttesten i SPEC-forside-spor.md for forsiden, Fordeling-skærmen, adresserne, topbjælken og sidefoden.
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const snapshot = () => JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
-const describedBy = (name: string) => document.getElementById(screen.getByRole('button', { name }).getAttribute('aria-describedby')!)!.textContent;
+const describedBy = (name: string) => document.getElementById(knapEllerSporkort(name).getAttribute('aria-describedby')!)!.textContent;
 const topbar = () => document.getElementById('topbjaelke');
 const footer = () => document.querySelector('footer.site-footer');
 

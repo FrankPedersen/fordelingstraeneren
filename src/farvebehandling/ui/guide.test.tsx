@@ -7,6 +7,7 @@ import da from '../content/guide-analyse.md?raw';
 import en from '../content/guide-analyse.en.md?raw';
 import { TEST_BANK } from '../testBank';
 import { Analysevindue } from './Analysevindue';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 // SPEC-analyse-modul.md, leverancetrin 3: knappen Guide øverst i Analyse og visningen af guiden. Løseren svarer hurtigt
 // med E K B 5 / 4 3 2 fra banken som i FarvebehandlingScreen.test.tsx; her tæller kun, at situationen bevares.
@@ -29,7 +30,7 @@ vi.mock('../solver/client', async () => {
 
 const BANK = TEST_BANK.slice(0, 5);
 const WAIT = { timeout: 10_000 };
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const current = () => within(screen.getByRole('list', { name: 'Banken' })).getByRole('button', { current: true }).textContent;
 /** Overskrifterne i en guidefil uden "#". */
 const headings = (text: string) => [...text.matchAll(/^(#{1,6}) (.+)$/gm)].map(([, hashes, title]) => ({ level: hashes.length, title }));

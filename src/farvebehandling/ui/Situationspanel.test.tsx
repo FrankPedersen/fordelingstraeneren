@@ -6,6 +6,7 @@ import { setLang } from '../../i18n';
 import { handleSolve } from '../solver/results';
 import { bankItem } from '../testBank';
 import { Analysevindue } from './Analysevindue';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 // SPEC-analyse-situation.md, leverancetrin 2: panelet Situationen i Analyse. Løseren er den rigtige (handleSolve), men
 // kan holdes tilbage, så ventevisningen og Stop kan testes.
@@ -36,7 +37,7 @@ vi.mock('../solver/client', async () => {
 const START = '5432-AQJ76';
 // Banken med kun denne kombination: hele banken gør hvert tryk langsomt i jsdom (listen tegnes igen).
 const BANK = [bankItem(START)];
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const times = (name: string | RegExp, n: number) => {
   for (let i = 0; i < n; i++) click(name);
 };

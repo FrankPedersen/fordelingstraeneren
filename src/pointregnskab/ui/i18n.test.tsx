@@ -11,6 +11,7 @@ import { flashes, Opgave } from './Opgave';
 import { Opvarmning } from './Opvarmning';
 import PointregnskabScreen from './PointregnskabScreen';
 import { TEXTS } from './texts';
+import { hjaelpeemnerPaaSkaermen } from '../../app/info-og-knapper/klik';
 
 /** Danske bogstaver, ord og honnørbogstaver, som ikke må stå på skærmen på engelsk. */
 const DANISH =
@@ -143,10 +144,15 @@ describe('ⓘ ved elementerne', () => {
 
   it('forsiden: titlen, dagens plan, startknappen, husketeknikkerne, blokke, intervalkort og indstillinger; data i indstillinger', () => {
     render(<PointregnskabScreen onBack={() => {}} />);
-    for (const topic of ['Pointregnskab', 'I dag', 'Start dagens session', 'Husketeknikker', 'Blokke', 'Intervalkort', 'Indstillinger']) {
-      expect(help(topic), topic).toBeTruthy();
+    // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ, og
+    // Indstillingers hjælp står ved titlen på Indstillinger (rådgiverens svar 1).
+    const emner = hjaelpeemnerPaaSkaermen();
+    for (const topic of ['Pointregnskab', 'I dag', 'Start dagens session', 'Husketeknikker', 'Blokke', 'Intervalkort']) {
+      expect(emner.has(topic), topic).toBe(true);
     }
+    expect(emner.has('Indstillinger')).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: 'Indstillinger' }));
+    expect(help('Indstillinger')).toBeTruthy();
     expect(help('Dine data')).toBeTruthy();
     expect(help('Niveau')).toBeTruthy();
   }, 30_000);

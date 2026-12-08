@@ -9,6 +9,7 @@ import { defaultSaved, STORAGE_KEY } from '../../engine/storage';
 import { setLang } from '../../i18n';
 import { defaultSpSaved, SP_STORAGE_KEY } from '../storage';
 import SpilplanScreen from '../ui/SpilplanScreen';
+import { emneTekst, knapEllerSporkort } from '../../app/info-og-knapper/klik';
 import { klik, sporNavn } from './hjaelp';
 
 /*
@@ -27,10 +28,10 @@ import { klik, sporNavn } from './hjaelp';
  */
 
 const gruppe = () => document.querySelector<HTMLElement>('section.home-group[aria-labelledby="group-play"]')!;
-const kortIGruppen = () => [...gruppe().querySelectorAll('button.track-card')].map((b) => b.getAttribute('aria-label'));
+const kortIGruppen = () => [...gruppe().querySelectorAll('.track-card')].map((b) => b.getAttribute('aria-label'));
 /** Kortets tekst under titlen (aria-describedby): beskrivelsen, streak, niveau og mærket. */
 const beskrivelse = (navn: string) => {
-  const knap = screen.getByRole('button', { name: navn });
+  const knap = knapEllerSporkort(navn);
   return document.getElementById(knap.getAttribute('aria-describedby') ?? '')?.textContent ?? '';
 };
 const nøgler = () => JSON.stringify(Object.entries(localStorage).sort());
@@ -65,10 +66,11 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
   it('forsiden: kortet står i Spilføring efter Farvebehandling og Analyse, med ⓘ på dansk og engelsk', () => {
     render(<App />);
     expect(kortIGruppen()).toEqual(['Farvebehandling', 'Analyse', 'Spilplan']);
+    // Fra del 4 af ../SPEC-navigation-og-layout.md har gruppen én ⓘ, og Spilplans hjælp er dens sidste emne.
     const hjaelp = within(gruppe()).getAllByRole('button', { name: /^Hjælp: / });
-    // Gruppens ⓘ og én pr. kort: Spilplans er den sidste.
-    fireEvent.click(hjaelp[hjaelp.length - 1]);
-    expect(within(gruppe()).getByText(TRACK_CARDS.find((c) => c.track === 'spilplan')!.help.da)).toBeTruthy();
+    expect(hjaelp).toHaveLength(1);
+    fireEvent.click(hjaelp[0]);
+    expect(emneTekst(gruppe(), 'Spilplan')).toBe(TRACK_CARDS.find((c) => c.track === 'spilplan')!.help.da);
     klik('English');
     const engelsk = TRACK_CARDS.find((c) => c.track === 'spilplan')!.title.en;
     expect(kortIGruppen()).toEqual(['Suit combinations', 'Analysis', engelsk]);
@@ -111,7 +113,7 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
   it('kortet åbner Spilplan (#spilplan, indlæst dovent), og Tilbage går til forsiden; et kig skriver intet', async () => {
     render(<App />);
     const foer = nøgler();
-    fireEvent.click(screen.getByRole('button', { name: 'Spilplan' }));
+    fireEvent.click(knapEllerSporkort('Spilplan'));
     expect(await screen.findByRole('heading', { name: 'Spilplan', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     expect(window.location.hash).toBe('#spilplan');
     expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();

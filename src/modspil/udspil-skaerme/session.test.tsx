@@ -11,6 +11,7 @@ import { FIND_UDSPIL, medUdspilPost, udspilIOpgave, udspilPost } from '../traini
 import { nextMsStep, startMsSession } from '../training/session';
 import ModspilScreen from '../ui/ModspilScreen';
 import { haandlinjer, KORTLABEL, navn, rigtigtOgForkert, svarGruppe, svarLabel, tæt, tjekTabel } from './hjaelp';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /*
  * Accepttest 1 i SPEC-modspil-v2.md, trin 3: en session med øvelse 8 kører fra start til status, og facit på skærmen er
@@ -29,7 +30,7 @@ import { haandlinjer, KORTLABEL, navn, rigtigtOgForkert, svarGruppe, svarLabel, 
  *   `modspil:v1` ugyldig (fx i `answers`, der kun godtager v1's øvelser).
  */
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const knap = (name: string | RegExp) => screen.queryByRole('button', { name });
 const status = () => screen.queryByRole('heading', { name: 'Sessionen er gennemført' });
 const kortKnapper = () => screen.queryAllByRole('button').filter((b) => KORTLABEL.test(b.getAttribute('aria-label') ?? ''));

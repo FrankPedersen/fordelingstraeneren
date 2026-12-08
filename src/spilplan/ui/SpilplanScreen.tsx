@@ -282,9 +282,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
       </div>
       <section className={`card sp-idag ${SPALTE.venstre}`} aria-labelledby="sp-i-dag">
         <div className="with-info">
-          <h2 id="sp-i-dag" className="eyebrow">
-            {T.iDag}
-          </h2>
+          <h2 id="sp-i-dag">{T.iDag}</h2>
           <Info topic={T.iDag}>{T.hjaelp.iDag}</Info>
         </div>
         <p className="sp-fed">{T.dagensSession}</p>
@@ -307,9 +305,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
       <div className={`${SPALTE.hoejreHele} ${SPALTE.gruppe}`}>
         <section className="card sp-vaelg" aria-labelledby="sp-vaelg-selv">
           <div className="with-info">
-            <h2 id="sp-vaelg-selv" className="eyebrow">
-              {T.vaelgSelv}
-            </h2>
+            <h2 id="sp-vaelg-selv">{T.vaelgSelv}</h2>
             <Info topic={T.vaelgSelv}>{T.hjaelp.vaelgSelv}</Info>
           </div>
           <p>{T.vaelgSelvTekst}</p>
@@ -326,9 +322,7 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
         </section>
         <section className="card sp-regel" aria-labelledby="sp-bogens-regel">
           <div className="with-info">
-            <h2 id="sp-bogens-regel" className="eyebrow">
-              {T.bogensRegel}
-            </h2>
+            <h2 id="sp-bogens-regel">{T.bogensRegel}</h2>
             <Info topic={T.bogensRegel}>{T.hjaelp.bogensRegel}</Info>
           </div>
           {T.regler.map((r) => (
@@ -409,7 +403,7 @@ function Indstillinger({ saved, update }: { saved: SpSaved; update(next: SpSaved
           <Info topic={T.data}>{T.hjaelp.data}</Info>
         </div>
         <p className="sp-note">{T.dataHjaelp}</p>
-        <div className="sp-handlinger">
+        <div className="eksport-import">
           <button type="button" className="btn" onClick={eksporter}>
             {T.eksporter}
           </button>

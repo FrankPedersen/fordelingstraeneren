@@ -67,6 +67,7 @@ import { TRACK_CARDS } from '../../app/tracks';
 import { getLang, setLang } from '../../i18n';
 import type { Datasaet } from '../model/datasaet';
 import type { Svar } from '../model/dom';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 import { datasaet } from '../model/hjaelp';
 import { haandFacit, lavOpgave, type Niveau, type OpgaveNr, type OpgaveRef, type SpilplanOpgave } from '../model/opgaver';
 import type { Kontrakttype } from '../model/regnskab';
@@ -146,7 +147,7 @@ export function visOpgave(
 }
 
 export const knap = (name: string | RegExp) => screen.queryByRole('button', { name });
-export const klik = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+export const klik = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 
 /** Talpanelet: cifrene og "Svar" ("Answer"). */
 export function taster(n: number, sprog: 'da' | 'en' = 'da') {

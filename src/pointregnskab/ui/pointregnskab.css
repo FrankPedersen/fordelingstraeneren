@@ -3,11 +3,9 @@
  * procenter. Skærmen ligger i appens kolonne (.screen) og bruger appens fælles klasser til kort, knapper og taster.
  */
 
-.pr-screen .screen-head h1 {
-  flex: 1;
-}
-
+/* Titlens ⓘ står lige efter titlen, og niveauet står til højre (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 2). */
 .pr-level {
+  margin-left: auto;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

@@ -8,6 +8,7 @@ import { defaultSaved } from '../../engine/storage';
 import { setLang } from '../../i18n';
 import { defaultHeSaved, HE_STORAGE_KEY, type HeSaved } from '../storage';
 import HaandevalueringScreen, { MODEL_HASH } from './HaandevalueringScreen';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /*
  * Session 2 af SPEC-modelvalg.md ud over accepttestene i ./modelvalg.test.tsx: forsiden med den normale model, adressen
@@ -17,7 +18,7 @@ import HaandevalueringScreen, { MODEL_HASH } from './HaandevalueringScreen';
  */
 
 const TUNG = { timeout: 30_000 };
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });

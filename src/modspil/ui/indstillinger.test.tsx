@@ -7,6 +7,7 @@ import { KATEGORI_DATA, profil } from '../model/metoder';
 import { MS_STORAGE_KEY, parseMsImport, readMsSaved } from '../storage';
 import ModspilScreen from './ModspilScreen';
 import { foer } from './testhjaelp';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /*
  * Accepttest 3 i SPEC-modspil.md, trin 2: Indstillinger. Profilvalget gemmes og overlever genindlæsning, og en ændret
@@ -30,7 +31,7 @@ import { foer } from './testhjaelp';
  *   enkelte metoder herunder." skrives om, og forklaringen under profilerne begynder som i mock-up'en.
  */
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const PROFILNAVNE = ['Standard', 'Omvendt', 'Kompendiet'];
 
 function aabn() {

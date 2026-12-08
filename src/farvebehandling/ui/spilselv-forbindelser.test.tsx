@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLang } from '../../i18n';
 import { bankItem } from '../testBank';
 import { Analysevindue } from './Analysevindue';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 // SPEC-forbindelser.md, leverancetrin 3: Spil den selv åbnet fra Analyse følger forbindelserne. Løseren er den rigtige.
 vi.mock('../solver/client', async () => {
@@ -21,7 +22,7 @@ vi.mock('../solver/client', async () => {
 // E K 2 / B 5 4 3 (bordet / hånden).
 const START = 'AK2-J543';
 const BANK = [bankItem(START)];
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 const times = (name: string, n: number) => {
   for (let i = 0; i < n; i++) click(name);
 };

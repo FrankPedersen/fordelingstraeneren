@@ -298,6 +298,18 @@ p {
   width: 100%;
 }
 
+/* Eksportér og Importér står side om side med lige brede knapper og stables, når der ikke er plads til 140 px hver
+   (../SPEC-navigation-og-layout.md, del 4). */
+.eksport-import {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.eksport-import > .btn {
+  flex: 1 1 140px;
+}
+
 .round {
   flex: none;
   display: inline-grid;
@@ -1537,7 +1549,7 @@ button.cell {
 /* Den samlede ⓘ: en kort liste med fed overskrift pr. emne (SPEC-design-som-forsiden.md, Del 3). */
 .info-list {
   display: grid;
-  gap: 8px;
+  gap: 12px;
 }
 
 .info-item,
@@ -1828,7 +1840,10 @@ button.cell {
   }
 }
 
-/* Forsiden (SPEC-forside-spor.md): I dag, sporenes kort og deres mærker. */
+/*
+ * Forsiden (SPEC-forside-spor.md): I dag, sporenes kort og deres mærker. Et sporkort er et link i hele sin flade uden ⓘ
+ * (../SPEC-navigation-og-layout.md, del 4); sporets hjælpetekst står i gruppeoverskriftens ⓘ.
+ */
 .track-card {
   display: grid;
   gap: 8px;
@@ -1840,14 +1855,10 @@ button.cell {
   color: var(--text);
   font: inherit;
   text-align: left;
+  text-decoration: none;
 }
 
-.with-info > .track-card {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.track-card:not(:disabled):active {
+.track-card:active {
   transform: scale(0.97);
 }
 
@@ -1954,21 +1965,6 @@ button.cell {
     min-width: 280px;
   }
 
-  /* Indstillinger fylder kolonnen, og dens ⓘ står inde i knappen ved højre kant som sporenes ⓘ i kortet. */
-  .home > .two .with-info {
-    position: relative;
-  }
-
-  .home > .two .info-btn {
-    position: absolute;
-    top: 15px;
-    right: 17px;
-  }
-
-  .home > .two .info-btn::after {
-    inset: -10px;
-  }
-
   /* I dag: teksten til venstre og knappen til højre i samme kort. */
   .home > [aria-labelledby='today'] {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -2008,26 +2004,6 @@ button.cell {
   .home-group > .with-info:first-child {
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
-  }
-
-  /* Sporets ⓘ står i kortets øverste række ved pilen, så kortet fylder kolonnen; forklaringen kommer under kortet. */
-  .home-group > .with-info:not(:first-child) {
-    position: relative;
-  }
-
-  .home-group > .with-info:not(:first-child) .track-card-head {
-    margin-right: 38px;
-  }
-
-  .home-group > .with-info:not(:first-child) .info-btn {
-    position: absolute;
-    top: 16px;
-    right: 17px;
-  }
-
-  /* ::after regnes fra indersiden af kanten (24 px), så -10px giver en trykflade på 44 × 44 px. */
-  .home-group > .with-info:not(:first-child) .info-btn::after {
-    inset: -10px;
   }
 }
 

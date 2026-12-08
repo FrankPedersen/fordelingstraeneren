@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import type { Saved } from '../../engine/storage';
@@ -6,7 +5,7 @@ import { streakOn } from '../../engine/streak';
 import { GRADE_LABEL } from '../../domain/patterns';
 import { tx } from '../../i18n';
 import { isRoomOpen, palaceOf } from '../../memory/palace';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { dueItemKeys, gradeProgress, newPatternsToday } from '../progression';
@@ -54,11 +53,21 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
       <div>
         <div className="with-info">
           <h1>{tx('Fordeling', 'Distribution')}</h1>
+          {/* Titlens ⓘ har sporet og de fire knapper nederst, der ikke står i et kort (../SPEC-navigation-og-layout.md, del 4). */}
           <Info topic={tx('Fordeling', 'Distribution')}>
-            {tx(
-              'Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og her finder du også huskepaladset, albummet, klubaftenen og kurverne.',
-              'The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and here you also find the memory palace, the album, the club evening and the charts.',
-            )}
+            <InfoList
+              topics={[
+                {
+                  id: 'fordeling',
+                  title: tx('Fordeling', 'Distribution'),
+                  text: tx(
+                    'Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og her finder du også huskepaladset, albummet, klubaftenen og kurverne.',
+                    'The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and here you also find the memory palace, the album, the club evening and the charts.',
+                  ),
+                },
+                ...menu.map((item) => ({ id: item.id, title: both(item.title), text: both(item.help) })),
+              ]}
+            />
           </Info>
         </div>
         <p className="muted">{tx('De 39 mønstre og deres hyppighed – fem minutter om dagen.', 'The 39 patterns and how often they occur – five minutes a day.')}</p>
@@ -127,13 +136,30 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
 
       <div className={`${SPALTE.venstre} ${SPALTE.gruppe}`}>
         <section className="card">
+          {/* Kortets ⓘ har I dag og sessionen; knappen står i kortet uden ⓘ (../SPEC-navigation-og-layout.md, del 4). */}
           <div className="with-info">
             <h2>{tx('I dag', 'Today')}</h2>
             <Info topic={tx('I dag', 'Today')}>
-              {tx(
-                'Repetition er de emner, Leitner-systemet har sat til i dag. Et rigtigt og hurtigt svar flytter emnet en kasse op, så det kommer igen om 1, 2, 4, 8 eller 16 dage; et forkert svar sender det tilbage til kasse 1. Der kommer højst 2 nye mønstre pr. dag.',
-                'Review is the items the Leitner system has scheduled for today. A right and fast answer moves the item up one box, so it returns in 1, 2, 4, 8 or 16 days; a wrong answer sends it back to box 1. At most 2 new patterns arrive per day.',
-              )}
+              <InfoList
+                topics={[
+                  {
+                    id: 'i-dag',
+                    title: tx('I dag', 'Today'),
+                    text: tx(
+                      'Repetition er de emner, Leitner-systemet har sat til i dag, og der kommer højst 2 nye mønstre pr. dag. Et rigtigt og hurtigt svar flytter emnet en kasse op, så det kommer igen om 1, 2, 4, 8 eller 16 dage; et forkert svar sender det tilbage til kasse 1.',
+                      'Review is the items the Leitner system has scheduled for today, and at most 2 new patterns arrive per day. A right and fast answer moves the item up one box, so it returns in 1, 2, 4, 8 or 16 days; a wrong answer sends it back to box 1.',
+                    ),
+                  },
+                  {
+                    id: 'sessionen',
+                    title: tx('Sessionen', 'The session'),
+                    text: tx(
+                      'En session tager ca. 5 minutter: repetition, niveauøvelse, lynrunde, 13-sudoku og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i din streak, når sessionen er gennemført.',
+                      'A session takes about 5 minutes: review, level practice, lightning round, 13-sudoku and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the session is complete.',
+                    ),
+                  },
+                ]}
+              />
             </Info>
           </div>
           <p>
@@ -143,30 +169,17 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
             {fresh > 0 && tx(` ${plural(fresh, 'nyt mønster venter', 'nye mønstre venter')}.`, ` ${plural(fresh, 'new pattern is waiting', 'new patterns are waiting')}.`)}
           </p>
           {doneToday && <p className="done">{tx('✓ Dagens session er gennemført.', "✓ Today's session is complete.")}</p>}
-        </section>
-        <div className="with-info">
-          <button type="button" className="btn primary" onClick={onStart}>
+          <button type="button" className="btn primary wide" onClick={onStart}>
             {doneToday ? tx('Tag en ekstra session', 'Take an extra session') : tx('Start dagens session', "Start today's session")}
           </button>
-          <Info topic={tx('Sessionen', 'The session')}>
-            {tx(
-              'En session tager ca. 5 minutter: repetition, niveauøvelse, lynrunde, 13-sudoku og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i din streak, når sessionen er gennemført.',
-              'A session takes about 5 minutes: review, level practice, lightning round, 13-sudoku and status. The timer is soft, so the task you are working on is always finished. The day counts in your streak when the session is complete.',
-            )}
-          </Info>
-        </div>
+        </section>
       </div>
       {menu.length > 0 && (
         <div className={`two ${SPALTE.hoejre}`}>
           {menu.map((item) => (
-            <Fragment key={item.id}>
-              <div className="with-info">
-                <button type="button" className="btn" onClick={screens[item.screen]}>
-                  {both(item.title)}
-                </button>
-                <Info topic={both(item.title)}>{both(item.help)}</Info>
-              </div>
-            </Fragment>
+            <button key={item.id} type="button" className="btn" onClick={screens[item.screen]}>
+              {both(item.title)}
+            </button>
           ))}
         </div>
       )}

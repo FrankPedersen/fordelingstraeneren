@@ -25,9 +25,7 @@ export function Regnskab({ you, partner, total }: RegnskabProps) {
   return (
     <section className="he-panel" aria-labelledby="he-count">
       <div className="with-info">
-        <h3 id="he-count" className="he-eyebrow">
-          {TEXT.count}
-        </h3>
+        <h3 id="he-count">{TEXT.count}</h3>
         <Info topic={TEXT.count}>{TEXT.help.count}</Info>
       </div>
       <table className="he-table">
@@ -76,9 +74,7 @@ export function NormalRegnskab({ count, both = false }: NormalRegnskabProps) {
   return (
     <section className="he-panel" aria-labelledby="he-count">
       <div className="with-info">
-        <h3 id="he-count" className="he-eyebrow">
-          {TEXT.count}
-        </h3>
+        <h3 id="he-count">{TEXT.count}</h3>
         <Info topic={TEXT.count}>{TEXT.normal.help.count}</Info>
       </div>
       <table className="he-table">
