@@ -5,8 +5,8 @@
  * Alle fire hænder i venstre spalte og spørgsmålet og facit til højre. HTML'en er den samme ved alle bredder.
  */
 
+/* Titlens ⓘ står lige efter titlen (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 2). */
 .sp-screen .screen-head h1 {
-  flex: 1;
   margin: 0;
 }
 

@@ -28,13 +28,6 @@ interface HomeScreenProps {
   statuses?: Record<string, TrackStatus>;
 }
 
-/** Hjælpen til Indstillinger; den står i titlens ⓘ, fordi knappen står for sig nederst. */
-const settingsHelp = () =>
-  tx(
-    'Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.',
-    'Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.',
-  );
-
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** Lagringen til at læse sporenes status; er den spærret (fx privat vindue), er der ingen data. */
@@ -145,14 +138,10 @@ export function HomeScreen(props: HomeScreenProps) {
 
   return (
     <Ramme className="screen home">
+      {/* Titlen har ingen ⓘ: Indstillingers hjælp står ved titlen på Indstillinger (../SPEC-navigation-og-layout.md, del 4,
+          rådgiverens svar 1). */}
       <header className="home-head">
-        {/* Titlens ⓘ har Indstillinger, der står for sig nederst uden kort (../SPEC-navigation-og-layout.md, del 4). */}
-        <div className="with-info">
-          <h1>{tx('Trænere', 'Trainers')}</h1>
-          <Info topic={tx('Trænere', 'Trainers')}>
-            <InfoList topics={[{ id: 'indstillinger', title: tx('Indstillinger', 'Settings'), text: settingsHelp() }]} />
-          </Info>
-        </div>
+        <h1>{tx('Trænere', 'Trainers')}</h1>
       </header>
 
       {updateReady && (
@@ -236,21 +225,20 @@ export function HomeScreen(props: HomeScreenProps) {
           {GROUPS.map((group) => {
             const own = cards.filter((card) => card.group === group.id);
             if (!own.length) return null;
+            // Gruppens ⓘ har gruppen og hvert af dens spor som emner (../SPEC-navigation-og-layout.md, del 4). Har gruppen
+            // kun ét spor med samme navn (Modspil), siger de to næsten det samme, så kun sporets tekst står (rådgiverens svar 3).
+            // Navnene sammenlignes på dansk: på engelsk hedder både Vurdering og Håndevaluering "Hand evaluation".
+            const emner = [
+              ...(own.length === 1 && own[0].title.da === group.title.da ? [] : [{ id: group.id, title: both(group.title), text: both(group.help) }]),
+              ...own.map((card) => ({ id: card.track, title: both(card.title), text: both(card.help) })),
+            ];
             return (
               <section key={group.id} className="home-group" aria-labelledby={`group-${group.id}`}>
-                {/* Gruppens ⓘ har gruppen og hvert af dens spor som emner (../SPEC-navigation-og-layout.md, del 4). */}
                 <div className="with-info">
                   <h2 id={`group-${group.id}`} className="eyebrow">
                     {both(group.title)}
                   </h2>
-                  <Info topic={both(group.title)}>
-                    <InfoList
-                      topics={[
-                        { id: group.id, title: both(group.title), text: both(group.help) },
-                        ...own.map((card) => ({ id: card.track, title: both(card.title), text: both(card.help) })),
-                      ]}
-                    />
-                  </Info>
+                  <Info topic={both(group.title)}>{emner.length === 1 ? emner[0].text : <InfoList topics={emner} />}</Info>
                 </div>
                 {own.map(trackCard)}
               </section>

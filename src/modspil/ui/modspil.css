@@ -5,11 +5,9 @@
  * spørgsmålet og facit til højre; HTML'en er den samme ved alle bredder.
  */
 
-.ms-screen .screen-head h1 {
-  flex: 1;
-}
-
+/* Titlens ⓘ står lige efter titlen, og niveauet står til højre (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 2). */
 .ms-niveau {
+  margin-left: auto;
   color: var(--muted);
   font-size: var(--type-small);
   font-weight: 600;

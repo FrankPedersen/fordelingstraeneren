@@ -96,19 +96,8 @@ export default function PointregnskabScreen({ onBack, start = false }: { onBack(
         <header className="screen-head">
           <Tilbagelink til="" onClick={onBack} />
           <h1>{TEXT.title}</h1>
-          {/* På forsiden har titlens ⓘ også Indstillinger, i sessionen kun sporets tekst (../SPEC-navigation-og-layout.md, del 4). */}
-          <Info topic={TEXT.title}>
-            {view === 'home' ? (
-              <InfoList
-                topics={[
-                  { id: 'spor', title: TEXT.title, text: TEXT.help.screen },
-                  { id: 'indstillinger', title: TEXT.settings, text: TEXT.help.settings },
-                ]}
-              />
-            ) : (
-              TEXT.help.screen
-            )}
-          </Info>
+          {/* Indstillingers hjælp står ved titlen på Indstillinger (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
+          <Info topic={TEXT.title}>{TEXT.help.screen}</Info>
           <span className="pr-level">{TEXT.level(saved.level)}</span>
         </header>
       )}

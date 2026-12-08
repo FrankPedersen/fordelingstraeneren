@@ -11,7 +11,7 @@ import { defaultSaved, STORAGE_KEY } from '../../engine/storage';
 import { setLang } from '../../i18n';
 import { ROOT } from '../../sprog/danskTekst';
 import { defaultMsSaved, MS_STORAGE_KEY } from '../storage';
-import { emneTekst, knapEllerSporkort } from '../../app/info-og-knapper/klik';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 /*
  * Accepttest 1 i SPEC-modspil.md, trin 2: forsiden viser gruppen Modspil med ét menupunkt og ⓘ på begge sprog, og de
@@ -116,8 +116,10 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     // Vurderings ⓘ, sporets ⓘ og kortteksten for Håndevaluering er ændret med SPEC-modelvalg.md (Franks ja 27. nov.)
     // og holdes uden for sammenligningen; resten sammenlignes som før. Spilplans menupunkt og kort og Spilførings ⓘ, der
     // nævner Spilplan, er nye med SPEC-spilplan.md, trin 3 (Franks svar 5 på session 3a), og holdes også udenfor.
+    // Hjælpen til Huskepalads, Album og Klubaften har højst to sætninger fra del 4 af ../SPEC-navigation-og-layout.md
+    // (Franks valg 8. dec. 2026); den sammenlignes i src/app/info-og-knapper/info.test.tsx (rettelser.ts).
     const g = (x: { id: string }) => (x.id === 'evaluation' || x.id === 'play' ? { ...x, help: undefined } : x);
-    const i = (x: { id: string }) => (x.id === 'haandevaluering' ? { ...x, help: undefined } : x);
+    const i = (x: { id: string }) => (['haandevaluering', 'palace', 'album', 'club'].includes(x.id) ? { ...x, help: undefined } : x);
     const c = (x: { track: string }) => (x.track === 'haandevaluering' ? { ...x, description: undefined, help: undefined } : x);
     const udenSpilplan = (x: { track: string }) => x.track !== 'spilplan';
     expect(GROUPS.filter((x) => x.id !== ('defense' as never)).map(g)).toEqual(foer.GROUPS.map(g));
@@ -125,8 +127,9 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     expect(TRACK_CARDS.filter((x) => x.group !== ('defense' as never)).filter(udenSpilplan).map(c)).toEqual(foer.TRACK_CARDS.map(c));
   });
 
-  // Fra del 4 af ../SPEC-navigation-og-layout.md er kortet et link uden ⓘ, og gruppens ene ⓘ har gruppen og kortet som emner.
-  it('forsiden: Modspil står mellem Spilføring og Vurdering med ét menupunkt og gruppens ⓘ med gruppen og kortet på dansk og engelsk', () => {
+  // Fra del 4 af ../SPEC-navigation-og-layout.md er kortet et link uden ⓘ, og gruppens ene ⓘ har kun kortets tekst, fordi
+  // gruppen og sporet begge hedder Modspil og siger næsten det samme (rådgiverens svar 3, Franks valg 8. dec. 2026).
+  it('forsiden: Modspil står mellem Spilføring og Vurdering med ét menupunkt og gruppens ⓘ med kortets tekst på dansk og engelsk', () => {
     render(<App />);
     expect(gruppeTitler()).toEqual(['Optælling', 'Spilføring', 'Modspil', 'Vurdering']);
     const gruppe = modspilGruppe()!;
@@ -137,8 +140,12 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     const hjaelp = within(gruppe).getAllByRole('button', { name: /^Hjælp: / });
     expect(hjaelp).toHaveLength(1);
     fireEvent.click(hjaelp[0]);
-    const tekster = [...gruppe.querySelectorAll('.info-item > span')].map((e) => e.textContent);
-    expect(tekster).toEqual([GROUPS.find((g) => g.id === ('defense' as never))!.help.da, TRACK_CARDS.find((c) => c.track === 'modspil')!.help.da]);
+    const tekst = (knap: HTMLElement) => {
+      const boks = document.getElementById(knap.getAttribute('aria-controls')!)!;
+      return (boks.querySelector('.info-box-body') ?? boks).textContent?.trim();
+    };
+    expect(gruppe.querySelectorAll('.info-item')).toHaveLength(0);
+    expect(tekst(hjaelp[0])).toBe(TRACK_CARDS.find((c) => c.track === 'modspil')!.help.da);
 
     click('English');
     expect(gruppeTitler()).toEqual(['Counting', 'Declarer play', 'Defence', 'Hand evaluation']);
@@ -147,7 +154,7 @@ describe('Forsiden viser gruppen Modspil (accepttest 1, trin 2)', () => {
     const help = within(engelsk).getAllByRole('button', { name: /^Help: / });
     expect(help).toHaveLength(1);
     if (help[0].getAttribute('aria-expanded') !== 'true') fireEvent.click(help[0]);
-    expect(emneTekst(engelsk, 'Defence')).toBe(GROUPS.find((g) => g.id === ('defense' as never))!.help.en);
+    expect(tekst(help[0])).toBe(TRACK_CARDS.find((c) => c.track === 'modspil')!.help.en);
   });
 
   it('menupunktet åbner Modspil (#modspil, indlæst dovent) og går tilbage til forsiden; et kig skriver intet', async () => {

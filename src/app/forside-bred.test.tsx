@@ -97,7 +97,13 @@ describe('Forsiden fra 1000 px (SPEC-forside-bred.md, del 2)', () => {
       expect(head.matches('.with-info') && !!head.querySelector('h2')).toBe(true);
       const button = head.querySelector('button.info-btn') as HTMLButtonElement;
       fireEvent.click(button);
-      expect([...head.querySelectorAll('.info-item > strong')].map((s) => s.textContent)).toContain(card.getAttribute('aria-label'));
+      const titler = [...head.querySelectorAll('.info-item > strong')].map((s) => s.textContent);
+      // Modspil: gruppen og sporet hedder det samme, så gruppens ⓘ har kun sporets tekst uden overskrift
+      // (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 3).
+      if (card.getAttribute('aria-label') === 'Modspil') {
+        expect(titler).toEqual([]);
+        expect(document.getElementById(button.getAttribute('aria-controls')!)!.textContent).toMatch(/^Et selvstændigt spor om at tælle og aflæse som modspiller/);
+      } else expect(titler).toContain(card.getAttribute('aria-label'));
       fireEvent.click(button);
     }
   });

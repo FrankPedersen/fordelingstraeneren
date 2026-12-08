@@ -234,11 +234,11 @@ const DA = {
     today:
       'Dagens plan: opvarmning med blokke og intervalkort (de kort, Leitner-systemet har sat til i dag, og op til 3 nye), regnestykket og 3–4 opgaver på dit niveau. Hver 7. session er ugens boss med Fuldt regnskab og dobbelt XP.',
     start:
-      'En session tager ca. 5 minutter: opvarmning (45 s), regnestykket (45 s), niveau (3–4 opgaver) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i streaken, når status vises.',
+      'En session tager ca. 5 minutter: opvarmning (45 s), regnestykket (45 s), niveau (3–4 opgaver) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i streaken, når status vises.',
     techniques: 'Fire måder at holde regnskab på ved bordet. Blokkene og intervalkortene øves i opvarmningen.',
     blocks: 'Honnørerne i en farve tælles som én blok: E K = 7, E D = 6, K D = 5, E K D = 9, D B = 3. Svaret er blokkens point; inden for 5 s er hurtigt.',
     rangeCards:
-      'Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser. Kun intervallerne øves her, ikke konventionerne.',
+      'Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser; kun intervallerne øves her, ikke konventionerne.',
     settings: 'Dit niveau, visningstiden i løbende tælling og Pointregnskabs egen eksport og import.',
     data: 'Pointregnskab har sine egne data. En kopi kan eksporteres som fil; en import viser først et resumé og erstatter så dataene her. De andre spors data røres ikke.',
     level:
@@ -458,11 +458,11 @@ const EN: Texts = {
     today:
       "Today's plan: a warm-up with blocks and range cards (the cards the Leitner system has scheduled for today, and up to 3 new ones), the sum and 3–4 tasks at your level. Every 7th session is the weekly boss with Full count and double XP.",
     start:
-      'A session takes about 5 minutes: warm-up (45 s), the sum (45 s), level (3–4 tasks) and status. The timer is soft, so the task you are working on is always finished. The day counts in your streak when the status is shown.',
+      'A session takes about 5 minutes: warm-up (45 s), the sum (45 s), level (3–4 tasks) and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the status is shown.',
     techniques: 'Four ways to keep count at the table. The blocks and range cards are practised in the warm-up.',
     blocks: 'The honours in a suit are counted as one block: A K = 7, A Q = 6, K Q = 5, A K Q = 9, Q J = 3. The answer is the points of the block; within 5 s is fast.',
     rangeCards:
-      'The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows. Only the ranges are practised here, not the conventions.',
+      'The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows; only the ranges are practised here, not the conventions.',
     settings: 'Your level, the display time in the running count and the separate export and import of your Point count data.',
     data: 'Point count has its own data. A copy can be exported as a file; an import first shows a summary and then replaces the data here. The data of the other tracks is not touched.',
     level:

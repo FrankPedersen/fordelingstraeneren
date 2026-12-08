@@ -81,6 +81,13 @@ export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
       <header className="screen-head">
         <Tilbagelink til="" />
         <h1>{tx('Indstillinger', 'Settings')}</h1>
+        {/* Hjælpen stod på Trænere, hvor knappen er; den hører til her (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
+        <Info topic={tx('Indstillinger', 'Settings')}>
+          {tx(
+            'Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.',
+            'Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.',
+          )}
+        </Info>
       </header>
 
       <section className="card">

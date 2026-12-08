@@ -117,10 +117,13 @@ describe('ⓘ ved elementerne (SPEC-haandevaluering.md, Sprog og hjælp)', () =>
 
   it('forsiden og dens plan, startknappen, husketeknikkerne og indstillinger; niveau og data i indstillinger', () => {
     render(<HaandevalueringScreen onBack={() => {}} />);
-    // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ.
+    // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ, og
+    // Indstillingers hjælp står ved titlen på Indstillinger (rådgiverens svar 1).
     const emner = hjaelpeemnerPaaSkaermen();
-    for (const topic of ['Håndevaluering', 'I dag', 'Start dagens session', 'Husketeknikker', 'Indstillinger']) expect(emner.has(topic), topic).toBe(true);
+    for (const topic of ['Håndevaluering', 'Niveau', 'I dag', 'Start dagens session', 'Husketeknikker']) expect(emner.has(topic), topic).toBe(true);
+    expect(emner.has('Indstillinger')).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: 'Indstillinger' }));
+    expect(help('Indstillinger')).toBeTruthy();
     expect(help('Dine data')).toBeTruthy();
     expect(help('Niveau')).toBeTruthy();
   });

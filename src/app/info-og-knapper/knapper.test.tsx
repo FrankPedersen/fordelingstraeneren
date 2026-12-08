@@ -117,14 +117,18 @@ describe('Placeringerne fra session 4a', () => {
     expect(linje.parentElement!.querySelectorAll(':scope > .with-info')).toHaveLength(1);
   }, 60_000);
 
-  it('i en session viser Pointregnskabs og Håndevaluerings titel kun sporets tekst', async () => {
+  // Efter rådgiverens svar 1 og 3 har titlen de samme emner på forsiden og i sessionen: Pointregnskab sporets tekst og
+  // Håndevaluering emnerne Håndevaluering og Niveau, men aldrig Indstillinger.
+  it('i en session har Pointregnskabs og Håndevaluerings titel samme hjælp som på forsiden, uden Indstillinger', async () => {
+    const emner: Record<string, string[]> = { pointregnskab: [], haandevaluering: ['Håndevaluering', 'Niveau'] };
     for (const spor of ['pointregnskab', 'haandevaluering']) {
       await vis(stedet(spor));
       fireEvent.click(screen.getByRole('button', { name: 'Start dagens session' }));
       await roligSkaerm();
       const titel = screen.getByRole('button', { name: /^Hjælp: (Pointregnskab|Håndevaluering)$/ });
       fireEvent.click(titel);
-      expect(document.getElementById(titel.getAttribute('aria-controls')!)!.querySelector('.info-item')).toBeNull();
+      const boks = document.getElementById(titel.getAttribute('aria-controls')!)!;
+      expect([...boks.querySelectorAll('.info-item > strong')].map((s) => s.textContent)).toEqual(emner[spor]);
       cleanup();
       ryd();
       await roligHistorik();

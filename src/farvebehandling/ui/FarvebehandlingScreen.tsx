@@ -151,25 +151,28 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
           </>
         ) : (
           <>
-            {/* Titlens ⓘ står i titellinjen, ikke efter fanerne. På Trænings forside har den også menuens fire knapper
-                (../SPEC-navigation-og-layout.md, del 4). I Analyse er Guide hjælpen til skærmen (SPEC-design-som-forsiden.md, Del 3). */}
+            {/* Titlens ⓘ står i titellinjen, ikke efter fanerne, med de tre faner som emner. På Trænings forside har den også
+                menuens fire knapper (../SPEC-navigation-og-layout.md, del 4). I Analyse er Guide hjælpen til skærmen
+                (SPEC-design-som-forsiden.md, Del 3). */}
             <div className="with-info fb-title">
               <h1>{TEXT.title}</h1>
               {tab !== 'analysis' && (
                 <Info topic={TEXT.title}>
-                  {tab === 'training' && under === '' ? (
-                    <InfoList
-                      topics={[
-                        { id: 'farvebehandling', title: TEXT.title, text: TEXT.help.tabs },
-                        { id: 'palads', title: TEXT.palace, text: TEXT.help.palace },
-                        { id: 'klubaften', title: TEXT.club, text: TEXT.help.club },
-                        { id: 'statistik', title: TEXT.stats, text: TEXT.help.stats },
-                        { id: 'data', title: TEXT.data, text: TEXT.help.data },
-                      ]}
-                    />
-                  ) : (
-                    TEXT.help.tabs
-                  )}
+                  <InfoList
+                    topics={[
+                      { id: 'traening', title: TEXT.tabs.training, text: TEXT.help.tabs.training },
+                      { id: 'selvvalgt', title: TEXT.tabs.practice, text: TEXT.help.tabs.practice },
+                      { id: 'analyse', title: TEXT.tabs.analysis, text: TEXT.help.tabs.analysis },
+                      ...(tab === 'training' && under === ''
+                        ? [
+                            { id: 'palads', title: TEXT.palace, text: TEXT.help.palace },
+                            { id: 'klubaften', title: TEXT.club, text: TEXT.help.club },
+                            { id: 'statistik', title: TEXT.stats, text: TEXT.help.stats },
+                            { id: 'data', title: TEXT.data, text: TEXT.help.data },
+                          ]
+                        : []),
+                    ]}
+                  />
                 </Info>
               )}
             </div>
