@@ -41,14 +41,16 @@ function infoPaaSkaermen(): Record<string, string[] | null> {
   return ud;
 }
 
+// Rettet efter rådgiverens svar på del 4 (Franks valg 8. dec. 2026): Indstillingers hjælp står ved titlen på appens
+// Indstillinger (ikke på Trænere, Pointregnskab og Håndevaluering), Modspil-gruppens ⓘ har kun sporets tekst,
+// Farvebehandlings titel har emnerne Træning, Selvvalgt og Analyse, og Håndevaluerings titel har Håndevaluering og Niveau.
 describe('Placeringerne fra session 4a', () => {
   const PLACERINGER: Record<string, Record<string, string[] | null>> = {
     'Trænere (I dag)': {
-      'Hjælp: Trænere': ['Indstillinger'],
       'Hjælp: I dag': null,
       'Hjælp: Optælling': ['Optælling', 'Fordeling', 'Pointregnskab'],
       'Hjælp: Spilføring': ['Spilføring', 'Farvebehandling', 'Analyse', 'Spilplan'],
-      'Hjælp: Modspil': ['Modspil', 'Modspil'],
+      'Hjælp: Modspil': null,
       'Hjælp: Vurdering': ['Vurdering', 'Håndevaluering'],
     },
     fordeling: {
@@ -58,20 +60,20 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: I dag': ['I dag', 'Sessionen'],
     },
     pointregnskab: {
-      'Hjælp: Pointregnskab': ['Pointregnskab', 'Indstillinger'],
+      'Hjælp: Pointregnskab': null,
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
       'Hjælp: Husketeknikker': ['Husketeknikker', 'Blokke', 'Intervalkort'],
     },
     farvebehandling: {
-      'Hjælp: Farvebehandling': ['Farvebehandling', 'Paladset', 'Klubaften', 'Statistik', 'Dine data'],
+      'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse', 'Paladset', 'Klubaften', 'Statistik', 'Dine data'],
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
     },
     'farvebehandling (Selvvalgt)': {
-      'Hjælp: Farvebehandling': null,
+      'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse'],
       'Hjælp: Vælg selv': null,
       'Hjælp: Opgavetyper': ['Splitprocenter'],
     },
-    'farvebehandling/palads': { 'Hjælp: Farvebehandling': null, 'Hjælp: Paladset': null },
+    'farvebehandling/palads': { 'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse'], 'Hjælp: Paladset': null },
     modspil: {
       'Hjælp: Modspil': null,
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
@@ -83,9 +85,15 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: Dine data': ['Dine data', 'Niveau'],
     },
     haandevaluering: {
-      'Hjælp: Håndevaluering': ['Håndevaluering', 'Indstillinger'],
+      'Hjælp: Håndevaluering': ['Håndevaluering', 'Niveau'],
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
       'Hjælp: Husketeknikker': null,
+    },
+    indstillinger: {
+      'Hjælp: Indstillinger': null,
+      'Hjælp: Sikkerhedskopi': null,
+      'Hjælp: Hurtige svar': null,
+      'Hjælp: Lynaflæsning': null,
     },
     spilplan: { 'Hjælp: Spilplan': null, 'Hjælp: I dag': null, 'Hjælp: Vælg selv': null, 'Hjælp: Bogens regel': null },
   };
@@ -98,7 +106,7 @@ describe('Placeringerne fra session 4a', () => {
 
   it('Trænere ved første besøg: som med I dag, men uden I dag', async () => {
     await vis(stedet('Trænere (første besøg)'));
-    expect(Object.keys(infoPaaSkaermen())).toEqual(['Hjælp: Trænere', 'Hjælp: Optælling', 'Hjælp: Spilføring', 'Hjælp: Modspil', 'Hjælp: Vurdering']);
+    expect(Object.keys(infoPaaSkaermen())).toEqual(['Hjælp: Optælling', 'Hjælp: Spilføring', 'Hjælp: Modspil', 'Hjælp: Vurdering']);
   }, 60_000);
 
   it('Modspils Indstillinger: niveaulinjen i Dine data er almindelig tekst uden egen ⓘ', async () => {

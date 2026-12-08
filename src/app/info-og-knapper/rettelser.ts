@@ -1,0 +1,235 @@
+/*
+ * Rettelserne i hjælpeteksterne efter rådgiverens svar på del 4 (../SPEC-navigation-og-layout.md, Afklaret; Franks
+ * valg 8. dec. 2026). Accepttest 2 lægger dem oven på teksterne fra tagget, før de sammenlignes, så alt andet stadig
+ * skal være som på tagget:
+ *
+ * - svar 1: Indstillingers hjælp står ikke længere i titlens ⓘ på Trænere, Pointregnskab og Håndevaluering. Trænere-
+ *   teksten står i stedet ved titlen på appens Indstillinger; Pointregnskabs og Håndevaluerings står der allerede.
+ * - svar 3, tekst 1: Modspil-gruppens eget emne på Trænere udgår, så kun sporets emne er tilbage.
+ * - svar 3, tekst 2: emnerne med mere end to sætninger er lagt sammen eller delt, uden at noget indhold er fjernet.
+ *
+ * En rettelse rammer de steder, hvis navn passer med `steder`. `fra` er et stykke af den gamle tekst, og hver gammel
+ * tekst, der indeholder det, erstattes af `til`; med `fra: null` lægges `til` til stedet.
+ */
+
+export interface Rettelse {
+  steder: RegExp;
+  fra: string | null;
+  til: string[];
+}
+
+const ALLE = /./;
+
+export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
+  da: [
+    // Svar 1.
+    { steder: /^Trænere /, fra: 'Sikkerhedskopi (eksport og import af dine data)', til: [] },
+    {
+      steder: /^indstillinger$/,
+      fra: null,
+      til: ['Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.'],
+    },
+    { steder: /^pointregnskab$/, fra: 'Dit niveau, visningstiden i løbende tælling', til: [] },
+    { steder: /^haandevaluering$/, fra: 'Modellen, dit niveau og Håndevalueringens egen', til: [] },
+    // Svar 3, tekst 1.
+    { steder: /^Trænere /, fra: 'Træner modspil: makkers point', til: [] },
+    // Svar 3, tekst 2.
+    {
+      steder: ALLE,
+      fra: 'Paladset hjælper i starten og trappes ud.',
+      til: [
+        'De 13 mest almindelige mønstre ligger på 13 stationer på en rute, du kender udenad, fx hjemmet eller klubben. Hver station får et navn og en scene med mønstrets billede, og paladset hjælper i starten og trappes ud.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Legendariske kan også låses op',
+      til: [
+        'Albummet har 39 pladser, én pr. mønster, og et mønster samles, første gang det optræder i en tilfældig hånd i Lynaflæsning. Sjældne fund fejres med deres odds, og legendariske kan også låses op med tre rigtige svar.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'En klubaften er 25 spil × 4 hænder = 100 hænder. Her ser du',
+      til: [
+        'En klubaften er 25 spil × 4 hænder = 100 hænder, og her ser du, hvor mange af dem der i gennemsnit har hvert mønster. Et tryk på et mønster fremhæver dets hænder.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Der kommer højst 2 nye mønstre pr. dag.',
+      til: [
+        'Repetition er de emner, Leitner-systemet har sat til i dag, og der kommer højst 2 nye mønstre pr. dag. Et rigtigt og hurtigt svar flytter emnet en kasse op, så det kommer igen om 1, 2, 4, 8 eller 16 dage; et forkert svar sender det tilbage til kasse 1.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'gøres altid færdig. Dagen tæller i din streak, når sessionen er gennemført.',
+      til: [
+        'En session tager ca. 5 minutter: repetition, niveauøvelse, lynrunde, 13-sudoku og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i din streak, når sessionen er gennemført.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'regnestykket (45 s), niveau (3–4 opgaver) og status.',
+      til: [
+        'En session tager ca. 5 minutter: opvarmning (45 s), regnestykket (45 s), niveau (3–4 opgaver) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i streaken, når status vises.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'lynrunde (45 s), niveauopgaver (150 s) og status.',
+      til: [
+        'En session tager ca. 5 minutter: opvarmning (45 s), lynrunde (45 s), niveauopgaver (150 s) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i streaken, når status vises.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Kun intervallerne øves her, ikke konventionerne.',
+      til: [
+        'Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser; kun intervallerne øves her, ikke konventionerne.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Træning: din daglige session',
+      til: [
+        'Din daglige session på ca. 5 minutter med nye kombinationer og repetition.',
+        'Du vælger selv, hvad du vil øve, uden at dagsplanen ændres.',
+        'Enhver kombination kan slås op med linjerne, chancerne og sidningerne.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Før du har mødt 4, kommer der flere samme dag.',
+      til: [
+        'Repetition er emner (kombination × mål), som Leitner-systemet har sat til i dag. Nye kombinationer kommer i hyppighedsorden, højst så mange om dagen, som du har valgt under Dine data (standard 2), og øves straks i hvert mål; før du har mødt 4, kommer der flere samme dag.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Under Indstillinger kan Franks P-model vælges i stedet. Niveauet stiger',
+      til: [
+        'Håndevaluering træner at regne din hånd og at vælge niveau ud fra parrets point med hp og støttepoint: hp for begge hænder, og bordet tæller støttepoint, når det har mindst 3 trumf. Under Indstillinger kan Franks P-model vælges i stedet.',
+        'Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.',
+      ],
+    },
+  ],
+  en: [
+    { steder: /^Trænere /, fra: 'Backup (export and import of your data)', til: [] },
+    {
+      steder: /^indstillinger$/,
+      fra: null,
+      til: ['Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.'],
+    },
+    { steder: /^pointregnskab$/, fra: 'Your level, the display time in the running count', til: [] },
+    { steder: /^haandevaluering$/, fra: 'The model, your level and the separate export', til: [] },
+    { steder: /^Trænere /, fra: "Trains defence: partner's points", til: [] },
+    {
+      steder: ALLE,
+      fra: 'The palace helps at first and is faded out.',
+      til: [
+        'The 13 most common patterns lie on 13 stations along a route you know by heart, such as your home or the club. Each station gets a name and a scene with the pattern’s image, and the palace helps at first and is faded out.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Legendary ones can also be unlocked',
+      til: [
+        'The album has 39 slots, one per pattern, and a pattern is collected the first time it appears in a random hand in Lightning reading. Rare finds are celebrated with their odds, and legendary ones can also be unlocked with three right answers.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'A club evening is 25 boards × 4 hands = 100 hands. Here you see',
+      til: [
+        'A club evening is 25 boards × 4 hands = 100 hands, and here you see how many of them have each pattern on average. Tapping a pattern highlights its hands.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'At most 2 new patterns arrive per day.',
+      til: [
+        'Review is the items the Leitner system has scheduled for today, and at most 2 new patterns arrive per day. A right and fast answer moves the item up one box, so it returns in 1, 2, 4, 8 or 16 days; a wrong answer sends it back to box 1.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'is always finished. The day counts in your streak when the session is complete.',
+      til: [
+        'A session takes about 5 minutes: review, level practice, lightning round, 13-sudoku and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the session is complete.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'the sum (45 s), level (3–4 tasks) and status.',
+      til: [
+        'A session takes about 5 minutes: warm-up (45 s), the sum (45 s), level (3–4 tasks) and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the status is shown.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'lightning round (45 s), level tasks (150 s) and status.',
+      til: [
+        'A session takes about 5 minutes: warm-up (45 s), lightning round (45 s), level tasks (150 s) and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the status is shown.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Only the ranges are practised here, not the conventions.',
+      til: [
+        'The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows; only the ranges are practised here, not the conventions.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Training: your daily session',
+      til: [
+        'Your daily session of about 5 minutes with new combinations and review.',
+        'You choose for yourself what to practise without changing the daily plan.',
+        'Any combination can be looked up with the lines, the chances and the layouts.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: 'Until you have met 4, more arrive the same day.',
+      til: [
+        'Review is the items (combination × goal) the Leitner system has scheduled for today. New combinations arrive in order of frequency, at most as many a day as you have chosen under Your data (2 by default), and are practised at once in each goal; until you have met 4, more arrive the same day.',
+      ],
+    },
+    {
+      steder: ALLE,
+      fra: "Frank's P model can be chosen under Settings instead. Your level rises",
+      til: [
+        "Hand evaluation trains valuing your hand and choosing the level from the pair's points with HCP and support points: HCP for both hands, and dummy counts support points when it has at least 3 trumps. Frank's P model can be chosen under Settings instead.",
+        'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.',
+      ],
+    },
+  ],
+};
+
+/**
+ * Teksterne fra tagget på stedet `sted` med rettelserne lagt oven på. `brugt` tæller, hvor mange gange hver rettelse
+ * har ramt, så en rettelse, der aldrig rammer (en stavefejl i `fra`), kan findes.
+ */
+export function rettet(sprog: 'da' | 'en', sted: string, tekster: string[], brugt: Map<Rettelse, number>): string[] {
+  let ud = [...tekster];
+  for (const r of RETTELSER[sprog]) {
+    if (!r.steder.test(sted)) continue;
+    if (r.fra === null) {
+      ud = [...ud, ...r.til];
+      brugt.set(r, (brugt.get(r) ?? 0) + 1);
+      continue;
+    }
+    const fra = r.fra;
+    ud = ud.flatMap((t) => {
+      if (!t.includes(fra)) return [t];
+      brugt.set(r, (brugt.get(r) ?? 0) + 1);
+      return r.til;
+    });
+  }
+  return ud;
+}
+
+/** Sætningerne i en tekst: et punktum, udråbs- eller spørgsmålstegn efterfulgt af stort bogstav (ikke efter "M."). */
+export const saetninger = (tekst: string) => tekst.split(/(?<=(?<!\b[A-ZÆØÅ])[.!?])\s+(?=[A-ZÆØÅ"“])/).length;

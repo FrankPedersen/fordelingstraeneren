@@ -6,6 +6,7 @@ import { setLang } from '../../i18n';
 import { ROOT } from '../../sprog/danskTekst';
 import { nulstil, roligHistorik, ryd } from '../adresser-tilbage/hjaelp';
 import { hjaelpeemner, infoFejl, type Hjaelpeemne } from './regel';
+import { rettet, saetninger, RETTELSER, type Rettelse } from './rettelser';
 import { opgaverne, skaermene, type Sted } from './steder';
 
 /*
@@ -16,7 +17,9 @@ import { opgaverne, skaermene, type Sted } from './steder';
  *    højst én (`infoFejl` i regel.ts).
  * 2. Intet tabt: på hvert sted er hjælpeteksterne (alle emner, på dansk og engelsk) de samme som på tagget før del 4
  *    (`v59-foer-info-og-knapper`). Kun overskrifterne pr. emne er nye. Teksterne fra tagget står i hjaelpetekster.json,
- *    skrevet med `SKRIV_HJAELP=1 npx vitest run src/app/info-og-knapper/info.test.tsx` på tagget.
+ *    skrevet med `SKRIV_HJAELP=1 npx vitest run src/app/info-og-knapper/info.test.tsx` på tagget. Rettelserne efter
+ *    rådgiverens svar på del 4 (Franks valg) står i rettelser.ts og lægges oven på teksterne fra tagget; hver rettelse
+ *    skal ramme mindst ét sted. Hvert emne i en samlet ⓘ (InfoList) har højst to sætninger.
  *
  * Placeringen på skærmen (overskriftslinjen målt i Chrome), knapperne, sporkortene, versalerne og mellemrummet i
  * InfoList står i scripts/tjek-info-og-knapper.mjs.
@@ -85,6 +88,7 @@ describe('Accepttest 2: intet tabt i hjælpeteksterne', () => {
     it(`samme emner som på tagget før del 4 (${sprog})`, async () => {
       const optaelling: Record<string, string[]> = {};
       const samlede = new Map<string, Hjaelpeemne & { steder: string[] }>();
+      const brugt = new Map<Rettelse, number>();
       await gennem([...skaermene(), ...opgaverne()], sprog, (navn) => {
         const emner = hjaelpeemner(document.body, (b) => void fireEvent.click(b));
         nu[`${sprog} · ${navn}`] = tekster(emner);
@@ -108,11 +112,15 @@ describe('Accepttest 2: intet tabt i hjælpeteksterne', () => {
         .filter((k) => k.startsWith(`${sprog} · `))
         .flatMap((k) => {
           if (!foer[k]) return [`${k}: stedet mangler i hjaelpetekster.json`];
-          const mangler = minus(foer[k], nu[k]);
-          const nye = minus(nu[k], foer[k]);
+          const ventet = rettet(sprog, k.slice(`${sprog} · `.length), foer[k], brugt);
+          const mangler = minus(ventet, nu[k]);
+          const nye = minus(nu[k], ventet);
           return [...mangler.map((t) => `${k}: mangler "${t.slice(0, 80)}"`), ...nye.map((t) => `${k}: ny "${t.slice(0, 80)}"`)];
         });
       expect(forskelle).toEqual([]);
+      expect(RETTELSER[sprog].filter((r) => !brugt.get(r)).map((r) => r.fra)).toEqual([]);
+      const lange = [...samlede.values()].filter((e) => saetninger(e.tekst) > 2).map((e) => `${e.info} · ${e.titel}: ${e.tekst.slice(0, 60)}`);
+      expect(lange).toEqual([]);
       for (const k of Object.keys(foer).filter((k) => k.startsWith(`${sprog} · `))) expect(nu[k], `${k} er ikke målt`).toBeDefined();
     }, LANG);
   }

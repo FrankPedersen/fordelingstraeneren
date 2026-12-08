@@ -13,7 +13,8 @@
 //
 // 1. ⓘ på skærmene: ved 1280 og 390 px følger hver skærm reglen (infoFejl), og på skærmen står hver ⓘ i et kort øverst
 //    i kortet (intet i kortet står helt over den), og ingen knap, intet link og intet felt står på samme linje inden
-//    for 48 px (tekstlinket "← <forælder>" over titlen tæller ikke).
+//    for 48 px (tekstlinket "← <forælder>" over titlen tæller ikke). Titlens ⓘ står på titlens linje højst 16 px efter
+//    dens sidste tegn (rådgiverens svar 2 på del 4); et mærke som niveauet står til højre for den.
 // 3. Primærknappen "Start dagens session" på de fem sporforsider og i Farvebehandlings Træning fylder kortets bredde
 //    (±1 px), og intet andet i kortet står på samme linje.
 // 4. Eksportér og Importér står side om side ved 390 og 1280 px (samme top, 12 px imellem, lige brede, og sammen
@@ -296,6 +297,20 @@ const MÅL_INFO = `(() => {
       return lodret >= r.height / 2 && vandret < 48;
     });
     if (naboer.length) ud.push(navn(b) + ': står på linje med ' + naboer.map((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 30)).join(', '));
+  }
+  // Titlens ⓘ står lige efter titlen (rådgiverens svar 2 på del 4): på samme linje som titlens sidste tegn og højst
+  // 16 px efter det. Et mærke som niveauet står til højre for den.
+  const titel = [...main.querySelectorAll('h1, .screen-head > h2')].find(synlig);
+  const tinfo = titel?.nextElementSibling?.classList.contains('info') ? titel.nextElementSibling.querySelector('.info-btn') : null;
+  if (tinfo && synlig(tinfo)) {
+    const omr = document.createRange();
+    omr.selectNodeContents(titel);
+    const linjer = [...omr.getClientRects()].filter((q) => q.width > 0);
+    const sidst = linjer[linjer.length - 1];
+    const r = tinfo.getBoundingClientRect();
+    const afstand = Math.round(r.left - sidst.right);
+    const lodret = Math.min(r.bottom, sidst.bottom) - Math.max(r.top, sidst.top);
+    if (!(lodret > 0 && afstand >= 0 && afstand <= 16)) ud.push(navn(tinfo) + ': titlens ⓘ står ' + afstand + ' px efter titlen' + (lodret > 0 ? '' : ' og ikke på samme linje'));
   }
   return ud;
 })()`;
