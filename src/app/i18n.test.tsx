@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defaultSaved, STORAGE_KEY } from '../engine/storage';
 import { setLang } from '../i18n';
 import App from './App';
+import { knapEllerSporkort } from './info-og-knapper/klik';
 
 /** Danske bogstaver og almindelige danske ord, som ikke må stå på skærmen på engelsk. */
 const DANISH = /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|linje|linjen|linjerne|kort|stik|bordet|hånden|dage|emner|mønster|mønstre|ingen|hvor|hvad|vælg|tryk|næste|svar|træning|selvvalgt|tilbage|forsiden|klubaften|kurver|indstillinger)\b/i;
@@ -25,7 +26,7 @@ function expectEnglish(where: string) {
   expect(found?.[0], `${where}: ${found ? visible().slice(Math.max(0, (found.index ?? 0) - 60), (found.index ?? 0) + 60) : ''}`).toBeUndefined();
 }
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string, en = false) => fireEvent.click(screen.getByRole('link', { name: `${en ? 'Back to' : 'Tilbage til'} ${navn}` }));
 

@@ -1,8 +1,9 @@
+import type { MouseEvent } from 'react';
 import { dayOf } from '../../engine/dates';
 import type { Saved } from '../../engine/storage';
 import { GRADE_LABEL } from '../../domain/patterns';
 import { getLang, tx } from '../../i18n';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { Ramme } from '../../ui/Ramme';
 import { todayOverview, trackStatuses, type TrackStatus } from '../status';
 import { GROUPS, TRACK_CARDS, type Both, type TrackCard } from '../tracks';
@@ -26,6 +27,13 @@ interface HomeScreenProps {
   /** Sporenes status; standard læses fra lagringen uden at skrive (`status.ts`). */
   statuses?: Record<string, TrackStatus>;
 }
+
+/** Hjælpen til Indstillinger; den står i titlens ⓘ, fordi knappen står for sig nederst. */
+const settingsHelp = () =>
+  tx(
+    'Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.',
+    'Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.',
+  );
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -96,43 +104,55 @@ export function HomeScreen(props: HomeScreenProps) {
     return <span className="track-badge waiting">{tx('Ikke trænet i dag', 'Not trained today')}</span>;
   }
 
-  /** Et spors kort; et kort uden status (SPEC-analyse-modul.md) har kun navn, pil, beskrivelse og ⓘ. */
+  /**
+   * Et spors kort er et link i hele sin flade til sporets adresse (../SPEC-navigation-og-layout.md, del 4); → er pynt, og
+   * sporets hjælpetekst står i gruppeoverskriftens ⓘ. Et klik åbner sporet i appen, og et klik med en ændringstast åbner
+   * adressen som et almindeligt link. Et kort uden status (SPEC-analyse-modul.md) har kun navn, pil og beskrivelse.
+   */
   function trackCard(card: TrackCard) {
     const withStatus = card.status !== false;
     const s = statusOf(card.track);
     const info = `track-${card.track}-info`;
     const level = s.level === null ? null : tx(`Niveau ${s.level}`, `Level ${s.level}`) + (s.grade ? ` · ${GRADE_LABEL[s.grade]}` : '');
+    const klik = (event: MouseEvent<HTMLAnchorElement>) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      onOpen?.(card.screen);
+    };
     return (
-      <div key={card.track} className="with-info">
-        <button type="button" className="track-card" aria-label={both(card.title)} aria-describedby={info} onClick={() => onOpen?.(card.screen)}>
-          <span className="track-card-head">
-            <span>{both(card.title)}</span>
-            <span className="track-card-arrow" aria-hidden="true">
-              →
-            </span>
+      <a key={card.track} className="track-card" href={`#${card.screen}`} aria-label={both(card.title)} aria-describedby={info} onClick={klik}>
+        <span className="track-card-head">
+          <span>{both(card.title)}</span>
+          <span className="track-card-arrow" aria-hidden="true">
+            →
           </span>
-          <span id={info} className="track-card-body">
-            <span className="track-card-desc">{both(card.description)}</span>
-            {withStatus && s.started && (
-              <span className="track-card-stats">
-                <span>
-                  <b>{s.streak}</b> {s.streak === 1 ? tx('dag i træk', 'day in a row') : tx('dage i træk', 'days in a row')}
-                </span>
-                {level && <span>{level}</span>}
+        </span>
+        <span id={info} className="track-card-body">
+          <span className="track-card-desc">{both(card.description)}</span>
+          {withStatus && s.started && (
+            <span className="track-card-stats">
+              <span>
+                <b>{s.streak}</b> {s.streak === 1 ? tx('dag i træk', 'day in a row') : tx('dage i træk', 'days in a row')}
               </span>
-            )}
-            {withStatus && badge(s)}
-          </span>
-        </button>
-        <Info topic={both(card.title)}>{both(card.help)}</Info>
-      </div>
+              {level && <span>{level}</span>}
+            </span>
+          )}
+          {withStatus && badge(s)}
+        </span>
+      </a>
     );
   }
 
   return (
     <Ramme className="screen home">
       <header className="home-head">
-        <h1>{tx('Trænere', 'Trainers')}</h1>
+        {/* Titlens ⓘ har Indstillinger, der står for sig nederst uden kort (../SPEC-navigation-og-layout.md, del 4). */}
+        <div className="with-info">
+          <h1>{tx('Trænere', 'Trainers')}</h1>
+          <Info topic={tx('Trænere', 'Trainers')}>
+            <InfoList topics={[{ id: 'indstillinger', title: tx('Indstillinger', 'Settings'), text: settingsHelp() }]} />
+          </Info>
+        </div>
       </header>
 
       {updateReady && (
@@ -218,11 +238,19 @@ export function HomeScreen(props: HomeScreenProps) {
             if (!own.length) return null;
             return (
               <section key={group.id} className="home-group" aria-labelledby={`group-${group.id}`}>
+                {/* Gruppens ⓘ har gruppen og hvert af dens spor som emner (../SPEC-navigation-og-layout.md, del 4). */}
                 <div className="with-info">
                   <h2 id={`group-${group.id}`} className="eyebrow">
                     {both(group.title)}
                   </h2>
-                  <Info topic={both(group.title)}>{both(group.help)}</Info>
+                  <Info topic={both(group.title)}>
+                    <InfoList
+                      topics={[
+                        { id: group.id, title: both(group.title), text: both(group.help) },
+                        ...own.map((card) => ({ id: card.track, title: both(card.title), text: both(card.help) })),
+                      ]}
+                    />
+                  </Info>
                 </div>
                 {own.map(trackCard)}
               </section>
@@ -247,17 +275,9 @@ export function HomeScreen(props: HomeScreenProps) {
       )}
 
       <div className="two">
-        <div className="with-info">
-          <button type="button" className="btn" onClick={onSettings}>
-            {tx('Indstillinger', 'Settings')}
-          </button>
-          <Info topic={tx('Indstillinger', 'Settings')}>
-            {tx(
-              'Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.',
-              'Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.',
-            )}
-          </Info>
-        </div>
+        <button type="button" className="btn" onClick={onSettings}>
+          {tx('Indstillinger', 'Settings')}
+        </button>
       </div>
     </Ramme>
   );

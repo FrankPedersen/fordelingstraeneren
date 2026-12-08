@@ -13,7 +13,7 @@ import { grade, makeSplitTask, makeTask, SPLIT_CARDS, splitTask, type FbAnswer, 
 import { Facit } from './Facit';
 import { Opgave } from './Opgave';
 import { TEXT } from './texts';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 
 interface SelvvalgtProps {
   bank: readonly BankItem[];
@@ -170,14 +170,17 @@ export function Selvvalgt({ bank, saved, update, techniques, startTechnique }: S
         {TEXT.startPractice(count)}
       </button>
       <section className="card" aria-labelledby="fb-practice-types">
-        <h2 id="fb-practice-types">{TEXT.practiceTypes}</h2>
+        {/* Kortets ⓘ står i overskriftslinjen, ikke ved knappen (../SPEC-navigation-og-layout.md, del 4). */}
+        <div className="with-info">
+          <h2 id="fb-practice-types">{TEXT.practiceTypes}</h2>
+          <Info topic={TEXT.practiceTypes}>
+            <InfoList topics={[{ id: 'splitprocenter', title: TEXT.taskNames.splitprocenter, text: TEXT.help.splitPractice }]} />
+          </Info>
+        </div>
         <div className="fb-menu">
-          <div className="with-info">
-            <button type="button" className="btn" onClick={() => nextSplit(null)}>
-              {TEXT.splitStart(SPLIT_CARDS.length)}
-            </button>
-            <Info topic={TEXT.taskNames.splitprocenter}>{TEXT.help.splitPractice}</Info>
-          </div>
+          <button type="button" className="btn" onClick={() => nextSplit(null)}>
+            {TEXT.splitStart(SPLIT_CARDS.length)}
+          </button>
         </div>
       </section>
     </div>

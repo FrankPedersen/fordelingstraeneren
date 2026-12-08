@@ -99,12 +99,14 @@ export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
             'Your data is stored only in this browser on this device. A regular export keeps it safe, and the file can be imported if you change device or browser.',
           )}
         </p>
-        <button type="button" className="btn" onClick={exportData}>
-          {tx('Eksportér data', 'Export data')}
-        </button>
-        <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
-          {tx('Importér data', 'Import data')}
-        </button>
+        <div className="eksport-import">
+          <button type="button" className="btn" onClick={exportData}>
+            {tx('Eksportér data', 'Export data')}
+          </button>
+          <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
+            {tx('Importér data', 'Import data')}
+          </button>
+        </div>
         <input
           ref={fileInput}
           type="file"

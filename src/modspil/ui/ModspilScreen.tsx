@@ -4,7 +4,7 @@ import { formatInt } from '../../engine/format';
 import { randomSeed } from '../../engine/rng';
 import { streakOn } from '../../engine/streak';
 import { getLang } from '../../i18n';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
@@ -290,16 +290,20 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
       <section className={`card ${SPALTE.venstre}`} aria-labelledby="ms-i-dag">
         <div className="with-info">
           <h2 id="ms-i-dag">{T.iDag}</h2>
-          <Info topic={T.iDag}>{T.hjaelp.iDag}</Info>
+          <Info topic={T.iDag}>
+            <InfoList
+              topics={[
+                { id: 'i-dag', title: T.iDag, text: T.hjaelp.iDag },
+                { id: 'start', title: T.start, text: T.hjaelp.start },
+              ]}
+            />
+          </Info>
         </div>
         <p>{T.dagensPlan(repetition, ANTAL_OPGAVER, saved.level)}</p>
         {saved.streak.lastDay === today && <p className="ms-note">{T.gennemfoertIDag}</p>}
-        <div className="with-info">
-          <button type="button" className="btn primary wide" onClick={onStart}>
-            {T.start}
-          </button>
-          <Info topic={T.start}>{T.hjaelp.start}</Info>
-        </div>
+        <button type="button" className="btn primary wide" onClick={onStart}>
+          {T.start}
+        </button>
         <p className="ms-note">{T.egetSpor}</p>
       </section>
       {msExportDue(saved, today) && (
@@ -313,15 +317,19 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
       <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="ms-metoder">
         <div className="with-info">
           <h2 id="ms-metoder">{T.metoder}</h2>
-          <Info topic={T.metoder}>{T.hjaelp.metoder}</Info>
+          <Info topic={T.metoder}>
+            <InfoList
+              topics={[
+                { id: 'metoderne', title: T.metoder, text: T.hjaelp.metoder },
+                { id: 'indstillinger', title: T.indstillinger, text: T.hjaelp.indstillinger },
+              ]}
+            />
+          </Info>
         </div>
         <p>{T.dinProfil(getLang() === 'en' ? navn.tekstEn : navn.tekst)}</p>
-        <div className="with-info">
-          <button type="button" className="btn" onClick={onSettings}>
-            {T.indstillinger}
-          </button>
-          <Info topic={T.indstillinger}>{T.hjaelp.indstillinger}</Info>
-        </div>
+        <button type="button" className="btn" onClick={onSettings}>
+          {T.indstillinger}
+        </button>
       </section>
     </>
   );

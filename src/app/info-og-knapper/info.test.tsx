@@ -84,13 +84,21 @@ describe('Accepttest 2: intet tabt i hjælpeteksterne', () => {
   for (const sprog of ['da', 'en'] as const) {
     it(`samme emner som på tagget før del 4 (${sprog})`, async () => {
       const optaelling: Record<string, string[]> = {};
+      const samlede = new Map<string, Hjaelpeemne & { steder: string[] }>();
       await gennem([...skaermene(), ...opgaverne()], sprog, (navn) => {
         const emner = hjaelpeemner(document.body, (b) => void fireEvent.click(b));
         nu[`${sprog} · ${navn}`] = tekster(emner);
         optaelling[navn] = [...new Set(emner.map((e) => e.info))];
+        for (const e of emner.filter((e) => e.titel !== null)) {
+          const k = `${e.info} · ${e.titel} · ${e.tekst}`;
+          if (!samlede.has(k)) samlede.set(k, { ...e, steder: [] });
+          samlede.get(k)!.steder.push(navn);
+        }
       });
       // Optællingen til specens status (navnene på ⓘ pr. sted), når OPTAELLING er en sti.
       if (process.env.OPTAELLING) writeFileSync(`${process.env.OPTAELLING}-${sprog}.json`, JSON.stringify(optaelling, null, 1));
+      // Emnerne i de samlede ⓘ (InfoList) til gennemgangen af "højst to sætninger", når EMNER er en sti.
+      if (process.env.EMNER) writeFileSync(`${process.env.EMNER}-${sprog}.json`, JSON.stringify([...samlede.values()], null, 1));
       if (SKRIV) {
         const alle = existsSync(FIL) ? JSON.parse(readFileSync(FIL, 'utf8')) : {};
         writeFileSync(FIL, `${JSON.stringify({ ...alle, ...nu }, null, 1)}\n`);

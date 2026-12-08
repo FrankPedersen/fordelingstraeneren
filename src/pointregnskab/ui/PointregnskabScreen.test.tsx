@@ -5,8 +5,9 @@ import App from '../../app/App';
 import { setLang } from '../../i18n';
 import { PR_STORAGE_KEY, type PrSaved } from '../storage';
 import PointregnskabScreen from './PointregnskabScreen';
+import { emneTekst, knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
@@ -26,13 +27,15 @@ afterEach(() => {
 describe('Pointregnskab i appen', () => {
   it('åbnes fra forsidens menupunkt med ⓘ og går tilbage igen', async () => {
     render(<App />);
-    expect(button('Hjælp: Pointregnskab')).toBeTruthy();
+    // Sporets hjælp er et emne i gruppens ⓘ (del 4 af ../SPEC-navigation-og-layout.md).
+    fireEvent.click(button('Hjælp: Optælling')!);
+    expect(emneTekst(document.querySelector('main')!, 'Pointregnskab')).toBeTruthy();
     click('Pointregnskab');
     expect(await screen.findByRole('heading', { name: 'Pointregnskab', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     expect(button('Start dagens session')).toBeTruthy();
     tilbage('Trænere');
     expect(button('Start med Fordeling')).toBeTruthy();
-    expect(button('Pointregnskab')).toBeTruthy();
+    expect(knapEllerSporkort('Pointregnskab')).toBeTruthy();
     // Et kig skriver intet.
     expect(localStorage.getItem(PR_STORAGE_KEY)).toBeNull();
   }, 30_000);

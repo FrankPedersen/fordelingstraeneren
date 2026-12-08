@@ -20,7 +20,8 @@
   gap: var(--space-12);
 }
 
-.fb-header h1 {
+.fb-header > h1,
+.fb-title {
   flex: 1;
 }
 
@@ -610,7 +611,7 @@
   flex: 1 1 auto;
 }
 
-/* Trænings menu: én knap pr. linje med ⓘ ved siden af. */
+/* Trænings menu: én knap pr. linje; knappernes hjælp står i titlens ⓘ. */
 .fb-menu {
   display: grid;
   gap: var(--space-10);

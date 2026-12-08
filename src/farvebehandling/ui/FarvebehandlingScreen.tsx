@@ -10,7 +10,7 @@ import { Træning } from './Træning';
 import './tokens.css';
 import './farvebehandling.css';
 import { getLang } from '../../i18n';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme } from '../../ui/Ramme';
@@ -151,7 +151,28 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
           </>
         ) : (
           <>
-            <h1>{TEXT.title}</h1>
+            {/* Titlens ⓘ står i titellinjen, ikke efter fanerne. På Trænings forside har den også menuens fire knapper
+                (../SPEC-navigation-og-layout.md, del 4). I Analyse er Guide hjælpen til skærmen (SPEC-design-som-forsiden.md, Del 3). */}
+            <div className="with-info fb-title">
+              <h1>{TEXT.title}</h1>
+              {tab !== 'analysis' && (
+                <Info topic={TEXT.title}>
+                  {tab === 'training' && under === '' ? (
+                    <InfoList
+                      topics={[
+                        { id: 'farvebehandling', title: TEXT.title, text: TEXT.help.tabs },
+                        { id: 'palads', title: TEXT.palace, text: TEXT.help.palace },
+                        { id: 'klubaften', title: TEXT.club, text: TEXT.help.club },
+                        { id: 'statistik', title: TEXT.stats, text: TEXT.help.stats },
+                        { id: 'data', title: TEXT.data, text: TEXT.help.data },
+                      ]}
+                    />
+                  ) : (
+                    TEXT.help.tabs
+                  )}
+                </Info>
+              )}
+            </div>
             <nav className="fb-tabs" aria-label={TEXT.title}>
               {(['training', 'practice', 'analysis'] as const).map((t) => (
                 <button
@@ -169,8 +190,6 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
                 </button>
               ))}
             </nav>
-            {/* I Analyse er Guide hjælpen til skærmen (SPEC-design-som-forsiden.md, Del 3). */}
-            {tab !== 'analysis' && <Info topic={TEXT.title}>{TEXT.help.tabs}</Info>}
           </>
         )}
       </header>

@@ -16,7 +16,7 @@ export function Regnskabspanel({ ledger }: { ledger: Ledger }) {
   return (
     <section className="pr-panel" aria-label={TEXT.count}>
       <div className="with-info">
-        <h3 className="pr-eyebrow">{TEXT.count}</h3>
+        <h3>{TEXT.count}</h3>
         <Info topic={TEXT.count}>{TEXT.help.panel}</Info>
       </div>
       <table className="pr-table">

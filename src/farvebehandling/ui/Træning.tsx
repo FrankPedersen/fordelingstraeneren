@@ -26,7 +26,7 @@ import { Opgave } from './Opgave';
 import { Palads } from './Palads';
 import { Statistik } from './Statistik';
 import { TEXT } from './texts';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
 
 /** Sporets adresse (#farvebehandling) og Trænings underskærme som adresser (SPEC-navigation-og-layout.md, del 1). */
@@ -111,16 +111,20 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
       <section className="card">
         <div className="with-info">
           <h2>{TEXT.today}</h2>
-          <Info topic={TEXT.today}>{TEXT.help.today}</Info>
+          <Info topic={TEXT.today}>
+            <InfoList
+              topics={[
+                { id: 'i-dag', title: TEXT.today, text: TEXT.help.today },
+                { id: 'start', title: TEXT.start, text: TEXT.help.start },
+              ]}
+            />
+          </Info>
         </div>
         <p>{TEXT.todayPlan(due, fresh)}</p>
         {saved.sessions.some((s) => s.day === today) && <p className="fb-note">{TEXT.doneToday}</p>}
-        <div className="with-info">
-          <button type="button" className="btn primary wide" onClick={() => setView('session')}>
-            {TEXT.start}
-          </button>
-          <Info topic={TEXT.start}>{TEXT.help.start}</Info>
-        </div>
+        <button type="button" className="btn primary wide" onClick={() => setView('session')}>
+          {TEXT.start}
+        </button>
         <p className="fb-note">{TEXT.ownTrack}</p>
       </section>
       {exportDue(saved, today) && (
@@ -131,21 +135,19 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
           </button>
         </section>
       )}
+      {/* Knappernes hjælp står i titlens ⓘ (FarvebehandlingScreen, ../SPEC-navigation-og-layout.md, del 4). */}
       <div className="fb-menu">
         {(
           [
-            ['palace', TEXT.palace, TEXT.help.palace],
-            ['club', TEXT.club, TEXT.help.club],
-            ['stats', TEXT.stats, TEXT.help.stats],
-            ['data', TEXT.data, TEXT.help.data],
+            ['palace', TEXT.palace],
+            ['club', TEXT.club],
+            ['stats', TEXT.stats],
+            ['data', TEXT.data],
           ] as const
-        ).map(([target, label, help]) => (
-          <div key={target} className="with-info">
-            <button type="button" className="btn" onClick={() => setView(target)}>
-              {label}
-            </button>
-            <Info topic={label}>{help}</Info>
-          </div>
+        ).map(([target, label]) => (
+          <button key={target} type="button" className="btn" onClick={() => setView(target)}>
+            {label}
+          </button>
         ))}
       </div>
     </div>

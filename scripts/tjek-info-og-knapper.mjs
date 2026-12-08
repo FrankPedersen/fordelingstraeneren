@@ -282,11 +282,14 @@ const MÅL_INFO = `(() => {
     const r = b.getBoundingClientRect();
     const kort = b.closest('.card');
     if (kort) {
-      const over = [...kort.querySelectorAll('*')].filter((e) => synlig(e) && !e.contains(b) && !e.closest('.info-text') && e.getBoundingClientRect().bottom <= r.top - 1);
+      // Elementerne i ⓘ's egen række tæller ikke: en lang overskrift kan brække, så ⓘ står lige efter den på næste linje.
+      const raekke = b.closest('.info').parentElement;
+      const over = [...kort.querySelectorAll('*')].filter((e) => synlig(e) && !e.contains(b) && !e.closest('.info-text') && !raekke.contains(e) && e.getBoundingClientRect().bottom <= r.top - 1);
       if (over.length) ud.push(navn(b) + ': ' + over.length + ' elementer står over den i kortet, fx ' + over[0].tagName + ' "' + (over[0].textContent || '').trim().slice(0, 30) + '"');
     }
     const naboer = [...main.querySelectorAll('button, a[href], input, select, textarea, [role=tab]')].filter((e) => {
-      if (e === b || !synlig(e) || e.closest('.tilbage') || e.closest('.info-text')) return false;
+      // Kun knapper i samme kort (eller begge uden kort): i Analyse står bankens liste i en anden spalte ved siden af.
+      if (e === b || !synlig(e) || e.closest('.tilbage') || e.closest('.info-text') || e.closest('.card') !== kort) return false;
       const q = e.getBoundingClientRect();
       const lodret = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
       const vandret = Math.max(q.left - r.right, r.left - q.right);
@@ -334,7 +337,9 @@ const MÅL_SPORKORT = `(() => {
     const r = k.getBoundingClientRect();
     k.scrollIntoView({ block: 'center' });
     const s = k.getBoundingClientRect();
-    for (const [x, y] of [[s.left + 4, s.top + 4], [s.right - 4, s.top + 4], [s.left + 4, s.bottom - 4], [s.right - 4, s.bottom - 4], [(s.left + s.right) / 2, (s.top + s.bottom) / 2]]) {
+    // Hjørnepunkterne står inden for de runde hjørner: radius × (1 − 1/√2) fra kanten plus 4 px.
+    const ind = parseFloat(getComputedStyle(k).borderTopLeftRadius) * (1 - Math.SQRT1_2) + 4;
+    for (const [x, y] of [[s.left + ind, s.top + ind], [s.right - ind, s.top + ind], [s.left + ind, s.bottom - ind], [s.right - ind, s.bottom - ind], [(s.left + s.right) / 2, (s.top + s.bottom) / 2]]) {
       const e = document.elementFromPoint(x, y);
       if (!e || !(e === k || k.contains(e))) ud.push(navn + ': punktet ' + Math.round(x) + ',' + Math.round(y) + ' rammer ' + (e ? e.tagName + '.' + e.className : 'intet'));
     }
@@ -595,7 +600,17 @@ try {
       const gap = await sNu.kør(`getComputedStyle(document.querySelector('.info-list')).rowGap`);
       tjek(gap === '12px', `8 · Analyse ved ${bredde} px: .info-list har 12 px mellem emnerne`, `row-gap er ${gap}`);
       if (bredde === 1280) {
-        const boks = await sNu.kør(`(() => { const r = document.querySelector('.info-box').getBoundingClientRect(); return [r.left, r.top + scrollY, r.right, r.bottom + scrollY]; })()`);
+        // Boksen står ikke samme sted i de to apps, når den bliver højere, så forskellen må ligge i dem begge med skyggen
+        // (box-shadow: forskydning og sløring til hver side) og 8 px til kantudjævningen.
+        const MÅL_BOKS = `(() => {
+          const e = document.querySelector('.info-box');
+          const r = e.getBoundingClientRect();
+          const [x, y, blur] = (getComputedStyle(e).boxShadow.match(/-?[0-9.]+px/g) || []).map(parseFloat);
+          const m = (blur || 0) + 8;
+          return [r.left - m + Math.min(0, x || 0), r.top + scrollY - m + Math.min(0, y || 0), r.right + m + Math.max(0, x || 0), r.bottom + scrollY + m + Math.max(0, y || 0)];
+        })()`;
+        const [bNu, bFør] = [await sNu.kør(MÅL_BOKS), await sFør.kør(MÅL_BOKS)];
+        const boks = [Math.min(bNu[0], bFør[0]), Math.min(bNu[1], bFør[1]), Math.max(bNu[2], bFør[2]), Math.max(bNu[3], bFør[3])];
         const dÅ = await forskel(await sNu.billede(), await sFør.billede(), sNu);
         const inde = !dÅ || (!dÅ.størrelse && dÅ.boks[0] >= boks[0] - 1 && dÅ.boks[1] >= boks[1] - 1 && dÅ.boks[2] <= boks[2] + 1 && dÅ.boks[3] <= boks[3] + 1);
         tjek(inde, '8 · Analyse ved 1280 px med Problemets ⓘ åben: kun ⓘ-boksen er ændret', `forskellen ${JSON.stringify(dÅ)}, boksen ${JSON.stringify(boks.map(Math.round))}`);

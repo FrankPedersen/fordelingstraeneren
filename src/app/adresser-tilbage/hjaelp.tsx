@@ -3,6 +3,7 @@ import { expect, vi } from 'vitest';
 import { defaultSaved, STORAGE_KEY } from '../../engine/storage';
 import { setLang } from '../../i18n';
 import App from '../App';
+import { knapEllerSporkort } from '../info-og-knapper/klik';
 
 /*
  * Fælles testkode til accepttestene for del 1 i ../SPEC-navigation-og-layout.md (adresser og Tilbage). Kun til testene.
@@ -82,7 +83,7 @@ export const VENT = { timeout: 20_000 };
 /** Tidsgrænsen for en test, der åbner flere spor, som hentes dovent. */
 export const LANG = 120_000;
 
-export const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+export const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Klikker på knappen, når den står (et spor kan stå, før indholdet er hentet). */
 export const klikNaar = async (name: string | RegExp) => fireEvent.click(await screen.findByRole('button', { name }, VENT));
 /** Sidehovedets tekstlink "← <navn>"; det tilgængelige navn er "Tilbage til <navn>". */
@@ -129,8 +130,9 @@ export async function tilbagePaa(foraelder: Skaerm, barn: Skaerm) {
 /** Åbner skærmen fra forsiden gennem appen: forælderen først og så knappen. */
 export async function aabnFraForsiden(s: Skaerm): Promise<void> {
   if (s.foraelder !== '') await aabnFraForsiden(skaermAf(s.foraelder));
-  // Et spor kan stå med sin overskrift, før indholdet er hentet (Farvebehandlings bank), så der ventes på knappen.
-  fireEvent.click(await screen.findByRole('button', { name: s.knap! }, VENT));
+  // Et spor kan stå med sin overskrift, før indholdet er hentet (Farvebehandlings bank), så der ventes på knappen
+  // (eller sporkortet, der er et link fra del 4).
+  fireEvent.click(await waitFor(() => knapEllerSporkort(s.knap!), VENT));
   await vises(s);
 }
 

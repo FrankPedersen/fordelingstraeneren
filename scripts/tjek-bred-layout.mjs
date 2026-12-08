@@ -58,6 +58,11 @@
 // og HTML'en er den samme som ved 390 px. Rødt kun på ♥ og ♦, og tastaturet når svarknapperne og Næste opgave, også i en
 // session, hvor øvelse 8 trækkes. Pixelsammenligningen var mod v47-foer-udspil-skaerme (nu v55); Modspils gruppe og afsnit og
 // sidefoden er stadig skjult i begge apps, så vejledningens nye linjer om øvelse 8 ikke tæller med.
+//
+// Rettet til appen efter del 1, 2c og 4 af ../SPEC-navigation-og-layout.md (grenen info-og-knapper): engelsk vælges med
+// sprogknappen "English" i topbjælken (under 1000 px bag ☰), sporkortene på Trænere er links, rækkefølgen og
+// tab-rækkefølgen mod tagget springer topbjælken, tilbage-linket og (i tab-rækkefølgen) ⓘ over, og Problemets ⓘ rulles
+// frem, før den åbnes ved 1000 × 700.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -204,13 +209,27 @@ async function chrome() {
           await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk });
           await vent(120);
         },
-        async tab(antal) {
+        /**
+         * De første `antal` trin med Tab. Med `udenRamme` springes topbjælken, tilbage-linket (før del 1 den runde ←) og
+         * sprogknappen (før del 2c på sporets skærm) over, og ⓘ med, fordi del 4 flytter dem (../SPEC-navigation-og-layout.md;
+         * ⓘ-reglen tjekkes af scripts/tjek-info-og-knapper.mjs). Så kan rækkefølgen sammenlignes med et ældre tag.
+         */
+        async tab(antal, { udenRamme = false } = {}) {
           await kør('document.activeElement?.blur(); window.scrollTo(0, 0)');
           const sti = [];
-          for (let i = 0; i < antal; i++) {
+          for (let forsøg = 0; sti.length < antal && forsøg < antal * 3; forsøg++) {
             await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
             await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-            sti.push(await kør(`(() => { const e = document.activeElement; return e ? e.tagName + ':' + (e.getAttribute('aria-label') || e.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 40) : ''; })()`));
+            const trin = await kør(`(() => {
+              const e = document.activeElement;
+              if (!e) return '';
+              // Efter sidste element står fokus et trin på body, hvis tekst er hele siden; kun navnet sammenlignes.
+              if (e === document.body) return 'BODY';
+              const navn = (e.getAttribute('aria-label') || e.textContent || '').replace(/\\s+/g, ' ').trim();
+              if (${udenRamme} && (e.closest('#topbjaelke, .topbar, .tilbage, .info') || /^(Tilbage til |Skift sprog)/.test(navn))) return null;
+              return e.tagName + ':' + navn.slice(0, 40);
+            })()`);
+            if (trin !== null) sti.push(trin);
           }
           return sti;
         },
@@ -223,7 +242,7 @@ async function chrome() {
           // velkomsten og vejledningen siger seks spor, der også skrives om til fire. Pixelsammenligningen er på dansk.
           await kør(`window.scrollTo(0, 0); document.head.insertAdjacentHTML('beforeend', '<style>.site-footer, section.home-group[aria-labelledby="group-defense"] { display: none !important; }</style>');
             for (const d of document.querySelectorAll('details')) if (['Modspil', 'Defence'].includes(d.querySelector('summary')?.textContent.trim())) d.style.setProperty('display', 'none', 'important');
-            for (const k of document.querySelectorAll('button.track-card[aria-label="Spilplan"]')) k.closest('.with-info')?.style.setProperty('display', 'none', 'important');
+            for (const k of document.querySelectorAll('.track-card[aria-label="Spilplan"]')) (k.closest('.with-info') ?? k).style.setProperty('display', 'none', 'important');
             for (const d of document.querySelectorAll('details')) if (d.querySelector('summary')?.textContent.trim() === 'Spilplan') {
               d.style.setProperty('display', 'none', 'important');
               document.querySelector('a[href="#' + d.id + '"]')?.closest('li')?.style.setProperty('display', 'none', 'important');
@@ -608,6 +627,16 @@ async function erModspil(s) {
     await vent(250);
   }
   throw new Error('Modspils skærm (#modspil med overskriften "Modspil") findes ikke');
+}
+/**
+ * Skifter til engelsk med sprogknappen "English" i topbjælken (fra del 2c af ../SPEC-navigation-og-layout.md; før stod
+ * den på sporets skærm). Under 1000 px står den i menuen bag ☰, som lukkes igen, hvis den stadig er åben.
+ */
+async function påEngelsk(s) {
+  const iMenuen = !(await s.kør(`[...document.querySelectorAll('.tb-lang')].some((k) => k.offsetParent !== null)`));
+  if (iMenuen) await s.klik('Åbn menuen');
+  await s.klik('English');
+  if (iMenuen && (await s.kør(`!!document.querySelector('#tb-menu:not([hidden])')`))) await s.klik('Close the menu');
 }
 async function venteTil(s, vælger, hvad) {
   for (let i = 0; i < 40; i++) {
@@ -1159,7 +1188,7 @@ async function tjekModspil() {
     // På engelsk: sproget skiftes med knappen på forsiden, og Modspil åbnes med kortet "Defence".
     s = await b.fane(390, 844);
     await s.gå(NU);
-    await s.klik('Skift sprog til engelsk');
+    await påEngelsk(s);
     await s.klik('Defence');
     await s.klik('Settings');
     await venteTil(s, 'input[type="radio"]', 'Settings');
@@ -1261,7 +1290,7 @@ async function tjekModelvalg() {
       s = await b.fane(bredde, 900);
       await del(navn, async () => {
         await s.gå(NU);
-        if (sprog === 'en') await s.klik('Skift sprog til engelsk');
+        if (sprog === 'en') await påEngelsk(s);
         await s.gå(`${NU}#haandevaluering`);
         await s.klik(t.indstillinger);
         const radio = await s.kør(`[...document.querySelectorAll('input[type="radio"]')].some((r) => (r.labels?.[0]?.textContent || '').includes(${JSON.stringify(t.radio)}))`);
@@ -1304,7 +1333,7 @@ async function tjekSpilplan() {
   const åbnSpilplan = async (bredde, sprog) => {
     const s = await b.fane(bredde, 900);
     await s.gå(NU);
-    if (sprog === 'en') await s.klik('Skift sprog til engelsk');
+    if (sprog === 'en') await påEngelsk(s);
     await s.gå(`${NU}#spilplan`);
     await venteTil(s, '[data-vaelg]', `Spilplans forside (#spilplan) med Vælg selvs knapper (data-vaelg)`);
     return s;
@@ -1498,6 +1527,9 @@ try {
       const a = document.activeElement;
       return { bord: r('.fb-analysis .fb-table'), spalte: r('.fb-analysis .fb-column > .wide-left'), boks: r('.info-box'), knap: r('[aria-label="Hjælp: Problemet"]'), fokus: a?.getAttribute('aria-label') || a?.textContent?.trim() || '', fast: getComputedStyle(document.querySelector('.fb-analysis .fb-column > .wide-left')).position, z: getComputedStyle(document.querySelector('.fb-analysis .fb-column > .wide-left')).zIndex };
     })()`);
+    // Ved 1000 × 700 står ⓘ under vinduets kant, efter at topbjælken kom til i del 2c; den rulles frem, som brugeren gør.
+    await s.kør(`document.querySelector('[aria-label="Hjælp: Problemet"]').scrollIntoView({ block: 'nearest' })`);
+    await vent(200);
     const før = await mål();
     await s.klik('Hjælp: Problemet');
     const åben = await mål();
@@ -1584,8 +1616,9 @@ try {
 
   // Tab-rækkefølgen følger det, man ser: Spil den selv kommer efter Situationen, og intet har skiftet plads siden referencen.
   for (const [bredde, højde] of [[1280, 900], [390, 844]]) {
-    const liste = (fane) => fane.kør(`[...document.querySelectorAll('button, a, input')].filter((e) => e.getClientRects().length > 0 && e.tabIndex >= 0 && !e.classList.contains('fb-bank-item') && !e.closest('.site-footer')).map((e) => (e.getAttribute('aria-label') || e.textContent).replace(/\\s+/g, ' ').trim())`);
-    const uden = (l) => l;
+    // Topbjælken (del 2c) og tilbage-linket (del 1 af ../SPEC-navigation-og-layout.md) er nye siden tagget og tæller ikke med.
+    const liste = (fane) => fane.kør(`[...document.querySelectorAll('button, a, input')].filter((e) => e.getClientRects().length > 0 && e.tabIndex >= 0 && !e.classList.contains('fb-bank-item') && !e.closest('.site-footer, #topbjaelke, .topbar, .tilbage')).map((e) => (e.getAttribute('aria-label') || e.textContent).replace(/\\s+/g, ' ').trim())`);
+    const uden = (l) => l.filter((x) => !/^(Tilbage til |Skift sprog)/.test(x));
     const nu = await åbn('analyse', bredde, højde, NU);
     const før = await åbn('analyse', bredde, højde, FØR);
     const [ln, lf] = [await liste(nu), await liste(før)];
@@ -1667,7 +1700,7 @@ try {
   for (const [skærm, navn] of [['træning', 'Træning'], ['spilSelv', 'Spil den selv'], ['pointregnskab', 'Pointregnskab']]) {
     const nu = await åbn(skærm, 1280, 900, NU);
     const før = await åbn(skærm, 1280, 900, FØR);
-    const [a, c] = [await nu.tab(30), await før.tab(30)];
+    const [a, c] = [await nu.tab(30, { udenRamme: true }), await før.tab(30, { udenRamme: true })];
     const i = a.findIndex((x, k) => x !== c[k]);
     tjek(i < 0, `${navn}: samme tab-rækkefølge før og efter`, `trin ${i + 1}: ${a[i]} / før ${c[i]}`);
     await nu.luk();

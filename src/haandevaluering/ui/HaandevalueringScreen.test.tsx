@@ -5,8 +5,9 @@ import App from '../../app/App';
 import { setLang } from '../../i18n';
 import { defaultHeSaved, HE_STORAGE_KEY, type HeSaved } from '../storage';
 import HaandevalueringScreen from './HaandevalueringScreen';
+import { emneTekst, knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
@@ -26,13 +27,14 @@ afterEach(() => {
 describe('Håndevaluering', () => {
   it('åbnes fra forsidens menupunkt i Vurdering med ⓘ og går tilbage igen; et kig skriver intet', async () => {
     render(<App />);
-    expect(button('Hjælp: Håndevaluering')).toBeTruthy();
-    expect(button('Hjælp: Vurdering')).toBeTruthy();
+    // Sporets hjælp er et emne i gruppens ⓘ (del 4 af ../SPEC-navigation-og-layout.md).
+    fireEvent.click(button('Hjælp: Vurdering')!);
+    expect(emneTekst(document.querySelector('main')!, 'Håndevaluering')).toBeTruthy();
     click('Håndevaluering');
     expect(await screen.findByRole('heading', { name: 'Håndevaluering', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     expect(button('Start dagens session')).toBeTruthy();
     tilbage('Trænere');
-    expect(button('Håndevaluering')).toBeTruthy();
+    expect(knapEllerSporkort('Håndevaluering')).toBeTruthy();
     expect(localStorage.getItem(HE_STORAGE_KEY)).toBeNull();
   }, 30_000);
 

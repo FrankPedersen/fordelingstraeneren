@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
-import { Info } from '../../ui/Info';
+import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
@@ -106,7 +106,21 @@ export default function HaandevalueringScreen({ onBack, start = false }: { onBac
         <header className="screen-head">
           <Tilbagelink til="" onClick={onBack} />
           <h1>{TEXT.title}</h1>
-          <Info topic={TEXT.title}>{modelOf(saved) === 'normal' ? TEXT.normal.help.screen : TEXT.help.screen}</Info>
+          {/* På forsiden har titlens ⓘ også Indstillinger, i sessionen kun sporets tekst (../SPEC-navigation-og-layout.md, del 4). */}
+          <Info topic={TEXT.title}>
+            {view === 'home' ? (
+              <InfoList
+                topics={[
+                  { id: 'spor', title: TEXT.title, text: modelOf(saved) === 'normal' ? TEXT.normal.help.screen : TEXT.help.screen },
+                  { id: 'indstillinger', title: TEXT.settings, text: TEXT.help.settings },
+                ]}
+              />
+            ) : modelOf(saved) === 'normal' ? (
+              TEXT.normal.help.screen
+            ) : (
+              TEXT.help.screen
+            )}
+          </Info>
           <span className="he-level">{TEXT.level(saved.level)}</span>
         </header>
       )}
@@ -151,16 +165,20 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
       <section className={`card ${SPALTE.venstre}`}>
         <div className="with-info">
           <h2>{TEXT.today}</h2>
-          <Info topic={TEXT.today}>{t.help.today}</Info>
+          <Info topic={TEXT.today}>
+            <InfoList
+              topics={[
+                { id: 'i-dag', title: TEXT.today, text: t.help.today },
+                { id: 'start', title: TEXT.start, text: TEXT.help.start },
+              ]}
+            />
+          </Info>
         </div>
         <p>{t.todayPlan(cards, saved.level)}</p>
         {saved.streak.lastDay === today && <p className="he-note">{TEXT.doneToday}</p>}
-        <div className="with-info">
-          <button type="button" className="btn primary wide" onClick={onStart}>
-            {TEXT.start}
-          </button>
-          <Info topic={TEXT.start}>{TEXT.help.start}</Info>
-        </div>
+        <button type="button" className="btn primary wide" onClick={onStart}>
+          {TEXT.start}
+        </button>
         <p className="he-note">{TEXT.ownTrack}</p>
       </section>
       {heExportDue(saved, today) && (
@@ -185,11 +203,10 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
           ))}
         </dl>
       </section>
-      <div className={`with-info ${SPALTE.venstre}`}>
-        <button type="button" className="btn" onClick={onSettings}>
+      <div className={SPALTE.venstre}>
+        <button type="button" className="btn wide" onClick={onSettings}>
           {TEXT.settings}
         </button>
-        <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>
       </div>
     </>
   );

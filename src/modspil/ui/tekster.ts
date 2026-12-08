@@ -44,6 +44,8 @@ const DA = {
 
   // Sporets forside
   niveau: (n: number) => `Niveau ${n}`,
+  // Overskriften over niveauets tekst i Dine datas ⓘ (../SPEC-navigation-og-layout.md, del 4).
+  niveauEmne: 'Niveau',
   niveauNavne: {
     1: 'makkers point, regel 11 og 12 og udspillets længde',
     2: 'markeringerne og Vælg kortet',
@@ -320,6 +322,7 @@ const EN: Tekster = {
   hp: (n: number | string) => `${n} HCP`,
 
   niveau: (n: number) => `Level ${n}`,
+  niveauEmne: 'Level',
   niveauNavne: {
     1: "partner's points, the rule of 11 and 12 and the length from the lead",
     2: 'the signals and Choose the card',

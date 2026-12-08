@@ -309,7 +309,7 @@ function Regnskabet({ o }: { o: SpilplanOpgave }) {
   const tal = (f: number) => (r.art === 'sans' ? r.sikre[f] : r.tabere[f]);
   return (
     <section className="card sp-sektion">
-      <h2 className="eyebrow">{T.regnskabet}</h2>
+      <h2>{T.regnskabet}</h2>
       <Linje t={regelTekst(r)} />
       <table className="sp-tabel sp-regnskab">
         <thead>
@@ -355,7 +355,7 @@ function Kilderne({ o, valgt }: { o: SpilplanOpgave; valgt: readonly number[] | 
   const vedFlere = ekstra.some((t) => t.da === VED_FLERE.da) ? [] : [VED_FLERE];
   return (
     <section className="card sp-sektion">
-      <h2 className="eyebrow">{T.kilderne}</h2>
+      <h2>{T.kilderne}</h2>
       {k.length === 0 ? (
         <Linje t={linjer[0]} />
       ) : (
@@ -389,7 +389,7 @@ function Kilderne({ o, valgt }: { o: SpilplanOpgave; valgt: readonly number[] | 
           <p className="sp-note">{T.kolonner}</p>
           {underskudGaelder(r) && <Linje t={UNDERSKUD_LINJE} />}
           <div className="sp-iord">
-            <h3 className="eyebrow">{T.iOrd}</h3>
+            <h3>{T.iOrd}</h3>
             <ul>
               {k.map((x) => (
                 <li key={x.farve}>
@@ -410,7 +410,7 @@ function Kilderne({ o, valgt }: { o: SpilplanOpgave; valgt: readonly number[] | 
 /** En fremhævet boks: Tempoet (rettelse 2) eller Bogens pointe. */
 const Boks = ({ titel, children }: { titel: string; children: ReactNode }) => (
   <section className="sp-boks">
-    <h2 className="eyebrow">{titel}</h2>
+    <h2>{titel}</h2>
     {children}
   </section>
 );
@@ -482,7 +482,7 @@ export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste }
       {facit && haand && (
         <BoardColumn>
           <section className="card sp-alle">
-            <h2 className="eyebrow">{T.alleFireHaender}</h2>
+            <h2>{T.alleFireHaender}</h2>
             <span className="sp-kontrakt">
               <SuitText text={kontraktLinje(o)} />
             </span>

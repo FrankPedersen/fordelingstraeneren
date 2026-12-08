@@ -8,7 +8,7 @@ export function Ledetråde({ clues }: { clues: readonly Clue[] }) {
   return (
     <section className="pr-stream" aria-label={TEXT.latest}>
       <div className="with-info">
-        <h3 className="pr-eyebrow">{TEXT.latest}</h3>
+        <h3>{TEXT.latest}</h3>
         <Info topic={TEXT.latest}>{TEXT.help.stream}</Info>
       </div>
       {clues.length ? (

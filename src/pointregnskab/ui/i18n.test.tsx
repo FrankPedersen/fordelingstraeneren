@@ -11,6 +11,7 @@ import { flashes, Opgave } from './Opgave';
 import { Opvarmning } from './Opvarmning';
 import PointregnskabScreen from './PointregnskabScreen';
 import { TEXTS } from './texts';
+import { hjaelpeemnerPaaSkaermen } from '../../app/info-og-knapper/klik';
 
 /** Danske bogstaver, ord og honnørbogstaver, som ikke må stå på skærmen på engelsk. */
 const DANISH =
@@ -143,8 +144,10 @@ describe('ⓘ ved elementerne', () => {
 
   it('forsiden: titlen, dagens plan, startknappen, husketeknikkerne, blokke, intervalkort og indstillinger; data i indstillinger', () => {
     render(<PointregnskabScreen onBack={() => {}} />);
+    // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ.
+    const emner = hjaelpeemnerPaaSkaermen();
     for (const topic of ['Pointregnskab', 'I dag', 'Start dagens session', 'Husketeknikker', 'Blokke', 'Intervalkort', 'Indstillinger']) {
-      expect(help(topic), topic).toBeTruthy();
+      expect(emner.has(topic), topic).toBe(true);
     }
     fireEvent.click(screen.getByRole('button', { name: 'Indstillinger' }));
     expect(help('Dine data')).toBeTruthy();

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLang } from '../../i18n';
 import { TEST_BANK } from '../testBank';
 import { Analysevindue } from './Analysevindue';
+import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 
 // SPEC-analyse-situation.md, leverancetrin 3: feltet "Kombination eller spil" (før "Indsæt kombination eller spil") over kortvælgeren i Analyse.
 // Importen regner intet; løseren bruges ikke her.
@@ -13,7 +14,7 @@ vi.mock('../solver/client', () => ({
 }));
 
 const LIN = 'md|3SQ6HKQ84D632CQ832,ST94HJ752DK84CT65,SJ52HTDAQJ975CKJ7,|';
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 
 function importText(label: string, button: string, text: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value: text } });

@@ -11,6 +11,7 @@ import { DECK_ORDER as PR_DECK } from '../pointregnskab/training/deck';
 import { defaultMsSaved, MS_STORAGE_KEY } from '../modspil/storage';
 import { defaultSpSaved, SP_STORAGE_KEY } from '../spilplan/storage';
 import App from './App';
+import { emneTekst, knapEllerSporkort } from './info-og-knapper/klik';
 
 // Accepttesten for leverancetrin 1 i SPEC-analyse-modul.md: Analyse som selvstændigt modul med adressen #analyse og sit
 // eget kort på forsiden. Løseren svarer hurtigt med E K B 5 / 4 3 2 fra banken som i FarvebehandlingScreen.test.tsx.
@@ -31,11 +32,11 @@ vi.mock('../farvebehandling/solver/client', async () => {
   };
 });
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const snapshot = () => JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
-const describedBy = (name: string) => document.getElementById(screen.getByRole('button', { name }).getAttribute('aria-describedby')!)!.textContent;
+const describedBy = (name: string) => document.getElementById(knapEllerSporkort(name).getAttribute('aria-describedby')!)!.textContent;
 const current = () => within(screen.getByRole('list', { name: 'Banken' })).getByRole('button', { current: true }).textContent;
 const WAIT = { timeout: 10_000 };
 
@@ -101,14 +102,15 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     await waitFor(() => expect(window.location.hash).toBe(''));
   });
 
-  it('forsidekortet "Analyse" står i Spilføring efter Farvebehandling, har ⓘ og ingen streak, og I dag tæller stadig kun sporene (seks)', () => {
+  it('forsidekortet "Analyse" står i Spilføring efter Farvebehandling, har sin hjælp i gruppens ⓘ og ingen streak, og I dag tæller stadig kun sporene (seks)', () => {
     someTracks();
     render(<App />);
     const play = screen.getByRole('region', { name: 'Spilføring' });
-    expect(within(play).getAllByRole('button', { name: /^(Farvebehandling|Analyse)$/ }).map((b) => b.getAttribute('aria-label'))).toEqual(['Farvebehandling', 'Analyse']);
+    // Fra del 4 af ../SPEC-navigation-og-layout.md er sporkortene links, og kortets hjælp er et emne i gruppens ⓘ.
+    expect(within(play).getAllByRole('link', { name: /^(Farvebehandling|Analyse)$/ }).map((b) => b.getAttribute('aria-label'))).toEqual(['Farvebehandling', 'Analyse']);
     expect(describedBy('Analyse')).toBe('Opslag af kombinationer · linjer, chancer og sidninger');
-    fireEvent.click(within(play).getByRole('button', { name: 'Hjælp: Analyse' }));
-    expect(within(play).getByRole('note').textContent).toBe(
+    fireEvent.click(within(play).getByRole('button', { name: 'Hjælp: Spilføring' }));
+    expect(emneTekst(within(play).getByRole('note'), 'Analyse')).toBe(
       'Analysen fra Farvebehandling som selvstændigt modul: enhver kombination kan slås op med linjerne, chancerne og sidningerne, også med kendte kort, hp-grænser og forbindelser. Den findes også som fanen Analyse i Farvebehandling.',
     );
     expect(screen.getByRole('heading', { name: '1 af 6 spor er trænet' })).toBeTruthy();
@@ -203,8 +205,8 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     click('English');
     const play = screen.getByRole('region', { name: 'Declarer play' });
     expect(describedBy('Analysis')).toBe('Combination look-up · lines, chances and layouts');
-    fireEvent.click(within(play).getByRole('button', { name: 'Help: Analysis' }));
-    const help = within(play).getByRole('note').textContent ?? '';
+    fireEvent.click(within(play).getByRole('button', { name: 'Help: Declarer play' }));
+    const help = emneTekst(within(play).getByRole('note'), 'Analysis') ?? '';
     expect(help).toMatch(/^The analysis from Suit combinations as a separate module/);
     click('Analysis');
     await screen.findByRole('heading', { name: 'Suit combinations – Analysis', level: 1 }, WAIT);

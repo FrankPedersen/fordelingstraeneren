@@ -36,7 +36,7 @@ export function Honnørchips({ unseen, notes, onNote, disabled }: HonnørchipsPr
   return (
     <section className="pr-chips" aria-label={TEXT.unseen}>
       <div className="with-info">
-        <h3 className="pr-eyebrow">{TEXT.unseen}</h3>
+        <h3>{TEXT.unseen}</h3>
         <Info topic={TEXT.unseen}>{TEXT.help.chips}</Info>
       </div>
       <div className="pr-chip-row">

@@ -168,7 +168,9 @@ describe('Accepttest 5: sporkortene er links i hele fladen', () => {
       expect(link.getAttribute('href')).toBe(`#${kort.screen}`);
       expect(link.querySelector('.track-card-arrow')?.getAttribute('aria-hidden')).toBe('true');
       expect(link.querySelector('.info-btn')).toBeNull();
-      expect(link.parentElement!.querySelector(':scope > .info, :scope > .with-info')).toBeNull();
+      // Kortet står ikke i en ⓘ-række og har ingen ⓘ ved siden af sig (gruppens overskriftsrække står over kortene).
+      expect(link.parentElement!.classList.contains('with-info')).toBe(false);
+      expect(link.parentElement!.querySelector(':scope > .info')).toBeNull();
     }
     expect(screen.queryAllByRole('button', { name: /^(Fordeling|Pointregnskab|Farvebehandling|Analyse|Spilplan|Modspil|Håndevaluering)$/ })).toEqual([]);
   }, 60_000);

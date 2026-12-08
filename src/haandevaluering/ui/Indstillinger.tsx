@@ -98,12 +98,14 @@ export function Indstillinger({ saved, update, onModel }: IndstillingerProps) {
           <Info topic={TEXT.data}>{TEXT.help.data}</Info>
         </div>
         <p className="he-note">{TEXT.dataHelp}</p>
-        <button type="button" className="btn" onClick={exportData}>
-          {TEXT.exportData}
-        </button>
-        <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
-          {TEXT.importData}
-        </button>
+        <div className="eksport-import">
+          <button type="button" className="btn" onClick={exportData}>
+            {TEXT.exportData}
+          </button>
+          <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
+            {TEXT.importData}
+          </button>
+        </div>
         <input
           ref={fileInput}
           type="file"

@@ -6,13 +6,14 @@ import { setLang } from '../i18n';
 import App from './App';
 import { HomeScreen } from './screens/HomeScreen';
 import { GROUPS, TRACK_CARDS, TRACK_ITEMS, type TrackCard } from './tracks';
+import { emneTekst, knapEllerSporkort } from './info-og-knapper/klik';
 
 // Opdateret til SPEC-forside-spor.md: sporene står som kort på forsiden, og fordelingssporets elementer og menupunkter
 // står på Fordeling-skærmen. Testenes hensigt fra SPEC-navigation.md er den samme.
 // Modspil (SPEC-modspil.md, trin 2) er den fjerde gruppe mellem Spilføring og Vurdering; rettet fra tre til fire grupper
 // med Franks godkendelse 18. nov. 2026.
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
 const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
 const before = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -93,7 +94,8 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     render(<App />);
     const sections = [...document.querySelectorAll('section.home-group')];
     for (const card of TRACK_CARDS) {
-      const buttons = screen.getAllByRole('button', { name: card.title.da });
+      // Sporkortene er links i main fra del 4 af ../SPEC-navigation-og-layout.md (sidefoden har links med samme navne).
+      const buttons = within(document.querySelector('main')!).getAllByRole('link', { name: card.title.da });
       expect(buttons, card.track).toHaveLength(1);
       expect(sections.filter((s) => s.contains(buttons[0])), card.track).toHaveLength(1);
       expect(buttons[0].closest('section.home-group')?.getAttribute('aria-labelledby'), card.track).toBe(`group-${card.group}`);
@@ -117,8 +119,10 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
       within(main).getByRole('button', { name: 'Kurver' }),
     ];
     for (let i = 1; i < inOrder.length; i++) expect(before(inOrder[i - 1], inOrder[i]), `${i}`).toBe(true);
+    // Fra del 4 af ../SPEC-navigation-og-layout.md er menupunkternes hjælp emner i titlens ⓘ, ikke en ⓘ ved hver knap.
+    fireEvent.click(screen.getByRole('button', { name: 'Hjælp: Fordeling' }));
     for (const item of TRACK_ITEMS.filter((i) => i.track === 'fordeling')) {
-      expect(screen.getByRole('button', { name: `Hjælp: ${item.title.da}` }), item.id).toBeTruthy();
+      expect(emneTekst(main, item.title.da), item.id).toBe(item.help.da);
     }
   });
 
@@ -164,8 +168,10 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     render(<HomeScreen saved={defaultSaved()} updateReady={false} onStart={noop} onClub={noop} onSettings={noop} onOpen={onOpen} cards={[...TRACK_CARDS, card]} />);
     expect(groupTitles()).toEqual(['Optælling', 'Spilføring', 'Modspil', 'Vurdering']);
     const evaluation = document.querySelector('section[aria-labelledby="group-evaluation"]')!;
-    expect(within(evaluation as HTMLElement).getByRole('button', { name: 'Nyt spor' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Hjælp: Nyt spor' })).toBeTruthy();
+    expect(within(evaluation as HTMLElement).getByRole('link', { name: 'Nyt spor' })).toBeTruthy();
+    // Sporets hjælp er et emne i gruppens ⓘ (del 4 af ../SPEC-navigation-og-layout.md).
+    fireEvent.click(screen.getByRole('button', { name: 'Hjælp: Vurdering' }));
+    expect(emneTekst(evaluation, 'Nyt spor')).toBe(card.help.da);
     click('Nyt spor');
     expect(onOpen).toHaveBeenCalledWith('new-track');
     cleanup();

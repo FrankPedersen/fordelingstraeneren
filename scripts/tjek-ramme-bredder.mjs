@@ -29,6 +29,10 @@
 // 5. Uændret: appens forside, Farvebehandling, Analyse, vejledningen, sessionerne, huskepaladset, albummet,
 //    klubaftenerne og kurverne er pixel for pixel som tagget ved 1280 og 390 px.
 //
+// Efter del 4 (grenen info-og-knapper: ⓘ, knapper og overskrifter) er 4 og 5 kun en sammenligning med appen før del 3:
+// de skærme, del 4 ændrer med vilje (forsiderne, Indstillinger, Farvebehandlings skærme og Spilplans overskrifter),
+// afviger, og del 4's egen accepttest (scripts/tjek-info-og-knapper.mjs) tjekker dem i stedet. Efter del 4 køres 1 2 3.
+//
 // Sidefoden i 4 og 5: rammen flytter med vilje sidefoden ned i vinduets bund ved alle bredder (test 3), og fra 1000 px
 // står den i rammens bredde. Billedet af siden tages derfor med sidefoden skjult og uden sidens mindstehøjde (main og
 // dens forældre), så det er indholdet, der sammenlignes. Under 1000 px sammenlignes sidefoden for sig: dens bredde,
@@ -332,8 +336,8 @@ const SPOR = {
     venstre: {
       talfelterne: `synlig(main.querySelector('.stats'))`,
       'linjen om jokeren': `tekst('Ugens joker', 'p')?.closest('.with-info')`,
+      // Fra del 4 står "Start dagens session" inde i kortet I dag og følger det.
       'I dag': `kort('I dag')`,
-      'Start dagens session': `knap('Start dagens session')`,
     },
     højre: { Niveau: `kort('Niveau')`, 'Huskepalads, Album, Klubaften og Kurver': `synlig(main.querySelector('.two'))` },
   },
