@@ -10,6 +10,7 @@
 //   node scripts/tjek-bred-layout.mjs --billeder=mappe    gemmer også skærmbillederne til Frank i mappen
 //   node scripts/tjek-bred-layout.mjs --modspil --udspil-billeder=mappe   gemmer også skærmbillederne af øvelse 8 (S1 opgave 55)
 //   node scripts/tjek-bred-layout.mjs --modspil           kun Modspil og pixelsammenligningen af forsiden og vejledningen
+//                                                         (med --modspil og --spilplan mod fletningen af del 4, se nedenfor)
 //   node scripts/tjek-bred-layout.mjs --modelvalg         kun Håndevaluerings nye skærme fra SPEC-modelvalg.md (vandret scroll)
 //   node scripts/tjek-bred-layout.mjs --spilplan          kun Spilplan og pixelsammenligningen af forsiden og vejledningen
 //
@@ -63,6 +64,11 @@
 // sprogknappen "English" i topbjælken (under 1000 px bag ☰), sporkortene på Trænere er links, rækkefølgen og
 // tab-rækkefølgen mod tagget springer topbjælken, tilbage-linket og (i tab-rækkefølgen) ⓘ over, og Problemets ⓘ rulles
 // frem, før den åbnes ved 1000 × 700.
+//
+// Med --modspil og --spilplan sammenlignes forsiden og vejledningen med fletningen af del 4 (`bb480a9`) i stedet for
+// v55-foer-spilplan-skaerme, så topbjælken, tekstlinket og ⓘ fra del 1–4 ikke tæller som forskelle (rådgiverens svar 4).
+// Uden tilvalg er referencen stadig v55-foer-spilplan-skaerme, og del 1–4 har ændret mange af skærmene siden; dér
+// bruges `ingen`.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -72,6 +78,8 @@ import { createServer } from 'vite';
 
 const ROD = fileURLToPath(new URL('..', import.meta.url));
 const TAG = 'v55-foer-spilplan-skaerme';
+/** Fletningen af del 4 af ../SPEC-navigation-og-layout.md (info-og-knapper): referencen for --modspil og --spilplan. */
+const FLETNING_DEL_4 = 'bb480a9';
 // Skærmnavne som argumenter begrænser pixelsammenligningen til dem; en forskel gemmes som billeder her.
 const KUN = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 // --modspil: kun Modspils tjek og pixelsammenligningen af de to skærme, Modspil ændrer (forsiden og vejledningen).
@@ -1429,11 +1437,13 @@ async function tjekSpilplan() {
   });
 }
 
-// Appen før: en worktree af tagget med node_modules lånt fra arbejdsmappen (en junction på Windows).
+// Appen før: en worktree af tagget (med --modspil og --spilplan fletningen af del 4) med node_modules lånt fra
+// arbejdsmappen (en junction på Windows).
 function lavFør() {
   const mappe = mkdtempSync(join(tmpdir(), 'bred-foer-'));
   rmSync(mappe, { recursive: true, force: true });
-  const r = spawnSync('git', ['worktree', 'add', '--detach', mappe, TAG], { cwd: ROD, encoding: 'utf8' });
+  const reference = KUN_MODSPIL || KUN_SPILPLAN ? FLETNING_DEL_4 : TAG;
+  const r = spawnSync('git', ['worktree', 'add', '--detach', mappe, reference], { cwd: ROD, encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`git worktree add: ${r.stderr}`);
   symlinkSync(join(ROD, 'node_modules'), join(mappe, 'node_modules'), 'junction');
   return mappe;
