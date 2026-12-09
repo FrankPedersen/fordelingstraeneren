@@ -77,6 +77,7 @@ describe('Sidefoden', () => {
         [analysis, '/fordelingstraeneren/#analyse'],
         [link, '/ordbog/'],
         [scoring, '/scoring/'],
+        [lang === 'da' ? 'Bridgelove' : 'Laws of bridge', '/konventionstraener/bridgelove/'],
       ]);
       const navs = screen.getAllByRole('navigation').map((n) => n.getAttribute('aria-labelledby'));
       expect(navs.indexOf(column.getAttribute('aria-labelledby'))).toBe(navs.indexOf(screen.getByRole('navigation', { name: trainers }).getAttribute('aria-labelledby')) + 1);

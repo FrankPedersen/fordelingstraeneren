@@ -102,8 +102,8 @@ const MÅL = `(() => {
   };
 })()`;
 const KOLONNER = JSON.stringify([
-  { titel: 'Trænere', links: [['Konventionstræner', '/konventionstraener/'], ['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Modspil', '/fordelingstraeneren/#modspil'], ['Post Mortem', '/postmortem/']] },
-  { titel: 'Opslag', links: [['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
+  { titel: 'Trænere', links: [['Konventionstræner', '/konventionstraener/'], ['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Modspil', '/fordelingstraeneren/#modspil'], ['Post Mortem', '/postmortem/'], ['Bridgelove', '/konventionstraener/bridgelove/']] },
+  { titel: 'Opslag', links: [['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/'], ['Bridgelove', '/konventionstraener/bridgelove/']] },
 ]);
 
 try {
