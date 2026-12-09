@@ -176,6 +176,7 @@ describe('Topbjælken og sidefoden', () => {
       ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
       ['Modspil', '/fordelingstraeneren/#modspil'],
       ['Post Mortem', '/postmortem/'],
+      ['Bridgelove', '/konventionstraener/bridgelove/'],
     ]);
     // Analyse som modul (SPEC-analyse-modul.md, trin 2) står under Opslag (SPEC-sidefod.md).
     const reference = within(footer() as HTMLElement).getByRole('navigation', { name: 'Opslag' });
