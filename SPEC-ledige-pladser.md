@@ -53,7 +53,7 @@ Som Spilplans kort "Vælg selv" ("En session med fire opgaver af én type") kan 
 
 1. **Selvvalgt træning:** kortet Opgavetyper får knappen "Ledige pladser" med ⓘ-emne på begge sprog; niveauerne blandes, som Splitprocenter gør.
 2. **Den daglige session:** typen får vægt 1 i blandingen (som Spil den selv), højst to af samme type i træk. Motoren vælger den kun, når der er introduceret mindst 4 kombinationer, så nye brugere ikke møder den før de første linjer.
-3. **Leitner-bunke:** ingen i første version. Opgaverne er ubegrænsede (nye tal hver gang), så der er ingen faste emner at gentage; niveauet følger de seneste svar som i Splitprocenter. Spørgsmål 3 nedenfor.
+3. **Leitner-bunke:** ingen i første version. Opgaverne er ubegrænsede (nye tal hver gang), så der er ingen faste emner at gentage; niveauet følger de seneste svar som i Splitprocenter.
 4. **Statistik:** den nye type tæller som de andre, og lagringen får ingen ny skemaversion (nye felter er valgfrie; en bruger uden typen indlæses uændret).
 
 ## Maskinel kontrol af facit
