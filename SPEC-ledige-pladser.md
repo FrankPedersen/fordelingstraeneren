@@ -1,6 +1,6 @@
 # SPEC – Ledige pladser (kortlæsning): ny opgavetype i Farvebehandling
 
-10. december 2026 · Fordelingstræneren · opgave I i `PLAN-aabne-opgaver.md` · gren `ledige-pladser`, tag før: `v60-foer-ledige-pladser` (sættes på `main`, når Frank har godkendt). **Udkast til Franks gennemgang. Intet er bygget.**
+10. december 2026 · Fordelingstræneren · opgave I i `PLAN-aabne-opgaver.md` · gren `ledige-pladser`, tag før: `v60-foer-ledige-pladser` (sættes på `main`, når Frank har godkendt). **Version 2 efter Franks svar 10. december 2026 (ja til alle seks spørgsmål, plus Vælg selv). Intet er bygget; venter på Franks godkendelse af specen og mock-up'en.**
 
 ## Formål
 
@@ -40,6 +40,15 @@ Hver opgave får sine tal fra en ny 13-sudoku fra generatoren (`makeSudoku(seed)
 
 Den nye opgavetype bruger Farvebehandlings opgave- og facitlayout (to spalter fra 1000 px, som Splitprocenter). Nyt er tabellen "Det, Vest og Øst har vist" og facit-kortet "Ledige pladser" med søjlebåndet. Mock-up'en ligger i `docs/specs/design/ledige-pladser/ledige-pladser-mockup.html` og viser niveau 1–3 på 390 px, facit på 390 px og niveau 4 bredt. Alle tal i den er regnet i hånden og er kun eksempler.
 
+## Vælg selv: brugeren vælger niveau (Franks tilføjelse 10. dec. 2026)
+
+Som Spilplans kort "Vælg selv" ("En session med fire opgaver af én type") kan brugeren selv vælge niveau i stedet for at lade motoren tilpasse det:
+- Kortet "Vælg selv" står i Ledige pladser med fire felter, ét pr. niveau (Tæl pladserne, Hvem har den?, Hvor ofte?, To kort), og en session har fire opgaver af det valgte niveau. Samme kort står i Selvvalgt under Opgavetyper, hvor knappen "Ledige pladser" får en niveauvælger (1–4 eller Blandet).
+- Et valgt niveau flytter ikke det tilpassede niveau (motorens niveau ændres kun af dagens session), og svarene tæller i statistik og XP som de andre.
+- Kortet har én ⓘ i overskriften, og hjælpen er et emne dér (ⓘ-reglen). Teksten står på begge sprog.
+
+**Gælder alle trænerne.** Franks ønske er, at muligheden for selv at vælge niveau (og type) tilføjes alle trænerne og skrives på listen over åbne opgaver. Det er en tværgående opgave på tværs af seks repoer og spor og indgår ikke i denne spec; jeg har bedt rådgiveren om at sætte den på listen. Ledige pladser får valget i v1, så det kan bruges som forbillede.
+
 ## Placering i Farvebehandling
 
 1. **Selvvalgt træning:** kortet Opgavetyper får knappen "Ledige pladser" med ⓘ-emne på begge sprog; niveauerne blandes, som Splitprocenter gør.
@@ -62,7 +71,8 @@ Der er ingen dobbeltdummy her, så DDS bruges ikke. Facit kontrolleres på tre u
 4. **Selvvalgt og session:** typen findes i begge og gemmes i `TaskType`; gamle data uden typen indlæses uændret; kun efter fire introducerede kombinationer trækkes den i sessionen.
 5. **Facit:** tabellen, søjlebåndet, huskereglen og "Ved bordet" vises på begge sprog; "lige mange" har sin egen tekst. Fagords- og bydeformstjekkene (`sprog.test.ts` og `bydeform.test.ts`) og i18n-testene er grønne.
 6. **Layout:** `node scripts/tjek-bred-layout.mjs` er i orden og har ingen pixelforskelle på andre skærme end Selvvalgts Opgavetyper og den nye opgave; ⓘ-reglen (`info-og-knapper`) er overholdt (højst én ⓘ pr. kort, ingen ved en knap).
-7. **Uændret i øvrigt:** alle eksisterende tests består (`npm test`), og vagttesten `ledige/intet-andet.test.ts` er grøn.
+7. **Vælg selv:** kortet findes med fire niveauer, en session med valgt niveau har fire opgaver af præcis det niveau, motorens tilpassede niveau er uændret bagefter, og Selvvalgt har niveauvælgeren (1–4 eller Blandet).
+8. **Uændret i øvrigt:** alle eksisterende tests består (`npm test`), og vagttesten `ledige/intet-andet.test.ts` er grøn.
 
 ## Arbejdsgang og model (styringens punkt 7 og 8)
 
@@ -74,15 +84,17 @@ Der er ingen dobbeltdummy her, så DDS bruges ikke. Facit kontrolleres på tre u
 
 Stop før fletning. Kun Frank godkender. Frank gennemgår det bridgefaglige (tallene, huskereglen og "Ved bordet"), før der flettes.
 
-## Spørgsmål til Frank (svar i én besked)
+## Franks svar, 10. dec. 2026
 
-1. **Placering:** ny opgavetype i Farvebehandling (anbefalet; ingen nyt spor, små ændringer) eller et eget kort under Optælling?
-2. **Niveauer:** er de fire niveauer rigtige (tæl, hvem, hvor ofte, to kort)? Skal "Hvem kipper du mod?" hedde noget andet, eller skal opgaven på niveau 2 have flere spørgsmål (fx kongen)?
-3. **Leitner:** ingen bunke i v1 (anbefalet, opgaverne er nye hver gang) eller en bunke med par af ledige pladser (v_V, v_Ø)?
-4. **Kortlæsning fra melding og udspil:** v1 bruger kun de viste længder. Skal en senere version (Q) lade kortene komme fra meldingerne ("Vest åbnede 1♠, så han har mindst fem") eller fra spillet (en modspiller viser renonce)? Det bliver en egen spec.
-5. **Begrænset valg:** princippet, når et kort er faldet ("damen er faldet, hvor ligger knægten?"), er nært beslægtet. Skal det med som niveau 5 senere, eller helt udenfor?
-6. **Opgavenavnet:** "Ledige pladser" (dansk) og "Vacant places" (engelsk); det skal på bydeformens undtagelsesliste. Er det i orden?
-7. **Rettelserne fra planens Småting** ("find_opgaver springer et seed over", "3NT → 4" i `hjaelp.ts`) hører til Modspil og tages ikke med her, medmindre du siger det.
+Frank svarede "ja til alle" på de seks spørgsmål (med anbefalingerne) og tilføjede Vælg selv:
+1. Ny opgavetype i Farvebehandling.
+2. De fire niveauer er rigtige.
+3. Ingen Leitner-bunke i v1.
+4. Kortlæsning fra melding og udspil er en senere, egen spec.
+5. Begrænset valg som niveau 5 kommer senere, ikke i v1.
+6. Opgavenavnet "Ledige pladser" / "Vacant places" på bydeformens undtagelsesliste.
+7. Småtingene fra planen (Modspil) tages ikke med.
+8. Vælg selv med niveauvalg, som i Spilplan (se afsnittet ovenfor); på listen for alle trænere.
 
 ## Afklaret
 
