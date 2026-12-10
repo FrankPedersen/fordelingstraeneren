@@ -17,23 +17,27 @@ describe('Sidefoden', () => {
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'Kontraktbridge' }).getAttribute('href')).toBe('https://www.kontraktbridge.dk/');
     expect(screen.getByRole('link', { name: 'Om mig og kontakt' }).getAttribute('href')).toBe('/om-mig/');
-    expect(links('Trænere')).toEqual([
+    // Trænerne står efter emne, og hver side står der kun én gang (SPEC-menu-efter-emne.md).
+    expect(links('Meldinger')).toEqual([
       ['Konventionstræner', '/konventionstraener/'],
+      ['Meldebordet', '/konventionstraener/meldebord/'],
+      ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
+    ]);
+    expect(links('Spilføring og modspil')).toEqual([
+      ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'],
+      ['Spilplan', '/fordelingstraeneren/#spilplan'],
+      ['Modspil', '/fordelingstraeneren/#modspil'],
+    ]);
+    expect(links('Optælling og regler')).toEqual([
       ['Fordeling', '/fordelingstraeneren/#fordeling'],
       ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'],
-      ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'],
-      // Den fælles liste (../SPEC-navigation-og-layout.md, del 2c): Spilplan før Håndevaluering og Post Mortem sidst.
-      ['Spilplan', '/fordelingstraeneren/#spilplan'],
-      ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
-      ['Modspil', '/fordelingstraeneren/#modspil'],
-      ['Post Mortem', '/postmortem/'],
       ['Bridgelove', '/konventionstraener/bridgelove/'],
     ]);
-    expect(links('Opslag')).toEqual([
+    expect(links('Opslag og analyse')).toEqual([
+      ['Post Mortem', '/postmortem/'],
       ['Analyse', '/fordelingstraeneren/#analyse'],
       ['Bridgeordbog', '/ordbog/'],
       ['Scoring i bridge', '/scoring/'],
-      ['Bridgelove', '/konventionstraener/bridgelove/'],
     ]);
     expect(document.querySelector('.site-footer-legal')?.textContent).toContain('© 2026 Frank Pedersen');
   });
@@ -53,8 +57,10 @@ describe('Sidefoden', () => {
     setLang('en');
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'About me and contact' }).getAttribute('href')).toBe('/om-mig/');
-    expect(links('Trainers').map((l) => l[0])).toEqual(['Convention trainer', 'Distribution', 'Point count', 'Suit combinations', 'Game plan', 'Hand evaluation', 'Defence', 'Post Mortem', 'Laws of bridge']);
-    expect(links('Reference').map((l) => l[0])).toEqual(['Analysis', 'Bridge dictionary', 'Scoring in bridge', 'Laws of bridge']);
+    expect(links('Bidding').map((l) => l[0])).toEqual(['Convention trainer', 'The bidding table', 'Hand evaluation']);
+    expect(links('Play and defence').map((l) => l[0])).toEqual(['Suit combinations', 'Game plan', 'Defence']);
+    expect(links('Counting and laws').map((l) => l[0])).toEqual(['Distribution', 'Point count', 'Laws of bridge']);
+    expect(links('Reference and analysis').map((l) => l[0])).toEqual(['Post Mortem', 'Analysis', 'Bridge dictionary', 'Scoring in bridge']);
     expect(document.querySelector('footer')?.textContent).toContain('Free bridge training in the browser. Made by Frank Pedersen.');
     expect(document.querySelector('footer')?.textContent).not.toMatch(/[æøåÆØÅ]/);
   });

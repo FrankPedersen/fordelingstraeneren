@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
+import { createContext, Fragment, useContext, useEffect, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { getLang, vaelgSprog, type Lang } from '../i18n';
 import { adresseAf, gaaTil, useAdresse } from './adresse';
@@ -152,14 +152,7 @@ export function TopBar() {
       aria-current={p.id === sektion.punkt ? 'page' : undefined}
       onClick={p.href === FORSIDEN ? iAppen('', valg) : valg}
     >
-      {p.under ? (
-        <>
-          <b>{t(p.navn)}</b>
-          <span>{t(p.under)}</span>
-        </>
-      ) : (
-        t(p.navn)
-      )}
+      {t(p.navn)}
     </a>
   );
   const valgIPanel = () => lukPanel(true);
@@ -234,7 +227,20 @@ export function TopBar() {
           {gruppe(
             'traenere',
             <>
-              {liste(DATA.traenere, 'tb-liste')}
+              {DATA.omraader.map((o) => (
+                <Fragment key={o.id}>
+                  <div className="tb-omraade" id={`tb-omraade-${o.id}`}>
+                    {t(o.navn)}
+                  </div>
+                  <ul className="tb-liste" aria-labelledby={`tb-omraade-${o.id}`}>
+                    {DATA.traenere
+                      .filter((p) => p.omraade === o.id)
+                      .map((p) => (
+                        <li key={p.id}>{link(p, valgIPanel)}</li>
+                      ))}
+                  </ul>
+                </Fragment>
+              ))}
               <div className="tb-panel-fod">{link(DATA.oversigt, valgIPanel, 'tb-oversigt')}</div>
             </>,
           )}
@@ -278,7 +284,12 @@ export function TopBar() {
               'traenere',
               'tb-menu-gruppe',
               <>
-                {DATA.traenere.map((p) => link(p, valgIMenu(p)))}
+                {DATA.omraader.map((o) => (
+                  <Fragment key={o.id}>
+                    <div className="tb-omraade">{t(o.navn)}</div>
+                    {DATA.traenere.filter((p) => p.omraade === o.id).map((p) => link(p, valgIMenu(p)))}
+                  </Fragment>
+                ))}
                 {link(DATA.oversigt, valgIMenu(DATA.oversigt), 'tb-oversigt')}
               </>,
             )}

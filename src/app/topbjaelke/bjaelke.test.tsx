@@ -123,8 +123,12 @@ describe('Panelerne, menuen og sidefoden', () => {
     for (const sprog of ['da', 'en'] as const) {
       localStorage.setItem('lang', sprog);
       startApp();
-      for (const [gruppe, punkter] of [['traenere', DATA.traenere], ['opslag', DATA.opslag]] as const) {
-        const nav = within(document.querySelector('footer')!).getByRole('navigation', { name: DATA.grupper[gruppe][sprog] });
+      const lister = [
+        ...DATA.omraader.map((o) => [o.navn, DATA.traenere.filter((p) => p.omraade === o.id)] as const),
+        [DATA.grupper.opslag.fod, DATA.opslag] as const,
+      ];
+      for (const [titel, punkter] of lister) {
+        const nav = within(document.querySelector('footer')!).getByRole('navigation', { name: titel[sprog] });
         expect(within(nav).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual(punkter.map((p) => [p.navn[sprog], p.href]));
       }
       ryd();
