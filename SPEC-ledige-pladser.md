@@ -27,7 +27,7 @@ Hver opgave får sine tal fra en ny 13-sudoku fra generatoren (`makeSudoku(seed)
 | Niveau | Spørgsmål | Svar |
 | --- | --- | --- |
 | 1. Tæl pladserne | "Hvor mange ledige pladser har Vest i ♣?" (tabellen viser længderne i de tre andre farver) | 4 knapper med tal; de forkerte er ±1 og ±2 fra det rigtige og mindst 1 |
-| 2. Hvem har den? | "Hvem har oftest ♣D?" Samme tabel, plus teksten "Du og makker har 6 ♣ og mangler damen" | Vest, Øst, Lige ofte (kun når `v_V = v_Ø`; mindst én opgave i fem har lige mange) |
+| 2. Hvem har den? | "Hvem har oftest ♣D?" Samme tabel, plus teksten "Du og makker har 6 ♣ og mangler damen" | Vest, Øst og Lige ofte (knappen står altid der og er kun rigtig, når `v_V = v_Ø`; mellem en femtedel og to femtedele af opgaverne har lige mange) |
 | 3. Hvor ofte? | "Hvor ofte sidder ♣D hos Øst?" | 4 knapper med hele procent: det rigtige `v/n`, det omvendte `1 − v/n`, 50 % (a priori) og ét tal mere; alle mindst 5 procentpoint fra hinanden |
 | 4. To kort | "Hvor ofte sidder både ♣K og ♣D hos Øst?" = `v_Ø/n · (v_Ø − 1)/(n − 1)` | 4 knapper med hele procent: det rigtige, "uden optælling" (25 %), tallet for Vest og tallet for én hos hver |
 
@@ -43,7 +43,7 @@ Den nye opgavetype bruger Farvebehandlings opgave- og facitlayout (to spalter fr
 ## Vælg selv: brugeren vælger niveau (Franks tilføjelse 10. dec. 2026)
 
 Som Spilplans kort "Vælg selv" ("En session med fire opgaver af én type") kan brugeren selv vælge niveau i stedet for at lade motoren tilpasse det:
-- Kortet "Vælg selv" står i Ledige pladser med fire felter, ét pr. niveau (Tæl pladserne, Hvem har den?, Hvor ofte?, To kort), og en session har fire opgaver af det valgte niveau. Samme kort står i Selvvalgt under Opgavetyper, hvor knappen "Ledige pladser" får en niveauvælger (1–4 eller Blandet).
+- Kortet "Vælg selv" åbnes fra knappen "Ledige pladser" i Selvvalgt (Opgavetyper) og har fire felter, ét pr. niveau (Tæl pladserne, Hvem har den?, Hvor ofte?, To kort), og en session har fire opgaver af det valgte niveau. Det har også knappen Blandet (niveauerne blandes). Svarene logges i `practice` som Selvvalgts andre svar og tæller i statistikken, men giver ingen XP, og de påvirker ikke det tilpassede niveau.
 - Et valgt niveau flytter ikke det tilpassede niveau (motorens niveau ændres kun af dagens session), og svarene tæller i statistik og XP som de andre.
 - Kortet har én ⓘ i overskriften, og hjælpen er et emne dér (ⓘ-reglen). Teksten står på begge sprog.
 
@@ -53,7 +53,7 @@ Som Spilplans kort "Vælg selv" ("En session med fire opgaver af én type") kan 
 
 1. **Selvvalgt træning:** kortet Opgavetyper får knappen "Ledige pladser" med ⓘ-emne på begge sprog; niveauerne blandes, som Splitprocenter gør.
 2. **Den daglige session:** typen får vægt 1 i blandingen (som Spil den selv), højst to af samme type i træk. Motoren vælger den kun, når der er introduceret mindst 4 kombinationer, så nye brugere ikke møder den før de første linjer.
-3. **Leitner-bunke:** ingen i første version. Opgaverne er ubegrænsede (nye tal hver gang), så der er ingen faste emner at gentage; niveauet følger de seneste svar som i Splitprocenter.
+3. **Leitner-bunke:** ingen i første version. Opgaverne er ubegrænsede (nye tal hver gang), så der er ingen faste emner at gentage; Dagens sessions niveau (Claude Codes forslag, Frank kan ændre det): start 1, ét op efter tre rigtige i træk på niveauet, ét ned efter to forkerte (mindst 1); kun svar i Træning tæller.
 4. **Statistik:** den nye type tæller som de andre, og lagringen får ingen ny skemaversion (nye felter er valgfrie; en bruger uden typen indlæses uændret).
 
 ## Maskinel kontrol af facit
