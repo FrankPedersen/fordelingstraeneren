@@ -67,17 +67,17 @@ describe('Fagordstesten', () => {
 describe('Sidefoden', () => {
   it('kolonnen Opslag med Bridgeordbog og Scoring i bridge står efter Trænere, på dansk og engelsk', () => {
     for (const [lang, title, link, scoring, trainers, analysis] of [
-      ['da', 'Opslag', 'Bridgeordbog', 'Scoring i bridge', 'Trænere', 'Analyse'],
-      ['en', 'Reference', 'Bridge dictionary', 'Scoring in bridge', 'Trainers', 'Analysis'],
+      ['da', 'Opslag og analyse', 'Bridgeordbog', 'Scoring i bridge', 'Optælling og regler', 'Analyse'],
+      ['en', 'Reference and analysis', 'Bridge dictionary', 'Scoring in bridge', 'Counting and laws', 'Analysis'],
     ] as const) {
       setLang(lang);
       render(createElement(Footer));
       const column = screen.getByRole('navigation', { name: title });
       expect(within(column).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+        ['Post Mortem', '/postmortem/'],
         [analysis, '/fordelingstraeneren/#analyse'],
         [link, '/ordbog/'],
         [scoring, '/scoring/'],
-        [lang === 'da' ? 'Bridgelove' : 'Laws of bridge', '/konventionstraener/bridgelove/'],
       ]);
       const navs = screen.getAllByRole('navigation').map((n) => n.getAttribute('aria-labelledby'));
       expect(navs.indexOf(column.getAttribute('aria-labelledby'))).toBe(navs.indexOf(screen.getByRole('navigation', { name: trainers }).getAttribute('aria-labelledby')) + 1);

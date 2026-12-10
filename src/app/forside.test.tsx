@@ -165,21 +165,14 @@ describe('Topbjælken og sidefoden', () => {
     render(<App />);
     expect(within(topbar() as HTMLElement).getByRole('link', { name: 'Kontraktbridge' }).getAttribute('href')).toBe('/');
     expect(topbar()!.querySelector('.tb-venstre')!.textContent).toBe('7NTKontraktbridge/Trænere');
-    const trainers = within(footer() as HTMLElement).getByRole('navigation', { name: 'Trænere' });
+    const trainers = within(footer() as HTMLElement).getByRole('navigation', { name: 'Meldinger' });
     expect(within(trainers).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Konventionstræner', '/konventionstraener/'],
-      ['Fordeling', '/fordelingstraeneren/#fordeling'],
-      ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'],
-      ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'],
-      // Den fælles liste (../SPEC-navigation-og-layout.md, del 2c): Spilplan før Håndevaluering og Post Mortem sidst.
-      ['Spilplan', '/fordelingstraeneren/#spilplan'],
+      ['Meldebordet', '/konventionstraener/meldebord/'],
       ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
-      ['Modspil', '/fordelingstraeneren/#modspil'],
-      ['Post Mortem', '/postmortem/'],
-      ['Bridgelove', '/konventionstraener/bridgelove/'],
     ]);
     // Analyse som modul (SPEC-analyse-modul.md, trin 2) står under Opslag (SPEC-sidefod.md).
-    const reference = within(footer() as HTMLElement).getByRole('navigation', { name: 'Opslag' });
+    const reference = within(footer() as HTMLElement).getByRole('navigation', { name: 'Opslag og analyse' });
     expect(within(reference).getByRole('link', { name: 'Analyse' }).getAttribute('href')).toBe('/fordelingstraeneren/#analyse');
     expect(within(footer() as HTMLElement).queryByText('Aftaler og notater')).toBeNull();
     // Kontaktformularen står på Om mig; sidefoden har kun knappen dertil (SPEC-sidefod.md).
