@@ -313,10 +313,10 @@ const DA = {
 
   // Ledige pladser (SPEC-ledige-pladser.md)
   ledigeShown: 'Det, Vest og Øst har vist',
-  ledigeShownColumn: 'Viste kort',
-  ledigeVacantColumn: 'Ledige pladser',
+  ledigeShownColumn: 'Viste',
+  ledigeVacantColumn: 'Ledige',
   ledigeOneColumn: 'Ét kort',
-  ledigeBothColumn: 'Begge hos hånden',
+  ledigeBothColumn: 'Begge',
   ledigeHand: 'Hånd',
   ledigeSeat: (s: LedigeSeat) => LP_SEAT_DA[s],
   ledigeOneEach: 'En hos hver',
@@ -906,10 +906,10 @@ const EN: Texts = {
 
   // Ledige pladser (SPEC-ledige-pladser.md)
   ledigeShown: 'What West and East have shown',
-  ledigeShownColumn: 'Cards shown',
-  ledigeVacantColumn: 'Vacant places',
+  ledigeShownColumn: 'Shown',
+  ledigeVacantColumn: 'Vacant',
   ledigeOneColumn: 'One card',
-  ledigeBothColumn: 'Both with the hand',
+  ledigeBothColumn: 'Both',
   ledigeHand: 'Hand',
   ledigeSeat: (s: LedigeSeat) => LP_SEAT_EN[s],
   ledigeOneEach: 'One with each',

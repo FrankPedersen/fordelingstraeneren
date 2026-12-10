@@ -1260,3 +1260,8 @@
   color: var(--text);
   font-weight: 600;
 }
+
+.fb-ledige td,
+.fb-ledige th[scope='row'] {
+  white-space: nowrap;
+}

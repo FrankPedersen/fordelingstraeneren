@@ -124,7 +124,7 @@ export function LedigeFacit({ task, answer, graded, reward, onNext }: LedigeFaci
 
       <section className="card" aria-labelledby="fb-ledige-table">
         <h2 id="fb-ledige-table">{TEXT.ledigeFacitTitle}</h2>
-        <table className="fb-forms" aria-labelledby="fb-ledige-table">
+        <table className="fb-forms fb-ledige" aria-labelledby="fb-ledige-table">
           <thead>
             <tr>
               <th scope="col">{TEXT.ledigeHand}</th>
@@ -144,7 +144,7 @@ export function LedigeFacit({ task, answer, graded, reward, onNext }: LedigeFaci
                   <th scope="row">{mine ? <strong>{TEXT.ledigeSeat(seat)}</strong> : TEXT.ledigeSeat(seat)}</th>
                   <td>{side.shown}</td>
                   <td>{bold(String(side.vacant))}</td>
-                  <td>{bold(`${side.vacant}/${q.n} = ${percent(side.chance)}`)}</td>
+                  <td>{bold(percent(side.chance))}</td>
                   {f.both && <td>{percent(seat === 'W' ? f.both.west : f.both.east)}</td>}
                 </tr>
               );
