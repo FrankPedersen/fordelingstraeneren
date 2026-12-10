@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mulberry32 } from '../../engine/rng';
 import { makeSudoku } from '../../modes/sudoku/task';
 import type { BankItem } from '../analysis';
@@ -7,7 +7,7 @@ import { TEST_BANK as bank } from '../testBank';
 import { introduce } from '../training/progression';
 import { answerFb, finishFbSession, introduceFb, nextFbStep, startFbSession, type FbPhase } from '../training/session';
 import { taskStats } from '../training/stats';
-import { LEDIGE_LEVELS, answerLedige, ledigeFacit, ledigeLevel, makeLedigeTask, makeVaelgSelv, type LedigeLevel, type LedigeQuestion } from '../training/ledige';
+import { LEDIGE_LEVELS, answerLedige, ledigeFacit, ledigeLevel, makeLedigeTask, makeVaelgSelv, type LedigeLevel } from '../training/ledige';
 import type { FbAnswer, FbTask } from '../training/tasks';
 
 /**
@@ -42,6 +42,8 @@ import type { FbAnswer, FbTask } from '../training/tasks';
  *
  * Facit regnes uafhængigt af koden: de n ukendte kort placeres på alle måder (bitmasker) med netop `vacant.west` hos Vest.
  */
+
+vi.setConfig({ testTimeout: 60_000 });
 
 const T0 = new Date(2026, 11, 11, 12, 0).getTime();
 const DAY = 24 * 3600_000;

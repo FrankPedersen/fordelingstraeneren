@@ -7,7 +7,8 @@ import { addXp, answerXp } from '../../engine/xp';
 import type { BankItem } from '../analysis';
 import type { FbSaved, TaskType } from '../storage';
 import { dueItems, freshToday, inBank, introduce, parseItemKey } from './progression';
-import { grade, itemKey, makeSplitCardTask, makeTask, nextSplitCard, outcomeOf, possibleTypes, splitTask, type FbAnswer, type FbTask, type Graded } from './tasks';
+import { ledigeLevel, makeLedigeTask } from './ledige';
+import { grade, itemKey, ledigeTask, makeSplitCardTask, makeTask, nextSplitCard, outcomeOf, possibleTypes, splitTask, type FbAnswer, type FbTask, type Graded } from './tasks';
 
 /**
  * Farvebehandlingens daglige session på 5 minutter (SPEC-farvebehandling.md, Session, scoring og progression):
@@ -52,6 +53,11 @@ export interface FbSession {
    * Sat ved start, når der var introduceret mindst LEVEL_COMBINATIONS kombinationer; fjernes, når det er stillet.
    */
   split?: string;
+  /**
+   * Ledige pladser (SPEC-ledige-pladser.md): sat ved start, når der var introduceret mindst LEVEL_COMBINATIONS kombinationer;
+   * så kan en opgave af typen stå i niveaufasen (aldrig i lynrunden), højst to i træk.
+   */
+  ledige?: boolean;
   /** Antal trin indtil nu; giver hvert trin sit eget seed. */
   count: number;
   /** Rigtige svar i træk. */
@@ -90,6 +96,7 @@ export function startFbSession(saved: FbSaved, bank: readonly BankItem[], now: n
   const split = Object.keys(saved.introduced).length >= LEVEL_COMBINATIONS ? nextSplitCard(saved.splitCards, todayOf(saved, now)) : undefined;
   return {
     ...(split ? { split } : {}),
+    ...(Object.keys(saved.introduced).length >= LEVEL_COMBINATIONS ? { ledige: true } : {}),
     seed,
     started: now,
     phase: 'repetition',
@@ -167,6 +174,7 @@ function levelStep(s: FbSession, saved: FbSaved, bank: readonly BankItem[], now:
   if (fresh) return { kind: 'intro', combination: fresh.combination.id };
   const pool = levelPool(saved, bank);
   if (!pool.length) return null;
+  if (s.ledige && allowsKind(s.history, 'ledige-pladser') && mulberry32(rngFor(s).uint32() ^ 0x5bd1e995).next() < LEDIGE_CHANCE) return ledigeStep(s, saved, bank, pool);
   const last = s.asked[s.asked.length - 1];
   const choices = pool.length > 1 ? pool.filter((k) => k !== last) : pool;
   return { kind: 'task', phase: 'niveau', task: taskFor(s, bank, choices[rngFor(s).int(choices.length)]) };
@@ -178,6 +186,16 @@ function splitStep(s: FbSession, saved: FbSaved, bank: readonly BankItem[], card
   const item = key ? find(bank, parseItemKey(key).id)! : bank[0];
   const goal = key ? parseItemKey(key).goal : item.combination.goals[0];
   return { kind: 'task', phase: 'niveau', task: splitTask(makeSplitCardTask(card, rngFor(s)), item, goal) };
+}
+
+/** Chancen for, at en plads i niveaufasen er Ledige pladser (vægt 1 af ca. 17, som Spil den selv). */
+const LEDIGE_CHANCE = 0.08;
+
+/** Ledige pladser på det tilpassede niveau, ved et af niveauets emner (kombinationen vises ikke i opgaven). */
+function ledigeStep(s: FbSession, saved: FbSaved, bank: readonly BankItem[], pool: string[]): FbStep {
+  const { id, goal } = parseItemKey(pool[0]);
+  const rng = rngFor(s);
+  return { kind: 'task', phase: 'niveau', task: ledigeTask(makeLedigeTask(ledigeLevel(saved), rng), find(bank, id)!, goal) };
 }
 
 /** Lynrunde: linje mod linje blandt alle introducerede emner, hvor det kan stilles. */

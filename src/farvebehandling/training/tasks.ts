@@ -8,7 +8,20 @@ import type { Vacant } from '../model/layouts';
 import { plausible, type WhatNowSituation } from '../model/whatnow';
 import { followsBestLine, type PlayState } from '../play/play';
 import type { TaskType } from '../storage';
+import { LEDIGE_LEVELS, makeLedigeTask, type LedigeQuestion } from './ledige';
 import { makeSplitTask, splitCounts, type SplitLevel, type SplitQuestion } from './split';
+
+export {
+  answerLedige,
+  ledigeFacit,
+  ledigeLevel,
+  LEDIGE_LEVELS,
+  makeLedigeTask,
+  makeVaelgSelv,
+  type LedigeLevel,
+  type LedigeOption,
+  type LedigeQuestion,
+} from './ledige';
 
 export {
   makeSplitCardTask,
@@ -57,10 +70,12 @@ export type FbTask =
    * Splitprocenter (SPEC-splitprocenter.md): `item` er kortet i bunken (`split.card`), og `bank` og `goal` er
    * kombinationen, opgaven stilles ved.
    */
-  | (TaskBase & { type: 'splitprocenter'; split: SplitQuestion });
+  | (TaskBase & { type: 'splitprocenter'; split: SplitQuestion })
+  /** Ledige pladser (SPEC-ledige-pladser.md): `item` er `ledige:<niveau>`, `bank` og `goal` er kun en kombination at stille den ved. */
+  | (TaskBase & { type: 'ledige-pladser'; ledige: LedigeQuestion });
 
-/** En opgavetype med linjer (alle undtagen Splitprocenter). */
-export type LineTask = Exclude<FbTask, { type: 'splitprocenter' }>;
+/** En opgavetype med linjer (alle undtagen Splitprocenter og Ledige pladser). */
+export type LineTask = Exclude<FbTask, { type: 'splitprocenter' | 'ledige-pladser' }>;
 
 /** En linje i Hold eller par: `value` er chancen for målet; `correct` = den bedste i holdkamp. */
 export interface PairsOption extends LineOption {
@@ -87,7 +102,7 @@ export interface FbAnswer {
   play?: PlayState;
   /** Hold eller par: den valgte linje (indeks) i holdkamp og i parturnering. */
   forms?: { hold: number; par: number };
-  /** Splitprocenter: indekset i `split.options`. */
+  /** Splitprocenter og Ledige pladser: indekset i `split.options` eller `ledige.options`. */
   choice?: number;
   ms: number;
 }
@@ -132,13 +147,18 @@ export function possibleTypes(bank: BankItem, goal: number): TaskType[] {
   if (fields.some((f) => f.outcomes[0] === 0) && fields.filter((f) => f.outcomes[0] > 0).length >= 2) types.push('find-hullet');
   if (pairsLines(bank, goal)) types.push('hold-eller-par');
   // Splitprocenter kan stilles ved alle emner; motoren vælger den aldrig (ingen vægt i session.ts).
-  types.push('splitprocenter');
+  types.push('splitprocenter', 'ledige-pladser');
   return types;
 }
 
 /** En Splitprocenter-opgave ved kombinationen og målet. */
 export function splitTask(split: SplitQuestion, bank: BankItem, goal: number): FbTask {
   return { type: 'splitprocenter', item: split.card, bank, goal, split };
+}
+
+/** En Ledige pladser-opgave ved kombinationen og målet. */
+export function ledigeTask(ledige: LedigeQuestion, bank: BankItem, goal: number): FbTask {
+  return { type: 'ledige-pladser', item: `ledige:${ledige.level}`, bank, goal, ledige };
 }
 
 const sameLine = (a: LineView | undefined, b: LineView | undefined) =>
@@ -193,6 +213,10 @@ export function makeTask(type: TaskType, bank: BankItem, goal: number, rng: Rng)
       const out = 13 - bank.north.length - bank.south.length;
       const n = splitCounts(level).includes(out) ? out : undefined;
       return splitTask(makeSplitTask(level, rng, n), bank, goal);
+    }
+    case 'ledige-pladser': {
+      const level = LEDIGE_LEVELS[rng.int(LEDIGE_LEVELS.length)];
+      return ledigeTask(makeLedigeTask(level, rng), bank, goal);
     }
     default:
       throw new Error(`Opgavetypen ${type} er ikke bygget endnu`);
@@ -302,6 +326,10 @@ export function grade(task: FbTask, answer: FbAnswer, fastMs: number, { optional
     }
     case 'splitprocenter': {
       const lineCorrect = !!task.split.options[answer.choice ?? -1]?.correct;
+      return { score: lineCorrect ? 1 : 0, lineCorrect, guessCorrect: null, fast };
+    }
+    case 'ledige-pladser': {
+      const lineCorrect = !!task.ledige.options[answer.choice ?? -1]?.correct;
       return { score: lineCorrect ? 1 : 0, lineCorrect, guessCorrect: null, fast };
     }
   }

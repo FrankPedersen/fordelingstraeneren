@@ -13,6 +13,7 @@ import { Resultatkort } from './Resultatkort';
 import { Rumkort } from './Rumkort';
 import { Sandsynlighedsbånd } from './Sandsynlighedsbånd';
 import { PlayResult, SpilSelv } from './SpilSelv';
+import { LedigeFacit } from './Ledige';
 import { SplitFacit } from './Splitprocenter';
 import { TEXT } from './texts';
 import { BoardColumn } from '../../ui/BoardColumn';
@@ -45,6 +46,7 @@ function facitLines(task: LineTask): LineView[] {
 export function Facit(props: FacitProps) {
   const { task } = props;
   if (task.type === 'splitprocenter') return <SplitFacit {...props} task={task} />;
+  if (task.type === 'ledige-pladser') return <LedigeFacit {...props} task={task} />;
   return <LineFacit {...props} task={task} />;
 }
 

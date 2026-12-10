@@ -171,7 +171,8 @@
  "da · farvebehandling (Selvvalgt)": [
   "Filtrene afgrænser opgaverne; tallet i parentes er antallet af kombinationer, og valg med 0 er grået ud. Start giver opgaver af blandede typer. Svarene logges til statistikken, men ændrer ikke dagsplanen.",
   "Spørgsmål om sidningerne med 2–8 kort ude på fire niveauer: chancen for én sidning, den hyppigste sidning, to sidninger lagt sammen og en bestemt honnør alene. Filtrene gælder ikke her, og svarene logges til statistikken, men ændrer ikke dagsplanen.",
-  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne."
+  "Træning: din daglige session på ca. 5 minutter med nye kombinationer og repetition. Selvvalgt: du vælger selv, hvad du vil øve, uden at dagsplanen ændres. Analyse: enhver kombination kan slås op med linjerne, chancerne og sidningerne.",
+  "Fire niveauer: antal ledige pladser, hvem der oftest har kortet, chancen for ét kort og chancen for to kort. Svarene logges til statistikken, men ændrer ikke dagsplanen, og en session består af fire opgaver af det niveau, du vælger."
  ],
  "da · Fordeling: Højere/lavere med facit": [
   "Det rigtige svar er det mønster, der forekommer oftest. Er forskellen under 2 %, er \"≈ Lige hyppige\" rigtigt, fx 5-4-2-2 mod 4-3-3-3. Søjlerne er farvernes længder, længste først."
@@ -1078,7 +1079,8 @@
  "en · farvebehandling (Selvvalgt)": [
   "Questions on the splits with 2–8 cards out at four levels: the chance of one split, the most frequent split, two splits added together and a particular honour alone. The filters do not apply here, and answers are logged for the statistics but do not change the daily plan.",
   "The filters narrow down the tasks; the number in brackets is the number of combinations, and choices with 0 are greyed out. Start gives tasks of mixed types. Answers are logged for the statistics but do not change the daily plan.",
-  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts."
+  "Training: your daily session of about 5 minutes with new combinations and review. Free practice: you choose for yourself what to practise without changing the daily plan. Analysis: any combination can be looked up with the lines, the chances and the layouts.",
+  "Four levels: count the vacant places, find who most often holds the card, work out the chance for one card and for two cards. Answers are logged for the statistics but do not change the daily plan, and a session is four tasks at the level you choose."
  ],
  "en · Fordeling: Højere/lavere med facit": [
   "The right answer is the pattern that occurs more often. If the difference is under 2 %, \"≈ Equally frequent\" is right, e.g. 5-4-2-2 against 4-3-3-3. The bars are the suit lengths, longest first."
@@ -1812,5 +1814,13 @@
  "en · Spilplan: opgave 2, 4M 1": [],
  "en · Spilplan: opgave 2, 4M 1 med facit": [],
  "en · Spilplan: opgave 3, 3NT 10": [],
- "en · Spilplan: opgave 3, 3NT 10 med facit": []
+ "en · Spilplan: opgave 3, 3NT 10 med facit": [],
+ "da · Farvebehandling: ledige-pladser": [
+  "Vest og Øst har vist, hvor mange kort de har i de tre andre farver. Det, de ikke har vist, er ledige pladser, og et bestemt kort sidder oftest hos den, der har flest."
+ ],
+ "da · Farvebehandling: ledige-pladser med facit": [],
+ "en · Farvebehandling: ledige-pladser": [
+  "West and East have shown how many cards they hold in the other three suits. What they have not shown are vacant places, and a given card is most often with the one who has the most."
+ ],
+ "en · Farvebehandling: ledige-pladser med facit": []
 }

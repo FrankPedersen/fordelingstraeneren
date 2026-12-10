@@ -71,7 +71,7 @@ describe('Placeringerne fra session 4a', () => {
     'farvebehandling (Selvvalgt)': {
       'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse'],
       'Hjælp: Vælg selv': null,
-      'Hjælp: Opgavetyper': ['Splitprocenter'],
+      'Hjælp: Opgavetyper': ['Splitprocenter', 'Ledige pladser'],
     },
     'farvebehandling/palads': { 'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse'], 'Hjælp: Paladset': null },
     modspil: {

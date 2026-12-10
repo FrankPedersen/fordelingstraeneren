@@ -16,7 +16,7 @@ Farvebehandling bruger allerede de ledige pladser, når opgaven "Med optælling"
 | `src/farvebehandling/ui/`: `Ledige.tsx` (opgave og facit) og tekster i `texts.ts` på begge sprog | Fordelingssporets data og 13-sudokuens generator (bruges som bibliotek, som "Med optælling" gør) |
 | vejledningen: et nyt afsnit om Ledige pladser i Farvebehandlings guide, dansk og engelsk | de eksisterende afsnit |
 | forsidens og sporets statustests, hvis de tæller opgavetyper; `CLAUDE.md` og `docs/specs/README.md` | forsiden, sporenes antal og menuen (ingen nyt spor) |
-| `scripts/ordliste.txt` og undtagelseslisten i `src/sprog/bydeform.ts` for opgavenavnet, kun efter Franks ja | – |
+| `src/sprog/bydeform.ts` (undtagelseslisten: "Vælg niveau"), `scripts/ordliste.txt`, `src/app/screens/GuideScreen.tsx` (afsnittet i vejledningen), `src/app/info-og-knapper/hjaelpetekster.json` og `knapper.test.tsx` (det nye ⓘ-emne, kun rettet) | – |
 
 Vagttesten `src/spilplan/skaerme/intet-andet.test.ts` er allerede afgrænset til fletningen `f7b0df2` (sammenligningen er `v55-foer-spilplan-skaerme` mod `f7b0df2`, ikke arbejdsmappen; gjort i `0895d33` ved del 1 af navigation og layout). Jeg har kontrolleret filen på `main` (`fd04276`) og har ikke ændret den. Opgaven får sin egen vagttest, `src/farvebehandling/ledige/intet-andet.test.ts`, der sammenligner `v60-foer-ledige-pladser` med arbejdsmappen, og som afgrænses til fletningen, så snart grenen er flettet (rettelsen går med i den gren, der flettes).
 
@@ -98,4 +98,11 @@ Frank svarede "ja til alle" på de seks spørgsmål (med anbefalingerne) og tilf
 
 ## Afklaret
 
-(udfyldes af Claude Code under byggeriet. Tokenforbruget skrives i fire tal: nye input, skrevet til cachen, læst fra cachen og output.)
+**Session 2: byggeri (10. dec. 2026, Sonnet).** `npm test` er grøn bortset fra, hvad der står nedenfor.
+
+- **Kortet Vælg selv hedder "Vælg niveau"** ("Choose a level"), fordi Selvvalgts egen titel allerede er "Vælg selv". Det åbnes af knappen "Ledige pladser · fire niveauer" under Opgavetyper og har ingen egen ⓘ: hjælpen er emnet "Ledige pladser" i Opgavetypers ⓘ (ⓘ-reglen: ét emne, højst to sætninger).
+- **Sessionen:** typen får chancen 0,08 pr. plads i niveaufasen (ca. vægt 1 af 17) og kun, når der var introduceret mindst 4 kombinationer ved start (`FbSession.ledige`); aldrig i lynrunden, højst to i træk. Opgaven er knyttet til niveauets første emne (kombinationen vises ikke).
+- **Ændrede eksisterende tests** (kun tal): `training/stats.test.ts` og `ui/FarvebehandlingScreen.test.tsx` (11 opgavetyper i stedet for 10), `training/training.test.ts` (svar for den nye type) og `info-og-knapper/knapper.test.tsx` (emnet "Ledige pladser" under Opgavetyper).
+- **Farvebehandlings CSS:** den spurgte farve i tabellen er markeret med `surface-2` og fed; `accent-soft` og `fb-hit` kræver 2 px og kanter, som `components.test.ts` og `theme.test.ts` ikke tillader i den fil.
+- **Ikke gjort endnu:** browsertjek og skærmbilleder (session 3), `tjek-bred-layout.mjs` og tag-pushet af `v60-foer-ledige-pladser` (cloud-miljøet kan ikke pushe tags).
+- Tokenforbrug: ikke målt i denne session.
