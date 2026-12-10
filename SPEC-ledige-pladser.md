@@ -32,7 +32,7 @@ Hver opgave får sine tal fra en ny 13-sudoku fra generatoren (`makeSudoku(seed)
 | 4. To kort | "Hvor ofte sidder både ♣K og ♣D hos Øst?" = `v_Ø/n · (v_Ø − 1)/(n − 1)` | 4 knapper med hele procent: det rigtige, "uden optælling" (25 %), tallet for Vest og tallet for én hos hver |
 
 - Opgaverne spørger kun om damen på niveau 1–3 og om kongen og damen på niveau 4; honnøren og farven vælges af seedet, så ♥ og ♦ også kommer med (rød kun ved symbolet).
-- n ligger mellem 4 og 9 (som banken i "Med optælling"), og `|v_V − v_Ø| ≥ 1` på niveau 3–4, så svaret adskiller sig fra 50 %.
+- n ligger mellem 4 og 9 (grænsen er et forslag; den afhænger af, hvilke farver bankens kombinationer har), og `|v_V − v_Ø| ≥ 1` på niveau 3–4, så svaret adskiller sig fra 50 %.
 - Opgaven siger altid "uden anden viden": princippet bruger kun længderne, ikke meldinger eller udspil. ⓘ forklarer det.
 - **Facit:** svaret med én decimal, tabellen "Ledige pladser" (viste, ledige og chance pr. hånd), et søjlebånd med de to andele, huskereglen ("ledige pladser delt med alle ledige pladser") og hvad det betyder ved bordet ("Du kipper mod Øst"). Er `v_V = v_Ø`, siger facit, at ingen side er bedre, og at andre ting må afgøre (fx melding og udspil).
 
@@ -78,7 +78,7 @@ Stop før fletning. Kun Frank godkender. Frank gennemgår det bridgefaglige (tal
 
 1. **Placering:** ny opgavetype i Farvebehandling (anbefalet; ingen nyt spor, små ændringer) eller et eget kort under Optælling?
 2. **Niveauer:** er de fire niveauer rigtige (tæl, hvem, hvor ofte, to kort)? Skal "Hvem kipper du mod?" hedde noget andet, eller skal opgaven på niveau 2 have flere spørgsmål (fx kongen)?
-3. **Leitner:** ingen bunke i v1 (anbefalet, opgaverne er nye hver gang) eller en bunke med de 28 par af ledige pladser (v_V, v_Ø)?
+3. **Leitner:** ingen bunke i v1 (anbefalet, opgaverne er nye hver gang) eller en bunke med par af ledige pladser (v_V, v_Ø)?
 4. **Kortlæsning fra melding og udspil:** v1 bruger kun de viste længder. Skal en senere version (Q) lade kortene komme fra meldingerne ("Vest åbnede 1♠, så han har mindst fem") eller fra spillet (en modspiller viser renonce)? Det bliver en egen spec.
 5. **Begrænset valg:** princippet, når et kort er faldet ("damen er faldet, hvor ligger knægten?"), er nært beslægtet. Skal det med som niveau 5 senere, eller helt udenfor?
 6. **Opgavenavnet:** "Ledige pladser" (dansk) og "Vacant places" (engelsk); det skal på bydeformens undtagelsesliste. Er det i orden?
