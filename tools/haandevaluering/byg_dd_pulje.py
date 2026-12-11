@@ -140,19 +140,22 @@ def main() -> None:
         for g, indeks in kandidater.items():
             rng = random.Random(f"udvalg:{g}")
             rng.shuffle(indeks)
-            valgt = indeks[: a.traek]
-            opgaver = []
-            for i in valgt:
-                r = raekker[i]
-                opgaver.append((f"fit:{i}", fra_pbn(r["nord"]), fra_pbn(r["syd"]), r["trumffarve"]))
-            antal = pool.map(stik_for, opgaver, chunksize=4)
             enige, uenige = [], []
-            for (id_, nord, syd, t), ant in zip(opgaver, antal):
-                modell = modellens_kontrakt(normale_point(nord, syd, TRUMF[t]), noeglekort_mangler(nord, syd, TRUMF[t]))
-                post = {"id": id_, "gruppe": g, "trumf": t, "nord": pbn_haand(nord), "syd": pbn_haand(syd), "fordeling": ant}
-                (enige if modell == kontrakt_af_fordeling(ant) else uenige).append(post)
+            pos, bid = 0, a.traek
+            while pos < len(indeks) and (len(enige) < a.antal - fejl_antal or len(uenige) < fejl_antal):
+                opgaver = []
+                for i in indeks[pos: pos + bid]:
+                    r = raekker[i]
+                    opgaver.append((f"fit:{i}", fra_pbn(r["nord"]), fra_pbn(r["syd"]), r["trumffarve"]))
+                antal = pool.map(stik_for, opgaver, chunksize=4)
+                for (id_, nord, syd, t), ant in zip(opgaver, antal):
+                    modell = modellens_kontrakt(normale_point(nord, syd, TRUMF[t]), noeglekort_mangler(nord, syd, TRUMF[t]))
+                    post = {"id": id_, "gruppe": g, "trumf": t, "nord": pbn_haand(nord), "syd": pbn_haand(syd), "fordeling": ant}
+                    (enige if modell == kontrakt_af_fordeling(ant) else uenige).append(post)
+                pos += bid
+                bid = 50  # derefter trækkes der 50 par ad gangen, til begge kvoter er fyldt
             tag_uenige = uenige[:fejl_antal]
-            tag_enige = enige[: a.antal - len(tag_uenige)]
+            tag_enige = enige[: a.antal - fejl_antal]
             rest = (uenige[len(tag_uenige):] + enige[len(tag_enige):])[: a.antal - len(tag_uenige) - len(tag_enige)]
             rapport.append((g, len(enige), len(uenige), len(tag_enige), len(tag_uenige), len(rest)))
             pulje.extend(tag_uenige + tag_enige + rest)

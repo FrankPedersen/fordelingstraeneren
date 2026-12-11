@@ -69,8 +69,7 @@ describe('G1 accepttest 4: udvalget og modellen', () => {
   it('en femtedel af hver gruppe er par, hvor modellens kontrakt ikke er facit-kontrakten (højeste kontrakt, der holder i halvdelen)', () => {
     for (const g of [25, 31]) {
       const wrong = rows.filter((r) => r.p.gruppe === g && r.model !== r.dd).length;
-      expect(wrong).toBeGreaterThanOrEqual(55);
-      expect(wrong).toBeLessThanOrEqual(75);
+      expect(wrong).toBe(60);
     }
   });
   it('opgave E: 25 som udgangsgrænse giver 83,0 % rigtige på alle 11.168 par (resultater-normal-model.md)', () => {
