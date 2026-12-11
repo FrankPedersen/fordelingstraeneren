@@ -8,6 +8,8 @@ import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
+import { VaelgNiveau } from '../../ui/VaelgNiveau';
+import type { Niveau } from '../model/generator';
 import { bedoemUdspil, hentDatasaet, lavFindUdspil, type Datasaet, type FindUdspilOpgave, type UdspilSvar } from '../model/findUdspil';
 import { profilNavn } from '../model/metoder';
 import { loadMsSaved, msExportDue, MS_STORAGE_KEY, saveMsSaved, type MsSaved } from '../storage';
@@ -41,9 +43,9 @@ type View = 'home' | 'session' | 'settings';
 const SPOR = 'modspil';
 
 /** En ny session med den første opgave; intet gemmes, før brugeren svarer. */
-function nySession(saved: MsSaved): MsSession {
+function nySession(saved: MsSaved, valgt?: Niveau): MsSession {
   const now = Date.now();
-  return nextMsStep(startMsSession(saved, now, randomSeed()), saved, now).session;
+  return nextMsStep(startMsSession(saved, now, randomSeed(), valgt), saved, now).session;
 }
 
 /**
@@ -125,6 +127,14 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
   };
   /** ✕ og "Tilbage til Modspil": sessionen ender på sporets forside, som med browserens Tilbage. */
   const hjem = () => forladSession(SPOR);
+  /** Vælg niveau: fire opgaver af det valgte niveau (SPEC-vaelg-niveau.md). */
+  const startValgt = (niveau: Niveau) => {
+    setSession(nySession(saved, niveau));
+    setResultat(null);
+    setUdspilResultat(null);
+    if (underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
+    window.scrollTo(0, 0);
+  };
   const startSession = () => {
     setSession(nySession(saved));
     setResultat(null);
@@ -181,14 +191,14 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
     );
   } else if (view === 'session' && session) {
     indhold = session.done ? (
-      <Status saved={saved} session={session} onExit={hjem} />
+      <Status saved={saved} session={session} onExit={hjem} onIgen={session.valgt ? () => startValgt(session.valgt!) : undefined} />
     ) : (
       <>
         <div className="session-bar">
           <span className="phase">
             {T.titel} · {T.faser[session.fase]}
           </span>
-          <span className="session-meta">{T.sessionMeta(session.xp)}</span>
+          <span className="session-meta">{session.valgt ? T.valgtMeta(session.valgt) : T.sessionMeta(session.xp)}</span>
           <button type="button" className="round" aria-label={T.afbryd} onClick={hjem}>
             ✕
           </button>
@@ -236,7 +246,7 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
       </>
     );
   } else {
-    indhold = <Forside saved={saved} update={update} onBack={onBack} onStart={startSession} onSettings={indstillinger} />;
+    indhold = <Forside saved={saved} update={update} onBack={onBack} onStart={startSession} onValg={startValgt} onSettings={indstillinger} />;
   }
 
   return (
@@ -260,11 +270,12 @@ interface ForsideProps {
   update(next: MsSaved): void;
   onBack(): void;
   onStart(): void;
+  onValg(niveau: Niveau): void;
   onSettings(): void;
 }
 
 /** Sporets forside: streak og XP, dagens plan, startknappen, profilen og Indstillinger. */
-function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
+function Forside({ saved, update, onBack, onStart, onValg, onSettings }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const repetition = Math.min(REPETITIONER, repetitionsKoe(saved, today).length);
@@ -306,6 +317,16 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
         </button>
         <p className="ms-note">{T.egetSpor}</p>
       </section>
+      <VaelgNiveau
+        className={SPALTE.venstre}
+        title={T.vaelgNiveau}
+        text={T.vaelgNiveauTekst}
+        levels={([1, 2, 3, 4, 5] as const).map((level) => ({ level, label: T.niveauKnap(level), name: T.niveauNavne[level] }))}
+        current={saved.level}
+        currentTag={T.ditNiveau}
+        help={T.hjaelp.vaelgNiveau}
+        onStart={(niveau) => onValg(niveau as Niveau)}
+      />
       {msExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={T.data}>
           <p className="ms-note">{T.eksportPaamindelse}</p>
@@ -336,8 +357,28 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
 }
 
 /** Status efter sessionens sidste opgave: resultatet, streak, XP og niveauet. Sessionen er registreret. */
-function Status({ saved, session, onExit }: { saved: MsSaved; session: MsSession; onExit(): void }) {
+function Status({ saved, session, onExit, onIgen }: { saved: MsSaved; session: MsSession; onExit(): void; onIgen?(): void }) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
+  if (session.valgt) {
+    return (
+      <section className="card" aria-labelledby="ms-status">
+        <div className="with-info">
+          <h1 id="ms-status">{T.valgtGennemfoert(session.valgt)}</h1>
+          <Info topic={T.valgtGennemfoert(session.valgt)}>{T.hjaelp.status}</Info>
+        </div>
+        <p>{T.sessionScore(session.correct, session.total)}</p>
+        <p className="ms-note">{T.valgtNote(saved.level)}</p>
+        {onIgen && (
+          <button type="button" className="btn primary wide" onClick={onIgen}>
+            {T.sammeNiveauIgen}
+          </button>
+        )}
+        <button type="button" className="btn wide" onClick={onExit}>
+          {T.tilbageTilSporet}
+        </button>
+      </section>
+    );
+  }
   return (
     <section className="card" aria-labelledby="ms-status">
       <div className="with-info">
