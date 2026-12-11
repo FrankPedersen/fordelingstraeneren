@@ -126,7 +126,17 @@ function normalSentences(task: HandTask, facit: NormalFacit): string[] {
       if (task.exercise !== 'decision') return [];
       const { points, controls, contract, chance } = facit;
       const out = [TEXT.normal.decisionFacit(normalCountText(task.hands, task.trump, facit.count), points, TEXT.decisions[contract].toLowerCase())];
-      if (chance) {
+      if (facit.dd) {
+        // G1: facit er fordelingens eget resultat (frekvens over 50 fordelinger af Øst og Vest), ikke tabellens gennemsnit.
+        const { dd } = facit;
+        const D = TEXT.normal.dd;
+        out.push(D.frequencies(dd.antal, dd.game, dd.slam, SUIT_SYMBOLS[task.trump]));
+        out.push(dd.kontrakt === contract ? D.agree(TEXT.decisions[contract]) : D.disagree(TEXT.decisions[dd.kontrakt], TEXT.decisions[contract]));
+        if (dd.right.length > 1) out.push(D.neighbour(TEXT.decisions[dd.right[1]]));
+        const trumps = suitLengths(task.hands.S)[task.trump] + suitLengths(task.hands.N)[task.trump];
+        if (dd.kontrakt !== contract && (trumps === 8 || trumps >= 10)) out.push(D.fit(trumps));
+        else if (dd.kontrakt !== contract && task.exercise === 'decision') out.push(D.nearLimit(points, task.limit));
+      } else if (chance) {
         const { k, n } = naturalFrequency(chance.percent);
         out.push(TEXT.chanceLine(`${contract === 'slam' ? 6 : 4}${SUIT_SYMBOLS[task.trump]}`, k, n));
       } else out.push(TEXT.normal.noGrandChance);

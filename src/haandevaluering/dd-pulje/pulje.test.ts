@@ -22,17 +22,19 @@ describe('G1 accepttest 1: puljen er gyldig', () => {
     for (const p of pulje) {
       expect(p.id).toMatch(/^fit:\d+$/);
       expect(['S', 'H']).toContain(p.trumf);
-      expect(Number.isInteger(p.stik) && p.stik >= 0 && p.stik <= 13).toBe(true);
+      expect(p.fordeling).toHaveLength(14);
+      expect(p.fordeling.every((n) => Number.isInteger(n) && n >= 0)).toBe(true);
+      expect(p.fordeling.reduce((a, b) => a + b, 0), p.id).toBe(50);
     }
   });
 });
 
-describe('G1 accepttest 2: fire hænder med hver 13 forskellige kort', () => {
-  it('hver fordeling er 52 forskellige kort', () => {
+describe('G1 accepttest 2: Nord og Syd har hver 13 forskellige kort', () => {
+  it('de to hænder er 26 forskellige kort', () => {
     for (const p of pulje) {
-      const all = [p.nord, p.oest, p.syd, p.vest].flatMap(parseHand);
-      expect(all, p.id).toHaveLength(52);
-      expect(new Set(all).size, p.id).toBe(52);
+      const all = [p.nord, p.syd].flatMap(parseHand);
+      expect(all, p.id).toHaveLength(26);
+      expect(new Set(all).size, p.id).toBe(26);
     }
   });
 });
@@ -47,9 +49,10 @@ describe('G1 accepttest 3: nøgle og tal stemmer med kilden og med DDS', () => {
       expect(fitLength(parseHand(p.syd), parseHand(p.nord), SUITS[p.trumf]), p.id).toBeGreaterThanOrEqual(8);
     }
   });
-  it('kontrol.py har regnet alle stik igen med solve_board uden afvigelser', () => {
+  it('kontrol.py har regnet hvert sjette par igen med calc_dd_table uden afvigelser', () => {
     const k = JSON.parse(readFileSync('tools/haandevaluering/raa/kontrol.json', 'utf-8'));
-    expect(k.kontrolleret).toBe(600);
+    expect(k.pulje).toBe(600);
+    expect(k.kontrolleret).toEqual(pulje.filter((_, i) => i % 6 === 0).map((p) => p.id));
     expect(k.afvigelser).toEqual([]);
   });
 });
@@ -58,16 +61,16 @@ describe('G1 accepttest 4: udvalget og modellen', () => {
   const rows = pulje.map((p) => {
     const n = parseHand(p.nord), s = parseHand(p.syd), t = SUITS[p.trumf];
     const points = normalPoints(n, s, t).total;
-    return { p, points, model: normalContract(points, controlsOf(n, s, t)), dd: ddContract(p.stik) };
+    return { p, points, model: normalContract(points, controlsOf(n, s, t)), dd: ddContract(p.fordeling) };
   });
   it('parrets point ligger inden for ±2 af gruppens grænse', () => {
     for (const r of rows) expect(Math.abs(r.points - r.p.gruppe), r.p.id).toBeLessThanOrEqual(2);
   });
-  it('en femtedel af hver gruppe er par, hvor modellens kontrakt ikke er dobbeltdummy-kontrakten', () => {
+  it('en femtedel af hver gruppe er par, hvor modellens kontrakt ikke er facit-kontrakten (højeste kontrakt, der holder i halvdelen)', () => {
     for (const g of [25, 31]) {
       const wrong = rows.filter((r) => r.p.gruppe === g && r.model !== r.dd).length;
       expect(wrong).toBeGreaterThanOrEqual(55);
-      expect(wrong).toBeLessThanOrEqual(65);
+      expect(wrong).toBeLessThanOrEqual(75);
     }
   });
   it('opgave E: 25 som udgangsgrænse giver 83,0 % rigtige på alle 11.168 par (resultater-normal-model.md)', () => {

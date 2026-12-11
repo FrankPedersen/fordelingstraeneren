@@ -3,6 +3,7 @@ import { dealWith, type Hands } from '../../domain/dealer';
 import { patternOf } from '../../domain/patterns';
 import { mulberry32, type Rng } from '../../engine/rng';
 import { chooseCall, hcpOf } from '../../system/interpreter';
+import { makeDdTask } from './ddfacit';
 import { NORMAL_LIMITS, normalPoints, type Model } from './normalmodel';
 import {
   contractFor,
@@ -88,6 +89,8 @@ interface Base {
    * og gemte seeds er de samme som før modelvalget.
    */
   model?: 'normal';
+  /** Nøglen i `content/dd-pulje.json`, når opgaven er en fordeling fra puljen (G1); uden feltet kommer den fra kortgiveren. */
+  pool?: string;
 }
 
 /** Opgave 1: hvor mange honnørpoint har du? */
@@ -363,6 +366,8 @@ export function makeTask(exercise: Exercise, seed: number, limits: Limits = LIMI
 
 /** Opgaven med modellen: P-modellens opgaver er præcis `makeTask`'s, den normale models er `makeNormalTask`'s. */
 export function makeTaskFor(model: Model, exercise: Exercise, seed: number): HandTask {
+  // Opgave 4 med den normale model er en fordeling fra puljen med dobbeltdummy-facit (SPEC-haandevaluering-v2.md, G1).
+  if (model === 'normal' && exercise === 'decision') return makeDdTask('decision', seed);
   return model === 'p' ? makeTask(exercise, seed) : makeNormalTask(exercise, seed);
 }
 

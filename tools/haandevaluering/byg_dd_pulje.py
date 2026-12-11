@@ -86,19 +86,41 @@ def oest_vest(id_: str, nord: list, syd: list) -> tuple:
     return sorted(rest[:13]), sorted(rest[13:])
 
 
-def dobbeltdummy(nord: list, oest: list, syd: list, vest: list, trumf: str) -> int:
-    from endplay.dds import calc_dd_table
+FORDELINGER = 50
+
+
+def stik_for(args: tuple) -> list:
+    """Nord-Syds stik i trumffarven i hver af de 50 Øst-Vest-fordelinger; fordelingen af tallene (14 felter)."""
+    from endplay.dds import solve_board
     from endplay.types import Deal, Denom, Player
 
-    d = Deal.from_pbn("N:" + " ".join(pbn_haand(h) for h in (nord, oest, syd, vest)))
-    tabel = calc_dd_table(d)
-    denom = Denom.spades if trumf == "S" else Denom.hearts
-    return max(tabel.to_list()[int(denom)][int(Player.north)], tabel.to_list()[int(denom)][int(Player.south)])
+    id_, nord, syd, trumf = args
+    antal = [0] * 14
+    for k in range(FORDELINGER):
+        oest, vest = oest_vest(f"{id_}:{k}", nord, syd)
+        best = 0
+        # Nord som spilfører med Øst i udspil, Syd som spilfører med Vest i udspil: 13 minus modspillets bedste.
+        for udspil in (Player.east, Player.west):
+            d = Deal.from_pbn("N:" + " ".join(pbn_haand(h) for h in (nord, oest, syd, vest)))
+            d.trump = Denom.spades if trumf == "S" else Denom.hearts
+            d.first = udspil
+            best = max(best, 13 - max(score for _, score in solve_board(d)))
+        antal[best] += 1
+    return antal
+
+
+def kontrakt_af_fordeling(antal: list) -> str:
+    """Den højeste kontrakt, der holder i mindst halvdelen af fordelingerne."""
+    holder = lambda fra: 2 * sum(antal[fra:]) >= sum(antal)  # noqa: E731
+    return "grand" if holder(13) else "slam" if holder(12) else "game" if holder(10) else "partscore"
 
 
 def main() -> None:
+    from multiprocessing import Pool
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--antal", type=int, default=PR_GRAENSE, help="par pr. grænse (standard 300)")
+    ap.add_argument("--traek", type=int, default=400, help="par pr. grænse, der regnes igennem (standard 400)")
     ap.add_argument("--ud", type=Path, default=UD)
     a = ap.parse_args()
     fejl_antal = round(a.antal * FEJL_ANDEL / PR_GRAENSE)
@@ -107,72 +129,49 @@ def main() -> None:
     kandidater = {25: [], 31: []}
     for i, r in enumerate(raekker):
         nord, syd = fra_pbn(r["nord"]), fra_pbn(r["syd"])
-        t = TRUMF[r["trumffarve"]]
-        p = normale_point(nord, syd, t)
+        p = normale_point(nord, syd, TRUMF[r["trumffarve"]])
         for g in kandidater:
             if abs(p - g) <= VINDUE:
                 kandidater[g].append(i)
     print("kandidater:", {g: len(v) for g, v in kandidater.items()})
 
-    pulje = []
-    rapport = []
-    for g, indeks in kandidater.items():
-        rng = random.Random(f"udvalg:{g}")
-        rng.shuffle(indeks)
-        loest = []  # (i, post, enig)
-        faerdig_enig = faerdig_fejl = 0
-        for i in indeks:
-            if faerdig_enig >= a.antal - fejl_antal and faerdig_fejl >= fejl_antal:
-                break
-            r = raekker[i]
-            nord, syd = fra_pbn(r["nord"]), fra_pbn(r["syd"])
-            t = TRUMF[r["trumffarve"]]
-            id_ = f"fit:{i}"
-            oest, vest = oest_vest(id_, nord, syd)
-            stik = dobbeltdummy(nord, oest, syd, vest, r["trumffarve"])
-            modell = modellens_kontrakt(normale_point(nord, syd, t), noeglekort_mangler(nord, syd, t))
-            enig = modell == kontrakt_af_stik(stik)
-            if enig and faerdig_enig >= a.antal - fejl_antal:
-                continue
-            if not enig and faerdig_fejl >= fejl_antal:
-                continue
-            faerdig_enig += enig
-            faerdig_fejl += not enig
-            loest.append({"id": id_, "gruppe": g, "trumf": r["trumffarve"], "nord": pbn_haand(nord), "syd": pbn_haand(syd),
-                          "oest": pbn_haand(oest), "vest": pbn_haand(vest), "stik": stik})
-        # for få af det ene slags: fyld op med det andet
-        mangler = a.antal - len(loest)
-        if mangler > 0:
-            brugt = {p["id"] for p in loest}
-            for i in indeks:
-                if mangler == 0:
-                    break
-                if f"fit:{i}" in brugt:
-                    continue
+    pulje, rapport = [], []
+    with Pool() as pool:
+        for g, indeks in kandidater.items():
+            rng = random.Random(f"udvalg:{g}")
+            rng.shuffle(indeks)
+            valgt = indeks[: a.traek]
+            opgaver = []
+            for i in valgt:
                 r = raekker[i]
-                nord, syd = fra_pbn(r["nord"]), fra_pbn(r["syd"])
-                oest, vest = oest_vest(f"fit:{i}", nord, syd)
-                loest.append({"id": f"fit:{i}", "gruppe": g, "trumf": r["trumffarve"], "nord": pbn_haand(nord),
-                              "syd": pbn_haand(syd), "oest": pbn_haand(oest), "vest": pbn_haand(vest),
-                              "stik": dobbeltdummy(nord, oest, syd, vest, r["trumffarve"])})
-                mangler -= 1
-        rapport.append((g, len(loest), faerdig_enig, faerdig_fejl))
-        pulje.extend(loest)
+                opgaver.append((f"fit:{i}", fra_pbn(r["nord"]), fra_pbn(r["syd"]), r["trumffarve"]))
+            antal = pool.map(stik_for, opgaver, chunksize=4)
+            enige, uenige = [], []
+            for (id_, nord, syd, t), ant in zip(opgaver, antal):
+                modell = modellens_kontrakt(normale_point(nord, syd, TRUMF[t]), noeglekort_mangler(nord, syd, TRUMF[t]))
+                post = {"id": id_, "gruppe": g, "trumf": t, "nord": pbn_haand(nord), "syd": pbn_haand(syd), "fordeling": ant}
+                (enige if modell == kontrakt_af_fordeling(ant) else uenige).append(post)
+            tag_uenige = uenige[:fejl_antal]
+            tag_enige = enige[: a.antal - len(tag_uenige)]
+            rest = (uenige[len(tag_uenige):] + enige[len(tag_enige):])[: a.antal - len(tag_uenige) - len(tag_enige)]
+            rapport.append((g, len(enige), len(uenige), len(tag_enige), len(tag_uenige), len(rest)))
+            pulje.extend(tag_uenige + tag_enige + rest)
 
     pulje.sort(key=lambda p: (p["gruppe"], int(p["id"].split(":")[1])))
     from importlib.metadata import version
 
     ud = {
-        "kilde": "tools/haandevaluering/byg_dd_pulje.py på bridge-model/data/fit_deals.csv (Nord og Syd); Øst og Vest fra seed; stik med DDS",
+        "kilde": "tools/haandevaluering/byg_dd_pulje.py på bridge-model/data/fit_deals.csv (Nord og Syd); Øst og Vest 50 gange fra seed; stik med DDS",
         "dds": f"endplay {version('endplay')}",
         "graenser": [25, 31],
         "vindue": VINDUE,
+        "oestVestFordelinger": FORDELINGER,
         "fordelinger": pulje,
     }
     a.ud.parent.mkdir(parents=True, exist_ok=True)
-    a.ud.write_text(json.dumps(ud, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for g, n, enige, fejl in rapport:
-        print(f"grænse {g}: {n} par, heraf enige {enige} og uenige {fejl} (før opfyldning)")
+    a.ud.write_text(json.dumps(ud, ensure_ascii=False, separators=(",", ":")).replace('},{"id"', '},\n{"id"') + "\n", encoding="utf-8")
+    for g, e, u, te, tu, r in rapport:
+        print(f"grænse {g}: regnet {e + u} par (enige {e}, uenige {u}); valgt enige {te}, uenige {tu}, opfyldt med {r}")
     print("skrevet:", a.ud, len(pulje), "par")
 
 
