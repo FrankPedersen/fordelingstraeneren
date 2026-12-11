@@ -14,7 +14,15 @@ Kun naturlige standardrækker, ingen konventioner og ikke Mine konventioner:
 2. 1♥/1♠ – 3♥/3♠ (limit-hævning, 10–12 hp, 4+ trumf)
 3. 1NT – 2NT (invit, 8–9 hp, jævn)
 
-Grænserne skal tjekkes mod eksterne kilder, før der bygges (Franks regel). Søgningen 11. dec. pegede på bl.a. SAYC-oversigten (asivura.github.io/bridge-docs/sayc), Marstons 2/1-noter (danluu.com/bridge/marston-2-over-1/) og Bridge Club Bidding (olli.gmu.edu). Jeg har endnu ikke læst dem igennem, så ovenstående tal er mit udgangspunkt og ikke verificeret. Systemfilen `src/system/dk-2over1.json` har kun åbninger, indmeldinger og DONT, ikke svar, så svarintervallerne er nye data.
+Grænserne er tjekket mod to kilder (11. dec. 2026):
+
+| Række | SAYC-oversigt (asivura.github.io/bridge-docs/sayc) | Marstons 2/1-noter (danluu.com/bridge/marston-2-over-1/) | Forslag |
+|---|---|---|---|
+| 1M – 2M | 6–10 hp, 3+ trumf | 6–9 point, trumflængde ikke angivet | 6–9 hp, 3+ trumf |
+| 1M – 3M | 10–12 hp, 3–4 trumf | 10–12 point, "oftest 4 trumf, ingen singleton" | 10–12 hp, 4+ trumf |
+| 1NT – 2NT | 8–9 hp, jævn | ikke omtalt som række | 8–9 hp, jævn (åbning 15–17 efter systemfilen) |
+
+Kilderne er uenige om toppen af den enkelte hævning (9 eller 10) og om trumflængden i limit-hævningen (3–4 eller 4). Forslaget følger den strengere læsning (9, og 4+ trumf), så rækkerne ikke overlapper: 10 hp med 3 trumf er 2M-hævning med god hånd, ikke limit. Det er den samme afgrænsning, som Konventionstræneren brugte for Exclusion Blackwood. Systemfilen `src/system/dk-2over1.json` har kun åbninger, indmeldinger og DONT, ikke svar, så svarintervallerne er nye data. Dansk 2/1-kilde (Dansk Bridgeforbund) er ikke tjekket endnu og er det næste skridt, hvis Frank vil have den med.
 
 ## Fremgangsmåde
 
@@ -26,7 +34,7 @@ Grænserne skal tjekkes mod eksterne kilder, før der bygges (Franks regel). Sø
 ## Valg, der er Franks
 
 - Rækkerne: de tre ovenfor, eller flere (fx 1M – 2NT, 1M – 2♥ efter 2-over-1)?
-- Grænserne for rækkerne efter kildetjekket (jeg lægger tabellen frem, før noget bygges).
+- Grænserne i tabellen: forslaget (6–9, 10–12 med 4+ trumf, 8–9) eller en anden af kildernes læsninger.
 - Antal makkerhænder pr. opgave (40 giver en frekvens med ca. ±7 procentpoint usikkerhed; flere er dyrere).
 - Om opgaven kun gælder normal model (som opgave 4 og 8 i G1) og P-modellen forbliver uændret.
 
