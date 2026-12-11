@@ -1,5 +1,6 @@
 import { hcpOf } from '../../system/interpreter';
 import type { Exercise, HandTask, Method, MethodCount } from '../model/generator';
+import { ddFacit, type DdFacit } from '../model/ddfacit';
 import { compareMethods, pairP } from '../model/generator';
 import {
   NORMAL_LIMITS,
@@ -94,6 +95,8 @@ export type PFacit =
       tricks: number;
       decision: Decision;
       right: Method;
+      /** Facit fra dobbeltdummy, når opgaven er en fordeling fra puljen (G1); ellers udeladt. */
+      dd?: DdFacit;
     }
   | {
       exercise: 'strain';
@@ -128,6 +131,8 @@ export type NormalFacit =
       right: Decision[];
       /** Chancen for kontrakten fra tabellerne pr. værdi; ingen ved storeslem. */
       chance: NormalChance | null;
+      /** Facit fra dobbeltdummy, når opgaven er en fordeling fra puljen (G1); ellers null. */
+      dd: DdFacit | null;
     };
 
 export type Facit = PFacit | NormalFacit;
@@ -154,7 +159,8 @@ function normalFacitOf(task: HandTask): Facit {
       const controls = controlsOf(S, N, task.trump);
       const contract = normalContract(count.total, controls);
       const chance = contract === 'grand' ? null : normalChance(count.total, contract === 'partscore' ? 'game' : contract);
-      return { exercise: 'decision', model: 'normal', points: count.total, count, controls, contract, right: normalRightDecisions(count.total, controls), chance };
+      const dd = ddFacit(task);
+      return { exercise: 'decision', model: 'normal', points: count.total, count, controls, contract, right: dd ? dd.right : normalRightDecisions(count.total, controls), chance, dd };
     }
     case 'wasted':
     case 'form':
@@ -199,7 +205,10 @@ function pFacitOf(task: HandTask): PFacit {
     }
     case 'compare': {
       const m = compareMethods(task.hands, task.trump);
-      if (m.right === null) throw new Error(`Opgave 8 uden facit (seed ${task.seed})`);
+      const dd = ddFacit(task);
+      // Fra puljen er den rigtige metode den, der rammer dobbeltdummy-kontrakten; ellers P-modellens beslutning.
+      const right: Method | null = dd ? (m.hcp.decision === dd.kontrakt ? 'hcp' : 'zar') : m.right;
+      if (right === null) throw new Error(`Opgave 8 uden facit (seed ${task.seed})`);
       const zar = [zarPoints(S), zarPoints(N)];
       return {
         exercise: 'compare',
@@ -211,8 +220,9 @@ function pFacitOf(task: HandTask): PFacit {
         you: pOf(S, { trump: task.trump }),
         partner: pOf(N, { trump: task.trump }),
         tricks: expectedTricks(m.P),
-        decision: m.decision,
-        right: m.right,
+        decision: dd ? dd.kontrakt : m.decision,
+        right,
+        ...(dd ? { dd } : {}),
       };
     }
     case 'strain': {

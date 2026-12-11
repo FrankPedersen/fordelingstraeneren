@@ -336,6 +336,23 @@ const DA = {
     neighbours: (points: number, limit: number, below: string, at: string) =>
       `${points} point ligger lige under grænsen ${limit}, så både ${below.toLowerCase()} og ${at.toLowerCase()} er rigtige.`,
     noGrandChance: 'Storeslem: for få fordelinger til en chance. Storeslem kræver alle fem nøglekort.',
+    dd: {
+      frequencies: (n: number, game: number, slam: number, trump: string, lo: string, hi: string) =>
+        `Dobbeltdummy (perfekt spil med alle kort synlige, typisk ${lo}–${hi} stik for optimistisk): Nord–Syd fik mindst 10 stik i ${game} af ${n} fordelinger af Øst og Vest (4${trump}) og mindst 12 stik i ${slam} (6${trump}).`,
+      gameFrequency: (n: number, game: number, trump: string, lo: string, hi: string) =>
+        `Dobbeltdummy (perfekt spil med alle kort synlige, typisk ${lo}–${hi} stik for optimistisk): Nord–Syd fik mindst 10 stik i ${game} af ${n} fordelinger af Øst og Vest (4${trump}).`,
+      wasted: (parts: string[]) => `Honnører over makkers korthed er ofte spildte: ${parts.join('; ')}.`,
+      wastedPart: (cards: string, opposite: number) => `${cards} over makkers ${opposite} kort`,
+      weakTrumps: (top: number) => `Parret har kun ${top} af de fem øverste trumfkort (E, K, D, B, 10).`,
+      strongTrumps: (top: number) => `Parret har ${top} af de fem øverste trumfkort (E, K, D, B, 10).`,
+      eightTrumps: 'Parret har kun 8 trumf.',
+      extraTrumps: (trumps: number) => `Parret har ${trumps} trumf, mindst én ud over fittet på 8.`,
+      agree: (contract: string) => `Dobbeltdummy og modellen er enige: ${contract.toLowerCase()}.`,
+      disagree: (dd: string, model: string) => `Dobbeltdummy giver ${dd.toLowerCase()}, hvor modellen giver ${model.toLowerCase()}.`,
+      neighbour: (next: string) => `${upperFirst(next)} holder i mindst 40 % af fordelingerne, så den er også rigtig.`,
+      fit: (trumps: number) => `Parret har ${trumps} trumf.`,
+      nearLimit: (points: number, limit: number) => `Parrets point (${points}) ligger tæt på grænsen ${limit}.`,
+    },
 
     // Regnskabet
     rows: { hp: 'Hp', trumps: 'Trumf', support: 'Støttepoint', points: 'Point' },
@@ -721,6 +738,23 @@ const EN: Texts = {
     neighbours: (points: number, limit: number, below: string, at: string) =>
       `${points} points is just below the limit ${limit}, so both ${below.toLowerCase()} and ${at.toLowerCase()} are right.`,
     noGrandChance: 'Grand slam: too few deals for a chance. Grand slam needs all five key cards.',
+    dd: {
+      frequencies: (n: number, game: number, slam: number, trump: string, lo: string, hi: string) =>
+        `Double dummy (perfect play with all cards visible, typically ${lo}–${hi} tricks too optimistic): North–South took at least 10 tricks in ${game} of ${n} East–West layouts (4${trump}) and at least 12 tricks in ${slam} (6${trump}).`,
+      gameFrequency: (n: number, game: number, trump: string, lo: string, hi: string) =>
+        `Double dummy (perfect play with all cards visible, typically ${lo}–${hi} tricks too optimistic): North–South took at least 10 tricks in ${game} of ${n} East–West layouts (4${trump}).`,
+      wasted: (parts: string[]) => `Honors opposite partner's shortage are often wasted: ${parts.join('; ')}.`,
+      wastedPart: (cards: string, opposite: number) => `${cards} opposite partner's ${opposite} cards`,
+      weakTrumps: (top: number) => `The pair has only ${top} of the five top trump cards (A, K, Q, J, 10).`,
+      strongTrumps: (top: number) => `The pair has ${top} of the five top trump cards (A, K, Q, J, 10).`,
+      eightTrumps: 'The pair has only 8 trumps.',
+      extraTrumps: (trumps: number) => `The pair has ${trumps} trumps, at least one more than the 8-card fit.`,
+      agree: (contract: string) => `Double dummy and the model agree: ${contract.toLowerCase()}.`,
+      disagree: (dd: string, model: string) => `Double dummy gives ${dd.toLowerCase()}, where the model gives ${model.toLowerCase()}.`,
+      neighbour: (next: string) => `${upperFirst(next)} makes in at least 40 % of the layouts, so it is also right.`,
+      fit: (trumps: number) => `The pair has ${trumps} trumps.`,
+      nearLimit: (points: number, limit: number) => `The pair's points (${points}) are close to the limit ${limit}.`,
+    },
 
     rows: { hp: 'HCP', trumps: 'Trumps', support: 'Support points', points: 'Points' },
     total: (points: number, who: string) => `The pair's points = ${points} · dummy: ${who}`,
