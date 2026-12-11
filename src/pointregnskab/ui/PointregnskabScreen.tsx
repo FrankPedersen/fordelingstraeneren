@@ -3,6 +3,8 @@ import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
 import { Info, InfoList } from '../../ui/Info';
+import { VaelgNiveau } from '../../ui/VaelgNiveau';
+import type { Level } from '../model/generator';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
 import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
@@ -50,6 +52,8 @@ export default function PointregnskabScreen({ onBack, start = false }: { onBack(
   const under = underAf(useAdresse(), SPOR);
   // Sessionen er i gang (dens tilstand ligger i Session, der står, så længe adressen er sessionens).
   const [iSession, setISession] = useState(start);
+  // Vælg niveau: det valgte niveau, når sessionen er en valgt-session; nøglen giver en ny session ved "Samme niveau igen".
+  const [chosen, setChosen] = useState<{ level: Level; key: number } | null>(null);
   const view = under === 'indstillinger' ? 'settings' : under === 'session' && iSession ? 'session' : 'home';
   // Sporets forside afslutter sessionen, mens skærmen tegnes (så et nyt tryk på Start ikke kan nå at blive nulstillet
   // bagefter), og en sessionsadresse uden en session viser forsiden.
@@ -74,14 +78,30 @@ export default function PointregnskabScreen({ onBack, start = false }: { onBack(
     window.scrollTo(0, 0);
   };
   const startSession = () => {
+    setChosen(null);
     setISession(true);
     aabn(`${SPOR}/session`);
   };
 
+  const startChosen = (level: Level) => {
+    setChosen((c) => ({ level, key: (c?.key ?? 0) + 1 }));
+    setISession(true);
+    if (underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
+  };
   let content;
-  if (view === 'session') content = <Session saved={saved} update={update} onExit={home} />;
+  if (view === 'session')
+    content = (
+      <Session
+        key={chosen?.key ?? 0}
+        saved={saved}
+        update={update}
+        onExit={home}
+        chosen={chosen?.level}
+        onAgain={chosen ? () => startChosen(chosen.level) : undefined}
+      />
+    );
   else if (view === 'settings') content = <Indstillinger saved={saved} update={update} />;
-  else content = <Forside saved={saved} update={update} onStart={startSession} onSettings={() => aabn(`${SPOR}/indstillinger`)} />;
+  else content = <Forside saved={saved} update={update} onStart={startSession} onChoose={startChosen} onSettings={() => aabn(`${SPOR}/indstillinger`)} />;
 
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
@@ -115,11 +135,12 @@ interface ForsideProps {
   saved: PrSaved;
   update(next: PrSaved): void;
   onStart(): void;
+  onChoose(level: Level): void;
   onSettings(): void;
 }
 
 /** Pointregnskabets forside: streak og XP, dagens plan, startknappen, husketeknikkerne og indstillinger. */
-function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const cards = warmupQueue(saved.items, today).length;
@@ -154,6 +175,16 @@ function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
         </button>
         <p className="pr-note">{TEXT.ownTrack}</p>
       </section>
+      <VaelgNiveau
+        className={SPALTE.venstre}
+        title={TEXT.chooseLevel}
+        text={TEXT.chooseLevelText}
+        levels={([1, 2, 3, 4, 5] as const).map((level) => ({ level, label: TEXT.levelButton(level), name: TEXT.levelNames[level] }))}
+        current={saved.level}
+        currentTag={TEXT.yourLevel}
+        help={TEXT.help.chooseLevel}
+        onStart={(level) => onChoose(level as Level)}
+      />
       {prExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={TEXT.data}>
           <p className="pr-note">{TEXT.exportReminder}</p>

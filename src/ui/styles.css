@@ -2944,3 +2944,9 @@ button.cell {
     padding-right: 32px;
   }
 }
+
+/* Kortet "Vælg niveau" (src/ui/VaelgNiveau.tsx): knapper på fuld bredde med niveauets navn under. */
+.vaelg-niveau-note { margin: 0 0 8px; opacity: 0.8; }
+.vaelg-niveau-liste { display: grid; gap: 8px; }
+.vaelg-niveau-knap { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 48px; }
+.vaelg-niveau-knap small { opacity: 0.75; font-size: 0.85em; }

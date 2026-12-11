@@ -5,10 +5,11 @@ import { randomSeed } from '../../engine/rng';
 import { streakOn } from '../../engine/streak';
 import { Info } from '../../ui/Info';
 import { useNow } from '../../ui/useNow';
+import type { Level } from '../model/generator';
 import type { PrSaved } from '../storage';
 import type { DeckAnswer } from '../training/deck';
 import type { Graded, PointAnswer } from '../training/scoring';
-import { answerDeck, answerPrTask, nextPrStep, PR_PHASE_MS, questionShown, startPrSession, type PrSession } from '../training/session';
+import { answerDeck, answerPrTask, CHOSEN_TASKS, nextPrStep, PR_PHASE_MS, questionShown, startPrSession, type PrSession } from '../training/session';
 import { Facit } from './Facit';
 import { Opgave } from './Opgave';
 import { Opvarmning } from './Opvarmning';
@@ -18,6 +19,10 @@ interface SessionProps {
   saved: PrSaved;
   update(next: PrSaved): void;
   onExit(): void;
+  /** Vælg niveau: en session med fire opgaver af dette niveau; ingen XP, streak eller niveauflyt. */
+  chosen?: Level;
+  /** Samme niveau igen. */
+  onAgain?(): void;
 }
 
 const SESSION_MS = PR_PHASE_MS.warmup + PR_PHASE_MS.sum + PR_PHASE_MS.level + PR_PHASE_MS.status;
@@ -25,10 +30,10 @@ const SESSION_MS = PR_PHASE_MS.warmup + PR_PHASE_MS.sum + PR_PHASE_MS.level + PR
 type Result = { kind: 'deck'; ok: boolean; xp: number } | { kind: 'task'; answer: PointAnswer; graded: Graded };
 
 /** Den daglige session: opvarmning, regnestykket, niveau og status. Status registrerer sessionen og streaken. */
-export function Session({ saved, update, onExit }: SessionProps) {
+export function Session({ saved, update, onExit, chosen, onAgain }: SessionProps) {
   const [session, setSession] = useState<PrSession>(() => {
     const now = Date.now();
-    return nextPrStep(startPrSession(saved, now, randomSeed()), saved, now).session;
+    return nextPrStep(startPrSession(saved, now, randomSeed(), chosen), saved, now).session;
   });
   const [result, setResult] = useState<Result | null>(null);
   const [levelBefore] = useState(saved.level);
@@ -43,6 +48,26 @@ export function Session({ saved, update, onExit }: SessionProps) {
     setSession(r.session);
   }
 
+  if (step.kind === 'status' && chosen) {
+    return (
+      <section className="card" aria-labelledby="pr-status">
+        <div className="with-info">
+          <h2 id="pr-status">{TEXT.chosenDone(chosen)}</h2>
+          <Info topic={TEXT.phases.status}>{TEXT.help.status}</Info>
+        </div>
+        <p>{TEXT.sessionScore(formatDecimal(session.correct, session.correct % 1 ? 1 : 0), session.total)}</p>
+        <p className="pr-note">{TEXT.chosenNote(saved.level)}</p>
+        {onAgain && (
+          <button type="button" className="btn primary wide" onClick={onAgain}>
+            {TEXT.sameLevelAgain}
+          </button>
+        )}
+        <button type="button" className="btn wide" onClick={onExit}>
+          {TEXT.toHome}
+        </button>
+      </section>
+    );
+  }
   if (step.kind === 'status') {
     const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
     return (
@@ -108,12 +133,14 @@ export function Session({ saved, update, onExit }: SessionProps) {
       />
     );
   }
-  const progress = Math.min(100, (100 * (now - session.started)) / SESSION_MS);
+  const progress = chosen ? (100 * session.levelTasks) / CHOSEN_TASKS : Math.min(100, (100 * (now - session.started)) / SESSION_MS);
   return (
     <div className="pr-session">
       <div className="session-bar">
         <span className="phase">{TEXT.phases[session.phase]}</span>
-        <span className="session-meta">{TEXT.sessionMeta(session.xp, session.boss)}</span>
+        <span className="session-meta">
+          {chosen ? TEXT.chosenMeta(chosen, session.levelTasks + (result ? 0 : 1), CHOSEN_TASKS) : TEXT.sessionMeta(session.xp, session.boss)}
+        </span>
         <button type="button" className="round" aria-label={TEXT.stop} onClick={onExit}>
           ✕
         </button>

@@ -67,7 +67,8 @@
   "Fire måder at holde regnskab på ved bordet. Blokkene og intervalkortene øves i opvarmningen.",
   "Honnørerne i en farve tælles som én blok: E K = 7, E D = 6, K D = 5, E K D = 9, D B = 3. Svaret er blokkens point; inden for 5 s er hurtigt.",
   "Meldingernes hp-intervaller fra systemfilen, fx 1NT 15–17 og pas i åbningsposition højst 11. Svaret er det interval, meldingen viser. Kun intervallerne øves her, ikke konventionerne.",
-  "Pointregnskab træner optælling af honnørpoint (E 4, K 3, D 2, B 1) som spilfører: hvor mange point har modparten, hvem har vist hvad, og hvor sidder de manglende honnører? Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %."
+  "Pointregnskab træner optælling af honnørpoint (E 4, K 3, D 2, B 1) som spilfører: hvor mange point har modparten, hvem har vist hvad, og hvor sidder de manglende honnører? Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.",
+  "Her øver du ét niveau ad gangen: fire opgaver af det niveau, du vælger, uden opvarmning og regnestykke. Svarene logges til statistikken, men giver ingen XP og ingen streak og ændrer ikke dit tilpassede niveau."
  ],
  "da · pointregnskab/indstillinger": [
   "Dit niveau, visningstiden i løbende tælling og Pointregnskabs egen eksport og import.",
@@ -975,7 +976,8 @@
   "The HCP ranges of the calls in the system file, e.g. 1NT 15–17 and a pass in opening position at most 11. The answer is the range the call shows. Only the ranges are practised here, not the conventions.",
   "The honours in a suit are counted as one block: A K = 7, A Q = 6, K Q = 5, A K Q = 9, Q J = 3. The answer is the points of the block; within 5 s is fast.",
   "Today's plan: a warm-up with blocks and range cards (the cards the Leitner system has scheduled for today, and up to 3 new ones), the sum and 3–4 tasks at your level. Every 7th session is the weekly boss with Full count and double XP.",
-  "Your level, the display time in the running count and the separate export and import of your Point count data."
+  "Your level, the display time in the running count and the separate export and import of your Point count data.",
+  "Here you practise one level at a time: four tasks of the level you choose, without the warm-up and the sum. The answers are logged for the statistics, but give no XP and no streak and do not change your adapted level."
  ],
  "en · pointregnskab/indstillinger": [
   "Level 1: one range and one unseen honour. 2: several unseen honours. 3: both defenders have a range, so the range left must be used. 4: the honours are shown one at a time and the count panel is hidden. 5: full count with lengths.",

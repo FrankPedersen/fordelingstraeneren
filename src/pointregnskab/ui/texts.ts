@@ -59,6 +59,10 @@ const DA = {
   doneToday: 'Dagens session er gennemført. Du kan tage en til.',
   ownTrack: 'Pointregnskab har sin egen streak og XP, adskilt fra de andre spor.',
   start: 'Start dagens session',
+  chooseLevel: 'Vælg niveau',
+  chooseLevelText: 'En session med fire opgaver af ét niveau.',
+  levelButton: (n: number) => `Niveau ${n}`,
+  yourLevel: 'Dit niveau',
   techniques: 'Husketeknikker',
   techniqueList: [
     { key: 'top', name: 'Regn oppefra', text: 'Højeste mulige minus vist er det, han højst har tilbage. "Vest har højst 17 og har vist 14, så esset kan han ikke have."' },
@@ -74,6 +78,7 @@ const DA = {
   // Sessionen
   phases: { warmup: 'Opvarmning', sum: 'Regnestykket', level: 'Niveau', status: 'Status' },
   sessionMeta: (xp: number, boss: boolean) => `${xp} XP${boss ? ' · ugens boss' : ''}`,
+  chosenMeta: (level: number, n: number, total: number) => `Niveau ${level} · opgave ${Math.min(n, total)} af ${total}`,
   stop: 'Afbryd sessionen',
   exercises: {
     sum: 'Regnestykket',
@@ -201,6 +206,9 @@ const DA = {
   sessionXp: (xp: number) => `${xp} XP i denne session`,
   levelNow: (n: number, name: string) => `Niveau ${n}: ${name}`,
   toHome: 'Til Pointregnskabs forside',
+  chosenDone: (level: number) => `Niveau ${level} er gennemført`,
+  chosenNote: (level: number) => `Svarene tæller i statistikken, men giver ingen XP og flytter ikke dit niveau (${level}).`,
+  sameLevelAgain: 'Samme niveau igen',
 
   // Indstillinger og data
   levelInfo: 'Niveau',
@@ -233,6 +241,7 @@ const DA = {
       'Pointregnskab træner optælling af honnørpoint (E 4, K 3, D 2, B 1) som spilfører: hvor mange point har modparten, hvem har vist hvad, og hvor sidder de manglende honnører? Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.',
     today:
       'Dagens plan: opvarmning med blokke og intervalkort (de kort, Leitner-systemet har sat til i dag, og op til 3 nye), regnestykket og 3–4 opgaver på dit niveau. Hver 7. session er ugens boss med Fuldt regnskab og dobbelt XP.',
+    chooseLevel: 'Her øver du ét niveau ad gangen: fire opgaver af det niveau, du vælger, uden opvarmning og regnestykke. Svarene logges til statistikken, men giver ingen XP og ingen streak og ændrer ikke dit tilpassede niveau.',
     start:
       'En session tager ca. 5 minutter: opvarmning (45 s), regnestykket (45 s), niveau (3–4 opgaver) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i streaken, når status vises.',
     techniques: 'Fire måder at holde regnskab på ved bordet. Blokkene og intervalkortene øves i opvarmningen.',
@@ -296,6 +305,10 @@ const EN: Texts = {
   doneToday: "Today's session is complete. You can take another one.",
   ownTrack: 'Point count has its own streak and XP, separate from the other tracks.',
   start: "Start today's session",
+  chooseLevel: 'Choose level',
+  chooseLevelText: 'A session with four tasks of one level.',
+  levelButton: (n: number) => `Level ${n}`,
+  yourLevel: 'Your level',
   techniques: 'Memory techniques',
   techniqueList: [
     { key: 'top', name: 'Count down from the top', text: 'Highest possible minus shown is the most he has left. "West has at most 17 and has shown 14, so he cannot have the ace."' },
@@ -310,6 +323,7 @@ const EN: Texts = {
 
   phases: { warmup: 'Warm-up', sum: 'The sum', level: 'Level', status: 'Status' },
   sessionMeta: (xp: number, boss: boolean) => `${xp} XP${boss ? ' · weekly boss' : ''}`,
+  chosenMeta: (level: number, n: number, total: number) => `Level ${level} · task ${Math.min(n, total)} of ${total}`,
   stop: 'Stop the session',
   exercises: {
     sum: 'The sum',
@@ -426,6 +440,9 @@ const EN: Texts = {
   sessionXp: (xp: number) => `${xp} XP in this session`,
   levelNow: (n: number, name: string) => `Level ${n}: ${name}`,
   toHome: 'To the Point count front page',
+  chosenDone: (level: number) => `Level ${level} is complete`,
+  chosenNote: (level: number) => `The answers count in the statistics, but give no XP and do not move your level (${level}).`,
+  sameLevelAgain: 'Same level again',
 
   levelInfo: 'Level',
   runningInfo: (seconds: string) => `Display time in the running count: ${seconds} s per honour.`,
@@ -457,6 +474,7 @@ const EN: Texts = {
       'Point count trains counting high-card points (A 4, K 3, Q 2, J 1) as declarer: how many points do the opponents have, who has shown what, and where are the missing honours? Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.',
     today:
       "Today's plan: a warm-up with blocks and range cards (the cards the Leitner system has scheduled for today, and up to 3 new ones), the sum and 3–4 tasks at your level. Every 7th session is the weekly boss with Full count and double XP.",
+    chooseLevel: 'Here you practise one level at a time: four tasks of the level you choose, without the warm-up and the sum. The answers are logged for the statistics, but give no XP and no streak and do not change your adapted level.',
     start:
       'A session takes about 5 minutes: warm-up (45 s), the sum (45 s), level (3–4 tasks) and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the status is shown.',
     techniques: 'Four ways to keep count at the table. The blocks and range cards are practised in the warm-up.',
