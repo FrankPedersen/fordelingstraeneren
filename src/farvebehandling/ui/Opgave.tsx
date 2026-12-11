@@ -8,6 +8,7 @@ import type { FbAnswer, FbTask, LineOption } from '../training/tasks';
 import { Bridgebord } from './Bridgebord';
 import { Linjekort } from './Linjekort';
 import { SpilSelv } from './SpilSelv';
+import { LedigeOpgave } from './Ledige';
 import { SplitOpgave } from './Splitprocenter';
 import { TEXT } from './texts';
 import { cardLetter } from '../lineText';
@@ -62,6 +63,7 @@ export function Opgave({ task, optionalGuess = false, onAnswer }: OpgaveProps) {
     return <SpilSelv item={task.bank} goal={goal} seed={task.seed} onDone={(play) => onAnswer({ play })} />;
   }
   if (task.type === 'splitprocenter') return <SplitOpgave question={task.split} onAnswer={onAnswer} />;
+  if (task.type === 'ledige-pladser') return <LedigeOpgave question={task.ledige} onAnswer={onAnswer} />;
 
   const guessGroup = (label: string) => (
     <>

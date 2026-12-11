@@ -14,7 +14,7 @@ export const FB_BACKUP_KEY = `${FB_STORAGE_KEY}:kopi`;
 
 export const FB_SCHEMA_VERSION = 1;
 
-/** Opgavetyperne 1–9 fra specen og Splitprocenter (SPEC-splitprocenter.md). */
+/** Opgavetyperne 1–9 fra specen, Splitprocenter (SPEC-splitprocenter.md) og Ledige pladser (SPEC-ledige-pladser.md). */
 export type TaskType =
   | 'vælg-linjen'
   | 'chancen'
@@ -25,7 +25,8 @@ export type TaskType =
   | 'spil-selv'
   | 'optælling'
   | 'hold-eller-par'
-  | 'splitprocenter';
+  | 'splitprocenter'
+  | 'ledige-pladser';
 
 export interface FbSessionRecord {
   day: string;
@@ -117,6 +118,7 @@ export const TASK_TYPES: readonly TaskType[] = [
   'optælling',
   'hold-eller-par',
   'splitprocenter',
+  'ledige-pladser',
 ];
 
 type Raw = Record<string, unknown>;

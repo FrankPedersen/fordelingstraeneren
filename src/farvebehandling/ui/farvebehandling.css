@@ -115,7 +115,7 @@
 .fb-bank-current {
   border-color: var(--accent-line);
   box-shadow: inset 0 0 0 1px var(--accent-line);
-  background: var(--accent-soft);
+  background: var(--surface-2);
   color: var(--text);
   font-weight: 600;
 }
@@ -1244,3 +1244,24 @@
   padding: var(--space-10) 0;
 }
 
+/* Ledige pladser (SPEC-ledige-pladser.md): tabellen med det, Vest og Øst har vist; den spurgte farve er markeret. */
+.fb-shown td,
+.fb-shown th {
+  text-align: center;
+}
+
+.fb-shown th:first-child,
+.fb-shown th[scope='row'] {
+  text-align: left;
+}
+
+.fb-shown-ask {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.fb-ledige td,
+.fb-ledige th[scope='row'] {
+  white-space: nowrap;
+}

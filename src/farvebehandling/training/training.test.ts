@@ -80,6 +80,8 @@ function rightAnswer(task: FbTask): Omit<FbAnswer, 'ms'> {
       return { line: task.options.findIndex((o) => o.correct) };
     case 'splitprocenter':
       return { choice: task.split.options.findIndex((o) => o.correct) };
+    case 'ledige-pladser':
+      return { choice: task.ledige.options.findIndex((o) => o.correct) };
     default: {
       const line = task.options.findIndex((o) => o.correct);
       return { line, guess: intervalOf(task.options[line]) };
@@ -101,6 +103,8 @@ function wrongAnswer(task: FbTask): Omit<FbAnswer, 'ms'> {
       return { field: task.fields.find((f) => f.outcomes[0] > 0)!.id };
     case 'splitprocenter':
       return { choice: task.split.options.findIndex((o) => !o.correct) };
+    case 'ledige-pladser':
+      return { choice: task.ledige.options.findIndex((o) => !o.correct) };
     default:
       return { line: task.options.findIndex((o) => !o.correct), guess: 0 };
   }

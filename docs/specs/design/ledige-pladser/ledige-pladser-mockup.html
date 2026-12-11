@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><title>Ledige pladser – mock-up</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f2f3f4;--surface:#fff;--s2:#eceff3;--text:#1a1a1a;--muted:#4a4a4a;--line:rgba(26,26,26,.12);--accent:#ff9f4a;--accent-soft:#fff1e3;--hit:#d6e4f5;--hit-t:#163e73;--hit-l:#8daad3;--miss:#f8dfcc;--miss-t:#7a3410;--ok:#0d6e63;--ok-bg:#e2f3ef;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#d9dce0;font-family:Inter,'Segoe UI',Roboto,sans-serif;color:var(--text);font-size:17px;line-height:1.45}
+h1{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 4px}
+.note{color:var(--muted);font-size:.9rem;margin:0 0 20px;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-bottom:32px}
+.cap{font-weight:600;font-size:.85rem;margin:0 0 6px;color:var(--muted)}
+.frame{background:var(--bg);width:390px;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.frame.wide{width:1100px}
+.bar{background:#1a1a1a;color:#f2f3f4;padding:12px 16px;font-weight:600;font-size:.95rem}
+.bar b{color:var(--accent)}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.cols{display:grid;grid-template-columns:1fr;gap:12px}
+.wide .cols{grid-template-columns:420px 1fr;gap:24px}
+.card{background:var(--surface);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h2{font-size:1.05rem;margin:0;font-weight:600}
+.info{display:inline-flex;width:22px;height:22px;border-radius:50%;border:1.5px solid #1a1a1a;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;margin-left:8px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:6px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.8rem}
+.q{background:var(--hit);color:var(--hit-t);font-weight:600;border-radius:8px}
+.r{color:var(--red)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--s2);font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--accent);border-color:var(--accent);width:100%}
+.btn.sel{background:var(--accent-soft);box-shadow:inset 0 0 0 2px #1a1a1a}
+.fb{border-radius:16px;padding:12px 14px;background:var(--ok-bg);color:var(--ok)}
+.fb b{display:block}
+.bars{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:.9rem;font-weight:600}
+.bars div{display:flex;align-items:center;justify-content:center}
+.small{font-size:.85rem;color:var(--muted);margin:0}
+.tag{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:9999px;background:var(--hit);color:var(--hit-t);align-self:flex-start}
+</style></head><body>
+<h1>Ledige pladser – mock-up</h1>
+<p class="note">Mock-up til SPEC-ledige-pladser.md. Opgavetypen bruger Farvebehandlings eksisterende opgave- og facitlayout (som Splitprocenter); nyt er tabellen "Hvad Vest og Øst har vist" og facittet med de ledige pladser. Tallene er regnede eksempler; i appen regnes alt i koden. Alle fire niveauer, facit på mobil og facit bredt.</p>
+
+<p class="cap">Forside med Vælg selv (390 px)</p>
+<div class="row">
+<div class="frame"><div class="bar"><b>Fordelingstræneren</b> · Farvebehandling</div><div class="body">
+ <div class="card"><div style="display:flex;align-items:center"><h2>Vælg selv</h2><span class="info">i</span></div>
+  <p class="small" style="font-size:1rem;color:var(--text)">En session med fire opgaver af ét niveau.</p>
+  <div class="opts">
+   <div class="btn" style="flex-direction:column;align-items:flex-start;padding:10px 12px;min-height:76px"><span>Tæl pladserne</span><span class="small">niveau 1</span></div>
+   <div class="btn" style="flex-direction:column;align-items:flex-start;padding:10px 12px;min-height:76px"><span>Hvem har den?</span><span class="small">niveau 2</span></div>
+   <div class="btn sel" style="flex-direction:column;align-items:flex-start;padding:10px 12px;min-height:76px"><span>Hvor ofte?</span><span class="small">niveau 3</span></div>
+   <div class="btn" style="flex-direction:column;align-items:flex-start;padding:10px 12px;min-height:76px"><span>To kort</span><span class="small">niveau 4</span></div>
+  </div>
+  <div class="btn primary">Start 4 opgaver · niveau 3</div></div>
+ <p class="small">Samme kort som Spilplans Vælg selv. I Selvvalgt får knappen Ledige pladser en niveauvælger (1, 2, 3, 4, Blandet).</p>
+</div></div>
+</div>
+<p class="cap">Niveau 1 · Tæl pladserne (390 px)</p>
+<div class="row">
+<div class="frame"><div class="bar"><b>Fordelingstræneren</b> · Farvebehandling</div><div class="body">
+ <span class="eyebrow">Ledige pladser · niveau 1</span>
+ <div class="card"><div style="display:flex;align-items:center"><span class="eyebrow">Det, Vest og Øst har vist</span><span class="info">i</span></div>
+  <table><tr><th></th><th>♠</th><th class="r">♥</th><th class="r">♦</th><th>♣</th></tr>
+  <tr><td>Vest</td><td>4</td><td>3</td><td>3</td><td class="q">?</td></tr>
+  <tr><td>Øst</td><td>3</td><td>4</td><td>2</td><td>?</td></tr></table></div>
+ <div class="card"><h2>Hvor mange ledige pladser har Vest i ♣?</h2>
+  <div class="opts"><div class="btn">2</div><div class="btn">3</div><div class="btn">4</div><div class="btn">5</div></div></div>
+</div></div>
+
+<div class="frame"><div class="bar"><b>Fordelingstræneren</b> · Farvebehandling</div><div class="body">
+ <span class="eyebrow">Ledige pladser · niveau 2</span>
+ <div class="card"><span class="eyebrow">Det, Vest og Øst har vist</span>
+  <table><tr><th></th><th>♠</th><th class="r">♥</th><th class="r">♦</th><th>♣</th></tr>
+  <tr><td>Vest</td><td>5</td><td>4</td><td>2</td><td class="q">?</td></tr>
+  <tr><td>Øst</td><td>2</td><td>3</td><td>3</td><td>?</td></tr></table>
+  <p class="small">Du og makker har 6 ♣ og mangler damen.</p></div>
+ <div class="card"><h2>Hvem har oftest ♣D?</h2>
+  <div class="opts"><div class="btn">Vest</div><div class="btn">Øst</div><div class="btn" style="grid-column:1/3">Lige ofte</div></div></div>
+</div></div>
+
+<div class="frame"><div class="bar"><b>Fordelingstræneren</b> · Farvebehandling</div><div class="body">
+ <span class="eyebrow">Ledige pladser · niveau 3</span>
+ <div class="card"><span class="eyebrow">Det, Vest og Øst har vist</span>
+  <table><tr><th></th><th>♠</th><th class="r">♥</th><th class="r">♦</th><th>♣</th></tr>
+  <tr><td>Vest</td><td>4</td><td>3</td><td>3</td><td class="q">?</td></tr>
+  <tr><td>Øst</td><td>3</td><td>4</td><td>2</td><td>?</td></tr></table>
+  <p class="small">Du og makker har 6 ♣ og mangler damen.</p></div>
+ <div class="card"><h2>Hvor ofte sidder ♣D hos Øst?</h2>
+  <div class="opts"><div class="btn">43 %</div><div class="btn">50 %</div><div class="btn">57 %</div><div class="btn">64 %</div></div></div>
+</div></div>
+</div>
+
+<p class="cap">Facit niveau 3 (390 px) og niveau 4 bredt (1280 px)</p>
+<div class="row">
+<div class="frame"><div class="bar"><b>Fordelingstræneren</b> · Farvebehandling</div><div class="body">
+ <div class="fb"><b>✓ Rigtigt</b>Øst har 4 af de 7 ledige pladser: 4/7 = 57,1 %.<br><span style="font-size:.85rem">+10 XP</span></div>
+ <div class="card"><h2>Ledige pladser</h2>
+  <table><tr><th></th><th>Viste</th><th>Ledige</th><th>Damen</th></tr>
+  <tr><td>Vest</td><td>10</td><td>3</td><td>3/7 = 42,9 %</td></tr>
+  <tr><td>Øst</td><td>9</td><td><b>4</b></td><td><b>4/7 = 57,1 %</b></td></tr></table>
+  <div class="bars"><div style="width:42.9%;background:var(--miss);color:var(--miss-t)">Vest 43 %</div><div style="width:57.1%;background:var(--hit);color:var(--hit-t)">Øst 57 %</div></div></div>
+ <div class="card"><h2>Hvorfor</h2>
+  <p style="margin:0">Hver ledig plads kan rumme damen med samme chance. Øst har flest ledige pladser, så damen sidder oftest dér. Uden optælling var det 50 %.</p>
+  <p style="margin:0"><span class="eyebrow">Huskeregel</span><br>Antal ledige pladser delt med alle ledige pladser.</p>
+  <p style="margin:0"><span class="eyebrow">Ved bordet</span><br>Du kipper mod Øst.</p></div>
+ <div class="btn primary">Næste</div>
+</div></div>
+
+<div class="frame wide"><div class="bar"><b>Fordelingstræneren</b> · Farvebehandling</div><div class="body">
+ <span class="eyebrow">Ledige pladser · niveau 4 · facit</span>
+ <div class="fb"><b>✓ Rigtigt</b>Begge hos Øst: 4/7 · 3/6 = 2/7 = 28,6 %.</div>
+ <div class="cols">
+  <div class="card"><span class="eyebrow">Det, Vest og Øst har vist</span>
+   <table><tr><th></th><th>♠</th><th class="r">♥</th><th class="r">♦</th><th>♣</th></tr>
+   <tr><td>Vest</td><td>4</td><td>3</td><td>3</td><td class="q">3 ledige</td></tr>
+   <tr><td>Øst</td><td>3</td><td>4</td><td>2</td><td class="q">4 ledige</td></tr></table>
+   <p class="small">Spørgsmålet: ♣K og ♣D begge hos Øst.</p></div>
+  <div class="card"><h2>Ledige pladser</h2>
+   <table><tr><th></th><th>Ledige</th><th>♣K og ♣D begge hos</th></tr>
+   <tr><td>Vest</td><td>3</td><td>3/7 · 2/6 = 14,3 %</td></tr>
+   <tr><td>Øst</td><td><b>4</b></td><td><b>4/7 · 3/6 = 28,6 %</b></td></tr>
+   <tr><td>En hos hver</td><td></td><td>57,1 %</td></tr></table>
+   <p class="small">De tre rækker giver tilsammen 100 %. Uden optælling er begge hos Øst 25 %.</p>
+   <div class="btn primary">Næste</div></div>
+ </div>
+</div></div>
+</div>
+</body></html>

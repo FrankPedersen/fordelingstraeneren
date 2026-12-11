@@ -9,7 +9,7 @@ import { filterOptions, logPractice, matchCount, NO_FILTER, practiceItems, type 
 import { parseItemKey } from '../training/progression';
 import { chooseType } from '../training/session';
 import { accuracy, techniqueStats, weakest } from '../training/stats';
-import { grade, makeSplitTask, makeTask, SPLIT_CARDS, splitTask, type FbAnswer, type FbTask, type Graded, type SplitLevel } from '../training/tasks';
+import { grade, ledigeTask, LEDIGE_LEVELS, makeSplitTask, makeTask, makeVaelgSelv, SPLIT_CARDS, splitTask, type FbAnswer, type FbTask, type Graded, type LedigeLevel, type LedigeQuestion, type SplitLevel } from '../training/tasks';
 import { Facit } from './Facit';
 import { Opgave } from './Opgave';
 import { TEXT } from './texts';
@@ -31,6 +31,8 @@ interface Run {
   history: TaskType[];
   /** Splitprocenter: opgaverne kommer fra listen over opgavetyper, ikke fra filtrene. */
   split?: boolean;
+  /** Ledige pladser, Vælg selv: de fire opgaver, og hvor mange der er stillet. */
+  ledige?: { questions: LedigeQuestion[]; index: number };
 }
 
 const KEYS: readonly FilterKey[] = ['technique', 'cards', 'missing', 'goal'];
@@ -39,6 +41,7 @@ const KEYS: readonly FilterKey[] = ['technique', 'cards', 'missing', 'goal'];
 export function Selvvalgt({ bank, saved, update, techniques, startTechnique }: SelvvalgtProps) {
   const [filter, setFilter] = useState<PracticeFilter>(() => (startTechnique ? { ...NO_FILTER, technique: startTechnique } : NO_FILTER));
   const [run, setRun] = useState<Run | null>(null);
+  const [ledigeOpen, setLedigeOpen] = useState(false);
   const [result, setResult] = useState<{ answer: Omit<FbAnswer, 'ms'>; graded: Graded } | null>(null);
   const order = useMemo(() => [...techniques].sort((a, b) => a.order - b.order).map((t) => t.id), [techniques]);
   const options = useMemo(() => filterOptions(bank, filter, order), [bank, filter, order]);
@@ -52,6 +55,7 @@ export function Selvvalgt({ bank, saved, update, techniques, startTechnique }: S
 
   function nextTask(previous: Run | null) {
     if (previous?.split) return nextSplit(previous);
+    if (previous?.ledige) return nextLedige(previous.ledige.questions, previous.ledige.index + 1, previous);
     const items = practiceItems(bank, filter);
     if (!items.length) return;
     const rng = mulberry32(randomSeed());
@@ -78,13 +82,34 @@ export function Selvvalgt({ bank, saved, update, techniques, startTechnique }: S
     setResult(null);
   }
 
+  /**
+   * Ledige pladser, Vælg selv (SPEC-ledige-pladser.md): fire opgaver af det valgte niveau (eller blandet); efter den fjerde
+   * vises Selvvalgt igen. Svarene logges som `ledige:<niveau>:selv`, og ingen XP gives.
+   */
+  function startLedige(level: LedigeLevel | 'blandet') {
+    nextLedige(makeVaelgSelv(level, randomSeed()), 0, null);
+  }
+
+  function nextLedige(questions: LedigeQuestion[], index: number, previous: Run | null) {
+    if (index >= questions.length) {
+      setRun(null);
+      setResult(null);
+      return;
+    }
+    const item = bank[0];
+    const task = ledigeTask(questions[index], item, item.combination.goals[0]);
+    const history = previous?.history ?? [];
+    setRun({ task, shownAt: Date.now(), count: (previous?.count ?? 0) + 1, history: [...history, task.type], ledige: { questions, index } });
+    setResult(null);
+  }
+
   function answer(a: Omit<FbAnswer, 'ms'>) {
     if (!run) return;
     const now = Date.now();
     const ms = Math.max(0, now - run.shownAt);
     const graded = grade(run.task, { ...a, ms }, saved.settings.fastMs, { optionalGuess: true });
     const day = dayOf(now, saved.settings.dayStartsAtHour);
-    update(logPractice(saved, { day, item: run.task.item, task: run.task.type, score: graded.score, ms }));
+    update(logPractice(saved, { day, item: run.ledige ? `${run.task.item}:selv` : run.task.item, task: run.task.type, score: graded.score, ms }));
     setResult({ answer: a, graded });
   }
 
@@ -174,15 +199,38 @@ export function Selvvalgt({ bank, saved, update, techniques, startTechnique }: S
         <div className="with-info">
           <h2 id="fb-practice-types">{TEXT.practiceTypes}</h2>
           <Info topic={TEXT.practiceTypes}>
-            <InfoList topics={[{ id: 'splitprocenter', title: TEXT.taskNames.splitprocenter, text: TEXT.help.splitPractice }]} />
+            <InfoList topics={[
+                { id: 'splitprocenter', title: TEXT.taskNames.splitprocenter, text: TEXT.help.splitPractice },
+                { id: 'ledige-pladser', title: TEXT.taskNames['ledige-pladser'], text: TEXT.help.ledigePractice },
+              ]} />
           </Info>
         </div>
         <div className="fb-menu">
           <button type="button" className="btn" onClick={() => nextSplit(null)}>
             {TEXT.splitStart(SPLIT_CARDS.length)}
           </button>
+          <button type="button" className="btn" aria-expanded={ledigeOpen} onClick={() => setLedigeOpen(!ledigeOpen)}>
+            {TEXT.ledigePracticeStart}
+          </button>
         </div>
       </section>
+      {ledigeOpen && (
+        <section className="card" aria-labelledby="fb-ledige-choose">
+          <h2 id="fb-ledige-choose">{TEXT.ledigeChoose}</h2>
+          <p className="fb-note">{TEXT.ledigeChooseText}</p>
+          <p className="fb-note">{TEXT.ledigeLevels}</p>
+          <div className="fb-menu">
+            {LEDIGE_LEVELS.map((level) => (
+              <button key={level} type="button" className="btn" onClick={() => startLedige(level)}>
+                {TEXT.ledigeLevelButton(level)}
+              </button>
+            ))}
+            <button type="button" className="btn" onClick={() => startLedige('blandet')}>
+              {TEXT.ledigeMixed}
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

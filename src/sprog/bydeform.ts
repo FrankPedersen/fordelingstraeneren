@@ -97,6 +97,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Gæt chancen (valgfrit)',
   'Hold eller par',
   'Vælg selv',
+  'Vælg niveau',
   'Sammenlign metoder',
   'Regn oppefra',
   'Spil mod honnør',

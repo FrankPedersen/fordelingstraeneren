@@ -1,5 +1,6 @@
 import { getLang } from '../../i18n';
 import type { TaskType } from '../storage';
+import type { LedigeHonor, LedigeQuestion, LedigeSeat } from '../training/ledige';
 import type { DropCard, SplitHonor, SplitQuestion, SplitSeat } from '../training/split';
 
 const MONTHS_DA = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
@@ -8,6 +9,15 @@ const DA_HONOR: Record<SplitHonor, string> = { E: 'esset', K: 'kongen', D: 'dame
 const DA_SEAT: Record<SplitSeat, string> = { W: 'Vest', E: 'Øst' };
 const EN_HONOR: Record<SplitHonor, string> = { E: 'ace', K: 'king', D: 'queen', B: 'jack' };
 const EN_SEAT: Record<SplitSeat, string> = { W: 'West', E: 'East' };
+/** Ledige pladser (SPEC-ledige-pladser.md): honnørernes bogstaver og farvesymbolerne ♠♥♦♣. */
+const LP_LETTER_DA: Record<LedigeHonor, string> = { E: 'E', K: 'K', D: 'D', B: 'B' };
+const LP_LETTER_EN: Record<LedigeHonor, string> = { E: 'A', K: 'K', D: 'Q', B: 'J' };
+const LP_NAME_DA: Record<LedigeHonor, string> = { E: 'esset', K: 'kongen', D: 'damen', B: 'knægten' };
+const LP_NAME_EN: Record<LedigeHonor, string> = { E: 'the ace', K: 'the king', D: 'the queen', B: 'the jack' };
+const LP_SUIT = ['♠', '♥', '♦', '♣'];
+const LP_SEAT_DA: Record<LedigeSeat, string> = { W: 'Vest', E: 'Øst' };
+const LP_SEAT_EN: Record<LedigeSeat, string> = { W: 'West', E: 'East' };
+const lpCards = (q: LedigeQuestion, letter: Record<LedigeHonor, string>) => q.honors.map((h) => `${LP_SUIT[q.suit]}${letter[h]}`);
 const EN_HONOR_LETTER: Record<SplitHonor, string> = { E: 'A', K: 'K', D: 'Q', B: 'J' };
 /** Splitprocenter, "I praksis": kortet under topkortene, der falder, når farven toppes. */
 const DA_DROP: Record<DropCard, string> = { K: 'kongen', D: 'damen', B: 'knægten', '10': "10'eren" };
@@ -301,6 +311,64 @@ const DA = {
   scene: 'Din scene',
   allLayouts: 'Alle sidninger',
 
+  // Ledige pladser (SPEC-ledige-pladser.md)
+  ledigeShown: 'Det, Vest og Øst har vist',
+  ledigeShownColumn: 'Viste',
+  ledigeVacantColumn: 'Ledige',
+  ledigeOneColumn: 'Ét kort',
+  ledigeBothColumn: 'Begge',
+  ledigeHand: 'Hånd',
+  ledigeSeat: (s: LedigeSeat) => LP_SEAT_DA[s],
+  ledigeOneEach: 'En hos hver',
+  ledigeFacitTitle: 'Ledige pladser',
+  ledigeNote: (q: LedigeQuestion) => {
+    const missing = q.honors.length ? ` og mangler ${q.honors.map((h) => LP_NAME_DA[h]).join(' og ')}` : '';
+    return `Du og makker har ${13 - q.n} ${LP_SUIT[q.suit]}${missing}. Uden anden viden end længderne.`;
+  },
+  ledigeQuestion: (q: LedigeQuestion) => {
+    const cards = lpCards(q, LP_LETTER_DA);
+    switch (q.level) {
+      case 1:
+        return `Hvor mange ledige pladser har ${LP_SEAT_DA[q.seat]} i ${LP_SUIT[q.suit]}?`;
+      case 2:
+        return `Hvem har oftest ${cards[0]}?`;
+      case 3:
+        return `Hvor ofte sidder ${cards[0]} hos ${LP_SEAT_DA[q.seat]}?`;
+      case 4:
+        return `Hvor ofte sidder både ${cards[0]} og ${cards[1]} hos ${LP_SEAT_DA[q.seat]}?`;
+    }
+  },
+  ledigeSide: { W: 'Vest', E: 'Øst', lige: 'Lige ofte' },
+  /** Facit: svaret i en sætning; `chance` er med én decimal. */
+  ledigeAnswer: (q: LedigeQuestion, chance: string) => {
+    const mine = q.seat === 'W' ? q.vacant.west : q.vacant.east;
+    switch (q.level) {
+      case 1:
+        return `${LP_SEAT_DA[q.seat]} har ${mine} ledige pladser: 13 minus de viste kort.`;
+      case 2:
+        return q.vacant.west === q.vacant.east
+          ? `Vest og Øst har ${q.vacant.west} ledige pladser hver.`
+          : `${q.vacant.west > q.vacant.east ? 'Vest' : 'Øst'} har flest ledige pladser (${Math.max(q.vacant.west, q.vacant.east)} af ${q.n}): ${chance}.`;
+      case 3:
+        return `${LP_SEAT_DA[q.seat]} har ${mine} af de ${q.n} ledige pladser: ${mine}/${q.n} = ${chance}.`;
+      case 4:
+        return `Begge hos ${LP_SEAT_DA[q.seat]}: ${mine}/${q.n} · ${mine - 1}/${q.n - 1} = ${chance}.`;
+    }
+  },
+  ledigeChoice: (choice: string, ok: boolean) => `Dit valg: ${choice} ${ok ? '✓' : '✕'}`,
+  ledigeWhy: 'Forklaring',
+  ledigeRule: 'Antal ledige pladser delt med alle ledige pladser.',
+  ledigeEqual: (v: number) => `Ingen side er bedre: begge har ${v} ledige pladser, så kortet sidder lige ofte hos begge. Her må melding og udspil afgøre.`,
+  ledigeAtTable: (q: LedigeQuestion) => `Kortet sidder oftest hos ${q.vacant.west > q.vacant.east ? 'Vest' : 'Øst'}, så en kipning går mod ${q.vacant.west > q.vacant.east ? 'Vest' : 'Øst'}.`,
+  ledigePrior: 'Uden optælling var chancen 50 %.',
+  ledigePracticeStart: 'Ledige pladser · fire niveauer',
+  ledigeChoose: 'Vælg niveau',
+  ledigeChooseText: 'En session med fire opgaver af ét niveau.',
+  ledigeLevelButton: (n: number) => `Niveau ${n}`,
+  ledigeMixed: 'Blandet',
+  ledigeLevels: '1 Tæl pladserne · 2 Hvem har den? · 3 Hvor ofte? · 4 To kort',
+  ledigeTaskOf: (i: number) => `Opgave ${i} af 4`,
+
   // Splitprocenter (SPEC-splitprocenter.md)
   splitQuestion: (q: SplitQuestion) => {
     switch (q.level) {
@@ -465,6 +533,7 @@ const DA = {
     optælling: 'Med optælling',
     'hold-eller-par': 'Hold eller par',
     splitprocenter: 'Splitprocenter',
+    'ledige-pladser': 'Ledige pladser',
   } as Record<TaskType, string>,
   practiceSuggestion: (name: string, pct: string, n: number) => `Forslag: ${name} er dit svageste punkt med ${pct} rigtige af ${n} svar.`,
   practiceSuggestionPick: (name: string) => `Vælg ${name.toLowerCase()}`,
@@ -560,7 +629,9 @@ const DA = {
       optælling: 'Modspillernes længder i de tre andre farver er kendt. Den med flest ledige pladser har oftest et bestemt kort, så chancerne ændrer sig.',
       'hold-eller-par': 'Opgaven er at finde linjen til holdkamp (målet nås) og linjen til parturnering (flest stik i gennemsnit). Begge skal være rigtige.',
       splitprocenter: 'Hvor ofte sidder modpartens kort i farven på en bestemt måde? Chancerne er a priori med 13 ledige pladser hos hver modspiller, og de hyppigste er grundlaget for at vælge mellem at toppe farven og en kipning.',
+      'ledige-pladser': 'Vest og Øst har vist, hvor mange kort de har i de tre andre farver. Det, de ikke har vist, er ledige pladser, og et bestemt kort sidder oftest hos den, der har flest.',
     } as Record<TaskType, string>,
+    ledigePractice: 'Fire niveauer: antal ledige pladser, hvem der oftest har kortet, chancen for ét kort og chancen for to kort. Svarene logges til statistikken, men ændrer ikke dagsplanen, og en session består af fire opgaver af det niveau, du vælger.',
     splitPractice: 'Spørgsmål om sidningerne med 2–8 kort ude på fire niveauer: chancen for én sidning, den hyppigste sidning, to sidninger lagt sammen og en bestemt honnør alene. Filtrene gælder ikke her, og svarene logges til statistikken, men ændrer ikke dagsplanen.',
   },
 };
@@ -833,6 +904,63 @@ const EN: Texts = {
   scene: 'Your scene',
   allLayouts: 'All layouts',
 
+  // Ledige pladser (SPEC-ledige-pladser.md)
+  ledigeShown: 'What West and East have shown',
+  ledigeShownColumn: 'Shown',
+  ledigeVacantColumn: 'Vacant',
+  ledigeOneColumn: 'One card',
+  ledigeBothColumn: 'Both',
+  ledigeHand: 'Hand',
+  ledigeSeat: (s: LedigeSeat) => LP_SEAT_EN[s],
+  ledigeOneEach: 'One with each',
+  ledigeFacitTitle: 'Vacant places',
+  ledigeNote: (q: LedigeQuestion) => {
+    const missing = q.honors.length ? ` and are missing ${q.honors.map((h) => LP_NAME_EN[h]).join(' and ')}` : '';
+    return `You and partner hold ${13 - q.n} ${LP_SUIT[q.suit]}${missing}. No information beyond the lengths.`;
+  },
+  ledigeQuestion: (q: LedigeQuestion) => {
+    const cards = lpCards(q, LP_LETTER_EN);
+    switch (q.level) {
+      case 1:
+        return `How many vacant places does ${LP_SEAT_EN[q.seat]} have in ${LP_SUIT[q.suit]}?`;
+      case 2:
+        return `Who is more likely to hold ${cards[0]}?`;
+      case 3:
+        return `How often is ${cards[0]} with ${LP_SEAT_EN[q.seat]}?`;
+      case 4:
+        return `How often are both ${cards[0]} and ${cards[1]} with ${LP_SEAT_EN[q.seat]}?`;
+    }
+  },
+  ledigeSide: { W: 'West', E: 'East', lige: 'Equally often' },
+  ledigeAnswer: (q: LedigeQuestion, chance: string) => {
+    const mine = q.seat === 'W' ? q.vacant.west : q.vacant.east;
+    switch (q.level) {
+      case 1:
+        return `${LP_SEAT_EN[q.seat]} has ${mine} vacant places: 13 minus the cards shown.`;
+      case 2:
+        return q.vacant.west === q.vacant.east
+          ? `West and East have ${q.vacant.west} vacant places each.`
+          : `${q.vacant.west > q.vacant.east ? 'West' : 'East'} has the most vacant places (${Math.max(q.vacant.west, q.vacant.east)} of ${q.n}): ${chance}.`;
+      case 3:
+        return `${LP_SEAT_EN[q.seat]} has ${mine} of the ${q.n} vacant places: ${mine}/${q.n} = ${chance}.`;
+      case 4:
+        return `Both with ${LP_SEAT_EN[q.seat]}: ${mine}/${q.n} · ${mine - 1}/${q.n - 1} = ${chance}.`;
+    }
+  },
+  ledigeChoice: (choice: string, ok: boolean) => `Your choice: ${choice} ${ok ? '✓' : '✕'}`,
+  ledigeWhy: 'Explanation',
+  ledigeRule: 'Number of vacant places divided by all vacant places.',
+  ledigeEqual: (v: number) => `Neither side is better: both have ${v} vacant places, so the card is equally likely with either. Here the bidding and the lead must decide.`,
+  ledigeAtTable: (q: LedigeQuestion) => `The card is most often with ${q.vacant.west > q.vacant.east ? 'West' : 'East'}, so a finesse goes towards ${q.vacant.west > q.vacant.east ? 'West' : 'East'}.`,
+  ledigePrior: 'Without counting, the chance would be 50%.',
+  ledigePracticeStart: 'Vacant places · four levels',
+  ledigeChoose: 'Choose a level',
+  ledigeChooseText: 'A session of four tasks at one level.',
+  ledigeLevelButton: (n: number) => `Level ${n}`,
+  ledigeMixed: 'Mixed',
+  ledigeLevels: '1 Count the places · 2 Who has it? · 3 How often? · 4 Two cards',
+  ledigeTaskOf: (i: number) => `Task ${i} of 4`,
+
   // Splitprocenter (SPEC-splitprocenter.md)
   splitQuestion: (q: SplitQuestion) => {
     switch (q.level) {
@@ -979,6 +1107,7 @@ const EN: Texts = {
     optælling: 'With counting',
     'hold-eller-par': 'Teams or pairs',
     splitprocenter: 'Split percentages',
+    'ledige-pladser': 'Vacant places',
   } as Record<TaskType, string>,
   practiceSuggestion: (name: string, pct: string, n: number) => `Suggestion: ${name} is your weakest spot with ${pct} right of ${n} answers.`,
   practiceSuggestionPick: (name: string) => `Choose ${name.toLowerCase()}`,
@@ -1074,7 +1203,9 @@ const EN: Texts = {
       optælling: "The defenders' lengths in the other three suits are known. The one with more vacant places is more likely to hold a given card, so the chances change.",
       'hold-eller-par': 'The task is to find the line for teams (making the goal) and the line for pairs (most tricks on average). Both must be right.',
       splitprocenter: "How often do the opponents' cards in the suit split in a given way? The chances are a priori, with 13 vacant places for each defender, and the most frequent splits are the basis for choosing between playing for the drop and a finesse.",
+      'ledige-pladser': 'West and East have shown how many cards they hold in the other three suits. What they have not shown are vacant places, and a given card is most often with the one who has the most.',
     } as Record<TaskType, string>,
+    ledigePractice: 'Four levels: count the vacant places, find who most often holds the card, work out the chance for one card and for two cards. Answers are logged for the statistics but do not change the daily plan, and a session is four tasks at the level you choose.',
     splitPractice: 'Questions on the splits with 2–8 cards out at four levels: the chance of one split, the most frequent split, two splits added together and a particular honour alone. The filters do not apply here, and answers are logged for the statistics but do not change the daily plan.',
   },
 };
