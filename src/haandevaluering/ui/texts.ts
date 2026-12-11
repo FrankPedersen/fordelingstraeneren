@@ -72,6 +72,14 @@ const DA = {
   doneToday: 'Dagens session er gennemført. Du kan tage en til.',
   ownTrack: 'Håndevaluering har sin egen streak og XP, adskilt fra de andre spor.',
   start: 'Start dagens session',
+  chooseLevel: 'Vælg niveau',
+  chooseLevelText: 'En session med fire opgaver af ét niveau.',
+  levelButton: (n: number) => `Niveau ${n}`,
+  yourLevel: 'Dit niveau',
+  chosenMeta: (level: number, n: number, total: number) => `Niveau ${level} · opgave ${Math.min(n, total)} af ${total}`,
+  chosenDone: (level: number) => `Niveau ${level} er gennemført`,
+  chosenNote: (level: number) => `Svarene tæller i statistikken, men giver ingen XP og flytter ikke dit niveau (${level}).`,
+  sameLevelAgain: 'Samme niveau igen',
   techniques: 'Husketeknikker',
   techniqueList: [
     { key: 'anchors', name: 'Ankre', text: 'Udgang, lilleslem og storeslem ved P = 28½ – 35 – 41.' },
@@ -425,6 +433,7 @@ const DA = {
   },
 
   help: {
+    chooseLevel: 'Her øver du ét niveau ad gangen: fire opgaver af det niveau, du vælger, uden opvarmning og lynrunde. Svarene tæller i statistikken, men giver ingen XP og ingen streak og ændrer ikke dit tilpassede niveau.',
     screen:
       'Håndevaluering træner at regne din hånd med Franks P-model: honnørpoint (E 5, K 3, D 1½, B ½, 10 ¼), og når fittet er fundet også trumflængde og korthed; parrets P afgør niveauet.',
     /** Emnet Niveau i titlens ⓘ, ens for de to modeller. */
@@ -507,6 +516,14 @@ const EN: Texts = {
   doneToday: "Today's session is complete. You can take another one.",
   ownTrack: 'Hand evaluation has its own streak and XP, separate from the other tracks.',
   start: "Start today's session",
+  chooseLevel: 'Choose level',
+  chooseLevelText: 'A session with four tasks of one level.',
+  levelButton: (n: number) => `Level ${n}`,
+  yourLevel: 'Your level',
+  chosenMeta: (level: number, n: number, total: number) => `Level ${level} · task ${Math.min(n, total)} of ${total}`,
+  chosenDone: (level: number) => `Level ${level} is complete`,
+  chosenNote: (level: number) => `The answers count in the statistics, but give no XP and do not move your level (${level}).`,
+  sameLevelAgain: 'Same level again',
   techniques: 'Memory techniques',
   techniqueList: [
     { key: 'anchors', name: 'Anchors', text: 'Game, small slam and grand slam at P = 28½ – 35 – 41.' },
@@ -844,6 +861,7 @@ const EN: Texts = {
   },
 
   help: {
+    chooseLevel: 'Here you practise one level at a time: four tasks of the level you choose, without the warm-up and the lightning round. The answers count in the statistics, but give no XP and no streak and do not change your adapted level.',
     screen:
       "Hand evaluation trains valuing your hand with Frank's P-model: honour points (A 5, K 3, Q 1½, J ½, 10 ¼), and once the fit is found also trump length and shortness; the pair's P decides the level.",
     levelRule: 'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.',
