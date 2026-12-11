@@ -313,3 +313,7 @@ Afklaret (5. oktober 2026, Franks afgørelser):
 11. **Aflæses direkte:** opgaver, hvor en modspiller har vist alt, han kan have, bruges på niveau 1–2 og forkastes først fra niveau 3 (Generator punkt 7).
 12. **Skemaet:** har de valgfrie felter `lastExport` og en svarlog som i farvebehandling; sproget gemmes ikke (Data).
 13. **Længdeskabeloner:** "Farven er brugt op" og "Ikke plads" kommer til, og på niveau 5 skal mindst halvdelen af opgaverne være nogle, hvor længderne ændrer svaret. Facit nævner både point og længder, når begge er brugt (Layout, Facit; Generator punkt 8). Franks afgørelse, 6. oktober 2026.
+
+## Vælg niveau (opgave AB, SPEC-vaelg-niveau.md)
+
+Forsiden har kortet "Vælg niveau" med knapperne Niveau 1–5 (det tilpassede niveau har mærket "Dit niveau"). En session har fire opgaver af det valgte niveau, uden opvarmning og regnestykke. Svarene logges i `answers`, men der gives ingen XP, streak, Leitner- eller træfsikkerhedsændring, og niveauet flyttes ikke. Status har "Samme niveau igen". Kortet er den fælles komponent `src/ui/VaelgNiveau.tsx`.

@@ -62,6 +62,7 @@ describe('Placeringerne fra session 4a', () => {
     pointregnskab: {
       'Hjælp: Pointregnskab': null,
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
+      'Hjælp: Vælg niveau': null,
       'Hjælp: Husketeknikker': ['Husketeknikker', 'Blokke', 'Intervalkort'],
     },
     farvebehandling: {

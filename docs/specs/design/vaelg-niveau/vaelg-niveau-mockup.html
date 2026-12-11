@@ -1,0 +1,34 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock-up: Vælg niveau (Pointregnskab)</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;background:#f4f1ea;margin:0;padding:16px;color:#1d2a24}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.frame{background:#fff;border:1px solid #ccc;border-radius:12px;padding:12px}
+.m390{width:390px}.m1280{width:1000px}
+h1{font-size:14px;color:#666;margin:0 0 8px}
+.card{border:1px solid #d9d4c7;border-radius:12px;padding:14px;margin:10px 0;background:#fffdf8}
+.card h2{font-size:18px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+.i{font-size:14px;border:1px solid #999;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.note{color:#555;margin:0 0 10px;font-size:14px}
+.btn{display:block;width:100%;text-align:left;min-height:48px;padding:8px 12px;margin:6px 0;border:1px solid #2f6b4f;border-radius:10px;background:#fff;font:inherit;color:#1d2a24}
+.btn small{display:block;color:#555;font-size:13px}
+.btn .tag{float:right;font-size:12px;background:#2f6b4f;color:#fff;border-radius:8px;padding:1px 8px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+</style>
+<body><div class="wrap">
+<div class="frame m390"><h1>390 px · Pointregnskab, forside</h1>
+<div class="card"><h2>I dag</h2><p class="note">Niveau 3 · 4 kort til opvarmning · lynrunde</p><button class="btn">Start dagens session</button></div>
+<div class="card"><h2>Vælg niveau <span class="i">i</span></h2><p class="note">En session med fire opgaver af ét niveau.</p>
+<button class="btn">Niveau 1<small>ét interval og én uset honnør</small></button>
+<button class="btn">Niveau 2<small>ét interval og flere usete honnører</small></button>
+<button class="btn">Niveau 3 <span class="tag">Dit niveau</span><small>to intervaller, så restintervallet skal bruges</small></button>
+<button class="btn">Niveau 4<small>løbende tælling uden regnskabspanel</small></button>
+<button class="btn">Niveau 5<small>fuldt regnskab med længder</small></button></div></div>
+<div class="frame m390"><h1>390 px · status efter valgt session</h1>
+<div class="card"><h2>Niveau 4 · færdig</h2><p>3 af 4 rigtige.</p><p class="note">Svarene tæller i statistikken, men giver ingen XP og flytter ikke dit niveau (3).</p>
+<button class="btn">Samme niveau igen</button><button class="btn">Færdig</button></div></div>
+<div class="frame m1280" style="width:min(1000px,100%)"><h1>Fra 1000 px · kortet i højre spalte</h1>
+<div class="cols"><div class="card"><h2>I dag</h2><p class="note">Niveau 3 · 4 kort til opvarmning · lynrunde</p><button class="btn">Start dagens session</button></div>
+<div class="card"><h2>Vælg niveau <span class="i">i</span></h2><p class="note">En session med fire opgaver af ét niveau.</p>
+<button class="btn">Niveau 1</button><button class="btn">Niveau 2</button><button class="btn">Niveau 3 <span class="tag">Dit niveau</span></button><button class="btn">Niveau 4</button><button class="btn">Niveau 5</button></div></div></div>
+</div></body></html>

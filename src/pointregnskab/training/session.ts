@@ -2,7 +2,7 @@ import { dayOf } from '../../engine/dates';
 import { mulberry32, type Rng } from '../../engine/rng';
 import { completeDay } from '../../engine/streak';
 import { addXp } from '../../engine/xp';
-import { makeTask, type Exercise, type PointTask } from '../model/generator';
+import { makeTask, type Exercise, type Level, type PointTask } from '../model/generator';
 import { ANSWER_LOG_SIZE, type PrAnswerEntry, type PrSaved } from '../storage';
 import { DECK_FAST_MS, deckCorrect, deckTask, reviewCard, warmupQueue, type DeckAnswer, type DeckTask } from './deck';
 import { nextLevel, pushAccuracy } from './progression';
@@ -25,6 +25,9 @@ export const LEVEL_EXERCISES: readonly Exercise[] = ['running', 'can', 'who', 'f
 
 export const BOSS_EVERY = 7;
 
+/** Vælg niveau (SPEC-vaelg-niveau.md): en session med fire opgaver af ét valgt niveau. */
+export const CHOSEN_TASKS = 4;
+
 export type PrStep =
   | { kind: 'deck'; task: DeckTask }
   | { kind: 'task'; phase: 'sum' | 'level'; task: PointTask }
@@ -38,6 +41,8 @@ export interface PrSession {
   phaseStarted: number;
   /** Ugens boss: hver 7. session, dobbelt XP. */
   boss: boolean;
+  /** Vælg niveau: det valgte niveau. Sessionen giver ingen XP og ingen streak og flytter hverken niveau eller kort. */
+  chosen?: Level;
   /** Opvarmningens kort, der endnu ikke er stillet. */
   queue: string[];
   /** Antal trin indtil nu; giver hvert trin sit eget seed. */
@@ -59,7 +64,10 @@ const todayOf = (saved: PrSaved, now: number) => dayOf(now, saved.settings.daySt
 /** Er den næste session ugens boss? Hver 7. session. */
 export const isBossSession = (saved: PrSaved): boolean => (saved.sessions.length + 1) % BOSS_EVERY === 0;
 
-export function startPrSession(saved: PrSaved, now: number, seed: number): PrSession {
+export function startPrSession(saved: PrSaved, now: number, seed: number, chosen?: Level): PrSession {
+  if (chosen) {
+    return { seed, started: now, phase: 'level', phaseStarted: now, boss: false, chosen, queue: [], count: 0, levelTasks: 0, xp: 0, correct: 0, total: 0, step: null, shownAt: now };
+  }
   return {
     seed,
     started: now,
@@ -87,6 +95,7 @@ function enter(s: PrSession, phase: PrPhase, now: number): PrSession {
 
 /** Registrerer sessionen og streaken, når status vises. */
 function finish(s: PrSession, saved: PrSaved, now: number): PrSaved {
+  if (s.chosen) return saved;
   const day = todayOf(saved, now);
   return {
     ...saved,
@@ -109,7 +118,9 @@ export function nextPrStep(session: PrSession, saved: PrSaved, now: number): { s
   if (s.phase === 'sum' && elapsed() >= PR_PHASE_MS.sum) s = enter(s, 'level', now);
   if (
     s.phase === 'level' &&
-    (s.levelTasks >= LEVEL_TASKS.max || (s.levelTasks >= LEVEL_TASKS.min && elapsed() >= PR_PHASE_MS.level))
+    (s.chosen
+      ? s.levelTasks >= CHOSEN_TASKS
+      : s.levelTasks >= LEVEL_TASKS.max || (s.levelTasks >= LEVEL_TASKS.min && elapsed() >= PR_PHASE_MS.level))
   ) {
     s = enter(s, 'status', now);
     return { session: { ...s, step: { kind: 'status' }, shownAt: now }, saved: finish(s, saved, now) };
@@ -123,7 +134,7 @@ export function nextPrStep(session: PrSession, saved: PrSaved, now: number): { s
   else {
     const choices = LEVEL_EXERCISES.filter((e) => e !== s.lastExercise);
     const exercise: Exercise = s.boss ? 'full' : choices[rng.int(choices.length)];
-    step = { kind: 'task', phase: 'level', task: makeTask(exercise, saved.level, rng.uint32()) };
+    step = { kind: 'task', phase: 'level', task: makeTask(exercise, s.chosen ?? saved.level, rng.uint32()) };
     s = { ...s, lastExercise: exercise };
   }
   return { session: { ...s, step, count: s.count + 1, shownAt: now }, saved };
@@ -172,7 +183,8 @@ export function answerPrTask(
   if (s.step?.kind !== 'task') throw new Error('Ingen opgave at svare på');
   const { task, phase } = s.step;
   const ms = Math.max(0, now - s.shownAt);
-  const graded = grade(task, answer, ms, s.boss);
+  const graded0 = grade(task, answer, ms, s.boss);
+  const graded: Graded = s.chosen ? { ...graded0, xp: 0 } : graded0;
   const entry: PrAnswerEntry = {
     day: todayOf(saved, now),
     exercise: task.exercise,
@@ -181,6 +193,14 @@ export function answerPrTask(
     ms,
     ...(graded.overconfident ? { overconfident: true as const } : {}),
   };
+  if (s.chosen) {
+    // Vælg niveau: kun svarloggen; XP, træfsikkerhed, visningstid og niveau er uændrede.
+    return {
+      session: { ...s, correct: s.correct + graded.score, total: s.total + 1, levelTasks: s.levelTasks + 1, step: null },
+      saved: { ...saved, answers: [...(saved.answers ?? []), entry].slice(-ANSWER_LOG_SIZE) },
+      graded,
+    };
+  }
   let next: PrSaved = {
     ...saved,
     xp: addXp(saved.xp, graded.xp),
