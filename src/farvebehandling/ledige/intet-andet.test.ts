@@ -3,15 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../sprog/danskTekst';
 
 /*
- * Accepttest 7 i SPEC-ledige-pladser.md: `npm test` er grøn, og intet uden for Afgrænsningen er ændret siden
- * `v60-foer-ledige-pladser` (main før opgave I). Når grenen er flettet, afgrænses sammenligningen til fletningen, som
- * `src/spilplan/skaerme/intet-andet.test.ts` er det til `f7b0df2`. Mangler tagget (fx i GitHub Actions), springes testen over.
+ * Accepttest 7 i SPEC-ledige-pladser.md: `npm test` er grøn, og intet uden for Afgrænsningen er ændret af opgave I.
+ * Sammenligningen er afgrænset til fletningen `328dd24` (PR 2) og dens forælder `53b0ea2` (main før opgave I), som
+ * `src/spilplan/skaerme/intet-andet.test.ts` er det til `f7b0df2`. Mangler en af dem (fx i GitHub Actions med lav historik), springes testen over.
  *
  * Nyt og ændret er tilladt i `src/farvebehandling/` og de få filer nedenfor. Eksisterende testfiler må kun rettes, hvis de
  * tæller opgavetyper. De andre spor og motoren er uændrede.
  */
 
-const TAG = 'v60-foer-ledige-pladser';
+/** Main før opgave I (tagget `v60-foer-ledige-pladser` er kun lokalt) og fletningen af PR 2. */
+const FOER = '53b0ea2';
+const EFTER = '328dd24';
 const MAPPER = ['src/farvebehandling/', 'docs/specs/design/ledige-pladser/'];
 const FILER = [
   'SPEC-ledige-pladser.md',
@@ -30,9 +32,10 @@ const RETTEDE_TESTE = ['src/app/info-og-knapper/knapper.test.tsx'];
 
 const git = (...args: string[]): string => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
-function harTag(): boolean {
+function harCommits(): boolean {
   try {
-    git('rev-parse', '--verify', '--quiet', `refs/tags/${TAG}^{commit}`);
+    git('rev-parse', '--verify', '--quiet', `${FOER}^{commit}`);
+    git('rev-parse', '--verify', '--quiet', `${EFTER}^{commit}`);
     return true;
   } catch {
     return false;
@@ -42,10 +45,9 @@ function harTag(): boolean {
 const erTest = (f: string) => /\.test\.tsx?$/.test(f);
 
 function aendringer(): [string, string][] {
-  const felter = git('diff', '--name-status', '-z', '--no-renames', TAG, '--').split('\0').filter(Boolean);
+  const felter = git('diff', '--name-status', '-z', '--no-renames', FOER, EFTER, '--').split('\0').filter(Boolean);
   const ud: [string, string][] = [];
   for (let i = 0; i < felter.length; i += 2) ud.push([felter[i], felter[i + 1]]);
-  for (const f of git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean)) ud.push(['A', f]);
   return ud;
 }
 
@@ -61,8 +63,8 @@ export function fejl(liste: [string, string][]): string[] {
 }
 
 describe('Intet andet er ændret (accepttest 7)', () => {
-  it('kun de tilladte filer er ændret siden main før opgave I', (ctx) => {
-    if (!harTag()) ctx.skip(`Tagget ${TAG} findes ikke her (fx i GitHub Actions, der henter uden tags), så testen kører kun lokalt.`);
+  it('kun de tilladte filer er ændret af opgave I', (ctx) => {
+    if (!harCommits()) ctx.skip(`Fletningen ${EFTER} findes ikke her (fx i GitHub Actions med lav historik), så testen kører kun lokalt.`);
     expect(fejl(aendringer())).toEqual([]);
   });
 
