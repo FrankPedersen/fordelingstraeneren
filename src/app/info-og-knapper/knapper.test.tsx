@@ -89,6 +89,7 @@ describe('Placeringerne fra session 4a', () => {
     haandevaluering: {
       'Hjælp: Håndevaluering': ['Håndevaluering', 'Niveau'],
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
+      'Hjælp: Vælg niveau': null,
       'Hjælp: Husketeknikker': null,
     },
     indstillinger: {

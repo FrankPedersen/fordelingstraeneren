@@ -150,7 +150,8 @@
     "En session tager ca. 5 minutter: opvarmning (45 s), lynrunde (45 s), niveauopgaver (150 s) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig. Dagen tæller i streaken, når status vises.",
     "Håndevaluering træner at regne din hånd og at vælge niveau ud fra parrets point. Modellen er hp og støttepoint: hp for begge hænder, og bordet tæller støttepoint, når det har mindst 3 trumf. Under Indstillinger kan Franks P-model vælges i stedet. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.",
     "Modellen, dit niveau og Håndevalueringens egen eksport og import.",
-    "Nøgletallene og huskereglerne med hp og støttepoint. Ankrene, reglen for støttepoint, korthed, kortfarvepoint pr. mønster og hvad makker skal have øves i opvarmningen."
+    "Nøgletallene og huskereglerne med hp og støttepoint. Ankrene, reglen for støttepoint, korthed, kortfarvepoint pr. mønster og hvad makker skal have øves i opvarmningen.",
+    "Her øver du ét niveau ad gangen: fire opgaver af det niveau, du vælger, uden opvarmning og lynrunde. Svarene tæller i statistikken, men giver ingen XP og ingen streak og ændrer ikke dit tilpassede niveau."
   ],
   "da · haandevaluering/indstillinger": [
     "Håndevaluering har sine egne data. En kopi kan eksporteres som fil; en import viser først et resumé og erstatter så dataene her. De andre spors data røres ikke.",
@@ -1061,7 +1062,8 @@
     "Hand evaluation trains valuing your hand and choosing the level from the pair's points. The model is HCP and support points: HCP for both hands, and dummy counts support points when it has at least 3 trumps. Frank's P model can be chosen under Settings instead. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.",
     "The key numbers and rules with HCP and support points. The anchors, the rule for support points, shortness, shortness points per pattern and what partner needs are practised in the warm-up.",
     "The model, your level and the separate export and import of your Hand evaluation data.",
-    "Today's plan: a warm-up with key numbers and shortness points per pattern (the cards the Leitner system has scheduled for today, and up to 3 new ones), a lightning round with HCP and tasks at your level."
+    "Today's plan: a warm-up with key numbers and shortness points per pattern (the cards the Leitner system has scheduled for today, and up to 3 new ones), a lightning round with HCP and tasks at your level.",
+    "Here you practise one level at a time: four tasks of the level you choose, without the warm-up and the lightning round. The answers count in the statistics, but give no XP and no streak and do not change your adapted level."
   ],
   "en · haandevaluering/indstillinger": [
     "Hand evaluation has its own data. A copy can be exported as a file; an import first shows a summary and then replaces the data here. The data of the other tracks is not touched.",

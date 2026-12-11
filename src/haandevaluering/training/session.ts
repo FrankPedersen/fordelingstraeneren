@@ -2,7 +2,7 @@ import { dayOf } from '../../engine/dates';
 import { mulberry32, type Rng } from '../../engine/rng';
 import { completeDay } from '../../engine/streak';
 import { addXp } from '../../engine/xp';
-import { exercisesFor, makeTaskFor, type Exercise, type HandTask } from '../model/generator';
+import { exercisesFor, makeTaskFor, type Exercise, type HandTask, type Level } from '../model/generator';
 import type { Model } from '../model/normalmodel';
 import { ANSWER_LOG_SIZE, modelOf, type HeAnswerEntry, type HeSaved } from '../storage';
 import { DECK_FAST_MS, deckCorrect, deckTask, reviewCard, warmupQueue, type DeckTask } from './deck';
@@ -17,6 +17,9 @@ import { grade, XP, type Graded, type HandAnswer } from './scoring';
 export const HE_PHASE_MS = { warmup: 45_000, lightning: 45_000, level: 150_000, status: 30_000 } as const;
 
 export type HePhase = keyof typeof HE_PHASE_MS;
+
+/** Vælg niveau (SPEC-vaelg-niveau.md): en session med fire opgaver af ét valgt niveau. */
+export const CHOSEN_TASKS = 4;
 
 export type HeStep =
   | { kind: 'deck'; task: DeckTask }
@@ -46,12 +49,17 @@ export interface HeSession {
   step: HeStep | null;
   /** Hvornår det aktuelle trin blev vist. */
   shownAt: number;
+  /** Vælg niveau: det valgte niveau. Ingen XP, streak, Leitner eller niveauflyt; kun svarloggen skrives. */
+  chosen?: Level;
 }
 
 const todayOf = (saved: HeSaved, now: number) => dayOf(now, saved.settings.dayStartsAtHour);
 
-export function startHeSession(saved: HeSaved, now: number, seed: number): HeSession {
+export function startHeSession(saved: HeSaved, now: number, seed: number, chosen?: Level): HeSession {
   const model = modelOf(saved);
+  if (chosen) {
+    return { seed, model, started: now, phase: 'level', phaseStarted: now, queue: [], count: 0, xp: 0, correct: 0, total: 0, step: null, shownAt: now, chosen };
+  }
   return {
     seed,
     model,
@@ -78,6 +86,7 @@ function enter(s: HeSession, phase: HePhase, now: number): HeSession {
 
 /** Registrerer sessionen og streaken, når status vises. */
 function finish(s: HeSession, saved: HeSaved, now: number): HeSaved {
+  if (s.chosen) return saved;
   const day = todayOf(saved, now);
   return {
     ...saved,
@@ -98,7 +107,7 @@ export function nextHeStep(session: HeSession, saved: HeSaved, now: number): { s
   const elapsed = () => now - s.phaseStarted;
   if (s.phase === 'warmup' && (elapsed() >= HE_PHASE_MS.warmup || !s.queue.length)) s = enter(s, 'lightning', now);
   if (s.phase === 'lightning' && elapsed() >= HE_PHASE_MS.lightning) s = enter(s, 'level', now);
-  if (s.phase === 'level' && elapsed() >= HE_PHASE_MS.level) {
+  if (s.phase === 'level' && (s.chosen ? s.total >= CHOSEN_TASKS : elapsed() >= HE_PHASE_MS.level)) {
     s = enter(s, 'status', now);
     return { session: { ...s, step: { kind: 'status' }, shownAt: now }, saved: finish(s, saved, now) };
   }
@@ -109,7 +118,7 @@ export function nextHeStep(session: HeSession, saved: HeSaved, now: number): { s
   if (s.phase === 'warmup') step = { kind: 'deck', task: deckTask(s.queue[0], rng) };
   else if (s.phase === 'lightning') step = { kind: 'task', phase: 'lightning', task: makeTaskFor(s.model, 'honors', rng.uint32()) };
   else {
-    const all = exercisesFor(saved.level, s.model);
+    const all = exercisesFor(s.chosen ?? saved.level, s.model);
     const choices = all.length > 1 ? all.filter((e) => e !== s.lastExercise) : all;
     const exercise = choices[rng.int(choices.length)];
     step = { kind: 'task', phase: 'level', task: makeTaskFor(s.model, exercise, rng.uint32()) };
@@ -152,17 +161,26 @@ export function answerHeTask(
   if (s.step?.kind !== 'task') throw new Error('Ingen opgave at svare på');
   const { task, phase } = s.step;
   const ms = Math.max(0, now - s.shownAt);
-  const graded = grade(task, answer, ms);
+  const graded0 = grade(task, answer, ms);
+  const graded: Graded = s.chosen ? { ...graded0, xp: 0 } : graded0;
   const entry: HeAnswerEntry = {
     day: todayOf(saved, now),
     exercise: task.exercise,
-    level: saved.level,
+    level: s.chosen ?? saved.level,
     score: graded.score,
     ms,
     seed: task.seed,
     phase,
     model: task.model ?? 'p',
   };
+  if (s.chosen) {
+    // Vælg niveau: kun svarloggen; XP, træfsikkerhed og niveau er uændrede.
+    return {
+      session: { ...s, correct: s.correct + graded.score, total: s.total + 1, step: null },
+      saved: { ...saved, answers: [...(saved.answers ?? []), entry].slice(-ANSWER_LOG_SIZE) },
+      graded,
+    };
+  }
   let next: HeSaved = {
     ...saved,
     xp: addXp(saved.xp, graded.xp),
