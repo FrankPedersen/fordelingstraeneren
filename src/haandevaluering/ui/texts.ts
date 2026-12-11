@@ -339,6 +339,8 @@ const DA = {
     dd: {
       frequencies: (n: number, game: number, slam: number, trump: string, lo: string, hi: string) =>
         `Dobbeltdummy (perfekt spil med alle kort synlige, typisk ${lo}–${hi} stik for optimistisk): Nord–Syd fik mindst 10 stik i ${game} af ${n} fordelinger af Øst og Vest (4${trump}) og mindst 12 stik i ${slam} (6${trump}).`,
+      gameFrequency: (n: number, game: number, trump: string, lo: string, hi: string) =>
+        `Dobbeltdummy (perfekt spil med alle kort synlige, typisk ${lo}–${hi} stik for optimistisk): Nord–Syd fik mindst 10 stik i ${game} af ${n} fordelinger af Øst og Vest (4${trump}).`,
       wasted: (parts: string[]) => `Honnører over makkers korthed er ofte spildte: ${parts.join('; ')}.`,
       wastedPart: (cards: string, opposite: number) => `${cards} over makkers ${opposite} kort`,
       weakTrumps: (top: number) => `Parret har kun ${top} af de fem øverste trumfkort (E, K, D, B, 10).`,
@@ -739,6 +741,8 @@ const EN: Texts = {
     dd: {
       frequencies: (n: number, game: number, slam: number, trump: string, lo: string, hi: string) =>
         `Double dummy (perfect play with all cards visible, typically ${lo}–${hi} tricks too optimistic): North–South took at least 10 tricks in ${game} of ${n} East–West layouts (4${trump}) and at least 12 tricks in ${slam} (6${trump}).`,
+      gameFrequency: (n: number, game: number, trump: string, lo: string, hi: string) =>
+        `Double dummy (perfect play with all cards visible, typically ${lo}–${hi} tricks too optimistic): North–South took at least 10 tricks in ${game} of ${n} East–West layouts (4${trump}).`,
       wasted: (parts: string[]) => `Honors opposite partner's shortage are often wasted: ${parts.join('; ')}.`,
       wastedPart: (cards: string, opposite: number) => `${cards} opposite partner's ${opposite} cards`,
       weakTrumps: (top: number) => `The pair has only ${top} of the five top trump cards (A, K, Q, J, 10).`,

@@ -95,6 +95,8 @@ export type PFacit =
       tricks: number;
       decision: Decision;
       right: Method;
+      /** Facit fra dobbeltdummy, når opgaven er en fordeling fra puljen (G1); ellers udeladt. */
+      dd?: DdFacit;
     }
   | {
       exercise: 'strain';
@@ -203,7 +205,10 @@ function pFacitOf(task: HandTask): PFacit {
     }
     case 'compare': {
       const m = compareMethods(task.hands, task.trump);
-      if (m.right === null) throw new Error(`Opgave 8 uden facit (seed ${task.seed})`);
+      const dd = ddFacit(task);
+      // Fra puljen er den rigtige metode den, der rammer dobbeltdummy-kontrakten; ellers P-modellens beslutning.
+      const right: Method | null = dd ? (m.hcp.decision === dd.kontrakt ? 'hcp' : 'zar') : m.right;
+      if (right === null) throw new Error(`Opgave 8 uden facit (seed ${task.seed})`);
       const zar = [zarPoints(S), zarPoints(N)];
       return {
         exercise: 'compare',
@@ -215,8 +220,9 @@ function pFacitOf(task: HandTask): PFacit {
         you: pOf(S, { trump: task.trump }),
         partner: pOf(N, { trump: task.trump }),
         tricks: expectedTricks(m.P),
-        decision: m.decision,
-        right: m.right,
+        decision: dd ? dd.kontrakt : m.decision,
+        right,
+        ...(dd ? { dd } : {}),
       };
     }
     case 'strain': {

@@ -2,6 +2,7 @@
 
     python tools/haandevaluering/byg_dd_pulje.py                 skriver src/haandevaluering/content/dd-pulje.json
     python tools/haandevaluering/byg_dd_pulje.py --antal 40      en lille prøve (til en anden mappe med --ud)
+    python tools/haandevaluering/byg_dd_pulje.py --sammenlign    skriver src/haandevaluering/content/dd-sammenlign.json (opgave 8)
 
 Fordelingerne er Nord og Syd fra bridge-models `fit_deals.csv` (kopi i tools/haandevaluering/raa/; 11.168 par med 8+
 majorfit). CSV-filen har kun Nord og Syd, så dens stik hører til en Øst-Vest-fordeling, der ikke er gemt og ikke kan
@@ -115,6 +116,63 @@ def kontrakt_af_fordeling(antal: list) -> str:
     return "grand" if holder(13) else "slam" if holder(12) else "game" if holder(10) else "partscore"
 
 
+def zar(hand: list) -> int:
+    """ZP = hp + kontroller (es 2, konge 1) + (a + b) + (a - d) (MODEL.md 5)."""
+    es = sum(1 for c in hand if c % 13 == 12)
+    konger = sum(1 for c in hand if c % 13 == 11)
+    a, b, _, d = sorted(laengder(hand), reverse=True)
+    return hp(hand) + 2 * es + konger + a + b + (a - d)
+
+
+HP_UDGANG, ZAR_UDGANG = 23, 52  # p-model.json: hcpMetode.udgang og zar.udgang
+SAMMENLIGN = REPO / "src" / "haandevaluering" / "content" / "dd-sammenlign.json"
+
+
+def sammenlign(a) -> None:
+    """Puljen til opgave 8: par, hvor hp (udgang fra 23) og Zar (fra 52) er uenige om udgang, med dobbeltdummy-facit.
+
+    Kun par, hvor udgangen holder i højst 20 eller mindst 30 af 50 fordelinger (så der er et klart svar), og hvor lilleslem
+    højst holder i 24: opgaven kender kun udgang og delkontrakt. Halvdelen har udgang som facit og halvdelen delkontrakt.
+    """
+    from multiprocessing import Pool
+
+    raekker = list(csv.DictReader(open(CSV, encoding="utf-8")))
+    indeks = []
+    for i, r in enumerate(raekker):
+        nord, syd = fra_pbn(r["nord"]), fra_pbn(r["syd"])
+        if (hp(nord) + hp(syd) >= HP_UDGANG) != (zar(nord) + zar(syd) >= ZAR_UDGANG):
+            indeks.append(i)
+    print("kandidater (hp og Zar uenige):", len(indeks))
+    random.Random("udvalg:sammenlign").shuffle(indeks)
+    halv = a.antal_sammenlign // 2
+    udgang, delkontrakt, pos = [], [], 0
+    with Pool() as pool:
+        while pos < len(indeks) and (len(udgang) < halv or len(delkontrakt) < halv):
+            opgaver = [(f"fit:{i}", fra_pbn(raekker[i]["nord"]), fra_pbn(raekker[i]["syd"]), raekker[i]["trumffarve"]) for i in indeks[pos: pos + 100]]
+            for (id_, nord, syd, t), ant in zip(opgaver, pool.map(stik_for, opgaver, chunksize=4)):
+                game, slam = sum(ant[10:]), sum(ant[12:])
+                if slam >= 25 or 20 < game < 30:
+                    continue
+                post = {"id": id_, "gruppe": "sammenlign", "trumf": t, "nord": pbn_haand(nord), "syd": pbn_haand(syd), "fordeling": ant}
+                (udgang if game >= 30 else delkontrakt).append(post)
+            pos += 100
+            print(f"  {pos} regnet: udgang {len(udgang)}, delkontrakt {len(delkontrakt)}", flush=True)
+    pulje = sorted(udgang[:halv] + delkontrakt[:halv], key=lambda p: int(p["id"].split(":")[1]))
+    from importlib.metadata import version
+
+    ud = {
+        "kilde": "tools/haandevaluering/byg_dd_pulje.py --sammenlign på bridge-model/data/fit_deals.csv; Øst og Vest 50 gange fra seed; stik med DDS",
+        "dds": f"endplay {version('endplay')}",
+        "hpUdgang": HP_UDGANG,
+        "zarUdgang": ZAR_UDGANG,
+        "oestVestFordelinger": FORDELINGER,
+        "fordelinger": pulje,
+    }
+    a.ud_sammenlign.parent.mkdir(parents=True, exist_ok=True)
+    a.ud_sammenlign.write_text(json.dumps(ud, ensure_ascii=False, separators=(",", ":")).replace('},{"id"', '},\n{"id"') + "\n", encoding="utf-8")
+    print("skrevet:", a.ud_sammenlign, len(pulje), "par")
+
+
 def main() -> None:
     from multiprocessing import Pool
 
@@ -122,7 +180,12 @@ def main() -> None:
     ap.add_argument("--antal", type=int, default=PR_GRAENSE, help="par pr. grænse (standard 300)")
     ap.add_argument("--traek", type=int, default=400, help="par pr. grænse, der regnes igennem (standard 400)")
     ap.add_argument("--ud", type=Path, default=UD)
+    ap.add_argument("--sammenlign", action="store_true", help="puljen til opgave 8 i stedet for opgave 4")
+    ap.add_argument("--antal-sammenlign", type=int, default=200)
+    ap.add_argument("--ud-sammenlign", type=Path, default=SAMMENLIGN)
     a = ap.parse_args()
+    if a.sammenlign:
+        return sammenlign(a)
     fejl_antal = round(a.antal * FEJL_ANDEL / PR_GRAENSE)
 
     raekker = list(csv.DictReader(open(CSV, encoding="utf-8")))

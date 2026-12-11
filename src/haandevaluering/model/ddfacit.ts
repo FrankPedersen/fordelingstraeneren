@@ -1,6 +1,7 @@
 import type { Hands } from '../../domain/dealer';
 import { mulberry32 } from '../../engine/rng';
 import pulje from '../content/dd-pulje.json';
+import sammenlign from '../content/dd-sammenlign.json';
 import type { HandTask } from './generator';
 import { NORMAL_LIMITS } from './normalmodel';
 import { parseHand } from './hand';
@@ -16,7 +17,7 @@ export interface DdDeal {
   /** Rækken i bridge-models `fit_deals.csv`, fx "fit:123". */
   id: string;
   /** Grænsen, parret er valgt omkring: 25 (udgang) eller 31 (lilleslem). */
-  gruppe: 25 | 31;
+  gruppe: 25 | 31 | 'sammenlign';
   /** Trumffarven: S eller H. */
   trumf: 'S' | 'H';
   nord: string;
@@ -26,6 +27,12 @@ export interface DdDeal {
 }
 
 export const ddPulje = (): readonly DdDeal[] => pulje.fordelinger as DdDeal[];
+
+/** Puljen til opgave 8: par, hvor hp og Zar er uenige om udgang, med et klart svar (højst 20 eller mindst 30 af 50). */
+export const ddSammenlign = (): readonly DdDeal[] => sammenlign.fordelinger as DdDeal[];
+
+/** Nøglen i en opgave fra den anden pulje begynder med dette, fordi samme række kan stå i begge. */
+const SAMMENLIGN_PREFIX = 's:';
 
 /** Antal fordelinger, hvor Nord–Syd får mindst `stik` stik. */
 export const holder = (fordeling: readonly number[], stik: number) => fordeling.slice(stik).reduce((a, b) => a + b, 0);
@@ -70,24 +77,30 @@ export function ddFacitOf(deal: DdDeal): DdFacit {
 }
 
 /**
- * Opgave 4 med en fordeling fra puljen (udgang og lilleslem lige ofte); samme seed giver samme opgave. Øst og Vest er ikke
- * en del af opgaven (facit gælder alle 50 fordelinger af dem); `hands` har resten af kortene delt i to, så typen er hel.
+ * Opgave 4 eller 8 med en fordeling fra puljen; samme seed giver samme opgave. Opgave 4 har udgang og lilleslem lige ofte.
+ * Øst og Vest er ikke en del af opgaven (facit gælder alle 50 fordelinger af dem); `hands` har resten af kortene delt i to,
+ * så typen er hel.
  */
-export function makeDdTask(exercise: 'decision', seed: number): HandTask {
+export function makeDdTask(exercise: 'decision' | 'compare', seed: number, model?: 'normal'): HandTask {
   const rng = mulberry32(seed);
-  const limit = [NORMAL_LIMITS.game, NORMAL_LIMITS.slam][rng.int(2)];
-  const group = ddPulje().filter((d) => d.gruppe === limit);
+  const limit = exercise === 'decision' ? [NORMAL_LIMITS.game, NORMAL_LIMITS.slam][rng.int(2)] : 0;
+  const group = exercise === 'decision' ? ddPulje().filter((d) => d.gruppe === limit) : ddSammenlign();
   const deal = group[rng.int(group.length)];
   const N = parseHand(deal.nord), S = parseHand(deal.syd);
   const rest = Array.from({ length: 52 }, (_, c) => c).filter((c) => !N.includes(c) && !S.includes(c));
   const hands: Hands = { N, S, E: rest.slice(0, 13), W: rest.slice(13) };
-  return { exercise, seed, hands, trump: deal.trumf === 'S' ? 0 : 1, limit, model: 'normal', pool: deal.id };
+  const trump = deal.trumf === 'S' ? 0 : 1;
+  const extra = model ? { model } : {};
+  if (exercise === 'compare') return { exercise, seed, hands, trump, pool: SAMMENLIGN_PREFIX + deal.id, ...extra };
+  return { exercise, seed, hands, trump, limit, pool: deal.id, ...extra, model: 'normal' };
 }
 
 /** Facit fra dobbeltdummy; null for en opgave fra kortgiveren, så gælder modellens facit. */
 export function ddFacit(task: HandTask): DdFacit | null {
   if (!task.pool) return null;
-  const deal = ddPulje().find((d) => d.id === task.pool);
+  const sam = task.pool.startsWith(SAMMENLIGN_PREFIX);
+  const id = sam ? task.pool.slice(SAMMENLIGN_PREFIX.length) : task.pool;
+  const deal = (sam ? ddSammenlign() : ddPulje()).find((d) => d.id === id);
   if (!deal) throw new Error(`Fordelingen ${task.pool} findes ikke i puljen`);
   return ddFacitOf(deal);
 }

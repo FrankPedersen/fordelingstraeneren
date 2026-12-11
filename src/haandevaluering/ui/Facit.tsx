@@ -4,7 +4,8 @@ import { formatDecimal } from '../../engine/format';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
 import type { HandTask } from '../model/generator';
-import { observations, relevant } from '../model/laesBordet';
+import type { DdFacit } from '../model/ddfacit';
+import { observations, relevant, type Observation } from '../model/laesBordet';
 import { NORMAL_LIMITS, NORMAL_MODEL, normalContract, type NormalBreakdown } from '../model/normalmodel';
 import { DECISIONS as ORDER } from '../model/pmodel';
 import {
@@ -139,15 +140,7 @@ function normalSentences(task: HandTask, facit: NormalFacit): string[] {
         if (dd.kontrakt !== contract) {
           // Læs bordet: det, der kan ses i Nord–Syds hænder, og som oftest følger med, når modellen tager fejl.
           const seen = relevant(observations(task.hands, task.trump), ORDER.indexOf(contract) > ORDER.indexOf(dd.kontrakt) ? 'over' : 'under');
-          for (const o of seen) {
-            if (o.kind === 'wasted') {
-              const cards = (suit: number, ranks: number[]) => ranks.map((r, i) => (i ? TEXT.card(suit * 13 + r).slice(1) : TEXT.card(suit * 13 + r))).join('');
-              out.push(D.wasted(o.suits.map((x) => D.wastedPart(cards(x.suit, x.honors), x.opposite))));
-            } else if (o.kind === 'weakTrumps') out.push(D.weakTrumps(o.top));
-            else if (o.kind === 'strongTrumps') out.push(D.strongTrumps(o.top));
-            else if (o.kind === 'eightTrumps') out.push(D.eightTrumps);
-            else out.push(D.extraTrumps(o.trumps));
-          }
+          out.push(...observationSentences(seen));
           // Uden iagttagelse nævnes kun en sum tæt på grænsen, og kun når kontrakterne er ét trin fra hinanden.
           if (!seen.length && Math.abs(ORDER.indexOf(contract) - ORDER.indexOf(dd.kontrakt)) === 1 && Math.abs(points - task.limit) <= 1) out.push(D.nearLimit(points, task.limit));
         }
@@ -169,6 +162,30 @@ function normalSentences(task: HandTask, facit: NormalFacit): string[] {
       return out;
     }
   }
+}
+
+/** Iagttagelserne som sætninger (G1, læs bordet). */
+function observationSentences(seen: readonly Observation[]): string[] {
+  const D = TEXT.normal.dd;
+  const cards = (suit: number, ranks: number[]) => ranks.map((r, i) => (i ? TEXT.card(suit * 13 + r).slice(1) : TEXT.card(suit * 13 + r))).join('');
+  return seen.map((o) => {
+    if (o.kind === 'wasted') return D.wasted(o.suits.map((x) => D.wastedPart(cards(x.suit, x.honors), x.opposite)));
+    if (o.kind === 'weakTrumps') return D.weakTrumps(o.top);
+    if (o.kind === 'strongTrumps') return D.strongTrumps(o.top);
+    if (o.kind === 'eightTrumps') return D.eightTrumps;
+    return D.extraTrumps(o.trumps);
+  });
+}
+
+/** Opgave 8 fra puljen: hp og Zar med tal, dobbeltdummys frekvens, hvem der har ret, og det, der kan ses i hænderne. */
+function compareFromPool(task: HandTask, facit: Extract<PFacit, { exercise: 'compare' }>, dd: DdFacit): string[] {
+  const D = TEXT.normal.dd;
+  const [lo, hi] = P_MODEL.dobbeltdummy.stik;
+  const out = [...methodLines(facit), D.gameFrequency(dd.antal, dd.game, SUIT_SYMBOLS[(task as unknown as { trump: number }).trump], formatDecimal(lo, 1), formatDecimal(hi, 1)), TEXT.compareRight(TEXT.methods[facit.right])];
+  const wrong = facit.right === 'hcp' ? facit.zar : facit.hcp;
+  const seen = relevant(observations(task.hands, (task as unknown as { trump: number }).trump), wrong.decision === 'game' ? 'over' : 'under');
+  out.push(...observationSentences(seen));
+  return out;
 }
 
 /** Facits sætninger, regnet af modellen (SPEC-haandevaluering.md, Layout: én sætning med begrundelsen og chancen). */
@@ -214,6 +231,7 @@ export function facitSentences(task: HandTask): string[] {
     case 'compare': {
       if (task.exercise !== 'compare') return [];
       const { you, partner, P } = facit;
+      if (facit.dd) return compareFromPool(task, facit, facit.dd);
       const out = [
         ...methodLines(facit),
         TEXT.pHand(TEXT.you, pParts(task.hands.S, you, task.trump), pointsText(you.p)),

@@ -1,6 +1,6 @@
 """Kontrollen af puljen (SPEC-haandevaluering-v2.md, G1, accepttest 3). Køres efter byg_dd_pulje.py.
 
-    python tools/haandevaluering/kontrol.py        regner hvert sjette par igen og skriver raa/kontrol.json
+    python tools/haandevaluering/kontrol.py        regner hvert sjette par i begge puljer igen og skriver raa/kontrol.json
 
 Puljen blev bygget med DDS' `solve_board` (Nord og Syd som spilfører). Her regnes fordelingen af stik igen for hvert sjette
 par (id'et i sorteret rækkefølge) med en anden indgang i DDS, tabellen `calc_dd_table`, i alle 50 Øst-Vest-fordelinger, som
@@ -18,7 +18,8 @@ sys.path.insert(0, str(HER))
 from byg_dd_pulje import FORDELINGER, oest_vest  # noqa: E402
 from dds import fra_pbn, pbn_haand  # noqa: E402
 
-PULJE = HER.parent.parent / "src" / "haandevaluering" / "content" / "dd-pulje.json"
+INDHOLD = HER.parent.parent / "src" / "haandevaluering" / "content"
+PULJER = {"pulje": INDHOLD / "dd-pulje.json", "sammenlign": INDHOLD / "dd-sammenlign.json"}
 UD = HER / "raa" / "kontrol.json"
 HVER = 6
 
@@ -38,14 +39,19 @@ def igen(x: dict) -> list:
 
 
 def main() -> int:
-    pulje = json.loads(PULJE.read_text(encoding="utf-8"))["fordelinger"]
-    udvalg = pulje[::HVER]
+    resultat = {}
+    ialt = 0
     with Pool() as pool:
-        resultat = pool.map(igen, udvalg, chunksize=2)
-    afvigelser = [{"id": x["id"], "pulje": x["fordeling"], "igen": r} for x, r in zip(udvalg, resultat) if x["fordeling"] != r]
-    UD.write_text(json.dumps({"pulje": len(pulje), "kontrolleret": [x["id"] for x in udvalg], "afvigelser": afvigelser}, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(udvalg)} par kontrolleret (hvert {HVER}.), {len(afvigelser)} afvigelser")
-    return 1 if afvigelser else 0
+        for navn, fil in PULJER.items():
+            pulje = json.loads(fil.read_text(encoding="utf-8"))["fordelinger"]
+            udvalg = pulje[::HVER]
+            igen_ = pool.map(igen, udvalg, chunksize=2)
+            afv = [{"id": x["id"], "pulje": x["fordeling"], "igen": r} for x, r in zip(udvalg, igen_) if x["fordeling"] != r]
+            resultat[navn] = {"pulje": len(pulje), "kontrolleret": [x["id"] for x in udvalg], "afvigelser": afv}
+            ialt += len(afv)
+            print(f"{navn}: {len(udvalg)} par kontrolleret (hvert {HVER}.), {len(afv)} afvigelser")
+    UD.write_text(json.dumps(resultat, indent=1) + "\n", encoding="utf-8")
+    return 1 if ialt else 0
 
 
 if __name__ == "__main__":

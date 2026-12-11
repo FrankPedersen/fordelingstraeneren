@@ -368,6 +368,8 @@ export function makeTask(exercise: Exercise, seed: number, limits: Limits = LIMI
 export function makeTaskFor(model: Model, exercise: Exercise, seed: number): HandTask {
   // Opgave 4 med den normale model er en fordeling fra puljen med dobbeltdummy-facit (SPEC-haandevaluering-v2.md, G1).
   if (model === 'normal' && exercise === 'decision') return makeDdTask('decision', seed);
+  // Opgave 8 med den normale model kommer fra puljen med dobbeltdummy-facit; P-modellens er uændret.
+  if (exercise === 'compare' && model === 'normal') return makeDdTask('compare', seed, 'normal');
   return model === 'p' ? makeTask(exercise, seed) : makeNormalTask(exercise, seed);
 }
 
