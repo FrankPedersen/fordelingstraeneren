@@ -78,6 +78,7 @@ describe('Placeringerne fra session 4a', () => {
     modspil: {
       'Hjælp: Modspil': null,
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
+      'Hjælp: Vælg niveau': null,
       'Hjælp: Metoderne': ['Metoderne', 'Indstillinger'],
     },
     'modspil/indstillinger': {

@@ -53,6 +53,11 @@ export interface MsSession {
   shownAt: number;
   /** Status: sessionen er gennemført og registreret. */
   done: boolean;
+  /**
+   * Vælg niveau (SPEC-vaelg-niveau.md): det valgte niveau. Sessionen har fire opgaver af det niveau uden repetition og
+   * giver ingen XP og ingen streak; den flytter hverken niveau eller Leitner-bunke og skriver ikke i svarloggen.
+   */
+  valgt?: Niveau;
 }
 
 const todayOf = (saved: MsSaved, now: number) => dayOf(now, saved.settings.dayStartsAtHour);
@@ -82,11 +87,12 @@ export function trakUdspil(niveau: Niveau, seed: number, profil: Profil): boolea
   return mulberry32((seed ^ 0x6d2b79f5) >>> 0).int(k + 1) === k;
 }
 
-export function startMsSession(saved: MsSaved, now: number, seed: number): MsSession {
+export function startMsSession(saved: MsSaved, now: number, seed: number, valgt?: Niveau): MsSession {
   return {
+    ...(valgt ? { valgt } : {}),
     seed,
     started: now,
-    queue: repetitionsKoe(saved, todayOf(saved, now)).slice(0, REPETITIONER),
+    queue: valgt ? [] : repetitionsKoe(saved, todayOf(saved, now)).slice(0, REPETITIONER),
     count: 0,
     xp: 0,
     correct: 0,
@@ -105,6 +111,7 @@ function seedFor(s: MsSession): number {
 
 /** Registrerer sessionen og streaken, når status vises. */
 function finish(s: MsSession, saved: MsSaved, now: number): MsSaved {
+  if (s.valgt) return saved;
   const day = todayOf(saved, now);
   return {
     ...saved,
@@ -136,8 +143,9 @@ export function nextMsStep(session: MsSession, saved: MsSaved, now: number): { s
     fase = 'repetition';
     queue = queue.slice(1);
   } else {
-    if (trakUdspil(saved.level, seed, profil)) udspil = { niveau: saved.level, seed };
-    else opgave = lavNiveauOpgave(saved.level, seed, profil);
+    const niveau = session.valgt ?? saved.level;
+    if (trakUdspil(niveau, seed, profil)) udspil = { niveau, seed };
+    else opgave = lavNiveauOpgave(niveau, seed, profil);
     fase = 'niveau';
   }
   return { session: { ...session, queue, opgave, udspil, fase, count: session.count + 1, shownAt: now }, saved };
@@ -162,6 +170,15 @@ export function answerMsTask(s: MsSession, saved: MsSaved, svar: Svar, now: numb
   const xp = rigtigt ? XP_RIGTIGT : 0;
   const today = todayOf(saved, now);
   const entry: MsAnswerEntry = { day: today, ovelse: o.ovelse, level: o.niveau, score: rigtigt ? 1 : 0, ms };
+  if (s.valgt) {
+    // Vælg niveau: kun svarloggen; XP, Leitner-bunken og niveauet er uændrede.
+    return {
+      session: { ...s, correct: s.correct + (rigtigt ? 1 : 0), total: s.total + 1, iTraek: rigtigt ? s.iTraek + 1 : 0 },
+      saved: { ...saved, answers: [...(saved.answers ?? []), entry].slice(-ANSWER_LOG_SIZE) },
+      rigtigt,
+      xp: 0,
+    };
+  }
   let next: MsSaved = {
     ...saved,
     xp: addXp(saved.xp, xp),
@@ -187,6 +204,10 @@ export function answerMsTask(s: MsSession, saved: MsSaved, svar: Svar, now: numb
  */
 export function answerUdspilTask(s: MsSession, saved: MsSaved, rigtigt: boolean, now: number): { session: MsSession; saved: MsSaved; rigtigt: boolean; xp: number } {
   if (!s.udspil) throw new Error('Den aktuelle opgave er ikke øvelse 8');
+  if (s.valgt) {
+    // Vælg niveau: øvelse 8 logger ikke i svarloggen (dens svar står i postens log), så intet gemmes.
+    return { session: { ...s, correct: s.correct + (rigtigt ? 1 : 0), total: s.total + 1, iTraek: rigtigt ? s.iTraek + 1 : 0 }, saved, rigtigt, xp: 0 };
+  }
   const ms = Math.max(0, now - s.shownAt);
   const xp = rigtigt ? XP_RIGTIGT : 0;
   const today = todayOf(saved, now);
