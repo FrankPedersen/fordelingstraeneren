@@ -161,7 +161,7 @@ describe('Accepttest 5: opgaverne med den normale model', () => {
       }
     }
     expect(exercisesFor(3, 'normal')).toEqual(['decision']);
-    expect(exercisesFor(5, 'normal')).toEqual(['honors', 'distribution', 'add', 'decision', 'partner', 'strain', 'compare']);
+    expect(exercisesFor(5, 'normal')).toEqual(['honors', 'distribution', 'add', 'decision', 'partner', 'strain', 'compare', 'invite']);
     expect(() => makeTaskFor('normal', 'wasted', 1)).toThrow();
     expect(() => makeTaskFor('normal', 'form', 1)).toThrow();
   });

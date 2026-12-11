@@ -24,7 +24,8 @@ import {
 } from '../model/pmodel';
 import { facitOf, type Graded, type HandAnswer, type NormalFacit, type PFacit } from '../training/scoring';
 import { pointsText, signedText, tricksText } from './format';
-import { gameIn, methodLines, strainSuit } from './Opgave';
+import { callLabel, gameBid, gameIn, methodLines, strainSuit } from './Opgave';
+import { RAEKKER } from '../model/makker';
 import { NormalRegnskab, Regnskab } from './Regnskab';
 import { TEXT, type HonorKind, type ShortcutKind, type Who } from './texts';
 
@@ -101,6 +102,20 @@ export function normalCountText(hands: { S: readonly Card[]; N: readonly Card[] 
 /** Facits sætninger med den normale model: hp, støttepoint, parrets point, chancen fra normal-model.json og forbeholdet. */
 function normalSentences(task: HandTask, facit: NormalFacit): string[] {
   switch (facit.exercise) {
+    case 'invite': {
+      const { deal, antal, game, right } = facit.makker;
+      const T = TEXT.normal.invite;
+      const [lo, hi] = RAEKKER[deal.raekke].hp;
+      const [dlo, dhi] = P_MODEL.dobbeltdummy.stik;
+      const bid = gameBid(deal.raekke, deal.trumf);
+      const pct = formatDecimal((100 * game) / antal, 0);
+      return [
+        T.facit(hcpOf(task.hands.S), lo, hi, formatDecimal(deal.makkerHpSnit, 1), NORMAL_LIMITS.game),
+        T.frequency(antal, game, bid, pct, formatDecimal(dlo, 1), formatDecimal(dhi, 1)),
+        T.rule,
+        T.right(callLabel(deal.raekke, deal.trumf, right)),
+      ];
+    }
     case 'honors': {
       const s = shortcut(task.hands.S);
       const hcp = P_MODEL.sans.hcp;
@@ -266,6 +281,8 @@ export function facitSentences(task: HandTask): string[] {
 /** Svaret i ord, til linjen "Dit svar". */
 export function answerText(task: HandTask, answer: HandAnswer): string {
   switch (answer.exercise) {
+    case 'invite':
+      return task.exercise === 'invite' ? callLabel(task.raekke, task.trump === null ? 'NT' : task.trump === 0 ? 'S' : 'H', answer.call) : '';
     case 'add':
       return (task.model === 'normal' ? TEXT.normal.terms : TEXT.terms)[answer.terms];
     case 'decision':

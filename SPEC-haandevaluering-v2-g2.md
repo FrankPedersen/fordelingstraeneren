@@ -1,6 +1,6 @@
 # Håndevaluering v2, G2: makkers styrke ud fra meldingerne
 
-Status: udkast til Franks gennemgang (11. december 2026). G1 er udgivet (PR 4). Intet er bygget.
+Status: bygget som opgave 10 (11. december 2026), til Franks gennemgang. G1 er udgivet (PR 4).
 
 ## Hvad opgaven er
 
@@ -45,3 +45,14 @@ Kilderne er uenige om toppen af den enkelte hævning (9 eller 10) og om trumflæ
 3. Facit: frekvenserne passer med puljens tal; svaret er det, der holder i mindst halvdelen.
 4. P-modellens opgaver og hash er uændret.
 5. Sprog og bydeform i hele suiten; layout ved 320, 390 og 1280 px.
+
+## Bygget (11. december 2026)
+
+- Franks valg: de tre rækker og grænserne i tabellen (6–9 hp og 3+ trumf, 10–12 hp og 4+ trumf, 8–9 hp jævn).
+- **Opgave 10** findes kun med den normale model, fra niveau 4 (`exercisesFor`), og står ikke i `EXERCISES`, så P-modellens opgaver og hash er uændret. Svarene er pas, invit (3M, kun efter 1M-2M) og udgang.
+- **Puljen** `src/haandevaluering/content/dd-makker.json`: 84 poster, 12 pr. klasse og række (`tools/haandevaluering/byg_g2_pulje.py`). Åbner: 1M med 5+ i majoren og 12–19 hp, eller 1NT jævn 15–17. Pr. post trækkes 20 hænder til makker, der passer til rækken, og 5 Øst–Vest-fordelinger til hver: 100 dobbeltdummy-resultater (færre end de 300, jeg skrev i udkastet, fordi 300 tog for lang tid; usikkerheden er ca. ±5 procentpoint). Klasserne: under 35 % udgang er pas, over 65 % udgang, imellem invit.
+- **Kontrol:** `tools/haandevaluering/kontrol_g2.py` regner hver sjette post med `calc_dd_table`: 14 poster, 0 afvigelser (`raa/kontrol-g2.json`).
+- **Facit** viser dine hp, makkers interval og snit, frekvensen med forbeholdet om dobbeltdummy og reglen med 35 % og 65 %.
+- Fund: "pas" efter 1M-3M er sjælden (1 pr. ca. 1100 kandidater), fordi en limit-hævning plus en åbning på 12 hp næsten altid giver udgang i mindst en tredjedel af fordelingerne.
+- Én eksisterende test er rettet med vilje: `normalmodel.test.ts` forventer nu `invite` sidst i niveau 5.
+- Ikke gjort: layouttjek i browser ved 320, 390 og 1280 px (tagget til scriptet findes ikke i cloud-miljøet), og hjælpeteksten ⓘ til opgave 10 er kun kort.
