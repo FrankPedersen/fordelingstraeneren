@@ -9,6 +9,7 @@ import { DECISIONS, pOf, type Strain } from '../model/pmodel';
 import type { HandAnswer, Terms } from '../training/scoring';
 import { pointsText } from './format';
 import { Hånd } from './Hånd';
+import { RAEKKER, type MakkerSvar, type Raekke } from '../model/makker';
 import { Meldinger } from './Meldinger';
 import { NormalRegnskab, Regnskab } from './Regnskab';
 import { Talpanel } from './Talpanel';
@@ -52,6 +53,11 @@ export function situation(task: HandTask): string[] {
     return [TEXT.normal.fitCounts(SUIT_SYMBOLS[task.trump], suitLengths(task.hands.S)[task.trump], suitLengths(task.hands.N)[task.trump])];
   }
   switch (task.exercise) {
+    case 'invite': {
+      const [lo, hi] = RAEKKER[task.raekke].hp;
+      const suit = task.trump === null ? '' : SUIT_SYMBOLS[task.trump];
+      return [TEXT.normal.invite.situation(task.raekke, suit, lo, hi, RAEKKER[task.raekke].trumf)];
+    }
     case 'distribution':
     case 'decision':
     case 'partner':
@@ -76,6 +82,18 @@ export function methodLines(m: MethodComparison): string[] {
     const c = m[method];
     return TEXT.methodLine(TEXT.methods[method], c.you, c.partner, c.total, TEXT.pointUnits[method], TEXT.decisions[c.decision].toLowerCase(), c.limit);
   });
+}
+
+const TRUMF_SYMBOL = { S: '♠', H: '♥' } as const;
+
+/** Udgangen i opgave 10: 4♥, 4♠ eller 3NT. */
+export const gameBid = (_raekke: Raekke, trumf: 'S' | 'H' | 'NT') => (trumf === 'NT' ? '3NT' : `4${TRUMF_SYMBOL[trumf]}`);
+
+/** Svarene i opgave 10 som meldinger: Pas, 3M (invit) og udgang. */
+export function callLabel(raekke: Raekke, trumf: 'S' | 'H' | 'NT', call: MakkerSvar): string {
+  if (call === 'pas') return TEXT.normal.invite.pass;
+  if (call === 'invit') return TEXT.normal.invite.invite(trumf === 'NT' ? '3NT' : `3${TRUMF_SYMBOL[trumf]}`);
+  return gameBid(raekke, trumf);
 }
 
 /** Kontrakten for en udgang i fittets farve, fx 4♠. */
@@ -186,6 +204,19 @@ export function Opgave({ task, onAnswer }: { task: HandTask; onAnswer(answer: Ha
         </>
       );
       break;
+    case 'invite': {
+      const trumf = task.trump === null ? 'NT' : task.trump === 0 ? 'S' : 'H';
+      question = (
+        <>
+          <Prompt task={task} text={TEXT.normal.invite.prompt} />
+          <Choices<MakkerSvar>
+            options={RAEKKER[task.raekke].svar.map((call) => [call, callLabel(task.raekke, trumf, call)] as const)}
+            onPick={(call) => onAnswer({ exercise: 'invite', call })}
+          />
+        </>
+      );
+      break;
+    }
     case 'strain': {
       question = (
         <>

@@ -100,6 +100,7 @@ const DA = {
     wasted: 'Spildte værdier',
     compare: 'Sammenlign metoder',
     form: 'Turneringsform',
+    invite: 'Meld videre',
   } as Record<Exercise, string>,
 
   // Meldingerne
@@ -336,6 +337,23 @@ const DA = {
     neighbours: (points: number, limit: number, below: string, at: string) =>
       `${points} point ligger lige under grænsen ${limit}, så både ${below.toLowerCase()} og ${at.toLowerCase()} er rigtige.`,
     noGrandChance: 'Storeslem: for få fordelinger til en chance. Storeslem kræver alle fem nøglekort.',
+    invite: {
+      situation: (raekke: string, suit: string, lo: number, hi: number, trumps: number) =>
+        raekke === '1M-2M'
+          ? `Du åbner 1${suit}, og makker hæver til 2${suit} (${lo}–${hi} hp, mindst ${trumps} ${suit}).`
+          : raekke === '1M-3M'
+            ? `Du åbner 1${suit}, og makker hæver til 3${suit} (${lo}–${hi} hp, mindst ${trumps} ${suit}).`
+            : `Du åbner 1NT (15–17 hp, jævn), og makker melder 2NT (${lo}–${hi} hp, jævn).`,
+      prompt: 'Hvad melder du nu?',
+      pass: 'Pas',
+      invite: (bid: string) => `${bid} (invit)`,
+      facit: (you: number, lo: number, hi: number, avg: string, limit: number) =>
+        `Du har ${you} hp; makker har vist ${lo}–${hi} hp (i snit ${avg} i fordelingerne her), så parret har ${you + lo}–${you + hi} hp. Udgang kræver ca. ${limit}.`,
+      frequency: (n: number, game: number, bid: string, pct: string, lo: string, hi: string) =>
+        `Dobbeltdummy (perfekt spil med alle kort synlige, typisk ${lo}–${hi} stik for optimistisk): ${bid} holdt i ${game} af ${n} fordelinger af makkers mulige hænder og Øst–Vest (${pct} %).`,
+      rule: 'Under 35 % er pas rigtigt, over 65 % udgang, og mellem 35 % og 65 % er det en invit.',
+      right: (call: string) => `Rigtigt er ${call}.`,
+    },
     dd: {
       frequencies: (n: number, game: number, slam: number, trump: string, lo: string, hi: string) =>
         `Dobbeltdummy (perfekt spil med alle kort synlige, typisk ${lo}–${hi} stik for optimistisk): Nord–Syd fik mindst 10 stik i ${game} af ${n} fordelinger af Øst og Vest (4${trump}) og mindst 12 stik i ${slam} (6${trump}).`,
@@ -392,6 +410,7 @@ const DA = {
         add: `Støttepoint må først lægges til, når fittet er bekræftet, og kun af bordet med mindst ${SP.mindstTrumf} trumf. Uden fit tæller kun hp, og i sans gælder sansmodellen: hp + ¼ pr. tier og stoppere i stedet for længde.`,
         decision: `Parrets point er begge hænders hp plus bordets støttepoint. Under ${NL.game} er delkontrakt, fra ${NL.game} udgang, fra ${NL.slam} lilleslem (højst ét nøglekort må mangle: de fire es og trumfkongen) og fra ${NL.grand} storeslem (alle fem nøglekort). Lige under en grænse (${NL.game - 1} og ${NL.slam - 1}) er begge nabovalg rigtige.`,
         partner: `Udgang kræver ${NL.game} point, så makker skal have ${NL.game} minus dine point. Dine point er dine hp, plus støttepoint, når du er bordet med mindst ${SP.mindstTrumf} trumf.`,
+        invite: 'Du åbner, og makker har meldt et interval med kendt hp, men hånden kendes ikke. Svaret er frekvensen over de fordelinger, der passer til meldingerne, med dobbeltdummy: under 35 % udgang er pas rigtigt, over 65 % udgang, og imellem er det en invit (kun efter 1M-2M).',
       } as Partial<Record<Exercise, string>>,
       count: `Regnskabet med hp og støttepoint: hp for dig og makker, antal trumf og støttepoint. Bordet er hånden med færrest trumf (ved lige mange den, der giver flest støttepoint); det tæller støttepoint i sidefarverne, når det har mindst ${SP.mindstTrumf} trumf. Den lange hånd tæller kun hp. Parrets point er summen.`,
       facit: `Facit regnes med hp og støttepoint: hp, bordets støttepoint og parrets point mod grænserne ${NL.game} – ${NL.slam} – ${NL.grand}. Chancen er dobbeltdummy fra Franks simuleringer og vises som naturlig frekvens, fx 3 ud af 5 gange.`,
@@ -438,6 +457,7 @@ const DA = {
       compare:
         'Begge hænder med fit, og hp og Zar med tal og beslutning. De to er uenige, og svaret er den metode, der giver P-modellens kontrakt. Udgang fra 23 hp, 52 ZP og P = 28½.',
       form: 'Niveaubeslutningen med turneringsformen: ved holdturnering i zonen er udgang rigtig fra P ≈ 27½ (ca. 37 % for 4M), uden for zonen fra 28 (45 %) og ved parturnering fra 28½ (50 %). Inden for ½ point af grænsen er begge nabovalg rigtige.',
+      invite: 'Du åbner, og makker har meldt et interval med kendt hp, men hånden kendes ikke. Svaret er frekvensen over de fordelinger, der passer til meldingerne, med dobbeltdummy: under 35 % udgang er pas rigtigt, over 65 % udgang, og imellem er det en invit (kun efter 1M-2M).',
     } as Record<Exercise, string>,
     count:
       'Regnskabet for dig og makker: honnørpoint, trumflængde (1½ pr. trumf ud over 4, minus 1½ pr. trumf under 4), korthed i sidefarverne og spildte konger. p er summen, og P er parrets samlede p. Stikforventningen kommer fra tabellen i MODEL.md.',
@@ -514,6 +534,7 @@ const EN: Texts = {
     wasted: 'Wasted values',
     compare: 'Compare methods',
     form: 'Form of scoring',
+    invite: 'Bid on',
   },
 
   auction: 'Bidding',
@@ -738,6 +759,23 @@ const EN: Texts = {
     neighbours: (points: number, limit: number, below: string, at: string) =>
       `${points} points is just below the limit ${limit}, so both ${below.toLowerCase()} and ${at.toLowerCase()} are right.`,
     noGrandChance: 'Grand slam: too few deals for a chance. Grand slam needs all five key cards.',
+    invite: {
+      situation: (raekke: string, suit: string, lo: number, hi: number, trumps: number) =>
+        raekke === '1M-2M'
+          ? `You open 1${suit} and partner raises to 2${suit} (${lo}–${hi} HCP, at least ${trumps} ${suit}).`
+          : raekke === '1M-3M'
+            ? `You open 1${suit} and partner raises to 3${suit} (${lo}–${hi} HCP, at least ${trumps} ${suit}).`
+            : `You open 1NT (15–17 HCP, balanced) and partner bids 2NT (${lo}–${hi} HCP, balanced).`,
+      prompt: 'What do you bid now?',
+      pass: 'Pass',
+      invite: (bid: string) => `${bid} (invitation)`,
+      facit: (you: number, lo: number, hi: number, avg: string, limit: number) =>
+        `You have ${you} HCP; partner has shown ${lo}–${hi} HCP (${avg} on average in these deals), so the pair has ${you + lo}–${you + hi} HCP. Game needs about ${limit}.`,
+      frequency: (n: number, game: number, bid: string, pct: string, lo: string, hi: string) =>
+        `Double dummy (perfect play with all cards visible, typically ${lo}–${hi} tricks optimistic): ${bid} made in ${game} of ${n} deals of partner's possible hands and East–West (${pct}%).`,
+      rule: 'Under 35% pass is right, over 65% game, and between 35% and 65% it is an invitation.',
+      right: (call: string) => `The right call is ${call}.`,
+    },
     dd: {
       frequencies: (n: number, game: number, slam: number, trump: string, lo: string, hi: string) =>
         `Double dummy (perfect play with all cards visible, typically ${lo}–${hi} tricks too optimistic): North–South took at least 10 tricks in ${game} of ${n} East–West layouts (4${trump}) and at least 12 tricks in ${slam} (6${trump}).`,
@@ -791,6 +829,7 @@ const EN: Texts = {
         add: `Support points may be added only once the fit is confirmed, and only by dummy with at least ${SP.mindstTrumf} trumps. Without a fit only HCP count, and in notrump the notrump model applies: HCP + ¼ per ten and stoppers instead of length.`,
         decision: `The pair's points are both hands' HCP plus dummy's support points. Below ${NL.game} is partscore, from ${NL.game} game, from ${NL.slam} small slam (at most one key card missing: the four aces and the trump king) and from ${NL.grand} grand slam (all five key cards). Just below a limit (${NL.game - 1} and ${NL.slam - 1}) both neighbouring choices are right.`,
         partner: `Game needs ${NL.game} points, so partner needs ${NL.game} minus your points. Your points are your HCP, plus support points when you are dummy with at least ${SP.mindstTrumf} trumps.`,
+        invite: 'You open and partner has shown a range with a known HCP interval, but the hand is unknown. The answer is the frequency over the deals that fit the bidding, with double dummy: under 35% game holding is pass, over 65% game, and in between an invitation (only after 1M-2M).',
       },
       count: `The count with HCP and support points: HCP for you and partner, the number of trumps and support points. Dummy is the hand with fewer trumps (with equal numbers the one giving more support points); it counts support points in the side suits when it has at least ${SP.mindstTrumf} trumps. The long hand counts only HCP. The pair's points are the sum.`,
       facit: `The answer is worked out with HCP and support points: HCP, dummy's support points and the pair's points against the limits ${NL.game} – ${NL.slam} – ${NL.grand}. The chance is double dummy from Frank's simulations and is shown as a natural frequency, e.g. 3 times in 5.`,
@@ -836,6 +875,7 @@ const EN: Texts = {
       compare:
         "Both hands with a fit, and HCP and Zar with their totals and decisions. The two disagree, and the answer is the method that gives the P-model's contract. Game from 23 HCP, 52 ZP and P = 28½.",
       form: 'The level decision with the form of scoring: at teams vulnerable, game is right from P ≈ 27½ (about 37% for 4M), not vulnerable from 28 (45%) and at pairs from 28½ (50%). Within ½ point of the limit both neighbouring choices are right.',
+      invite: 'You open and partner has shown a range with a known HCP interval, but the hand is unknown. The answer is the frequency over the deals that fit the bidding, with double dummy: under 35% game holding is pass, over 65% game, and in between an invitation (only after 1M-2M).',
     },
     count:
       "The count for you and partner: honour points, trump length (1½ per trump beyond 4, minus 1½ per trump short of 4), shortness in the side suits and wasted kings. p is the sum, and P is the pair's total. The expected tricks come from the table in MODEL.md.",

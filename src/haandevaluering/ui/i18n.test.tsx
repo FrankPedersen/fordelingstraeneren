@@ -45,6 +45,7 @@ function strings(value: unknown): string[] {
 /** Facits svar: det rigtige, så facit og regnskabet vises. */
 function rightAnswer(task: HandTask): HandAnswer {
   const facit = facitOf(task);
+  if (facit.exercise === 'invite') return { exercise: 'invite', call: facit.makker.right };
   if (facit.exercise === 'add') return { exercise: 'add', terms: facit.terms };
   if (facit.exercise === 'decision' || facit.exercise === 'form') return { exercise: facit.exercise, decision: facit.right[0] };
   if (facit.exercise === 'compare') return { exercise: 'compare', method: facit.right };

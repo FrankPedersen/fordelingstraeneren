@@ -84,7 +84,9 @@ describe('Facit og scoring (SPEC-haandevaluering.md, Session, scoring og data)',
     for (const task of tasks) {
       const facit = facitOf(task);
       const answer: HandAnswer =
-        facit.exercise === 'add'
+        facit.exercise === 'invite'
+          ? { exercise: 'invite', call: facit.makker.right }
+          : facit.exercise === 'add'
           ? { exercise: 'add', terms: facit.terms }
           : facit.exercise === 'decision' || facit.exercise === 'form'
             ? { exercise: facit.exercise, decision: facit.right[0] }
@@ -174,7 +176,9 @@ describe('Sessionen (5 minutter)', () => {
       }
       const facit = facitOf(step.task);
       const answer: HandAnswer =
-        facit.exercise === 'add'
+        facit.exercise === 'invite'
+          ? { exercise: 'invite', call: facit.makker.right }
+          : facit.exercise === 'add'
           ? { exercise: 'add', terms: facit.terms }
           : facit.exercise === 'decision' || facit.exercise === 'form'
             ? { exercise: facit.exercise, decision: facit.right[0] }
