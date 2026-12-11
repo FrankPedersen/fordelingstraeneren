@@ -4,7 +4,9 @@ import { formatDecimal } from '../../engine/format';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
 import type { HandTask } from '../model/generator';
+import { observations, relevant } from '../model/laesBordet';
 import { NORMAL_LIMITS, NORMAL_MODEL, normalContract, type NormalBreakdown } from '../model/normalmodel';
+import { DECISIONS as ORDER } from '../model/pmodel';
 import {
   contractFor,
   DECISION_MARGIN,
@@ -130,17 +132,30 @@ function normalSentences(task: HandTask, facit: NormalFacit): string[] {
         // G1: facit er fordelingens eget resultat (frekvens over 50 fordelinger af Øst og Vest), ikke tabellens gennemsnit.
         const { dd } = facit;
         const D = TEXT.normal.dd;
-        out.push(D.frequencies(dd.antal, dd.game, dd.slam, SUIT_SYMBOLS[task.trump]));
+        const [lo, hi] = P_MODEL.dobbeltdummy.stik;
+        out.push(D.frequencies(dd.antal, dd.game, dd.slam, SUIT_SYMBOLS[task.trump], formatDecimal(lo, 1), formatDecimal(hi, 1)));
         out.push(dd.kontrakt === contract ? D.agree(TEXT.decisions[contract]) : D.disagree(TEXT.decisions[dd.kontrakt], TEXT.decisions[contract]));
         if (dd.right.length > 1) out.push(D.neighbour(TEXT.decisions[dd.right[1]]));
-        const trumps = suitLengths(task.hands.S)[task.trump] + suitLengths(task.hands.N)[task.trump];
-        if (dd.kontrakt !== contract && (trumps === 8 || trumps >= 10)) out.push(D.fit(trumps));
-        else if (dd.kontrakt !== contract && task.exercise === 'decision') out.push(D.nearLimit(points, task.limit));
+        if (dd.kontrakt !== contract) {
+          // Læs bordet: det, der kan ses i Nord–Syds hænder, og som oftest følger med, når modellen tager fejl.
+          const seen = relevant(observations(task.hands, task.trump), ORDER.indexOf(contract) > ORDER.indexOf(dd.kontrakt) ? 'over' : 'under');
+          for (const o of seen) {
+            if (o.kind === 'wasted') {
+              const cards = (suit: number, ranks: number[]) => ranks.map((r, i) => (i ? TEXT.card(suit * 13 + r).slice(1) : TEXT.card(suit * 13 + r))).join('');
+              out.push(D.wasted(o.suits.map((x) => D.wastedPart(cards(x.suit, x.honors), x.opposite))));
+            } else if (o.kind === 'weakTrumps') out.push(D.weakTrumps(o.top));
+            else if (o.kind === 'strongTrumps') out.push(D.strongTrumps(o.top));
+            else if (o.kind === 'eightTrumps') out.push(D.eightTrumps);
+            else out.push(D.extraTrumps(o.trumps));
+          }
+          // Uden iagttagelse nævnes kun en sum tæt på grænsen, og kun når kontrakterne er ét trin fra hinanden.
+          if (!seen.length && Math.abs(ORDER.indexOf(contract) - ORDER.indexOf(dd.kontrakt)) === 1 && Math.abs(points - task.limit) <= 1) out.push(D.nearLimit(points, task.limit));
+        }
       } else if (chance) {
         const { k, n } = naturalFrequency(chance.percent);
         out.push(TEXT.chanceLine(`${contract === 'slam' ? 6 : 4}${SUIT_SYMBOLS[task.trump]}`, k, n));
       } else out.push(TEXT.normal.noGrandChance);
-      if (facit.right.length > 1) {
+      if (!facit.dd && facit.right.length > 1) {
         const limit = [NORMAL_LIMITS.game, NORMAL_LIMITS.slam, NORMAL_LIMITS.grand].find((l) => points === l - 1)!;
         out.push(TEXT.normal.neighbours(points, limit, TEXT.decisions[normalContract(limit - 1, controls)], TEXT.decisions[normalContract(limit, controls)]));
       }
@@ -150,7 +165,7 @@ function normalSentences(task: HandTask, facit: NormalFacit): string[] {
         out.push(TEXT.keyCardsNote(missing, king, 4 - controls.aces));
       }
       const [lo, hi] = P_MODEL.dobbeltdummy.stik;
-      out.push(TEXT.caveat(formatDecimal(lo, 1), formatDecimal(hi, 1)));
+      if (!facit.dd) out.push(TEXT.caveat(formatDecimal(lo, 1), formatDecimal(hi, 1)));
       return out;
     }
   }
