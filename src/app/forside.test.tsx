@@ -169,6 +169,7 @@ describe('Topbjælken og sidefoden', () => {
     expect(within(trainers).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Konventionstræner', '/konventionstraener/'],
       ['Meldebordet', '/konventionstraener/meldebord/'],
+      ['Systembygger', '/konventionstraener/systembygger/'],
       ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
     ]);
     // Analyse som modul (SPEC-analyse-modul.md, trin 2) står under Opslag (SPEC-sidefod.md).
