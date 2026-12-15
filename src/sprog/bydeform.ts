@@ -22,6 +22,9 @@ export const BYDEFORMER: ReadonlySet<string> = new Set(
 export const UNDTAGELSER: readonly (string | RegExp)[] = [
   // Knapper og links
   'Start dagens session',
+  'Start dagens træning',
+  /^Start Niveau\b/,
+  'Vælg et bestemt niveau',
   /^Start dagens session i\b/,
   'Tag en ekstra session',
   /^Tag en ekstra session i\b/,

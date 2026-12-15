@@ -148,7 +148,7 @@ describe('Topbjælken og sidefoden', () => {
     expect(topbar() && footer()).toBeTruthy();
     click('Fordeling');
     expect(topbar() && footer()).toBeTruthy();
-    click('Start dagens session');
+    click('Start dagens træning');
     expect(topbar()).toBeNull();
     expect(footer()).toBeNull();
     click('Afbryd sessionen');

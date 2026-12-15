@@ -2,17 +2,19 @@ import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import type { Saved } from '../../engine/storage';
 import { streakOn } from '../../engine/streak';
-import { GRADE_LABEL } from '../../domain/patterns';
+import { GRADES, GRADE_LABEL, type Grade } from '../../domain/patterns';
 import { tx } from '../../i18n';
 import { isRoomOpen, palaceOf } from '../../memory/palace';
 import { Info, InfoList } from '../../ui/Info';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
-import { dueItemKeys, gradeProgress, newPatternsToday } from '../progression';
+import { dueItemKeys, gradeProgress, gradeProgressOf, newPatternsToday } from '../progression';
 import { DISTRIBUTION_TRACK, GROUPS, TRACK_ITEMS, type Both, type TrackItem } from '../tracks';
 
 interface DistributionScreenProps {
   saved: Saved;
   onStart(): void;
+  /** Vælg niveau: en session med fire opgaver af ét niveau (grad). */
+  onStartLevel(grade: Grade): void;
   onPalace(): void;
   onAlbum(): void;
   onClub(): void;
@@ -27,7 +29,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * Fordelingssporets egen skærm (SPEC-forside-spor.md): fordelingssporets elementer med samme indhold og i samme
  * rækkefølge, som de stod på forsiden før: streak og XP, jokeren, niveauet, I dag, Start dagens session og menupunkterne.
  */
-export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, onCurves, items = TRACK_ITEMS }: DistributionScreenProps) {
+export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onAlbum, onClub, onCurves, items = TRACK_ITEMS }: DistributionScreenProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today);
   const progress = gradeProgress(saved);
@@ -131,51 +133,107 @@ export function DistributionScreen({ saved, onStart, onPalace, onAlbum, onClub, 
         </p>
       </section>
 
-      <div className={`${SPALTE.venstre} ${SPALTE.gruppe}`}>
-        <section className="card">
-          {/* Kortets ⓘ har I dag og sessionen; knappen står i kortet uden ⓘ (../SPEC-navigation-og-layout.md, del 4). */}
+      <div className="valg-raekke">
+        <section className="card valg-kort valg-dag">
+      {/* Kortets ⓘ har I dag og sessionen; knappen står i kortet uden ⓘ (../SPEC-navigation-og-layout.md, del 4). */}
+      <div className="with-info">
+        <h2>{tx('Dagens træning', "Today's training")}</h2>
+        <Info topic={tx('Dagens træning', "Today's training")}>
+          <InfoList
+            topics={[
+              {
+                id: 'dagens-traening',
+                title: tx('Dagens træning', "Today's training"),
+                text: tx(
+                  'Repetition er de emner, Leitner-systemet har sat til i dag, og der kommer højst 2 nye mønstre pr. dag. Et rigtigt og hurtigt svar flytter emnet en kasse op, så det kommer igen om 1, 2, 4, 8 eller 16 dage; et forkert svar sender det tilbage til kasse 1.',
+                  'Review is the items the Leitner system has scheduled for today, and at most 2 new patterns arrive per day. A right and fast answer moves the item up one box, so it returns in 1, 2, 4, 8 or 16 days; a wrong answer sends it back to box 1.',
+                ),
+              },
+              {
+                id: 'sessionen',
+                title: tx('Sessionen', 'The session'),
+                text: tx(
+                  'En session tager ca. 5 minutter: repetition, niveauøvelse, lynrunde, 13-sudoku og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i din streak, når sessionen er gennemført.',
+                  'A session takes about 5 minutes: review, level practice, lightning round, 13-sudoku and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the session is complete.',
+                ),
+              },
+            ]}
+          />
+        </Info>
+      </div>
+      <p className="valg-note">
+        {tx('Den blandede repetition på tværs af dine aktive mønstre, ca. 5 minutter.', 'The mixed review across your active patterns, about 5 minutes.')}
+      </p>
+      <p>
+        {due === 0
+          ? tx('Ingen emner til repetition.', 'No items to review.')
+          : tx(`${plural(due, 'emne', 'emner')} til repetition.`, `${plural(due, 'item', 'items')} to review.`)}
+        {fresh > 0 && tx(` ${plural(fresh, 'nyt mønster venter', 'nye mønstre venter')}.`, ` ${plural(fresh, 'new pattern is waiting', 'new patterns are waiting')}.`)}
+      </p>
+      {doneToday && <p className="done">{tx('✓ Dagens session er gennemført.', "✓ Today's session is complete.")}</p>}
+      <button type="button" className="btn primary wide" onClick={onStart}>
+        {doneToday ? tx('Tag en ekstra session', 'Take an extra session') : tx('Start dagens træning', "Start today's training")}
+      </button>
+    </section>
+        <section className="card valg-kort valg-niveau" aria-labelledby="valg-niveau-titel">
           <div className="with-info">
-            <h2>{tx('I dag', 'Today')}</h2>
-            <Info topic={tx('I dag', 'Today')}>
-              <InfoList
-                topics={[
-                  {
-                    id: 'i-dag',
-                    title: tx('I dag', 'Today'),
-                    text: tx(
-                      'Repetition er de emner, Leitner-systemet har sat til i dag, og der kommer højst 2 nye mønstre pr. dag. Et rigtigt og hurtigt svar flytter emnet en kasse op, så det kommer igen om 1, 2, 4, 8 eller 16 dage; et forkert svar sender det tilbage til kasse 1.',
-                      'Review is the items the Leitner system has scheduled for today, and at most 2 new patterns arrive per day. A right and fast answer moves the item up one box, so it returns in 1, 2, 4, 8 or 16 days; a wrong answer sends it back to box 1.',
-                    ),
-                  },
-                  {
-                    id: 'sessionen',
-                    title: tx('Sessionen', 'The session'),
-                    text: tx(
-                      'En session tager ca. 5 minutter: repetition, niveauøvelse, lynrunde, 13-sudoku og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i din streak, når sessionen er gennemført.',
-                      'A session takes about 5 minutes: review, level practice, lightning round, 13-sudoku and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the session is complete.',
-                    ),
-                  },
-                ]}
-              />
+            <h2 id="valg-niveau-titel">{tx('Vælg et bestemt niveau', 'Choose a specific level')}</h2>
+            <Info topic={tx('Vælg et bestemt niveau', 'Choose a specific level')}>
+              {tx(
+                'En session med fire opgaver af ét niveau, også et over dit eget. Svarene giver ingen XP og ingen streak og ændrer hverken dit niveau eller emnernes kasser. Dagens træning står til venstre.',
+                'A session with four tasks of one level, also one above your own. The answers give no XP and no streak and change neither your level nor the boxes of your items. Today’s training is on the left.',
+              )}
             </Info>
           </div>
-          <p>
-            {due === 0
-              ? tx('Ingen emner til repetition.', 'No items to review.')
-              : tx(`${plural(due, 'emne', 'emner')} til repetition.`, `${plural(due, 'item', 'items')} to review.`)}
-            {fresh > 0 && tx(` ${plural(fresh, 'nyt mønster venter', 'nye mønstre venter')}.`, ` ${plural(fresh, 'new pattern is waiting', 'new patterns are waiting')}.`)}
-          </p>
-          {doneToday && <p className="done">{tx('✓ Dagens session er gennemført.', "✓ Today's session is complete.")}</p>}
-          <button type="button" className="btn primary wide" onClick={onStart}>
-            {doneToday ? tx('Tag en ekstra session', 'Take an extra session') : tx('Start dagens session', "Start today's session")}
-          </button>
+          <p className="valg-note">{tx('Du kan gå direkte til et niveau uden at starte med niveau 1.', 'Jump straight to a level without starting at level 1.')}</p>
+          <ul className="valg-liste">
+            {GRADES.map((grade, i) => {
+              const p = gradeProgressOf(saved, grade);
+              const mine = grade === progress.grade;
+              return (
+                <li key={grade}>
+                  <button
+                    type="button"
+                    className="btn wide valg-knap"
+                    data-level={i + 1}
+                    aria-label={tx(`Start Niveau ${i + 1}`, `Start Level ${i + 1}`)}
+                    onClick={() => onStartLevel(grade)}
+                  >
+                    <span className="valg-tekst">
+                      <strong>
+                        {tx('Niveau', 'Level')} {i + 1} · {GRADE_LABEL[grade]}
+                        {mine && <span className="valg-mark"> · {tx('Dit niveau', 'Your level')}</span>}
+                      </strong>
+                      <small>
+                        {tx(`${p.introduced} af ${p.patterns} mønstre introduceret`, `${p.introduced} of ${p.patterns} patterns introduced`)}
+                      </small>
+                      <span className="meter" aria-hidden="true">
+                        <span style={{ width: `${(p.itemsDone / p.items) * 100}%` }} />
+                      </span>
+                    </span>
+                    <span className="valg-start" aria-hidden="true">
+                      ▶
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       </div>
       {menu.length > 0 && (
-        <div className={`two ${SPALTE.hoejre}`}>
+        <div className="valg-vaerktoej">
           {menu.map((item) => (
-            <button key={item.id} type="button" className="btn" onClick={screens[item.screen]}>
-              {both(item.title)}
+            <button
+              key={item.id}
+              type="button"
+              className="btn valg-vaerktoej-knap"
+              aria-label={both(item.title)}
+              aria-describedby={item.sub ? `valg-sub-${item.id}` : undefined}
+              onClick={screens[item.screen]}
+            >
+              <span>{both(item.title)}</span>
+              {item.sub && <small id={`valg-sub-${item.id}`}>{both(item.sub)}</small>}
             </button>
           ))}
         </div>

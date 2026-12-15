@@ -53,7 +53,7 @@ describe('Accepttest 1: adressen, når skærmen åbnes fra appen', () => {
   it.each(SESSIONER)('#%s/session: sessionen har sin adresse, og Tilbage fører til sporets forside i appen', async (spor) => {
     startApp();
     await aabnFraForsiden(skaermAf(spor));
-    await klikNaar('Start dagens session');
+    await klikNaar(spor === 'fordeling' ? 'Start dagens træning' : 'Start dagens session');
     await waitFor(() => expect(window.location.hash).toBe(`#${spor}/session`), VENT);
     expect(await screen.findByRole('button', { name: 'Afbryd sessionen' }, VENT)).toBeTruthy();
     window.history.back();

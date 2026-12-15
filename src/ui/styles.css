@@ -2924,3 +2924,24 @@ button.cell {
 .vaelg-niveau-liste { display: grid; gap: 8px; }
 .vaelg-niveau-knap { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 48px; }
 .vaelg-niveau-knap small { opacity: 0.75; font-size: 0.85em; }
+
+/* Fordelings forside: Dagens træning og Vælg et bestemt niveau side om side, og værktøjskortene med undertitler. */
+.valg-raekke { display: grid; gap: 16px; }
+.valg-note { margin: 0 0 8px; opacity: 0.8; }
+.valg-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.valg-knap { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; min-height: 56px; padding: 12px 16px; }
+.valg-tekst { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.valg-tekst small { opacity: 0.75; font-size: 0.85em; }
+.valg-tekst .meter { display: block; margin-top: 6px; width: 100%; }
+.valg-mark { font-weight: 400; }
+.valg-start { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 0.9rem; padding-left: 2px; }
+.valg-vaerktoej { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.valg-vaerktoej-knap { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; min-height: 64px; padding: 12px 16px; }
+.valg-vaerktoej-knap small { opacity: 0.75; font-size: 0.85em; font-weight: 400; }
+@media (min-width: 1000px) {
+  .valg-raekke { grid-template-columns: 1fr 1fr; align-items: start; }
+  .valg-vaerktoej { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 360px) {
+  .valg-vaerktoej { grid-template-columns: 1fr; }
+}

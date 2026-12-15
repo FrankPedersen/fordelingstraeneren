@@ -103,7 +103,7 @@ describe('Engelsk', () => {
     }
     // Fordelingssporets skærme åbnes fra Fordeling-skærmen (SPEC-forside-spor.md).
     click('Distribution');
-    expect(screen.getByRole('button', { name: "Start today's session" })).toBeTruthy();
+    expect(screen.getByRole('button', { name: "Start today's training" })).toBeTruthy();
     expectEnglish('Fordeling-skærmen');
     for (const [button, title] of [
       ['Memory palace', 'Memory palace'],
@@ -116,7 +116,7 @@ describe('Engelsk', () => {
       expectEnglish(title);
       tilbage('Distribution');
     }
-    click("Start today's session");
+    click("Start today's training");
     expectEnglish('sessionen');
   }, 30_000);
 

@@ -26,7 +26,7 @@ const bekraeftelse = () => screen.queryByRole('dialog', { name: 'Skal sessionen 
 async function fordelingsSession() {
   startApp();
   await aabnFraForsiden(skaermAf('fordeling'));
-  await klikNaar('Start dagens session');
+  await klikNaar('Start dagens træning');
   await waitFor(() => expect(window.location.hash).toBe('#fordeling/session'));
   expect(afbrydSessionen()).toBeTruthy();
 }
