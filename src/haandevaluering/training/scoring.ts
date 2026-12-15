@@ -1,5 +1,6 @@
 import { hcpOf } from '../../system/interpreter';
 import type { Exercise, HandTask, Method, MethodCount } from '../model/generator';
+import { openCount, type AabningSvar, type OpenCount } from '../model/aabning';
 import { makkerFacit, type MakkerFacit, type MakkerSvar } from '../model/makker';
 import { ddFacit, type DdFacit } from '../model/ddfacit';
 import { compareMethods, pairP } from '../model/generator';
@@ -55,7 +56,8 @@ export type HandAnswer =
   | { exercise: 'strain'; strain: Strain }
   | { exercise: 'compare'; method: Method }
   | { exercise: 'form'; decision: Decision }
-  | { exercise: 'invite'; call: MakkerSvar };
+  | { exercise: 'invite'; call: MakkerSvar }
+  | { exercise: 'open'; call: AabningSvar };
 
 /** Niveaubeslutningens facit; opgave 9 har også turneringsformen. */
 interface DecisionFacit {
@@ -137,7 +139,9 @@ export type NormalFacit =
       dd: DdFacit | null;
     }
   /** Opgave 10: frekvensen over de fordelinger, der passer til makkers meldinger (G2). */
-  | { exercise: 'invite'; model: 'normal'; makker: MakkerFacit };
+  | { exercise: 'invite'; model: 'normal'; makker: MakkerFacit }
+  /** Opgave 11: 20-reglen (SPEC-20-reglen.md). */
+  | { exercise: 'open'; model: 'normal'; count: OpenCount; right: AabningSvar };
 
 export type Facit = PFacit | NormalFacit;
 
@@ -168,6 +172,10 @@ function normalFacitOf(task: HandTask): Facit {
     }
     case 'invite':
       return { exercise: 'invite', model: 'normal', makker: makkerFacit(task) };
+    case 'open': {
+      const count = openCount(S);
+      return { exercise: 'open', model: 'normal', count, right: count.open ? 'open' : 'pass' };
+    }
     case 'wasted':
     case 'form':
       throw new Error(`Opgave ${task.exercise} trækkes ikke med den normale model`);
@@ -181,6 +189,8 @@ function pFacitOf(task: HandTask): PFacit {
   switch (task.exercise) {
     case 'invite':
       throw new Error('Opgave 10 findes kun med den normale model');
+    case 'open':
+      throw new Error('Opgave 11 findes kun med den normale model');
     case 'honors': {
       const s = shortcut(S);
       return { exercise: 'honors', points: s.total, shortcut: s };
@@ -278,6 +288,8 @@ export function isRight(task: HandTask, answer: HandAnswer): boolean {
       return (answer as { strain: Strain }).strain === facit.strain;
     case 'invite':
       return (answer as { call: MakkerSvar }).call === facit.makker.right;
+    case 'open':
+      return (answer as { call: AabningSvar }).call === facit.right;
   }
 }
 

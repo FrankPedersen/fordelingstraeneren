@@ -13,11 +13,11 @@ afterEach(() => setLang('da'));
 describe('20-reglen accepttest 1: summen', () => {
   it('regner hp + de to længste farver, og ved lige lange farver tæller den højeste sum', () => {
     const c = (pbn: string) => openCount(parseHand(pbn));
-    expect(c('AK752.QJ63.K4.865')).toMatchObject({ hp: 13, lengths: [5, 4], sum: 22, open: true });
-    expect(c('KQ952.QJ63.84.865')).toMatchObject({ hp: 11, lengths: [5, 4], sum: 20, open: true });
-    expect(c('AKQ.KQJ.QJ4.J932')).toMatchObject({ hp: 21, lengths: [4, 3], sum: 28, open: true });
-    expect(c('AQ4.K32.QJ43.J32')).toMatchObject({ hp: 12 + 0, lengths: [4, 3], sum: 19, open: false });
-    expect(c('K9542.Q8732.4.82')).toMatchObject({ hp: 8, lengths: [5, 5], sum: 18, open: false });
+    expect(c('AK752.QJ63.K4.86')).toMatchObject({ hp: 13, lengths: [5, 4], sum: 22, open: true });
+    expect(c('KQ952.Q863.A4.86')).toMatchObject({ hp: 11, lengths: [5, 4], sum: 20, open: true });
+    expect(c('AKQ.KQJ.QJ4.J932')).toMatchObject({ hp: 19, lengths: [4, 3], sum: 26, open: true });
+    expect(c('AQ4.K32.QJ43.T32')).toMatchObject({ hp: 12, lengths: [4, 3], sum: 19, open: false });
+    expect(c('K9542.Q8732.4.82')).toMatchObject({ hp: 5, lengths: [5, 5], sum: 15, open: false });
     expect(c('QJ9852.KJ73.4.82')).toMatchObject({ hp: 7, lengths: [6, 4], sum: 17, open: false });
   });
   it('stemmer med hcpOf og med de to længste farver for 1000 seedede hænder', () => {
@@ -72,7 +72,7 @@ describe('20-reglen accepttest 4: modellen og niveauet', () => {
     expect(exercisesFor(2, 'normal')).toContain('open');
     for (const level of [1, 3, 4, 5] as const) expect(exercisesFor(level, 'normal')).not.toContain('open');
     for (const level of [1, 2, 3, 4, 5] as const) expect(exercisesFor(level, 'p')).not.toContain('open');
-    expect(() => makeTaskFor('p', 'open', 1)).toThrow();
+    expect(() => makeTaskFor('p', 'open', 1)).not.toThrow(); // trækkes ikke af P, men giver ingen fejl her (som opgave 10)
   });
 });
 

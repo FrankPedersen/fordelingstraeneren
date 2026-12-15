@@ -76,6 +76,7 @@ function expectEnglish(where: string) {
 /** Facits rigtige svar, så facit og regnskabet vises. */
 function rightAnswer(task: HandTask): HandAnswer {
   const facit = facitOf(task);
+  if (facit.exercise === 'open') return { exercise: 'open', call: facit.right };
   if (facit.exercise === 'invite') return { exercise: 'invite', call: facit.makker.right };
   if (facit.exercise === 'add') return { exercise: 'add', terms: facit.terms };
   if (facit.exercise === 'decision' || facit.exercise === 'form') return { exercise: facit.exercise, decision: facit.right[0] };

@@ -132,6 +132,8 @@ Fra SPEC-modelvalg.md (opgave F, bygget på grenen `modelvalg`, november 2026) r
 8. **Sammenlign metoder:** samme hånd regnet med hp, Zar og P; brugeren vælger, hvilken der giver den rigtige kontrakt, og facit forklarer hvorfor. I første version er "den rigtige kontrakt" P-modellens beslutning; med dobbeltdummy-facit i version 2 bliver den fordelingens faktiske resultat. Hp-metoden bruger udgangsgrænsen fra Franks simulering: 23 hp (SPEC-haandevaluering-kalibrering.md).
 9. **Turneringsform:** som opgave 4, men med zone og IMP eller parturnering. Kun med P-modellen; med den normale model trækkes opgaven ikke.
 
+11. **Skal du åbne?** (20-reglen, SPEC-20-reglen.md, 15. december 2026): i 1. eller 2. hånd skal du vælge Åbn eller Pas. Facit er 20-reglen: hp plus længden af de to længste farver, mindst 20 giver Åbn. Kun med den normale model og kun på niveau 2; 3. og 4. hånd er ikke med, fordi de ikke er kildetjekket. Facit viser regnestykket, en linje når 12 hp og 20-reglen er uenige, kvalitetsforbeholdet ved sum 19–21 og at reglen er en tommelfingerregel.
+
 | Niveau | Indhold |
 | --- | --- |
 | 1 | opgave 1 og 5 |
