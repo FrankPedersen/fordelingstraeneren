@@ -195,7 +195,13 @@ export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onA
               const mine = grade === progress.grade;
               return (
                 <li key={grade}>
-                  <button type="button" className="btn wide valg-knap" data-level={i + 1} onClick={() => onStartLevel(grade)}>
+                  <button
+                    type="button"
+                    className="btn wide valg-knap"
+                    data-level={i + 1}
+                    aria-label={tx(`Start Niveau ${i + 1}`, `Start Level ${i + 1}`)}
+                    onClick={() => onStartLevel(grade)}
+                  >
                     <span className="valg-tekst">
                       <strong>
                         {tx('Niveau', 'Level')} {i + 1} · {GRADE_LABEL[grade]}
@@ -208,7 +214,9 @@ export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onA
                         <span style={{ width: `${(p.itemsDone / p.items) * 100}%` }} />
                       </span>
                     </span>
-                    <span className="valg-start">{tx(`Start Niveau ${i + 1} →`, `Start Level ${i + 1} →`)}</span>
+                    <span className="valg-start" aria-hidden="true">
+                      ▶
+                    </span>
                   </button>
                 </li>
               );
