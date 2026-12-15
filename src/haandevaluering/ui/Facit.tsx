@@ -25,6 +25,7 @@ import {
 import { facitOf, type Graded, type HandAnswer, type NormalFacit, type PFacit } from '../training/scoring';
 import { pointsText, signedText, tricksText } from './format';
 import { callLabel, gameBid, gameIn, methodLines, strainSuit } from './Opgave';
+import { HP_GRAENSE } from '../model/aabning';
 import { RAEKKER } from '../model/makker';
 import { NormalRegnskab, Regnskab } from './Regnskab';
 import { TEXT, type HonorKind, type ShortcutKind, type Who } from './texts';
@@ -102,6 +103,15 @@ export function normalCountText(hands: { S: readonly Card[]; N: readonly Card[] 
 /** Facits sætninger med den normale model: hp, støttepoint, parrets point, chancen fra normal-model.json og forbeholdet. */
 function normalSentences(task: HandTask, facit: NormalFacit): string[] {
   switch (facit.exercise) {
+    case 'open': {
+      const T = TEXT.normal.open;
+      const { hp, lengths, sum, open } = facit.count;
+      const out: string[] = [T.facit(hp, lengths[0], lengths[1], sum), open ? T.yes : T.no];
+      if (open !== hp >= HP_GRAENSE) out.push(T.differs(hp, open));
+      if (sum >= 19 && sum <= 21) out.push(T.close);
+      out.push(T.rule, T.right(facit.right === 'open' ? T.open : T.pass));
+      return out;
+    }
     case 'invite': {
       const { deal, antal, game, right } = facit.makker;
       const T = TEXT.normal.invite;
@@ -281,6 +291,8 @@ export function facitSentences(task: HandTask): string[] {
 /** Svaret i ord, til linjen "Dit svar". */
 export function answerText(task: HandTask, answer: HandAnswer): string {
   switch (answer.exercise) {
+    case 'open':
+      return answer.call === 'open' ? TEXT.normal.open.open : TEXT.normal.open.pass;
     case 'invite':
       return task.exercise === 'invite' ? callLabel(task.raekke, task.trump === null ? 'NT' : task.trump === 0 ? 'S' : 'H', answer.call) : '';
     case 'add':

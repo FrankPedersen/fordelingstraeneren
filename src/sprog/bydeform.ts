@@ -82,6 +82,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   /^Start ·/,
   'Skift filter',
   'Åbn i Analyse',
+  'Åbn',
   // Statistikkens knap "Vælg <teknik>" (forslaget til Selvvalgt).
   'Vælg',
   /^Øv .*i Selvvalgt$/,

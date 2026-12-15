@@ -9,6 +9,7 @@ import { DECISIONS, pOf, type Strain } from '../model/pmodel';
 import type { HandAnswer, Terms } from '../training/scoring';
 import { pointsText } from './format';
 import { Hånd } from './Hånd';
+import type { AabningSvar } from '../model/aabning';
 import { RAEKKER, type MakkerSvar, type Raekke } from '../model/makker';
 import { Meldinger } from './Meldinger';
 import { NormalRegnskab, Regnskab } from './Regnskab';
@@ -53,6 +54,8 @@ export function situation(task: HandTask): string[] {
     return [TEXT.normal.fitCounts(SUIT_SYMBOLS[task.trump], suitLengths(task.hands.S)[task.trump], suitLengths(task.hands.N)[task.trump])];
   }
   switch (task.exercise) {
+    case 'open':
+      return [TEXT.normal.open.situation(task.seat)];
     case 'invite': {
       const [lo, hi] = RAEKKER[task.raekke].hp;
       const suit = task.trump === null ? '' : SUIT_SYMBOLS[task.trump];
@@ -200,6 +203,20 @@ export function Opgave({ task, onAnswer }: { task: HandTask; onAnswer(answer: Ha
           <Choices<Method>
             options={(['hcp', 'zar'] as const).map((method) => [method, TEXT.methods[method]] as const)}
             onPick={(method) => onAnswer({ exercise: 'compare', method })}
+          />
+        </>
+      );
+      break;
+    case 'open':
+      question = (
+        <>
+          <Prompt task={task} text={TEXT.normal.open.prompt} />
+          <Choices<AabningSvar>
+            options={[
+              ['open', TEXT.normal.open.open],
+              ['pass', TEXT.normal.open.pass],
+            ]}
+            onPick={(call) => onAnswer({ exercise: 'open', call })}
           />
         </>
       );

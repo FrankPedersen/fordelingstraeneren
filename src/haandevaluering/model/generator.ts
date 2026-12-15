@@ -4,6 +4,7 @@ import { patternOf } from '../../domain/patterns';
 import { mulberry32, type Rng } from '../../engine/rng';
 import { chooseCall, hcpOf } from '../../system/interpreter';
 import { makeDdTask } from './ddfacit';
+import { makeOpenTask } from './aabning';
 import { makeInviteTask } from './makker';
 import { NORMAL_LIMITS, normalPoints, type Model } from './normalmodel';
 import {
@@ -42,7 +43,8 @@ export type Exercise =
   | 'wasted'
   | 'compare'
   | 'form'
-  | 'invite';
+  | 'invite'
+  | 'open';
 
 export const EXERCISES: readonly Exercise[] = [
   'honors',
@@ -60,7 +62,7 @@ export const EXERCISES: readonly Exercise[] = [
 export const GENERATED: readonly Exercise[] = EXERCISES;
 
 /** Alle opgaver, også opgave 10 (G2), der kun er med den normale model og derfor ikke står i `EXERCISES` (P er uændret). */
-export const ALL_EXERCISES: readonly Exercise[] = [...EXERCISES, 'invite'];
+export const ALL_EXERCISES: readonly Exercise[] = [...EXERCISES, 'invite', 'open'];
 
 export type Level = 1 | 2 | 3 | 4 | 5;
 
@@ -84,7 +86,12 @@ export function exercisesFor(level: Level, model: Model = 'p'): Exercise[] {
   const all = LEVEL_EXERCISES[level].filter((e) => GENERATED.includes(e));
   if (model === 'p') return all;
   // Opgave 10 (makkers styrke fra meldingerne) er med den normale model fra niveau 4.
-  return [...all.filter((e) => NORMAL_EXERCISES.includes(e)), ...(level >= 4 ? (['invite'] as const) : [])];
+  // Opgave 11 (20-reglen) er med den normale model på niveau 2.
+  return [
+    ...all.filter((e) => NORMAL_EXERCISES.includes(e)),
+    ...(level >= 4 ? (['invite'] as const) : []),
+    ...(level === 2 ? (['open'] as const) : []),
+  ];
 }
 
 interface Base {
@@ -180,7 +187,14 @@ export interface InviteTask extends Base {
   raekke: '1M-2M' | '1M-3M' | '1NT-2NT';
 }
 
+/** Opgave 11: skal du åbne i 1. eller 2. hånd? 20-reglen er facit (SPEC-20-reglen.md). */
+export interface OpenTask extends Base {
+  exercise: 'open';
+  seat: 1 | 2;
+}
+
 export type HandTask =
+  | OpenTask
   | InviteTask
   | HonorsTask
   | DistributionTask
@@ -297,6 +311,8 @@ export function makeTask(exercise: Exercise, seed: number, limits: Limits = LIMI
   switch (exercise) {
     case 'invite':
       throw new Error('Opgave 10 findes kun med den normale model');
+    case 'open':
+      throw new Error('Opgave 11 findes kun med den normale model');
     case 'honors':
       return { exercise, seed, hands: dealWith(rng) };
     case 'distribution': {
@@ -388,6 +404,7 @@ export function makeTaskFor(model: Model, exercise: Exercise, seed: number): Han
   // Opgave 8 med den normale model kommer fra puljen med dobbeltdummy-facit; P-modellens er uændret.
   if (exercise === 'compare' && model === 'normal') return makeDdTask('compare', seed, 'normal');
   if (exercise === 'invite') return makeInviteTask(seed);
+  if (exercise === 'open') return makeOpenTask(seed);
   return model === 'p' ? makeTask(exercise, seed) : makeNormalTask(exercise, seed);
 }
 
@@ -458,5 +475,7 @@ export function makeNormalTask(exercise: Exercise, seed: number): HandTask {
       throw new Error(`Opgave ${EXERCISES.indexOf(exercise) + 1} trækkes ikke med den normale model`);
     case 'invite':
       return makeInviteTask(seed);
+    case 'open':
+      return makeOpenTask(seed);
   }
 }
