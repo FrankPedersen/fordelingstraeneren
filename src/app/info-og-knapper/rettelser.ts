@@ -22,6 +22,8 @@ const ALLE = /./;
 
 export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
   da: [
+    // Vælg et bestemt niveau i Fordeling (15. dec. 2026): et nyt kort med sin ⓘ.
+    { steder: /^fordeling$/, fra: null, til: ['En session med fire opgaver af ét niveau, også et over dit eget. Svarene giver ingen XP og ingen streak og ændrer hverken dit niveau eller emnernes kasser. Dagens træning står til venstre.'] },
     // Svar 1.
     { steder: /^Trænere /, fra: 'Sikkerhedskopi (eksport og import af dine data)', til: [] },
     {
@@ -116,6 +118,7 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     },
   ],
   en: [
+    { steder: /^fordeling$/, fra: null, til: ['A session with four tasks of one level, also one above your own. The answers give no XP and no streak and change neither your level nor the boxes of your items. Today’s training is on the left.'] },
     { steder: /^Trænere /, fra: 'Backup (export and import of your data)', til: [] },
     {
       steder: /^indstillinger$/,

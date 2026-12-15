@@ -155,3 +155,17 @@ export function gradeProgress(saved: Saved): GradeProgress {
     items: keys.length,
   };
 }
+
+/** Fremgangen i en bestemt grad (til Vælg niveau): som `gradeProgress`, men for en valgt grad. */
+export function gradeProgressOf(saved: Saved, grade: Grade): GradeProgress {
+  const patterns = PATTERNS.filter((p) => p.grade === grade);
+  const keys = patterns.flatMap((p) => skillsOf(p).map((skill) => itemKey(p.id, skill)));
+  return {
+    grade,
+    level: GRADES.indexOf(grade) + 1,
+    introduced: patterns.filter((p) => isIntroduced(saved, p.id)).length,
+    patterns: patterns.length,
+    itemsDone: keys.filter((key) => (saved.items[key]?.box ?? 0) >= UNLOCK_BOX).length,
+    items: keys.length,
+  };
+}

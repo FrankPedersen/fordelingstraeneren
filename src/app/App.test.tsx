@@ -28,13 +28,13 @@ describe('App', () => {
     // Fordelingssporets plan står på Fordeling-skærmen (SPEC-forside-spor.md).
     click('Fordeling');
     expect(screen.getByText(/2 nye mønstre venter/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Start dagens træning' })).toBeTruthy();
   });
 
   it('introducerer det første mønster og opretter dets emner', () => {
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     expect(screen.getByText('Nyt mønster')).toBeTruthy();
     expect(screen.getByRole('img', { name: 'Mønster 4-4-3-2' })).toBeTruthy();
     click('Videre');
@@ -52,7 +52,7 @@ describe('App', () => {
   it('Fuldfør: et svar med for få mønstre siger, hvor mange der mangler', () => {
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Videre');
     for (const key of ['4', '4', '3']) click(key);
     click('Svar');
@@ -65,7 +65,7 @@ describe('App', () => {
   it('Fuldfør: to af tre mulige mønstre giver ental', () => {
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Videre');
     for (const key of ['4', '4', '3', '4', '4', '4']) click(key);
     click('Svar');
@@ -77,7 +77,7 @@ describe('App', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...defaultSaved(), settings: { ...defaultSaved().settings, language: 'en' } }));
     render(<App />);
     click('Distribution');
-    click("Start today's session");
+    click("Start today's training");
     click('Continue');
     for (const key of keys) click(key);
     click('Answer');
@@ -122,7 +122,7 @@ describe('App', () => {
     vi.setSystemTime(new Date(2026, 9, 3, 12, 0));
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Videre');
     for (const key of ['4', '4', '3']) click(key);
     vi.setSystemTime(new Date(2026, 9, 3, 12, 4));
@@ -162,7 +162,7 @@ describe('App', () => {
   it('tager mønstre fra tastaturet, giver feedback og går videre til Paladsvandring', () => {
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Videre');
     for (const key of ['4', '4', '3']) click(key);
     expect(screen.getByText('4-4-3-2', { selector: '.entry-id' })).toBeTruthy();
@@ -182,7 +182,7 @@ describe('App', () => {
   it('viser billedet som gratis ledetråd på støtteniveau 3', () => {
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Videre');
     click('Vis ledetråd');
     expect(screen.getByRole('note').textContent).toContain('Trappen');
@@ -205,11 +205,11 @@ describe('App', () => {
   it('kan afbryde en session', () => {
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Afbryd sessionen');
     expect(screen.getByRole('dialog')).toBeTruthy();
     click('Afbryd');
-    expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Start dagens træning' })).toBeTruthy();
   });
 
   it('gennemfører en session og tæller dagen i streaken', () => {
@@ -217,7 +217,7 @@ describe('App', () => {
     vi.setSystemTime(new Date(2026, 9, 2, 12, 0));
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Videre');
     for (const key of ['4', '4', '3']) click(key);
     // Lad uret løbe forbi niveauøvelsen, så næste opgave er lynrunden.
@@ -240,7 +240,7 @@ describe('App', () => {
     vi.setSystemTime(new Date(2026, 9, 2, 12, 0));
     render(<App />);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     click('Videre');
     for (const key of ['4', '4', '3']) click(key);
     // Forbi niveauøvelsen (150 s), så næste opgave er lynrunden.

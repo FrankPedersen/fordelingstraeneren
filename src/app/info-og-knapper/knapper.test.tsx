@@ -57,7 +57,8 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: Fordeling': ['Fordeling', 'Huskepalads', 'Album', 'Klubaften', 'Kurver'],
       'Hjælp: Streak og XP': null,
       'Hjælp: Niveau': null,
-      'Hjælp: I dag': ['I dag', 'Sessionen'],
+      'Hjælp: Dagens træning': ['Dagens træning', 'Sessionen'],
+      'Hjælp: Vælg et bestemt niveau': null,
     },
     pointregnskab: {
       'Hjælp: Pointregnskab': null,
@@ -144,7 +145,7 @@ describe('Accepttest 3: primærknappen fylder kortet, og intet står ved siden a
   for (const navn of ['fordeling', 'pointregnskab', 'farvebehandling', 'spilplan', 'modspil', 'haandevaluering']) {
     it(navn, async () => {
       await vis(stedet(navn));
-      const knap = screen.getByRole('button', { name: 'Start dagens session' });
+      const knap = screen.getByRole('button', { name: navn === 'fordeling' ? 'Start dagens træning' : 'Start dagens session' });
       expect(knap.parentElement!.classList.contains('card'), 'knappen står direkte i kortet').toBe(true);
       expect(knap.classList.contains('wide'), 'knappen fylder kortets bredde').toBe(true);
       expect(knap.classList.contains('primary')).toBe(true);

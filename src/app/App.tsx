@@ -9,6 +9,7 @@ import { useLang } from '../ui/useLang';
 import { ensureItems } from './progression';
 import { AlbumScreen } from './screens/AlbumScreen';
 import { CurvesScreen } from './screens/CurvesScreen';
+import type { Grade } from '../domain/patterns';
 import { DistributionScreen } from './screens/DistributionScreen';
 import { GuideScreen } from './screens/GuideScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -63,6 +64,9 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
   const [autoStart, setAutoStart] = useState<Track | null>(null);
   // Fordelings session er i gang. Forlader browserens Tilbage sessionens adresse, står sessionen med sin bekræftelse.
   const [session, setSession] = useState(false);
+  // Vælg niveau: graden, hvis session er i gang (fire opgaver af ét niveau); ellers dagens session.
+  const [sessionNr, setSessionNr] = useState(0);
+  const [valgtGrad, setValgtGrad] = useState<Grade | undefined>(undefined);
 
   useEffect(() => {
     // Ingen returværdi: scrollTo giver et promise i nyere browsere, og React ville kalde det som oprydning.
@@ -94,7 +98,8 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
     vaelgSprog(language);
   }
 
-  function startSession() {
+  function startSession(grade?: Grade) {
+    setValgtGrad(grade);
     // Mønstre fra før en ny færdighed kom til, får deres manglende emner.
     const ensured = ensureItems(saved, dayOf(Date.now(), saved.settings.dayStartsAtHour));
     if (ensured !== saved) setSaved(ensured);
@@ -107,6 +112,7 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
   /** Sessionen slutter (Afbryd eller Luk) på Fordeling, medmindre browserens Tilbage allerede har vist den. */
   function endSession() {
     setSession(false);
+    setValgtGrad(undefined);
     forladSession('fordeling');
   }
 
@@ -126,6 +132,9 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
         <SessionScreen
           saved={saved}
           onSave={setSaved}
+          valgt={valgtGrad}
+          onNyValgt={() => setSessionNr((n) => n + 1)}
+          key={sessionNr}
           onExit={endSession}
           tilbage={adresse !== 'fordeling/session'}
           onFortsaet={() => aabn('fordeling/session')}
@@ -163,7 +172,8 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
         return (
           <DistributionScreen
             saved={saved}
-            onStart={startSession}
+            onStart={() => startSession()}
+            onStartLevel={(grade) => startSession(grade)}
             onPalace={() => aabn('fordeling/huskepalads')}
             onAlbum={() => aabn('fordeling/album')}
             onClub={() => aabn('fordeling/klubaften')}
@@ -204,7 +214,7 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
             saved={saved}
             updateReady={updateReady}
             onUpdate={onUpdate}
-            onStart={startSession}
+            onStart={() => startSession()}
             onClub={() => aabn('klubaften')}
             onSettings={() => aabn('indstillinger')}
             onGuide={() => aabn('vejledning')}
