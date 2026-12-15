@@ -34,10 +34,10 @@ function iAppen(adresse: string, foer?: () => void) {
 
 function Brand() {
   return (
-    <a className="tb-brand" href="/" aria-label="Kontraktbridge">
+    <a className="tb-brand" href="/" aria-label="7NT Kontraktbridge">
       <span className="tb-logo" aria-hidden="true">
         7NT
-      </span>
+      </span>{' '}
       <span className="tb-navn">Kontraktbridge</span>
     </a>
   );

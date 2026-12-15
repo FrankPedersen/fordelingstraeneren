@@ -164,8 +164,8 @@ describe('Topbjælken og sidefoden', () => {
 
   it('topbjælkens logo linker til forsiden; sidefodens Trænere har de samme links som www.kontraktbridge.dk', () => {
     render(<App />);
-    expect(within(topbar() as HTMLElement).getByRole('link', { name: 'Kontraktbridge' }).getAttribute('href')).toBe('/');
-    expect(topbar()!.querySelector('.tb-venstre')!.textContent).toBe('7NTKontraktbridge/Trænere');
+    expect(within(topbar() as HTMLElement).getByRole('link', { name: '7NT Kontraktbridge' }).getAttribute('href')).toBe('/');
+    expect(topbar()!.querySelector('.tb-venstre')!.textContent).toBe('7NT Kontraktbridge/Trænere');
     const trainers = within(footer() as HTMLElement).getByRole('navigation', { name: 'Meldinger' });
     expect(within(trainers).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Konventionstræner', '/konventionstraener/'],
