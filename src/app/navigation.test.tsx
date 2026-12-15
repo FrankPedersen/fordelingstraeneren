@@ -67,7 +67,7 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     }
     expect(snapshot()).toBe(stored);
     click('Fordeling');
-    click('Start dagens session');
+    click('Start dagens træning');
     expect(screen.getByRole('button', { name: 'Afbryd sessionen' })).toBeTruthy();
   }, 30_000);
 
@@ -111,8 +111,8 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
       within(main).getByText('dage i træk'),
       within(main).getByText(/Ugens joker/),
       within(main).getByRole('heading', { name: /^Niveau 1/ }),
-      within(main).getByRole('heading', { name: 'I dag' }),
-      within(main).getByRole('button', { name: 'Start dagens session' }),
+      within(main).getByRole('heading', { name: 'Dagens træning' }),
+      within(main).getByRole('button', { name: 'Start dagens træning' }),
       within(main).getByRole('button', { name: 'Huskepalads' }),
       within(main).getByRole('button', { name: 'Album' }),
       within(main).getByRole('button', { name: 'Klubaften' }),

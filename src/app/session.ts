@@ -12,7 +12,7 @@ import {
 import type { Saved, Skill } from '../engine/storage';
 import { completeDay } from '../engine/streak';
 import { addXp, answerXp, type Stake } from '../engine/xp';
-import { patternById, type Pattern } from '../domain/patterns';
+import { GRADES, PATTERNS, patternById, type Grade, type Pattern } from '../domain/patterns';
 import { HINT_COST, supportPlan } from '../memory/support';
 import { makeCompleteTask, scoreComplete, type CompleteTask } from '../modes/complete/task';
 import { CLUB_PATTERNS, checkEstimate, makeEstimateTask, type EstimateTask } from '../modes/estimate/task';
@@ -152,7 +152,12 @@ export interface SessionState {
   sudokuShown: boolean;
   /** Rigtige og stillede opgaver pr. grad uden for lynrunden, til kurverne. */
   grades: Record<string, [number, number]>;
+  /** Vælg niveau: en session med fire opgaver af ét niveau (grad), uden XP, Leitner, streak og sessionspost. */
+  valgt?: Grade;
 }
+
+/** Antal opgaver i en session, hvor brugeren selv har valgt niveauet. */
+export const VALGT_OPGAVER = 4;
 
 /** Giver et nyt seed til hver opgave, så den kan genskabes. */
 export type SeedSource = () => number;
@@ -175,6 +180,33 @@ export function startSession(saved: Saved, now: number): SessionState {
     sudokuShown: false,
     grades: {},
   };
+}
+
+/** Vælg niveau: sessionen starter direkte i fire opgaver af graden. */
+export function startValgt(saved: Saved, now: number, grade: Grade): SessionState {
+  return { ...startSession(saved, now), phase: 'level', boss: false, valgt: grade };
+}
+
+/** Opgave i en valgt session: mønstre af graden (også uintroducerede), Fuldfør, Paladsvandring og højere/lavere i vekslen. */
+function valgtStep(s: SessionState, saved: Saved, grade: Grade, seed: SeedSource): TaskStep {
+  const rng = mulberry32(seed());
+  const pool = PATTERNS.filter((p) => p.grade === grade);
+  const upTo = PATTERNS.filter((p) => GRADES.indexOf(p.grade) <= GRADES.indexOf(grade));
+  const kinds = s.history.map((h) => h.kind);
+  const last = s.history.at(-1)?.patternId;
+  const order: TaskKind[] = ['complete', 'higher-lower', 'palace'];
+  const kind =
+    order.find((k) => allowsKind(kinds, k) && pool.some((p) => (k === 'higher-lower' ? true : kindsOf(p).includes(k))) && k !== kinds.at(-1)) ??
+    'higher-lower';
+  const candidates = kind === 'higher-lower' ? pool : pool.filter((p) => kindsOf(p).includes(kind));
+  const choices = candidates.length > 1 ? candidates.filter((p) => p.id !== last) : candidates;
+  const pattern = choices[rng.int(choices.length)];
+  const difficulty = difficultyOf(s.recent);
+  const task =
+    kind === 'higher-lower'
+      ? makeHigherLowerTask(seed(), pattern, upTo, difficulty)
+      : makeTask(kind, pattern, saved, difficulty, seed());
+  return taskStep('level', false, task);
 }
 
 function kindsOf(pattern: Pattern): TaskKind[] {
@@ -353,6 +385,11 @@ export function nextStep(
   const today = dayOf(now, saved.settings.dayStartsAtHour);
   const elapsed = now - state.startedAt;
   let s = state;
+  if (s.valgt) {
+    // Valgt niveau: ingen repetition, lynrunde eller sudoku; kun fire opgaver af graden.
+    if (s.total >= VALGT_OPGAVER) return { state: { ...s, phase: 'status' }, step: { type: 'status' } };
+    return issue(s, saved, valgtStep(s, saved, s.valgt, seed));
+  }
   if (s.phase === 'review') {
     const step = elapsed < REVIEW_END ? reviewStep(s, saved, today, seed) : null;
     if (step) return issue(s, saved, step);
@@ -468,6 +505,14 @@ export function submitAnswer(
   const score = scoreAnswer(task, answer);
   const ok = score === 1;
   const ms = Math.max(0, timing.answeredAt - timing.shownAt);
+  if (state.valgt) {
+    // Valgt niveau: kun sessionens egen optælling; ingen XP, Leitner, streak, album eller tilpasning.
+    return {
+      state: { ...state, correct: state.correct + (ok ? 1 : 0), total: state.total + 1, combo: ok ? state.combo + 1 : 0 },
+      saved,
+      feedback: { score, xp: 0, hintCost: 0, fast: false, ms, combo: ok ? state.combo + 1 : 0 },
+    };
+  }
   const fast = ms < saved.settings.fastMs[SKILL_OF[task.kind]];
   const today = dayOf(timing.answeredAt, saved.settings.dayStartsAtHour);
   const hintCost = hint && supportPlan(step.support).hint === 'paid' ? HINT_COST : 0;
@@ -532,6 +577,7 @@ export function submitAnswer(
 
 /** Sessionen er gennemført: dagen tæller i streaken, og sessionen gemmes. */
 export function finishSession(state: SessionState, saved: Saved, now: number): Saved {
+  if (state.valgt) return saved;
   const today = dayOf(now, saved.settings.dayStartsAtHour);
   const lightningMs =
     state.lightningStartedAt === undefined ? 0 : (state.lightningEndedAt ?? now) - state.lightningStartedAt;

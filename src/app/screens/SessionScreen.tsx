@@ -5,7 +5,7 @@ import { randomSeed } from '../../engine/rng';
 import { PHASE_MS } from '../../engine/session';
 import type { Saved } from '../../engine/storage';
 import { comboMultiplier, type Stake } from '../../engine/xp';
-import { patternById } from '../../domain/patterns';
+import { patternById, type Grade, GRADE_LABEL, GRADES } from '../../domain/patterns';
 import { imageOf } from '../../memory/images';
 import { HintBox, MemoryBox, PresentationCard } from '../../memory/MemoryViews';
 import { routeOf } from '../../memory/palace';
@@ -28,6 +28,8 @@ import {
   nextStep,
   outlook,
   startSession,
+  startValgt,
+  VALGT_OPGAVER,
   submitAnswer,
   type Answer,
   type Feedback,
@@ -63,9 +65,10 @@ interface Run {
   jokerUsed?: boolean;
 }
 
-function begin(saved: Saved): Run {
+function begin(saved: Saved, valgt?: Grade): Run {
   const now = Date.now();
-  const { state, step } = nextStep(startSession(saved, now), saved, now, randomSeed);
+  const first = valgt ? startValgt(saved, now, valgt) : startSession(saved, now);
+  const { state, step } = nextStep(first, saved, now, randomSeed);
   return { session: state, view: { kind: 'step', step, shownAt: now } };
 }
 
@@ -76,6 +79,10 @@ const clock = (ms: number) => {
 
 interface SessionScreenProps {
   saved: Saved;
+  /** Vælg niveau: fire opgaver af graden, uden XP, Leitner, streak og sessionspost. */
+  valgt?: Grade;
+  /** "Samme niveau igen" efter en valgt session. */
+  onNyValgt?(): void;
   onSave(saved: Saved): void;
   onExit(): void;
   /** Browserens Tilbage har forladt sessionens adresse; sessionen gør det samme som ✕ (SPEC-navigation-og-layout.md, del 1). */
@@ -84,11 +91,11 @@ interface SessionScreenProps {
   onFortsaet?(): void;
 }
 
-export function SessionScreen({ saved, onSave, onExit, tilbage = false, onFortsaet }: SessionScreenProps) {
+export function SessionScreen({ saved, valgt, onNyValgt, onSave, onExit, tilbage = false, onFortsaet }: SessionScreenProps) {
   // Refs holder den nyeste tilstand, så også forsinkede kald (lynrunden) ser den.
   const savedRef = useRef(saved);
   savedRef.current = saved;
-  const [run, setRunState] = useState<Run>(() => begin(saved));
+  const [run, setRunState] = useState<Run>(() => begin(saved, valgt));
   const runRef = useRef(run);
   const [confirmExit, setConfirmExit] = useState(false);
   const now = useNow(250);
@@ -187,7 +194,11 @@ export function SessionScreen({ saved, onSave, onExit, tilbage = false, onFortsa
 
   let content;
   if (current.type === 'status') {
-    content = <StatusView session={session} saved={saved} jokerUsed={run.jokerUsed ?? false} onDone={onExit} />;
+    content = session.valgt ? (
+      <ValgtStatus session={session} onAgain={onNyValgt} onDone={onExit} />
+    ) : (
+      <StatusView session={session} saved={saved} jokerUsed={run.jokerUsed ?? false} onDone={onExit} />
+    );
   } else if (current.type === 'sudoku') {
     content = <SudokuView task={current.task} onDone={(points) => isCurrent(view) && sudokuDone(points)} />;
   } else if (current.type === 'intro') {
@@ -271,9 +282,15 @@ export function SessionScreen({ saved, onSave, onExit, tilbage = false, onFortsa
   return (
     <main className="screen session wide-screen">
       <header className="session-bar">
-        <span className="phase">{phaseLabel(phase)}</span>
+        <span className="phase">
+          {session.valgt
+            ? `${tx('Niveau', 'Level')} ${GRADES.indexOf(session.valgt) + 1} · ${GRADE_LABEL[session.valgt]}`
+            : phaseLabel(phase)}
+        </span>
         <span className="session-meta">
-          {inLightning ? `${clock(lightningLeft)} · ${session.lightning.correct} ${tx('rigtige', 'correct')}` : xpText(session.xp)}
+          {session.valgt
+            ? `${Math.min(session.total + 1, VALGT_OPGAVER)} / ${VALGT_OPGAVER}`
+            : inLightning ? `${clock(lightningLeft)} · ${session.lightning.correct} ${tx('rigtige', 'correct')}` : xpText(session.xp)}
         </span>
         <button
           type="button"
@@ -285,7 +302,7 @@ export function SessionScreen({ saved, onSave, onExit, tilbage = false, onFortsa
         </button>
       </header>
       <div className="progress" aria-hidden="true">
-        <span style={{ width: `${Math.min(100, (elapsed / SESSION_MS) * 100)}%` }} />
+        <span style={{ width: `${Math.min(100, session.valgt ? (session.total / VALGT_OPGAVER) * 100 : (elapsed / SESSION_MS) * 100)}%` }} />
       </div>
 
       {content}
@@ -296,8 +313,8 @@ export function SessionScreen({ saved, onSave, onExit, tilbage = false, onFortsa
             <h2 id="exit-title">{tx('Skal sessionen afbrydes?', 'Should the session be stopped?')}</h2>
             <p>
               {tx(
-                'Dine svar er gemt, men dagen tæller først i din streak, når en session er gennemført.',
-                'Your answers are saved, but the day only counts in your streak when a session is completed.',
+                session.valgt ? 'Svarene i et valgt niveau gemmes ikke, og intet ændres.' : 'Dine svar er gemt, men dagen tæller først i din streak, når en session er gennemført.',
+                session.valgt ? 'The answers in a chosen level are not saved, and nothing changes.' : 'Your answers are saved, but the day only counts in your streak when a session is completed.',
               )}
             </p>
             <div className="actions">
@@ -495,6 +512,34 @@ function StatusView({ session, saved, jokerUsed, onDone }: StatusViewProps) {
       </p>
       <div className="spacer" />
       <button type="button" className="btn primary wide" onClick={onDone} autoFocus>
+        {tx('Færdig', 'Done')}
+      </button>
+    </section>
+  );
+}
+
+/** Status efter en valgt session: resultatet af fire, og knapperne Samme niveau igen og Færdig. */
+function ValgtStatus({ session, onAgain, onDone }: { session: SessionState; onAgain?(): void; onDone(): void }) {
+  const grade = session.valgt!;
+  return (
+    <section className="status">
+      <h1>
+        {tx('Niveau', 'Level')} {GRADES.indexOf(grade) + 1} · {GRADE_LABEL[grade]}
+      </h1>
+      <p>{tx(`${session.correct} af ${session.total} rigtige.`, `${session.correct} of ${session.total} correct.`)}</p>
+      <p className="muted small">
+        {tx(
+          'Svarene giver ingen XP og ingen streak og ændrer ikke dit niveau eller emnernes kasser.',
+          'The answers give no XP and no streak and do not change your level or the boxes of your items.',
+        )}
+      </p>
+      <div className="spacer" />
+      {onAgain && (
+        <button type="button" className="btn primary wide" onClick={onAgain} autoFocus>
+          {tx('Samme niveau igen', 'Same level again')}
+        </button>
+      )}
+      <button type="button" className="btn wide" onClick={onDone}>
         {tx('Færdig', 'Done')}
       </button>
     </section>
