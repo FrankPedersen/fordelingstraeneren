@@ -32,7 +32,7 @@ describe('Sidefoden', () => {
     expect(links('Optælling og regler')).toEqual([
       ['Fordeling', '/fordelingstraeneren/#fordeling'],
       ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'],
-      ['Bridgelove', '/konventionstraener/bridgelove/'],
+      ['Bridgelove', '/bridgelove/'],
     ]);
     expect(links('Opslag og analyse')).toEqual([
       ['Post Mortem', '/postmortem/'],
