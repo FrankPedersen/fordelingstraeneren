@@ -6,10 +6,11 @@ import { setLang } from '../../i18n';
 import { defaultHeSaved, HE_STORAGE_KEY, type HeSaved } from '../storage';
 import HaandevalueringScreen from './HaandevalueringScreen';
 import { emneTekst, knapEllerSporkort } from '../../app/info-og-knapper/klik';
+import { krummeLink } from '../../krumme-hjaelp';
 
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
 
 beforeEach(() => {
@@ -42,7 +43,7 @@ describe('Håndevaluering', () => {
     // P-modellens husketeknikker (SPEC-modelvalg.md: uden settings.model er modellen den normale).
     const withP = JSON.stringify({ ...defaultHeSaved(), settings: { ...defaultHeSaved().settings, model: 'p' } });
     localStorage.setItem(HE_STORAGE_KEY, withP);
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     expect(screen.getByRole('heading', { name: 'Håndevaluering', level: 1 })).toBeTruthy();
     expect(screen.getByText(/3 kort til opvarmning · lynrunde med honnørpoint · niveau 1/)).toBeTruthy();
     expect(screen.getByText('Stik ≈ P/3')).toBeTruthy();
@@ -58,7 +59,7 @@ describe('Håndevaluering', () => {
     vi.setSystemTime(new Date(2026, 9, 8, 12));
     const others = { 'fordelingstraener:v1': '{"urørt":true}', 'pointregnskab:v1': '{"version":1}', 'farvebehandling:v1': '{"version":1}' };
     for (const [key, value] of Object.entries(others)) localStorage.setItem(key, value);
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Start dagens session');
     const phases = new Set<string>();
     for (let i = 0; i < 400 && !screen.queryByRole('heading', { name: 'Sessionen er gennemført' }); i++) {

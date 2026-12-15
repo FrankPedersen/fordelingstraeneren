@@ -7,7 +7,6 @@ import { streakOn } from '../../engine/streak';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { hentDatasaet, type Datasaet } from '../model/datasaet';
 import type { Svar } from '../model/dom';
@@ -70,7 +69,7 @@ const SPOR = 'spilplan';
  * (SPEC-navigation-og-layout.md, del 1): sporets forside afslutter en session, og browserens Tilbage i sessionen gør det
  * samme som ✕.
  */
-export default function SpilplanScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
+export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   const storage = useMemo(browserStorage, []);
   const [saved, setSaved] = useState<SpSaved>(() => loadSpSaved(storage));
   const [failed, setFailed] = useState(false);
@@ -206,7 +205,6 @@ export default function SpilplanScreen({ onBack, start = false }: { onBack(): vo
       <Forside
         saved={saved}
         update={update}
-        onBack={onBack}
         onStart={startSession}
         onSettings={() => {
           aabn(`${SPOR}/indstillinger`);
@@ -247,13 +245,12 @@ function repetitionIDag(saved: SpSaved, today: string): number {
 interface ForsideProps {
   saved: SpSaved;
   update(next: SpSaved): void;
-  onBack(): void;
   onStart(valg: SpValg): void;
   onSettings(): void;
 }
 
 /** Sporets forside (board 1 og 13): hovedet, streak, XP og repetition, I dag, Vælg selv, Bogens regel og Indstillinger. */
-function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onSettings }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const tilRepetition = forfaldne(saved, today);
@@ -261,7 +258,6 @@ function Forside({ saved, update, onBack, onStart, onSettings }: ForsideProps) {
     <div className={`sp-forside ${SPALTER}`}>
       <header className="sp-forside-hoved">
         <div className="screen-head">
-          <Tilbagelink til="" onClick={onBack} />
           <h1>{T.titel}</h1>
           <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
         </div>
@@ -394,7 +390,6 @@ function Indstillinger({ saved, update }: { saved: SpSaved; update(next: SpSaved
   return (
     <>
       <header className="screen-head">
-        <Tilbagelink til={SPOR} />
         <h1>{T.indstillinger}</h1>
       </header>
       <section className="card" aria-labelledby="sp-data">

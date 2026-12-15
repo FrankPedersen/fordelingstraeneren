@@ -12,6 +12,7 @@ import { defaultMsSaved, MS_STORAGE_KEY } from '../modspil/storage';
 import { defaultSpSaved, SP_STORAGE_KEY } from '../spilplan/storage';
 import App from './App';
 import { emneTekst, knapEllerSporkort } from './info-og-knapper/klik';
+import { krummeLink } from '../krumme-hjaelp';
 
 // Accepttesten for leverancetrin 1 i SPEC-analyse-modul.md: Analyse som selvstændigt modul med adressen #analyse og sit
 // eget kort på forsiden. Løseren svarer hurtigt med E K B 5 / 4 3 2 fra banken som i FarvebehandlingScreen.test.tsx.
@@ -34,7 +35,7 @@ vi.mock('../farvebehandling/solver/client', async () => {
 
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 const snapshot = () => JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 const describedBy = (name: string) => document.getElementById(knapEllerSporkort(name).getAttribute('aria-describedby')!)!.textContent;
 const current = () => within(screen.getByRole('list', { name: 'Banken' })).getByRole('button', { current: true }).textContent;

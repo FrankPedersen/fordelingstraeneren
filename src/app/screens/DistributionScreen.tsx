@@ -6,7 +6,6 @@ import { GRADES, GRADE_LABEL, type Grade } from '../../domain/patterns';
 import { tx } from '../../i18n';
 import { isRoomOpen, palaceOf } from '../../memory/palace';
 import { Info, InfoList } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { dueItemKeys, gradeProgress, gradeProgressOf, newPatternsToday } from '../progression';
 import { DISTRIBUTION_TRACK, GROUPS, TRACK_ITEMS, type Both, type TrackItem } from '../tracks';
@@ -20,7 +19,6 @@ interface DistributionScreenProps {
   onAlbum(): void;
   onClub(): void;
   onCurves(): void;
-  onBack(): void;
   /** Menupunkterne; standard er fordelingssporets punkter i `tracks.ts`. */
   items?: readonly TrackItem[];
 }
@@ -31,7 +29,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * Fordelingssporets egen skærm (SPEC-forside-spor.md): fordelingssporets elementer med samme indhold og i samme
  * rækkefølge, som de stod på forsiden før: streak og XP, jokeren, niveauet, I dag, Start dagens session og menupunkterne.
  */
-export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onAlbum, onClub, onCurves, onBack, items = TRACK_ITEMS }: DistributionScreenProps) {
+export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onAlbum, onClub, onCurves, items = TRACK_ITEMS }: DistributionScreenProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today);
   const progress = gradeProgress(saved);
@@ -49,7 +47,6 @@ export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onA
   return (
     <Ramme className={`screen ${SPALTER}`} skabelon="bred">
       <header className="screen-head">
-        <Tilbagelink til="" onClick={onBack} />
         <span className="eyebrow">{both(counting.title)}</span>
       </header>
       <div>

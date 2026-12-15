@@ -86,7 +86,7 @@ describe('Pointregnskab på dansk og engelsk', () => {
 
   it('forsiden og indstillingerne er på engelsk, også i ⓘ', () => {
     setLang('en');
-    render(<PointregnskabScreen onBack={() => {}} />);
+    render(<PointregnskabScreen />);
     expectEnglish('forsiden');
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     expectEnglish('indstillingerne');
@@ -143,7 +143,7 @@ describe('ⓘ ved elementerne', () => {
   const help = (topic: string) => screen.getByRole('button', { name: `Hjælp: ${topic}` });
 
   it('forsiden: titlen, dagens plan, startknappen, husketeknikkerne, blokke, intervalkort og indstillinger; data i indstillinger', () => {
-    render(<PointregnskabScreen onBack={() => {}} />);
+    render(<PointregnskabScreen />);
     // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ, og
     // Indstillingers hjælp står ved titlen på Indstillinger (rådgiverens svar 1).
     const emner = hjaelpeemnerPaaSkaermen();

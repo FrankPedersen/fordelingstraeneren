@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('Vælg niveau på Modspils forside', () => {
   it('kortet har fem knapper, én ⓘ og mærket Dit niveau; et tryk starter en session uden at skrive', () => {
-    render(<ModspilScreen onBack={() => {}} />);
+    render(<ModspilScreen />);
     const card = screen.getByRole('region', { name: 'Vælg niveau' });
     expect(card.querySelectorAll('button[data-level]').length).toBe(5);
     expect(card.querySelectorAll('[aria-label^="Hjælp"]').length).toBe(1);
@@ -28,7 +28,7 @@ describe('Vælg niveau på Modspils forside', () => {
 
   it('findes på engelsk', () => {
     setLang('en');
-    render(<ModspilScreen onBack={() => {}} />);
+    render(<ModspilScreen />);
     expect(screen.getByRole('region', { name: 'Choose level' })).toBeTruthy();
   });
 });

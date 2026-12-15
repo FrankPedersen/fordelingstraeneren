@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { dovent } from './dovent';
 import { dayOf } from '../engine/dates';
 import { setLang, startSprog, vaelgSprog, type Lang } from '../i18n';
-import { aabn, aktuelAdresse, erSession, erstat, foraelderAf, forladSession, gaaTil, useAdresse } from '../ui/adresse';
+import { aabn, aktuelAdresse, erSession, erstat, foraelderAf, forladSession, useAdresse } from '../ui/adresse';
 import { Ramme } from '../ui/Ramme';
 import { SprogSkift } from '../ui/TopBar';
 import { useLang } from '../ui/useLang';
@@ -142,7 +142,6 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
       );
     }
 
-    const tilForsiden = () => gaaTil('');
     // Mens et spor hentes, står topbjælken og sidefoden allerede, så de ikke blinker væk; ikke på vej ind i en session.
     const venter =
       autoStart || erSession(adresse) ? (
@@ -159,9 +158,9 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
       case 'fordeling/album':
         return <AlbumScreen saved={saved} onSave={setSaved} />;
       case 'fordeling/klubaften':
-        return <KlubaftenScreen til="fordeling" />;
+        return <KlubaftenScreen />;
       case 'klubaften':
-        return <KlubaftenScreen til="" />;
+        return <KlubaftenScreen />;
       case 'fordeling/kurver':
         return <CurvesScreen saved={saved} />;
       case 'indstillinger':
@@ -178,35 +177,34 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
             onAlbum={() => aabn('fordeling/album')}
             onClub={() => aabn('fordeling/klubaften')}
             onCurves={() => aabn('fordeling/kurver')}
-            onBack={tilForsiden}
           />
         );
     }
     switch (forste) {
       case 'farvebehandling':
         return (
-          <FarvebehandlingScreen key="farvebehandling" onBack={tilForsiden} start={autoStart === 'farvebehandling'} venter={venter} />
+          <FarvebehandlingScreen key="farvebehandling" start={autoStart === 'farvebehandling'} venter={venter} />
         );
       case 'analyse':
         // Analyse som selvstændigt modul: samme skærm og data som fanen, uden fanerne Træning og Selvvalgt.
         return (
-          <FarvebehandlingScreen key="analyse" onBack={tilForsiden} analysisOnly venter={venter} />
+          <FarvebehandlingScreen key="analyse" analysisOnly venter={venter} />
         );
       case 'pointregnskab':
         return (
-          <PointregnskabScreen onBack={tilForsiden} start={autoStart === 'pointregnskab'} venter={venter} />
+          <PointregnskabScreen start={autoStart === 'pointregnskab'} venter={venter} />
         );
       case 'haandevaluering':
         return (
-          <HaandevalueringScreen onBack={tilForsiden} start={autoStart === 'haandevaluering'} venter={venter} />
+          <HaandevalueringScreen start={autoStart === 'haandevaluering'} venter={venter} />
         );
       case 'modspil':
         return (
-          <ModspilScreen onBack={tilForsiden} start={autoStart === 'modspil'} venter={venter} />
+          <ModspilScreen start={autoStart === 'modspil'} venter={venter} />
         );
       case 'spilplan':
         return (
-          <SpilplanScreen onBack={tilForsiden} start={autoStart === 'spilplan'} venter={venter} />
+          <SpilplanScreen start={autoStart === 'spilplan'} venter={venter} />
         );
       default:
         return (

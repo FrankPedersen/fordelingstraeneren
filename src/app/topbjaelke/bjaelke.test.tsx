@@ -11,10 +11,12 @@ import { APP, click, LANG, nulstil, roligHistorik, ryd, startApp, VENT } from '.
 // trykfladerne og 320 px tjekkes i Chrome af ../Forside/tools/tjek_topbjaelke.mjs med tools/topbjaelke-sider.json.
 
 const LISTE = JSON.parse(readFileSync(`${ROOT}tools/topbjaelke-sider.json`, 'utf8')) as {
-  sider: { sti: string; sektion: keyof typeof DATA.sektioner; gruppe: string; punkt: string; under?: boolean }[];
+  sider: { sti: string; sektion: keyof typeof DATA.sektioner; gruppe: string; punkt: string; under?: boolean; side?: { da: string }; foraelder?: { da: string; href: string } }[];
 };
 const bar = () => document.getElementById('topbjaelke')!;
-const sektion = () => bar().querySelector('.tb-sektion')!;
+/** Brødkrummen: den aktuelle side (tekst med aria-current) og forælderen (et link), når siden har en. */
+const sektion = () => bar().querySelector('.tb-sektion[aria-current="page"]')!;
+const foraelder = () => bar().querySelector<HTMLAnchorElement>('a.tb-sektion');
 const adresser = [...DATA.traenere, DATA.oversigt, ...DATA.opslag, DATA.omMig];
 const hrefAf = (id: string) => adresser.find((p) => p.id === id)!.href;
 /** Venter på bjælken med sektionen; sporene hentes dovent. */
@@ -31,16 +33,23 @@ describe('Sektionen og den aktive markering', () => {
     const sti = side.sti.replace('#', '') || 'forsiden';
     it(`${sti}`, async () => {
       startApp(side.sti.replace('#', ''));
-      const navn = DATA.sektioner[side.sektion].navn!.da;
+      const sek = DATA.sektioner[side.sektion];
+      // Den aktuelle side: sidens eget navn på en underskærm, ellers sektionen; forælderen: sektionen på en underskærm
+      // (eller siden, Hvilken model? har Indstillinger), ellers sektionens foraelder (Trænere over et spor).
+      const navn = side.under ? side.side!.da : sek.navn!.da;
       await sektionen(navn);
       expect(bar().getAttribute('data-sektion')).toBe(side.sektion);
-      if (side.under) {
-        expect(sektion().tagName).toBe('A');
-        expect(sektion().getAttribute('href')).toBe(DATA.sektioner[side.sektion].href);
-      } else {
-        expect(sektion().tagName).toBe('SPAN');
-        expect(sektion().getAttribute('aria-current')).toBe('page');
-      }
+      const forventetForaelder = side.under
+        ? (side.foraelder ?? { da: sek.navn!.da, href: sek.href })
+        : 'foraelder' in sek && sek.foraelder
+          ? { da: DATA.sektioner[sek.foraelder as keyof typeof DATA.sektioner].navn!.da, href: DATA.sektioner[sek.foraelder as keyof typeof DATA.sektioner].href }
+          : null;
+      expect(sektion().tagName).toBe('SPAN');
+      expect(bar().querySelector('nav[aria-label="Brødkrumme"] > ol')).toBeTruthy();
+      if (forventetForaelder) {
+        expect(foraelder()!.textContent).toBe(forventetForaelder.da);
+        expect(foraelder()!.getAttribute('href')).toBe(forventetForaelder.href);
+      } else expect(foraelder()).toBeNull();
       for (const knap of bar().querySelectorAll('.tb-knap')) {
         expect(knap.getAttribute('aria-current')).toBe(knap.getAttribute('aria-controls') === `tb-panel-${side.gruppe}` ? 'true' : null);
       }
@@ -55,28 +64,29 @@ describe('Sektionen og den aktive markering', () => {
   }
 });
 
-describe('Sektionslinket og Oversigt lægger aldrig en ny post', () => {
-  it('Modspil → Indstillinger → sektionslinket går et skridt tilbage', async () => {
+describe('Forælderen i brødkrummen og Oversigt lægger aldrig en ny post', () => {
+  it('Modspil → Indstillinger → forælderen i brødkrummen går et skridt tilbage', async () => {
     startApp('modspil');
     await sektionen('Modspil');
     fireEvent.click(await screen.findByRole('button', { name: 'Indstillinger' }, VENT));
-    await waitFor(() => expect(sektion().tagName).toBe('A'));
+    await sektionen('Indstillinger');
+    await waitFor(() => expect(foraelder()?.textContent).toBe('Modspil'));
     const laengde = window.history.length;
     const push = vi.spyOn(window.history, 'pushState');
     const back = vi.spyOn(window.history, 'back');
-    fireEvent.click(sektion());
+    fireEvent.click(foraelder()!);
     await waitFor(() => expect(window.location.hash).toBe('#modspil'));
     expect(back).toHaveBeenCalledTimes(1);
     expect(push).not.toHaveBeenCalled();
     expect(window.history.length).toBe(laengde);
   }, LANG);
 
-  it('åbnet direkte på en underskærm erstatter sektionslinket posten', async () => {
+  it('åbnet direkte på en underskærm erstatter forælderen i brødkrummen posten', async () => {
     startApp('haandevaluering/hvilken-model');
-    await sektionen('Håndevaluering');
+    await sektionen('Hvilken model?');
     const push = vi.spyOn(window.history, 'pushState');
-    fireEvent.click(sektion());
-    await waitFor(() => expect(window.location.hash).toBe('#haandevaluering'));
+    fireEvent.click(foraelder()!);
+    await waitFor(() => expect(window.location.hash).toBe('#haandevaluering/indstillinger'));
     expect(push).not.toHaveBeenCalled();
   }, LANG);
 

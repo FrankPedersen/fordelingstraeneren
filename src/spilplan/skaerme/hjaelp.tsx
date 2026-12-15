@@ -19,7 +19,7 @@
  *   linjen om tempoet, når dobbeltdummy holder i under 25 af 50 fordelinger, "sikker for ét og to stik mere" i
  *   `kildeTekst`, og linjen om op til to stik mere pr. farve, når underskuddet er over 2.
  *
- * Skærmen `SpilplanScreen` (standardeksport fra `src/spilplan/ui/SpilplanScreen.tsx`, `{ onBack(): void; start?: boolean }`)
+ * Skærmen `SpilplanScreen` (standardeksport fra `src/spilplan/ui/SpilplanScreen.tsx`, `{ start?: boolean }`)
  * - Sporets forside (board 1): overskriften "Spilplan" (h1) med ⓘ, streak, XP og "N til repetition"; kortet I dag med
  *   knappen "Start dagens session" ("Start today's session"); kortet Vælg selv med fire knapper, hvis navn begynder med
  *   "Én farve", "Tæl stikkene", "Tæl taberne" og "Find kilden" og som har `data-vaelg` "0"–"3" (opgavetypen; bruges af

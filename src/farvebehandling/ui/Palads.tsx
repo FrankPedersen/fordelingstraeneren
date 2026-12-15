@@ -5,7 +5,6 @@ import type { FbSaved } from '../storage';
 import { palaceRooms, setScene, setTechniqueText, type Room, type Technique } from '../training/palace';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface PaladsProps {
   bank: readonly BankItem[];
@@ -79,7 +78,6 @@ export function Palads({ bank, saved, update, techniques }: PaladsProps) {
   return (
     <div className="fb-narrow">
       <header className="screen-head">
-        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.palace}</h2>
         <Info topic={TEXT.palace}>{TEXT.help.palace}</Info>
       </header>

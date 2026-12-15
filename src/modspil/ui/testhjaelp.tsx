@@ -135,7 +135,7 @@ export function ordbogensOpslag(): Set<string> | null {
  */
 export function hverSkaerm(sprog: 'da' | 'en', tjek: (hvor: string) => void): void {
   setLang(sprog);
-  render(<ModspilScreen onBack={ingenting} />);
+  render(<ModspilScreen />);
   tjek('sporets forside');
   fireEvent.click(screen.getByRole('button', { name: sprog === 'da' ? 'Indstillinger' : 'Settings' }));
   tjek('Indstillinger');

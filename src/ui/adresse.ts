@@ -52,19 +52,35 @@ const FORAELDER: Readonly<Record<string, string>> = {
 
 const kendt = (adresse: string) => Object.hasOwn(FORAELDER, adresse);
 
-/** Navnet på en skærm i tekstlinket "← <navn>". */
+/** Navnet på en skærm i brødkrummen i topbjælken: forælderen og den aktuelle side. Sessioner har ingen bjælke. */
 const NAVNE: Record<string, { da: string; en: string }> = {
   '': { da: 'Trænere', en: 'Trainers' },
+  indstillinger: { da: 'Indstillinger', en: 'Settings' },
+  vejledning: { da: 'Vejledning', en: 'Guide' },
+  klubaften: { da: 'Klubaften', en: 'Club evening' },
+  analyse: { da: 'Analyse', en: 'Analysis' },
   fordeling: { da: 'Fordeling', en: 'Distribution' },
+  'fordeling/huskepalads': { da: 'Huskepalads', en: 'Memory palace' },
+  'fordeling/album': { da: 'Album', en: 'Album' },
+  'fordeling/klubaften': { da: 'Klubaften', en: 'Club evening' },
+  'fordeling/kurver': { da: 'Kurver', en: 'Charts' },
   pointregnskab: { da: 'Pointregnskab', en: 'Point count' },
+  'pointregnskab/indstillinger': { da: 'Indstillinger', en: 'Settings' },
   farvebehandling: { da: 'Farvebehandling', en: 'Suit combinations' },
+  'farvebehandling/palads': { da: 'Paladset', en: 'The palace' },
+  'farvebehandling/klubaften': { da: 'Klubaften', en: 'Club evening' },
+  'farvebehandling/statistik': { da: 'Statistik', en: 'Statistics' },
+  'farvebehandling/data': { da: 'Dine data', en: 'Your data' },
   spilplan: { da: 'Spilplan', en: 'Game plan' },
+  'spilplan/indstillinger': { da: 'Indstillinger', en: 'Settings' },
   modspil: { da: 'Modspil', en: 'Defence' },
+  'modspil/indstillinger': { da: 'Indstillinger', en: 'Settings' },
   haandevaluering: { da: 'Håndevaluering', en: 'Hand evaluation' },
   'haandevaluering/indstillinger': { da: 'Indstillinger', en: 'Settings' },
+  'haandevaluering/hvilken-model': { da: 'Hvilken model?', en: 'Which model?' },
 };
 
-/** Skærmens navn på det aktuelle sprog, til tekstlinket. */
+/** Skærmens navn på det aktuelle sprog, til brødkrummen. */
 export function navnAf(adresse: string): string {
   const n = NAVNE[adresse] ?? NAVNE[''];
   return tx(n.da, n.en);

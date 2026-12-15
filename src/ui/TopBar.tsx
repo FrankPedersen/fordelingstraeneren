@@ -1,7 +1,7 @@
 import { createContext, Fragment, useContext, useEffect, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { getLang, vaelgSprog, type Lang } from '../i18n';
-import { adresseAf, gaaTil, useAdresse } from './adresse';
+import { foraelderAf, gaaTil, navnAf, useAdresse } from './adresse';
 import DATA from './topbjaelke.json';
 import './topbjaelke.css';
 import { useLang } from './useLang';
@@ -46,8 +46,8 @@ function Brand() {
 /**
  * Den fælles topbjælke på www.kontraktbridge.dk (../SPEC-navigation-og-layout.md, del 2c): samme markup, klasser og
  * opførsel som Forsides assets/topbjaelke.js. Stilen og listerne er kopier af Forsides (`topbjaelke.css` og
- * `topbjaelke.json`) og rettes kun dér. Sektionen følger skærmens adresse; på en underskærm er sektionsnavnet et link
- * til sektionens forside. Bjælken står ikke i en session.
+ * `topbjaelke.json`) og rettes kun dér. Brødkrummen følger skærmens adresse: logoet, nærmeste forælder som link (til
+ * forælderen i adressetabellen, uden en ny post i historikken) og den aktuelle side. Bjælken står ikke i en session.
  */
 export function TopBar() {
   const adresse = useAdresse();
@@ -64,6 +64,8 @@ export function TopBar() {
   const sektion = DATA.sektioner[noegle];
   // En underskærm: alt andet end appens forside, et spors forside og Analyse.
   const under = adresse !== '' && adresse !== noegle;
+  // Brødkrummen: nærmeste forælder som link (forsiden har ingen) og den aktuelle side.
+  const foraelder = foraelderAf(adresse);
   const t = (o: { da: string; en: string }) => o[getLang()];
 
   const lukPanel = (fokus: boolean) => {
@@ -208,21 +210,31 @@ export function TopBar() {
   return (
     <div id="topbjaelke" data-sektion={noegle} data-under={under ? '' : undefined} data-sprog="" ref={rod}>
       <nav className="tb-bar" aria-label={t(DATA.tekster.hovedmenu)}>
-        <div className="tb-venstre">
-          <Brand />
-          <span className="tb-skille" aria-hidden="true">
-            /
-          </span>
-          {under ? (
-            <a className="tb-sektion" href={sektion.href} onClick={iAppen(adresseAf(new URL(sektion.href, window.location.href).hash))}>
-              {t(sektion.navn!)}
-            </a>
-          ) : (
-            <span className="tb-sektion" aria-current="page">
-              {t(sektion.navn!)}
-            </span>
-          )}
-        </div>
+        <nav className="tb-venstre" aria-label={t(DATA.tekster.braedkrumme)}>
+          <ol className="tb-krumme">
+            <li className="tb-led">
+              <Brand />
+            </li>
+            {foraelder !== null && (
+              <li className="tb-led tb-led-foraelder">
+                <span className="tb-skille" aria-hidden="true">
+                  /
+                </span>
+                <a className="tb-sektion" href={FORSIDEN + (foraelder ? `#${foraelder}` : '')} onClick={iAppen(foraelder)}>
+                  {navnAf(foraelder)}
+                </a>
+              </li>
+            )}
+            <li className="tb-led tb-led-nu">
+              <span className="tb-skille" aria-hidden="true">
+                /
+              </span>
+              <span className="tb-sektion" aria-current="page">
+                {navnAf(adresse)}
+              </span>
+            </li>
+          </ol>
+        </nav>
         <div className="tb-hoejre">
           {gruppe(
             'traenere',

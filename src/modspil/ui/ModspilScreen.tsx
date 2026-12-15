@@ -6,7 +6,6 @@ import { streakOn } from '../../engine/streak';
 import { getLang } from '../../i18n';
 import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { VaelgNiveau } from '../../ui/VaelgNiveau';
 import type { Niveau } from '../model/generator';
@@ -54,7 +53,7 @@ function nySession(saved: MsSaved, valgt?: Niveau): MsSession {
  * session i …", SPEC-forside-spor.md). Adressen bestemmer skærmen (SPEC-navigation-og-layout.md, del 1): sporets
  * forside afslutter en session, og browserens Tilbage i sessionen gør det samme som ✕.
  */
-export default function ModspilScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
+export default function ModspilScreen({ start = false }: { start?: boolean }) {
   const storage = useMemo(browserStorage, []);
   // Intet skrives, før brugeren gør noget.
   const [saved, setSaved] = useState<MsSaved>(() => loadMsSaved(storage));
@@ -176,12 +175,10 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
     indhold = (
       <>
         <header className="screen-head">
-          {fraSession ? (
+          {fraSession && (
             <button type="button" className="round" aria-label={T.tilbageTilSessionen} onClick={() => gaaTil(`${SPOR}/session`)}>
               ←
             </button>
-          ) : (
-            <Tilbagelink til={SPOR} />
           )}
           <h1>{T.indstillinger}</h1>
           <Info topic={T.indstillinger}>{T.hjaelp.indstillinger}</Info>
@@ -246,7 +243,7 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
       </>
     );
   } else {
-    indhold = <Forside saved={saved} update={update} onBack={onBack} onStart={startSession} onValg={startValgt} onSettings={indstillinger} />;
+    indhold = <Forside saved={saved} update={update} onStart={startSession} onValg={startValgt} onSettings={indstillinger} />;
   }
 
   return (
@@ -268,14 +265,13 @@ export default function ModspilScreen({ onBack, start = false }: { onBack(): voi
 interface ForsideProps {
   saved: MsSaved;
   update(next: MsSaved): void;
-  onBack(): void;
   onStart(): void;
   onValg(niveau: Niveau): void;
   onSettings(): void;
 }
 
 /** Sporets forside: streak og XP, dagens plan, startknappen, profilen og Indstillinger. */
-function Forside({ saved, update, onBack, onStart, onValg, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const repetition = Math.min(REPETITIONER, repetitionsKoe(saved, today).length);
@@ -283,7 +279,6 @@ function Forside({ saved, update, onBack, onStart, onValg, onSettings }: Forside
   return (
     <>
       <header className="screen-head">
-        <Tilbagelink til="" onClick={onBack} />
         <h1>{T.titel}</h1>
         <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
         <span className="ms-niveau">{T.niveau(saved.level)}</span>

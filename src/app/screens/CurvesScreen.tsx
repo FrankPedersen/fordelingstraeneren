@@ -5,7 +5,6 @@ import { LineChart } from '../../ui/LineChart';
 import { weeklyCurves } from '../curves';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme } from '../../ui/Ramme';
 
 const perMinute = (v: number) => formatDecimal(v, v % 1 ? 1 : 0);
@@ -22,7 +21,6 @@ export function CurvesScreen({ saved }: { saved: Saved }) {
   return (
     <Ramme className="screen wide-screen card-grid">
       <header className="screen-head">
-        <Tilbagelink til="fordeling" />
         <h1>{tx('Kurver', 'Charts')}</h1>
         <Info topic={tx('Kurver', 'Charts')}>
           {tx(

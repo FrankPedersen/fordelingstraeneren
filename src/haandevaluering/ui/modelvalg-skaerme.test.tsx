@@ -9,6 +9,7 @@ import { setLang } from '../../i18n';
 import { defaultHeSaved, HE_STORAGE_KEY, type HeSaved } from '../storage';
 import HaandevalueringScreen, { MODEL_HASH } from './HaandevalueringScreen';
 import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
+import { krummeLink } from '../../krumme-hjaelp';
 
 /*
  * Session 2 af SPEC-modelvalg.md ud over accepttestene i ./modelvalg.test.tsx: forsiden med den normale model, adressen
@@ -20,7 +21,7 @@ import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
 const TUNG = { timeout: 30_000 };
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
 const withModel = (saved: HeSaved, model: 'normal' | 'p'): HeSaved => ({ ...saved, settings: { ...saved.settings, model } });
 
@@ -37,7 +38,7 @@ afterEach(() => {
 
 describe('Forsiden med den normale model', () => {
   it('dagens plan har lynrunden med hp, og husketeknikkerne er den normale models; et kig skriver intet', () => {
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     expect(screen.getByText('3 kort til opvarmning · lynrunde med hp · niveau 1')).toBeTruthy();
     expect(screen.getByText('Kun bordet')).toBeTruthy();
     expect(screen.getByText(/ved 25 – 31 – 35 point/)).toBeTruthy();
@@ -48,7 +49,7 @@ describe('Forsiden med den normale model', () => {
 
   it('med P-modellen er forsiden som før modelvalget', () => {
     localStorage.setItem(HE_STORAGE_KEY, JSON.stringify(withModel(defaultHeSaved(), 'p')));
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     expect(screen.getByText('3 kort til opvarmning · lynrunde med honnørpoint · niveau 1')).toBeTruthy();
     expect(screen.getByText('Stik ≈ P/3')).toBeTruthy();
   });
@@ -67,7 +68,7 @@ describe('Skærmen "Hvilken model?"', () => {
   }, 30_000);
 
   it('åbnet fra Indstillinger fører "← Indstillinger" tilbage til Indstillinger, og adressen følger med', async () => {
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Indstillinger');
     expect(window.location.hash).toBe('#haandevaluering/indstillinger');
     click('Hvilken model?');
@@ -80,7 +81,7 @@ describe('Skærmen "Hvilken model?"', () => {
 
   it('en ny adresse uden skærmen lukker den (fx browserens tilbage-knap)', () => {
     window.history.replaceState(null, '', `/${MODEL_HASH}`);
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     expect(screen.getByRole('heading', { name: 'Hvilken model?' })).toBeTruthy();
     act(() => {
       window.history.replaceState(null, '', '/#haandevaluering');
@@ -94,7 +95,7 @@ describe('Skærmen "Hvilken model?"', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 10, 27, 12));
     localStorage.setItem(HE_STORAGE_KEY, JSON.stringify({ ...defaultHeSaved(), level: 3 }));
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Start dagens session');
     let found = false;
     for (let i = 0; i < 400 && !found; i++) {

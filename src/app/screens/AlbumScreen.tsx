@@ -10,7 +10,6 @@ import { patternPercent } from '../../ui/text';
 import { albumByGrade, legendaryQuiz, unlockLegendary, type QuizQuestion } from '../album';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme } from '../../ui/Ramme';
 
 interface AlbumScreenProps {
@@ -26,7 +25,6 @@ export function AlbumScreen({ saved, onSave }: AlbumScreenProps) {
   return (
     <Ramme className="screen wide-screen card-grid">
       <header className="screen-head">
-        <Tilbagelink til="fordeling" />
         <h1>Album</h1>
         <Info topic="Album">
           {tx(

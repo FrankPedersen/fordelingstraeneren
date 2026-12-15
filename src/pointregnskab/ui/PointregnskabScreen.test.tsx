@@ -6,10 +6,11 @@ import { setLang } from '../../i18n';
 import { PR_STORAGE_KEY, type PrSaved } from '../storage';
 import PointregnskabScreen from './PointregnskabScreen';
 import { emneTekst, knapEllerSporkort } from '../../app/info-og-knapper/klik';
+import { krummeLink } from '../../krumme-hjaelp';
 
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 const button = (name: string | RegExp) => screen.queryByRole('button', { name });
 
 beforeEach(() => {
@@ -44,7 +45,7 @@ describe('Pointregnskab i appen', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 9, 6, 12));
     localStorage.setItem('fordelingstraener:v1', '{"urørt":true}');
-    render(<PointregnskabScreen onBack={() => {}} />);
+    render(<PointregnskabScreen />);
     click('Start dagens session');
     const phases = new Set<string>();
     for (let i = 0; i < 300 && !screen.queryByRole('heading', { name: 'Sessionen er gennemført' }); i++) {

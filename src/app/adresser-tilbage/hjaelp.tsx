@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { expect, vi } from 'vitest';
 import { defaultSaved, STORAGE_KEY } from '../../engine/storage';
 import { setLang } from '../../i18n';
@@ -50,10 +50,10 @@ export const SKAERME: Skaerm[] = [
   { adresse: 'pointregnskab', foraelder: '', navn: 'Trænere', overskrift: 'Pointregnskab', knap: 'Pointregnskab', tung: true },
   { adresse: 'pointregnskab/indstillinger', foraelder: 'pointregnskab', navn: 'Pointregnskab', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
   { adresse: 'farvebehandling', foraelder: '', navn: 'Trænere', overskrift: 'Farvebehandling', knap: 'Farvebehandling', tung: true },
-  { adresse: 'farvebehandling/palads', foraelder: 'farvebehandling', navn: 'Træning', overskrift: 'Paladset', knap: 'Paladset', tung: true },
-  { adresse: 'farvebehandling/klubaften', foraelder: 'farvebehandling', navn: 'Træning', overskrift: 'Klubaften', knap: 'Klubaften', tung: true },
-  { adresse: 'farvebehandling/statistik', foraelder: 'farvebehandling', navn: 'Træning', overskrift: 'Statistik', knap: 'Statistik', tung: true },
-  { adresse: 'farvebehandling/data', foraelder: 'farvebehandling', navn: 'Træning', overskrift: 'Dine data', knap: 'Dine data', tung: true },
+  { adresse: 'farvebehandling/palads', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Paladset', knap: 'Paladset', tung: true },
+  { adresse: 'farvebehandling/klubaften', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Klubaften', knap: 'Klubaften', tung: true },
+  { adresse: 'farvebehandling/statistik', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Statistik', knap: 'Statistik', tung: true },
+  { adresse: 'farvebehandling/data', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Dine data', knap: 'Dine data', tung: true },
   { adresse: 'analyse', foraelder: '', navn: 'Trænere', overskrift: 'Farvebehandling – Analyse', knap: 'Analyse', tung: true },
   { adresse: 'spilplan', foraelder: '', navn: 'Trænere', overskrift: 'Spilplan', knap: 'Spilplan', tung: true },
   { adresse: 'spilplan/indstillinger', foraelder: 'spilplan', navn: 'Spilplan', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
@@ -86,8 +86,8 @@ export const LANG = 120_000;
 export const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Klikker på knappen, når den står (et spor kan stå, før indholdet er hentet). */
 export const klikNaar = async (name: string | RegExp) => fireEvent.click(await screen.findByRole('button', { name }, VENT));
-/** Sidehovedets tekstlink "← <navn>"; det tilgængelige navn er "Tilbage til <navn>". */
-export const tekstlink = (navn: string) => screen.getByRole('link', { name: `Tilbage til ${navn}` });
+/** Forælderen i brødkrummen i topbjælken (afløser tekstlinket "← <navn>"): et link med forælderens navn. */
+export const tekstlink = (navn: string) => within(screen.getByRole('navigation', { name: /Brødkrumme|Breadcrumb/ })).getByRole('link', { name: navn });
 export const klikTekstlink = (navn: string) => fireEvent.click(tekstlink(navn));
 
 /** Hele lagringen som tekst, så enhver ændring ses. */
@@ -121,10 +121,9 @@ export async function vises(s: Skaerm) {
  * Venter, til forælderen står, og barnet er væk. Barnet kendes på sit tekstlink, fordi forælderen kan have en overskrift
  * med samme navn (fx kortet Vejledning på forsiden). Har de to tekstlink samme navn, kendes barnet på sin overskrift.
  */
-export async function tilbagePaa(foraelder: Skaerm, barn: Skaerm) {
+export async function tilbagePaa(foraelder: Skaerm, _barn: Skaerm) {
   await vises(foraelder);
-  if (barn.navn !== foraelder.navn) await waitFor(() => expect(screen.queryByRole('link', { name: `Tilbage til ${barn.navn}` })).toBeNull());
-  else await waitFor(() => expect(screen.queryByRole('heading', { name: barn.overskrift })).toBeNull());
+  // Barnets tekstlink findes ikke mere: brødkrummen viser forælderen, og `vises` venter, til den står.
 }
 
 /** Åbner skærmen fra forsiden gennem appen: forælderen først og så knappen. */

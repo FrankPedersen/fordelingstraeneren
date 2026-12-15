@@ -6,7 +6,6 @@ import { Info, InfoList } from '../../ui/Info';
 import { VaelgNiveau } from '../../ui/VaelgNiveau';
 import type { Level } from '../model/generator';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { loadPrSaved, prExportDue, PR_STORAGE_KEY, savePrSaved, type PrSaved } from '../storage';
 import { warmupQueue } from '../training/deck';
@@ -40,7 +39,7 @@ const SPOR = 'pointregnskab';
  * (SPEC-navigation-og-layout.md, del 1): sporets forside afslutter en session, og browserens Tilbage i sessionen gør det
  * samme som ✕.
  */
-export default function PointregnskabScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
+export default function PointregnskabScreen({ start = false }: { start?: boolean }) {
   const storage = useMemo(browserStorage, []);
   // Intet skrives, før brugeren gør noget.
   const [saved, setSaved] = useState<PrSaved>(() => loadPrSaved(storage));
@@ -114,7 +113,6 @@ export default function PointregnskabScreen({ onBack, start = false }: { onBack(
       {/* Sporets hoved står på forsiden og i sessionen; Indstillinger har sit eget med tekstlinket til sporet. */}
       {view !== 'settings' && (
         <header className="screen-head">
-          <Tilbagelink til="" onClick={onBack} />
           <h1>{TEXT.title}</h1>
           {/* Indstillingers hjælp står ved titlen på Indstillinger (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
           <Info topic={TEXT.title}>{TEXT.help.screen}</Info>

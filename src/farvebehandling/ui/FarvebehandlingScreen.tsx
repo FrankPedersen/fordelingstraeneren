@@ -12,13 +12,11 @@ import './farvebehandling.css';
 import { getLang } from '../../i18n';
 import { Info, InfoList } from '../../ui/Info';
 import { gaaTil, underAf, useAdresse } from '../../ui/adresse';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme } from '../../ui/Ramme';
 
 type Tab = 'training' | 'practice' | 'analysis';
 
 interface FarvebehandlingScreenProps {
-  onBack(): void;
   /** Træningen begynder i dagens session (forsidens "Start dagens session i Farvebehandling", SPEC-forside-spor.md). */
   start?: boolean;
   /** Analyse alene som selvstændigt modul (#analyse, SPEC-analyse-modul.md): eget navn og ingen faner. */
@@ -62,7 +60,7 @@ function loadAppBank(): Promise<BankItem[]> {
  * Farvebehandlingens skal: tilbage til forsiden og fanerne Træning, Selvvalgt og Analyse. Som modulet Analyse vises kun
  * Analyse, med samme bank og lagring som fanen.
  */
-export default function FarvebehandlingScreen({ onBack, start = false, analysisOnly = false }: FarvebehandlingScreenProps) {
+export default function FarvebehandlingScreen({ start = false, analysisOnly = false }: FarvebehandlingScreenProps) {
   const [valgtFane, setValgtFane] = useState<Tab>(analysisOnly ? 'analysis' : 'training');
   // Trænings underskærme har adresser (#farvebehandling/palads …); fanerne har ingen og lægger ingen post
   // (SPEC-navigation-og-layout.md, del 1). På en underskærm er fanen Træning.
@@ -143,8 +141,6 @@ export default function FarvebehandlingScreen({ onBack, start = false, analysisO
   return (
     <Ramme vis={frame} className="fb-screen" fbFod>
       <header className="fb-header">
-        {/* Trænings underskærme har deres eget tekstlink til Træning. */}
-        {(under === '' || under === 'session') && <Tilbagelink til="" onClick={onBack} />}
         {analysisOnly ? (
           <>
             <h1>{TEXT.analysisModule}</h1>

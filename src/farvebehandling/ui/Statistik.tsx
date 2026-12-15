@@ -6,7 +6,6 @@ import type { Technique } from '../training/palace';
 import { accuracy, answerLog, byWeakness, MIN_ANSWERS, taskStats, techniqueStats, weakest, type StatRow } from '../training/stats';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface StatistikProps {
   bank: readonly BankItem[];
@@ -73,7 +72,6 @@ export function Statistik({ bank, saved, techniques, onPractice }: StatistikProp
   return (
     <div className="fb-narrow card-grid">
       <header className="screen-head">
-        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.stats}</h2>
         <Info topic={TEXT.stats}>{TEXT.help.stats}</Info>
       </header>

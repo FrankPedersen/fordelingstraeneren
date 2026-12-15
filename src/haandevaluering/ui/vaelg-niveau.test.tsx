@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('Vælg niveau på Håndevaluerings forside', () => {
   it('kortet har fem knapper, én ⓘ og mærket Dit niveau; et tryk starter en session uden at skrive', () => {
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     const card = screen.getByRole('region', { name: 'Vælg niveau' });
     expect(card.querySelectorAll('button[data-level]').length).toBe(5);
     expect(card.querySelectorAll('[aria-label^="Hjælp"]').length).toBe(1);
@@ -28,7 +28,7 @@ describe('Vælg niveau på Håndevaluerings forside', () => {
 
   it('findes på engelsk', () => {
     setLang('en');
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     expect(screen.getByRole('region', { name: 'Choose level' })).toBeTruthy();
   });
 });

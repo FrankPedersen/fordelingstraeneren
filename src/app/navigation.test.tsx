@@ -7,6 +7,7 @@ import App from './App';
 import { HomeScreen } from './screens/HomeScreen';
 import { GROUPS, TRACK_CARDS, TRACK_ITEMS, type TrackCard } from './tracks';
 import { emneTekst, knapEllerSporkort } from './info-og-knapper/klik';
+import { krummeLink } from '../krumme-hjaelp';
 
 // Opdateret til SPEC-forside-spor.md: sporene står som kort på forsiden, og fordelingssporets elementer og menupunkter
 // står på Fordeling-skærmen. Testenes hensigt fra SPEC-navigation.md er den samme.
@@ -15,7 +16,7 @@ import { emneTekst, knapEllerSporkort } from './info-og-knapper/klik';
 
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 const before = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 const groupTitles = () => [...document.querySelectorAll('section.home-group > .with-info > h2')].map((h) => h.textContent);
 

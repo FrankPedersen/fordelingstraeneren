@@ -22,6 +22,7 @@ import {
   VENT,
   vises,
 } from './hjaelp';
+import { krumme } from '../../krumme-hjaelp';
 
 /*
  * Rettelserne efter rådgiverens svar på fundene i del 1 (../SPEC-navigation-og-layout.md, Afklaret, og adressetabellen
@@ -31,7 +32,7 @@ import {
  *   fortsætter (svar 5);
  * - sessionen ender på sporets forside, også Fordelings session startet fra Trænere (svar 6);
  * - tekstlinket klikket to gange hurtigt, eller fulgt straks af browserens Tilbage, ender på forælderen uden en ekstra post;
- * - Farvebehandlings fire adresser i tabellen åbner deres skærm, og "← Træning" fører til fanen Træning (svar 3).
+ * - Farvebehandlings fire adresser i tabellen åbner deres skærm, og forælderen Farvebehandling i brødkrummen fører til fanen Træning (svar 3).
  */
 
 beforeEach(nulstil);
@@ -65,7 +66,7 @@ describe('"Hvilken model?" har forælderen Indstillinger (svar 1)', () => {
     await aabnFraForsiden(MODEL);
     const laengde = window.history.length;
     const spion = spioner();
-    expect(tekstlink('Indstillinger').textContent).toBe('← Indstillinger');
+    expect(tekstlink('Indstillinger').textContent).toBe('Indstillinger');
     klikTekstlink('Indstillinger');
     await tilbagePaa(HE_INDSTILLINGER, MODEL);
     expect(pModellen()).toBeTruthy();
@@ -112,7 +113,7 @@ describe('En underskærm åbnet inde fra en session fører tilbage til sessionen
     await vises(skaermAf('modspil/indstillinger'));
     expect(topbjaelke()).toBeNull();
     expect(sidefod()).toBeNull();
-    expect(screen.queryAllByRole('link', { name: /^Tilbage til / })).toEqual([]);
+    expect(screen.queryByRole('navigation', { name: /Brødkrumme|Breadcrumb/ })).toBeNull();
     expect(rundePile()).toHaveLength(1);
     const laengde = window.history.length;
     const spion = spioner();
@@ -240,18 +241,18 @@ async function paaTraening() {
 }
 
 describe('Farvebehandlings fire skærme i Træning (svar 3)', () => {
-  it.each(TRAENING)('#%s åbner skærmen med fanen Træning, og "← Træning" fører til fanen Træning', async (adresse) => {
+  it.each(TRAENING)('#%s åbner skærmen med fanen Træning, og forælderen Farvebehandling i brødkrummen fører til fanen Træning', async (adresse) => {
     const s = skaermAf(adresse);
     startApp(adresse);
     await vises(s);
     expect(fanen('Træning').getAttribute('aria-current')).toBe('page');
-    expect(tekstlink('Træning').textContent).toBe('← Træning');
-    klikTekstlink('Træning');
+    expect(tekstlink('Farvebehandling').textContent).toBe('Farvebehandling');
+    klikTekstlink('Farvebehandling');
     await paaTraening();
-    expect(screen.queryByRole('link', { name: 'Tilbage til Træning' })).toBeNull();
+    expect(krumme().queryByRole('link', { name: 'Farvebehandling' })).toBeNull();
   }, LANG);
 
-  it.each(TRAENING)('#%s åbnet, mens fanen Selvvalgt var valgt: "← Træning" fører til fanen Træning', async (adresse) => {
+  it.each(TRAENING)('#%s åbnet, mens fanen Selvvalgt var valgt: forælderen Farvebehandling i brødkrummen fører til fanen Træning', async (adresse) => {
     const s = skaermAf(adresse);
     startApp('farvebehandling');
     await vises(skaermAf('farvebehandling'));
@@ -261,7 +262,7 @@ describe('Farvebehandlings fire skærme i Træning (svar 3)', () => {
     window.location.hash = hashAf(adresse);
     await vises(s);
     expect(fanen('Træning').getAttribute('aria-current')).toBe('page');
-    klikTekstlink('Træning');
+    klikTekstlink('Farvebehandling');
     await paaTraening();
     expect(fanen('Selvvalgt').getAttribute('aria-current')).toBeNull();
   }, LANG);
