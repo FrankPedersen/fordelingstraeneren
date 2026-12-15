@@ -14,6 +14,7 @@ import { filterOptions, NO_FILTER } from '../training/practice';
 import { itemKey, possibleTypes } from '../training/tasks';
 import { TEST_BANK } from '../testBank';
 import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
+import { krummeLink } from '../../krumme-hjaelp';
 
 // Løseren testes for sig i solver/results.test.ts. Her svarer en hurtig løser med E K B 5 / 4 3 2 fra banken, så testene
 // af brugerfladen ikke afhænger af maskinens hastighed.
@@ -43,7 +44,7 @@ vi.mock('../../engine/rng', async (importOriginal) => {
 
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 const stored = (): FbSaved => JSON.parse(localStorage.getItem(FB_STORAGE_KEY)!);
 
 /** Middag lokal tid den 5. oktober 2026. */
@@ -394,7 +395,7 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
     expect(more().disabled).toBe(true);
     expect(stored().settings.newPerDay).toBe(10);
     for (let i = 0; i < 9; i++) fireEvent.click(fewer());
-    tilbage('Træning');
+    tilbage('Farvebehandling');
     expect(screen.getByText('0 emner til repetition · 1 ny kombination')).toBeTruthy();
   });
 

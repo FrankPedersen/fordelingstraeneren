@@ -22,6 +22,7 @@ import {
   VENT,
   vises,
 } from './hjaelp';
+import { krummeLink } from '../../krumme-hjaelp';
 
 /*
  * Accepttest 1, 2 og 5 for del 1 i ../SPEC-navigation-og-layout.md (Sidehovedet og Tilbage):
@@ -112,7 +113,7 @@ describe('Accepttest 5: de gamle adresser', () => {
     if (window.location.hash !== '#modspil') window.location.hash = '#modspil';
     await vises(skaermAf('modspil'));
     const laengde = window.history.length;
-    fireEvent.click(screen.getByRole('link', { name: 'Tilbage til Trænere' }));
+    fireEvent.click(krummeLink('Trænere'));
     await vises(FORSIDE);
     expect(window.history.length).toBe(laengde);
   }, LANG);

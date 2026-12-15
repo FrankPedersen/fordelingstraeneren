@@ -1,15 +1,13 @@
 import { Klubaften } from '../../ui/Klubaften';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme } from '../../ui/Ramme';
 
 /** Klubaftenen åbnet fra appens forside (#klubaften) eller fra Fordeling (#fordeling/klubaften). */
-export function KlubaftenScreen({ til }: { til: '' | 'fordeling' }) {
+export function KlubaftenScreen() {
   return (
     <Ramme className="screen text-screen">
       <header className="screen-head">
-        <Tilbagelink til={til} />
         <h1>{tx('Klubaften', 'Club evening')}</h1>
         <Info topic={tx('Klubaften', 'Club evening')}>
           {tx(

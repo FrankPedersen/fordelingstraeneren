@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { heExportFileName, modelOf, parseHeImport, type HeSaved } from '../storage';
 import { MODEL_CHOICES } from './HvilkenModel';
 import { TEXT } from './texts';
@@ -59,7 +58,6 @@ export function Indstillinger({ saved, update, onModel }: IndstillingerProps) {
   return (
     <>
       <header className="screen-head">
-        <Tilbagelink til="haandevaluering" />
         <h1>{TEXT.settings}</h1>
         <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>
       </header>

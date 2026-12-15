@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatDecimal } from '../../engine/format';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { parsePrImport, prExportFileName, type PrSaved } from '../storage';
 import { TEXT } from './texts';
 
@@ -52,7 +51,6 @@ export function Indstillinger({ saved, update }: IndstillingerProps) {
   return (
     <>
       <header className="screen-head">
-        <Tilbagelink til="pointregnskab" />
         <h1>{TEXT.settings}</h1>
         <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>
       </header>

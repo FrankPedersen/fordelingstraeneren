@@ -13,7 +13,6 @@ import { READ_MS } from '../../modes/read/task';
 import { secondsText } from '../../ui/text';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme } from '../../ui/Ramme';
 
 interface SettingsScreenProps {
@@ -79,7 +78,6 @@ export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
   return (
     <Ramme className="screen" skabelon="smal">
       <header className="screen-head">
-        <Tilbagelink til="" />
         <h1>{tx('Indstillinger', 'Settings')}</h1>
         {/* Hjælpen stod på Trænere, hvor knappen er; den hører til her (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
         <Info topic={tx('Indstillinger', 'Settings')}>

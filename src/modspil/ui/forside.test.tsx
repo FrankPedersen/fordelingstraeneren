@@ -12,6 +12,7 @@ import { setLang } from '../../i18n';
 import { ROOT } from '../../sprog/danskTekst';
 import { defaultMsSaved, MS_STORAGE_KEY } from '../storage';
 import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
+import { krummeLink } from '../../krumme-hjaelp';
 
 /*
  * Accepttest 1 i SPEC-modspil.md, trin 2: forsiden viser gruppen Modspil med ét menupunkt og ⓘ på begge sprog, og de
@@ -24,7 +25,7 @@ import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
  *   `track: 'modspil'` og `screen: 'modspil'`; kortets titel er "Modspil" / "Defence". Alt andet i filen er som i
  *   tagget `v43-foer-modspil-skaerme`.
  * - `src/app/App.tsx`: skærmen `modspil` (adressen `#modspil`) henter `src/modspil/ui/ModspilScreen.tsx` dovent.
- * - `ModspilScreen` (standardeksport, `{ onBack(): void; start?: boolean }`): overskriften "Modspil" (h1), knapperne
+ * - `ModspilScreen` (standardeksport, `{ start?: boolean }`): overskriften "Modspil" (h1), knapperne
  *   "Start dagens session", "Indstillinger" og "Tilbage til forsiden". Et kig skriver intet i lagringen.
  * - Vejledningen har et afsnit (`<details>`) med titlen "Modspil" / "Defence". De eksisterende afsnit ændres ikke:
  *   `git diff` fra tagget til `691d715` (Modspils fletning og arkivering på `main`) har kun nye linjer i
@@ -72,7 +73,7 @@ async function tracksFoer() {
 
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string) => fireEvent.click(screen.getByRole('link', { name: `Tilbage til ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 /** Kortets tekst under titlen (aria-describedby): beskrivelsen, streak, niveau og mærket. */
 const beskrivelse = (navn: string) => {
   const knap = knapEllerSporkort(navn);

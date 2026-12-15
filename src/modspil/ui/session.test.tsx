@@ -14,7 +14,7 @@ import { knapEllerSporkort } from '../../app/info-og-knapper/klik';
  * skifter facit (Standard mod Omvendt på samme seed).
  *
  * Grænsefladen, byggeriet skal give:
- * - `ModspilScreen` (standardeksport fra `src/modspil/ui/ModspilScreen.tsx`, `{ onBack(): void; start?: boolean }`):
+ * - `ModspilScreen` (standardeksport fra `src/modspil/ui/ModspilScreen.tsx`, `{ start?: boolean }`):
  *   knappen "Start dagens session" starter sessionen. Sessionen består af opgaver fra trin 1's generator
  *   (`lavOpgave` eller `lavNiveauOpgave`) og slutter med status, overskriften "Sessionen er gennemført".
  * - Opgaveskærmen (`Opgave` i `src/modspil/ui/Opgave.tsx`) har roden med `data-ovelse` (øvelsens id fra trin 1),
@@ -51,7 +51,7 @@ describe('En session fra start til status (accepttest 2, trin 2)', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 10, 18, 12));
     localStorage.setItem('fordelingstraener:v1', '{"urørt":true}');
-    render(<ModspilScreen onBack={() => {}} />);
+    render(<ModspilScreen />);
     click('Start dagens session');
     const standard = profil('standard');
     const set = new Map<string, { ovelse: Ovelse; niveau: Niveau; seed: number }>();

@@ -4,7 +4,6 @@ import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
 import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { VaelgNiveau } from '../../ui/VaelgNiveau';
 import type { Level } from '../model/generator';
@@ -42,7 +41,7 @@ export const MODEL_HASH = '#haandevaluering/hvilken-model';
  * (SPEC-navigation-og-layout.md, del 1): sporets forside afslutter en session, og browserens Tilbage i sessionen gør det
  * samme som ✕.
  */
-export default function HaandevalueringScreen({ onBack, start = false }: { onBack(): void; start?: boolean }) {
+export default function HaandevalueringScreen({ start = false }: { start?: boolean }) {
   const storage = useMemo(browserStorage, []);
   // Intet skrives, før brugeren gør noget.
   const [saved, setSaved] = useState<HeSaved>(() => loadHeSaved(storage));
@@ -126,7 +125,6 @@ export default function HaandevalueringScreen({ onBack, start = false }: { onBac
       {/* Sporets hoved står på forsiden og i sessionen; Indstillinger og "Hvilken model?" har deres eget med tekstlinket. */}
       {(view === 'session' || (view === 'home' && !modelOpen)) && (
         <header className="screen-head">
-          <Tilbagelink til="" onClick={onBack} />
           <h1>{TEXT.title}</h1>
           {/* Sporet og niveauet som to emner; Indstillingers hjælp står ved titlen på Indstillinger
               (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1 og 3). */}

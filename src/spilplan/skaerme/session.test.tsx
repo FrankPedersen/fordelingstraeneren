@@ -49,7 +49,7 @@ const gemt = (): SpSaved => {
 /** Starter Dagens session (eller Vælg selv med knappen `vaelg`) på sporets forside og kører den til status. */
 async function session(svar: 'rigtigt' | 'forkert', sprog: 'da' | 'en' = 'da', vaelg?: RegExp): Promise<VistOpgave[]> {
   setLang(sprog);
-  render(<SpilplanScreen onBack={() => {}} />);
+  render(<SpilplanScreen />);
   await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 });
   if (vaelg) klik(vaelg);
   else klik(sprog === 'da' ? 'Start dagens session' : "Start today's session");
@@ -171,7 +171,7 @@ describe('Sessionerne i appen (accepttest 2 og 3, trin 3)', () => {
     vi.setSystemTime(MORGEN);
     laasSeed(12);
     setLang('da');
-    render(<SpilplanScreen onBack={() => {}} />);
+    render(<SpilplanScreen />);
     await screen.findByRole('heading', { name: 'Spilplan', level: 1 }, { timeout: 10_000 });
     expect(document.body.textContent).toMatch(/1 til repetition/);
     cleanup();

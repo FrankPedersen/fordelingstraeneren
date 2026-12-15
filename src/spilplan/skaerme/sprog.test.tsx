@@ -33,8 +33,6 @@ const DANSK_ORD =
 const DANSK_KORT = /[♠♥♦♣]\s*[AKQJ]*[EDB](?![a-z])/;
 const danskI = (t: string): RegExpMatchArray | null => t.match(DANSK_ORD) ?? t.match(DANSK_KORT);
 
-const ingenting = () => {};
-
 /** Opgaverne, skærmene vises med: bogens spil og datasættets eksempler fra specen, alle fire typer. */
 function eksempler(): { navn: string; o: SpilplanOpgave; svar: Svar[] }[] {
   const d = data();
@@ -63,7 +61,7 @@ const aabnHjaelp = () => {
 async function hverSkaerm(sprog: 'da' | 'en', tjek: (hvor: string) => void): Promise<number> {
   let n = 0;
   setLang(sprog);
-  render(<SpilplanScreen onBack={ingenting} />);
+  render(<SpilplanScreen />);
   await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 });
   aabnHjaelp();
   tjek('sporets forside');

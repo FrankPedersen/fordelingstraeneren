@@ -3,7 +3,6 @@ import { SUIT_SYMBOLS } from '../../domain/cards';
 import { formatDecimal, formatInt } from '../../engine/format';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { parseHand } from '../model/hand';
 import { modelComparison, NORMAL_LIMITS, NORMAL_MODEL, normalContract, normalPoints, type Model, type Share } from '../model/normalmodel';
 import { contractFor, controlsOf, LIMITS, pOf } from '../model/pmodel';
@@ -95,7 +94,6 @@ export function HvilkenModel({ saved, update, from, onBack }: HvilkenModelProps)
         </header>
       ) : (
         <header className="screen-head">
-          <Tilbagelink til="haandevaluering/indstillinger" />
           <h1>{TEXT.whichModel}</h1>
           <Info topic={TEXT.whichModel}>{TEXT.help.whichModel}</Info>
         </header>

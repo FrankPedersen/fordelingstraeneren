@@ -90,12 +90,12 @@ describe('Reglerne på dansk og engelsk', () => {
   });
 
   it('vejledningen har eksemplet med 5-3-fit og nøglekortene', () => {
-    render(<GuideScreen onBack={() => {}} />);
+    render(<GuideScreen />);
     expect(document.body.textContent).toContain('5-3-fit: den med 5 trumf får +1½, den med 3 trumf −1½, så parret får 0');
     expect(document.body.textContent).toContain('nøglekort');
     cleanup();
     setLang('en');
-    render(<GuideScreen onBack={() => {}} />);
+    render(<GuideScreen />);
     expect(document.body.textContent).toContain('5-3 fit: the hand with 5 trumps gets +1½, the hand with 3 trumps −1½, so the pair gets 0');
     expect(document.body.textContent).toContain('key card');
   });

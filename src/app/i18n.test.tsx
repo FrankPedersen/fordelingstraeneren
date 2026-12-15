@@ -5,6 +5,7 @@ import { defaultSaved, STORAGE_KEY } from '../engine/storage';
 import { setLang } from '../i18n';
 import App from './App';
 import { knapEllerSporkort } from './info-og-knapper/klik';
+import { krummeLink } from '../krumme-hjaelp';
 
 /** Danske bogstaver og almindelige danske ord, som ikke må stå på skærmen på engelsk. */
 const DANISH = /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|linje|linjen|linjerne|kort|stik|bordet|hånden|dage|emner|mønster|mønstre|ingen|hvor|hvad|vælg|tryk|næste|svar|træning|selvvalgt|tilbage|forsiden|klubaften|kurver|indstillinger)\b/i;
@@ -28,7 +29,7 @@ function expectEnglish(where: string) {
 
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 /** Sidehovedets tekstlink "← <navn>" (SPEC-navigation-og-layout.md, del 1). */
-const tilbage = (navn: string, en = false) => fireEvent.click(screen.getByRole('link', { name: `${en ? 'Back to' : 'Tilbage til'} ${navn}` }));
+const tilbage = (navn: string) => fireEvent.click(krummeLink(navn));
 
 /** Spil den selv: trykker på det første kort, der kan spilles, til spillet er slut. */
 function playOut() {
@@ -98,7 +99,7 @@ describe('Engelsk', () => {
       click(button);
       expect(screen.getByRole('heading', { name: title, level: 1 })).toBeTruthy();
       expectEnglish(title);
-      tilbage('Trainers', true);
+      tilbage('Trainers');
     }
     // Fordelingssporets skærme åbnes fra Fordeling-skærmen (SPEC-forside-spor.md).
     click('Distribution');
@@ -113,7 +114,7 @@ describe('Engelsk', () => {
       click(button);
       expect(screen.getByRole('heading', { name: title, level: 1 })).toBeTruthy();
       expectEnglish(title);
-      tilbage('Distribution', true);
+      tilbage('Distribution');
     }
     click("Start today's session");
     expectEnglish('sessionen');
@@ -134,7 +135,7 @@ describe('Engelsk', () => {
       click(button);
       expect(screen.getByRole('heading', { name: title })).toBeTruthy();
       expectEnglish(title);
-      tilbage('Training', true);
+      tilbage('Suit combinations');
     }
     click('Free practice');
     expectEnglish('Selvvalgt');

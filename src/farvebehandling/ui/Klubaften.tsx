@@ -6,7 +6,6 @@ import { eveningText, oncePerDeals } from '../model/frequency';
 import type { Technique } from '../training/palace';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 
 interface KlubaftenProps {
   bank: readonly BankItem[];
@@ -37,7 +36,6 @@ export function Klubaften({ bank, techniques, onOpen }: KlubaftenProps) {
   return (
     <div className="fb-narrow fb-club">
       <header className="screen-head">
-        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.club}</h2>
         <Info topic={TEXT.club}>{TEXT.help.club}</Info>
       </header>

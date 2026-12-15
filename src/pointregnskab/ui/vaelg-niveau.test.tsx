@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('Vælg niveau på Pointregnskabs forside', () => {
   it('kortet har fem knapper, én ⓘ og mærket Dit niveau; et tryk starter fire opgaver af niveauet uden at skrive', () => {
-    render(<PointregnskabScreen onBack={() => {}} />);
+    render(<PointregnskabScreen />);
     const card = screen.getByRole('region', { name: 'Vælg niveau' });
     expect(card.querySelectorAll('button[data-level]').length).toBe(5);
     expect(card.querySelectorAll('.info-btn, [aria-label^="Hjælp"]').length).toBe(1);
@@ -29,7 +29,7 @@ describe('Vælg niveau på Pointregnskabs forside', () => {
 
   it('findes på engelsk', () => {
     setLang('en');
-    render(<PointregnskabScreen onBack={() => {}} />);
+    render(<PointregnskabScreen />);
     expect(screen.getByRole('region', { name: 'Choose level' })).toBeTruthy();
     expect(screen.getByText(/Your level/)).toBeTruthy();
   });

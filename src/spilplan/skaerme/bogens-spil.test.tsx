@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 async function session(knap?: RegExp): Promise<VistOpgave[]> {
-  render(<SpilplanScreen onBack={() => {}} />);
+  render(<SpilplanScreen />);
   await screen.findByRole('heading', { name: 'Spilplan', level: 1 }, { timeout: 10_000 });
   klik(knap ?? 'Start dagens session');
   const vist = await koerSession('rigtigt');

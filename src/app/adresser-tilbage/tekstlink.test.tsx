@@ -22,6 +22,7 @@ import {
   vises,
   type Skaerm,
 } from './hjaelp';
+import { krumme } from '../../krumme-hjaelp';
 
 /*
  * Accepttest 3 og 6 for del 1 i ../SPEC-navigation-og-layout.md (Sidehovedet og Tilbage):
@@ -52,7 +53,7 @@ describe('Accepttest 3: tekstlinket "← <forælder>"', () => {
     await aabnFraForsiden(s);
     const laengde = window.history.length;
     const spion = spioner();
-    expect(tekstlink(s.navn).textContent).toBe(`← ${s.navn}`);
+    expect(tekstlink(s.navn).textContent).toBe(s.navn);
     klikTekstlink(s.navn);
     await tilbagePaa(foraelder, s);
     expect(spion.back).toHaveBeenCalledTimes(1);
@@ -62,7 +63,7 @@ describe('Accepttest 3: tekstlinket "← <forælder>"', () => {
     window.history.back();
     if (s.foraelder === '') await udeAfAppen();
     else await tilbagePaa(skaermAf(foraelder.foraelder), foraelder);
-    expect(screen.queryByRole('link', { name: `Tilbage til ${s.navn}` })).toBeNull();
+    expect(krumme().queryByRole('link', { name: s.navn })).toBeNull();
   }, LANG);
 
   it.each(SKAERME)('#$adresse åbnet direkte: linket viser forælderen med replaceState, og Tilbage forlader appen', async (s) => {
@@ -108,8 +109,8 @@ describe('Accepttest 6: de runde ← er væk, og fanerne lægger ingen post', ()
     const link = tekstlink(s.navn);
     const overskrift = screen.getAllByRole('heading', { name: s.overskrift })[0];
     expect(link.compareDocumentPosition(overskrift) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // Kun ét tekstlink i sidehovedet.
-    expect(screen.getAllByRole('link', { name: /^Tilbage til / })).toHaveLength(1);
+    // Brødkrummen har logoet og forælderen som links; siden selv er tekst.
+    expect(krumme().getAllByRole('link')).toHaveLength(2);
   }, LANG);
 
   it('Farvebehandlings faner lægger ingen post i historikken og ændrer ikke adressen', async () => {

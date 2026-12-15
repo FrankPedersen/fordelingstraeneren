@@ -3,7 +3,6 @@ import { dayOf } from '../../engine/dates';
 import { fbExportFileName, fbSummary, parseFbImport, persistence, requestPersistence, type FbSaved, type Persistence } from '../storage';
 import { TEXT } from './texts';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 
 /** "Nye kombinationer om dagen" kan sættes fra 1 til 10 (SPEC-farvebehandling.md, Data og lagring). */
 const NEW_PER_DAY_MIN = 1;
@@ -78,7 +77,6 @@ export function Data({ saved, update }: DataProps) {
   return (
     <div className="fb-narrow settings-grid">
       <header className="screen-head">
-        <Tilbagelink til="farvebehandling" navn={TEXT.tabs.training} />
         <h2>{TEXT.data}</h2>
         <Info topic={TEXT.data}>{TEXT.help.data}</Info>
       </header>

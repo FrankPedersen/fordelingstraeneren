@@ -79,7 +79,7 @@ describe('Håndevaluering på dansk og engelsk', () => {
 
   it('forsiden og indstillingerne er på engelsk, også i ⓘ', () => {
     setLang('en');
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     expectEnglish('forsiden');
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     expectEnglish('indstillingerne');
@@ -118,7 +118,7 @@ describe('ⓘ ved elementerne (SPEC-haandevaluering.md, Sprog og hjælp)', () =>
   const help = (topic: string) => screen.getByRole('button', { name: `Hjælp: ${topic}` });
 
   it('forsiden og dens plan, startknappen, husketeknikkerne og indstillinger; niveau og data i indstillinger', () => {
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ, og
     // Indstillingers hjælp står ved titlen på Indstillinger (rådgiverens svar 1).
     const emner = hjaelpeemnerPaaSkaermen();

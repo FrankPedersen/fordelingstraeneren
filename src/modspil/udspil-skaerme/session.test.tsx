@@ -58,7 +58,7 @@ async function session(niveau: Niveau): Promise<{ foerste: string | undefined; u
   const saved = { ...medUdspilPost(defaultMsSaved(), newItem(today)), level: niveau };
   localStorage.setItem(MS_STORAGE_KEY, JSON.stringify(saved));
   localStorage.setItem('fordelingstraener:v1', '{"urørt":true}');
-  render(<ModspilScreen onBack={() => {}} />);
+  render(<ModspilScreen />);
   click('Start dagens session');
   const standard = profil('standard');
   const udspil: { niveau: number; seed: number; rigtig: boolean }[] = [];

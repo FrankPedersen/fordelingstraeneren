@@ -5,6 +5,7 @@ import { defaultSaved, STORAGE_KEY } from '../../engine/storage';
 import { getLang } from '../../i18n';
 import App from '../App';
 import { APP, click, nulstil, roligHistorik, ryd, startApp, VENT } from '../adresser-tilbage/hjaelp';
+import { krummeLink } from '../../krumme-hjaelp';
 
 // Accepttest 6 i ../SPEC-navigation-og-layout.md (del 2): sproget følger med på sitet under lang i localStorage. Appen
 // læser lang ved start, når den findes, og et skift skriver både lang og settings.language.
@@ -90,7 +91,7 @@ describe('Et skift', () => {
     fireEvent.click(sprogknap());
     expect(await screen.findByRole('heading', { level: 1, name: 'Defence' })).toBeTruthy();
     expect([localStorage.getItem('lang'), gemt().settings.language]).toEqual(['en', 'en']);
-    fireEvent.click(screen.getByRole('link', { name: 'Back to Trainers' }));
+    fireEvent.click(krummeLink('Trainers'));
     await waitFor(() => expect(h1()).toBe('Trainers'));
     expect(gemt().settings.language).toBe('en');
   }, 30_000);

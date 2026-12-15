@@ -11,6 +11,7 @@ import { defaultSpSaved, SP_STORAGE_KEY } from '../storage';
 import SpilplanScreen from '../ui/SpilplanScreen';
 import { emneTekst, knapEllerSporkort } from '../../app/info-og-knapper/klik';
 import { klik, sporNavn } from './hjaelp';
+import { krummeLink } from '../../krumme-hjaelp';
 
 /*
  * Accepttest 1 i SPEC-spilplan.md, trin 3: Spilplan står på appens forside i Spilføring med streak og ⓘ og tæller med i
@@ -118,7 +119,7 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     expect(window.location.hash).toBe('#spilplan');
     expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Indstillinger' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('link', { name: 'Tilbage til Trænere' }));
+    fireEvent.click(krummeLink('Trænere'));
     expect(kortIGruppen()).toContain('Spilplan');
     await waitFor(() => expect(window.location.hash).toBe(''));
     expect(localStorage.getItem(SP_STORAGE_KEY)).toBeNull();
@@ -174,7 +175,7 @@ describe('Intet niveau på sporets forside og i Indstillinger (accepttest 3, tri
   for (const lang of ['da', 'en'] as const) {
     it(`${lang === 'da' ? 'dansk' : 'engelsk'}: forsiden med alle ⓘ åbne, og Indstillinger med kun Dine data, eksport og import`, async () => {
       setLang(lang);
-      render(<SpilplanScreen onBack={() => {}} />);
+      render(<SpilplanScreen />);
       expect(await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 })).toBeTruthy();
       expect(screen.getByRole('button', { name: lang === 'da' ? 'Start dagens session' : "Start today's session" })).toBeTruthy();
       if (lang === 'da') for (const navn of [/^Én farve/, /^Tæl stikkene/, /^Tæl taberne/, /^Find kilden/]) expect(screen.getByRole('button', { name: navn })).toBeTruthy();

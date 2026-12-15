@@ -99,7 +99,7 @@ afterEach(() => {
 describe('Accepttest 4: lagringen', () => {
   it("data uden settings.model læses som 'normal': Indstillinger viser hp og støttepoint som valgt", () => {
     localStorage.setItem(HE_STORAGE_KEY, JSON.stringify(beforeF()));
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Indstillinger');
     const normal = screen.getByRole('radio', { name: /hp og støttepoint \(standard\)/ }) as HTMLInputElement;
     const p = screen.getByRole('radio', { name: /P-modellen/ }) as HTMLInputElement;
@@ -109,7 +109,7 @@ describe('Accepttest 4: lagringen', () => {
   it('skift til P og tilbage bevarer niveau, XP, streak, sessioner og træfsikkerhed; gamle svar ændres ikke', () => {
     const before = beforeF();
     localStorage.setItem(HE_STORAGE_KEY, JSON.stringify(before));
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Indstillinger');
     fireEvent.click(screen.getByRole('radio', { name: /P-modellen/ }));
     expect(modelIn(stored())).toBe('p');
@@ -182,7 +182,7 @@ function toDecisionFacit() {
   vi.useFakeTimers();
   vi.setSystemTime(new Date(2026, 10, 27, 12));
   localStorage.setItem(HE_STORAGE_KEY, JSON.stringify({ ...defaultHeSaved(), level: 3 }));
-  render(<HaandevalueringScreen onBack={() => {}} />);
+  render(<HaandevalueringScreen />);
   click('Start dagens session');
   for (let i = 0; i < 400; i++) {
     const group = screen.queryByRole('group', { name: 'Svar' });
@@ -206,7 +206,7 @@ const SCREEN_NUMBERS_EN = ['83.0', '87.5', '73.9', '72.9', '32.9', '57.1', '25 o
 
 describe('Accepttest 7: skærmen "Hvilken model?"', () => {
   it('nås fra Indstillinger og viser tallene fra normal-model.json, linjen om nøglekortreglen og de to knapper', () => {
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Indstillinger');
     fireEvent.click(linkOrButton('Hvilken model?')!);
     expect(screen.getByRole('heading', { name: 'Hvilken model?' })).toBeTruthy();
@@ -225,7 +225,7 @@ describe('Accepttest 7: skærmen "Hvilken model?"', () => {
 
   it('har adressen #haandevaluering/hvilken-model og findes på engelsk med de samme tal', () => {
     setLang('en');
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Settings');
     fireEvent.click(linkOrButton('Which model?')!);
     expect(screen.getByRole('heading', { name: 'Which model?' })).toBeTruthy();
@@ -249,7 +249,7 @@ describe('Accepttest 7: skærmen "Hvilken model?"', () => {
 describe('Accepttest 8: sproget', () => {
   it('skærmen "Hvilken model?" og kortet Model i Indstillinger har ingen dansk tekst på engelsk', () => {
     setLang('en');
-    render(<HaandevalueringScreen onBack={() => {}} />);
+    render(<HaandevalueringScreen />);
     click('Settings');
     expect(screen.getByRole('radio', { name: /HCP and support points/ })).toBeTruthy();
     expectEnglish('Indstillinger med kortet Model');

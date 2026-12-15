@@ -7,7 +7,6 @@ import { Skyline } from '../../ui/Skyline';
 import { gradeProgress } from '../progression';
 import { tx } from '../../i18n';
 import { Info } from '../../ui/Info';
-import { Tilbagelink } from '../../ui/Tilbagelink';
 import { Ramme } from '../../ui/Ramme';
 
 const roomSpan = (r: number) =>
@@ -48,7 +47,6 @@ export function PalaceScreen({ saved, onSave }: PalaceScreenProps) {
   return (
     <Ramme className="screen">
       <header className="screen-head">
-        <Tilbagelink til="fordeling" />
         <h1>{tx('Huskepalads', 'Memory palace')}</h1>
         <Info topic={tx('Huskepalads', 'Memory palace')}>
           {tx(
