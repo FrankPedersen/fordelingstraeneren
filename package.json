@@ -12,6 +12,7 @@
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
+    "@bridge-tools/dd": "0.2.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

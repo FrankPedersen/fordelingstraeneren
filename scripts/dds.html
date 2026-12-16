@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>DDS-tjek</title>
+</head>
+<body>
+<!-- Testside til scripts/tjek-dds.mjs (SPEC-spilplan-v2.md, trin 1, accepttest 5–6): spørger DDS-arbejderen i den byggede
+     side med CSP, som appen har den, og skriver svaret i #ut. Kommer ikke med i appens bygning. -->
+<pre id="ut">venter</pre>
+<!-- Serveren holder dette billede tilbage, til siden har meldt, at den er færdig, så load-hændelsen venter på svaret. -->
+<img src="/vent" alt="" width="1" height="1">
+<script type="module" src="./dds-tjek.ts"></script>
+</body>
+</html>
