@@ -1,0 +1,108 @@
+{
+  "teknikker": {
+    "simpel-skvis": { "da": "Simpel skvis", "en": "Simple squeeze" },
+    "automatisk-skvis": { "da": "Automatisk skvis", "en": "Automatic squeeze" },
+    "dobbeltskvis": { "da": "Dobbeltskvis", "en": "Double squeeze" },
+    "kast-ind-skvis": { "da": "Skvis med indspil", "en": "Squeeze endplay" },
+    "indspil": { "da": "Indspil", "en": "Endplay" },
+    "vienna-coup": { "da": "Vienna Coup", "en": "Vienna Coup" }
+  },
+  "stillinger": [
+    {
+      "id": "t01", "teknik": "simpel-skvis", "svaerhed": 1, "negativ": false,
+      "pbn": "N:AJ.K.. ..987. 4.2..A KQ.A..", "trumf": "NT", "kraev": 3, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Vest vogter både spar og hjerter, og han skal kaste før bordet.", "en": "West guards both spades and hearts, and has to discard before the dummy." },
+        { "da": "Når ♣E spilles, må han give slip på den ene vogtning, og bordet gør resten.", "en": "When the ♣A is played, he has to give up one of the guards, and the dummy does the rest." }
+      ]
+    },
+    {
+      "id": "t02", "teknik": "simpel-skvis", "svaerhed": 1, "negativ": true,
+      "pbn": "N:AJ.K.. KQ.A.. 4.2..A .5.98.", "trumf": "NT", "kraev": 2, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Ligner den foregående, men holdet sidder hos Øst, og han sidder efter bordet.", "en": "Similar to the previous one, but the guards are with East, who sits after the dummy." },
+        { "da": "Bordet skal kaste først, så skvisen virker ikke, og der er kun to stik at hente.", "en": "The dummy has to discard first, so the squeeze does not work and only two tricks are available." }
+      ]
+    },
+    {
+      "id": "t03", "teknik": "simpel-skvis", "svaerhed": 1, "negativ": true,
+      "pbn": "N:AJ.K.2. ..8765. 4.2.3.A KQ.A.9.", "trumf": "NT", "kraev": 2, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Ligner den første, men Vest har et frit kort at kaste, så han kommer ikke i klemme.", "en": "Similar to the first one, but West has a spare card to discard, so he is not squeezed." },
+        { "da": "Der er kun to stik at hente.", "en": "Only two tricks are available." }
+      ]
+    },
+    {
+      "id": "t04", "teknik": "indspil", "svaerhed": 1, "negativ": false,
+      "pbn": "N:43.2.. ..987. AQ.3.. KJ.A..", "trumf": "NT", "kraev": 2, "noegle": ["H3"],
+      "forklaring": [
+        { "da": "Syd spiller ♥3, og Vest er nødt til at tage ♥E, fordi det er hans eneste hjerter.", "en": "South plays the ♥3, and West has to take the ♥A, because it is his only heart." },
+        { "da": "Han skal derefter spille op i ♠E D, og de to stik er hjemme.", "en": "He then has to lead up to the ♠A Q, and the two tricks are made." }
+      ]
+    },
+    {
+      "id": "t05", "teknik": "indspil", "svaerhed": 1, "negativ": true,
+      "pbn": "N:43.2.. .A.87. AQ.3.. KJ..9.", "trumf": "NT", "kraev": 1, "noegle": ["SA", "SQ"],
+      "forklaring": [
+        { "da": "Ligner den foregående, men ♥E sidder hos Øst, så indspillet rammer den forkerte modspiller.", "en": "Similar to the previous one, but the ♥A is with East, so the throw-in lands on the wrong opponent." },
+        { "da": "♥3 koster et stik, og der er kun ét stik at hente.", "en": "The ♥3 costs a trick, and only one trick is available." }
+      ]
+    },
+    {
+      "id": "t06", "teknik": "indspil", "svaerhed": 2, "negativ": false,
+      "pbn": "N:7.43..52 ..QJT98. 8.AQ..43 .KJ.65.A", "trumf": "S", "kraev": 4, "noegle": ["C3", "C4"],
+      "forklaring": [
+        { "da": "Syd spiller en klør, og Vest tager ♣E.", "en": "South plays a club, and West takes the ♣A." },
+        { "da": "Vest har kun hjerter og ruder tilbage og må spille op i ♥E D eller give en dobbeltrenonce, så trumfen på bordet og i hånden gør resten.", "en": "West has only hearts and diamonds left and has to lead up to the ♥A Q or give a ruff and discard, so the trumps in the dummy and the hand do the rest." }
+      ]
+    },
+    {
+      "id": "t07", "teknik": "simpel-skvis", "svaerhed": 2, "negativ": false,
+      "pbn": "N:.AJ.K.2 ...AQJT 98.4.3. .KQ.A.K", "trumf": "S", "kraev": 4, "noegle": ["S9", "S8"],
+      "forklaring": [
+        { "da": "I en trumfkontrakt er den sidste trumf skviskortet: Vest har først et frit kort og derefter ikke mere.", "en": "In a trump contract the last trump is the squeeze card: West first has a spare card and then none." },
+        { "da": "Når trumfen spilles, må han give slip på enten hjerter eller ruder.", "en": "When the trump is played, he has to give up either hearts or diamonds." }
+      ]
+    },
+    {
+      "id": "t08", "teknik": "automatisk-skvis", "svaerhed": 2, "negativ": false,
+      "pbn": "N:AJ..2. KQ.A.. 4.K..A ..987.", "trumf": "NT", "kraev": 3, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Bordet har et frit kort, og truslen ♥K ligger hos Syd.", "en": "The dummy has a spare card, and the ♥K threat is in the South hand." },
+        { "da": "Øst kaster efter Syd, og ♣E skviser ham, uden at man skal vælge, hvilken hånd der har truslen.", "en": "East discards after South, and the ♣A squeezes him without any need to choose which hand holds the threat." }
+      ]
+    },
+    {
+      "id": "t09", "teknik": "automatisk-skvis", "svaerhed": 2, "negativ": true,
+      "pbn": "N:AJ..32. KQ.A.9. 4.K.4.A ..QJT8.", "trumf": "NT", "kraev": 2, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Ligner den foregående, men Øst har et frit kort at kaste, og tællingen kan ikke rettes.", "en": "Similar to the previous one, but East has a spare card to discard, and the count cannot be rectified." },
+        { "da": "Skvisen virker ikke, og der er kun to stik at hente.", "en": "The squeeze does not work, and only two tricks are available." }
+      ]
+    },
+    {
+      "id": "t10", "teknik": "dobbeltskvis", "svaerhed": 3, "negativ": false,
+      "pbn": "N:J.A4.. .J8.A. .3.J.A A.Q7..", "trumf": "NT", "kraev": 3, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Vest holder spar, Øst holder ruder, og begge holder hjerter.", "en": "West guards spades, East guards diamonds, and both guard hearts." },
+        { "da": "Når ♣E spilles, rammer skvisen begge modspillere på én gang.", "en": "When the ♣A is played, the squeeze hits both opponents at once." }
+      ]
+    },
+    {
+      "id": "t11", "teknik": "kast-ind-skvis", "svaerhed": 3, "negativ": false,
+      "pbn": "N:43.54.. .76.98. AQ.3..A KJ.AK..", "trumf": "NT", "kraev": 3, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Vest må kaste en hjertervinder på ♣E.", "en": "West has to throw a heart winner on the ♣A." },
+        { "da": "Derefter sættes han ind og må spille op i ♠E D: skvisen og indspillet virker sammen.", "en": "He is then thrown in and has to lead up to the ♠A Q: the squeeze and the endplay work together." }
+      ]
+    },
+    {
+      "id": "t12", "teknik": "vienna-coup", "svaerhed": 3, "negativ": false,
+      "pbn": "N:AJ.A3..2 KQ.K5.9. 4.Q2..AK .76.876.", "trumf": "NT", "kraev": 5, "noegle": ["H2"],
+      "forklaring": [
+        { "da": "♥E skal indkasseres først, ellers er det bordet selv, der kommer i klemme.", "en": "The ♥A has to be cashed first, otherwise it is the dummy that gets squeezed." },
+        { "da": "Syd spiller ♥2 til ♥E, og først derefter virker skvisen mod Øst.", "en": "South plays the ♥2 to the ♥A, and only then does the squeeze on East work." }
+      ]
+    }
+  ]
+}
