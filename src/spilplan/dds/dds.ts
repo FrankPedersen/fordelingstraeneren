@@ -91,7 +91,8 @@ export function solveBoard(instans: Instans, sp: SolveBoardSpoergsmaal): KortVae
   const alle = haender(sp.pbn);
   const tur = SPILLER[(SPILLER.indexOf(sp.udspiller) + sp.stik.length) % 4];
   const haand = new Set(alle[tur]);
-  const andre = new Set(SPILLER.filter((p) => p !== tur).flatMap((p) => alle[p]));
+  // Kortene i det igangværende stik står også i vejen: ♥D over ♥B, hvor ♥10 er spillet, er ikke ligeværdig med ♥9.
+  const andre = new Set([...SPILLER.filter((p) => p !== tur).flatMap((p) => alle[p]), ...sp.stik]);
   const trumf = sp.trumf === 'NT' ? 4 : FARVE.indexOf(sp.trumf);
   const k = [0, 1, 2].map((i) => (sp.stik[i] ? ddsKort(sp.stik[i]) : { suit: 0, rank: 0 }));
   const pbn = instans.allocateUTF8(sp.pbn);
