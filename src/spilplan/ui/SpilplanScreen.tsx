@@ -3,6 +3,8 @@ import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { isDue } from '../../engine/leitner';
 import { randomSeed } from '../../engine/rng';
+import { addXp } from '../../engine/xp';
+import { XP_FOR_SPIL } from '../spil/spil';
 import { streakOn } from '../../engine/streak';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
@@ -84,6 +86,8 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   const [venter, setVenter] = useState<{ valg: SpValg; seed: number } | null>(() => (start ? { valg: 'dagens', seed: randomSeed() } : null));
   const [session, setSession] = useState<SpSession | null>(null);
   const [svar, setSvar] = useState<Svar | null>(null);
+  /** Opgaverne i sessionen, hvor et spil allerede har givet XP (Spil spillet selv). */
+  const [spilXp, setSpilXp] = useState<number[]>([]);
   const view: View = under === 'indstillinger' ? 'settings' : under === 'session' && (session || venter) ? 'session' : 'home';
   const savedRef = useRef(saved);
   savedRef.current = saved;
@@ -136,6 +140,7 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   const startSession = (valg: SpValg) => {
     setSession(null);
     setSvar(null);
+    setSpilXp([]);
     setVenter({ valg, seed: randomSeed() });
     aabn(`${SPOR}/session`);
     window.scrollTo(0, 0);
@@ -147,6 +152,13 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
     update(r.saved);
     setSession(r.session);
     setSvar(s);
+  }
+
+  /** Et spillet spil giver 5 XP, første gang pr. opgave i sessionen; ingen Leitner-post og ingen streak. */
+  function spilFaerdig() {
+    if (!session || spilXp.includes(session.count)) return;
+    setSpilXp((x) => [...x, session.count]);
+    update({ ...savedRef.current, xp: addXp(savedRef.current.xp, XP_FOR_SPIL) });
   }
 
   function naeste() {
@@ -185,6 +197,8 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
               svar={svar ?? undefined}
               onSvar={svarPaa}
               onNaeste={naeste}
+              spilXpGivet={spilXp.includes(session.count)}
+              onSpilFaerdig={spilFaerdig}
             />
           ) : dataFejl ? (
             <section className="card">

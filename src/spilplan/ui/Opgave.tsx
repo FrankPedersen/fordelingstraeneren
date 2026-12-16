@@ -26,6 +26,8 @@ import type { Kilde } from '../model/kilder';
 import { BOGENS_SPIL, type SpilplanOpgave } from '../model/opgaver';
 import { farvensValoerer, type Regnskab } from '../model/regnskab';
 import type { SpArt } from '../storage';
+import type { Loeser } from '../spil/spil';
+import { Spil } from './Spil';
 import { T } from './tekster';
 
 /**
@@ -46,6 +48,12 @@ export interface OpgaveProps {
   svar?: Svar;
   onSvar(svar: Svar): void;
   onNaeste(): void;
+  /** Spil spillet selv (SPEC-spilplan-v2.md, trin 3): har spillet givet XP i sessionen, og hvad sker der, når det er færdigt. */
+  spilXpGivet?: boolean;
+  onSpilFaerdig?(): void;
+  /** DDS og antal blandinger i testene; ellers arbejderen. */
+  spilLoeser?: Loeser;
+  spilFordelinger?: number;
 }
 
 const tekst = (t: Tekst) => (getLang() === 'en' ? t.en : t.da);
@@ -456,7 +464,8 @@ function FacitFarve({ o, svar }: { o: SpilplanOpgave; svar: Svar }) {
   );
 }
 
-export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste }: OpgaveProps) {
+export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste, spilXpGivet = false, onSpilFaerdig, spilLoeser, spilFordelinger }: OpgaveProps) {
+  const [spiller, setSpiller] = useState(false);
   const facit = svar !== undefined;
   const haand = o.nr !== 0;
   const r = o.facit.regnskab;
@@ -473,13 +482,24 @@ export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste }
         <span>{T.hoved(art === 'dagens', nummer, antal)}</span>
         <span className="sp-maerke">{T.typer[o.nr]}</span>
       </div>
-      {(!facit || !haand) && (
+      {spiller ? (
+        <Spil
+          opgave={o}
+          xpGivet={spilXpGivet}
+          onFaerdig={() => onSpilFaerdig?.()}
+          onTilbage={() => setSpiller(false)}
+          onNaeste={onNaeste}
+          loeser={spilLoeser}
+          fordelinger={spilFordelinger}
+        />
+      ) : null}
+      {!spiller && (!facit || !haand) && (
         <BoardColumn>
           <BordKort o={o} />
         </BoardColumn>
       )}
-      <div className="wide-right">{!facit ? <Spoergsmaal o={o} onSvar={onSvar} /> : haand ? <FacitHaand o={o} svar={svar} /> : <FacitFarve o={o} svar={svar} />}</div>
-      {facit && haand && (
+      {!spiller && <div className="wide-right">{!facit ? <Spoergsmaal o={o} onSvar={onSvar} /> : haand ? <FacitHaand o={o} svar={svar} /> : <FacitFarve o={o} svar={svar} />}</div>}
+      {!spiller && facit && haand && (
         <BoardColumn>
           <section className="card sp-alle">
             <h2>{T.alleFireHaender}</h2>
@@ -493,7 +513,7 @@ export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste }
           </section>
         </BoardColumn>
       )}
-      {facit && haand && (
+      {!spiller && facit && haand && (
         <details className="card sp-om">
           <summary>{T.omTallene}</summary>
           {forbehold(r).map((t) => (
@@ -501,7 +521,15 @@ export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste }
           ))}
         </details>
       )}
-      {facit && (
+      {!spiller && facit && haand && (
+        <section className="card sp-spilkortet">
+          <p className="sp-note">{T.spilNote}</p>
+          <button type="button" className="btn wide sp-spilknap" onClick={() => setSpiller(true)}>
+            {T.spilKnap}
+          </button>
+        </section>
+      )}
+      {!spiller && facit && (
         <button type="button" className="btn primary wide sp-naeste" onClick={onNaeste}>
           {T.naeste}
         </button>

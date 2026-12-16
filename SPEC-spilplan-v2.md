@@ -59,3 +59,7 @@ Franks svar 16. dec. 2026 (kl. 08:49): (1) modspillet spiller DD-bedste og vælg
 - **Fund:** ligeværdige kort i `solveBoard` skal lukkes af kortene i det igangværende stik (♥D over ♥B, hvor ♥10 og ♥9 ikke er ligeværdige med ♥D); uden det gav `solveBoard` samme kort to værdier. Rettet i `dds.ts`; invarianten ovenfor fandt det, de 200 stillinger fra trin 1 gjorde ikke.
 - **XP:** `XP_FOR_SPIL` = 5; gemmes først i trin 3 (ingen ny skemaversion).
 - **Tid:** hele spil i Node tager 1–3 s med 2 blandinger pr. dyrt kort; med 20 blandinger skønnes 10–30 s pr. spil på en computer, så trin 3 beregner bedømmelsen af ét kort ad gangen i baggrunden, mens brugeren ser facit, og kan sænke antallet blandinger. Måles i trin 3 på Franks telefon.
+
+## Afklaret (trin 3)
+
+Franks "Ja tak" 16. december 2026 til de anbefalede valg: mock-up'en (`Spil spillet selv` i facit for opgave 1–3, ikke i opgave 0), tolerance 0,1 stik, 20 blandinger pr. bedømt kort på computer og 8 på telefon (skærm under 700 px). Bedømmelsen kører i baggrunden i DDS-arbejderen med lav prioritet; modspillets træk har forrang. 5 XP første gang pr. opgave i sessionen; "Spil det igen" giver ingen ny XP. Målt i headless Chrome på computer: et helt spil ca. 4 s; telefon og offline er ikke målt.

@@ -8,7 +8,9 @@ import type { Art, Bedoemmelse } from './spil';
 
 const FARVE = '♠♥♦♣';
 const RANG_NAVN: Record<string, string> = { T: '10' };
-export const kortTekst = (k: string) => `${FARVE['SHDC'.indexOf(k[0])]}${RANG_NAVN[k[1]] ?? k[1]}`;
+const RANG_DA: Record<string, string> = { A: 'E', K: 'K', Q: 'D', J: 'B', T: '10' };
+/** Kortet som "♠E" på dansk (E K D B 10) og "♠A" på engelsk (A K Q J 10). */
+export const kortTekst = (k: string, da = true) => `${FARVE['SHDC'.indexOf(k[0])]}${(da ? RANG_DA[k[1]] : RANG_NAVN[k[1]]) ?? k[1]}`;
 
 const TAL = ['ingen', 'ét', 'to', 'tre', 'fire', 'fem', 'seks', 'syv', 'otte', 'ni', 'ti', 'elleve', 'tolv', 'tretten'];
 const TAL_EN = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
@@ -19,16 +21,18 @@ const stikEn = (n: number) => `${TAL_EN[n]} ${n === 1 ? 'trick' : 'tricks'}`;
 export function kortLinje(b: Bedoemmelse): Tekst {
   const k = kortTekst(b.kort);
   const bedste = kortTekst(b.bedste);
+  const kEn = kortTekst(b.kort, false);
+  const bedsteEn = kortTekst(b.bedste, false);
   const art: Record<Art, Tekst> = {
-    tvunget: { da: `${k} var det eneste lovlige kort.`, en: `${k} was the only legal card.` },
-    ok: { da: `${k} er blandt de bedste kort.`, en: `${k} is among the best cards.` },
+    tvunget: { da: `${k} var det eneste lovlige kort.`, en: `${kEn} was the only legal card.` },
+    ok: { da: `${k} er blandt de bedste kort.`, en: `${kEn} is among the best cards.` },
     reel: {
       da: `${k} kostede ${stik(b.kostede)} mod ${bedste}.`,
-      en: `${k} cost ${stikEn(b.kostede)} against ${bedste}.`,
+      en: `${kEn} cost ${stikEn(b.kostede)} against ${bedsteEn}.`,
     },
     aabne: {
       da: `${k} kostede ${stik(b.kostede)} mod ${bedste} med åbne kort, men det kan ikke ses fra din plads: det rigtige kort afhænger af Vests og Østs kort.`,
-      en: `${k} cost ${stikEn(b.kostede)} against ${bedste} with all cards open, but you cannot see that from your seat: the right card depends on West's and East's cards.`,
+      en: `${kEn} cost ${stikEn(b.kostede)} against ${bedsteEn} with all cards open, but you cannot see that from your seat: the right card depends on West's and East's cards.`,
     },
   };
   return art[b.art];
