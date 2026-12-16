@@ -36,7 +36,8 @@ export function politik(html, sti) {
   const connect = ["'self'", ...(CONNECT[sti] ?? [])].join(' ');
   return [
     "default-src 'self'",
-    ["script-src 'self'", ...hashes(html)].join(' '),
+    // 'wasm-unsafe-eval' lader browseren oversætte wasm (DDS i Spilplan v2, SPEC-spilplan-v2.md); det tillader hverken eval eller new Function.
+    ["script-src 'self' 'wasm-unsafe-eval'", ...hashes(html)].join(' '),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",

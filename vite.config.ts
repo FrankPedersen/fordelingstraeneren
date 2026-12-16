@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
-      // Skrifterne gemmes offline sammen med resten af appen (SPEC-design-som-forsiden.md).
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
+      // Skrifterne og DDS-wasm (Spilplan v2) gemmes offline sammen med resten af appen (SPEC-design-som-forsiden.md).
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2,wasm}'] },
       manifest: {
         name: 'Kontraktbridge – Trænere',
         short_name: 'Kontraktbridge',
