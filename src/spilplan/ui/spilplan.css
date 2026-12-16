@@ -546,3 +546,73 @@
     font-size: 1.05rem;
   }
 }
+
+/* Spil spillet selv (SPEC-spilplan-v2.md, trin 3): kortene er knapper med touch-mål, og stikket står i kompasset. */
+.sp-spilkortet {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.sp-spilfarve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sp-spilkort {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.sp-spilkort:not(:disabled) {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  cursor: pointer;
+}
+
+.sp-spilkort:disabled {
+  color: var(--muted);
+}
+
+.sp-felt {
+  font-weight: 600;
+}
+
+.sp-kortliste {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-kortliste li[data-art='reel'] .sp-mark {
+  color: var(--fb-miss-text);
+  font-weight: 600;
+}
+
+.sp-mark {
+  display: inline-block;
+  min-width: 2ch;
+  font-weight: 600;
+}
+
+.sp-fire {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.sp-spilknapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
