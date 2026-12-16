@@ -65,7 +65,7 @@ def variantens_situation(variant: dict, situationer: list) -> dict:
 
 
 def kontraktens_maal(kontrakt: str) -> tuple:
-    """Benævnelsen og modspillets stik for at sætte kontrakten, fx "3NT" → ("NT", 4)."""
+    """Benævnelsen og modspillets stik for at sætte kontrakten, fx "3NT" → ("NT", 5)."""
     niveau = int(kontrakt[0])
     return kontrakt[1:], 8 - niveau
 
@@ -76,12 +76,21 @@ def tjek(sit: dict, pladser: str) -> dict:
 
 
 def find_opgaver(sit: dict):
-    """Opgavernes seeds i rækkefølge (uendelig generator) med antal forsøg siden forrige opgave."""
+    """Opgavernes seeds i rækkefølge (uendelig generator) med antal forsøg siden forrige opgave.
+
+    Et seed, der allerede er givet, springes over: mulberry32 kan give samme tal igen, og så ville opgaven (samme hånd)
+    stå to gange (S5-singleton fik 4 hænder to gange; SPEC-udspilsraad.md, Afklaret 5). Rådata, der allerede er lavet
+    med den gamle generator, har stadig dubletterne; en fortsat kørsel af dem stopper med beskeden om et andet seed.
+    """
     rng = Mulberry32(sit["seed"])
     forsoeg = 0
+    brugt = set()
     while True:
         seed = rng.uint32()
         forsoeg += 1
+        if seed in brugt:
+            continue
+        brugt.add(seed)
         h = deal_hvis(seed, tjek(sit, "NESW"))
         if h is not None:
             yield seed, sorted(h["W"]), forsoeg

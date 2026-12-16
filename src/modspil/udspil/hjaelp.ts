@@ -149,7 +149,7 @@ export function laes<T>(sti: string): T {
   return JSON.parse(readFileSync(ROOT + sti, 'utf8')) as T;
 }
 
-/** Kontraktens benævnelse og modspillets stik for at sætte den, fx 3NT → NT og 4. */
+/** Kontraktens benævnelse og modspillets stik for at sætte den, fx 3NT → NT og 5. */
 export function maal(kontrakt: string): { benaevnelse: string; saet: number } {
   return { benaevnelse: kontrakt.slice(1), saet: 8 - Number(kontrakt[0]) };
 }
