@@ -165,6 +165,8 @@ export function HvilkenModel({ saved, update, from, onBack }: HvilkenModelProps)
         <p>{s.meaning(gain)}</p>
         <h3>{s.caveatsTitle}</h3>
         <p className="he-note">{s.caveats}</p>
+        <h3>{s.bergenTitle}</h3>
+        <p className="he-note">{s.bergen}</p>
       </section>
       <section className="card" aria-labelledby="he-model-choose">
         <div className="with-info">

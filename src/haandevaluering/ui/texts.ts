@@ -286,6 +286,9 @@ const DA = {
       `P giver ca. ${points} procentpoint flere rigtige udgangsbeslutninger og finder næsten dobbelt så mange lilleslemmer med samme præcision. Den normale model er lettere at regne ved bordet og er den, de fleste makkere bruger.`,
     caveatsTitle: 'Forbehold',
     caveats: 'Tallene er dobbeltdummy (perfekt spil med alle kort synlige), dataene har kun majorfit, nøglekortene er ikke med i dataene, og ved storeslem er der få fordelinger.',
+    bergenTitle: 'Og Bergen-point?',
+    bergen:
+      'Marty Bergens metode lægger flere justeringer oven på hp: es og tier tæller op og damer og knægte ned (Adjust-3), tvivlsomme korte honnører trækker fra, og længde og kvalitetsfarver lægger til. Med fit bliver det dummypoint og Bergen-point. Den vægter honnører som P og støttepoint som den normale model, men kræver fire eller fem justeringer pr. hånd. Den er ikke med som egen model, fordi den ikke er lettere at regne ved bordet, og en hurtig prøve på dobbeltdummy-fordelingerne gav ikke bedre udgangsbeslutninger end de to modeller her.',
   },
 
   /** Ordlyden med den normale model, hp og støttepoint (SPEC-modelvalg.md); resten er fælles med P-modellen. */
@@ -737,6 +740,9 @@ const EN: Texts = {
       `P gives about ${points} percentage points more right game decisions and finds almost twice as many small slams with the same precision. The normal model is easier to count at the table and is the one most partners use.`,
     caveatsTitle: 'Caveats',
     caveats: 'The figures are double dummy (perfect play with all cards visible), the data has only major fits, the key cards are not in the data, and for grand slam there are few deals.',
+    bergenTitle: 'And Bergen points?',
+    bergen:
+      "Marty Bergen's method puts several adjustments on top of HCP: aces and tens count up and queens and jacks down (Adjust-3), dubious short honours subtract, and length and quality suits add. With a fit it becomes dummy points and Bergen points. It weighs honours like P and support points like the normal model, but needs four or five adjustments per hand. It is not included as a model of its own, because it is not easier to count at the table, and a quick test on the double-dummy deals gave no better game decisions than the two models here.",
   },
 
   normal: {
