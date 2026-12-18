@@ -172,6 +172,7 @@ describe('Topbjælken og sidefoden', () => {
       ['Meldebordet', '/konventionstraener/meldebord/'],
       ['Systembygger', '/konventionstraener/systembygger/'],
       ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
+      ['Grundsystemer', '/konventionstraener/grundsystemer/'],
     ]);
     // Analyse som modul (SPEC-analyse-modul.md, trin 2) står under Opslag (SPEC-sidefod.md).
     const reference = within(footer() as HTMLElement).getByRole('navigation', { name: 'Opslag og analyse' });
