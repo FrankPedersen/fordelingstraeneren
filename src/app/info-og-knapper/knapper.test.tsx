@@ -99,7 +99,7 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: Hurtige svar': null,
       'Hjælp: Lynaflæsning': null,
     },
-    spilplan: { 'Hjælp: Spilplan': null, 'Hjælp: I dag': null, 'Hjælp: Vælg selv': null, 'Hjælp: Bogens regel': null },
+    spilplan: { 'Hjælp: Spilplan': null, 'Hjælp: I dag': null, 'Hjælp: Vælg selv': null, 'Hjælp: Avancerede teknikker': ['Hvad er det?', 'Hvordan tæller det?', 'Åbne kort'], 'Hjælp: Bogens regel': null },
   };
   for (const [navn, forventet] of Object.entries(PLACERINGER)) {
     it(navn, async () => {

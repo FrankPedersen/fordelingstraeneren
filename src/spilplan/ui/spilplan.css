@@ -616,3 +616,69 @@
   flex-wrap: wrap;
   gap: var(--space-8);
 }
+
+/* Avancerede teknikker (SPEC-avancerede-teknikker.md, trin 2): kortet på forsiden og stillingerne. */
+.sp-fremgang {
+  width: 100%;
+  height: var(--space-8);
+}
+
+.sp-stillinger {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-stillingsknap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-stillingsknap[data-loest='true'] {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.sp-nr {
+  font-weight: 600;
+}
+
+.sp-spilkort.sp-valgt {
+  border-width: 2px;
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.sp-pille {
+  display: inline-block;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.sp-kortstik {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-kortstik li[data-noegle='true'] {
+  font-weight: 600;
+}
