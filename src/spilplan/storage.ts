@@ -95,6 +95,8 @@ export interface SpSaved {
   bogensSpil: number[];
   /** Dagen for den seneste eksport; til påmindelsen om at gemme en kopi. Valgfrit felt. */
   lastExport?: string;
+  /** Avancerede teknikker: id'erne på de stillinger, der er løst. Valgfrit felt (ingen ny skemaversion). */
+  teknikker?: string[];
 }
 
 export function defaultSpSaved(): SpSaved {
@@ -214,7 +216,8 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
   const bogensSpil = list<number>('bogensSpil', raw.bogensSpil, (v) => BOGENS_SPIL.includes(v as number));
 
   // Valgfrit felt: det kontrolleres kun, når det findes.
-  const { lastExport: lastExportIn, ...rest } = raw;
+  const { lastExport: lastExportIn, teknikker: teknikkerIn, ...rest } = raw;
+  const teknikker = teknikkerIn === undefined ? [] : [...new Set(list<string>('teknikker', teknikkerIn, (v) => typeof v === 'string' && /^t\d{2}$/.test(v)))];
   const lastExport = lastExportIn === undefined ? undefined : check<string | undefined>('lastExport', lastExportIn, isDay, undefined);
   const saved: SpSaved = {
     ...rest,
@@ -227,6 +230,7 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
     answers: list<SpAnswerEntry>('answers', raw.answers, isAnswer).slice(-ANSWER_LOG_SIZE),
     bogensSpil: [...new Set(bogensSpil)],
     ...(lastExport ? { lastExport } : {}),
+    ...(teknikker.length ? { teknikker } : {}),
   };
   return { saved, problems };
 }

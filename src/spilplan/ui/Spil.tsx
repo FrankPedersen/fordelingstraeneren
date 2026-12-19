@@ -65,7 +65,7 @@ interface Note {
   b?: Bedoemmelse;
 }
 
-function SpilHaand({ kort, aktiv, lov, onVaelg }: { kort: readonly Kort[]; aktiv: boolean; lov: readonly Kort[]; onVaelg(k: Kort): void }) {
+export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt }: { kort: readonly Kort[]; aktiv: boolean; lov: readonly Kort[]; onVaelg(k: Kort): void; valgt?: Kort | null }) {
   return (
     <span className="sp-haand sp-spilhaand">
       {[...FARVER].map((f) => {
@@ -75,7 +75,7 @@ function SpilHaand({ kort, aktiv, lov, onVaelg }: { kort: readonly Kort[]; aktiv
           <span key={f} className="sp-farvelinje sp-spilfarve">
             <SuitText text={'♠♥♦♣'[FARVER.indexOf(f)]} />
             {i.map((k) => (
-              <button key={k} type="button" className="sp-spilkort" aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={() => onVaelg(k)}>
+              <button key={k} type="button" className={valgt === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={valgt === undefined ? undefined : valgt === k} aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={() => onVaelg(k)}>
                 {rangTekst(k)}
               </button>
             ))}
@@ -87,7 +87,7 @@ function SpilHaand({ kort, aktiv, lov, onVaelg }: { kort: readonly Kort[]; aktiv
 }
 
 /** Hånden som tekst ("♠ EK3 ♥ 6542 …") til slutbilledet. */
-function HaandTekst({ kort }: { kort: readonly Kort[] }) {
+export function HaandTekst({ kort }: { kort: readonly Kort[] }) {
   return (
     <span className="sp-haand">
       {[...FARVER].map((f) => {
