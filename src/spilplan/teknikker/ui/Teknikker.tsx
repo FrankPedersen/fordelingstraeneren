@@ -82,7 +82,7 @@ export const TK = {
   spoergsmaal: () => tx('Hvilket kort spiller Syd?', 'Which card does South play?'),
   svar: () => tx('Svar', 'Answer'),
   henter: () => tx('Regner med DDS …', 'Computing with DDS …'),
-  fejl: () => tx('Facit kunne ikke regnes. Prøv igen.', 'The answer could not be computed. Try again.'),
+  fejl: () => tx('Facit kunne ikke regnes; svaret kan afgives igen.', 'The answer could not be computed; the answer can be submitted again.'),
   rigtigt: (xp: number) => (xp > 0 ? tx(`✓ Rigtigt · +${xp} XP`, `✓ Right · +${xp} XP`) : tx('✓ Rigtigt', '✓ Right')),
   forkert: (kostede: number) => tx(`✗ Ikke nøglekortet · kostede ${kostede} ${kostede === 1 ? 'stik' : 'stik'}`, `✗ Not the key card · cost ${kostede} ${kostede === 1 ? 'trick' : 'tricks'}`),
   noegle: (k: string) => tx(`Nøglekortet er ${k}.`, `The key card is ${k}.`),
@@ -95,7 +95,7 @@ export const TK = {
   tilListen: () => tx('Tilbage til listen', 'Back to the list'),
   spilFaerdig: () => tx('Spil stillingen færdig', 'Play the position out'),
   spilTitel: () => tx('Spil stillingen færdig', 'Playing the position out'),
-  spilDinTur: (p: Spiller) => tx(`${spillerNavn(p)} spiller: vælg et kort`, `${spillerNavn(p)} to play: pick a card`),
+  spilDinTur: (p: Spiller) => tx(`${spillerNavn(p)} skal spille et kort`, `${spillerNavn(p)} to play a card`),
   spilModspil: () => tx('Modspillet spiller …', 'The defenders play …'),
   spilStik: (ns: number, krav: number, i: number) => tx(`Stik ${i}. Nord–Syd har ${ns} af de ${krav} stik, der kræves.`, `Trick ${i}. North–South have ${ns} of the ${krav} tricks needed.`),
   spilResultat: (ns: number, krav: number, i: number) =>
@@ -103,7 +103,7 @@ export const TK = {
       ? tx(`Nord–Syd tog ${ns} af de ${i} stik. Kravet på ${krav} er nået.`, `North–South took ${ns} of the ${i} tricks. The requirement of ${krav} is met.`)
       : tx(`Nord–Syd tog ${ns} af de ${i} stik. Kravet på ${krav} blev ikke nået.`, `North–South took ${ns} of the ${i} tricks. The requirement of ${krav} was not met.`),
   spilSidste: (t: string) => tx(`Sidste stik: ${t}`, `Last trick: ${t}`),
-  spilFejl: () => tx('Modspillet kunne ikke regnes. Prøv igen.', 'The defence could not be computed. Try again.'),
+  spilFejl: () => tx('Modspillet kunne ikke regnes; stillingen kan spilles igen.', 'The defence could not be computed; the position can be played again.'),
   spilIgen: () => tx('Spil det igen', 'Play it again'),
   handNord: () => tx('Nord', 'North'),
   skjult: (n: number) => tx(`${n} kort`, `${n} cards`),
