@@ -317,3 +317,10 @@ Et nyt, selvstændigt spor i Spilføring om regnskabet før første stik efter k
 - **Avancerede teknikker, trin 1** ([SPEC-avancerede-teknikker.md](SPEC-avancerede-teknikker.md); grenen `avancerede-teknikker`, appen før er tagget `v-foer-avancerede-teknikker`): `src/spilplan/content/teknikker.json` har 12 håndplukkede, konstruerede stillinger (Syd er inde, åbne kort) med teknik, nøglekort og forklaring, **skrevet i hånden** og kontrolleret af `src/spilplan/teknikker/teknikker.test.ts` (wasm-DDS) og `python tools/spilplan/teknikker_kontrol.py` (endplay); modellen er `src/spilplan/teknikker/teknikker.ts` (facit fra DDS, dom, 10 XP). Ingen skærm og intet gemt i trin 1. Trin 2 (grenen `avancerede-teknikker-trin2`, appen før er tagget `v-foer-avancerede-teknikker-trin2`): kortet på Spilplans forside og skærmen `#spilplan/teknikker` (`src/spilplan/teknikker/ui/Teknikker.tsx`) med opgave, facit fra DDS og "Spil stillingen færdig"; løste stillinger står i det valgfrie felt `teknikker` i `spilplan:v1` (ingen ny skemaversion), 10 XP første gang pr. stilling. Valgene står i specen under Afklaret (trin 2).
 
 - **CSP og referrer** (docs/specs/SPEC-sikkerhed-csp.md): hver side har en Content-Security-Policy som meta-tag med hash for inline scripts. Efter at siderne er bygget (kortsider, ordbog, Scoring), køres `node scripts/csp.mjs dist --skriv` (Vite: køres af pages.yml); CI fejler, hvis politikken mangler eller er forældet. Nye eksterne adresser (connect-src) lægges i `CONNECT` i scriptet.
+
+## Brug af skills
+
+* Følg altid kontraktbridge-husregler.
+* Foreslå en skill i én linje, når den passer til opgaven, og sig hvorfor. Det gælder også dem, jeg selv skal starte, fx /grill-me.
+* Foreslå højst én ad gangen, og ingen ved små rettelser.
+* Ved uenighed mellem en skill og husreglerne gælder husreglerne.
