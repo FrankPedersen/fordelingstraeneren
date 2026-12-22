@@ -22,7 +22,7 @@ describe('Avancerede teknikker: skærmene', () => {
   it('kortet viser fremgang og åbner den næste uløste stilling', () => {
     const saved = { ...defaultSpSaved(), teknikker: ['t01', 't02', 't03'] };
     const aabn = vi.fn();
-    render(<TeknikKort saved={saved} onAabn={aabn} />);
+    render(<TeknikKort saved={saved} onAabn={aabn} onHelt={() => undefined} />);
     expect(screen.getByText('3 af 12 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med stilling 4' }));
     expect(aabn).toHaveBeenCalledWith(3);

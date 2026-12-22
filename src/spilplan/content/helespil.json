@@ -1,0 +1,60 @@
+{
+  "teknikker": {
+    "holdup": { "da": "Hold-up", "en": "Hold-up" },
+    "dyk": { "da": "Dyk", "en": "Duck" },
+    "eliminering": { "da": "Eliminering og indspil", "en": "Elimination and endplay" }
+  },
+  "spil": [
+    {
+      "id": "h1", "teknik": "holdup", "negativ": false, "kontrakt": "3NT", "udspil": "SK",
+      "fordelinger": ["N:64.753.KQJT5.A63 T73.QT96.A83.J87 A52.AK4.962.K542 KQJ98.J82.74.QT9"],
+      "forklaring": [
+        { "da": "♠E tages først i tredje runde. Så har Øst ikke flere spar, når han kommer ind på ♦E.", "en": "The ♠A is taken in the third round only. East then has no spade left when he gets in with the ♦A." },
+        { "da": "Tages esset i første eller anden runde, spiller Øst spar tilbage, og Vest løber farven.", "en": "If the ace is taken in the first or second round, East returns a spade and West runs the suit." }
+      ]
+    },
+    {
+      "id": "h2", "teknik": "dyk", "negativ": true, "kontrakt": "3NT", "udspil": "SK",
+      "fordelinger": ["N:542.753.AK432.AQ T7.T986.QT8.T963 A63.AKQ.765.K542 KQJ98.J42.J9.J87"],
+      "forklaring": [
+        { "da": "Der er ni topstik: ét i spar, tre i hjerter, to i ruder og tre i klør.", "en": "There are nine top tricks: one spade, three hearts, two diamonds and three clubs." },
+        { "da": "Et dyk i ruder giver modparten det stik, der sammen med sparstikkene sætter kontrakten.", "en": "Ducking a diamond gives the defenders the trick that, together with their spades, beats the contract." }
+      ]
+    },
+    {
+      "id": "h3", "teknik": "eliminering", "negativ": false, "kontrakt": "6S", "udspil": "CQ",
+      "fordelinger": [
+        "N:QJT4.AK5.KJ5.A64 65.7632.7632.872 AK987.84.AT4.K53 32.QJT9.Q98.QJT9",
+        "N:QJT4.AK5.KJ5.A64 65.7632.Q763.872 AK987.84.AT4.K53 32.QJT9.982.QJT9"
+      ],
+      "forklaring": [
+        { "da": "Trumferne trækkes, hjerteren elimineres med en trumfning, og modparten sættes ind på tredje klør.", "en": "Draw trumps, eliminate the hearts with a ruff, and put a defender on lead with the third club." },
+        { "da": "Han må nu spille ruder for dig eller give trumfning og afkast, så ♦D skal ikke gættes.", "en": "He now has to open the diamonds for you or give a ruff and discard, so there is no need to guess the ♦Q." }
+      ]
+    },
+    {
+      "id": "h4", "teknik": "holdup", "negativ": true, "kontrakt": "3NT", "udspil": "SK",
+      "fordelinger": ["N:64.64.AKQJT.AK32 T73.KQJ98.753.86 A52.753.642.Q754 KQJ98.AT2.98.JT9"],
+      "forklaring": [
+        { "da": "♠E tages i første stik, og de sikre stik i ruder og klør rækker til kontrakten.", "en": "The ♠A is taken at the first trick, and the sure tricks in diamonds and clubs are enough for the contract." },
+        { "da": "Holdes esset tilbage, skifter modparten til hjerter, hvor de har stik nok til at sætte.", "en": "If the ace is held up, the defenders switch to hearts, where they have enough tricks to beat the contract." }
+      ]
+    },
+    {
+      "id": "h5", "teknik": "dyk", "negativ": false, "kontrakt": "3NT", "udspil": "HQ",
+      "fordelinger": ["N:853.642.AK432.64 J962.975.T8.KQJ9 AKQ.AK3.765.A532 T74.QJT8.QJ9.T87"],
+      "forklaring": [
+        { "da": "Ruder dykkes i første eller anden runde. Så løber resten af farven, når den næste runde tages med en honnør.", "en": "Duck a diamond in the first or second round. The rest of the suit then runs once the next round is won with an honour." },
+        { "da": "Tages ♦E og ♦K i træk, er der ingen indgang til bordets sidste ruder.", "en": "If the ♦A and ♦K are cashed at once, there is no entry to dummy's last diamonds." }
+      ]
+    },
+    {
+      "id": "h6", "teknik": "eliminering", "negativ": true, "kontrakt": "6S", "udspil": "CQ",
+      "fordelinger": ["N:QJT4.AKQ.KQJ.A64 65.6532.7632.872 AK987.84.T54.K53 32.JT97.A98.QJT9"],
+      "forklaring": [
+        { "da": "Syds tredje klør kastes på bordets tredje hjerter, og så taber du kun ♦E.", "en": "South's third club goes on dummy's third heart, and then the only loser is the ♦A." },
+        { "da": "Trumfes den tredje hjerter for at eliminere farven, forsvinder afkastet, og du taber både ruder og klør.", "en": "If the third heart is ruffed to eliminate the suit, the discard is gone, and both a diamond and a club are lost." }
+      ]
+    }
+  ]
+}
