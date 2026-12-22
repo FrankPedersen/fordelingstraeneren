@@ -26,7 +26,7 @@ Facit regnes i koden; intet tal tastes ind. Definitionerne:
 
    Chancerne regnes a priori med Farvebehandlings løser (`solve` i `src/farvebehandling/solver/solve.ts`) som bibliotek; løseren ændres ikke. Hver farve regnes for sig.
 
-**Bogens spil som accepttest** (fra `planen-der-vinder.html`, kapitel 1, 2 og 5):
+**Bogens spil som accepttest** (fra `planen-der-vinder-opdateret.html`, kapitel 1, 2 og 5):
 
 | Spil | Kontrakt | Regnskab | Kilder |
 | --- | --- | --- | --- |
@@ -215,7 +215,7 @@ Claude Code stopper efter hver session og skriver under Afklaret: valg, afvigels
 
 ## Besked til Claude Code (session 1a)
 
-> Læs `SPEC-spilplan.md`, `CLAUDE.md`, `../CLAUDE.md`, `tools/udspil/README.md` og kapitel 2 i `../planen-der-vinder.html`. Tag `main` som `v53-foer-spilplan-data`, og opret grenen `spilplan-data`. Lav session 1a: accepttest 1–5 for trin 1 (de skal være røde), generatoren og kontrollen i `tools/spilplan/` og en prøvekørsel med 2 opgaver pr. kontrakt i en midlertidig mappe. Kør testene i forgrunden. Skriv under Afklaret, og stop.
+> Læs `SPEC-spilplan.md`, `CLAUDE.md`, `../CLAUDE.md`, `tools/udspil/README.md` og kapitel 2 i `../planen-der-vinder-opdateret.html`. Tag `main` som `v53-foer-spilplan-data`, og opret grenen `spilplan-data`. Lav session 1a: accepttest 1–5 for trin 1 (de skal være røde), generatoren og kontrollen i `tools/spilplan/` og en prøvekørsel med 2 opgaver pr. kontrakt i en midlertidig mappe. Kør testene i forgrunden. Skriv under Afklaret, og stop.
 
 ## Besked til Claude Code (session 3a)
 
