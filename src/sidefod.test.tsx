@@ -37,7 +37,7 @@ describe('Sidefoden', () => {
     ]);
     expect(links('Analyse og opslag')).toEqual([
       ['Post Mortem', '/postmortem/'],
-      ['Kombinationsanalyse', '/fordelingstraeneren/#analyse'],
+      ['Farvebehandling – Analyse', '/fordelingstraeneren/#analyse'],
       ['Bridgeordbog', '/ordbog/'],
       ['Scoring i bridge', '/scoring/'],
     ]);
