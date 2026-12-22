@@ -103,6 +103,30 @@
         { "da": "♥E skal indkasseres først, ellers er det bordet selv, der kommer i klemme.", "en": "The ♥A has to be cashed first, otherwise it is the dummy that gets squeezed." },
         { "da": "Syd spiller ♥2 til ♥E, og først derefter virker skvisen mod Øst.", "en": "South plays the ♥2 to the ♥A, and only then does the squeeze on East work." }
       ]
+    },
+    {
+      "id": "t13", "teknik": "dobbeltskvis", "svaerhed": 3, "negativ": true,
+      "pbn": "N:J.A4.. A.J8.. .3.J.A .Q7.A.", "trumf": "NT", "kraev": 2, "noegle": ["CA"],
+      "forklaring": [
+        { "da": "Ligner dobbeltskvisen, men ♠E og ♦E har byttet plads, så spar nu holdes af Øst, der sidder efter bordet.", "en": "Similar to the double squeeze, but the ♠A and ♦A have changed places, so spades are now guarded by East, who sits after the dummy." },
+        { "da": "Bordet skal kaste før Øst, så skvisen virker ikke mod begge, og der er kun to stik at hente.", "en": "The dummy has to discard before East, so the squeeze does not work against both, and only two tricks are available." }
+      ]
+    },
+    {
+      "id": "t14", "teknik": "kast-ind-skvis", "svaerhed": 3, "negativ": true,
+      "pbn": "N:43.54.. .A7.98. AQ.3..A KJ.K6..", "trumf": "NT", "kraev": 2, "noegle": ["SA", "CA"],
+      "forklaring": [
+        { "da": "Ligner kast-ind-skvisen, men ♥E sidder hos Øst, så Vest har ingen hjertervinder, der kan klemmes ud.", "en": "Similar to the throw-in squeeze, but the ♥A is with East, so West has no heart winner that can be squeezed out." },
+        { "da": "Vest kan kaste ♥K og beholde ♥6 til at komme over til makker, så indspillet virker ikke, og der er kun to stik at hente.", "en": "West can discard the ♥K and keep the ♥6 to reach partner, so the throw-in does not work, and only two tricks are available." }
+      ]
+    },
+    {
+      "id": "t15", "teknik": "vienna-coup", "svaerhed": 3, "negativ": true,
+      "pbn": "N:KJ.A3..2 AQ.K5.9. 4.Q2..AK .76.876.", "trumf": "NT", "kraev": 4, "noegle": ["CA", "CK"],
+      "forklaring": [
+        { "da": "Ligner den foregående Vienna Coup, men ♠E sidder hos Øst efter bordet, så bordet har ingen sikker trussel i spar.", "en": "Similar to the earlier Vienna Coup, but the ♠A is with East, after the dummy, so the dummy has no sure threat in spades." },
+        { "da": "Hvis ♥E indkasseres først, bliver Østs ♥K en vinder. Klørtopperne tages i stedet, og der er fire stik at hente.", "en": "If the ♥A is cashed first, East's ♥K becomes a winner. The top clubs are cashed instead, and four tricks are available." }
+      ]
     }
   ]
 }

@@ -23,10 +23,10 @@ describe('Avancerede teknikker: skærmene', () => {
     const saved = { ...defaultSpSaved(), teknikker: ['t01', 't02', 't03'] };
     const aabn = vi.fn();
     render(<TeknikKort saved={saved} onAabn={aabn} onHelt={() => undefined} />);
-    expect(screen.getByText('3 af 12 løst')).toBeTruthy();
+    expect(screen.getByText('3 af 15 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med stilling 4' }));
     expect(aabn).toHaveBeenCalledWith(3);
-    expect(screen.getAllByRole('button').filter((b) => b.getAttribute('data-stilling'))).toHaveLength(12);
+    expect(screen.getAllByRole('button').filter((b) => b.getAttribute('data-stilling'))).toHaveLength(15);
   });
 
   it('et nøglekort giver 10 XP og gemmer stillingen som løst', async () => {
