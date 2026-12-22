@@ -35,9 +35,9 @@ describe('Sidefoden', () => {
       ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'],
       ['Bridgelove', '/bridgelove/'],
     ]);
-    expect(links('Opslag og analyse')).toEqual([
+    expect(links('Analyse og opslag')).toEqual([
       ['Post Mortem', '/postmortem/'],
-      ['Analyse', '/fordelingstraeneren/#analyse'],
+      ['Kombinationsanalyse', '/fordelingstraeneren/#analyse'],
       ['Bridgeordbog', '/ordbog/'],
       ['Scoring i bridge', '/scoring/'],
     ]);
@@ -62,7 +62,7 @@ describe('Sidefoden', () => {
     expect(links('Bidding').map((l) => l[0])).toEqual(['Convention trainer', 'The bidding table', 'System builder', 'Hand evaluation', 'Basic systems']);
     expect(links('Play and defence').map((l) => l[0])).toEqual(['Suit combinations', 'Game plan', 'Defence']);
     expect(links('Counting and laws').map((l) => l[0])).toEqual(['Distribution', 'Point count', 'Laws of bridge']);
-    expect(links('Reference and analysis').map((l) => l[0])).toEqual(['Post Mortem', 'Analysis', 'Bridge dictionary', 'Scoring in bridge']);
+    expect(links('Analysis and reference').map((l) => l[0])).toEqual(['Post Mortem', 'Suit analysis', 'Bridge dictionary', 'Scoring in bridge']);
     expect(document.querySelector('footer')?.textContent).toContain('Free bridge training in the browser. Made by Frank Pedersen.');
     expect(document.querySelector('footer')?.textContent).not.toMatch(/[æøåÆØÅ]/);
   });

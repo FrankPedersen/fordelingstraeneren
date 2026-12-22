@@ -3,7 +3,7 @@ import DATA from './topbjaelke.json';
 
 /**
  * Sidefoden (SPEC-sidefod.md): ens med forsidens kompakte sidefod på www.kontraktbridge.dk, efter målene under Afklaret
- * i SPEC-ny-forside.md. Logo og "Om mig og kontakt", trænerne efter emne, Opslag og analyse og ©-linjen; Om mig og Kontakt står på
+ * i SPEC-ny-forside.md. Logo og "Om mig og kontakt", trænerne efter emne, Analyse og opslag og ©-linjen; Om mig og Kontakt står på
  * om-mig-siden. Den står nederst på appens skærme, ikke i en session og ikke i dialoger. Listerne er de fælles fra
  * `topbjaelke.json` (../SPEC-navigation-og-layout.md, del 2c) med de samme adresser som topbjælken: appens egne skærme
  * er `/fordelingstraeneren/#…`, som i den udgivne app kun skifter # og derfor også virker offline. Links ud af appen

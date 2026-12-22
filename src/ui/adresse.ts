@@ -59,7 +59,7 @@ const NAVNE: Record<string, { da: string; en: string }> = {
   indstillinger: { da: 'Indstillinger', en: 'Settings' },
   vejledning: { da: 'Vejledning', en: 'Guide' },
   klubaften: { da: 'Klubaften', en: 'Club evening' },
-  analyse: { da: 'Analyse', en: 'Analysis' },
+  analyse: { da: 'Kombinationsanalyse', en: 'Suit analysis' },
   fordeling: { da: 'Fordeling', en: 'Distribution' },
   'fordeling/huskepalads': { da: 'Huskepalads', en: 'Memory palace' },
   'fordeling/album': { da: 'Album', en: 'Album' },
