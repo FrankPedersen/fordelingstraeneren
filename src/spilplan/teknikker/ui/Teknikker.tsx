@@ -188,6 +188,12 @@ function AlleHaender({ p }: { p: Teknikstilling }) {
           <span className="sp-navn">{spillerNavn('W')}</span>
           <HaandTekst kort={s.haender.W} />
         </div>
+        <div className="sp-kompas" aria-hidden="true">
+          <span className="sp-k-n">N</span>
+          <span className="sp-k-v">{tx('V', 'W')}</span>
+          <span className="sp-k-oe">{tx('Ø', 'E')}</span>
+          <span className="sp-k-s">S</span>
+        </div>
         <div className="sp-plads sp-oest">
           <span className="sp-navn">{spillerNavn('E')}</span>
           <HaandTekst kort={s.haender.E} />
