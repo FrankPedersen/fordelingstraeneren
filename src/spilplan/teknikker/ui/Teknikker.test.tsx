@@ -29,6 +29,15 @@ describe('Avancerede teknikker: skærmene', () => {
     expect(screen.getAllByRole('button').filter((b) => b.getAttribute('data-stilling'))).toHaveLength(15);
   });
 
+  it('Syds hånd står på bordet som de andres, og kortene vælges under spørgsmålet', () => {
+    const { container } = brug(defaultSpSaved());
+    const syd = container.querySelector('.sp-bord .sp-syd')!;
+    expect(syd.querySelector('button')).toBeNull();
+    expect(syd.querySelectorAll('.sp-farvelinje')).toHaveLength(4);
+    expect(screen.getByRole('group', { name: 'Syds kort' }).querySelectorAll('button')).toHaveLength(3);
+    expect(container.textContent).toContain('Sans. Nord–Syd skal have alle 3 stik.');
+  });
+
   it('et nøglekort giver 10 XP og gemmer stillingen som løst', async () => {
     const { update } = brug(defaultSpSaved());
     const p = STILLINGER[0];
