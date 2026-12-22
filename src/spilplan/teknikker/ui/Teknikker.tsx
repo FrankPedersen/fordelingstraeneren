@@ -23,6 +23,7 @@ import { STILLINGER, TEKNIKNAVNE, antalStik, dom, facit, stillingen, type Dom, t
  * valgfrie felt `teknikker` i `spilplan:v1`.
  */
 
+const RANG = '23456789TJQKA';
 const tekst = (t: Tekst) => (getLang() === 'en' ? t.en : t.da);
 const da = () => getLang() !== 'en';
 const kortNavn = (k: Kort) => kortTekst(k, da());
@@ -84,11 +85,12 @@ export const TK = {
   sydInde: () => tx('Syd er inde', 'South is on lead'),
   krav: (p: Teknikstilling) => {
     const n = antalStik(p);
-    const trumf = p.trumf === 'NT' ? tx('sans', 'no trump') : tx(`${'♠♥♦♣'['SHDC'.indexOf(p.trumf)]} som trumf`, `${'♠♥♦♣'['SHDC'.indexOf(p.trumf)]} as trumps`);
+    const trumf = p.trumf === 'NT' ? tx('Sans', 'No trump') : tx(`${'♠♥♦♣'['SHDC'.indexOf(p.trumf)]} som trumf`, `${'♠♥♦♣'['SHDC'.indexOf(p.trumf)]} as trumps`);
     const stik = p.kraev === n ? tx(`alle ${n} stik`, `all ${n} tricks`) : tx(`${p.kraev} af de ${n} stik`, `${p.kraev} of the ${n} tricks`);
     return tx(`${trumf}. Nord–Syd skal have ${stik}. Alle kort er åbne.`, `${trumf}. North–South need ${stik}. All cards are open.`);
   },
   spoergsmaal: () => tx('Hvilket kort spiller Syd?', 'Which card does South play?'),
+  sydsKort: () => tx('Syds kort', "South's cards"),
   svar: () => tx('Svar', 'Answer'),
   henter: () => tx('Regner med DDS …', 'Computing with DDS …'),
   fejl: () => tx('Facit kunne ikke regnes; svaret kan afgives igen.', 'The answer could not be computed; the answer can be submitted again.'),
@@ -173,9 +175,8 @@ interface Props {
 
 type Fase = 'opgave' | 'facit' | 'spil';
 
-function AlleHaender({ p, valgt, onVaelg }: { p: Teknikstilling; valgt: Kort | null; onVaelg(k: Kort): void }) {
+function AlleHaender({ p }: { p: Teknikstilling }) {
   const s = useMemo(() => stillingen(p), [p]);
-  const lov = lovlige(s);
   return (
     <section className="card sp-bordkort sp-spilbord">
       <figure className="sp-bord" aria-label={tx('Bordet med alle fire hænder', 'The table with all four hands')}>
@@ -192,11 +193,28 @@ function AlleHaender({ p, valgt, onVaelg }: { p: Teknikstilling; valgt: Kort | n
           <HaandTekst kort={s.haender.E} />
         </div>
         <div className="sp-plads sp-syd">
-          <SpilHaand kort={s.haender.S} aktiv lov={lov} onVaelg={onVaelg} valgt={valgt} />
+          <HaandTekst kort={s.haender.S} />
           <span className="sp-navn">{spillerNavn('S')}</span>
         </div>
       </figure>
     </section>
+  );
+}
+
+/** Svarmulighederne: ét kort pr. knap under spørgsmålet (mock-up'en), så Syds hånd står på bordet som de andres. */
+function Svarkort({ p, valgt, onVaelg }: { p: Teknikstilling; valgt: Kort | null; onVaelg(k: Kort): void }) {
+  const kort = useMemo(() => {
+    const lov = lovlige(stillingen(p));
+    return [...lov].sort((a, b) => 'SHDC'.indexOf(a[0]) - 'SHDC'.indexOf(b[0]) || RANG.indexOf(b[1]) - RANG.indexOf(a[1]));
+  }, [p]);
+  return (
+    <div className="sp-svarkort" role="group" aria-label={TK.sydsKort()}>
+      {kort.map((k) => (
+        <button key={k} type="button" className={valgt === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={valgt === k} aria-label={kortNavn(k)} onClick={() => onVaelg(k)}>
+          <SuitText text={kortNavn(k)} />
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -258,7 +276,7 @@ export function Teknikker({ saved, update, start, onTilbage, loeser }: Props) {
         <div className="cols">
           <div className="wide-left">
             <BoardColumn>
-              <AlleHaender p={p} valgt={fase === 'opgave' ? valgt : null} onVaelg={(k) => fase === 'opgave' && setValgt(k)} />
+              <AlleHaender p={p} />
             </BoardColumn>
           </div>
           <div className="wide-right">
@@ -271,6 +289,7 @@ export function Teknikker({ saved, update, start, onTilbage, loeser }: Props) {
                     <SuitText text={TK.krav(p)} />
                   </p>
                   <p className="sp-fed">{TK.spoergsmaal()}</p>
+                  <Svarkort p={p} valgt={valgt} onVaelg={setValgt} />
                   {fejl && <p role="alert">{TK.fejl()}</p>}
                   {venter && <p className="sp-note" role="status">{TK.henter()}</p>}
                   <button type="button" className="btn primary wide" disabled={!valgt || venter} onClick={svar}>

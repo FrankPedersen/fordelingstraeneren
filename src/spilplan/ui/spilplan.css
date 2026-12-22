@@ -553,6 +553,18 @@
   gap: var(--space-8);
 }
 
+.sp-renonce {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+}
+
+.sp-svarkort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
 .sp-spilfarve {
   display: flex;
   flex-wrap: wrap;

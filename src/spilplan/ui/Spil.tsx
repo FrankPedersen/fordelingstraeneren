@@ -70,10 +70,10 @@ export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt }: { kort: readonly
     <span className="sp-haand sp-spilhaand">
       {[...FARVER].map((f) => {
         const i = kort.filter((k) => k[0] === f).sort((a, b) => RANG.indexOf(b[1]) - RANG.indexOf(a[1]));
-        if (i.length === 0) return null;
         return (
           <span key={f} className="sp-farvelinje sp-spilfarve">
             <SuitText text={'♠♥♦♣'[FARVER.indexOf(f)]} />
+            {i.length === 0 && <span className="sp-renonce">–</span>}
             {i.map((k) => (
               <button key={k} type="button" className={valgt === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={valgt === undefined ? undefined : valgt === k} aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={() => onVaelg(k)}>
                 {rangTekst(k)}
