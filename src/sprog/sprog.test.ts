@@ -67,7 +67,7 @@ describe('Fagordstesten', () => {
 describe('Sidefoden', () => {
   it('kolonnen Opslag med Bridgeordbog og Scoring i bridge står efter Trænere, på dansk og engelsk', () => {
     for (const [lang, title, link, scoring, trainers, analysis] of [
-      ['da', 'Analyse og opslag', 'Bridgeordbog', 'Scoring i bridge', 'Optælling og regler', 'Kombinationsanalyse'],
+      ['da', 'Analyse og opslag', 'Bridgeordbog', 'Scoring i bridge', 'Optælling og regler', 'Farvebehandling – Analyse'],
       ['en', 'Analysis and reference', 'Bridge dictionary', 'Scoring in bridge', 'Counting and laws', 'Suit analysis'],
     ] as const) {
       setLang(lang);

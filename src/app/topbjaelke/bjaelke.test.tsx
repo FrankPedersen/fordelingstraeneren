@@ -153,7 +153,7 @@ describe('Menuen på tværs af skærmene', () => {
     await sektionen('Farvebehandling');
     expect(await screen.findByRole('button', { name: 'Træning' }, VENT)).toBeTruthy();
     fireEvent.click(document.querySelector('#tb-panel-opslag a[href="/fordelingstraeneren/#analyse"]')!);
-    await sektionen('Kombinationsanalyse');
+    await sektionen('Farvebehandling – Analyse');
     expect(await screen.findByRole('heading', { level: 1, name: 'Farvebehandling – Analyse' }, VENT)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Træning' })).toBeNull();
   }, LANG);

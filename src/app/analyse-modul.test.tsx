@@ -195,7 +195,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     window.history.replaceState(null, '', '/fordelingstraeneren/');
     render(<App />);
     const footer = document.querySelector('footer.site-footer') as HTMLElement;
-    const link = within(footer).getByRole('link', { name: 'Kombinationsanalyse' });
+    const link = within(footer).getByRole('link', { name: 'Farvebehandling – Analyse' });
     expect(link.getAttribute('href')).toBe('/fordelingstraeneren/#analyse');
     fireEvent.click(link);
     await moduleReady();
