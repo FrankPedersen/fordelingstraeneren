@@ -1462,7 +1462,7 @@ button.cell {
 .info-btn::after {
   content: '';
   position: absolute;
-  inset: -9px -6px;
+  inset: -10px;
 }
 
 .info-btn[aria-expanded='true'] {
