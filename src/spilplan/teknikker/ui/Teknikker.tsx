@@ -13,6 +13,7 @@ import { erFaerdig, erNS, lovlige, modspilsKort, spilKort, tur, type Loeser, typ
 import { kortTekst } from '../../spil/tekster';
 import type { SpSaved } from '../../storage';
 import { HaandTekst, SpilHaand } from '../../ui/Spil';
+import { HeleSpilListe } from '../../helespil/ui/HeleSpil';
 import { STILLINGER, TEKNIKNAVNE, antalStik, dom, facit, stillingen, type Dom, type Facit, type Teknikstilling } from '../teknikker';
 
 /**
@@ -68,6 +69,14 @@ export const TK = {
         'The trick counts in the answer are computed with open cards. The right card can only be found when all hands can be seen.',
       ),
     },
+    {
+      id: 'hele',
+      title: tx('Hele spil', 'Whole deals'),
+      text: tx(
+        'Modhænderne er skjulte, og teknikken navngives først efter spillet. I enkelte spil vælger appen til sidst, hvor en honnør sidder, så et gæt ikke redder spillet.',
+        "The defenders' hands are hidden, and the technique is named only after the deal. In some deals the app decides last where an honour is, so a guess doesn't save the deal.",
+      ),
+    },
   ],
   tilbageFacit: () => tx('Tilbage til facit', 'Back to the answer'),
   tilbage: () => tx('Tilbage til Spilplan', 'Back to Game plan'),
@@ -119,7 +128,7 @@ export const foersteUloeste = (saved: SpSaved) => {
 const navnPaa = (p: Teknikstilling) => (p.negativ ? TK.men(tekst(TEKNIKNAVNE[p.teknik])) : tekst(TEKNIKNAVNE[p.teknik]));
 
 /** Kortet på Spilplans forside: fremgang, rækken af stillinger og knappen til den næste. */
-export function TeknikKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: number): void }) {
+export function TeknikKort({ saved, onAabn, onHelt }: { saved: SpSaved; onAabn(index: number): void; onHelt(index: number): void }) {
   const loest = saved.teknikker ?? [];
   const n = antalLoest(saved);
   const naeste = foersteUloeste(saved);
@@ -147,6 +156,7 @@ export function TeknikKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: nu
       <button type="button" className="btn primary wide" onClick={() => onAabn(alle ? 0 : naeste)}>
         {alle ? TK.igen() : n === 0 ? TK.start() : TK.fortsaet(naeste + 1)}
       </button>
+      <HeleSpilListe saved={saved} onAabn={onHelt} />
     </section>
   );
 }

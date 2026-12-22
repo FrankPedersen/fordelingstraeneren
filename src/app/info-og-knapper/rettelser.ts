@@ -30,6 +30,7 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
         'Stillinger, hvor teknikken afgør, om kontrakten holder: skvis, indspil og Vienna Coup. Alle fire hænder er åbne, og Syd er inde.',
         'Et kort, der holder kravet, er rigtigt og giver 10 XP første gang. Stillingerne står i fast rækkefølge uden for dagens session.',
         'Stiktallene i facit er regnet med åbne kort. Det rigtige kort kan kun findes, når alle hænderne kan ses.',
+        'Modhænderne er skjulte, og teknikken navngives først efter spillet. I enkelte spil vælger appen til sidst, hvor en honnør sidder, så et gæt ikke redder spillet.',
       ],
     },
     // Vælg et bestemt niveau i Fordeling (15. dec. 2026): et nyt kort med sin ⓘ.
@@ -135,6 +136,7 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
         'Positions where the technique decides whether the contract makes: squeezes, endplays and the Vienna Coup. All four hands are open, and South is on lead.',
         'A card that holds the requirement is right and gives 10 XP the first time. The positions come in a fixed order, outside the daily session.',
         'The trick counts in the answer are computed with open cards. The right card can only be found when all hands can be seen.',
+        "The defenders' hands are hidden, and the technique is named only after the deal. In some deals the app decides last where an honour is, so a guess doesn't save the deal.",
       ],
     },
     { steder: /^fordeling$/, fra: null, til: ['A session with four tasks of one level, also one above your own. The answers give no XP and no streak and change neither your level nor the boxes of your items. Today’s training is on the left.'] },

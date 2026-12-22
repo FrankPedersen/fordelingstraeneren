@@ -16,6 +16,7 @@ import { BOGENS_SPIL, type OpgaveNr } from '../model/opgaver';
 import { fraPostNoegle, loadSpSaved, parseSpImport, saveSpSaved, spExportDue, spExportFileName, SP_STORAGE_KEY, type SpSaved } from '../storage';
 import { ANTAL_OPGAVER, answerSpTask, forfaldne, nextSpStep, startSpSession, type SpSession, type SpValg } from '../training/session';
 import { Teknikker, TeknikKort } from '../teknikker/ui/Teknikker';
+import { HeleSpil } from '../helespil/ui/HeleSpil';
 import { Opgave } from './Opgave';
 import { T } from './tekster';
 import '../../farvebehandling/ui/tokens.css';
@@ -60,7 +61,7 @@ export function downloadSpExport(saved: SpSaved, now = Date.now()): string {
   return today;
 }
 
-type View = 'home' | 'session' | 'settings' | 'teknikker';
+type View = 'home' | 'session' | 'settings' | 'teknikker' | 'helespil';
 
 /** Sporets adresse (#spilplan); underskærmene er #spilplan/session og #spilplan/indstillinger. */
 const SPOR = 'spilplan';
@@ -91,7 +92,9 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   const [spilXp, setSpilXp] = useState<number[]>([]);
   /** Stillingen, Avancerede teknikker åbner med (forsidens rækker og knap). */
   const [teknikStart, setTeknikStart] = useState(0);
-  const view: View = under === 'indstillinger' ? 'settings' : under === 'teknikker' ? 'teknikker' : under === 'session' && (session || venter) ? 'session' : 'home';
+  /** Spillet, Hele spil åbner med. */
+  const [heltStart, setHeltStart] = useState(0);
+  const view: View = under === 'indstillinger' ? 'settings' : under === 'teknikker' ? 'teknikker' : under === 'helespil' ? 'helespil' : under === 'session' && (session || venter) ? 'session' : 'home';
   const savedRef = useRef(saved);
   savedRef.current = saved;
 
@@ -179,6 +182,8 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
     indhold = <Indstillinger saved={saved} update={update} />;
   } else if (view === 'teknikker') {
     indhold = <Teknikker key={teknikStart} saved={saved} update={update} start={teknikStart} onTilbage={() => gaaTil(SPOR)} />;
+  } else if (view === 'helespil') {
+    indhold = <HeleSpil key={heltStart} saved={saved} update={update} start={heltStart} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'session') {
     indhold =
       session?.done ? (
@@ -230,6 +235,11 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
           aabn(`${SPOR}/teknikker`);
           window.scrollTo(0, 0);
         }}
+        onHelt={(i) => {
+          setHeltStart(i);
+          aabn(`${SPOR}/helespil`);
+          window.scrollTo(0, 0);
+        }}
         onSettings={() => {
           aabn(`${SPOR}/indstillinger`);
           window.scrollTo(0, 0);
@@ -241,7 +251,7 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   return (
     <Ramme
       vis={frame}
-      className={`screen sp-screen${view === 'session' || view === 'teknikker' ? ' wide-screen' : ''}`}
+      className={`screen sp-screen${view === 'session' || view === 'teknikker' || view === 'helespil' ? ' wide-screen' : ''}`}
       skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
     >
       {failed && (
@@ -271,11 +281,12 @@ interface ForsideProps {
   update(next: SpSaved): void;
   onStart(valg: SpValg): void;
   onTeknikker(index: number): void;
+  onHelt(index: number): void;
   onSettings(): void;
 }
 
 /** Sporets forside (board 1 og 13): hovedet, streak, XP og repetition, I dag, Vælg selv, Bogens regel og Indstillinger. */
-function Forside({ saved, update, onStart, onTeknikker, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onTeknikker, onHelt, onSettings }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const tilRepetition = forfaldne(saved, today);
@@ -341,7 +352,7 @@ function Forside({ saved, update, onStart, onTeknikker, onSettings }: ForsidePro
             ))}
           </div>
         </section>
-        <TeknikKort saved={saved} onAabn={onTeknikker} />
+        <TeknikKort saved={saved} onAabn={onTeknikker} onHelt={onHelt} />
         <section className="card sp-regel" aria-labelledby="sp-bogens-regel">
           <div className="with-info">
             <h2 id="sp-bogens-regel">{T.bogensRegel}</h2>
