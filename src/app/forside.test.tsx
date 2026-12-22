@@ -175,8 +175,8 @@ describe('Topbjælken og sidefoden', () => {
       ['Grundsystemer', '/konventionstraener/grundsystemer/'],
     ]);
     // Analyse som modul (SPEC-analyse-modul.md, trin 2) står under Opslag (SPEC-sidefod.md).
-    const reference = within(footer() as HTMLElement).getByRole('navigation', { name: 'Opslag og analyse' });
-    expect(within(reference).getByRole('link', { name: 'Analyse' }).getAttribute('href')).toBe('/fordelingstraeneren/#analyse');
+    const reference = within(footer() as HTMLElement).getByRole('navigation', { name: 'Analyse og opslag' });
+    expect(within(reference).getByRole('link', { name: 'Kombinationsanalyse' }).getAttribute('href')).toBe('/fordelingstraeneren/#analyse');
     expect(within(footer() as HTMLElement).queryByText('Aftaler og notater')).toBeNull();
     // Kontaktformularen står på Om mig; sidefoden har kun knappen dertil (SPEC-sidefod.md).
     expect(within(footer() as HTMLElement).getByRole('link', { name: 'Om mig og kontakt' }).getAttribute('href')).toBe('/om-mig/');
