@@ -7,6 +7,8 @@ const nodeFs = 'node:fs';
 const fs = (await import(/* @vite-ignore */ nodeFs)) as { readFileSync(path: URL, encoding: 'utf8'): string };
 const css = fs.readFileSync(new URL('./ui/styles.css', import.meta.url), 'utf8');
 const fbCss = fs.readFileSync(new URL('./farvebehandling/ui/tokens.css', import.meta.url), 'utf8');
+// Farver, der er ens på hele sitet, står i src/tokens.css (kopi af forsidens assets/tokens.css).
+const faelles = fs.readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
 const isAlias = (value: string) => value.startsWith('{');
 
 /** CSS-variablerne i en blok, uden --. */
@@ -14,7 +16,12 @@ function variables(block: string): Map<string, string> {
   return new Map([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]));
 }
 
+const sg = new Map([...faelles.matchAll(/--(sg-[\w-]+):\s*([^;]+);/g)].map(([, n, v]) => [n, v.trim()]));
 const light = variables(css.match(/:root\s*\{([^}]*)\}/)![1]);
+for (const [name, value] of light) {
+  const alias = value.match(/^var\(--(sg-[\w-]+)\)$/)?.[1];
+  if (alias) light.set(name, sg.get(alias) ?? value);
+}
 const dark = variables(css.match(/prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}/)![1]);
 const colors = new Map(tokens.color.tokens.map((t) => [t.name, t.value]));
 const lengths = new Map(
@@ -39,7 +46,7 @@ describe('Designtokens', () => {
   });
 
   it('henter de øvrige farver og alle længder fra styles.css eller farvebehandlingens tokens.css', () => {
-    const source = css.toLowerCase();
+    const source = (css + faelles).toLowerCase();
     for (const [name, value] of colors) {
       if (light.has(name) || isAlias(value.light)) continue;
       expect(source, name).toContain(value.light.toLowerCase());
@@ -47,7 +54,7 @@ describe('Designtokens', () => {
     }
     for (const [name, value] of lengths) {
       const pattern = new RegExp(`[\\s(:]${value.replace('.', '\\.')}[\\s;)]`);
-      expect(pattern.test(css) || pattern.test(fbCss), name).toBe(true);
+      expect(pattern.test(css) || pattern.test(fbCss) || pattern.test(faelles), name).toBe(true);
     }
   });
 

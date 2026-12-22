@@ -51,7 +51,7 @@ export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onA
       </header>
       <div>
         <div className="with-info">
-          <h1>{tx('Fordeling', 'Distribution')}</h1>
+          <h1 className="sidetitel">{tx('Fordeling', 'Distribution')}</h1>
           {/* Titlens ⓘ har sporet og de fire knapper nederst, der ikke står i et kort (../SPEC-navigation-og-layout.md, del 4). */}
           <Info topic={tx('Fordeling', 'Distribution')}>
             <InfoList
