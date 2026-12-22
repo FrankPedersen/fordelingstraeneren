@@ -325,3 +325,7 @@ Et nyt, selvstændigt spor i Spilføring om regnskabet før første stik efter k
 * Foreslå en skill i én linje, når den passer til opgaven, og sig hvorfor. Det gælder også dem, jeg selv skal starte, fx /grill-me.
 * Foreslå højst én ad gangen, og ingen ved små rettelser.
 * Ved uenighed mellem en skill og husreglerne gælder husreglerne.
+
+## Designskabelon
+
+Læs `docs/DESIGN.md`, før en side oprettes eller ændres. Fælles farver og mål står i `tokens.css` (kilden i Forside).
