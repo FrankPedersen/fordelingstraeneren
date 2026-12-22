@@ -1,9 +1,10 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // På GitHub Pages bygges med --base=/<repo>/ (se .github/workflows/pages.yml).
 export default defineConfig({
+  test: { setupFiles: ['./src/test-setup.ts'] },
   plugins: [
     react(),
     VitePWA({
