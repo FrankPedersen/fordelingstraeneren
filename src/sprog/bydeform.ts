@@ -117,6 +117,8 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   // Spilplan v2, Spil spillet selv (SPEC-spilplan-v2.md, trin 3).
   'Spil spillet selv',
   'Spil det igen',
+  // Hele spil (SPEC-hele-spil.md): rækkerne hedder "Spil 1" til "Spil 6" (navneord).
+  'Spil',
   // Avancerede teknikker (SPEC-avancerede-teknikker.md, trin 2): knapper.
   'Start med stilling 1',
   'Fortsæt med stilling',
