@@ -26,6 +26,7 @@ import type { CombinationBase } from '../solver/results';
 import type { FbSaved } from '../storage';
 import { Bridgebord } from './Bridgebord';
 import { Guide } from './Guide';
+import { whyText } from './hvorfor';
 import { Importfelt } from './Importfelt';
 import { Kortvælger } from './Kortvælger';
 import { Linjeeditor } from './Linjeeditor';
@@ -606,6 +607,7 @@ export function Analysevindue({ bank, start, saved, update, guideSlot }: Analyse
             ) : (
               <>
                 <Sandsynlighedsbånd lines={shownLines} fields={fields} selected={selected} onSelect={setSelected} />
+                {shownLines.length > 1 && <p>{whyText(shownLines, fields)}</p>}
                 {decisive.length ? (
                   <p>{disagreeText(decisive)}</p>
                 ) : (

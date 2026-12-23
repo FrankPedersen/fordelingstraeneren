@@ -6,6 +6,7 @@ import { guessInterval } from '../model/guess';
 import type { Room, Station } from '../training/palace';
 import { bestOption, vacantWeights, type FbAnswer, type FbTask, type Graded, type LineTask, type PairsOption } from '../training/tasks';
 import { disagreeText, LayoutList } from './Analysevindue';
+import { whyText } from './hvorfor';
 import { Bridgebord } from './Bridgebord';
 import { Linjekort } from './Linjekort';
 import { FørsteRunde, handsOf, letteredLines } from './Opgave';
@@ -205,6 +206,7 @@ function LineFacit({ task, answer, graded, reward, place, onNext }: FacitProps &
           <Info topic={TEXT.difference}>{TEXT.help.band}</Info>
         </div>
         <Sandsynlighedsbånd lines={lines} fields={fields} selected={selected} onSelect={setSelected} />
+        {lines.length > 1 && <p>{whyText(lines, fields)}</p>}
         {lines.length > 1 && (
           <p>
             {decisive.length
