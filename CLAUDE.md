@@ -13,7 +13,7 @@ Det, der gælder alle repoer – arbejdsgangen, husets ord, hemmeligheder og sys
 - Afsluttede specer ligger i `docs/specs/` med én linje pr. spec i `docs/specs/README.md`; SPEC.md og sporenes specer (farvebehandling, pointregnskab og håndevaluering) bliver i roden. En ny spec ligger i roden, mens den er i arbejde, og flyttes dertil, når den er udgivet. Specerne, som nævnes nedenfor uden sti, findes derfor i `docs/specs/`.
 - Åbne punkter i SPEC.md (fx oplysningsdoblingens "højst 2 i deres farve") er implementeret som beskrevet og markeret i `note`-felterne i `src/system/dk-2over1.json`; spørg, før du ændrer dem.
 - Brugerens data ligger i browseren og skal kunne læses efter hver opdatering: nye felter er valgfrie, og en ny skemaversion får en migrering i `src/engine/storage.ts`.
-- Lokalt: `npm run dev`. Ikonerne tegnes af `npm run icons`.
+- Lokalt: `npm run dev`. Ikonerne i `public/` er sitets 7NT-ikoner, kopieret fra repoet `frankpedersen.github.io`.
 - Tunge tests (jsdom-flows og løkker over mange opgaver) har en tidsgrænse på 30 s, fordi en fuld parallel kørsel lokalt kan tage over standardens 5 s.
 
 ## Ufravigelige regler
