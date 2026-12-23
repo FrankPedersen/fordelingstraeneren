@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { formatDecimal } from '../../engine/format';
 import { randomSeed } from '../../engine/rng';
 import {
@@ -46,6 +47,8 @@ interface AnalysevindueProps {
   /** Egne linjer gemmes i farvebehandlingens data. */
   saved?: FbSaved;
   update?(next: FbSaved): void;
+  /** Pladsen til Guide i titellinjen; uden den står knappen øverst i analysen. */
+  guideSlot?: HTMLElement | null;
 }
 
 const percent = (p: number) => `${formatDecimal(100 * p, 2)} %`;
@@ -76,14 +79,28 @@ function useSeconds(running: boolean): number {
   return now;
 }
 
-export function Analysevindue({ bank, start, saved, update }: AnalysevindueProps) {
+export function Analysevindue({ bank, start, saved, update, guideSlot }: AnalysevindueProps) {
   const [item, setItem] = useState<BankItem>(() => bank.find((b) => b.combination.id === start) ?? bank[0]);
   const [goal, setGoal] = useState<number>(() => item.combination.goals[0]);
   const currentRef = useRef<HTMLButtonElement>(null);
-  // Valgt i klubaftenen: banklisten ruller hen til kombinationen.
+  // Vælg kombination lukkes, når der er valgt, så bordet og linjerne rykker op. Valgt i klubaftenen: lukket fra starten.
+  const [open, setOpen] = useState(!start);
+  const toggled = useRef(false);
+  const chooserRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // Åbnet igen: banklisten ruller hen til kombinationen. Lukket: fokus på Skift, og kortet rulles frem, hvis det er ude af syne.
   useEffect(() => {
-    if (start) currentRef.current?.scrollIntoView?.({ block: 'nearest' });
-  }, [start]);
+    if (!toggled.current) return;
+    if (open) currentRef.current?.scrollIntoView?.({ block: 'nearest' });
+    else {
+      toggleRef.current?.focus({ preventScroll: true });
+      chooserRef.current?.scrollIntoView?.({ block: 'nearest' });
+    }
+  }, [open]);
+  function show(next: boolean) {
+    toggled.current = true;
+    setOpen(next);
+  }
   const [mode, setMode] = useState<'bank' | 'picker'>('bank');
   const [picked, setPicked] = useState<{ north: Rank[]; south: Rank[] }>({ north: [], south: [] });
   const [grouping, setGrouping] = useState<Grouping>('fordeling');
@@ -238,6 +255,7 @@ export function Analysevindue({ bank, start, saved, update }: AnalysevindueProps
     if (!result) return;
     setCustom(result.custom);
     choose(customItem(result.custom.base, result.custom.goals, result.custom.solved, result.custom.tricks), result.preferred);
+    show(false);
   }
 
   async function chooseGoal(g: number) {
@@ -301,24 +319,39 @@ export function Analysevindue({ bank, start, saved, update }: AnalysevindueProps
     );
   }
 
+  const guideButton = (
+    <div className="fb-guide-bar">
+      <button type="button" className="btn small-btn" onClick={() => setGuide(true)}>
+        {TEXT.guide.button}
+      </button>
+    </div>
+  );
+
   return (
     <>
-      <div className="fb-guide-bar">
-        <div className="with-info">
-          <button type="button" className="btn small-btn" onClick={() => setGuide(true)}>
-            {TEXT.guide.button}
-          </button>
-        </div>
-      </div>
+      {guideSlot === undefined ? guideButton : guideSlot && createPortal(guideButton, guideSlot)}
       <div className="fb-analysis cols">
         <div className="fb-column">
-          <section className="card" aria-labelledby="fb-choose">
+          <section className="card" aria-labelledby="fb-choose" ref={chooserRef}>
   <div className="with-info">
             <h2 id="fb-choose">{TEXT.choose}</h2>
             <Info topic={TEXT.choose}>
               <InfoList topics={TEXT.help.chooseList} />
             </Info>
           </div>
+            {!open ? (
+              <>
+                <p className="fb-chosen">
+                  {isCustom
+                    ? `${cardsText(item.south)} / ${cardsText(item.north)}`
+                    : TEXT.bankEntry(item.rank, `${cardsText(item.south)} / ${cardsText(item.north)}`, eveningText(item.frequency))}
+                </p>
+                <button ref={toggleRef} type="button" className="btn small-btn fb-choose-open" aria-expanded={false} onClick={() => show(true)}>
+                  {TEXT.changeCombination}
+                </button>
+              </>
+            ) : (
+              <>
             <div className="fb-segment" role="group" aria-label={TEXT.choose}>
               <button type="button" className={`btn small-btn${mode === 'bank' ? ' selected' : ''}`} aria-pressed={mode === 'bank'} onClick={() => setMode('bank')}>
                 {TEXT.bank}
@@ -361,7 +394,10 @@ export function Analysevindue({ bank, start, saved, update }: AnalysevindueProps
                         type="button"
                         className={`fb-bank-item${b === item ? ' fb-bank-current' : ''}`}
                         aria-current={b === item}
-                        onClick={() => choose(b)}
+                        onClick={() => {
+                          choose(b);
+                          show(false);
+                        }}
                       >
                         {TEXT.bankEntry(b.rank, `${cardsText(b.south)} / ${cardsText(b.north)}`, eveningText(b.frequency))}
                       </button>
@@ -387,6 +423,11 @@ export function Analysevindue({ bank, start, saved, update }: AnalysevindueProps
                     {solveError}
                   </p>
                 )}
+              </>
+            )}
+            <button type="button" className="btn small-btn fb-choose-close" aria-expanded onClick={() => show(false)}>
+              {TEXT.closeChooser}
+            </button>
               </>
             )}
           </section>

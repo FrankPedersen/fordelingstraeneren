@@ -89,6 +89,17 @@
   color: var(--text);
 }
 
+/* Vælg kombination, når den er lukket: den valgte kombination og Skift. */
+.fb-chosen {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-choose-close {
+  justify-self: end;
+}
+
 /* Banken */
 
 .fb-bank {
@@ -1166,6 +1177,18 @@
 .fb-guide-bar {
   display: flex;
   justify-content: flex-end;
+}
+
+/* Guide står til højre i titellinjen. */
+.fb-guide-slot {
+  flex: none;
+  margin-left: auto;
+}
+
+/* I Analyse ombrydes titlen, så Guide bliver stående ved siden af den, når der er plads. */
+.fb-title > h1:has(+ .fb-guide-slot) {
+  flex: 1 1 0;
+  min-width: min-content;
 }
 
 /* Guide er en mørk pille med orange tekst, som i tegningen (SPEC-design-som-forsiden.md); ens i lys og mørk tilstand. */

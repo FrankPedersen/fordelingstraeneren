@@ -34,6 +34,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Opdatér',
   'Skift sprog til engelsk',
   'Luk',
+  'Skift',
   'Prøv igen senere',
   'Lås op med tre spørgsmål',
   'Brug skabelonen',
