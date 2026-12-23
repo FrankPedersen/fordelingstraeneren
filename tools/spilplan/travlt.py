@@ -53,8 +53,8 @@ class Spil:
         if self.stik:
             bekend = [k for k in hand if k[0] == self.stik[0][1][0]]
             if bekend:
-                return bekend
-        return list(hand)
+                return sorted(bekend)
+        return sorted(hand)  # fast rækkefølge: mængders rækkefølge skifter fra kørsel til kørsel
 
     def spil(self, kort):
         p = self.tur()

@@ -1395,7 +1395,7 @@
       "da": "Knibningen i ♥ med det samme",
       "en": "The ♥ finesse at once"
      },
-     "holdt": 578,
+     "holdt": 565,
      "vist": 7
     },
     {
@@ -1403,7 +1403,7 @@
       "da": "♣ og ♦ toppes uden knibning",
       "en": "The ♣ and the ♦ are cashed, no finesse"
      },
-     "holdt": 608,
+     "holdt": 478,
      "vist": 9
     },
     {
@@ -1411,7 +1411,7 @@
       "da": "♣ og ♦ toppes, til sidst knibningen i ♥",
       "en": "The ♣ and the ♦ are cashed, and the ♥ finesse last"
      },
-     "holdt": 776,
+     "holdt": 712,
      "vist": 9
     }
    ],
