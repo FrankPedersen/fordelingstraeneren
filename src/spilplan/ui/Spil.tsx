@@ -36,7 +36,7 @@ const RAEKKE: readonly Spiller[] = ['N', 'E', 'S', 'W'];
 const RANG = '23456789TJQKA';
 const FARVER = 'SHDC';
 const kortNavn = (k: Kort) => kortTekst(k, getLang() !== 'en');
-const rangTekst = (k: Kort) => (k[1] === 'A' ? T.honnoerer[0] : k[1] === 'K' ? T.honnoerer[1] : k[1] === 'Q' ? T.honnoerer[2] : k[1] === 'J' ? T.honnoerer[3] : k[1] === 'T' ? '10' : k[1]);
+export const rangTekst = (k: Kort) => (k[1] === 'A' ? T.honnoerer[0] : k[1] === 'K' ? T.honnoerer[1] : k[1] === 'Q' ? T.honnoerer[2] : k[1] === 'J' ? T.honnoerer[3] : k[1] === 'T' ? '10' : k[1]);
 
 /** Antal blandinger: 8 på en telefon (smal skærm), ellers 20 (trin 3, Franks svar 16. december 2026). */
 export function standardFordelinger(): number {

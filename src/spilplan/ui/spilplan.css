@@ -697,3 +697,31 @@
 .sp-kortstik li[data-noegle='true'] {
   font-weight: 600;
 }
+
+/* Skvisskolen (docs/specs/SPEC-skvisskolen.md): lektionsrækken, truslerne på bordet og stikkene. */
+.sp-lektioner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.sp-lektioner .sp-stillingsknap[aria-current='step'] {
+  border-width: 2px;
+  border-color: var(--accent-line);
+  font-weight: 600;
+}
+
+.sp-trussel {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+
+.sp-skvisstik {
+  margin: 0;
+  padding-left: var(--space-16);
+}

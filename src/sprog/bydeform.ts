@@ -126,6 +126,14 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Gå igennem stillingerne igen',
   'Prøv igen',
   'Spil stillingen færdig',
+  // Skvisskolen (docs/specs/SPEC-skvisskolen.md): knapper og navne på lektionerne.
+  'Start med lektion 1',
+  'Fortsæt med lektion',
+  'Gå igennem lektionerne igen',
+  'Giv et stik væk',
+  'Giv et stik væk først',
+  'Find den selv',
+  'Find truslerne',
 ];
 
 /** Sætninger, der begynder med et af ordene, men ikke er bydeform: meldingen pas, en knap eller opgave som grundled og lister med navne. */

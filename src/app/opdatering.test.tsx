@@ -34,6 +34,7 @@ const ADRESSER = [
   'spilplan/indstillinger',
   'spilplan/teknikker',
   'spilplan/helespil',
+  'spilplan/skvis',
   'modspil',
   'modspil/indstillinger',
   'haandevaluering',
