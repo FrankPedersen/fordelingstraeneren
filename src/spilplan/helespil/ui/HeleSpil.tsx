@@ -3,6 +3,7 @@ import { addXp } from '../../../engine/xp';
 import { getLang, tx } from '../../../i18n';
 import { BoardColumn } from '../../../ui/BoardColumn';
 import { SuitText } from '../../../ui/SuitText';
+import { FeltKort, StikSamles } from '../../../ui/FeltKort';
 import type { Kort, Spiller } from '../../dds/dds';
 import { ddsSolveBoard } from '../../dds/client';
 import type { Tekst } from '../../model/forklaring';
@@ -143,6 +144,7 @@ function Koersel({ p, nr, loeser, foersteGang, onVundet, onIgen, onNaeste }: { p
   const [fikXp] = useState(foersteGang);
   const levende = useRef(true);
   const s = parti.s;
+  const [stikVedStart] = useState(() => Math.floor(parti.s.historik.length / 4));
   const faerdig = erFaerdig(s);
   const minTur = faerdig ? null : tur(s);
   const holdt = faerdig && s.ns >= krav(p);
@@ -198,6 +200,8 @@ function Koersel({ p, nr, loeser, foersteGang, onVundet, onIgen, onNaeste }: { p
     );
   }
 
+  const antalStik = Math.floor(s.historik.length / 4);
+  const samles = antalStik > stikVedStart ? s.historik.slice((antalStik - 1) * 4, antalStik * 4) : [];
   const lov = minTur && erNS(minTur) ? lovlige(s) : [];
   const felt: Partial<Record<Spiller, Kort>> = {};
   s.stik.forEach((k, i) => (felt[RAEKKE[(RAEKKE.indexOf(s.udspiller) + i) % 4]] = k));
@@ -225,10 +229,13 @@ function Koersel({ p, nr, loeser, foersteGang, onVundet, onIgen, onNaeste }: { p
               </div>
               <div className="sp-plads sp-vest">{modhaand('W')}</div>
               <div className="sp-kompas sp-felt" role="group" aria-label={HS.stikket()}>
-                <span className="sp-k-n">{felt.N ? <SuitText text={kortNavn(felt.N)} /> : 'N'}</span>
-                <span className="sp-k-v">{felt.W ? <SuitText text={kortNavn(felt.W)} /> : tx('V', 'W')}</span>
-                <span className="sp-k-oe">{felt.E ? <SuitText text={kortNavn(felt.E)} /> : tx('Ø', 'E')}</span>
-                <span className="sp-k-s">{felt.S ? <SuitText text={kortNavn(felt.S)} /> : 'S'}</span>
+                <span className="sp-k-n">{felt.N ? <FeltKort kort={kortNavn(felt.N)} /> : 'N'}</span>
+                <span className="sp-k-v">{felt.W ? <FeltKort kort={kortNavn(felt.W)} /> : tx('V', 'W')}</span>
+                <span className="sp-k-oe">{felt.E ? <FeltKort kort={kortNavn(felt.E)} /> : tx('Ø', 'E')}</span>
+                <span className="sp-k-s">{felt.S ? <FeltKort kort={kortNavn(felt.S)} /> : 'S'}</span>
+                {samles.length > 0 && (
+                  <StikSamles key={antalStik} vinder={s.udspiller} kort={samles.map((x) => ({ plads: x.spiller, tekst: kortNavn(x.kort) }))} />
+                )}
               </div>
               <div className="sp-plads sp-oest">{modhaand('E')}</div>
               <div className="sp-plads sp-syd">

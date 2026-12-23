@@ -1,0 +1,53 @@
+/* Bevægelse (docs/DESIGN.md, "Bevægelse"). Keyframes står i ../tokens.css. Uden tilladelse til bevægelse vises alt
+   med det samme, og det samlede stik vises slet ikke. */
+.kb-kort { display: inline-block; }
+.sp-felt { position: relative; }
+.kb-stik { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Kort på bordet. */
+  .sp-k-n .kb-kort, .ms-plads-N .ms-spillekort:not(.ms-tom) { animation: kb-kort-n 0.3s ease-out backwards; }
+  .sp-k-s .kb-kort, .ms-plads-S .ms-spillekort:not(.ms-tom) { animation: kb-kort-s 0.3s ease-out backwards; }
+  .sp-k-v .kb-kort, .ms-plads-W .ms-spillekort:not(.ms-tom) { animation: kb-kort-v 0.3s ease-out backwards; }
+  .sp-k-oe .kb-kort, .ms-plads-E .ms-spillekort:not(.ms-tom) { animation: kb-kort-oe 0.3s ease-out backwards; }
+  .sp-felt .kb-kort { position: relative; z-index: 2; }
+
+  /* Det færdige stik ligger oven på bogstaverne og under næste stiks kort. */
+  .kb-stik {
+    display: grid;
+    grid-template: '. n .' 1fr 'v . oe' 1fr '. s .' 1fr / 1fr 1fr 1fr;
+    place-items: center;
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: kb-saml 0.8s ease-in forwards;
+  }
+  .kb-stik span { background: #fff; color: #1a1a1a; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+  .kb-stik-N { grid-area: n; }
+  .kb-stik-S { grid-area: s; }
+  .kb-stik-W { grid-area: v; }
+  .kb-stik-E { grid-area: oe; }
+  .kb-til-N { transform-origin: 50% 0; }
+  .kb-til-S { transform-origin: 50% 100%; }
+  .kb-til-W { transform-origin: 0 50%; }
+  .kb-til-E { transform-origin: 100% 50%; }
+
+  /* Facit folder sig ud. */
+  .feedback, .ms-facit, .sp-facit, .facit, .fb-facit, .sp-travlt-dom, .sp-dom { animation: kb-facit 0.3s ease-out backwards; }
+  .sp-facit .sp-dom { animation: none; }
+  .choice.right, .btn[data-facit='true'], .ms-kortknap.ms-rigtig { animation: kb-rigtigt 0.3s ease; }
+  .choice.wrong { animation: kb-forkert 0.3s ease; }
+
+  /* Meldingerne kommer én ad gangen: --r er rækken og --k pladsen i den. */
+  .ms-meldeskema td, .he-auction-line, .pr-auction-line, .sp-travlt-meldinger > * {
+    animation: kb-bud 0.25s ease-out backwards;
+    animation-delay: calc((var(--r, 0) + var(--k, 0)) * 120ms);
+  }
+  .ms-meldeskema td:nth-child(2), .he-auction-line:nth-of-type(2), .pr-auction-line:nth-of-type(2), .sp-travlt-meldinger > :nth-child(2) { --k: 1; }
+  .ms-meldeskema td:nth-child(3), .he-auction-line:nth-of-type(3), .pr-auction-line:nth-of-type(3), .sp-travlt-meldinger > :nth-child(3) { --k: 2; }
+  .ms-meldeskema td:nth-child(4), .he-auction-line:nth-of-type(4), .pr-auction-line:nth-of-type(4), .sp-travlt-meldinger > :nth-child(4) { --k: 3; }
+  .ms-meldeskema tr:nth-child(2) { --r: 4; }
+  .ms-meldeskema tr:nth-child(3) { --r: 8; }
+}

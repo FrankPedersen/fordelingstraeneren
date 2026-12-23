@@ -5,6 +5,7 @@ import { getLang, tx } from '../../../i18n';
 import { BoardColumn } from '../../../ui/BoardColumn';
 import { Info, InfoList, type InfoTopic } from '../../../ui/Info';
 import { SuitText } from '../../../ui/SuitText';
+import { FeltKort } from '../../../ui/FeltKort';
 import type { Kort, Spiller } from '../../dds/dds';
 import { ddsSolveBoard } from '../../dds/client';
 import type { Tekst } from '../../model/forklaring';
@@ -409,10 +410,10 @@ function Koersel({ p, koe, onIgen, onTilbage, onNaeste, sidste }: { p: Tekniksti
                 <HaandTekst kort={s.haender.W} />
               </div>
               <div className="sp-kompas sp-felt" role="group" aria-label={tx('Stikket', 'The trick')}>
-                <span className="sp-k-n">{felt.N ? <SuitText text={kortNavn(felt.N)} /> : 'N'}</span>
-                <span className="sp-k-v">{felt.W ? <SuitText text={kortNavn(felt.W)} /> : tx('V', 'W')}</span>
-                <span className="sp-k-oe">{felt.E ? <SuitText text={kortNavn(felt.E)} /> : tx('Ø', 'E')}</span>
-                <span className="sp-k-s">{felt.S ? <SuitText text={kortNavn(felt.S)} /> : tx('S', 'S')}</span>
+                <span className="sp-k-n">{felt.N ? <FeltKort kort={kortNavn(felt.N)} /> : 'N'}</span>
+                <span className="sp-k-v">{felt.W ? <FeltKort kort={kortNavn(felt.W)} /> : tx('V', 'W')}</span>
+                <span className="sp-k-oe">{felt.E ? <FeltKort kort={kortNavn(felt.E)} /> : tx('Ø', 'E')}</span>
+                <span className="sp-k-s">{felt.S ? <FeltKort kort={kortNavn(felt.S)} /> : tx('S', 'S')}</span>
               </div>
               <div className="sp-plads sp-oest">
                 <span className="sp-navn">{spillerNavn('E')}</span>

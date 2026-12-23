@@ -4,6 +4,7 @@ import { getLang } from '../../i18n';
 import { mulberry32 } from '../../engine/rng';
 import { BoardColumn } from '../../ui/BoardColumn';
 import { SuitText } from '../../ui/SuitText';
+import { FeltKort, StikSamles } from '../../ui/FeltKort';
 import type { Kort, Spiller } from '../dds/dds';
 import { ddsSolveBoard } from '../dds/client';
 import { kontraktNavn, type Tekst } from '../model/forklaring';
@@ -118,6 +119,7 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
   const [n] = useState(() => fordelinger ?? standardFordelinger());
   const [fikXp] = useState(!xpGivet);
   const [s, setS] = useState<Stilling>(start);
+  const [stikVedStart] = useState(() => Math.floor(start.historik.length / 4));
   const [noter, setNoter] = useState<Note[]>([]);
   const [fejl, setFejl] = useState(false);
   const faerdig = erFaerdig(s);
@@ -158,6 +160,8 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
     );
   }
 
+  const antalStik = Math.floor(s.historik.length / 4);
+  const samles = antalStik > stikVedStart ? s.historik.slice((antalStik - 1) * 4, antalStik * 4) : [];
   const lov = minTur && erNS(minTur) ? lovlige(s) : [];
   const felt: Partial<Record<Spiller, Kort>> = {};
   s.stik.forEach((k, i) => (felt[RAEKKE[(RAEKKE.indexOf(s.udspiller) + i) % 4]] = k));
@@ -187,10 +191,13 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
               <span className="sp-skjult">{T.spilKortTal(antal('W'))}</span>
             </div>
             <div className="sp-kompas sp-felt" role="group" aria-label={T.spilFeltet}>
-              <span className="sp-k-n">{felt.N ? <SuitText text={kortNavn(felt.N)} /> : n0}</span>
-              <span className="sp-k-v">{felt.W ? <SuitText text={kortNavn(felt.W)} /> : v0}</span>
-              <span className="sp-k-oe">{felt.E ? <SuitText text={kortNavn(felt.E)} /> : oe0}</span>
-              <span className="sp-k-s">{felt.S ? <SuitText text={kortNavn(felt.S)} /> : s0}</span>
+              <span className="sp-k-n">{felt.N ? <FeltKort kort={kortNavn(felt.N)} /> : n0}</span>
+              <span className="sp-k-v">{felt.W ? <FeltKort kort={kortNavn(felt.W)} /> : v0}</span>
+              <span className="sp-k-oe">{felt.E ? <FeltKort kort={kortNavn(felt.E)} /> : oe0}</span>
+              <span className="sp-k-s">{felt.S ? <FeltKort kort={kortNavn(felt.S)} /> : s0}</span>
+              {samles.length > 0 && (
+                <StikSamles key={antalStik} vinder={s.udspiller} kort={samles.map((x) => ({ plads: x.spiller, tekst: kortNavn(x.kort) }))} />
+              )}
             </div>
             <div className="sp-plads sp-oest">
               <span className="sp-navn">{T.oest}</span>
