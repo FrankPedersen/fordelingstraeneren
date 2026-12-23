@@ -204,8 +204,8 @@ export const BOG_NOTER: Readonly<Record<number, Tekst>> = {
     en: 'West has five ♥ and leads the suit, and East has only two. South lets East win the first round and takes the second with the ace. Then East has no ♥ left, and only West must be kept out. So ♣ is played as a finesse, low from hand towards dummy’s A\u00a0Q: if it loses, it loses to East.',
   },
   5: {
-    da: '♦ prøves først: sidder modpartens ♦ 3-3, giver det fjerde ♦ det niende stik, uden at der er afgivet et stik. Ellers tages knibningen i ♣ bagefter, lille fra bordet mod D\u00a010 i hånden. Også når den taber, giver ♣ et stik mere.',
-    en: '♦ is tried first: if the opponents’ ♦ split 3-3, the fourth ♦ is the ninth trick without giving up a trick. If not, the ♣ finesse is taken afterwards, low from dummy towards Q\u00a010 in hand. Even when it loses, ♣ gives one more trick.',
+    da: '♣ giver med sikkerhed det niende stik, men kan koste et stik til modparten. ♦ koster ikke noget at prøve, så det sker først: sidder modpartens ♦ 3-3, er det fjerde ♦ det niende stik. Ellers tages knibningen i ♣ bagefter, lille fra bordet mod D\u00a010 i hånden.',
+    en: '♣ is sure to give the ninth trick, but may cost a trick to the opponents. ♦ costs nothing to try, so that comes first: if the opponents’ ♦ split 3-3, the fourth ♦ is the ninth trick. If not, the ♣ finesse is taken afterwards, low from dummy towards Q\u00a010 in hand.',
   },
 };
 

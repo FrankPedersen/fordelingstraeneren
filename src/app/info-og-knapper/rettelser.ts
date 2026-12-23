@@ -22,6 +22,9 @@ const ALLE = /./;
 
 export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
   da: [
+    // Ingen henvisning til "bogen" i Spilplan (Franks valg 23. dec. 2026).
+    { steder: /^spilplan$/, fra: "er første opgave bogens spil.", til: ["Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave en fast øvehånd. Sessionerne i Vælg selv giver også XP og tæller i streaken."] },
+    { steder: /^spilplan$/, fra: "Reglerne fra kapitel 2", til: ["Reglerne, som facit i alle fire opgavetyper følger. Chancerne for farverne er regnet for hver farve for sig med Farvebehandlings løser."] },
     // Avancerede teknikker i Spilplan (19. dec. 2026): et nyt kort med sin ⓘ.
     {
       steder: /^spilplan$/,
@@ -129,6 +132,9 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     },
   ],
   en: [
+    // Ingen henvisning til "bogen" i Spilplan (Franks valg 23. dec. 2026).
+    { steder: /^spilplan$/, fra: "the first task is a deal from the book.", til: ["Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a fixed practice deal. Sessions of one type also give XP and count in the streak."] },
+    { steder: /^spilplan$/, fra: "The rules from chapter 2", til: ["The rules which the solution in all four task types follows. The odds for the suits are computed for each suit on its own with the Suit combinations solver."] },
     {
       steder: /^spilplan$/,
       fra: null,

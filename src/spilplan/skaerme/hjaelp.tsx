@@ -23,7 +23,7 @@
  * - Sporets forside (board 1): overskriften "Spilplan" (h1) med ⓘ, streak, XP og "N til repetition"; kortet I dag med
  *   knappen "Start dagens session" ("Start today's session"); kortet Vælg selv med fire knapper, hvis navn begynder med
  *   "Én farve", "Tæl stikkene", "Tæl taberne" og "Find kilden" og som har `data-vaelg` "0"–"3" (opgavetypen; bruges af
- *   `tjek-bred-layout.mjs --spilplan` på begge sprog); kortet Bogens regel; knappen "Indstillinger" ("Settings").
+ *   `tjek-bred-layout.mjs --spilplan` på begge sprog); kortet Sådan tælles stikkene; knappen "Indstillinger" ("Settings").
  *   Intet niveau.
  * - Indstillinger (board 2): kun Dine data med "Eksportér data" og "Importér data" (eksport og import som Modspil).
  * - Sessionen slutter med status, overskriften "Sessionen er gennemført" ("The session is complete").

@@ -34,7 +34,7 @@ const DA = {
   vaelgSelvTekst: 'En session med fire opgaver af én type.',
   typer: ['Én farve', 'Tæl stikkene', 'Tæl taberne', 'Find kilden'] as Record<OpgaveNr, string>,
   typeTekst: ['sikre stik og tabere i én farve', 'sikre stik i 3NT', 'trumfhåndens tabere i 4♥ og 4♠', 'det manglende stik i 3NT og 4♥/4♠'] as Record<OpgaveNr, string>,
-  bogensRegel: 'Bogens regel',
+  bogensRegel: 'Sådan tælles stikkene',
   regler: [
     { navn: 'Sans', tekst: 'de sikre stik er de stik, der kan tages lige nu uden at afgive stikket.' },
     { navn: 'Farve', tekst: 'taberne tælles fra trumfhånden, korthold for korthold i de tre første kort, med bordets kort som dækning.' },
@@ -133,7 +133,7 @@ const DA = {
   // Indstillinger
   data: 'Dine data',
   dataHjaelp: 'Spilplans data ligger kun i denne browser. En eksport gemmer dem som en fil, og en import erstatter dem.',
-  andreSpor: 'Andre spors data røres ikke. Spilplan har ingen profil eller metoder; facit følger bogens regel.',
+  andreSpor: 'Andre spors data røres ikke. Spilplan har ingen profil eller metoder; facit tæller på samme måde i alle opgaver.',
   eksporter: 'Eksportér data',
   importer: 'Importér data',
   importFil: 'Vælg en fil med Spilplans data',
@@ -163,8 +163,8 @@ const DA = {
       'Spilplan træner regnskabet før første stik bygget på kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Facit viser regnskabet farve for farve, kilderne med chancer fra Farvebehandlings løser og dobbeltdummy med alle fire hænder.',
     iDag: 'Dagens session har fire opgaver, én af hver type i tilfældig rækkefølge. En hånd, der gik galt, kommer igen til repetition efter 1, 2, 4, 8 og 16 dage. Sessionen tæller i din streak, når status vises.',
     vaelgSelv:
-      'Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil. Sessionerne i Vælg selv giver også XP og tæller i streaken.',
-    bogensRegel: 'Reglerne fra kapitel 2, som facit i alle fire opgavetyper følger. Chancerne for kilderne er regnet for farven for sig med Farvebehandlings løser.',
+      'Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave en fast øvehånd. Sessionerne i Vælg selv giver også XP og tæller i streaken.',
+    bogensRegel: 'Reglerne, som facit i alle fire opgavetyper følger. Chancerne for farverne er regnet for hver farve for sig med Farvebehandlings løser.',
     data: 'En eksport gemmer Spilplans data som en fil; en import viser først et resumé, før dine data erstattes.',
     status: 'Resultatet af sessionen. Streak og XP hører til Spilplan, adskilt fra de andre spor.',
   },
@@ -192,7 +192,7 @@ const EN: Tekster = {
   vaelgSelvTekst: 'A session with four tasks of one type.',
   typer: ['One suit', 'Count the tricks', 'Count the losers', 'Find the source'] as Record<OpgaveNr, string>,
   typeTekst: ['sure tricks and losers in one suit', 'sure tricks in 3NT', 'the trump hand’s losers in 4♥ and 4♠', 'the missing trick in 3NT and 4♥/4♠'] as Record<OpgaveNr, string>,
-  bogensRegel: 'The book’s rule',
+  bogensRegel: 'How the tricks are counted',
   regler: [
     { navn: 'Notrump', tekst: 'the sure tricks are the tricks that can be cashed right now without losing the lead.' },
     { navn: 'Suit contract', tekst: 'the losers are counted from the trump hand, holding by holding in the first three cards, with dummy’s cards as cover.' },
@@ -285,7 +285,7 @@ const EN: Tekster = {
 
   data: 'Your data',
   dataHjaelp: 'Game plan’s data are stored only in this browser. An export saves them as a file, and an import replaces them.',
-  andreSpor: 'Other tracks’ data are not touched. Game plan has no profile or methods; the solutions follow the book’s rule.',
+  andreSpor: 'Other tracks’ data are not touched. Game plan has no profile or methods; the solutions count in the same way in all tasks.',
   eksporter: 'Export data',
   importer: 'Import data',
   importFil: 'Choose a file with Game plan data',
@@ -315,8 +315,8 @@ const EN: Tekster = {
       'Game plan trains the count before the first trick, based on chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. The solution shows the count suit by suit, the sources with odds from the Suit combinations solver and double dummy with all four hands.',
     iDag: 'Today’s session has four tasks, one of each type in random order. A hand that went wrong comes back for review after 1, 2, 4, 8 and 16 days. The session counts in your streak when the status is shown.',
     vaelgSelv:
-      'Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a deal from the book. Sessions of one type also give XP and count in the streak.',
-    bogensRegel: 'The rules from chapter 2, which the solution in all four task types follows. The odds for the sources are computed for the suit on its own with the Suit combinations solver.',
+      'Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a fixed practice deal. Sessions of one type also give XP and count in the streak.',
+    bogensRegel: 'The rules which the solution in all four task types follows. The odds for the suits are computed for each suit on its own with the Suit combinations solver.',
     data: 'An export saves Game plan’s data as a file; an import first shows a summary before your data are replaced.',
     status: 'The result of the session. The streak and XP belong to Game plan, separate from the other tracks.',
   },

@@ -299,8 +299,8 @@ function sections(): Section[] {
                 'Today’s session has four tasks, one of each type in random order. With Choose a type on the track’s front page, all four tasks are of the same type.',
               ),
               tx(
-                'Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave bogens spil 5, 2 og 1. Bagefter kommer hænderne fra et datasæt med 300 hænder i 3NT og 300 i 4♥/4♠.',
-                'The first time Count the tricks, Count the losers and Find the source are trained, the first task is deal 5, 2 and 1 from the book. After that the hands come from a data set with 300 hands in 3NT and 300 in 4♥/4♠.',
+                'Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave en fast øvehånd. Bagefter kommer hænderne fra et datasæt med 300 hænder i 3NT og 300 i 4♥/4♠.',
+                'The first time Count the tricks, Count the losers and Find the source are trained, the first task is a fixed practice deal. After that the hands come from a data set with 300 hands in 3NT and 300 in 4♥/4♠.',
               ),
               tx(
                 'Et forkert eller halvt rigtigt svar lægger hånden i bunken til repetition, og den kommer igen efter 1, 2, 4, 8 og 16 dage. Rigtigt giver 10 XP og halvt rigtigt 5 XP; Spilplan har ingen niveauer.',

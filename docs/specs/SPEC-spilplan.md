@@ -1191,6 +1191,7 @@ Er hele suiten, sprogtjekket og `--spilplan` derefter grønne, er trin 3 godkend
 
 Franks valg; går forud for facit punkt 3 og 4 og accepttest 5 og 6 ovenfor.
 
+- Kortet "Bogens regel" hedder "Sådan tælles stikkene", og hjælpen og vejledningen siger "en fast øvehånd" i stedet for "bogens spil". Introens og sporets henvisning til Planen der vinder er uændret.
 - Skærmen nævner hverken bog eller spilnummer: "bogens spil N" ved kontrakten er væk, og boksen "Bogens pointe" hedder "Pointen" med en tekst, der forstås alene (`BOG_NOTER`). Pointen i spil 5 følger kapitlets rækkefølge (♦ prøves før knibningen i ♣).
 - "Kilderne, den sikreste først" hedder "Farver, der kan give flere stik". Over tabellen står, hvilken farve der er bedst til ét stik mere (`bedsteKilde`). Tabellen har hele procent ("over 99 %" og "under 1 %" for de ikke-sikre yderpunkter), og "✓ dit valg" markerer brugerens svar.
 - "I ord" og "Ved flere kilder vælges den sikreste" er væk fra skærmen, fordi tabellen og linjen over den siger det. Linjerne i modellens forklaring (`kildeTekst`) er uændrede.
