@@ -134,6 +134,14 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Giv et stik væk først',
   'Find den selv',
   'Find truslerne',
+  // Træk trumf eller vent? (docs/specs/SPEC-traek-trumf.md): navn, svarknapper og knapper.
+  'Træk trumf eller vent?',
+  'Træk trumf nu',
+  'Hent et afkast først',
+  'Rejs en sidefarve først',
+  'Start med spil 1',
+  'Fortsæt med spil',
+  'Gå igennem spillene igen',
 ];
 
 /** Sætninger, der begynder med et af ordene, men ikke er bydeform: meldingen pas, en knap eller opgave som grundled og lister med navne. */
@@ -145,6 +153,8 @@ export const FALSKE_TRÆF: readonly RegExp[] = [
   /^"Noter" lader\b/,
   /^"Angiv situationen" åbner\b/,
   /^Spil den selv, åbnet fra\b/,
+  // "Spil 3 af 12" (Træk trumf eller vent?): navneord.
+  /^Spil\s+af\b/,
   /^Gæt: /,
   /^Vælg linjen, Hvor stor er chancen\?/,
   /^Sammenlign metoder, hvor\b/,

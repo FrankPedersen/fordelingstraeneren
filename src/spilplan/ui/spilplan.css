@@ -725,3 +725,26 @@
   margin: 0;
   padding-left: var(--space-16);
 }
+
+/* Træk trumf eller vent? (docs/specs/SPEC-traek-trumf.md) */
+.sp-trumfsvar {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Kontrakt og udspil på et lyst felt, så ♥ og ♦ kan stå røde på det grønne bord. */
+.sp-trumfmidte .sp-k-midte {
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-12);
+  background: var(--card-face);
+  color: var(--card-ink);
+  white-space: nowrap;
+}
+
+.sp-midtlinje {
+  display: block;
+}
+
+.sp-trumfmidte .sp-k-midte .suit-red {
+  color: var(--card-red);
+}
