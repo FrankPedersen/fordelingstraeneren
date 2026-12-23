@@ -10,8 +10,6 @@ import { GROUPS, TRACK_CARDS, type Both, type TrackCard } from '../tracks';
 
 interface HomeScreenProps {
   saved: Saved;
-  updateReady: boolean;
-  onUpdate?: () => void;
   /** Starter fordelingssporets session (Velkomst, og I dag, når Fordeling er det næste spor). */
   onStart(): void;
   onClub(): void;
@@ -58,7 +56,7 @@ function dayText(day: string): string {
  * elementer står på Fordeling-skærmen (`DistributionScreen.tsx`). Forsiden læser sporenes data, men skriver intet.
  */
 export function HomeScreen(props: HomeScreenProps) {
-  const { saved, updateReady, onUpdate, onStart, onClub, onSettings, onGuide, onOpen, onStartTrack } = props;
+  const { saved, onStart, onClub, onSettings, onGuide, onOpen, onStartTrack } = props;
   const cards = props.cards ?? TRACK_CARDS;
   // Sporene med status; kun de tæller i I dag og Velkomst og kan foreslås til dagens session.
   const tracked = cards.filter((card) => card.status !== false);
@@ -143,15 +141,6 @@ export function HomeScreen(props: HomeScreenProps) {
       <header className="home-head">
         <h1>{tx('Trænere', 'Trainers')}</h1>
       </header>
-
-      {updateReady && (
-        <div className="banner" role="status">
-          <span>{tx('En ny version er klar.', 'A new version is ready.')}</span>
-          <button type="button" className="btn small-btn" onClick={onUpdate}>
-            {tx('Opdatér', 'Update')}
-          </button>
-        </div>
-      )}
 
       {firstVisit ? (
         <section className="card" aria-labelledby="welcome">

@@ -2835,6 +2835,14 @@ button.cell {
   padding-bottom: 16px;
 }
 
+/* Beskeden om en ny version står under topbjælken i samme bredde som sidefoden. */
+.ramme-opdatering {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+}
+
 .ramme-fod {
   width: 100%;
   max-width: 480px;
@@ -2859,6 +2867,7 @@ button.cell {
 }
 
 @media (min-width: 1000px) {
+  .ramme-opdatering,
   .ramme-fod {
     max-width: var(--home-width);
     padding-left: 32px;

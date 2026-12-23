@@ -166,7 +166,7 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
       help: { da: 'Et nyt spor om vurdering af egen og makkers hånd.', en: "A new track about evaluating your own and partner's hand." },
     };
     const noop = () => {};
-    render(<HomeScreen saved={defaultSaved()} updateReady={false} onStart={noop} onClub={noop} onSettings={noop} onOpen={onOpen} cards={[...TRACK_CARDS, card]} />);
+    render(<HomeScreen saved={defaultSaved()} onStart={noop} onClub={noop} onSettings={noop} onOpen={onOpen} cards={[...TRACK_CARDS, card]} />);
     expect(groupTitles()).toEqual(['Optælling', 'Spilføring', 'Modspil', 'Vurdering']);
     const evaluation = document.querySelector('section[aria-labelledby="group-evaluation"]')!;
     expect(within(evaluation as HTMLElement).getByRole('link', { name: 'Nyt spor' })).toBeTruthy();
@@ -177,7 +177,7 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     expect(onOpen).toHaveBeenCalledWith('new-track');
     cleanup();
     // Uden onOpen kan sporene ikke åbnes, og grupperne vises ikke.
-    render(<HomeScreen saved={defaultSaved()} updateReady={false} onStart={noop} onClub={noop} onSettings={noop} />);
+    render(<HomeScreen saved={defaultSaved()} onStart={noop} onClub={noop} onSettings={noop} />);
     expect(groupTitles()).toEqual([]);
   });
 });

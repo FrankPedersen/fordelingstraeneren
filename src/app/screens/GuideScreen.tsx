@@ -336,7 +336,7 @@ function sections(): Section[] {
             tx('Alt ligger i din browser på denne enhed. Fordelingssporet og farvebehandling har hver deres data og hver deres eksport.', 'Everything is stored in your browser on this device. The distribution track and suit combinations each have their own data and their own export.'),
             tx('En jævnlig eksport sikrer dine data: Indstillinger → Sikkerhedskopi, og i farvebehandling Træning → Dine data.', 'A regular export keeps your data safe: Settings → Backup, and in suit combinations Training → Your data.'),
             tx('Appen beder browseren om fast lagring og minder dig om at eksportere, når det er over en måned siden.', 'The app asks the browser for persistent storage and reminds you to export when it has been more than a month.'),
-            tx('En ny version vises som en knap på forsiden; appen genindlæser aldrig midt i en session.', 'A new version shows up as a button on the front page; the app never reloads in the middle of a session.'),
+            tx('En ny version vises som en knap øverst på siderne; appen genindlæser aldrig midt i en session.', 'A new version shows up as a button at the top of the pages; the app never reloads in the middle of a session.'),
           ]}
         />
       ),

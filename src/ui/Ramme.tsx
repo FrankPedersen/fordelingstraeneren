@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Footer } from './Footer';
+import { OpdateringsBesked } from './Opdatering';
 import { TopBar } from './TopBar';
 
 /**
@@ -39,7 +40,7 @@ export const SPALTE = {
 } as const;
 
 interface RammeProps {
-  /** Topbjælken og sidefoden. I en session er rammen usynlig, og main står alene som før. */
+  /** Topbjælken (med beskeden om en ny version) og sidefoden. I en session er rammen usynlig, og main står alene som før. */
   vis?: boolean;
   /** Klasserne på main. */
   className: string;
@@ -63,7 +64,12 @@ export function Ramme({ vis = true, className, skabelon, fbFod = false, travl = 
   const klasse = skabelon ? `${className} skabelon-${skabelon}` : className;
   return (
     <div className={vis ? 'ramme' : 'ramme-skjult'}>
-      {vis && <TopBar />}
+      {vis && (
+        <>
+          <TopBar />
+          <OpdateringsBesked />
+        </>
+      )}
       <main className={klasse} aria-busy={travl || undefined}>
         {children}
       </main>
