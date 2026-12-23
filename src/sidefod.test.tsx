@@ -24,6 +24,7 @@ describe('Sidefoden', () => {
       ['Systembygger', '/konventionstraener/systembygger/'],
       ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'],
       ['Grundsystemer', '/konventionstraener/grundsystemer/'],
+      ['Delkontrakten', '/konventionstraener/delkontrakten/'],
     ]);
     expect(links('Spilføring og modspil')).toEqual([
       ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'],
@@ -59,7 +60,7 @@ describe('Sidefoden', () => {
     setLang('en');
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'About me and contact' }).getAttribute('href')).toBe('/om-mig/');
-    expect(links('Bidding').map((l) => l[0])).toEqual(['Convention trainer', 'The bidding table', 'System builder', 'Hand evaluation', 'Basic systems']);
+    expect(links('Bidding').map((l) => l[0])).toEqual(['Convention trainer', 'The bidding table', 'System builder', 'Hand evaluation', 'Basic systems', 'Part scores']);
     expect(links('Play and defence').map((l) => l[0])).toEqual(['Suit combinations', 'Game plan', 'Defence']);
     expect(links('Counting and laws').map((l) => l[0])).toEqual(['Distribution', 'Point count', 'Laws of bridge']);
     expect(links('Analysis and reference').map((l) => l[0])).toEqual(['Post Mortem', 'Suit analysis', 'Bridge dictionary', 'Scoring in bridge']);
