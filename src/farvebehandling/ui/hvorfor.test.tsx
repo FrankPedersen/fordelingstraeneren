@@ -31,6 +31,17 @@ describe('forklaringen af den bedste linje', () => {
     expect(why('J32-A987', 2)).toContain('når Vest har K, D og 10 (11,0 %).');
   });
 
+  it('forklarer ikke med sidninger, når en linje kræver blandet spil', () => {
+    expect(why('J2-AK9543', 6)).toBe(
+      'Linje A er 1,7 procentpoint bedre end linje B. Chancen for linje A kræver blandet spil, så sidningerne kan ikke forklare forskellen.',
+    );
+  });
+
+  it('siger "næsten lige gode", når tallene ikke er ens, og sætter komma før "når"', () => {
+    expect(why('A2-QT9', 2)).toContain('er næsten lige gode (52,5 %, 52,5 %, 52,3 % og 52,3 %).');
+    expect(why('J32-K54', 2)).toContain('Kun linje A vinder, når Øst har E D anden');
+  });
+
   it('er på engelsk, når sproget er engelsk', () => {
     setLang('en');
     expect(why('432-AQ65', 2)).toBe(

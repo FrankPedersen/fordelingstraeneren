@@ -52,3 +52,7 @@ Skal reserven (de største sidninger med procent) bruges, når ingen kort sætni
 - Gælder et led begge modspillere: "Øst eller Vest har …". Vinder linjen altid: "Den vinder i alle sidninger."
 - Kan en af de største sidninger ikke siges i ord: "blandt andet når Vest har …", eller kun procenten.
 - Kontrol: `scripts/tjek-hvorfor.py` tolker alle 1.233 tekster og holder dem op mod sidningerne.
+- Rettet 23. dec efter Franks tilbagemelding: kræver den bedste linje eller den, der sammenlignes med, blandet spil, svarer sidningerne (én spillemåde) ikke til linjens chance. Så står kun forskellen og en sætning om det blandede spil (12 tekster), og "Kun linje X vinder" skrives ikke, når en anden vist linje kræver blandet spil.
+- "Lige gode" skrives kun, når tallene er ens; ellers "næsten lige gode". Komma før "når" efter "Kun linje X vinder".
+- Kontrollen fejler nu også, hvis forskellen ikke kan findes i sidningerne (afrunding højst 0,1).
+- Vinder kun den bedste linje ekstra sidninger, er deres procent den samme størrelse som forskellen. Så står tallet kun én gang (forskellen mellem linjekortenes chancer), og procenten i parentes udelades; 0,1 i afrunding kunne ellers ligne en regnefejl. Har begge linjer egne sidninger, beholdes procenterne.

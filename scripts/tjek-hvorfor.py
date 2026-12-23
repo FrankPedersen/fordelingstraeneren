@@ -73,7 +73,8 @@ def hold(t):
 def en2da(t):
     t=re.sub(r'Line (\w) wins, but line (\w) does not,',r'Linje \1 vinder, men ikke linje \2,',t)
     r=t.replace('Lines ','Linje ').replace('Line ','Linje ').replace('Only line','Kun linje').replace('percentage points better than line','procentpoint bedre end linje').replace(' is ',' er ')
-    r=r.replace('are equally good','er lige gode').replace('both ','begge ').replace('(all ','(alle ').replace('It wins when','Den vinder, når').replace('wins only on a','vinder kun ved').replace(' split.','.').replace('wins only when','vinder kun, når').replace('It wins in every layout.','Den vinder i alle sidninger.').replace('wins when','vinder når').replace('men ikke linje','men ikke linje').replace('wins in','vinder i').replace('of the layouts','af sidningerne').replace('mostly when West has','mest når Vest har').replace('among others when West has','blandt andet når Vest har').replace('when West has','når Vest har').replace(', or when ',', eller når ').replace('the suit splits','farven sidder').replace('West has','Vest har').replace('East or West has','Øst eller Vest har').replace('East has','Øst har')
+    r=r.replace('are equally good','er lige gode').replace('are almost equally good','er næsten lige gode').replace('requires mixed play, so the layouts cannot explain the difference.','kræver blandet spil, så sidningerne kan ikke forklare forskellen.').replace('The chance for lines','Chancen for linje').replace('The chance for line','Chancen for linje').replace('both ','begge ').replace('(all ','(alle ').replace('It wins when','Den vinder, når').replace('wins only on a','vinder kun ved').replace(' split.','.').replace('wins only when','vinder kun, når').replace('It wins in every layout.','Den vinder i alle sidninger.').replace('wins when','vinder når').replace('men ikke linje','men ikke linje').replace('wins in','vinder i').replace('of the layouts','af sidningerne').replace('mostly when West has','mest når Vest har').replace('among others when West has','blandt andet når Vest har').replace('mostly when West has','mest når Vest har').replace('when West has','når Vest har').replace(', or when ',', eller når ').replace('the suit splits','farven sidder').replace('West has','Vest har').replace('East or West has','Øst eller Vest har').replace('East has','Øst har')
+    r=re.sub(r'(Kun linje \w) wins,',r'\1 vinder,',r); r=re.sub(r'(Kun linje \w vinder),? (?=når |when |mest |blandt )',r'\1, ',r); r=r.replace(', when ',', når ')
     r=r.replace(', when ',', når ').replace(', in ',', i ').replace(', når ',', når ')
     r=re.sub(r'(men ikke linje \w,) when ',r'\1 når ',r); r=re.sub(r'(men ikke linje \w,) in ',r'\1 i ',r)
     for a,b in [('the ace','esset'),('the king','kongen'),('the queen','damen'),('the jack','knægten'),('the ten','tieren'),('at most','højst'),('at least','mindst'),('singleton','blank'),('doubleton','anden'),('third','tredje'),('fourth','fjerde'),('fifth','femte'),('sixth','sjette'),('seventh','syvende'),('eighth','ottende'),('one small card','en lille'),('two small cards','to små'),('three small cards','tre små'),('four small cards','fire små'),('five small cards','fem små'),('six small cards','seks små'),('seven small cards','syv små'),('none','ingen')]:
@@ -93,23 +94,34 @@ for row in rows:
     def err(m): errs.append(f'{tag}: {m} :: {t}')
     def chk_pct(S,p):
         if abs(prob(S)-pct(p))>0.051: err(f'procent {p} men {prob(S):.2f}')
-    m=re.match(r'Linje ((?:[A-Z](?:, | og )?)+) er lige gode \((.+)\)\.$',t)
+    m=re.match(r'Linje ((?:[A-Z](?:, | og )?)+) er (næsten )?lige gode \((.+)\)\.$',t)
     shape=[]
     if m:
         letters=re.findall('[A-Z]',m[1])
         if len(letters)!=len(ls) or any(ls[0]['value']-l['value']>0.005 for l in ls): err('ikke alle lige gode')
-        nums=[pct(x) for x in re.findall(r'(\d+,\d) %',m[2])]
+        nums=[pct(x) for x in re.findall(r'(\d+,\d) %',m[3])]
+        if bool(m[2])!=(len(set(nums))>1): err('"lige gode" og "næsten lige gode" passer ikke med tallene')
         vals=[l['value']*100 for l in ls]
         if any(abs(a-b)>0.051 for a,b in zip(nums if len(nums)>1 else nums*len(vals),vals)): err('tal')
-        shape=['Lige gode']
+        shape=['Næsten lige gode' if m[2] else 'Lige gode']
     else:
         m=re.match(r'Linje ([A-Z]) er (\d+,\d) procentpoint bedre end linje ([A-Z])\.(.*)$',t); assert m,t
         a,d,b,rest=m.groups()
         va,vb=ls[ord(a)-65]['value'],ls[ord(b)-65]['value']
         if abs(round(va*1000)-round(vb*1000)-pct(d)*10)>0.5: err('forskel')
         if va<max(l['value'] for l in ls) or vb!=max(l['value'] for l in ls if va-l['value']>0.005): err('forkerte linjer')
-        onlyA=wins(a)-wins(b); onlyB=wins(b)-wins(a); said=set()
+        onlyA=wins(a)-wins(b); figure=bool(wins(b)-wins(a)); onlyB=wins(b)-wins(a); said=set()
         rest=rest.strip()
+        mixed={chr(65+k) for k,l in enumerate(ls) if not l.get('certified',True)}
+        if m:=re.match(r'Chancen for linje ([A-Z](?: og [A-Z])?) kræver blandet spil, så sidningerne kan ikke forklare forskellen\.$',rest):
+            if set(m[1].split(' og '))!=mixed&{a,b}: err('forkert blandet linje')
+            shape.append('Blandet spil'); rest=''
+        elif mixed&{a,b}: err('blandet linje forklares med sidninger')
+        else:
+            # Sidningerne skal give samme forskel som linjernes chancer, regnet uden afrunding.
+            gap=prob(wins(a)-wins(b))-prob(wins(b)-wins(a))
+            if abs(gap-100*(va-vb))>0.001: err(f'sidningerne giver {gap:.4f}, linjerne {100*(va-vb):.4f}')
+        blandet=not rest and shape[-1:]==['Blandet spil']
         while rest:
             if m:=re.match(r'Den vinder, når (.+?)\.(?= |$)',rest):
                 if cond(m[1],F,n)!=wins(a) or onlyB: err('"Den vinder" dækker ikke præcis')
@@ -123,20 +135,26 @@ for row in rows:
             elif m:=re.match(r'Linje ([A-Z]) vinder kun, når (.+?)\.(?= |$)',rest):
                 if cond(m[2],F,n)!=wins(m[1]): err('"vinder kun, når" passer ikke')
                 shape.append('Linje vinder kun, når …')
-            elif (m:=re.match(r'(Kun linje ([A-Z]) vinder|Linje ([A-Z]) vinder, men ikke linje ([A-Z]),) (når|i) ',rest)):
+            elif m:=re.match(r'(Kun linje ([A-Z]) vinder|Linje ([A-Z]) vinder, men ikke linje ([A-Z]))(,?) (?=(?:når|i|mest|blandt) )',rest):
                 x=m[2] or m[3]; y=b if x==a else a; S=onlyA if x==a else onlyB; said.add(x)
                 others=any(lead(chr(65+k))[F[i]['L']]==1 for i in S for k in range(len(ls)) if chr(65+k)!=x)
+                others=others or bool(mixed-{x})
                 if bool(m[2])==others: err('"Kun" passer ikke med de andre linjer')
                 if m[4] and m[4]!=y: err('forkert sammenligningslinje')
-                who='Kun bedste' if x==a else 'Kun anden'; pre=m.end()
-                if m[5]=='når':
-                    m2=re.match(r'(.+?) \((\d+,\d) %\)\.(?= |$)',rest[pre:]); assert m2,t
+                who='Kun bedste' if x==a else 'Kun anden'; pre=m.end(); comma=m[5]
+                m2=re.match(r'når (.+?) \((\d+,\d) %\)\.(?= |$)' if figure else r'når ([^%]+?)()\.(?= |$)',rest[pre:])
+                if m2:
+                    if comma!=',': err('komma')
+                    if bool(m2[2])!=figure: err('procent i parentes mangler eller er overflødig')
                     if cond(m2[1],F,n)!=S: err(f'linje {x}: betingelsen dækker ikke præcis')
-                    chk_pct(S,m2[2]); shape.append(who+' vinder, når …'); rest=rest[pre+m2.end():].strip(); continue
-                m2=re.match(r'(\d+,\d) % af sidningerne(?:, (mest |blandt andet )?når Vest har (.+?))?\.(?= |$)',rest[pre:]); assert m2,t
-                chk_pct(S,m2[1]); m=m2
-                if m[3]:
-                    items=re.findall(r'(?:^|, | eller )(.+?) \((\d+,\d) %\)',m[3])
+                    if m2[2]: chk_pct(S,m2[2])
+                    shape.append(who+' vinder, når …'); rest=rest[pre+m2.end():].strip(); continue
+                m2=re.match(r'(?:i (?P<p>\d+,\d) % af sidningerne(?P<none>\.)?)?(?(none)|(?(p), )(?P<how>mest |blandt andet )?når Vest har (?P<rows>.+?)\.)(?= |$)',rest[pre:]); assert m2,t
+                if bool(m2['p'])!=figure: err('procent mangler eller er overflødig')
+                if m2['p']: chk_pct(S,m2['p'])
+                elif comma!=(',' if m[2] else ','): err('komma')
+                if m2['rows']:
+                    items=re.findall(r'(?:^|, | eller )(.+?) \((\d+,\d) %\)',m2['rows'])
                     cls=collections.defaultdict(lambda:[0,True])
                     for i,f in enumerate(F):
                         k=(f['W'],f['nw'])
@@ -144,21 +162,22 @@ for row in rows:
                         else: cls[k][1]=False
                     found=sorted(cls.items(),key=lambda kv:-kv[1][0]); found=[(k,v) for k,v in found if v[0]>0]
                     top=[(k,v) for k,v in found if v[1]][:3]
-                    if m[2]!='blandt andet ':
-                        if bool(m[2])!=(len(found)>len(items)): err('mest')
+                    if m2['how']!='blandt andet ':
+                        if bool(m2['how'])!=(len(found)>len(items)): err('mest')
                         if any(abs(v[0]-found[i][1][0])>0.051 for i,(k,v) in enumerate(top)): err('ikke de største')
                     for (h,p),(k0,v0) in zip(items,top):
                         k=hold(h)
                         if k not in cls or not cls[k][1] or abs(cls[k][0]-pct(p))>0.051 or abs(v0[0]-pct(p))>0.051: err(f'række {h} {p}')
                     if len(items)!=len(top): err('antal rækker')
-                    shape.append(who+' vinder i x %, når Vest har …')
+                    shape.append(who+(' vinder i x %,' if m2['p'] else ' vinder,')+' når Vest har …')
                 else: shape.append(who+' vinder i x % (ingen liste)')
                 rest=rest[pre+m2.end():].strip(); continue
             else: err('ukendt sætning '+rest); break
             rest=rest[m.end():].strip()
         fractional=any(x not in(0,1) for x in lead(a)+lead(b))
+        fractional=fractional or blandet
         if not fractional and onlyB and b not in said: err('anden linjes sidninger mangler')
-        if not fractional and onlyA and a not in said: err('bedste linjes sidninger mangler')
+        if not fractional and onlyA and figure and a not in said: err('bedste linjes sidninger mangler')
         shape=['Forskel']+shape
     key=' + '.join(shape); templ[key]+=1; ex.setdefault(key,[]).append((row['rank'],tag,t))
     if en2da(row['en'])!=t: endiff.append((tag,en2da(row['en']),t))

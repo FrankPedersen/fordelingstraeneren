@@ -196,7 +196,8 @@ function largest(fields: readonly BandField[], target: ReadonlySet<BandField>) {
 
 /**
  * Sætningen om sidningerne, hvor `letter` vinder og `loser` ikke gør. "Kun linje A" skrives kun, når ingen anden vist
- * linje vinder dér; ellers nævnes den linje, der sammenlignes med.
+ * linje vinder dér; ellers nævnes den linje, der sammenlignes med. Uden `figure` er procenten den samme størrelse som
+ * forskellen i første sætning og udelades, så samme tal ikke står to gange med hver sin afrunding.
  */
 function onlySentence(
   letter: string,
@@ -205,20 +206,23 @@ function onlySentence(
   fields: readonly BandField[],
   all: readonly Atom[],
   target: ReadonlySet<BandField>,
+  figure: boolean,
 ): string {
   const who = alone
     ? tx(`Kun linje ${letter} vinder`, `Only line ${letter} wins`)
     : tx(`Linje ${letter} vinder, men ikke linje ${loser},`, `Line ${letter} wins, but line ${loser} does not,`);
   const p = percent(sum([...target]));
   const c = condition(fields, all, target);
-  if (c) return `${who} ${tx('når', 'when')} ${when(c)} (${p}).`;
-  const lead = `${who} ${tx(`i ${p} af sidningerne`, `in ${p} of the layouts`)}`;
+  // "Men ikke linje B," slutter allerede med komma.
+  const comma = alone ? tx(',', '') : '';
+  if (c) return `${who}${comma} ${tx('når', 'when')} ${when(c)}${figure ? ` (${p})` : ''}.`;
+  const lead = figure ? `${who} ${tx(`i ${p} af sidningerne`, `in ${p} of the layouts`)}` : who;
   const { top, more, examples } = largest(fields, target);
-  if (!top.length) return `${lead}.`;
+  if (!top.length) return figure ? `${lead}.` : '';
   const rows = top.map((t) => `${holding(t.field.westHonors, t.field.westCount)} (${percent(t.probability)})`);
   const joined = rows.length < 2 ? rows[0] : `${rows.slice(0, -1).join(', ')} ${tx('eller', 'or')} ${rows[rows.length - 1]}`;
   const how = examples ? tx('blandt andet ', 'among others ') : more ? tx('mest ', 'mostly ') : '';
-  return `${lead}, ${how}${tx('når Vest har', 'when West has')} ${joined}.`;
+  return `${lead}${figure || alone ? ',' : ''} ${how}${tx('når Vest har', 'when West has')} ${joined}.`;
 }
 
 function equalText(lines: readonly LineView[]): string {
@@ -226,7 +230,9 @@ function equalText(lines: readonly LineView[]): string {
   const values = lines.map((l) => percent(l.value));
   const same = values.every((v) => v === values[0]);
   const figure = same ? `${lines.length === 2 ? tx('begge', 'both') : tx('alle', 'all')} ${values[0]}` : list(values);
-  return tx(`Linje ${letters} er lige gode (${figure}).`, `Lines ${letters} are equally good (${figure}).`);
+  return same
+    ? tx(`Linje ${letters} er lige gode (${figure}).`, `Lines ${letters} are equally good (${figure}).`)
+    : tx(`Linje ${letters} er næsten lige gode (${figure}).`, `Lines ${letters} are almost equally good (${figure}).`);
 }
 
 /**
@@ -244,6 +250,15 @@ export function whyText(lines: readonly LineView[], fields: readonly BandField[]
     `Linje ${best.letter} er ${points} procentpoint bedre end linje ${other.letter}.`,
     `Line ${best.letter} is ${points} percentage points better than line ${other.letter}.`,
   );
+  // Kræver en linje blandet spil, viser sidningerne kun den ene spillemåde, og chancen passer ikke med dem.
+  const mixed = [best, other].filter((l) => l.mixed);
+  if (mixed.length) {
+    const letters = list(mixed.map((l) => l.letter));
+    return `${first} ${tx(
+      `Chancen for linje ${letters} kræver blandet spil, så sidningerne kan ikke forklare forskellen.`,
+      `The chance for line${mixed.length > 1 ? 's' : ''} ${letters} requires mixed play, so the layouts cannot explain the difference.`,
+    )}`;
+  }
   const i = lines.indexOf(best);
   const j = lines.indexOf(other);
   // Blander modspillet, vinder en linje kun en del af gangene i en sidning, og så kan "vinder, når" ikke siges.
@@ -257,10 +272,11 @@ export function whyText(lines: readonly LineView[], fields: readonly BandField[]
     onlySentence(
       lines[winner].letter,
       loser.letter,
-      [...target].every((f) => f.outcomes.every((o, k) => k === winner || o === 0)),
+      [...target].every((f) => f.outcomes.every((o, k) => k === winner || (o === 0 && !lines[k].mixed))),
       fields,
       all,
       target,
+      onlyOther.size > 0,
     );
   if (!onlyOther.size) {
     if (!onlyBest.size) return first;
@@ -278,7 +294,7 @@ export function whyText(lines: readonly LineView[], fields: readonly BandField[]
         : tx(`Linje ${other.letter} vinder kun, når ${when(winsOther)}.`, `Line ${other.letter} wins only when ${when(winsOther)}.`);
       return `${first} ${head} ${tail}`;
     }
-    return `${first} ${only(i, other, onlyBest)}`;
+    return [first, only(i, other, onlyBest)].filter(Boolean).join(' ');
   }
   const sentences = [first];
   if (onlyBest.size) sentences.push(only(i, other, onlyBest));
