@@ -125,6 +125,8 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
     const list = screen.getByRole('list', { name: 'Banken' });
     expect(within(list).getAllByRole('button')).toHaveLength(TEST_BANK.filter((b) => b.points === 2).length);
     fireEvent.click(within(list).getByRole('button', { name: /^\d+\. E B 3 2 \/ K 5 4 ·/ }));
+    // Valgfeltet lukker efter valget.
+    expect(screen.queryByRole('list', { name: 'Banken' })).toBeNull();
     click('3 stik');
     expect(screen.getByRole('button', { name: '3 stik' }).getAttribute('aria-pressed')).toBe('true');
     expect(within(screen.getByRole('article', { name: 'Linje A' })).getByText('77,0 %')).toBeTruthy();
@@ -304,6 +306,7 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
     expect(screen.getByText(`${eveningText(third.frequency)} (1 ud af ${oncePerDeals(third.frequency)} spil)`)).toBeTruthy();
     click('Åbn i Analyse');
     expect(screen.getByRole('button', { name: 'Analyse' }).getAttribute('aria-current')).toBe('page');
+    click('Skift');
     const current = within(screen.getByRole('list', { name: 'Banken' })).getByRole('button', { current: true });
     expect(current.textContent).toMatch(/^3\. /);
     // Fanen Træning åbner forsiden igen, og Analyse starter så med den hyppigste.

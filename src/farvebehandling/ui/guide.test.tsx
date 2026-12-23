@@ -50,9 +50,8 @@ describe('Guiden i Analyse (SPEC-analyse-modul.md, trin 3)', { timeout: 30_000 }
     window.history.replaceState(null, '', '/#analyse');
     render(<App />);
     const guide = await screen.findByRole('button', { name: 'Guide' }, WAIT);
-    // Øverst: før alle analysens øvrige knapper (efter skærmens hoved).
-    const buttons = [...document.querySelectorAll('main button')].filter((b) => !b.closest('header'));
-    expect(buttons[0]).toBe(guide);
+    // Øverst: i titellinjen ved siden af sidens overskrift.
+    expect(guide.closest('.fb-title')?.querySelector('h1')).toBeTruthy();
     // Guide er selv hjælpen til skærmen og har ingen ⓘ (SPEC-design-som-forsiden.md, Del 3).
     expect(document.querySelector('.fb-guide-bar .info-btn')).toBeNull();
     fireEvent.click(guide);
@@ -71,6 +70,7 @@ describe('Guiden i Analyse (SPEC-analyse-modul.md, trin 3)', { timeout: 30_000 }
   it('Tilbage viser samme kombination og situation som før', async () => {
     render(<Analysevindue bank={BANK} />);
     fireEvent.click(within(screen.getByRole('list', { name: 'Banken' })).getAllByRole('button')[2]);
+    click('Skift');
     click('Angiv situationen');
     click('Kendte kort i andre farver, Vest: én mere');
     expect(current()).toMatch(/^3\. /);
@@ -78,6 +78,7 @@ describe('Guiden i Analyse (SPEC-analyse-modul.md, trin 3)', { timeout: 30_000 }
     await screen.findByRole('heading', { name: 'Guide til Farvebehandling – Analyse' }, WAIT);
     expect(screen.queryByRole('list', { name: 'Banken' })).toBeNull();
     fireEvent.click(screen.getAllByRole('button', { name: 'Tilbage til analysen' })[0]);
+    // Valgfeltet står stadig åbent, fordi Skift blev trykket før guiden.
     expect(current()).toMatch(/^3\. /);
     expect(screen.getByText('Vest 1 kendt kort', { selector: '.fb-situation-chips li' })).toBeTruthy();
   });

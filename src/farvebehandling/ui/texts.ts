@@ -127,6 +127,8 @@ const DA = {
   unverified: 'Tallene afviger fra de klassiske farvebehandlinger; appen bruger sin egen beregning.',
 
   choose: 'Vælg kombination',
+  changeCombination: 'Skift',
+  closeChooser: 'Luk',
   bank: 'Banken',
   bankHelp: 'De klassiske farvebehandlinger, hyppigste først.',
   pageFilter: 'Modpartens honnørpoint',
@@ -728,6 +730,8 @@ const EN: Texts = {
   unverified: 'The figures differ from the classic suit combinations; the app uses its own calculation.',
 
   choose: 'Choose a combination',
+  changeCombination: 'Change',
+  closeChooser: 'Close',
   bank: 'The bank',
   bankHelp: 'The classic suit combinations, most frequent first.',
   pageFilter: "Opponents' high-card points",

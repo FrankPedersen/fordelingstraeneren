@@ -2267,6 +2267,11 @@ button.cell {
     flex-wrap: nowrap;
   }
 
+  .fb-analysis [aria-labelledby='fb-choose'] > .fb-choose-open {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   .fb-analysis .fb-segment,
   .fb-analysis .fb-goals {
     gap: var(--space-6);

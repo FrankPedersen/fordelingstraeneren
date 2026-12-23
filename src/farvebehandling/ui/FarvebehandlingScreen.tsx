@@ -137,14 +137,19 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
     };
   }, []);
 
+  // Guide står til højre i titellinjen; Analysevindue sætter knappen derop.
+  const [guideSlot, setGuideSlot] = useState<HTMLDivElement | null>(null);
+  const slot = <div ref={setGuideSlot} className="fb-guide-slot" />;
+
   const frame = !(tab === 'training' && inSession);
   return (
     <Ramme vis={frame} className="fb-screen" fbFod>
       <header className="fb-header">
         {analysisOnly ? (
-          <>
+          <div className="with-info fb-title">
             <h1>{TEXT.analysisModule}</h1>
-          </>
+            {slot}
+          </div>
         ) : (
           <>
             {/* Titlens ⓘ står i titellinjen, ikke efter fanerne, med de tre faner som emner. På Trænings forside har den også
@@ -171,6 +176,7 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
                   />
                 </Info>
               )}
+              {tab === 'analysis' && slot}
             </div>
             <nav className="fb-tabs" aria-label={TEXT.title}>
               {(['training', 'practice', 'analysis'] as const).map((t) => (
@@ -209,7 +215,7 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
           {tab === 'practice' && (
             <Selvvalgt bank={bank} saved={saved} update={update} techniques={techniques} startTechnique={practiceStart ?? undefined} />
           )}
-          {tab === 'analysis' && <Analysevindue bank={bank} start={analysisStart ?? undefined} saved={saved} update={update} />}
+          {tab === 'analysis' && <Analysevindue bank={bank} start={analysisStart ?? undefined} saved={saved} update={update} guideSlot={guideSlot} />}
         </>
       )}
     </Ramme>

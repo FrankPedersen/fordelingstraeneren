@@ -145,6 +145,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     click('Analyse');
     await moduleReady();
     fireEvent.click(within(screen.getByRole('list', { name: 'Banken' })).getAllByRole('button')[2]);
+    click('Skift');
     expect(current()).toMatch(/^3\. /);
     click('Vis alle sidninger');
     tilbage('Trænere');
@@ -188,6 +189,7 @@ describe('Analyse som selvstændigt modul (SPEC-analyse-modul.md, trin 1)', { ti
     fireEvent.click(cells[2]);
     click('Åbn i Analyse');
     expect(within(tabs).getByRole('button', { name: 'Analyse' }).getAttribute('aria-current')).toBe('page');
+    click('Skift');
     expect(current()).toMatch(/^3\. /);
   });
 
