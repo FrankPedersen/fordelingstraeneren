@@ -99,6 +99,8 @@ export interface SpSaved {
   teknikker?: string[];
   /** Hele spil (SPEC-hele-spil.md): id'erne på de vundne spil. Valgfrit felt. */
   helespil?: string[];
+  /** Hvem har travlt?: id'erne på de spil, der er besvaret rigtigt. Valgfrit felt. */
+  travlt?: string[];
   /** Skvisskolen: numrene på de gennemførte lektioner 1–4. Valgfrit felt. */
   skvis?: number[];
 }
@@ -220,9 +222,10 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
   const bogensSpil = list<number>('bogensSpil', raw.bogensSpil, (v) => BOGENS_SPIL.includes(v as number));
 
   // Valgfrit felt: det kontrolleres kun, når det findes.
-  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, skvis: skvisIn, ...rest } = raw;
+  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, skvis: skvisIn, travlt: travltIn, ...rest } = raw;
   const helespil = helespilIn === undefined ? [] : [...new Set(list<string>('helespil', helespilIn, (v) => typeof v === 'string' && /^h\d$/.test(v)))];
   const teknikker = teknikkerIn === undefined ? [] : [...new Set(list<string>('teknikker', teknikkerIn, (v) => typeof v === 'string' && /^t\d{2}$/.test(v)))];
+  const travlt = travltIn === undefined ? [] : [...new Set(list<string>('travlt', travltIn, (v) => typeof v === 'string' && /^[fht]\d$/.test(v)))];
   const skvis = skvisIn === undefined ? [] : [...new Set(list<number>('skvis', skvisIn, (v) => [1, 2, 3, 4].includes(v as number)))];
   const lastExport = lastExportIn === undefined ? undefined : check<string | undefined>('lastExport', lastExportIn, isDay, undefined);
   const saved: SpSaved = {
@@ -239,6 +242,7 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
     ...(teknikker.length ? { teknikker } : {}),
     ...(helespil.length ? { helespil } : {}),
     ...(skvis.length ? { skvis } : {}),
+    ...(travlt.length ? { travlt } : {}),
   };
   return { saved, problems };
 }

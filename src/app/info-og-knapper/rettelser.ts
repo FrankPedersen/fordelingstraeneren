@@ -39,6 +39,11 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
         'Modhænderne er skjulte, og teknikken navngives først efter spillet. I enkelte spil vælger appen til sidst, hvor en honnør sidder, så et gæt ikke redder spillet.',
       ],
     },
+    // Hvem har travlt? i Spilplan (23. dec. 2026): et nyt kort med sin ⓘ.
+    { steder: /^spilplan$/, fra: null, til: [
+      'Udspillet ligger på bordet i 3NT, og du svarer på ét spørgsmål om tempo, hold-up eller den farlige hånd. Et spil giver 10 XP, første gang det besvares rigtigt.',
+      'Hver plan følges uden at se modhænderne og prøves mod 1.000 fordelinger, der passer til udspillet og stik 1. Modspillet ser alle kort, så tallene er forsigtige.',
+    ] },
     // Vælg et bestemt niveau i Fordeling (15. dec. 2026): et nyt kort med sin ⓘ.
     { steder: /^fordeling$/, fra: null, til: ['En session med fire opgaver af ét niveau, også et over dit eget. Svarene giver ingen XP og ingen streak og ændrer hverken dit niveau eller emnernes kasser. Dagens træning står til venstre.'] },
     // Svar 1.
@@ -151,6 +156,10 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
         "The defenders' hands are hidden, and the technique is named only after the deal. In some deals the app decides last where an honour is, so a guess doesn't save the deal.",
       ],
     },
+    { steder: /^spilplan$/, fra: null, til: [
+      'The opening lead is on the table in 3NT, and you answer one question about tempo, hold-up or the danger hand. A deal gives 10 XP the first time it is answered correctly.',
+      'Each plan is followed without seeing the defenders’ hands and tried on 1,000 layouts that fit the lead and trick 1. The defenders see all cards, so the numbers are cautious.',
+    ] },
     { steder: /^fordeling$/, fra: null, til: ['A session with four tasks of one level, also one above your own. The answers give no XP and no streak and change neither your level nor the boxes of your items. Today’s training is on the left.'] },
     { steder: /^Trænere /, fra: 'Backup (export and import of your data)', til: [] },
     {

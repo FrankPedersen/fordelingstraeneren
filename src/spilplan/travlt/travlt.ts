@@ -1,0 +1,242 @@
+/**
+ * Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): udspil, tempo, hold-up og den farlige hånd i 3NT. Spillene og
+ * planernes tal står i content/travlt.json, skrevet af tools/spilplan/travlt.py (rettes aldrig i hånden). Her er kun
+ * modellen: stillingen efter de viste stik, runden på fire spil og forklaringerne på dansk og engelsk. Ingen skærm.
+ */
+import data from '../content/travlt.json';
+import { mulberry32 } from '../../engine/rng';
+import { haender, type Kort, type Spiller } from '../dds/dds';
+import type { Tekst } from '../model/forklaring';
+import { nyttSpil, spilKort, stikVinder, type Stilling } from '../spil/spil';
+import { kortTekst } from '../spil/tekster';
+
+export type TravltType = 'farlig' | 'holdup' | 'tempo';
+
+export interface TravltPlan {
+  navn: Tekst;
+  /** Antal af `antal` fordelinger, hvor kontrakten holder. */
+  holdt: number;
+  /** Stik til Nord–Syd på de viste hænder. */
+  vist: number;
+}
+
+export interface TravltSpil {
+  id: string;
+  type: TravltType;
+  /** Modeksempel: det oplagte svar er forkert. */
+  negativ: boolean;
+  kontrakt: '3NT';
+  pbn: string;
+  udspil: Kort;
+  /** Udspillet er toppen af en sekvens; ellers 4. højeste. */
+  sekvens: boolean;
+  /** De viste stik: [Vest, Nord, Øst, Syd]. Syds kort er null, når det er brugerens valg i stik 1. */
+  stik: (Kort | null)[][];
+  /** Indeks i `svar`. */
+  facit: number;
+  /** Indeks i `planer` med den anbefalede plan. */
+  plan: number;
+  spm: Tekst;
+  svar: Tekst[];
+  planer: TravltPlan[];
+  antal: number;
+  /** Farverne i spillet: L er udspilsfarven, A og B de andre. */
+  farver: { L: string; A: string; B: string; C: string };
+}
+
+export const SPIL = data.spil as unknown as TravltSpil[];
+export const XP_FOR_SVAR = 10;
+export const RUNDE = 4;
+
+const SYMBOL: Record<string, string> = { S: '♠', H: '♥', D: '♦', C: '♣' };
+const RANG = '23456789TJQKA';
+const rang = (k: Kort) => RANG.indexOf(k[1]) + 2;
+const NAVN: Record<Spiller, Tekst> = {
+  N: { da: 'Nord', en: 'North' },
+  E: { da: 'Øst', en: 'East' },
+  S: { da: 'Syd', en: 'South' },
+  W: { da: 'Vest', en: 'West' },
+};
+const da = (k: Kort) => kortTekst(k, true);
+const en = (k: Kort) => kortTekst(k, false);
+const liste = (kort: Kort[], f: (k: Kort) => string, og: string) =>
+  kort.length < 2 ? kort.map(f).join('') : `${kort.slice(0, -1).map(f).join(', ')} ${og} ${f(kort[kort.length - 1])}`;
+
+/** Runden: fire spil, først de uløste, i tilfældig orden og højst to af samme slags. */
+export function vaelgRunde(loest: readonly string[], seed: number): TravltSpil[] {
+  const rng = mulberry32(seed >>> 0);
+  const bland = <T>(a: T[]) => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = rng.int(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const kandidater = [...bland(SPIL.filter((p) => !loest.includes(p.id))), ...bland(SPIL.filter((p) => loest.includes(p.id)))];
+  const valgt: TravltSpil[] = [];
+  const antal: Record<TravltType, number> = { farlig: 0, holdup: 0, tempo: 0 };
+  for (const p of kandidater) {
+    if (valgt.length < RUNDE && antal[p.type] < 2) {
+      valgt.push(p);
+      antal[p.type] += 1;
+    }
+  }
+  return valgt;
+}
+
+/** Stillingen efter de viste stik (ved hold-up mangler Syds kort i stik 1). */
+export function begyndStilling(p: TravltSpil): Stilling {
+  let s = nyttSpil(p.pbn, 'NT', 'W');
+  for (const stik of p.stik) {
+    for (const spiller of ['W', 'N', 'E', 'S'] as const) {
+      const k = stik[['W', 'N', 'E', 'S'].indexOf(spiller)];
+      if (k === null) return s;
+      s = spilKort(s, k);
+    }
+  }
+  return s;
+}
+
+export const alleHaender = (p: TravltSpil): Record<Spiller, Kort[]> => haender(p.pbn);
+
+/** Holder kontrakten i hele procent. */
+export const procent = (p: TravltSpil, plan: TravltPlan) => Math.round((100 * plan.holdt) / p.antal);
+
+/** Hvad der er sket, før spørgsmålet: udspillet og de viste stik. */
+export function forloeb(p: TravltSpil): Tekst {
+  const foerste = p.stik[0];
+  const [w, n, e, s] = foerste as [Kort, Kort, Kort, Kort | null];
+  const slags: Tekst = p.sekvens ? { da: 'toppen af en sekvens', en: 'top of a sequence' } : { da: '4. højeste', en: '4th best' };
+  const udspil: Tekst = { da: `Vest spiller ud med ${da(w)} (${slags.da}).`, en: `West leads the ${en(w)} (${slags.en}).` };
+  if (s === null) {
+    return { da: `${udspil.da} Bordet lægger ${da(n)}, og Øst lægger ${da(e)}. Det er din tur.`, en: `${udspil.en} Dummy plays the ${en(n)} and East the ${en(e)}. It is your turn.` };
+  }
+  if (p.stik.length > 1) {
+    const vests = p.stik.map((x) => x[0] as Kort);
+    const tag = p.stik[p.stik.length - 1][3] as Kort;
+    return {
+      da: `Vest spiller ${liste(vests, da, 'og')} (${slags.da} først). Du lægger lavt, indtil du tager tredje gang med ${da(tag)}.`,
+      en: `West plays ${liste(vests, en, 'and')} (the first: ${slags.en}). You play low until you take the third round with the ${en(tag)}.`,
+    };
+  }
+  const vinder = stikVinder([w, n, e, s], 'W', 'NT');
+  const med = vinder === 'S' ? { da: `og du tager stikket med ${da(s)}`, en: `and you win the trick with the ${en(s)}` } : vinder === 'N' ? { da: `du lægger ${da(s)}, og bordet tager stikket`, en: `you play the ${en(s)} and dummy wins the trick` } : { da: `du lægger ${da(s)}, og ${NAVN[vinder].da} vinder stikket`, en: `you play the ${en(s)} and ${NAVN[vinder].en} wins the trick` };
+  return { da: `${udspil.da} Øst lægger ${da(e)}, ${med.da}.`, en: `${udspil.en} East plays the ${en(e)}, ${med.en}.` };
+}
+
+/** Sikre stik i Nord–Syd med de fulde hænder: højeste kort fra esset og ned, højst den længste hånds længde. */
+export function sikreStik(p: TravltSpil): number {
+  const h = alleHaender(p);
+  return ['S', 'H', 'D', 'C'].reduce((sum, f) => {
+    const n = h.N.filter((k) => k[0] === f);
+    const s = h.S.filter((k) => k[0] === f);
+    const vore = new Set([...n, ...s].map(rang));
+    let top = 0;
+    while (vore.has(14 - top)) top += 1;
+    return sum + Math.min(top, Math.max(n.length, s.length));
+  }, 0);
+}
+
+const laengde = (p: TravltSpil, spiller: Spiller, farve: string) => alleHaender(p)[spiller].filter((k) => k[0] === farve).length;
+
+/** Hvorfor svaret er rigtigt (et par korte afsnit). */
+export function hvorfor(p: TravltSpil): Tekst[] {
+  const L = SYMBOL[p.farver.L];
+  const B = SYMBOL[p.farver.B];
+  const A = SYMBOL[p.farver.A];
+  const sikre = sikreStik(p);
+  const mangler: Tekst = {
+    da: `Du har ${sikre} sikre stik og mangler ${9 - sikre}.`,
+    en: `You have ${sikre} sure tricks and need ${9 - sikre} more.`,
+  };
+  if (p.type === 'farlig') {
+    const hovedsag: Tekst[] = [
+      {
+        da: `Kommer Vest ind, indkasserer Vest resten af ${L}. Øst har ingen ${L} tilbage og kan ikke spille farven.`,
+        en: `If West gets in, West cashes the rest of the ${L}. East has no ${L} left and cannot lead the suit.`,
+      },
+      {
+        da: `Kommer Øst ind, kan Øst spille ${L} gennem din honnør, og så løber Vest farven. Kommer Vest selv ind, holder din honnør.`,
+        en: `If East gets in, East can lead a ${L} through your honour and West runs the suit. If West gets in, your honour holds.`,
+      },
+      {
+        da: `${L} kan ikke give modparten nok stik, uanset hvem der kommer ind. Begge planer holder.`,
+        en: `The ${L} cannot give the opponents enough tricks, whoever gets in. Both plans make.`,
+      },
+    ];
+    return [hovedsag[p.facit], { da: `${mangler.da} Det kommer i ${B}, og planen afgør, hvem der kan få stik på damen.`, en: `${mangler.en} It comes from the ${B}, and the plan decides who can win a trick with the queen.` }];
+  }
+  if (p.type === 'holdup') {
+    const oest = laengde(p, 'E', p.farver.L);
+    const antal = { 2: { da: 'to', en: 'two' }, 3: { da: 'tre', en: 'three' } }[oest as 2 | 3];
+    if (p.facit === 0) {
+      return [
+        {
+          da: `Vest har kun fire ${L}. Modparten kan højst få tre stik i ${L} og ét på esset i ${B}, og det er ikke nok til at sætte kontrakten.`,
+          en: `West has only four ${L}. The opponents can take at most three ${L} tricks and one with the ${B} ace, which is not enough to beat the contract.`,
+        },
+        {
+          da: `Venter du med esset, får modparten tid til at skifte til en farve, hvor de har flere stik. Derfor tages esset straks.`,
+          en: `If you hold up, the opponents get time to switch to a suit where they have more tricks. So the ace is taken at once.`,
+        },
+      ];
+    }
+    const nr = { 1: { da: 'anden', en: 'second' }, 2: { da: 'tredje', en: 'third' } }[p.facit as 1 | 2];
+    return [
+      {
+        da: `Vest har fem ${L}, så Øst har ${antal?.da}. Tages esset ${nr.da} gang, har Øst ingen ${L} tilbage og kan ikke spille Vest ind i farven.`,
+        en: `West has five ${L}, so East has ${antal?.en}. Taking the ace the ${nr.en} time leaves East with no ${L}, so East cannot get West back into the suit.`,
+      },
+      {
+        da: `Har Øst esset i ${B}, holder kontrakten. Har Vest det, løber farven alligevel, og det kan du ikke gøre noget ved. ${mangler.da}`,
+        en: `If East holds the ${B} ace, the contract makes. If West holds it, the suit runs anyway and nothing can be done. ${mangler.en}`,
+      },
+    ];
+  }
+  if (p.plan === 0) {
+    return [
+      { da: `${mangler.da} De kommer i ${B}, når modparten har fået deres stik i farven.`, en: `${mangler.en} They come from the ${B} once the opponents have had their winner there.` },
+      {
+        da: `Modparten kan få stikket ${p.facit === 1 ? 'én gang' : 'to gange'} uden skade, og det er nok til at rejse ${B}.`,
+        en: `The opponents can get the lead ${p.facit === 1 ? 'once' : 'twice'} without harm, and that is enough to set up the ${B}.`,
+      },
+    ];
+  }
+  return [
+    {
+      da: `${mangler.da} ${B} kan ikke rejses i tide: det kræver, at modparten kommer ind flere gange, end de må.`,
+      en: `${mangler.en} The ${B} cannot be set up in time: that would give the opponents the lead more often than they can have it.`,
+    },
+    {
+      da: `${p.facit === 0 ? 'Kommer modparten ind bare én gang, går kontrakten ned.' : 'Modparten må kun komme ind én gang.'} Derfor vælges knibningen i ${A}: kun en mislykket knibning lukker dem ind.`,
+      en: `${p.facit === 0 ? 'If the opponents get the lead even once, the contract fails.' : 'The opponents may get the lead only once.'} So take the finesse in ${A}: only a losing finesse lets them in.`,
+    },
+  ];
+}
+
+/** Hvem der har esset i udspilsfarven, når udspillet er et lavt kort, og Øst har lagt sit højeste; ellers null. */
+export function essetHos(p: TravltSpil): Tekst[] | null {
+  if (p.sekvens || p.type === 'holdup') return null;
+  const [w, , e] = p.stik[0] as [Kort, Kort, Kort];
+  const h = alleHaender(p);
+  const L = p.farver.L;
+  const usete = h.W.filter((k) => k[0] === L && rang(k) > rang(e)).sort((a, b) => rang(b) - rang(a));
+  const es = `${L}A` as Kort;
+  if (!usete.includes(es)) return null;
+  const linjer: Tekst[] = [
+    {
+      da: `Øst lægger normalt sit højeste (${da(e)}), så højere kort i farven, som du ikke kan se, sidder hos Vest: ${liste(usete, da, 'og')}.`,
+      en: `East normally plays high (the ${en(e)}), so higher cards of the suit that you cannot see are with West: ${liste(usete, en, 'and')}.`,
+    },
+  ];
+  const r = rang(w);
+  if (r <= 9) {
+    const vores = [...h.N, ...h.S].filter((k) => k[0] === L && rang(k) > r).length;
+    const oest = 11 - r - vores;
+    linjer.push({
+      da: `Regel 11: 11 − ${r} = ${11 - r} kort over ${da(w)} hos de tre andre. Du og bordet har ${vores}, så Øst har ${oest}.`,
+      en: `Rule of 11: 11 − ${r} = ${11 - r} cards above the ${en(w)} in the other three hands. You and dummy have ${vores}, so East has ${oest}.`,
+    });
+  }
+  return linjer;
+}

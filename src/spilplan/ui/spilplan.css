@@ -725,3 +725,60 @@
   margin: 0;
   padding-left: var(--space-16);
 }
+
+/* Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): udspillet står på et hvidt mærke, så ♥ og ♦ kan være røde. */
+.sp-travlt-midt {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.sp-udspil {
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-12);
+  background: var(--card-face);
+  color: var(--card-ink);
+  white-space: nowrap;
+}
+
+.sp-udspil .suit-red {
+  color: var(--card-red);
+}
+
+.sp-travlt-meldinger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-travlt-svar {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.sp-travlt-svar .btn[data-facit='true'] {
+  border: var(--space-2) solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--text);
+  opacity: 1;
+}
+
+.sp-travlt-dom {
+  font-weight: 600;
+}
+
+.sp-travlt-dom[data-ok='false'] {
+  color: var(--fb-miss-text);
+}
+
+.sp-travlt-planer th[scope='row'] {
+  text-align: left;
+  font-weight: 400;
+}
+
+.sp-travlt-planer .eyebrow {
+  display: block;
+}
