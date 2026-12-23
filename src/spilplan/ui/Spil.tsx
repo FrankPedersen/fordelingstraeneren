@@ -19,7 +19,14 @@ import { T } from './tekster';
  * ("hvad kostede kortet?"). Spillet giver 5 XP, når det er spillet til ende; intet andet gemmes.
  */
 export interface SpilProps {
-  opgave: SpilplanOpgave;
+  opgave: Pick<SpilplanOpgave, 'kontrakt' | 'seed'> & Partial<Pick<SpilplanOpgave, 'haender'>>;
+  /** Spillet begynder midt i spillet (Hvem har travlt?): stillingen og de fulde hænder til slutbilledet. */
+  start?: Stilling;
+  alle?: Record<Spiller, Kort[]>;
+  /** Uden XP-linjen (Hvem har travlt?). */
+  udenXp?: boolean;
+  /** Teksten på knappen tilbage; standard er "Tilbage til facit". */
+  tilbageTekst?: string;
   /** Har spillet allerede givet XP i denne session? (Et nyt spil af samme opgave giver ikke mere.) */
   xpGivet: boolean;
   onFaerdig(): void;
@@ -57,7 +64,7 @@ function haandPbn(kort: readonly Card[]): string {
 }
 
 /** PBN-linjen med Nord først fra opgavens hænder. */
-export const opgavePbn = (o: SpilplanOpgave) => `N:${[o.haender.nord, o.haender.oest, o.haender.syd, o.haender.vest].map(haandPbn).join(' ')}`;
+export const opgavePbn = (o: { haender: SpilplanOpgave['haender'] }) => `N:${[o.haender.nord, o.haender.oest, o.haender.syd, o.haender.vest].map(haandPbn).join(' ')}`;
 
 interface Note {
   stik: number;
@@ -102,8 +109,8 @@ export function HaandTekst({ kort }: { kort: readonly Kort[] }) {
   );
 }
 
-function Koersel({ opgave: o, xpGivet, onFaerdig, onIgen, onTilbage, onNaeste, loeser, fordelinger }: SpilProps & { onIgen(): void }) {
-  const start = useMemo(() => nyttSpil(opgavePbn(o), trumfFra(o.kontrakt)), [o]);
+function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGivet, onFaerdig, onIgen, onTilbage, onNaeste, loeser, fordelinger }: SpilProps & { onIgen(): void }) {
+  const start = useMemo(() => fraStart ?? nyttSpil(opgavePbn({ haender: o.haender! }), trumfFra(o.kontrakt)), [o, fraStart]);
   const krav = kravStik(o.kontrakt);
   const [koe] = useState(() => lavKoe(loeser ?? ddsSolveBoard));
   const [n] = useState(() => fordelinger ?? standardFordelinger());
@@ -215,7 +222,7 @@ function Koersel({ opgave: o, xpGivet, onFaerdig, onIgen, onTilbage, onNaeste, l
             </>
           )}
           {faerdig && !alleBedoemt && !fejl && <p className="sp-note">{T.spilVenter}</p>}
-          {faerdig && <p className="sp-note">{fikXp ? T.spilXp : T.spilIngenXp}</p>}
+          {faerdig && !udenXp && <p className="sp-note">{fikXp ? T.spilXp : T.spilIngenXp}</p>}
         </section>
         <section className="card sp-sektion" aria-labelledby="sp-dine-kort">
           <h2 id="sp-dine-kort">{T.spilDineKort}</h2>
@@ -277,7 +284,7 @@ function Koersel({ opgave: o, xpGivet, onFaerdig, onIgen, onTilbage, onNaeste, l
               {(['N', 'E', 'S', 'W'] as const).map((p) => (
                 <div key={p} className="sp-plads">
                   <span className="sp-navn">{T.spilSpiller[p]}</span>
-                  <HaandTekst kort={start.haender[p]} />
+                  <HaandTekst kort={(alle ?? start.haender)[p]} />
                 </div>
               ))}
             </div>
@@ -295,7 +302,7 @@ function Koersel({ opgave: o, xpGivet, onFaerdig, onIgen, onTilbage, onNaeste, l
             </button>
           )}
           <button type="button" className="btn" onClick={onTilbage}>
-            {T.spilTilbage}
+            {tilbageTekst ?? T.spilTilbage}
           </button>
         </div>
       </div>
