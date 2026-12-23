@@ -13,7 +13,7 @@ import { BOG_TYPE, bogRef, data, klik, koerSession, laasSeed, refTekst, visOpgav
  * Dagens session og Vælg selv: er typen trænet i den ene, kommer spillet ikke i den anden.
  *
  * Grænsefladen står øverst i hjaelp.tsx: `bogensOpgave(nr, data)` i modellen, rodens `data-ref` ("3NT:faste:1" osv.),
- * "bogens spil N" ved kontrakten og feltet `bogensSpil` i `spilplan:v1` (skemaforslaget: spillet står der, når det er
+ * feltet `bogensSpil` i `spilplan:v1` (skemaforslaget: spillet står der, når det er
  * besvaret).
  */
 
@@ -50,10 +50,10 @@ describe('Bogens spil første gang typen trænes (accepttest 4, trin 3)', () => 
     }
   });
 
-  it('opgaven viser "bogens spil N" ved kontrakten', () => {
-    for (const [spil, nr] of Object.entries(BOG_TYPE)) {
+  it('opgaven nævner hverken bog eller spilnummer (Franks valg 23. december 2026)', () => {
+    for (const nr of Object.values(BOG_TYPE)) {
       visOpgave(bogensOpgave(nr, data()));
-      expect(document.body.textContent, `spil ${spil}`).toContain(`bogens spil ${spil}`);
+      expect(document.body.textContent).not.toMatch(/bogens/i);
       cleanup();
     }
   });
@@ -62,12 +62,11 @@ describe('Bogens spil første gang typen trænes (accepttest 4, trin 3)', () => 
     it(`Vælg selv ${String(knap).slice(2, -1)}: første opgave er bogens spil ${spil}, anden gang ikke`, async () => {
       const foerste = await session(knap);
       expect(foerste[0].ref).toBe(refTekst(bogRef(spil)));
-      expect(foerste[0].tekst).toContain(`bogens spil ${spil}`);
       expect(foerste.slice(1).filter(erBog)).toEqual([]);
       expect(bogensSpil()).toEqual([spil]);
       const anden = await session(knap);
       expect(anden.filter(erBog)).toEqual([]);
-      expect(anden.some((o) => o.tekst.includes('bogens spil'))).toBe(false);
+      expect(anden.some((o) => o.tekst.includes('bogens spil') || o.tekst.includes('Bogens spil'))).toBe(false);
     }, 120_000);
   }
 
@@ -85,7 +84,6 @@ describe('Bogens spil første gang typen trænes (accepttest 4, trin 3)', () => 
       if (o.type === 0) expect(erBog(o)).toBe(false);
       else {
         expect(o.ref, `type ${o.type}`).toBe(refTekst(bogRef(spil)));
-        expect(o.tekst).toContain(`bogens spil ${spil}`);
       }
     }
     expect([...bogensSpil()].sort((a, b) => a - b)).toEqual([1, 2, 5]);

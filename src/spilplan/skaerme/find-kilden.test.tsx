@@ -13,7 +13,7 @@ import { celler, data, dom, domElement, farveKnapper, klik, raekker, svarPaa, va
  *
  * Grænsefladen står øverst i hjaelp.tsx: fire farveknapper ♠ ♥ ♦ ♣ med `aria-pressed`, knappen "Svar" (aktiv også
  * uden valg), dommen med `data-dom` og ✓, ½ eller ✕, "Dit valg: …", farvernes `data-tilstand` med teksten ("✓ kilde",
- * "kilde · mangler", "ikke kilde", "ikke kilde · valgt") og markeringen "✓ valgt" / "ikke valgt" i tabellen over
+ * "kilde · mangler", "ikke kilde", "ikke kilde · valgt") og markeringen "✓ dit valg" / "ikke valgt" i tabellen over
  * kilderne. Dommens farver (ok, `fb-hit`, `fb-miss`) og kanterne tjekkes i Chrome (`tjek-bred-layout.mjs --spilplan`).
  */
 
@@ -64,7 +64,7 @@ describe('Find kilden: dommen og farvernes tilstande (accepttest 7, trin 3)', ()
     ]);
   });
 
-  it('halvt: kun ♣ valgt; ½, "Dit valg: ♣", ♦ "kilde · mangler" og "✓ valgt" / "ikke valgt" i tabellen (board 11C)', () => {
+  it('halvt: kun ♣ valgt; ½, "Dit valg: ♣", ♦ "kilde · mangler" og "✓ dit valg" / "ikke valgt" i tabellen (board 11C)', () => {
     const { o, svar } = facitMed([3]);
     expect(dom()).toBe('halvt');
     expect(domElement()!.textContent).toContain('½');
@@ -76,7 +76,7 @@ describe('Find kilden: dommen og farvernes tilstande (accepttest 7, trin 3)', ()
     const tabel = screen.getAllByRole('table')[1];
     const [klor, ruder] = raekker(tabel);
     expect(celler(klor)[0]).toBe('♣');
-    expect(celler(klor)[1]).toContain('✓valgt');
+    expect(celler(klor)[1]).toContain('✓ditvalg');
     expect(celler(ruder)[0]).toBe('♦');
     expect(celler(ruder)[1]).toContain('ikkevalgt');
   });

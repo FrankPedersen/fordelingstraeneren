@@ -195,20 +195,52 @@ export function forbehold(r: Regnskab): Tekst[] {
 }
 
 /**
- * Noter til bogens spil (Franks svar på session 2a, punkt 2, og på session 2b, spørgsmål 1). Spil 1's note er rettelse 1
- * (Franks svar 4. december 2026); skærmen viser noten i boksen Bogens pointe.
+ * Pointen i de faste spil 1 og 5 (boksen Pointen): den står for sig selv uden henvisning til en bog (Franks valg 23.
+ * december 2026). Nøglen er spillets nummer i datasættet.
  */
-const tempoNote = (spil: number): Tekst => ({
-  da: `Bogens spil ${spil} viser, hvorfor knibningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.`,
-  en: `Deal ${spil} in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here.`,
-});
 export const BOG_NOTER: Readonly<Record<number, Tekst>> = {
   1: {
-    da: 'Bogens spil 1 viser, hvorfor ♣ alligevel spilles som knibning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her.',
-    en: 'Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here.',
+    da: 'Vest har fem ♥ og spiller dem ud, og Øst har kun to. Syd lader Øst få første stik og tager anden runde med esset. Så har Øst ingen ♥ tilbage, og nu er det kun Vest, der ikke må komme ind. Derfor spilles ♣ som knibning, lille fra hånden mod bordets E\u00a0D: taber den, er det til Øst.',
+    en: 'West has five ♥ and leads the suit, and East has only two. South lets East win the first round and takes the second with the ace. Then East has no ♥ left, and only West must be kept out. So ♣ is played as a finesse, low from hand towards dummy’s A\u00a0Q: if it loses, it loses to East.',
   },
-  5: tempoNote(5),
+  5: {
+    da: '♦ prøves først: sidder modpartens ♦ 3-3, giver det fjerde ♦ det niende stik, uden at der er afgivet et stik. Ellers tages knibningen i ♣ bagefter, lille fra bordet mod D\u00a010 i hånden. Også når den taber, giver ♣ et stik mere.',
+    en: '♦ is tried first: if the opponents’ ♦ split 3-3, the fourth ♦ is the ninth trick without giving up a trick. If not, the ♣ finesse is taken afterwards, low from dummy towards Q\u00a010 in hand. Even when it loses, ♣ gives one more trick.',
+  },
 };
+
+/** Farvernes chancer for ét stik mere i hele procent; "over 99 %" og "under 1 %", så kun en sikker chance hedder sikker. */
+export function chanceKort(c: number, decimaler = 0): Tekst {
+  if (c === 1) return { da: 'sikker', en: 'sure' };
+  const t = (100 * c).toFixed(decimaler);
+  if (Number(t) >= 100) return { da: 'over 99\u00a0%', en: 'over 99%' };
+  if (Number(t) === 0) return { da: 'under 1\u00a0%', en: 'under 1%' };
+  return { da: `${t.replace('.', ',')}\u00a0%`, en: `${t}%` };
+}
+
+/** Linjen over tabellen: hvilken farve der er bedst til ét stik mere, og hvorfor. Kilderne er sorteret, bedste først. */
+export function bedsteKilde(k: readonly Kilde[]): Tekst {
+  const c = k[0].chancer[0].chance;
+  const lige = k.filter((x) => x.chancer[0].chance === c);
+  if (lige.length > 1) {
+    const navne = farveListe(lige.map((x) => x.farve));
+    const p = chanceKort(c);
+    return c === 1
+      ? { da: `${navne.da} giver hver især med sikkerhed ét stik mere.`, en: `${navne.en} each give one more trick for sure.` }
+      : { da: `${navne.da} har samme chance for ét stik mere: ${p.da}.`, en: `${navne.en} have the same odds of one more trick: ${p.en}.` };
+  }
+  const f = FARVE[k[0].farve];
+  if (c === 1) return { da: `${f} giver med sikkerhed ét stik mere.`, en: `${f} gives one more trick for sure.` };
+  if (k.length === 1) {
+    const p = chanceKort(c);
+    return { da: `Kun ${f} kan give ét stik mere: chancen er ${p.da}.`, en: `Only ${f} can give one more trick: the odds are ${p.en}.` };
+  }
+  const n = k[1].chancer[0].chance;
+  const d = chanceKort(c).da === chanceKort(n).da ? 1 : 0;
+  const [p, q] = [chanceKort(c, d), chanceKort(n, d)];
+  const g = FARVE[k[1].farve];
+  return { da: `${f} er bedst til ét stik mere: ${p.da} mod ${q.da} i ${g}.`, en: `${f} is best for one more trick: ${p.en} against ${q.en} in ${g}.` };
+}
 
 /**
  * Rettelse 2 (Franks svar 4. december 2026): holder kontrakten med dobbeltdummy i under 5 af 10 fordelinger (under 25 af

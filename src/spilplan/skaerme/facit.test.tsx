@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../../i18n';
 import type { Svar } from '../model/dom';
 import { bedoem } from '../model/dom';
-import { dobbeltdummyLinjer, forbehold, kildeTekst, regelTekst, underskudTekst } from '../model/forklaring';
+import { dobbeltdummyLinjer, forbehold, bedsteKilde, chanceKort, regelTekst, underskudTekst } from '../model/forklaring';
 import { haender } from '../model/datasaet';
 import { bogensOpgave, haandFacit, type SpilplanOpgave } from '../model/opgaver';
 import {
@@ -27,13 +27,13 @@ import {
 
 /*
  * Accepttest 5 i SPEC-spilplan.md, trin 3: facit for bogens spil 1, 2 og 5 viser regnskabet farve for farve, kilderne i
- * tabellen med to decimaler (fx 95,16 % og 26,48 % i spil 1), I ord, alle fire hænder og dobbeltdummy, i rækkefølgen
+ * tabellen i hele procent (fx 95 % og 26 % i spil 1), alle fire hænder og dobbeltdummy, i rækkefølgen
  * fra specen (board 11C); Om tallene er foldet sammen.
  *
  * Accepttest 8: facit i opgave 0 har den nye linje (♦ D986 / E52 og ♥ 9654 / 87 som i specen).
  *
  * Grænsefladen står øverst i hjaelp.tsx: `Opgave` med `svar`, dommen med `data-dom`, etiketterne ("Regnskabet",
- * "Kilderne, den sikreste først", "I ord", "Bogens pointe", "Tempoet", "Alle fire hænder"), de to `<table>`, `<details>`
+ * "Farver, der kan give flere stik", "Pointen", "Tempoet", "Alle fire hænder"), de to `<table>`, `<details>`
  * med "Om tallene" og knappen "Næste opgave".
  */
 
@@ -45,8 +45,8 @@ afterEach(() => {
 /** Svaret i mock-up'en: spil 5 og 2 med det rigtige tal, spil 1 med ♣ alene (halvt rigtigt, board 11C). */
 const SVAR: Record<number, Svar> = { 5: { tal: 8 }, 2: { tal: 4 }, 1: { farver: [3] } };
 
-/** Procenten i tabellen: "95,16%" (uden mellemrum), "sikker" eller "–". */
-const celle = (c: number | undefined) => (c === undefined ? '–' : c === 1 ? 'sikker' : `${(100 * c).toFixed(2).replace('.', ',')}%`);
+/** Procenten i tabellen: "95%" (uden mellemrum), "sikker" eller "–". */
+const celle = (c: number | undefined) => (c === undefined ? '–' : c === 1 ? 'sikker' : taet(chanceKort(c).da));
 
 /** Det mindste element omkring etiketten, der også har teksten (fx sektionen "Alle fire hænder" med Vests hånd). */
 function sektion(etiketten: HTMLElement, indhold: string): HTMLElement {
@@ -73,7 +73,7 @@ function facit(spil: number): { o: SpilplanOpgave; svar: Svar } {
 
 describe('Facit for bogens spil (accepttest 5, trin 3)', () => {
   for (const spil of [1, 2, 5]) {
-    it(`spil ${spil}: dommen, Regnskabet, Kilderne, I ord, ${spil === 2 ? '' : 'Bogens pointe, '}Alle fire hænder, Om tallene og Næste opgave i den rækkefølge`, () => {
+    it(`spil ${spil}: dommen, Regnskabet, Kilderne, ${spil === 2 ? '' : 'Pointen, '}Alle fire hænder, Om tallene og Næste opgave i den rækkefølge`, () => {
       const { o, svar } = facit(spil);
       const r = o.facit.regnskab;
       const k = o.facit.kilder;
@@ -106,10 +106,12 @@ describe('Facit for bogens spil (accepttest 5, trin 3)', () => {
       const underskud = linje(underskudTekst(r).da, tabel);
 
       // 3. Kilderne, den sikreste først: tabellen med to decimaler, linjen om kolonnerne og I ord.
-      const kilderne = etiket('Kilderne, den sikreste først');
+      const kilderne = etiket('Farver, der kan give flere stik');
       expect(foer(underskud, kilderne) && foer(kilderne, kildeTabel)).toBe(true);
-      expect(taet(kildeTabel.textContent)).toContain('+1stik');
-      expect(taet(kildeTabel.textContent)).toContain('+2stik');
+      const bedst = linje(bedsteKilde(k).da, kilderne);
+      expect(foer(bedst, kildeTabel)).toBe(true);
+      expect(taet(kildeTabel.textContent)).toContain('1stikmere');
+      expect(taet(kildeTabel.textContent)).toContain('2stikmere');
       const kr = raekker(kildeTabel);
       expect(kr.map((x) => celler(x)[0])).toEqual(k.map((x) => FARVER[x.farve]));
       k.forEach((x, i) => {
@@ -118,20 +120,17 @@ describe('Facit for bogens spil (accepttest 5, trin 3)', () => {
         expect(c.slice(2), `${FARVER[x.farve]}: +1 og +2`).toEqual([celle(x.chancer[0]?.chance), celle(x.chancer[1]?.chance)]);
       });
       if (spil === 1) {
-        expect(celler(kr[0]).slice(2)).toEqual(['95,16%', '26,48%']);
-        expect(celler(kr[1]).slice(2)).toEqual(['47,74%', '–']);
+        expect(celler(kr[0]).slice(2)).toEqual(['95%', '26%']);
+        expect(celler(kr[1]).slice(2)).toEqual(['48%', '–']);
       }
-      const iOrd = etiket('I ord');
-      expect(foer(kildeTabel, iOrd)).toBe(true);
-      let sidst: Node = iOrd;
-      for (const x of k) sidst = linje(kildeTekst(x, r).da, sidst);
-      linje('Ved flere kilder vælges den sikreste.', iOrd);
+      expect(screen.queryByText('I ord')).toBeNull();
+      const sidst: Node = kildeTabel;
 
-      // 4. Bogens pointe (spil 1 og 5); ingen Tempoet, da dobbeltdummy holder i 5 af 10 eller flere.
+      // 4. Bogens pointe (spil 1 og 5) med Pointen; ingen Tempoet, da dobbeltdummy holder i 5 af 10 eller flere.
       const hænder = etiket('Alle fire hænder');
-      if (spil === 2) expect(screen.queryByText('Bogens pointe')).toBeNull();
+      if (spil === 2) expect(screen.queryByText('Pointen')).toBeNull();
       else {
-        const pointe = etiket('Bogens pointe');
+        const pointe = etiket('Pointen');
         expect(foer(sidst, pointe) && foer(pointe, hænder)).toBe(true);
       }
       expect(screen.queryByText('Tempoet')).toBeNull();

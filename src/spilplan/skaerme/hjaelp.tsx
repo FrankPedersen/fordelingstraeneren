@@ -32,8 +32,8 @@
  * med `svar` viser den facit; svaret er modellens `Svar` fra `model/dom.ts`)
  * - Roden har `data-opgavetype` (0–3), `data-ref` (kontrakttype, liste og indeks som `OpgaveRef`, fx "3NT:opgaver:9" og
  *   "3NT:faste:0"), `data-seed` og i opgave 0 `data-farve` (0–3).
- * - Hovedet: "Dagens session · opgave 2 af 4" eller "Vælg selv · opgave 1 af 4" og typens navn. Ved bogens spil står
- *   "bogens spil N" ved kontrakten.
+ * - Hovedet: "Dagens session · opgave 2 af 4" eller "Vælg selv · opgave 1 af 4" og typens navn. Spilnummeret
+ *   står ikke på skærmen.
  * - Bordet: "Nord · bordet" øverst og "Syd · dig" nederst; Vest og Øst er "?" i opgaven og har deres kort i facit.
  *   Kortene står med danske bogstaver (E K D B 10) på dansk og A K Q J 10 på engelsk. Kun ♥ og ♦ er røde.
  * - Opgave 0–2: talpanelet med knapperne "0"–"9", ⌫ og "Svar" ("Answer"). Opgave 3: fire farveknapper ♠ ♥ ♦ ♣ i den
@@ -46,9 +46,9 @@
  *   (kilde · mangler), "ikke-kilde" (ikke kilde) eller "valgt-ikke-kilde" (ikke kilde · valgt).
  * - Opgave 1–3 (board 11C) i denne rækkefølge: dommen; "Regnskabet" med modellens regellinje, en `<table>` med en række
  *   pr. farve (cellerne farve, Nord, Syd og tallet, "(trumf)" i trumffarvens række) og rækken "I alt", og
- *   underskuddet; "Kilderne, den sikreste først" med en `<table>` med en række pr. kilde i facits orden (cellerne farve,
+ *   underskuddet; "Farver, der kan give flere stik" med linjen om den bedste farve og med en `<table>` med en række pr. kilde i facits orden (cellerne farve,
  *   type, "+1 stik" og "+2 stik": "95,16 %", "sikker" eller "–"; i opgave 3 står "✓ valgt" eller "ikke valgt" i
- *   typecellen), linjen om kolonnerne og "I ord" med modellens linjer; boksen "Tempoet" eller "Bogens pointe"; "Alle
+ *   typecellen), linjen om chancerne; boksen "Tempoet" eller "Pointen"; "Alle
  *   fire hænder" med dobbeltdummy-linjerne; `<details>` med `<summary>` "Om tallene" (lukket) og forbeholdene; knappen
  *   "Næste opgave" ("Next task"). Etiketterne er elementer, hvis egen tekst er ordene i anførselstegn.
  * - Opgave 0 (board 4): dommen, modellens regellinje og linjen, der forklarer farven.

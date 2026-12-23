@@ -4,13 +4,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../../i18n';
 import { kildeTekst } from '../model/forklaring';
 import { bogensOpgave, haandFacit, type OpgaveNr, type OpgaveRef } from '../model/opgaver';
-import { BOG_TYPE, bogRef, celler, data, etiket, foer, holder, opgaveFra, opgaveRef, raekker, taet, visOpgave } from './hjaelp';
+import { BOG_TYPE, bogRef, celler, data, etiket, foer, holder, opgaveFra, opgaveRef, raekker, visOpgave } from './hjaelp';
 
 /*
  * Accepttest 6 i SPEC-spilplan.md, trin 3: de fire rettelser fra gennemgangen af session 2c (Franks svar 4. december
  * 2026), med specens ordlyd:
  *
- * 1. Spil 1's nye note (`BOG_NOTER` i `forklaring.ts`) i boksen Bogens pointe; spil 5's note er uændret.
+ * 1. Spil 1's nye note (`BOG_NOTER` i `forklaring.ts`) i boksen Pointen; spil 5's note er uændret.
  * 2. Boksen Tempoet med linjen, når dobbeltdummy holder i under 5 af 10 fordelinger (under 25 af 50): 3NT-opgave 10,
  *    3NT-opgave 2 og 4M-opgave 2; ikke ved 5 af 10 eller mere (spil 1).
  * 3. "sikker for ét og to stik mere" (3NT-opgave 1 og 3NT-opgave 10), med "(modparten kan få et stik i farven)" efter,
@@ -19,7 +19,7 @@ import { BOG_TYPE, bogRef, celler, data, etiket, foer, holder, opgaveFra, opgave
  *    underskud 1–2.
  *
  * Modellen: linjerne står i `haandFacit(ref, data).forklaring` (som noterne til bogens spil i trin 2), og rettelse 3 i
- * `kildeTekst`. Skærmen: Tempoet og Bogens pointe er bokse med etiketten; linjen i rettelse 4 står efter tabellen over
+ * `kildeTekst`. Skærmen: Tempoet og Pointen er bokse med etiketten; linjen i rettelse 4 står efter tabellen over
  * kilderne og før Alle fire hænder. Trin 2's tests rettes kun for disse rettelser (Afgrænsning).
  */
 
@@ -29,11 +29,11 @@ afterEach(() => {
 });
 
 const SPIL1 = {
-  da: 'Bogens spil 1 viser, hvorfor ♣ alligevel spilles som knibning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her.',
-  en: 'Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here.',
+  da: 'Vest har fem ♥ og spiller dem ud, og Øst har kun to. Syd lader Øst få første stik og tager anden runde med esset. Så har Øst ingen ♥ tilbage, og nu er det kun Vest, der ikke må komme ind. Derfor spilles ♣ som knibning, lille fra hånden mod bordets E\u00a0D: taber den, er det til Øst.',
+  en: 'West has five ♥ and leads the suit, and East has only two. South lets East win the first round and takes the second with the ace. Then East has no ♥ left, and only West must be kept out. So ♣ is played as a finesse, low from hand towards dummy’s A\u00a0Q: if it loses, it loses to East.',
 };
 const SPIL1_FOER = 'Bogens spil 1 viser, hvorfor knibningen i ♣ vælges alligevel';
-const SPIL5 = 'Bogens spil 5 viser, hvorfor knibningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.';
+const SPIL5 = '♦ prøves først: sidder modpartens ♦ 3-3, giver det fjerde ♦ det niende stik, uden at der er afgivet et stik. Ellers tages knibningen i ♣ bagefter, lille fra bordet mod D\u00a010 i hånden. Også når den taber, giver ♣ et stik mere.';
 const TEMPO = {
   da: 'Kontrakten går ned i de fleste fordelinger (dobbeltdummy). En typisk årsag er tempoet: modparten kommer først til og tager sine stik.',
   en: 'The contract fails in most deals (double dummy). A typical cause is tempo: the opponents get in first and take their tricks.',
@@ -70,10 +70,10 @@ describe('Rettelse 1: noten i spil 1 (accepttest 6, trin 3)', () => {
     expect(forklaring(bogRef(5)).some((x) => x.da === SPIL5)).toBe(true);
   });
 
-  it('skærmen: noten står i boksen Bogens pointe i spil 1 og 5', () => {
+  it('skærmen: noten står i boksen Pointen i spil 1 og 5', () => {
     for (const spil of [1, 5]) {
       visFacit(BOG_TYPE[spil], bogRef(spil));
-      const pointe = etiket('Bogens pointe');
+      const pointe = etiket('Pointen');
       const boks = pointe.parentElement!;
       expect(boks.textContent).toContain(spil === 1 ? SPIL1.da : SPIL5);
       cleanup();
@@ -96,7 +96,7 @@ describe('Rettelse 2: Tempoet ved under 5 af 10 (accepttest 6, trin 3)', () => {
       visFacit(nr, ref);
       const tempo = etiket('Tempoet');
       expect(tempo.parentElement!.textContent, `${ref.type}-opgave ${ref.indeks + 1}`).toContain(TEMPO.da);
-      expect(foer(etiket('Kilderne, den sikreste først'), tempo) && foer(tempo, etiket('Alle fire hænder'))).toBe(true);
+      expect(foer(etiket('Farver, der kan give flere stik'), tempo) && foer(tempo, etiket('Alle fire hænder'))).toBe(true);
       cleanup();
     }
     visFacit(3, bogRef(1));
@@ -140,7 +140,6 @@ describe('Rettelse 3: "sikker for ét og to stik mere" (accepttest 6, trin 3)', 
       const tabel = screen.getAllByRole('table')[1];
       const r = raekker(tabel).find((x) => celler(x)[0] === farve)!;
       expect(celler(r).slice(2), `${ref.type}-opgave ${ref.indeks + 1}`).toEqual(['sikker', 'sikker']);
-      expect(taet(document.body.textContent)).toContain(taet('sikker for ét og to stik mere'));
       cleanup();
     }
   }, 30_000);

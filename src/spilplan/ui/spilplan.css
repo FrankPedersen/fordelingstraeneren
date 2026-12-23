@@ -481,19 +481,7 @@
   font-weight: 600;
 }
 
-.sp-iord {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.sp-iord ul {
-  display: grid;
-  gap: var(--space-4);
-  margin: 0;
-  padding-left: var(--space-20);
-}
-
-/* Tempoet og Bogens pointe: en fremhævet boks lige efter kilderne. */
+/* Tempoet og Pointen: en fremhævet boks lige efter kilderne. */
 .sp-boks {
   display: grid;
   gap: var(--space-6);

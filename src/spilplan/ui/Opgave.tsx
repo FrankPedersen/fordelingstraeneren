@@ -11,7 +11,8 @@ import {
   farveForklaring,
   forbehold,
   kildeLinjer,
-  kildeTekst,
+  bedsteKilde,
+  chanceKort,
   kontraktNavn,
   regelTekst,
   TEMPO_LINJE,
@@ -81,11 +82,6 @@ function Haand({ kort, farver = [0, 1, 2, 3] }: { kort: readonly Card[]; farver?
 /** Bogens spil (5, 2 eller 1) for en opgave fra datasættets faste hænder; ellers null. */
 const bogensSpil = (o: SpilplanOpgave): number | null => (o.ref.liste === 'faste' && o.nr !== 0 ? BOGENS_SPIL[o.nr] : null);
 
-/** Kontrakten og bogens spil over bordet: "3NT af Syd · bogens spil 5". */
-function kontraktLinje(o: SpilplanOpgave): string {
-  const spil = bogensSpil(o);
-  return `${T.kontraktLinje(kontraktNavn(o.kontrakt))}${spil ? ` · ${T.bogensSpil(spil)}` : ''}`;
-}
 
 /** Modpartens kort i farven (opgave 0), fx "K B 10 7 4 3". */
 function mangler(o: SpilplanOpgave, farve: number): string {
@@ -164,7 +160,7 @@ function BordKort({ o }: { o: SpilplanOpgave }) {
   return (
     <section className="card sp-bordkort">
       <span className="eyebrow">
-        <SuitText text={kontraktLinje(o)} />
+        <SuitText text={T.kontraktLinje(kontraktNavn(o.kontrakt))} />
       </span>
       <Bord o={o} alle={false} midte={kontraktNavn(o.kontrakt)} />
       {note && <p className="sp-note">{note}</p>}
@@ -282,7 +278,7 @@ function Spoergsmaal({ o, onSvar }: { o: SpilplanOpgave; onSvar(svar: Svar): voi
 /** Procenten i tabellen over kilderne: "95,16 %", "sikker" eller "–". */
 function chanceCelle(k: Kilde, ekstra: number): string {
   const c = k.chancer.find((x) => x.ekstra === ekstra)?.chance;
-  return c === undefined ? '–' : c === 1 ? T.sikker : T.procent(c);
+  return c === undefined ? '–' : c === 1 ? T.sikker : tekst(chanceKort(c));
 }
 
 /** Dommen med ✓, ½ eller ✕, overskriften og "Dit svar"/"Dit valg". */
@@ -353,14 +349,14 @@ function Regnskabet({ o }: { o: SpilplanOpgave }) {
   );
 }
 
-/** Kilderne, den sikreste først: tabellen, linjen om kolonnerne, linjen ved underskud over 2 og I ord. */
+/** Farverne, der kan give flere stik: den bedste og hvorfor, tabellen (bedste først), og hvad chancerne gælder. */
 function Kilderne({ o, valgt }: { o: SpilplanOpgave; valgt: readonly number[] | null }) {
   const r = o.facit.regnskab;
   const k = o.facit.kilder;
   const linjer = kildeLinjer(k, r);
-  // Modellens linjer efter overskriften og én linje pr. kilde: "Ved flere kilder …", afkastet og trumfningernes loft.
-  const ekstra = k.length ? linjer.slice(1 + k.length) : [];
-  const vedFlere = ekstra.some((t) => t.da === VED_FLERE.da) ? [] : [VED_FLERE];
+  // Modellens linjer efter overskriften og én linje pr. kilde: afkastet og trumfningernes loft. "Ved flere kilder …" siger
+  // linjen om den bedste farve allerede.
+  const ekstra = k.length ? linjer.slice(1 + k.length).filter((t) => t.da !== VED_FLERE.da) : [];
   return (
     <section className="card sp-sektion">
       <h2>{T.kilderne}</h2>
@@ -368,10 +364,11 @@ function Kilderne({ o, valgt }: { o: SpilplanOpgave; valgt: readonly number[] | 
         <Linje t={linjer[0]} />
       ) : (
         <>
+          <Linje t={bedsteKilde(k)} />
           <table className="sp-tabel sp-kildetabel">
             <thead>
               <tr>
-                <th scope="col" />
+                <th scope="col">{T.farve}</th>
                 <th scope="col">{T.type}</th>
                 <th scope="col">{T.plusEt}</th>
                 <th scope="col">{T.plusTo}</th>
@@ -396,26 +393,16 @@ function Kilderne({ o, valgt }: { o: SpilplanOpgave; valgt: readonly number[] | 
           </table>
           <p className="sp-note">{T.kolonner}</p>
           {underskudGaelder(r) && <Linje t={UNDERSKUD_LINJE} />}
-          <div className="sp-iord">
-            <h3>{T.iOrd}</h3>
-            <ul>
-              {k.map((x) => (
-                <li key={x.farve}>
-                  <SuitText text={tekst(kildeTekst(x, r))} />
-                </li>
-              ))}
-            </ul>
-            {[...vedFlere, ...ekstra].map((t) => (
-              <Linje key={t.da} t={t} />
-            ))}
-          </div>
+          {ekstra.map((t) => (
+            <Linje key={t.da} t={t} />
+          ))}
         </>
       )}
     </section>
   );
 }
 
-/** En fremhævet boks: Tempoet (rettelse 2) eller Bogens pointe. */
+/** En fremhævet boks: Tempoet (rettelse 2) eller Pointen. */
 const Boks = ({ titel, children }: { titel: string; children: ReactNode }) => (
   <section className="sp-boks">
     <h2>{titel}</h2>
@@ -443,7 +430,7 @@ function FacitHaand({ o, svar }: { o: SpilplanOpgave; svar: Svar }) {
         </Boks>
       )}
       {spil !== null && BOG_NOTER[spil] && (
-        <Boks titel={T.bogensPointe}>
+        <Boks titel={T.pointen}>
           <Linje t={BOG_NOTER[spil]} />
         </Boks>
       )}
@@ -504,7 +491,7 @@ export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste, 
           <section className="card sp-alle">
             <h2>{T.alleFireHaender}</h2>
             <span className="sp-kontrakt">
-              <SuitText text={kontraktLinje(o)} />
+              <SuitText text={T.kontraktLinje(kontraktNavn(o.kontrakt))} />
             </span>
             <Bord o={o} alle midte={kontraktNavn(o.kontrakt)} />
             {dobbeltdummyLinjer(r, o.facit.dd).map((t) => (
