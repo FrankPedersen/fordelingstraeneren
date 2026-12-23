@@ -31,7 +31,7 @@ interface BridgebordProps {
 }
 
 /**
- * Klassisk diagram (det godkendte artboard "Analysevindue v2", SPEC-tema.md): Nord (bordet) øverst og Syd (dig) nederst,
+ * Klassisk diagram (det godkendte artboard "Analysevindue v2", SPEC-tema.md): Nord (bordet) øverst og Syd (hånden) nederst,
  * skrevet som i systemnotatet ("♠ B432"), Vest og Øst ved siderne og i midten et kompas med N, V, Ø, S og de kort,
  * modparten har. I Spil den selv står stikkets kort ved hver sides bogstav i kompasset.
  */
