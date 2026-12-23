@@ -544,9 +544,36 @@
   .sp-spm {
     font-size: 1.5rem;
   }
+}
+
+/* Større kort (Franks ønske 23. december 2026); skriften er mindst mockuppens 1,2 rem. Mobilen har ikke plads til mere. */
+@media (min-width: 600px) {
+  .sp-haand {
+    font-size: 1.25rem;
+  }
+
+  .sp-spilfarve .sp-spilkort,
+  .sp-svarkort .sp-spilkort {
+    min-width: 52px;
+    min-height: 52px;
+    font-size: 1.4rem;
+  }
+
+  .sp-kompas {
+    width: 152px;
+    min-height: 152px;
+    font-size: 1.15rem;
+  }
+}
+
+/* Bordets spalte er bredere, så Vests og Østs lange farver kan være der med den større skrift. */
+@media (min-width: 1200px) {
+  .cols:has(.sp-bord) {
+    --board-column: 500px;
+  }
 
   .sp-haand {
-    font-size: 1.05rem;
+    font-size: 1.35rem;
   }
 }
 
@@ -572,7 +599,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
 .sp-spilkort {
