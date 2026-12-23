@@ -29,9 +29,11 @@ export interface SpilProps {
   tilbageTekst?: string;
   /** Har spillet allerede givet XP i denne session? (Et nyt spil af samme opgave giver ikke mere.) */
   xpGivet: boolean;
-  onFaerdig(): void;
+  /** Kaldes, når spillet er spillet til ende, med Nord–Syds stik. */
+  onFaerdig(ns: number): void;
   onTilbage(): void;
-  onNaeste(): void;
+  /** Uden værdi vises knappen videre ikke (Dagens spil). */
+  onNaeste?(): void;
   /** DDS; i testene en løser i Node, ellers arbejderen. */
   loeser?: Loeser;
   /** Antal blandinger pr. bedømt kort; uden værdi 20 på computer og 8 på telefon. */
@@ -137,7 +139,7 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
   }, [s, faerdig, fejl, koe, o.seed]);
 
   useEffect(() => {
-    if (faerdig && fikXp) onFaerdig();
+    if (faerdig && fikXp) onFaerdig(s.ns);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [faerdig]);
 
@@ -291,7 +293,7 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
           </section>
         )}
         <div className="sp-handlinger sp-spilknapper">
-          {faerdig && (
+          {faerdig && onNaeste && (
             <button type="button" className="btn primary" onClick={onNaeste}>
               {T.naeste}
             </button>
