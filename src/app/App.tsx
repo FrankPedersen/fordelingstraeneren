@@ -3,6 +3,7 @@ import { dovent } from './dovent';
 import { dayOf } from '../engine/dates';
 import { setLang, startSprog, vaelgSprog, type Lang } from '../i18n';
 import { aabn, aktuelAdresse, erSession, erstat, foraelderAf, forladSession, useAdresse } from '../ui/adresse';
+import { Opdatering } from '../ui/Opdatering';
 import { Ramme } from '../ui/Ramme';
 import { SprogSkift } from '../ui/TopBar';
 import { useLang } from '../ui/useLang';
@@ -120,7 +121,9 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
   // gamle sprog.
   return (
     <SprogSkift value={changeLanguage}>
-      <Fragment key={sprog}>{skaerm()}</Fragment>
+      <Opdatering value={updateReady ? () => onUpdate?.() : null}>
+        <Fragment key={sprog}>{skaerm()}</Fragment>
+      </Opdatering>
     </SprogSkift>
   );
 
@@ -210,8 +213,6 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
         return (
           <HomeScreen
             saved={saved}
-            updateReady={updateReady}
-            onUpdate={onUpdate}
             onStart={() => startSession()}
             onClub={() => aabn('klubaften')}
             onSettings={() => aabn('indstillinger')}

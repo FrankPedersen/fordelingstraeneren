@@ -28,7 +28,7 @@ Det andet trin er det egentlige mål. Når Vest har vist 5 spar og 4 hjerter, sk
 
 ## Platform og arkitektur
 
-Byg appen i React, Vite og TypeScript som en statisk side på GitHub Pages. Den skal kunne installeres som PWA, så den ligger på hjemmeskærmen og virker offline. Design mobil-først: betjening med én hånd, store trykflader og intet, der kræver hover.
+Byg appen i React, Vite og TypeScript som en statisk side på GitHub Pages. Den skal kunne installeres som PWA, så den ligger på hjemmeskærmen og virker offline. Design mobil-først: betjening med én hånd, store trykflader og intet, der kræver hover. Når en ny version er hentet, står "Opdatér" øverst på alle sider uden for en session.
 
 ```text
 src/

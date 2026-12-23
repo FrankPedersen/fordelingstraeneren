@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      // En ny version vises som en knap på forsiden i stedet for at genindlæse midt i en session.
+      // En ny version vises som en knap øverst på siderne i stedet for at genindlæse midt i en session.
       registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
