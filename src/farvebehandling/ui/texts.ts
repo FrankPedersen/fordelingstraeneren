@@ -65,6 +65,8 @@ const DA = {
   best: '✓ Bedste linje',
   equal: 'lige god',
   mixed: 'Chancen kræver, at du blander mellem to linjer.',
+  mixedTable: (letters: string) =>
+    `Linje ${letters} kræver blandet spil. Søjlerne og sidningstabellen viser kun én af spillemåderne; chancen på linjekortet er den rigtige.`,
   chanceOf: (goal: number) => `Chance for ${goal} stik`,
 
   reaches: 'målet nås',
@@ -678,6 +680,8 @@ const EN: Texts = {
   best: '✓ Best line',
   equal: 'equally good',
   mixed: 'The chance requires you to mix between two lines.',
+  mixedTable: (letters: string) =>
+    `Line ${letters} requires mixed play. The bars and the layout table show only one way of playing; the chance on the line card is the right one.`,
   chanceOf: (goal: number) => `Chance of ${goal} ${goal === 1 ? 'trick' : 'tricks'}`,
 
   reaches: 'goal made',

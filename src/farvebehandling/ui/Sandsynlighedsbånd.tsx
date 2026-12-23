@@ -14,6 +14,13 @@ const percent = (p: number) => `${formatDecimal(100 * p, 2)} %`;
 /** Felter smallere end 5 % har ikke plads til tegnet; det står der stadig, men kun for skærmlæsere (som på artboardet). */
 const MIN_SYMBOL = 0.05;
 
+/** En linje med blandet spil har kun én spillemåde i søjler og tabel, så de passer ikke med linjens chance. */
+export function MixedNote({ lines }: { lines: readonly LineView[] }) {
+  const mixed = lines.filter((l) => l.mixed).map((l) => l.letter);
+  if (!mixed.length) return null;
+  return <p className="fb-note">{TEXT.mixedTable(mixed.join(', '))}</p>;
+}
+
 /**
  * Én vandret søjle pr. linje på 100 %, delt i sidninger efter deres chance. Felterne står i samme rækkefølge for alle
  * linjer; blåt felt (fb-hit) med fuld kant og ✓ = målet nås, orange felt (fb-miss) med stiplet kant og ✕ = målet nås
@@ -49,6 +56,7 @@ export function Sandsynlighedsbånd({ lines, fields, selected, onSelect }: Sands
           </div>
         </div>
       ))}
+      <MixedNote lines={lines} />
       <p className="fb-note">{TEXT.legend}</p>
     </div>
   );

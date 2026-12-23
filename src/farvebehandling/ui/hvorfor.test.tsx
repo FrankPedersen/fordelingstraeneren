@@ -1,10 +1,12 @@
 // SPEC-farvebehandling-hvorfor.md, accepttest: de godkendte eksempler og alle kombinationer i banken.
 import { writeFileSync } from 'node:fs';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../../i18n';
 import { bandFields, linesForGoal } from '../analysis';
 import { bankItem, TEST_BANK } from '../testBank';
 import { whyText } from './hvorfor';
+import { Sandsynlighedsbånd } from './Sandsynlighedsbånd';
 
 const why = (id: string, goal: number) => {
   const item = bankItem(id);
@@ -35,6 +37,14 @@ describe('forklaringen af den bedste linje', () => {
     expect(why('J2-AK9543', 6)).toBe(
       'Linje A er 1,7 procentpoint bedre end linje B. Chancen for linje A kræver blandet spil, så sidningerne kan ikke forklare forskellen.',
     );
+  });
+
+  it('noterer ved søjlerne, at en blandet linje kun vises med én spillemåde', () => {
+    const item = bankItem('J2-AK9543');
+    const lines = linesForGoal(item, 6);
+    const fields = bandFields(item, lines).filter((f) => f.probability > 0);
+    const html = renderToStaticMarkup(<Sandsynlighedsbånd lines={lines} fields={fields} selected={null} onSelect={() => {}} />);
+    expect(html).toContain('Linje A kræver blandet spil. Søjlerne og sidningstabellen viser kun én af spillemåderne');
   });
 
   it('siger "næsten lige gode", når tallene ikke er ens, og sætter komma før "når"', () => {

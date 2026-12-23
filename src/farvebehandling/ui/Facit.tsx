@@ -12,7 +12,7 @@ import { Linjekort } from './Linjekort';
 import { FørsteRunde, handsOf, letteredLines } from './Opgave';
 import { Resultatkort } from './Resultatkort';
 import { Rumkort } from './Rumkort';
-import { Sandsynlighedsbånd } from './Sandsynlighedsbånd';
+import { MixedNote, Sandsynlighedsbånd } from './Sandsynlighedsbånd';
 import { PlayResult, SpilSelv } from './SpilSelv';
 import { LedigeFacit } from './Ledige';
 import { SplitFacit } from './Splitprocenter';
@@ -158,6 +158,7 @@ function LineFacit({ task, answer, graded, reward, place, onNext }: FacitProps &
               <InfoList topics={TEXT.help.layoutsList} />
             </Info>
           </div>
+          <MixedNote lines={lines} />
           <GroupingButtons grouping={grouping} onChange={setGrouping} />
           <LayoutList fields={fields} lines={lines} selected={selected} onSelect={setSelected} grouping={grouping} />
         </section>

@@ -56,3 +56,4 @@ Skal reserven (de største sidninger med procent) bruges, når ingen kort sætni
 - "Lige gode" skrives kun, når tallene er ens; ellers "næsten lige gode". Komma før "når" efter "Kun linje X vinder".
 - Kontrollen fejler nu også, hvis forskellen ikke kan findes i sidningerne (afrunding højst 0,1).
 - Vinder kun den bedste linje ekstra sidninger, er deres procent den samme størrelse som forskellen. Så står tallet kun én gang (forskellen mellem linjekortenes chancer), og procenten i parentes udelades; 0,1 i afrunding kunne ellers ligne en regnefejl. Har begge linjer egne sidninger, beholdes procenterne.
+- Blandede linjer: under søjlerne (og på "Hvorfor"-siden over tabellen) står en note om, at kun én af spillemåderne vises, og at linjekortets chance er den rigtige.
