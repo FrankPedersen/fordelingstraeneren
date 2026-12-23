@@ -22,6 +22,9 @@ const ALLE = /./;
 
 export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
   da: [
+    // Ingen henvisning til Planen der vinder (Franks valg 23. dec. 2026).
+    { steder: ALLE, fra: "Et selvstændigt spor om regnskabet før første stik bygget på kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Med egen daglig session, streak og XP.", til: ["Et selvstændigt spor om regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Med egen daglig session, streak og XP."] },
+    { steder: ALLE, fra: "Spilplan træner regnskabet før første stik bygget på kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Facit viser regnskabet farve for farve, kilderne med chancer fra Farvebehandlings løser og dobbeltdummy med alle fire hænder.", til: ["Spilplan træner regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Facit viser regnskabet farve for farve, kilderne med chancer fra Farvebehandlings løser og dobbeltdummy med alle fire hænder."] },
     // Ingen henvisning til "bogen" i Spilplan (Franks valg 23. dec. 2026).
     { steder: /^spilplan$/, fra: "er første opgave bogens spil.", til: ["Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave en fast øvehånd. Sessionerne i Vælg selv giver også XP og tæller i streaken."] },
     { steder: /^spilplan$/, fra: "Reglerne fra kapitel 2", til: ["Reglerne, som facit i alle fire opgavetyper følger. Chancerne for farverne er regnet for hver farve for sig med Farvebehandlings løser."] },
@@ -132,6 +135,9 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     },
   ],
   en: [
+    // Ingen henvisning til Planen der vinder (Franks valg 23. dec. 2026).
+    { steder: ALLE, fra: "A separate track about the count before the first trick, based on chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. With its own daily session, streak and XP.", til: ["A separate track about the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. With its own daily session, streak and XP."] },
+    { steder: ALLE, fra: "Game plan trains the count before the first trick, based on chapter 2 of Planen der vinder: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. The solution shows the count suit by suit, the sources with odds from the Suit combinations solver and double dummy with all four hands.", til: ["Game plan trains the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. The solution shows the count suit by suit, the sources with odds from the Suit combinations solver and double dummy with all four hands."] },
     // Ingen henvisning til "bogen" i Spilplan (Franks valg 23. dec. 2026).
     { steder: /^spilplan$/, fra: "the first task is a deal from the book.", til: ["Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a fixed practice deal. Sessions of one type also give XP and count in the streak."] },
     { steder: /^spilplan$/, fra: "The rules from chapter 2", til: ["The rules which the solution in all four task types follows. The odds for the suits are computed for each suit on its own with the Suit combinations solver."] },

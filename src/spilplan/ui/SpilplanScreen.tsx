@@ -297,9 +297,7 @@ function Forside({ saved, update, onStart, onTeknikker, onHelt, onSettings }: Fo
           <h1>{T.titel}</h1>
           <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
         </div>
-        <p className="sp-intro">
-          {T.intro} <em>{T.bog}</em>.
-        </p>
+        <p className="sp-intro">{T.intro}</p>
       </header>
       <div className={`stats sp-stats ${SPALTE.venstre}`}>
         <div className="stat">
