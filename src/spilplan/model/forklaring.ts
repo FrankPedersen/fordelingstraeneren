@@ -180,8 +180,8 @@ export function forbehold(r: Regnskab): Tekst[] {
   const ud: Tekst[] = [{ da: 'Chancerne gælder farven for sig, a priori og med ubegrænsede forbindelser.', en: 'The odds apply to the suit on its own, a priori and with unlimited entries.' }];
   if (r.art === 'farve' && r.trumfningerIAlt > 0) {
     ud.push({
-      da: 'Trumfning regnes som sikker: det er ikke regnet med, at modparten trumfer over, eller at trumfen skal trækkes først.',
-      en: 'Ruffs count as sure: overruffs and drawing trumps first are not taken into account.',
+      da: 'Trumfning regnes som sikker: det er ikke regnet med, at modparten trumfer over, eller at trumfen skal trækkes først. Det øves i "Træk trumf eller vent?".',
+      en: 'Ruffs count as sure: overruffs and drawing trumps first are not taken into account. That is practised in "Draw trumps or wait?".',
     });
   }
   if (r.art === 'sans') {

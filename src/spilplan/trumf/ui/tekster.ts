@@ -1,0 +1,114 @@
+import { tx } from '../../../i18n';
+import type { InfoTopic } from '../../../ui/Info';
+import type { Tekst } from '../../model/forklaring';
+import type { Svar } from '../trumf';
+
+/** Al tekst til "Træk trumf eller vent?". */
+export const TT = {
+  titel: () => tx('Træk trumf eller vent?', 'Draw trumps or wait?'),
+  intro: () => tx('Udspillet ligger på bordet. Du vælger, hvad der skal ske, før modparten får trumferne at se.', 'The lead is on the table. You choose what comes first in the trump contract.'),
+  loest: (n: number, af: number) => tx(`${n} af ${af} løst`, `${n} of ${af} solved`),
+  start: () => tx('Start med spil 1', 'Start with deal 1'),
+  fortsaet: (n: number) => tx(`Fortsæt med spil ${n}`, `Continue with deal ${n}`),
+  igen: () => tx('Gå igennem spillene igen', 'Go through the deals again'),
+  spilAf: (n: number, af: number) => tx(`Spil ${n} af ${af}`, `Deal ${n} of ${af}`),
+  hjaelp: (): InfoTopic[] => [
+    {
+      id: 'hvad',
+      title: tx('Hvad øves?', 'What is practised?'),
+      text: tx('Hvornår trumf skal trækkes, og hvornår det skal vente. Du er Syd og spilfører i 4♠ eller 4♥.', 'When to draw trumps and when to wait. You are South, declarer in 4♠ or 4♥.'),
+    },
+    {
+      id: 'regel',
+      title: tx('Huskereglen', 'The rule of thumb'),
+      text: tx('Trumf trækkes, medmindre der er en grund til at vente. Grunden kan være trumfning på bordet, et afkast eller en sidefarve, der bruger bordets indkomst.', "Trumps are drawn unless there is a reason to wait. The reason may be a ruff in dummy, a discard or a side suit that needs dummy's entry."),
+    },
+    {
+      id: 'tal',
+      title: tx('Hvor kommer tallene fra?', 'Where do the numbers come from?'),
+      text: tx('Planen er prøvet i tilfældige fordelinger af modpartens kort med bedste modspil. Resten af spillet er regnet med åbne kort, så tallene er lidt i spilførerens favør.', "The plan is tried on random layouts of the defenders' cards against best defence. The rest of the play is computed with open cards, so the numbers favour declarer slightly."),
+    },
+  ],
+  spoergsmaal: () => tx('Hvad gør du først?', 'What do you do first?'),
+  svar: (s: Svar) =>
+    ({
+      traek: tx('Træk trumf nu', 'Draw trumps now'),
+      trumf: tx('Trumf tabere på bordet først', 'Ruff losers in dummy first'),
+      afkast: tx('Hent et afkast først', 'Take a discard first'),
+      rejs: tx('Rejs en sidefarve først', 'Set up a side suit first'),
+    })[s],
+  udspil: (kort: string) => tx(`Udspil ${kort}`, `Lead ${kort}`),
+  midte: (kontrakt: string, udspil: string) => tx(`${kontrakt} · Udspil ${udspil}`, `${kontrakt} · Lead ${udspil}`),
+  rigtigt: (xp: number) => (xp > 0 ? tx(`✓ Rigtigt · +${xp} XP`, `✓ Right · +${xp} XP`) : tx('✓ Rigtigt', '✓ Right')),
+  forkert: (s: string) => tx(`✗ Ikke her. Svaret er: ${s}.`, `✗ Not here. The answer is: ${s}.`),
+  tal: (s: string, n: number, af: number) => tx(`${s}: kontrakten holdt i ${n} af ${af} prøvede fordelinger.`, `${s}: the contract made in ${n} of ${af} tried layouts.`),
+  proevIgen: () => tx('Prøv igen', 'Try again'),
+  naeste: () => tx('Næste spil', 'Next deal'),
+  tilFacit: () => tx('Tilbage til facit', 'Back to the answer'),
+  tilbage: () => tx('Tilbage til Spilplan', 'Back to Game plan'),
+  spilSelv: () => tx('Spil spillet selv', 'Play the deal yourself'),
+  spilIgen: () => tx('Spil det igen', 'Play it again'),
+  dinTur: (spiller: string) => tx(`${spiller} skal spille et kort`, `${spiller} to play a card`),
+  modspil: () => tx('Modspillet spiller …', 'The defenders play …'),
+  stik: (ns: number, krav: number) => tx(`Nord–Syd har ${ns} af de ${krav} stik, der kræves.`, `North–South have ${ns} of the ${krav} tricks needed.`),
+  resultat: (ns: number, krav: number) =>
+    ns >= krav ? tx(`Kontrakten holdt med ${ns} stik.`, `The contract made with ${ns} tricks.`) : tx(`Kontrakten gik ned med ${ns} stik.`, `The contract failed with ${ns} tricks.`),
+  fejl: () => tx('Modspillet kunne ikke regnes; spillet kan spilles igen.', 'The defence could not be computed; the deal can be played again.'),
+  bordet: () => tx('Nord · bordet', 'North · dummy'),
+  vest: () => tx('Vest', 'West'),
+  oest: () => tx('Øst', 'East'),
+  syd: () => tx('Syd · dig', 'South · you'),
+  kort: (n: number) => tx(`${n} kort`, `${n} cards`),
+};
+
+/** Forklaringen pr. spil: hvorfor og planen. Honnører skrives E K D B. */
+export const FORKLARING: Record<string, { hvorfor: Tekst; plan: Tekst }> = {
+  v01: {
+    hvorfor: { da: 'Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to hjertere på bordet. Trækkes trumf først, er bordets trumfer væk.', en: "There are eight sure tricks and ten are needed. The last two come from ruffing two hearts in dummy. If trumps are drawn first, dummy's trumps are gone." },
+    plan: { da: '♣E, ♥E og en hjerter trumfet på bordet, ind på hånden og den sidste hjerter trumfet. Derefter trækkes trumf.', en: 'The ♣A, the ♥A and a heart ruff in dummy, back to hand and ruff the last heart. Then trumps are drawn.' },
+  },
+  v02: {
+    hvorfor: { da: 'Der er ni sikre stik. Det tiende er en hjertertrumfning på bordet, hvor der kun er to hjertere.', en: 'There are nine sure tricks. The tenth is a heart ruff in dummy, which has only two hearts.' },
+    plan: { da: '♥E og en hjerter mere. Når hjerteren er væk på bordet, trumfes den tredje, og derefter trækkes trumf.', en: 'The ♥A and another heart. When dummy is out of hearts, the third one is ruffed, and then trumps are drawn.' },
+  },
+  v03: {
+    hvorfor: { da: 'Bordet har kun én ruder. To rudertrumfninger på bordet giver de to manglende stik, men kun hvis trumferne stadig er der.', en: 'Dummy has only one diamond. Two diamond ruffs in dummy give the two missing tricks, but only while the trumps are still there.' },
+    plan: { da: '♦E, ruder trumfet på bordet, ind på hånden og endnu en rudertrumfning. Derefter trækkes trumf.', en: 'The ♦A, a diamond ruff in dummy, back to hand and another diamond ruff. Then trumps are drawn.' },
+  },
+  n01: {
+    hvorfor: { da: 'Stikkene er der allerede, selv om modparten får tre klørstik. Tages hjerterne først, kan en modspiller uden flere hjertere trumfe en af dem.', en: 'The tricks are already there, even with three club losers. If the hearts are cashed first, a defender who runs out can ruff one.' },
+    plan: { da: 'Trumf i tre runder, derefter hjerterne.', en: 'Three rounds of trumps, then the hearts.' },
+  },
+  n02: {
+    hvorfor: { da: 'Der er ti stik fra toppen: fem trumfer, fire rudere og ♣E. Tages ruderne først, kan modparten trumfe en af dem.', en: 'There are ten top tricks: five trumps, four diamonds and the ♣A. If the diamonds are cashed first, a defender can ruff one.' },
+    plan: { da: 'Trumf, til modparten er tom, derefter ruder.', en: 'Trumps until the defenders have none, then diamonds.' },
+  },
+  n03: {
+    hvorfor: { da: 'Ti stik ligger klar, selv om modparten får tre klørstik. Trækkes trumf først, kan hjerterne ikke blive trumfet.', en: 'Ten tricks are ready, even with three club losers. With trumps drawn first, the hearts cannot be ruffed.' },
+    plan: { da: 'Trumf først, derefter hjerterne.', en: 'Trumps first, then the hearts.' },
+  },
+  a01: {
+    hvorfor: { da: 'Der er fire mulige tabere: ♠E, en ruder og to klør. Den tredje hjerter kan tage en af dem, men kun før modparten kommer ind på ♠E.', en: 'There are four possible losers: the ♠A, a diamond and two clubs. The third heart can take care of one, but only before the defenders get in with the ♠A.' },
+    plan: { da: '♦E, derefter ♥E, ♥K og ♥D med en taber kastet af. Så trækkes trumf.', en: 'The ♦A, then the ♥A, ♥K and ♥Q, discarding a loser. Then trumps are drawn.' },
+  },
+  a02: {
+    hvorfor: { da: 'Der er fire mulige tabere: ♠E, to hjertere og en ruder. Den tredje klør kan tage en hjerter, før modparten kommer ind.', en: 'There are four possible losers: the ♠A, two hearts and a diamond. The third club can take a heart before the defenders get in.' },
+    plan: { da: '♦E, derefter klørhonnørerne med en hjerter kastet af. Så trækkes trumf.', en: 'The ♦A, then the club honours, discarding a heart. Then trumps are drawn.' },
+  },
+  a03: {
+    hvorfor: { da: 'Trumfesset mangler, og der er tabere i ruder og klør. Den tredje spar fra bordet tager en af dem, før modparten kommer ind.', en: "The trump ace is missing, and there are losers in diamonds and clubs. Dummy's third spade takes one of them before the defenders get in." },
+    plan: { da: '♦E, derefter ♠E, ♠K og ♠D med en taber kastet af. Så trækkes trumf.', en: 'The ♦A, then the ♠A, ♠K and ♠Q, discarding a loser. Then trumps are drawn.' },
+  },
+  r01: {
+    hvorfor: { da: 'Ruderen på bordet kan give de manglende stik, men ♦E skal ud først. ♠K er vejen ind til de rejste stik, så den må ikke bruges på at trække trumf.', en: "Dummy's diamonds can provide the missing tricks, but the ♦A has to go first. The ♠K is the way back to them, so it must not be spent drawing trumps." },
+    plan: { da: '♣E, derefter ♦4 fra hånden til bordet, og der fortsættes, til esset er ude. Så trækkes trumf, med ♠K som indkomst til resten af farven.', en: 'The ♣A, then the ♦4 to dummy, continuing until the ace is gone. Then trumps, keeping the ♠K as the entry to the rest of the suit.' },
+  },
+  r02: {
+    hvorfor: { da: 'Hjerteren på bordet kan give de manglende stik, men ♥E skal ud først. ♠K er vejen ind til de rejste stik, så den må ikke bruges på at trække trumf.', en: "Dummy's hearts can provide the missing tricks, but the ♥A has to go first. The ♠K is the way back to them, so it must not be spent drawing trumps." },
+    plan: { da: '♣E, derefter ♥4 fra hånden til bordet, og der fortsættes, til esset er ude. Så trækkes trumf, med ♠K som indkomst til resten af farven.', en: 'The ♣A, then the ♥4 to dummy, continuing until the ace is gone. Then trumps, keeping the ♠K as the entry to the rest of the suit.' },
+  },
+  r03: {
+    hvorfor: { da: 'Ruderen på bordet kan give de manglende stik, men ♦E skal ud først. ♥K er vejen ind til de rejste stik, så den må ikke bruges på at trække trumf.', en: "Dummy's diamonds can provide the missing tricks, but the ♦A has to go first. The ♥K is the way back to them, so it must not be spent drawing trumps." },
+    plan: { da: '♣E, derefter ♦4 fra hånden til bordet, og der fortsættes, til esset er ude. Så trækkes trumf, med ♥K som indkomst til resten af farven.', en: 'The ♣A, then the ♦4 to dummy, continuing until the ace is gone. Then trumps, keeping the ♥K as the entry to the rest of the suit.' },
+  },
+};
