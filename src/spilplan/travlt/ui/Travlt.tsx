@@ -36,8 +36,8 @@ export const TR = {
       id: 'spil',
       title: tx('Spillene', 'The deals'),
       text: tx(
-        'Udspillet ligger på bordet i 3NT, og du svarer på ét spørgsmål om tempo, hold-up eller den farlige hånd. Et spil giver 10 XP, første gang det besvares rigtigt.',
-        'The opening lead is on the table in 3NT, and you answer one question about tempo, hold-up or the danger hand. A deal gives 10 XP the first time it is answered correctly.',
+        'Udspillet ligger på bordet i 3NT, og du svarer på ét spørgsmål om tempo, hold-up, den farlige hånd eller rækkefølgen af chancer. Et spil giver 10 XP, første gang det besvares rigtigt.',
+        'The opening lead is on the table in 3NT, and you answer one question about tempo, hold-up, the danger hand or the order of chances. A deal gives 10 XP the first time it is answered correctly.',
       ),
     },
     {
@@ -49,11 +49,11 @@ export const TR = {
       ),
     },
   ],
-  intro: () => tx('Udspillet ligger på bordet i 3NT. Ét spørgsmål pr. spil om tempo, hold-up og den farlige hånd.', 'The opening lead is on the table in 3NT. One question per deal about tempo, hold-up and the danger hand.'),
+  intro: () => tx('Udspillet ligger på bordet i 3NT. Ét spørgsmål pr. spil om tempo, hold-up, den farlige hånd og rækkefølgen af chancer.', 'The opening lead is on the table in 3NT. One question per deal about tempo, hold-up, the danger hand and the order of chances.'),
   loest: (n: number, alle: number) => tx(`${n} af ${alle} spil er løst`, `${n} of ${alle} deals solved`),
   start: () => tx('Start (4 spil)', 'Start (4 deals)'),
   opgave: (i: number, n: number, t: string) => tx(`Opgave ${i} af ${n} · ${t}`, `Task ${i} of ${n} · ${t}`),
-  typer: (t: TravltType) => ({ farlig: tx('Den farlige hånd', 'The danger hand'), holdup: tx('Hold-up', 'Hold-up'), tempo: tx('Tempo', 'Tempo') })[t],
+  typer: (t: TravltType) => ({ farlig: tx('Den farlige hånd', 'The danger hand'), holdup: tx('Hold-up', 'Hold-up'), tempo: tx('Tempo', 'Tempo'), raekkefoelge: tx('Rækkefølge af chancer', 'Order of chances') })[t],
   nord: () => tx('Nord · bordet', 'North · dummy'),
   syd: () => tx('Syd · dig', 'South · you'),
   udspil: (k: string) => tx(`Udspil ${k}`, `Lead ${k}`),
@@ -66,6 +66,7 @@ export const TR = {
   forkert: (s: string) => tx(`✗ Forkert. ${s}`, `✗ Wrong. ${s}`),
   svarTekst: (p: TravltSpil) => {
     const s = tekst(p.svar[p.facit]);
+    if (p.type === 'raekkefoelge') return `${s}.`;
     if (p.type === 'farlig') return p.facit === 2 ? tx('Det er lige meget, hvem der kommer ind.', 'It does not matter who gets in.') : tx(`${s} må ikke komme ind.`, `${s} must not get in.`);
     if (p.type === 'holdup') return tx(`Esset tages ${s.toLowerCase()}.`, `The ace is taken ${s.toLowerCase()}.`);
     return tx(`Modparten må komme ind ${s.toLowerCase()}.`, `The opponents may get in ${s.toLowerCase()}.`);

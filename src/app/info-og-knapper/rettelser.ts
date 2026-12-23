@@ -41,7 +41,7 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     },
     // Hvem har travlt? i Spilplan (23. dec. 2026): et nyt kort med sin ⓘ.
     { steder: /^spilplan$/, fra: null, til: [
-      'Udspillet ligger på bordet i 3NT, og du svarer på ét spørgsmål om tempo, hold-up eller den farlige hånd. Et spil giver 10 XP, første gang det besvares rigtigt.',
+      'Udspillet ligger på bordet i 3NT, og du svarer på ét spørgsmål om tempo, hold-up, den farlige hånd eller rækkefølgen af chancer. Et spil giver 10 XP, første gang det besvares rigtigt.',
       'Hver plan følges uden at se modhænderne og prøves mod 1.000 fordelinger, der passer til udspillet og stik 1. Modspillet ser alle kort, så tallene er forsigtige.',
     ] },
     // Vælg et bestemt niveau i Fordeling (15. dec. 2026): et nyt kort med sin ⓘ.
@@ -157,7 +157,7 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
       ],
     },
     { steder: /^spilplan$/, fra: null, til: [
-      'The opening lead is on the table in 3NT, and you answer one question about tempo, hold-up or the danger hand. A deal gives 10 XP the first time it is answered correctly.',
+      'The opening lead is on the table in 3NT, and you answer one question about tempo, hold-up, the danger hand or the order of chances. A deal gives 10 XP the first time it is answered correctly.',
       'Each plan is followed without seeing the defenders’ hands and tried on 1,000 layouts that fit the lead and trick 1. The defenders see all cards, so the numbers are cautious.',
     ] },
     { steder: /^fordeling$/, fra: null, til: ['A session with four tasks of one level, also one above your own. The answers give no XP and no streak and change neither your level nor the boxes of your items. Today’s training is on the left.'] },

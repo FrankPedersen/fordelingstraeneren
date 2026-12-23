@@ -1176,6 +1176,498 @@
     "B": "C",
     "C": "H"
    }
+  },
+  {
+   "id": "r1",
+   "type": "raekkefoelge",
+   "negativ": false,
+   "kontrakt": "3NT",
+   "pbn": "N:AKQ4.7532.K43.84 863.JT84.T87.952 752.AQ6.AQ52.A63 JT9.K9.J96.KQJT7",
+   "udspil": "CK",
+   "sekvens": true,
+   "stik": [
+    [
+     "CK",
+     "C4",
+     "C2",
+     "C3"
+    ],
+    [
+     "CQ",
+     "C8",
+     "C5",
+     "C6"
+    ],
+    [
+     "CJ",
+     null,
+     "C9",
+     "CA"
+    ]
+   ],
+   "facit": 2,
+   "plan": 2,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♥ med det samme",
+     "en": "The ♥ finesse at once"
+    },
+    {
+     "da": "♠ og ♦ toppes uden knibning",
+     "en": "The ♠ and the ♦ are cashed, no finesse"
+    },
+    {
+     "da": "♠ og ♦ toppes, til sidst knibningen i ♥",
+     "en": "The ♠ and the ♦ are cashed, and the ♥ finesse last"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♥ med det samme",
+      "en": "The ♥ finesse at once"
+     },
+     "holdt": 564,
+     "vist": 7
+    },
+    {
+     "navn": {
+      "da": "♠ og ♦ toppes uden knibning",
+      "en": "The ♠ and the ♦ are cashed, no finesse"
+     },
+     "holdt": 724,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♠ og ♦ toppes, til sidst knibningen i ♥",
+      "en": "The ♠ and the ♦ are cashed, and the ♥ finesse last"
+     },
+     "holdt": 818,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "C",
+    "A": "H",
+    "B": "S",
+    "C": "D"
+   }
+  },
+  {
+   "id": "r2",
+   "type": "raekkefoelge",
+   "negativ": false,
+   "kontrakt": "3NT",
+   "pbn": "N:84.AKQ4.K4.75432 952.T98.JT9.JT98 A63.752.AQ52.AQ6 KQJT7.J63.8763.K",
+   "udspil": "SK",
+   "sekvens": true,
+   "stik": [
+    [
+     "SK",
+     "S4",
+     "S2",
+     "S3"
+    ],
+    [
+     "SQ",
+     "S8",
+     "S5",
+     "S6"
+    ],
+    [
+     "SJ",
+     null,
+     "S9",
+     "SA"
+    ]
+   ],
+   "facit": 1,
+   "plan": 1,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♣ med det samme",
+     "en": "The ♣ finesse at once"
+    },
+    {
+     "da": "♥ toppes, derefter knibningen i ♣",
+     "en": "The ♥ are cashed, then the ♣ finesse"
+    },
+    {
+     "da": "♥ toppes uden knibning",
+     "en": "The ♥ are cashed, no finesse"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♣ med det samme",
+      "en": "The ♣ finesse at once"
+     },
+     "holdt": 551,
+     "vist": 8
+    },
+    {
+     "navn": {
+      "da": "♥ toppes, derefter knibningen i ♣",
+      "en": "The ♥ are cashed, then the ♣ finesse"
+     },
+     "holdt": 715,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "♥ toppes uden knibning",
+      "en": "The ♥ are cashed, no finesse"
+     },
+     "holdt": 556,
+     "vist": 10
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "C",
+    "B": "H",
+    "C": "D"
+   }
+  },
+  {
+   "id": "r3",
+   "type": "raekkefoelge",
+   "negativ": false,
+   "kontrakt": "3NT",
+   "pbn": "N:84.753.KQ43.AKT3 952.JT84.T87.765 A63.AQ62.A65.Q42 KQJT7.K9.J92.J98",
+   "udspil": "SK",
+   "sekvens": true,
+   "stik": [
+    [
+     "SK",
+     "S4",
+     "S2",
+     "S3"
+    ],
+    [
+     "SQ",
+     "S8",
+     "S5",
+     "S6"
+    ],
+    [
+     "SJ",
+     null,
+     "S9",
+     "SA"
+    ]
+   ],
+   "facit": 2,
+   "plan": 2,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♥ med det samme",
+     "en": "The ♥ finesse at once"
+    },
+    {
+     "da": "♣ og ♦ toppes uden knibning",
+     "en": "The ♣ and the ♦ are cashed, no finesse"
+    },
+    {
+     "da": "♣ og ♦ toppes, til sidst knibningen i ♥",
+     "en": "The ♣ and the ♦ are cashed, and the ♥ finesse last"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♥ med det samme",
+      "en": "The ♥ finesse at once"
+     },
+     "holdt": 578,
+     "vist": 7
+    },
+    {
+     "navn": {
+      "da": "♣ og ♦ toppes uden knibning",
+      "en": "The ♣ and the ♦ are cashed, no finesse"
+     },
+     "holdt": 608,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♣ og ♦ toppes, til sidst knibningen i ♥",
+      "en": "The ♣ and the ♦ are cashed, and the ♥ finesse last"
+     },
+     "holdt": 776,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "H",
+    "B": "C",
+    "C": "D"
+   }
+  },
+  {
+   "id": "r4",
+   "type": "raekkefoelge",
+   "negativ": false,
+   "kontrakt": "3NT",
+   "pbn": "N:AKQ.K432.7532.84 653.J97.JT84.952 J84.AQ85.AQ6.A63 T972.T6.K9.KQJT7",
+   "udspil": "CK",
+   "sekvens": true,
+   "stik": [
+    [
+     "CK",
+     "C4",
+     "C2",
+     "C3"
+    ],
+    [
+     "CQ",
+     "C8",
+     "C5",
+     "C6"
+    ],
+    [
+     "CJ",
+     null,
+     "C9",
+     "CA"
+    ]
+   ],
+   "facit": 1,
+   "plan": 1,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♦ med det samme",
+     "en": "The ♦ finesse at once"
+    },
+    {
+     "da": "♥ toppes, derefter knibningen i ♦",
+     "en": "The ♥ are cashed, then the ♦ finesse"
+    },
+    {
+     "da": "♥ toppes uden knibning",
+     "en": "The ♥ are cashed, no finesse"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♦ med det samme",
+      "en": "The ♦ finesse at once"
+     },
+     "holdt": 555,
+     "vist": 8
+    },
+    {
+     "navn": {
+      "da": "♥ toppes, derefter knibningen i ♦",
+      "en": "The ♥ are cashed, then the ♦ finesse"
+     },
+     "holdt": 847,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♥ toppes uden knibning",
+      "en": "The ♥ are cashed, no finesse"
+     },
+     "holdt": 749,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "C",
+    "A": "D",
+    "B": "S",
+    "C": "H"
+   }
+  },
+  {
+   "id": "r5",
+   "type": "raekkefoelge",
+   "negativ": true,
+   "kontrakt": "3NT",
+   "pbn": "N:KQJ4.753.84.AK32 983.KJ8.952.T874 A52.AQ62.A63.J65 T76.T94.KQJT7.Q9",
+   "udspil": "DK",
+   "sekvens": true,
+   "stik": [
+    [
+     "DK",
+     "D4",
+     "D2",
+     "D3"
+    ],
+    [
+     "DQ",
+     "D8",
+     "D5",
+     "D6"
+    ],
+    [
+     "DJ",
+     null,
+     "D9",
+     "DA"
+    ]
+   ],
+   "facit": 0,
+   "plan": 0,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♥ med det samme",
+     "en": "The ♥ finesse at once"
+    },
+    {
+     "da": "Der gives et stik fra i ♣ for at få et langt kort, derefter knibningen i ♥",
+     "en": "A ♣ trick is given up to set up a long card, then the ♥ finesse"
+    },
+    {
+     "da": "Der gives et stik fra i ♣ for at få et langt kort, uden knibning",
+     "en": "A ♣ trick is given up to set up a long card, with no finesse"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♥ med det samme",
+      "en": "The ♥ finesse at once"
+     },
+     "holdt": 545,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "Der gives et stik fra i ♣ for at få et langt kort, derefter knibningen i ♥",
+      "en": "A ♣ trick is given up to set up a long card, then the ♥ finesse"
+     },
+     "holdt": 292,
+     "vist": 7
+    },
+    {
+     "navn": {
+      "da": "Der gives et stik fra i ♣ for at få et langt kort, uden knibning",
+      "en": "A ♣ trick is given up to set up a long card, with no finesse"
+     },
+     "holdt": 97,
+     "vist": 7
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "D",
+    "A": "H",
+    "B": "C",
+    "C": "S"
+   }
+  },
+  {
+   "id": "r6",
+   "type": "raekkefoelge",
+   "negativ": true,
+   "kontrakt": "3NT",
+   "pbn": "N:84.7532.AKQJ.654 952.KJ8.983.J987 A63.AQ6.762.AK32 KQJT7.T94.T54.QT",
+   "udspil": "SK",
+   "sekvens": true,
+   "stik": [
+    [
+     "SK",
+     "S4",
+     "S2",
+     "S3"
+    ],
+    [
+     "SQ",
+     "S8",
+     "S5",
+     "S6"
+    ],
+    [
+     "SJ",
+     null,
+     "S9",
+     "SA"
+    ]
+   ],
+   "facit": 0,
+   "plan": 0,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♥ med det samme",
+     "en": "The ♥ finesse at once"
+    },
+    {
+     "da": "Der gives et stik fra i ♣ for at få et langt kort, derefter knibningen i ♥",
+     "en": "A ♣ trick is given up to set up a long card, then the ♥ finesse"
+    },
+    {
+     "da": "Der gives et stik fra i ♣ for at få et langt kort, uden knibning",
+     "en": "A ♣ trick is given up to set up a long card, with no finesse"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♥ med det samme",
+      "en": "The ♥ finesse at once"
+     },
+     "holdt": 549,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "Der gives et stik fra i ♣ for at få et langt kort, derefter knibningen i ♥",
+      "en": "A ♣ trick is given up to set up a long card, then the ♥ finesse"
+     },
+     "holdt": 45,
+     "vist": 8
+    },
+    {
+     "navn": {
+      "da": "Der gives et stik fra i ♣ for at få et langt kort, uden knibning",
+      "en": "A ♣ trick is given up to set up a long card, with no finesse"
+     },
+     "holdt": 31,
+     "vist": 8
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "H",
+    "B": "C",
+    "C": "D"
+   }
   }
  ]
 }

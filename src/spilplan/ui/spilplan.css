@@ -727,7 +727,11 @@
 }
 
 /* Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): udspillet står på et hvidt mærke, så ♥ og ♦ kan være røde. */
+/* midten er kun så bred som udspilsmærket, så en femfarve med 10'eren kan stå ved siden af på 320 px */
 .sp-travlt-midt {
+  width: auto;
+  min-width: 0;
+  padding-inline: var(--space-4);
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: none;
   justify-items: center;
@@ -744,6 +748,17 @@
 
 .sp-udspil .suit-red {
   color: var(--card-red);
+}
+
+@media (max-width: 359px) {
+  .sp-travlt-midt {
+    max-width: 76px;
+    text-align: center;
+  }
+
+  .sp-travlt-midt .sp-udspil {
+    white-space: normal;
+  }
 }
 
 .sp-travlt-meldinger {

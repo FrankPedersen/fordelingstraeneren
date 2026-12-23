@@ -9,6 +9,7 @@ udspillet og stik 1; modspillet spiller med dobbeltdummy (endplay). Filen rettes
     tools/udspil/.venv/bin/python tools/spilplan/travlt.py --antal 100 --kun t1   (hurtig prøve, skriver intet)
 """
 import argparse
+import itertools
 import json
 import random
 from multiprocessing import Pool
@@ -219,6 +220,211 @@ def koer(spil, politik, udspilsfarve):
     return spil.ns
 
 
+# ---------------------------------------------------------------- rækkefølgen af chancer
+# Planerne her kigger aldrig i modhænderne: en "vinder" er et kort, der er højere end alle de kort, modparten har
+# tilbage, og det kan spilføreren se af de spillede kort. Spiller modparten ud, vælger dobbeltdummy Nord–Syds kort.
+
+PARTNER = {"N": "S", "S": "N"}
+
+
+def er_vinder(spil, k):
+    return all(v(x) < v(k) for p in "EW" for x in spil.h[p] if x[0] == k[0])
+
+
+def vindere(spil, p, f):
+    return [k for k in i_farven(spil, p, f) if er_vinder(spil, k)]
+
+
+def over_til(spil, til, undgaa=(), orden=FARVER):
+    """Et udspil, der går over til makkerens vinder i en anden farve (en forbindelse); None, hvis der ingen er."""
+    p = spil.tur()
+    for f in sorted(orden, key=lambda f: f in undgaa):
+        lave = [k for k in i_farven(spil, p, f) if not er_vinder(spil, k)]
+        if lave and vindere(spil, til, f):
+            return lav(lave)
+    return None
+
+
+def top_udspil(spil, f, orden=FARVER, slut=None):
+    """Næste udspil, når farven toppes: den korte hånds vindere først. None, når der ikke kan spilles en vinder."""
+    p = spil.tur()
+    m = PARTNER[p]
+    mine, makkers = vindere(spil, p, f), vindere(spil, m, f)
+    kort = i_farven(spil, p, f)
+    if not mine and not makkers:
+        return None
+    if slut and mine and makkers:  # vinderen i hånden `slut` gemmes til sidst
+        if p != slut:
+            return hoej(mine)
+        lave = [k for k in kort if k not in mine]
+        if lave:
+            return lav(lave)
+    if makkers and (not mine or len(i_farven(spil, m, f)) < len(kort)):
+        if not kort:
+            return over_til(spil, m, (f,), orden)
+        lave = [k for k in kort if k not in mine]
+        return lav(lave or kort)
+    return hoej(mine)
+
+
+class Toppes:
+    def __init__(self, farve):
+        self.farve = farve
+
+    def udspil(self, spil, orden, slut=None):
+        return top_udspil(spil, self.farve, orden, slut)
+
+
+class Rejses:
+    """Der gives ét stik fra i farven (lille fra begge hænder), og derefter indkasseres vinderne."""
+
+    def __init__(self, farve):
+        self.farve, self.gjort, self.dukker = farve, False, False
+
+    def udspil(self, spil, orden, slut=None):
+        f = self.farve
+        if self.gjort:
+            return top_udspil(spil, f, orden, slut)
+        p = spil.tur()
+        kort = i_farven(spil, p, f)
+        if not kort:
+            return over_til(spil, PARTNER[p], (f,), orden)
+        self.gjort = self.dukker = True
+        return lav(kort)
+
+
+class Knibes:
+    """Lille fra bordet mod hånden med E D: der lægges damen, medmindre kongen kommer i 2. hånd."""
+
+    def __init__(self, farve):
+        self.farve, self.gjort = farve, False
+
+    def udspil(self, spil, orden, slut=None):
+        f = self.farve
+        if self.gjort:
+            return None
+        if spil.tur() == "N":
+            if not i_farven(spil, "N", f) or f + "Q" not in spil.h["S"]:
+                return None
+            self.gjort = True
+            return lav(i_farven(spil, "N", f))
+        return over_til(spil, "N", (f,), orden)
+
+
+def kontant(spil, mangler):
+    """Første udspil i en række vindere, der sikkert giver `mangler` stik mere (None, hvis den ikke findes). Et langt
+    kort tælles først, når modparten kan have højst lige så mange kort i farven, som der er vindere at spille først."""
+    if mangler <= 0:
+        return None
+    ns = {p: tuple(sorted(spil.h[p])) for p in "NS"}
+    ew = {f: sorted((v(k) for p in "EW" for k in spil.h[p] if k[0] == f)) for f in FARVER}
+    graense = 0
+    for f in FARVER:
+        top = ew[f][-1] if ew[f] else -1
+        egne = [k for p in "NS" for k in ns[p] if k[0] == f]
+        vind = sum(v(k) > top for k in egne)
+        laengde = max(sum(k[0] == f for k in ns[p]) for p in "NS")
+        graense += laengde if vind >= len(ew[f]) else min(vind, laengde)
+    if graense < mangler:
+        return None
+    husk = {}
+
+    def soeg(n, s, p, rest, ew_):
+        if rest == 0:
+            return True
+        noegle = (n, s, p, rest, ew_)
+        if noegle in husk:
+            return False
+        mine, makkers = (n, s) if p == "N" else (s, n)
+        for f, k_ew in zip(FARVER, ew_):
+            egne = [k for k in mine if k[0] == f]
+            if not egne:
+                continue
+            top = k_ew[-1] if k_ew else -1
+            andre = [k for k in makkers if k[0] == f]
+            traek = []
+            vind = [k for k in egne if v(k) > top]
+            if vind:
+                k = max(vind, key=v)
+                traek.append((k, lav(andre) if andre else None, p))
+            vind_m = [k for k in andre if v(k) > top]
+            if vind_m:
+                traek.append((lav(egne), max(vind_m, key=v), PARTNER[p]))
+            for udspil, svar, naeste in traek:
+                a = [k for k in mine if k != udspil]
+                b = list(makkers)
+                if svar is None and b:
+                    svar = min(b, key=lambda k: (v(k) > (ew_[FARVER.index(k[0])][-1] if ew_[FARVER.index(k[0])] else -1), v(k)))
+                if svar is not None:
+                    b.remove(svar)
+                nyt = tuple(x[1:] if g == f else x for g, x in zip(FARVER, ew_))
+                nn, ss = (tuple(a), tuple(b)) if p == "N" else (tuple(b), tuple(a))
+                if soeg(nn, ss, naeste, rest - 1, nyt):
+                    husk["traek"] = udspil
+                    return True
+        husk[noegle] = True
+        return False
+
+    if soeg(ns["N"], ns["S"], spil.tur(), mangler, tuple(tuple(ew[f]) for f in FARVER)):
+        return husk["traek"]
+    return None
+
+
+class Chancer:
+    """En plan: trinene i rækkefølge og til sidst de vindere, der er tilbage, i farveordenen `orden`. Så snart de ni
+    stik kan indkasseres sikkert, gøres det."""
+
+    def __init__(self, trin, orden=FARVER):
+        """`orden`: farverne for de sidste vindere; et "N" bagefter: farverne toppes, så Nord har udspillet til sidst."""
+        self.trin, self.i, self.knib, self.duk = trin, 0, False, False
+        self.orden, self.slut = orden[:4], orden[4:] or None
+
+    def __call__(self, spil):
+        p = spil.tur()
+        if not spil.stik:
+            self.knib = self.duk = False
+            kort = kontant(spil, 9 - spil.ns)
+            if kort is not None:
+                return kort
+            while self.i < len(self.trin):
+                t = self.trin[self.i]
+                kort = t.udspil(spil, self.orden, self.slut)
+                if kort is not None:
+                    if isinstance(t, Knibes) and t.gjort:
+                        self.knib = p == "N" and kort[0] == t.farve
+                        self.i += 1
+                    if isinstance(t, Rejses) and t.dukker:
+                        self.duk, t.dukker = True, False
+                    return kort
+                self.i += 1
+            for f in self.orden:
+                kort = top_udspil(spil, f, self.orden)
+                if kort is not None:
+                    return kort
+            return lav(spil.lovlige())
+        if spil.stik[0][0] not in "NS" or len(spil.stik) != 2:
+            return None
+        f = spil.stik[0][1][0]
+        kort = i_farven(spil, p, f)
+        if not kort:
+            return None
+        if self.duk:
+            return lav(kort)
+        foerste, anden = spil.stik[0][1], spil.stik[1][1]
+        if self.knib:
+            dame = f + "Q"
+            if dame in kort and anden != f + "K":
+                return dame
+        slaa = max(v(foerste), v(anden) if anden[0] == f else -1)
+        fra_makker_vinder = er_vinder(spil, foerste) and (anden[0] != f or v(anden) < v(foerste))
+        if not fra_makker_vinder:
+            over = [k for k in kort if v(k) > slaa and er_vinder(spil, k)]
+            if over:
+                return lav(over)
+        lave = [k for k in kort if not er_vinder(spil, k)]
+        return lav(lave or kort)
+
+
 # ---------------------------------------------------------------- skabelonerne
 # Farverne hedder her L (udspilsfarven), A, B og C; de byttes til ♠ ♥ ♦ ♣ med spillets seed.
 
@@ -312,6 +518,63 @@ def tempo(s):
                       "West has %s {L}. How many times can the opponents get the lead without endangering the contract?" % antal[1]))
 
 
+def plan_trin(navn, F):
+    """'BCK': farve B toppes, så farve C, og til sidst knibningen i farve A; 'bK': der gives et stik fra i farve B."""
+    return [Knibes(F["A"]) if x == "K" else Rejses(F[x.upper()]) if x.islower() else Toppes(F[x]) for x in navn]
+
+
+def plan_navn(navn):
+    farver = [x for x in navn if x != "K"]
+    if navn != "K" and farver[0].islower():
+        f = "{%s}" % farver[0].upper()
+        if "K" not in navn:
+            return t("Der gives et stik fra i %s for at få et langt kort, uden knibning" % f,
+                     "A %s trick is given up to set up a long card, with no finesse" % f)
+        return t("Der gives et stik fra i %s for at få et langt kort, derefter knibningen i {A}" % f,
+                 "A %s trick is given up to set up a long card, then the {A} finesse" % f)
+    if not farver:
+        return t("Knibningen i {A} med det samme", "The {A} finesse at once")
+    da = " og ".join("{%s}" % f for f in farver)
+    en_ = " and ".join("the {%s}" % f for f in farver)
+    en_ = en_[0].upper() + en_[1:]
+    if "K" not in navn:
+        return t(da + " toppes uden knibning", en_ + " are cashed, no finesse")
+    if navn[0] == "K":
+        return t("Knibningen i {A} først, derefter toppes " + da, "The {A} finesse first, then " + en_[0].lower() + en_[1:] + " are cashed")
+    til = ", til sidst knibningen i {A}" if len(farver) > 1 else ", derefter knibningen i {A}"
+    til_en = ", and the {A} finesse last" if len(farver) > 1 else ", then the {A} finesse"
+    return t(da + " toppes" + til, en_ + " are cashed" + til_en)
+
+
+ORDENER = ["".join(o) + slut for o in itertools.permutations(FARVER) for slut in ("", "N")]
+
+
+def bedste_orden(s, b, navn, antal=100):
+    """Den farveorden for de sidste vindere, der holder kontrakten oftest (samme orden i alle fordelinger)."""
+    lag = list(fordelinger(s, b, antal))
+
+    def holdt(orden):
+        n = 0
+        for h in lag:
+            spil = Spil(h)
+            spil_stik(spil, b["stik"])
+            n += koer(spil, Chancer(plan_trin(navn, b["farver"]), orden), b["L"]) >= 9
+        return n
+
+    return max(ORDENER, key=holdt)
+
+
+def raekkefoelge(s):
+    """Rækkefølge af chancer: tre planer, hvor én er klart bedst."""
+
+    def veje(F):
+        ordener = s.get("ordener") or [FARVER] * len(s["planer"])
+        return [(plan_navn(n), (lambda n=n, o=o: Chancer(plan_trin(n, F), o))) for n, o in zip(s["planer"], ordener)]
+
+    return dict(nord=s["nord"], syd=s["syd"], veje=veje, facit=s["facit"], plan=s["facit"], svar=None,
+                spm=t("Du mangler ét stik. Hvordan fortsættes der?", "You need one more trick. How do you continue?"))
+
+
 # Stik 1–3 står fast: (Vest, Nord, Øst, Syd) i udspilsfarven. Vest og Øst er det viste lag.
 SKABELONER = [
     # ---- farlig hånd
@@ -359,6 +622,25 @@ SKABELONER = [
     dict(id="t6", type="tempo", seed=36, m=2, k=2, vest_l=4, stik=1,
          nord="L:43 A:AKT6 B:6532 C:AQJ", syd="L:AK6 A:Q52 B:QJT8 C:K54",
          vest="L:J875 A:J83 B:K4 C:T972", oest="L:QT92 A:974 B:A97 C:863"),
+    # ---- rækkefølge af chancer: Vest har fem i udspilsfarven, og Syd tager tredje gang
+    dict(id="r1", type="raekkefoelge", seed=41, vest_l=5, facit=2, stik=3, planer=["K", "BC", "BCK"],
+         nord="L:84 B:AKQ4 A:7532 C:K43", syd="L:A63 B:752 A:AQ6 C:AQ52",
+         vest="L:KQJT7 A:K9 B:JT9 C:J96", oest="L:952 A:JT84 B:863 C:T87"),
+    dict(id="r2", type="raekkefoelge", seed=42, vest_l=5, facit=1, stik=3, planer=["K", "BK", "B"],
+         nord="L:84 B:AKQ4 A:75432 C:K4", syd="L:A63 B:752 A:AQ6 C:AQ52",
+         vest="L:KQJT7 A:K B:J63 C:8763", oest="L:952 A:JT98 B:T98 C:JT9"),
+    dict(id="r3", type="raekkefoelge", seed=43, vest_l=5, facit=2, stik=3, planer=["K", "BC", "BCK"],
+         nord="L:84 B:AKT3 A:753 C:KQ43", syd="L:A63 B:Q42 A:AQ62 C:A65",
+         vest="L:KQJT7 A:K9 B:J98 C:J92", oest="L:952 A:JT84 B:765 C:T87"),
+    dict(id="r4", type="raekkefoelge", seed=44, vest_l=5, facit=1, stik=3, planer=["K", "CK", "C"],
+         nord="L:84 B:AKQ A:7532 C:K432", syd="L:A63 B:J84 A:AQ6 C:AQ85",
+         vest="L:KQJT7 A:K9 B:T972 C:T6", oest="L:952 A:JT84 B:653 C:J97"),
+    dict(id="r5", type="raekkefoelge", negativ=True, seed=45, vest_l=5, facit=0, stik=3, planer=["K", "bK", "b"],
+         nord="L:84 B:AK32 A:753 C:KQJ4", syd="L:A63 B:J65 A:AQ62 C:A52",
+         vest="L:KQJT7 A:T94 B:Q9 C:T76", oest="L:952 A:KJ8 B:T874 C:983"),
+    dict(id="r6", type="raekkefoelge", negativ=True, seed=46, vest_l=5, facit=0, stik=3, planer=["K", "bK", "b"],
+         nord="L:84 B:654 A:7532 C:AKQJ", syd="L:A63 B:AK32 A:AQ6 C:762",
+         vest="L:KQJT7 A:T94 B:QT C:T54", oest="L:952 A:KJ8 B:J987 C:983"),
 ]
 
 
@@ -370,7 +652,7 @@ def byg(s):
     """Spillets faste dele: hænder med byttede farver, stik 1–3, planerne og kravet til andre fordelinger."""
     rng = random.Random(s["seed"])
     farver = dict(zip("LABC", rng.sample(FARVER, 4)))
-    d = {"farlig": farlig, "holdup": holdup, "tempo": tempo}[s["type"]](s)
+    d = {"farlig": farlig, "holdup": holdup, "tempo": tempo, "raekkefoelge": raekkefoelge}[s["type"]](s)
     nord, syd = haand(d["nord"], farver), haand(d["syd"], farver)
     vist = {"N": nord, "S": syd, "W": haand(s["vest"], farver), "E": haand(s["oest"], farver)}
     for p, h in vist.items():
@@ -482,6 +764,8 @@ def proev(s, antal):
 
 def post(args):
     s, antal = args
+    if s["type"] == "raekkefoelge":
+        s = dict(s, ordener=[bedste_orden(s, byg(s), n) for n in s["planer"]])
     b, veje, holdt, vist = proev(s, antal)
     d, F, L = b["d"], b["farver"], b["L"]
     udspil = b["stik"][0][0]
@@ -490,7 +774,7 @@ def post(args):
         udspil=udspil, sekvens=b["sekvens"], stik=b["stik"], facit=d["facit"],
         plan=d.get("plan"),
         spm={k: oversaet(x, F) for k, x in d["spm"].items()},
-        svar=d["svar"],
+        svar=d["svar"] or [{k: oversaet(x, F) for k, x in navn.items()} for navn, _ in veje],
         planer=[{"navn": {k: oversaet(x, F) for k, x in navn.items()}, "holdt": holdt[i], "vist": vist[i]} for i, (navn, _) in enumerate(veje)],
         antal=antal, farver=F,
     )

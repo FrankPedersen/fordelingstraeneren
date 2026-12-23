@@ -10,7 +10,7 @@ import type { Tekst } from '../model/forklaring';
 import { nyttSpil, spilKort, stikVinder, type Stilling } from '../spil/spil';
 import { kortTekst } from '../spil/tekster';
 
-export type TravltType = 'farlig' | 'holdup' | 'tempo';
+export type TravltType = 'farlig' | 'holdup' | 'tempo' | 'raekkefoelge';
 
 export interface TravltPlan {
   navn: Tekst;
@@ -62,7 +62,7 @@ const en = (k: Kort) => kortTekst(k, false);
 const liste = (kort: Kort[], f: (k: Kort) => string, og: string) =>
   kort.length < 2 ? kort.map(f).join('') : `${kort.slice(0, -1).map(f).join(', ')} ${og} ${f(kort[kort.length - 1])}`;
 
-/** Runden: fire spil, først de uløste, i tilfældig orden og højst to af samme slags. */
+/** Runden: ét spil af hver slags, de uløste først, i tilfældig orden. */
 export function vaelgRunde(loest: readonly string[], seed: number): TravltSpil[] {
   const rng = mulberry32(seed >>> 0);
   const bland = <T>(a: T[]) => {
@@ -74,9 +74,9 @@ export function vaelgRunde(loest: readonly string[], seed: number): TravltSpil[]
   };
   const kandidater = [...bland(SPIL.filter((p) => !loest.includes(p.id))), ...bland(SPIL.filter((p) => loest.includes(p.id)))];
   const valgt: TravltSpil[] = [];
-  const antal: Record<TravltType, number> = { farlig: 0, holdup: 0, tempo: 0 };
+  const antal: Record<TravltType, number> = { farlig: 0, holdup: 0, tempo: 0, raekkefoelge: 0 };
   for (const p of kandidater) {
-    if (valgt.length < RUNDE && antal[p.type] < 2) {
+    if (valgt.length < RUNDE && antal[p.type] < 1) {
       valgt.push(p);
       antal[p.type] += 1;
     }
@@ -193,6 +193,7 @@ export function hvorfor(p: TravltSpil): Tekst[] {
       },
     ];
   }
+  if (p.type === 'raekkefoelge') return raekkefoelgeHvorfor(p, mangler);
   if (p.plan === 0) {
     return [
       { da: `${mangler.da} De kommer i ${B}, når modparten har fået deres stik i farven.`, en: `${mangler.en} They come from the ${B} once the opponents have had their winner there.` },
@@ -210,6 +211,38 @@ export function hvorfor(p: TravltSpil): Tekst[] {
     {
       da: `${p.facit === 0 ? 'Kommer modparten ind bare én gang, går kontrakten ned.' : 'Modparten må kun komme ind én gang.'} Derfor vælges knibningen i ${A}: kun en mislykket knibning lukker dem ind.`,
       en: `${p.facit === 0 ? 'If the opponents get the lead even once, the contract fails.' : 'The opponents may get the lead only once.'} So take the finesse in ${A}: only a losing finesse lets them in.`,
+    },
+  ];
+}
+
+/** Rækkefølge af chancer: hvad der er bedst, og hvorfor. */
+function raekkefoelgeHvorfor(p: TravltSpil, mangler: Tekst): Tekst[] {
+  const L = SYMBOL[p.farver.L];
+  const A = SYMBOL[p.farver.A];
+  const B = SYMBOL[p.farver.B];
+  if (p.facit === 0) {
+    return [
+      {
+        da: `${mangler.da} Det lange kort i ${B} kan først rejses, når der er givet et stik fra. Får Vest det stik, indkasserer Vest resten af ${L}, og kontrakten går ned.`,
+        en: `${mangler.en} The long ${B} card can only be set up by giving up a trick. If West wins it, West cashes the rest of the ${L} and the contract fails.`,
+      },
+      {
+        da: `Knibningen i ${A} giver det niende stik med det samme, når den lykkes. Derfor tages den straks.`,
+        en: `The ${A} finesse gives the ninth trick at once when it works. So it is taken straight away.`,
+      },
+    ];
+  }
+  // farverne, der toppes i den anbefalede plan: symbolerne i navnet uden knibningsfarven
+  const toppes = [...new Set(p.planer[p.plan].navn.da.match(/[♠♥♦♣]/g))].filter((x) => x !== A);
+  const farver: Tekst = { da: toppes.join(' og '), en: toppes.join(' and ') };
+  return [
+    {
+      da: `${mangler.da} Vinderne i ${farver.da} indkasseres uden at give udspillet væk. Falder modpartens kort, er de ni stik der, og knibningen kan undværes.`,
+      en: `${mangler.en} The winners in ${farver.en} are cashed without giving up the lead. If the defenders’ cards fall, the nine tricks are there and the finesse is not needed.`,
+    },
+    {
+      da: `Falder de ikke, er knibningen i ${A} der stadig, hvis der kan spilles ud fra bordet. Derfor gemmes en forbindelse til bordet. Tages knibningen straks, og mislykkes den, indkasserer Vest resten af ${L}, og den anden chance nås aldrig.`,
+      en: `If they do not, the ${A} finesse is still there as long as the lead can be made from dummy. So an entry to dummy is kept. If the finesse is taken first and loses, West cashes the rest of the ${L}, and the other chance is never reached.`,
     },
   ];
 }
