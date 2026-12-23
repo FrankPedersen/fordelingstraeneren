@@ -60,7 +60,7 @@ const task = (q: LedigeQuestion): FbTask => {
   return { type: 'ledige-pladser', item: `ledige:${q.level}`, bank: item, goal: item.combination.goals[0], ledige: q } as FbTask;
 };
 
-const DANISH = /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|linje|linjen|kort|stik|bordet|hånden|fra|lille|mod|kipning|hvor|hvad|vælg|tryk|svar|chancen)\b/i;
+const DANISH = /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|linje|linjen|kort|stik|bordet|hånden|fra|lille|mod|knibning|hvor|hvad|vælg|tryk|svar|chancen)\b/i;
 
 describe('Selvvalgt: Ledige pladser med Vælg selv', () => {
   it('knappen, emnet i ⓘ, niveauknapperne og fire opgaver af det valgte niveau, logget i practice uden at røre andet', async () => {

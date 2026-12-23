@@ -25,7 +25,7 @@ import { BOG_TYPE, data, haandTekst, klik, opgaveFra, opgaveRef, sporNavn, taet,
 
 /** Danske ord, der ikke må stå på en engelsk skærm, med Spilplans egne ("chance" er også engelsk og er ikke med). */
 const DANSK_ORD =
-  /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|kort|bordet|hånden|ingen|hvor|hvad|næste|svar|dit|valg|stik|sikre|sikker|tabere|taber|kilde|kilden|kilder|kilderne|farve|farven|farver|sans|underskud|underskuddet|etablering|kipning|trumfning|trumfhånden|trumf|spar|hjerter|ruder|klør|rigtigt|halvt|forkert|fordelinger|chancen|mangler|kræver|råd|nord|syd|vest|bogens|regel|regnskabet|tempoet|pointe|tallene|dagens|opgave|vælg|selv|indstillinger|dine)\b/i;
+  /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|kort|bordet|hånden|ingen|hvor|hvad|næste|svar|dit|valg|stik|sikre|sikker|tabere|taber|kilde|kilden|kilder|kilderne|farve|farven|farver|sans|underskud|underskuddet|etablering|knibning|trumfning|trumfhånden|trumf|spar|hjerter|ruder|klør|rigtigt|halvt|forkert|fordelinger|chancen|mangler|kræver|råd|nord|syd|vest|bogens|regel|regnskabet|tempoet|pointe|tallene|dagens|opgave|vælg|selv|indstillinger|dine)\b/i;
 /**
  * Danske honnører efter et farvesymbol (♠ ED5, ♦ D986, ♠ KD5): kortene står sorteret, så E, D eller B kommer efter de
  * honnører, sprogene deler. Uden i-flaget, så et ord som "♠ Establishment" i en tabelrække ikke tæller.

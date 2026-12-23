@@ -73,8 +73,8 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 **4 stik**
 
-- 93,2 % (bedst): Lille fra bordet til esset. Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med kongen.
-- 93,2 %: Esset indkasseres. Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med kongen.
+- 93,2 % (bedst): Lille fra bordet til esset. Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med kongen.
+- 93,2 %: Esset indkasseres. Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med kongen.
 - 87,1 %: Lille fra begge hænder. Esset indkasseres.
 - 84,0 %: 10'eren fra hånden; dækker Vest, lægges der lille, ellers løber den. Esset indkasseres.
 
@@ -153,7 +153,7 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 **4 stik**
 
-- 89,6 % (bedst): Lille fra bordet mod 9'eren (kipning); lægger Øst en honnør, tages den med esset. Mislykkes kipningen, indkasseres esset.
+- 89,6 % (bedst): Lille fra bordet mod 9'eren (knibning); lægger Øst en honnør, tages den med esset. Mislykkes knibningen, indkasseres esset.
 - 86,4 %: Esset og kongen indkasseres.
 - 84,0 %: 9'eren fra hånden; dækker Vest, lægges der lille, ellers løber den. Esset indkasseres.
 - 84,0 %: Lille fra begge hænder. Esset indkasseres.
@@ -172,7 +172,7 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 - 86,4 % (bedst): Damen og esset indkasseres.
 - 86,4 %: Lille fra begge hænder; lægger Vest en honnør, tages den med damen. Damen indkasseres.
-- 84,0 %: Lille fra bordet mod 9'eren (kipning); lægger Øst en honnør, tages den med esset. Mislykkes kipningen, indkasseres damen.
+- 84,0 %: Lille fra bordet mod 9'eren (knibning); lægger Øst en honnør, tages den med esset. Mislykkes knibningen, indkasseres damen.
 - 84,0 %: Esset og damen indkasseres.
 - 84,0 %: 9'eren fra hånden; dækker Vest, tages stikket med damen, ellers løber den. Damen indkasseres.
 
@@ -190,14 +190,14 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 **5 stik**
 
-- 31,1 % (bedst): Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset. Lykkes kipningen, indkasseres esset og kongen.
+- 31,1 % (bedst): Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset. Lykkes knibningen, indkasseres esset og kongen.
 - 26,6 %: Farven toppes med esset, kongen og damen.
 - 0,0 %: 10'eren fra hånden; dækker Vest, lægges der lille, ellers løber den.
 - 0,0 %: Lille fra begge hænder.
 
 **4 stik**
 
-- 81,1 % (bedst): Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset. Mislykkes kipningen, indkasseres esset og kongen.
+- 81,1 % (bedst): Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset. Mislykkes knibningen, indkasseres esset og kongen.
 - 71,9 %: Esset, kongen og damen indkasseres.
 - 71,9 %: Lille fra begge hænder. Esset og kongen indkasseres.
 - 62,2 %: 10'eren fra hånden; dækker Vest, lægges der lille, ellers løber den. Esset og kongen indkasseres.
@@ -297,7 +297,7 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 **6 stik**
 
-- 98,0 % (bedst): Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset.
+- 98,0 % (bedst): Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset.
 - 96,1 %: Esset indkasseres.
 - 96,1 %: 10'eren fra hånden; dækker Vest, lægges der lille, ellers løber den.
 - 96,1 %: Lille fra begge hænder.
@@ -317,14 +317,14 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 **5 stik**
 
-- 42,0 % (bedst): Lille fra hånden mod 10'eren (kipning); lægger Vest en honnør, tages den med damen. Lykkes kipningen, spilles der lille fra hånden til damen.
+- 42,0 % (bedst): Lille fra hånden mod 10'eren (knibning); lægger Vest en honnør, tages den med damen. Lykkes knibningen, spilles der lille fra hånden til damen.
 - 35,5 %: Farven toppes med damen, esset og kongen.
 - 35,5 %: 10'eren fra bordet; dækker Øst, tages stikket med esset, ellers lægges esset. Lille fra hånden til damen. Farven toppes med kongen.
 - 35,5 %: Esset indkasseres. Lille fra hånden til damen. Farven toppes med kongen.
 
 **4 stik**
 
-- 92,0 % (bedst): Lille fra hånden mod 10'eren (kipning); lægger Vest en honnør, tages den med damen. Mislykkes kipningen, spilles der lille fra hånden til damen.
+- 92,0 % (bedst): Lille fra hånden mod 10'eren (knibning); lægger Vest en honnør, tages den med damen. Mislykkes knibningen, spilles der lille fra hånden til damen.
 - 86,4 %: Damen og esset indkasseres.
 - 84,0 %: 10'eren fra bordet; dækker Øst, tages stikket med esset, ellers løber den. Lille fra hånden til damen.
 - 84,0 %: Esset indkasseres. Lille fra hånden til damen.
@@ -390,7 +390,7 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 **4 stik**
 
-- 50,0 % (bedst): Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset.
+- 50,0 % (bedst): Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset.
 - 22,3 %: Farven toppes med esset, kongen og damen.
 - 0,0 %: 10'eren fra hånden; dækker Vest, lægges der lille, ellers løber den.
 
@@ -405,7 +405,7 @@ Genereret af `scripts/solve.ts` til godkendelse. For hver kombination og hvert m
 
 **5 stik**
 
-- 98,5 % (bedst): Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset.
+- 98,5 % (bedst): Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset.
 - 98,5 %: Esset indkasseres.
 - 98,5 %: 10'eren fra hånden; dækker Vest, lægges der lille, ellers løber den.
 - 86,4 %: Lille fra begge hænder. Esset indkasseres.

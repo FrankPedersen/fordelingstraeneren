@@ -71,7 +71,7 @@ Her er v_V og v_Ø de ledige pladser hos Vest og Øst. Uden anden viden er v_V =
 
 **3. Resultat.** For hvert mål vises P(stik ≥ mål). Bedst i parturnering er linjen med flest stik i gennemsnit.
 
-**4. Begrænset valg.** Har en modspiller flere lige store kort, vælger han tilfældigt, så sidningen vægtes med 1/antal valg. Lægger Øst damen, står singleton dame (6,22 %) mod DB, hvor damen kun vælges halvdelen af gangene (6,78 % × ½ = 3,39 %). Kipningen vinder derfor ca. 65 %.
+**4. Begrænset valg.** Har en modspiller flere lige store kort, vælger han tilfældigt, så sidningen vægtes med 1/antal valg. Lægger Øst damen, står singleton dame (6,22 %) mod DB, hvor damen kun vælges halvdelen af gangene (6,78 % × ½ = 3,39 %). Knibningen vinder derfor ca. 65 %.
 
 **5. Eksempel: ni kort uden damen.** E K B x x over for x x x x.
 
@@ -81,7 +81,7 @@ Her er v_V og v_Ø de ledige pladser hos Vest og Øst. Uden anden viden er v_V =
 | 3-1 | 6,22 % |
 | 4-0 | 4,78 % |
 
-At toppe farven vinder i 53,1 %, esset først og så kipning i 51,4 %. At toppe vinder på Dx hos Øst (3 × 6,78 %), kipningen på Dxx hos Vest (3 × 6,22 %).
+At toppe farven vinder i 53,1 %, esset først og så knibning i 51,4 %. At toppe vinder på Dx hos Øst (3 × 6,78 %), knibningen på Dxx hos Vest (3 × 6,22 %).
 
 Forudsætninger, som skal stå synligt ved hvert resultat:
 
@@ -171,7 +171,7 @@ Opgaven er et spil under usikkerhed: spilføreren må kun beslutte ud fra de kor
    - Binder en grænse, deles hullerne efter honnørpoint, så vægtene er eksakte.
    - Chancerne er betingede af situationen. Bankens tal er og bliver a priori.
 
-**Resultat.** Løseren giver et strategitræ. Det gemmes i linjeformatet fra afsnittet Opgavebank og oversættes til dansk med faste sætningsskabeloner: en kort hovedlinje, fx "Esset slås, derefter kipning mod damen", og grene, hvor de er nødvendige, fx "Lægger Øst en honnør, …". Frank godkender teksterne for startbanken.
+**Resultat.** Løseren giver et strategitræ. Det gemmes i linjeformatet fra afsnittet Opgavebank og oversættes til dansk med faste sætningsskabeloner: en kort hovedlinje, fx "Esset slås, derefter knibning mod damen", og grene, hvor de er nødvendige, fx "Lægger Øst en honnør, …". Frank godkender teksterne for startbanken.
 
 **Alternative linjer.** Opgavetype 1 og 3 skal have 2–4 linjer at vælge imellem. Alternativerne er løserens bedste linje for hvert andet første udspil, højst tre, som hver ligger mere end 0,5 procentpoint under den bedste. For B432 / ET65 og 3 stik er det fx "esset først" og "B'en fra bordet" ved siden af "lille mod T'en"; tallene fastlægges af løseren.
 
@@ -286,12 +286,12 @@ Godkendt. Standardbillederne er udgangspunktet, og brugeren kan erstatte dem:
 
 | Teknik | Huskeregel | Standardbillede |
 | --- | --- | --- |
-| Enkelt kipning | Spil mod honnøren, ikke fra den. | Indbrudstyven, der lister ind bag vagten |
-| Toppe eller kipning | Med 8 kort tages kipningen, med 9 toppes farven. | Vægten: 8 vipper mod kipningen, 9 mod at toppe farven |
+| Enkelt knibning | Spil mod honnøren, ikke fra den. | Indbrudstyven, der lister ind bag vagten |
+| Toppe eller knibning | Med 8 kort tages knibningen, med 9 toppes farven. | Vægten: 8 vipper mod knibningen, 9 mod at toppe farven |
 | Spil mod honnør | Spil mod det kort, du vil gøre til stik. | Stigen op mod honnøren |
-| Dobbelt kipning | Den første kipning går mod det laveste hul. | To låger, hvor den nederste åbnes først |
+| Dobbelt knibning | Den første knibning går mod det laveste hul. | To låger, hvor den nederste åbnes først |
 | Sikkerhedsspil | Sikr målet, ikke maksimum. | Sikkerhedsselen |
-| Begrænset valg | Lagde de en honnør, havde de nok ikke valget – så tages kipningen. | Gæsten, der kun havde én stol at vælge |
+| Begrænset valg | Lagde de en honnør, havde de nok ikke valget – så tages knibningen. | Gæsten, der kun havde én stol at vælge |
 
 ## Layout og brugerflade
 
@@ -310,7 +310,7 @@ Alle skærme følger én læseretning: problem → linjer → forskel → detalj
 ├──────────────────────────────────────────────────────────┤
 │ LINJERNE                                                 │
 │ ┌ Linje A – 37,3 % ✓ bedst ──┐ ┌ Linje B – 6,8 % ────────┐ │
-│ │ 1. Lille mod 10 (kipning) │ │ 1. Esset slås          │ │
+│ │ 1. Lille mod 10 (knibning) │ │ 1. Esset slås          │ │
 │ │ 2. Esset slås             │ │ 2. Lille mod 10        │ │
 │ └───────────────────────────┘ └────────────────────────┘ │
 │ a priori · ubegrænsede forbindelser · optimalt modspil    │
@@ -416,8 +416,8 @@ Accepttest i Vitest:
 - [x] Ledige pladser 13/13 giver præcis de samme tal som a priori.
 - [x] B432 / ET65: linje A = 37,3 % for 3 stik og 94,3 % for 2 stik; linje B = 6,8 % for 3 stik og 100 % for 2 stik.
 - [x] B432 / ET65, sidningen Kxx–Dx: linje A giver 3 stik, linje B giver 2.
-- [x] Bordet E K B 3 2, hånden 7 6 5 4: toppe = 53,1 %, esset først og så kipning = 51,4 %.
-- [x] Begrænset valg: kipning efter Østs dame = 64,7 %.
+- [x] Bordet E K B 3 2, hånden 7 6 5 4: toppe = 53,1 %, esset først og så knibning = 51,4 %.
+- [x] Begrænset valg: knibning efter Østs dame = 64,7 %.
 - [x] Validering: en opgave med et umuligt trin eller en `goto` til næste trin afvises.
 - [x] Normalt modspil (Spil den selv): 2. hånd lægger lavt, dækker T eller højere med det billigste kort, der slår, og vælger tilfældigt mellem ligeværdige kort; 4. hånd vinder billigst, hvis makkers kort ikke allerede vinder.
 - [x] Gætteintervaller: 25,0 → 25–50, 50,0 → 50–75, 75,0 → 75–100.
@@ -427,9 +427,9 @@ Accepttest i Vitest:
 - [x] Hyppighed pr. spil: E K x x / B x x = 0,747 % (1 ud af 134) og E K B x / x x x = 0,498 % (1 ud af 201).
 - [x] Es og konge uden damen, 8 kort i farven: 10,56 % pr. spil.
 - [x] Hyppighederne i `damen-mangler-hyppighed.csv` kan genberegnes præcist af appen, og rangordenen er den samme.
-- [x] Løseren topper farven med bordet E K B 3 2 og hånden 7 6 5 4 (53,1 %) frem for kipningen (51,4 %).
+- [x] Løseren topper farven med bordet E K B 3 2 og hånden 7 6 5 4 (53,1 %) frem for knibningen (51,4 %).
 - [x] Løserens bedste linje i B432 / ET65 giver 37,3 % for 3 stik og 100 % for 2 stik.
-- [x] Begrænset valg: med bordet E K T 3 2 og hånden 7 6 5 4 tager løseren kipningen mod knægten, når Øst lægger damen under esset eller kongen, og omvendt.
+- [x] Begrænset valg: med bordet E K T 3 2 og hånden 7 6 5 4 tager løseren knibningen mod knægten, når Øst lægger damen under esset eller kongen, og omvendt.
 - [x] Løseren bruger ikke kort, spilføreren ikke har set: to sidninger, der ser ens ud for spilføreren, får samme beslutning.
 - [x] Valideringsrapporten dækker alle brugbare cases fra siden "damen mangler", med begge fortolkninger af x og også cases med 8 manglende kort.
 - [x] Optimalt modspil: accepttallene 37,3 %, 53,1 % og 64,7 % holder også med optimalt modspil.
@@ -444,22 +444,22 @@ Accepttest for variationen i starten og "Nye kombinationer om dagen" (grenen `fa
 - [x] Er en af dagens nye ikke øvet i alle mål (fx efter en afbrudt session), venter den ekstra introduktion, til alle dagens emner har et svar.
 - [x] I appen giver den første session de 4 første kombinationer i hyppighedsorden, hver øvet i alle mål, før lynrunden.
 
-Accepttest for kipningerne i linjeteksterne (grenen `linjetekst-kip`, se Afklaret):
+Accepttest for knibningerne i linjeteksterne (grenen `linjetekst-kip`, se Afklaret):
 
-- [x] E D 6 5 / 4 3 2, 3 stik: "Lille fra bordet mod damen (kipning); lægger Øst en honnør, tages den med esset." Den gemte linje er lille fra bordet og damen, når Øst lægger lille, ellers esset, og den giver løserens 17,8 %, når løseren spiller den.
-- [x] E D 6 5 / 4 3 2, 2 stik: "Lille fra bordet til esset. Lille fra begge hænder. Lille fra bordet mod damen (kipning); lægger Øst en honnør, lægges der lille."
-- [x] E D 10 / 3 2, 3 stik: "Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset."
-- [x] E K 4 3 2 / D 10, 5 stik: "Lille fra hånden mod 10'eren (kipning); lægger Vest en honnør, tages den med damen."
+- [x] E D 6 5 / 4 3 2, 3 stik: "Lille fra bordet mod damen (knibning); lægger Øst en honnør, tages den med esset." Den gemte linje er lille fra bordet og damen, når Øst lægger lille, ellers esset, og den giver løserens 17,8 %, når løseren spiller den.
+- [x] E D 6 5 / 4 3 2, 2 stik: "Lille fra bordet til esset. Lille fra begge hænder. Lille fra bordet mod damen (knibning); lægger Øst en honnør, lægges der lille."
+- [x] E D 10 / 3 2, 3 stik: "Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset."
+- [x] E K 4 3 2 / D 10, 5 stik: "Lille fra hånden mod 10'eren (knibning); lægger Vest en honnør, tages den med damen."
 - [x] K D 8 7 6 5 / 4 3 2, 5 stik: den gemte linje (kongen, når Øst lægger lille) giver løserens 65,6 %, når løseren spiller den.
-- [x] Uændret: E K D 9 4 / 3 2, 4 stik: "Lille fra bordet mod 9'eren (kipning); lægger Øst en honnør, tages den med esset. Esset slås."
+- [x] Uændret: E K D 9 4 / 3 2, 4 stik: "Lille fra bordet mod 9'eren (knibning); lægger Øst en honnør, tages den med esset. Esset slås."
 - [x] Hele banken løst igen (`LINES_VERSION` 2): chancerne er de samme som før, og kun linjetekster, gemte linjer og det, der regnes ud fra dem (stik pr. sidning, Hold eller par og Hvad nu?), ændres.
 - [x] Regressionstesten mod bogen (`node scripts/bog-regression.ts`) består.
 
 Åbne punkter:
 
-- **Lukket: "Esset slås." efter en kipning og 3. hånds kort pr. gren** (docs/specs/SPEC-esset-slaas.md; bygget på grenen `esset-slaas`, godkendt af Frank og udgivet 6. november 2026; appen før er tagget `v40-foer-esset-slaas`):
-  - **Hovedvejen efter en kipning:** kipningen mislykkes i de sidninger, hvor 4. hånd kan stikke over, og lykkes i resten. Hovedvejen følger den gren, hvor målet endnu ikke er afgjort (afgjort: samme værdi i alle sidninger på grenen, for flest stik samme antal stik); er begge åbne, den mest sandsynlige; ved lige stand stikker 4. hånd over som før. Er målet afgjort på begge grene, stopper teksten. Andre steder er hovedvejen uændret.
-  - **Mærket:** teksten, der fortsætter efter en kipning, begynder "Lykkes kipningen, …" eller "Mislykkes kipningen, …" (engelsk "If the finesse succeeds/fails, …") med omvendt ordstilling: "Lykkes kipningen, indkasseres esset." og "Mislykkes kipningen, spilles der lille fra hånden mod knægten (kipning); …". Går to kipninger forud, nævner mærket kortet: "Lykkes kipningen mod knægten, …" (engelsk "If the finesse towards the jack succeeds, …").
+- **Lukket: "Esset slås." efter en knibning og 3. hånds kort pr. gren** (docs/specs/SPEC-esset-slaas.md; bygget på grenen `esset-slaas`, godkendt af Frank og udgivet 6. november 2026; appen før er tagget `v40-foer-esset-slaas`):
+  - **Hovedvejen efter en knibning:** knibningen mislykkes i de sidninger, hvor 4. hånd kan stikke over, og lykkes i resten. Hovedvejen følger den gren, hvor målet endnu ikke er afgjort (afgjort: samme værdi i alle sidninger på grenen, for flest stik samme antal stik); er begge åbne, den mest sandsynlige; ved lige stand stikker 4. hånd over som før. Er målet afgjort på begge grene, stopper teksten. Andre steder er hovedvejen uændret.
+  - **Mærket:** teksten, der fortsætter efter en knibning, begynder "Lykkes knibningen, …" eller "Mislykkes knibningen, …" (engelsk "If the finesse succeeds/fails, …") med omvendt ordstilling: "Lykkes knibningen, indkasseres esset." og "Mislykkes knibningen, spilles der lille fra hånden mod knægten (knibning); …". Går to knibninger forud, nævner mærket kortet: "Lykkes knibningen mod knægten, …" (engelsk "If the finesse towards the jack succeeds, …").
   - **Ordene:** et sikkert stik "indkasseres" ("Esset og kongen indkasseres."), og høje kort, der spilles for at fælde en honnør, "toppes" ("Farven toppes med esset og kongen."). Det afgøres i løserens træ for sikre stik i træk under ét: honnøren er et af modpartens kort fra knægten og op, der ikke er spillet og ligger mellem det laveste af kortene og spilførerens næste kort, eller 10'eren, når den er det eneste af modpartens kort dér (skal også mindre kort falde, er det fordelingen, og ordet er "indkasseres"); den er faldet, når modparten efter stikkene intet har over spilførerens højeste kort, og det hedder "toppes", når det bedste resultat uden at den falder er dårligere end med. En honnør uden mere at sige om stikket "spilles" ("Damen spilles fra hånden."). Hvad nu? får kun de nye ord.
   - **Sammenlægning:** lille fra begge hænder i træk bliver "Lille fra begge hænder to gange." (og "tre gange").
   - **3. hånds kort pr. gren:** se `thirdIf` under Opgavebank og linjeformat. Linjer, der før sluttede før et sådant trin, beholder det, når grenene kan skelnes på faldne enkeltkort; ellers slutter de som før.
@@ -474,11 +474,11 @@ Afklaret:
 - **Fase 2:** løseren kører i browseren i baggrunden (en Web Worker) på forespørgsel (Franks valg, 4. oktober 2026). En kombination uden for banken regnes fra kortvælgeren: først flest stik i gennemsnit, så målene, der er værd at regne, ét ad gangen. Egne linjer regnes på samme måde og gemmes under `ownLines`.
 - **Teknik pr. case:** hver kombination har en teknik efter reglerne i `src/farvebehandling/techniques.ts` (listen står i `content/teknikker.md`); Frank bad om, at forslaget blev færdiggjort (4. oktober 2026).
 - **Variation i starten** (Franks valg, 28. oktober 2026): de første sessioner føltes ens, fordi niveauet kun øver de senest introducerede og den første dag kun havde 2. Niveauet introducerer derfor flere samme dag, til der er 4 (`LEVEL_COMBINATIONS`, niveauets antal), og indstillingen "Nye kombinationer om dagen" kommer i Dine data. "Øvet i alle mål" betyder, at hvert emne for dagens nye kombinationer har mindst ét svar i loggen; så virker reglen også efter en afbrudt session.
-- **Kipninger i linjeteksterne** (Franks valg, 29. oktober 2026): linjeteksten for E D 6 5 / 4 3 2 (side 4, nr. 1, 3 stik) var "Lille fra bordet til esset.", selv om linjen tager kipningen med damen, når Øst lægger lille ("til esset" betyder, at 3. hånd lægger esset som sikker vinder). Årsagen: modpartens kort i et hul er én gruppe ligeværdige kort, og beskrivelsen regnede kun en gruppe som lav, når dens højeste kort var under B. B 10 9 8 7 blev derfor en honnør, og teksten beskrev kun svaret på kongen. To rettelser i `solver/describe.ts`:
+- **Knibninger i linjeteksterne** (Franks valg, 29. oktober 2026): linjeteksten for E D 6 5 / 4 3 2 (side 4, nr. 1, 3 stik) var "Lille fra bordet til esset.", selv om linjen tager knibningen med damen, når Øst lægger lille ("til esset" betyder, at 3. hånd lægger esset som sikker vinder). Årsagen: modpartens kort i et hul er én gruppe ligeværdige kort, og beskrivelsen regnede kun en gruppe som lav, når dens højeste kort var under B. B 10 9 8 7 blev derfor en honnør, og teksten beskrev kun svaret på kongen. To rettelser i `solver/describe.ts`:
   - **A:** det laveste hul, 2. hånd kan lægge fra, er lavt, når det har et kort under B, også når det går op til B eller højere. De andre huller er som før, så fx B 10 alene stadig er en honnør.
-  - **B:** 3. håndens laveste kort hedder kun "lille", når det er under 10. Ellers står kortet med "mod … (kipning)" (eller "til …", når det er en sikker vinder), fx E D 10 / 3 2.
+  - **B:** 3. håndens laveste kort hedder kun "lille", når det er under 10. Ellers står kortet med "mod … (knibning)" (eller "til …", når det er en sikker vinder), fx E D 10 / 3 2.
   - Linjeformatet læser "low" i `ifSecondPlays` efter samme regel som A (`solver/lines.ts`), så en gemt linje giver løserens chance, når løseren spiller den; med den gamle læsning ville fx K D 8 7 6 5 / 4 3 2 (5 stik) give 12,4 % i stedet for 65,6 %.
-  - Ordlyden og skabelonerne er uændrede (Franks valg). Chancerne ændres ikke. Scanningen af hele banken fandt 194 bedste linjer i 154 kombinationer (71 i 52 E D-kombinationer), hvor kipningen manglede i teksten, og 29 gemte bedste linjer, der bliver rigtige.
+  - Ordlyden og skabelonerne er uændrede (Franks valg). Chancerne ændres ikke. Scanningen af hele banken fandt 194 bedste linjer i 154 kombinationer (71 i 52 E D-kombinationer), hvor knibningen manglede i teksten, og 29 gemte bedste linjer, der bliver rigtige.
   - Banken løst igen 29.–30. oktober 2026 (10 processer, ca. 3 timer): chancerne (værdi, nøjagtig brøk, øvre grænse og sidninger) er de samme for alle 5.577 udspil i målene og for flest stik. 577 trin i målene og 424 for flest stik har ny tekst; 58 gemte linjer er ændret (38 for målene, heraf 24, der var tomme, og 20 for flest stik), og alle 58 giver løserens chance, når løseren spiller dem, ligesom en stikprøve på 226 af de uændrede med en regel for 3. hånd. To bivirkninger af A: 59 trin efter et honnørudspil får ", ellers lad den løbe" (fx K 7 6 5 / 4 3 2: "Kongen fra hånden; dækker Vest, lægges der lille, ellers lad den løbe."), og E 7 6 5 4 3 / D 10 2 (5 stik og flest stik, linjen, der begynder med lille mod 10'eren) får "Esset fra hånden; læg damen." i stedet for "Slå esset.": Vests laveste hul går op til B og er nu lave kort, så teksten viser, hvad bordet lægger efter løserens strategi.
 - **Kilden i appen** (SPEC-neutral-kilde.md, 20. oktober 2026): appens synlige tekster og data omtaler banken neutralt som de klassiske farvebehandlinger med inspiration fra Suit Combinations in Bridge (Jethalal M. Shah); udviklerfilerne beholder navnet bridgehands.
 - **Bordet i Spil den selv** (SPEC-forside-bred.md, del 3, Franks ønske 30. oktober 2026): Spil den selv bruger Bridgebord som Analyse og facit, med kompasset i `table` og hænderne som i systemnotatet. Kortene er knapper i hånden (mindst 44 px, uden synlig kant); hånden i turen har `accent-soft` og kant i `accent`. Stikkets kort står som små hvide kort ved sidens bogstav i kompasset, og det seneste stik står til næste udspil; Vest og Øst står ved siderne af kompasset ved alle bredder med antallet af kort under "♠ ?" (grenen `forside-bred-2`). Spillet, modspillet og bedømmelsen er uændrede.

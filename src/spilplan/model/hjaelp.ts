@@ -55,11 +55,11 @@ export function sidninger(dele: readonly number[]): number[][] {
 
 /**
  * Typen efter specens regel (definition 4, Franks svar på session 2a, punkt 1): etablering, når mindst halvdelen af
- * løserens chance kommer fra sidninger, linjen vinder i, også med Vest og Øst byttet om; ellers kipning. Chancen er
+ * løserens chance kommer fra sidninger, linjen vinder i, også med Vest og Øst byttet om; ellers knibning. Chancen er
  * sidningernes vægt a priori, C(26 − m, 13 − k) · ∏ C(del, w). `vinder` er "1"/"0" pr. sidning; uden `vinder` (målet er
  * højst G) vinder linjen i alle sidninger.
  */
-export function typeEfterReglen(dele: readonly number[], vinder: string | undefined): 'etablering' | 'kipning' {
+export function typeEfterReglen(dele: readonly number[], vinder: string | undefined): 'etablering' | 'knibning' {
   const alle = sidninger(dele);
   if (vinder === undefined) return 'etablering';
   if (vinder.length !== alle.length) throw new Error(`vinder har ${vinder.length} sidninger, delene giver ${alle.length}`);
@@ -74,7 +74,7 @@ export function typeEfterReglen(dele: readonly number[], vinder: string | undefi
     chance += vaegt(s);
     if (vinderSaet.has(byttet(s))) begge += vaegt(s);
   });
-  return 2n * begge >= chance ? 'etablering' : 'kipning';
+  return 2n * begge >= chance ? 'etablering' : 'knibning';
 }
 
 // ---------------------------------------------------------------- løseren direkte

@@ -42,8 +42,8 @@ Brugeren lærer at holde regnskab med honnørpoint under spillet og at slutte si
 - **Placering:** fordelingstræneren, som en del af optælling. Konventionstræneren bruger ikke sporet.
 - **Skala:** 4-3-2-1. Meldeintervallerne i systemet er i HCP, så optællingen skal være det også. P-modellen fra MODEL.md bruges ikke her; den hører til vurdering af egen og makkers hånd. MODEL.md og konventionstræneren ligger uden for repoet og skal ikke bruges.
 - **Brugssituation:** spilfører med sin egen hånd og bordet synlige, meldinger fra modparten og honnører, der falder i spillet.
-- **Slutmålet:** at kunne svare på "Hvem har damen?" og "Kan Øst have esset?", før kipningen skal tages.
-- **Forbindelse til farvebehandling:** en sikker placering af en honnør afgør retningen for en kipning. Opgaver af den type henviser til farvebehandlingens analyse, men ændrer den ikke.
+- **Slutmålet:** at kunne svare på "Hvem har damen?" og "Kan Øst have esset?", før knibningen skal tages.
+- **Forbindelse til farvebehandling:** en sikker placering af en honnør afgør retningen for en knibning. Opgaver af den type henviser til farvebehandlingens analyse, men ændrer den ikke.
 - **Sprog:** dansk og engelsk som resten af appen (se Sprog og hjælp).
 
 ## Model
@@ -96,7 +96,7 @@ Seks øvelser fører fra regnestykket til det fulde regnskab ved bordet.
 2. **Løbende tælling** (Running count): honnørerne vises én ad gangen, som de falder, uden notatfelt. Til sidst: "Hvor mange point har Vest vist? Og Øst?" Visningstiden starter på 2 s pr. kort og tilpasses (se Session).
 3. **Kan han have den?** (Can he have it?): "Kan Øst have ♠E?" Ja eller nej.
 4. **Hvem har den?** (Who has it?): "Hvem har ♣D?" Vest, Øst eller kan ikke afgøres.
-5. **Kipningsretning** (Finesse direction): "Kipningen går mod ♣D. Hvilken vej?" Svaret er Vest, Øst eller "det er et gæt".
+5. **Knibningsretning** (Finesse direction): "Knibningen går mod ♣D. Hvilken vej?" Svaret er Vest, Øst eller "det er et gæt".
 6. **Fuldt regnskab** (Full count): længder fra en 13-sudoku og point i samme opgave.
 
 "Kan ikke afgøres" og "det er et gæt" er altid gyldige svar. At vide, hvornår man ikke ved det, er en del af færdigheden.
@@ -190,7 +190,7 @@ Appen er tosproget: dansk som standard og engelsk, når brugeren vælger det med
 | Løbende tælling | Running count |
 | Kan han have den? | Can he have it? |
 | Hvem har den? | Who has it? |
-| Kipningsretning | Finesse direction |
+| Knibningsretning | Finesse direction |
 | Fuldt regnskab | Full count |
 | Regnskab, interval, vist, rest | Count, range, shown, left |
 | Usete honnører | Unseen honours |
@@ -264,7 +264,7 @@ Pointregnskabet bygges i fem trin. Hvert trin leveres på begge sprog og med ⓘ
 1. **Model og løser:** regnskab, løser med tilladte point som mængder, pas-regler og tests.
 2. **Generator** med meldeforløb, kvalitetskrav og seeds.
 3. **Øvelse 1–4** med session, scoring og Leitner-bunken.
-4. **Kipningsretning og løbende tælling** med skjult regnskabspanel og tilpasset visningstid.
+4. **Knibningsretning og løbende tælling** med skjult regnskabspanel og tilpasset visningstid.
 5. **Fuldt regnskab** med længder fra 13-sudokuens generator, og afsnittet i den samlede vejledning.
 
 Accepttest i Vitest:

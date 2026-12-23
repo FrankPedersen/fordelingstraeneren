@@ -14,7 +14,7 @@ import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
  * | 1 | 3NT af Syd | 8 sikre stik: ♠3 ♥1 ♦3 ♣1 | ♣ etablering, ♦ etablering (3-3) |
  * | 2 | 4♠ af Syd | 4 tabere: ♠0 ♥2 ♦0 ♣2; råd til 3 | ♣ trumfning på bordet (sikker), ♥ spil mod kongen (50 %),
  *   ♦ afkast på bordets fjerde ruder ved 3-3 (ca. 36 %) |
- * | 5 | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ sikker, når kongen drives ud (etablering); +2 ved kipning (50 %),
+ * | 5 | 3NT af Syd | 8 sikre stik: ♠2 ♥2 ♦3 ♣1 | ♣ sikker, når kongen drives ud (etablering); +2 ved knibning (50 %),
  *   ♦ etablering (ca. 36 %), ♥ etablering (ca. 36 %) |
  *
  * Chancerne er løserens eksakte tal (tæller og nævner), aldrig tastet ind: farverne, som session 2a målte til få
@@ -24,7 +24,7 @@ import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
  * ♣ (95,16 %) før ♦ og er etablering (Franks svar på session 2b, spørgsmål 1).
  *
  * Typen følger reglen fra Franks svar 1 (etablering, når mindst halvdelen af chancen kommer fra sidninger, linjen vinder
- * i begge veje). ♣ E B 3 / D 10 5 i spil 5 giver +1 sikkert (G = 2) og +2 ved kipning (Franks svar 2).
+ * i begge veje). ♣ E B 3 / D 10 5 i spil 5 giver +1 sikkert (G = 2) og +2 ved knibning (Franks svar 2).
  */
 
 interface ForventetKilde {
@@ -32,7 +32,7 @@ interface ForventetKilde {
   type: KildeType;
   sikker?: boolean;
   /** Typen af +2 efter reglen (kun ♣ i spil 5). */
-  plus2?: 'etablering' | 'kipning';
+  plus2?: 'etablering' | 'knibning';
 }
 
 const BOG: { bog: number; type: '3NT' | '4M'; kontrakt: Kontrakt; regnskab: number[]; kilder: ForventetKilde[]; orden: boolean }[] = [
@@ -42,7 +42,7 @@ const BOG: { bog: number; type: '3NT' | '4M'; kontrakt: Kontrakt; regnskab: numb
     type: '4M',
     kontrakt: '4S',
     regnskab: [0, 2, 0, 2],
-    kilder: [{ farve: 3, type: 'trumfning', sikker: true }, { farve: 1, type: 'kipning' }, { farve: 2, type: 'etablering' }],
+    kilder: [{ farve: 3, type: 'trumfning', sikker: true }, { farve: 1, type: 'knibning' }, { farve: 2, type: 'etablering' }],
     orden: true,
   },
   {
@@ -50,7 +50,7 @@ const BOG: { bog: number; type: '3NT' | '4M'; kontrakt: Kontrakt; regnskab: numb
     type: '3NT',
     kontrakt: '3NT',
     regnskab: [2, 2, 3, 1],
-    kilder: [{ farve: 3, type: 'etablering', sikker: true, plus2: 'kipning' }, { farve: 2, type: 'etablering' }, { farve: 1, type: 'etablering' }],
+    kilder: [{ farve: 3, type: 'etablering', sikker: true, plus2: 'knibning' }, { farve: 2, type: 'etablering' }, { farve: 1, type: 'etablering' }],
     orden: true,
   },
 ];

@@ -9,12 +9,12 @@ import { farvensValoerer, type Regnskab } from './regnskab';
  * taber i den. Chancerne er Farvebehandlings løsers (slået op i farver.json); trumfning regnes som sikker.
  *
  * Typen (Franks svar på session 2a, punkt 1): trumfning (kun farve); ellers etablering, når mindst halvdelen af løserens
- * chance for +1 kommer fra sidninger, linjen vinder i, også med Vest og Øst byttet om (fordelingen afgør), og kipning,
+ * chance for +1 kommer fra sidninger, linjen vinder i, også med Vest og Øst byttet om (fordelingen afgør), og knibning,
  * når mindre end halvdelen gør (honnørernes plads afgør). Er +1 højst G, vinder linjen i alle sidninger, og typen er
  * etablering.
  */
 
-export type KildeType = 'etablering' | 'kipning' | 'trumfning';
+export type KildeType = 'etablering' | 'knibning' | 'trumfning';
 
 /** Den mindste chance for +1, før en farve er en kilde: 20 % (Franks svar 5). */
 export const KILDE_GRAENSE = 0.2;
@@ -59,8 +59,8 @@ function vaegt(dele: readonly number[], s: readonly number[]): bigint {
 
 const maalet = (f: FarveFacit, stik: number): FarveMaal | undefined => f.maal.find((m) => m.stik === stik);
 
-/** Typen af en etablerings- eller kipningskilde for målet `stik` ud fra sidningerne i farver.json. */
-export function kildeType(f: FarveFacit, stik: number): 'etablering' | 'kipning' {
+/** Typen af en etablerings- eller knibningskilde for målet `stik` ud fra sidningerne i farver.json. */
+export function kildeType(f: FarveFacit, stik: number): 'etablering' | 'knibning' {
   const m = maalet(f, stik);
   if (!m) throw new Error(`Målet ${stik} står ikke i farver.json.`);
   if (m.kilde === 'G') return 'etablering';
@@ -77,7 +77,7 @@ export function kildeType(f: FarveFacit, stik: number): 'etablering' | 'kipning'
     const byttet = indeks.get(s.map((x, d) => f.dele[d] - x).join(','));
     if (byttet !== undefined && vinder[byttet] === '1') begge += w;
   });
-  return 2n * begge >= iAlt ? 'etablering' : 'kipning';
+  return 2n * begge >= iAlt ? 'etablering' : 'knibning';
 }
 
 const chanceFra = (ekstra: number, m: FarveMaal): KildeChance =>
@@ -85,7 +85,7 @@ const chanceFra = (ekstra: number, m: FarveMaal): KildeChance =>
     ? { ekstra, stik: m.stik, chance: 1, taeller: null, naevner: null }
     : { ekstra, stik: m.stik, chance: m.chance, taeller: m.taeller ?? null, naevner: m.naevner ?? null };
 
-/** Farvens kilde ved etablering eller kipning med regnskabets stik `basis` i farven, eller null, når +1 er under 20 %. */
+/** Farvens kilde ved etablering eller knibning med regnskabets stik `basis` i farven, eller null, når +1 er under 20 %. */
 export function farveKilde(f: FarveFacit, basis: number, farve: number): Kilde | null {
   const et = maalet(f, basis + 1);
   if (!et || !(et.kilde === 'G' || (et.kilde === 'loeser' && et.chance >= KILDE_GRAENSE))) return null;

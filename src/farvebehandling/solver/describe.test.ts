@@ -21,7 +21,7 @@ describe('Linjerne på dansk', { timeout: 120_000 }, () => {
     const solution = solveGame(game);
     const best = solution.leads[solution.best];
     const text = describeLine(game, best.strategy, best.slot);
-    expect(text.steps).toEqual(["Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset.", 'Mislykkes kipningen, toppes farven med esset.']);
+    expect(text.steps).toEqual(["Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset.", 'Mislykkes knibningen, toppes farven med esset.']);
     // Linjen i linjeformatet er gyldig og giver samme chance, når løseren spiller videre efter sidste trin.
     expect(validateLine(game, { ...text.line, id: 'A' })).toEqual([]);
     expect(solveLine(game, { ...text.line, id: 'A' }).value).toBeCloseTo(best.value, 6);
@@ -39,7 +39,7 @@ describe('Linjerne på dansk', { timeout: 120_000 }, () => {
 
   it('2 / E K B 5 4 3, 5 stik: det højeste kort i trin 2 og 3, så linjen kan spilles på alle grene (SPEC-linjeformat-39.md)', () => {
     const { game, lead, text } = bestLine('2', 'AKJ543', 5);
-    expect(text.steps).toEqual(['Lille fra bordet mod knægten (kipning); lægger Øst en honnør, tages den med esset.', 'Mislykkes kipningen, indkasseres esset og kongen.']);
+    expect(text.steps).toEqual(['Lille fra bordet mod knægten (knibning); lægger Øst en honnør, tages den med esset.', 'Mislykkes knibningen, indkasseres esset og kongen.']);
     expect(text.line.steps).toEqual([
       { leadFrom: 'N', card: 'low', third: { ifSecondPlays: 'low', play: 'J', else: 'A' } },
       { leadFrom: 'S', card: 'high' },
@@ -64,39 +64,39 @@ describe('Linjerne på dansk', { timeout: 120_000 }, () => {
 
   it('3 2 / B 10 5 4, 1 stik: linjen slutter før trinet, der ikke følger løserens plan, og giver 24,73 % (SPEC-linjeplan-23.md)', () => {
     const { game, lead, text } = bestLine('32', 'JT54', 1);
-    expect(text.steps).toEqual(['Lille fra bordet mod knægten (kipning); lægger Øst en honnør, lægges der lille.', 'Mislykkes kipningen, spilles der lille fra begge hænder.']);
+    expect(text.steps).toEqual(['Lille fra bordet mod knægten (knibning); lægger Øst en honnør, lægges der lille.', 'Mislykkes knibningen, spilles der lille fra begge hænder.']);
     expect(text.line.steps).toEqual([{ leadFrom: 'N', card: 'low', third: { ifSecondPlays: 'low', play: 'J', else: 'low' } }]);
     expect(solveLine(game, { ...text.line, id: 'A' }).value).toBeCloseTo(lead.value, 6);
     expect(lead.value).toBeCloseTo(0.2473, 4);
   });
 
-  it('E D 6 5 / 4 3 2, 3 stik: mod damen (kipning), og den gemte linje giver løserens chance', () => {
+  it('E D 6 5 / 4 3 2, 3 stik: mod damen (knibning), og den gemte linje giver løserens chance', () => {
     const { game, lead, text } = bestLine('432', 'AQ65', 3);
-    // Efter kipningen følger teksten grenen, hvor målet ikke er afgjort (SPEC-esset-slaas.md, A og E).
-    expect(text.steps).toEqual(['Lille fra bordet mod damen (kipning); lægger Øst en honnør, tages den med esset.', 'Lykkes kipningen, indkasseres esset.', 'Lille fra begge hænder.']);
+    // Efter knibningen følger teksten grenen, hvor målet ikke er afgjort (SPEC-esset-slaas.md, A og E).
+    expect(text.steps).toEqual(['Lille fra bordet mod damen (knibning); lægger Øst en honnør, tages den med esset.', 'Lykkes knibningen, indkasseres esset.', 'Lille fra begge hænder.']);
     expect(text.line.steps).toEqual([{ leadFrom: 'N', card: 'low', third: { ifSecondPlays: 'low', play: 'Q', else: 'A' } }]);
     expect(validateLine(game, { ...text.line, id: 'A' })).toEqual([]);
     expect(solveLine(game, { ...text.line, id: 'A' }).value).toBeCloseTo(lead.value, 6);
   });
 
-  it('E D 6 5 / 4 3 2, 2 stik: kipningen med damen står i tredje runde', () => {
+  it('E D 6 5 / 4 3 2, 2 stik: knibningen med damen står i tredje runde', () => {
     const { game, lead, text } = bestLine('432', 'AQ65', 2);
     expect(text.steps).toEqual([
       'Lille fra bordet til esset.',
       'Lille fra begge hænder.',
-      'Lille fra bordet mod damen (kipning); lægger Øst en honnør, lægges der lille.',
+      'Lille fra bordet mod damen (knibning); lægger Øst en honnør, lægges der lille.',
     ]);
     expect(solveLine(game, { ...text.line, id: 'A' }).value).toBeCloseTo(lead.value, 6);
   });
 
   it("E D 10 / 3 2, 3 stik: 10'eren er ikke lille", () => {
     const { text } = bestLine('32', 'AQT', 3);
-    expect(text.steps[0]).toBe("Lille fra bordet mod 10'eren (kipning); lægger Øst en honnør, tages den med esset.");
+    expect(text.steps[0]).toBe("Lille fra bordet mod 10'eren (knibning); lægger Øst en honnør, tages den med esset.");
   });
 
   it("E K 4 3 2 / D 10, 5 stik: bordets 10'er er ikke lille", () => {
     const { text } = bestLine('QT', 'AK432', 5);
-    expect(text.steps[0]).toBe("Lille fra hånden mod 10'eren (kipning); lægger Vest en honnør, tages den med damen.");
+    expect(text.steps[0]).toBe("Lille fra hånden mod 10'eren (knibning); lægger Vest en honnør, tages den med damen.");
   });
 
   it('K D 8 7 6 5 / 4 3 2, 5 stik: den gemte linje giver løserens chance', () => {
@@ -107,7 +107,7 @@ describe('Linjerne på dansk', { timeout: 120_000 }, () => {
 
   it("E K D 9 4 / 3 2, 4 stik: B 10 alene er stadig en honnør", () => {
     const { text } = bestLine('32', 'AKQ94', 4);
-    expect(text.steps).toEqual(["Lille fra bordet mod 9'eren (kipning); lægger Øst en honnør, tages den med esset.", 'Mislykkes kipningen, indkasseres esset.']);
+    expect(text.steps).toEqual(["Lille fra bordet mod 9'eren (knibning); lægger Øst en honnør, tages den med esset.", 'Mislykkes knibningen, indkasseres esset.']);
   });
 
   it('nævner en gren, når 3. hånd skal reagere på en honnør', () => {

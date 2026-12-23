@@ -31,7 +31,7 @@ const cardList = (names: string): { list: string; many: boolean } => {
 };
 
 /**
- * Teksten efter "Lykkes kipningen, " står med omvendt ordstilling ("indkasseres esset."); her står den igen som en
+ * Teksten efter "Lykkes knibningen, " står med omvendt ordstilling ("indkasseres esset."); her står den igen som en
  * selvstændig sætning ("Esset indkasseres."), så de faste skabeloner kan oversætte den (SPEC-esset-slaas.md, E).
  */
 function standalone(after: string): string {
@@ -51,9 +51,9 @@ function standalone(after: string): string {
 
 /** Et trin fra løserens danske skabeloner på engelsk. */
 export function englishStep(text: string): string {
-  // Teksten efter en kipning siger, hvilken gren den fortsætter på (SPEC-esset-slaas.md, E), og går to kipninger
+  // Teksten efter en knibning siger, hvilken gren den fortsætter på (SPEC-esset-slaas.md, E), og går to knibninger
   // forud, mod hvilket kort (H): "If the finesse towards the jack succeeds, …".
-  const branch = new RegExp(`^(Lykkes|Mislykkes) kipningen(?: mod (${CARD}))?, (.+)$`).exec(text);
+  const branch = new RegExp(`^(Lykkes|Mislykkes) knibningen(?: mod (${CARD}))?, (.+)$`).exec(text);
   if (branch) {
     const rest = englishStep(standalone(branch[3]));
     const towards = branch[2] ? ` towards ${card(branch[2])}` : '';
@@ -96,7 +96,7 @@ export function englishStep(text: string): string {
     .replace(/^(Low from (?:both hands|\w+ and low from \w+)) tre gange/, '$1 three times')
     .replace(/^(Low from (?:both hands|\w+ and low from \w+)) (\d+) gange/, '$1 $2 times')
     .replace(new RegExp(`^lille fra (${HAND}) til (${CARD})`, 'i'), (_, h: string, c: string) => `Low from ${hand(h)} to ${card(c)}`)
-    .replace(new RegExp(`^lille fra (${HAND}) mod (${CARD}) \\(kipning\\)`, 'i'), (_, h: string, c: string) => `Low from ${hand(h)} towards ${card(c)} (finesse)`)
+    .replace(new RegExp(`^lille fra (${HAND}) mod (${CARD}) \\(knibning\\)`, 'i'), (_, h: string, c: string) => `Low from ${hand(h)} towards ${card(c)} (finesse)`)
     .replace(new RegExp(`^lille fra (${HAND})`, 'i'), (_, h: string) => `Low from ${hand(h)}`)
     .replace(new RegExp(`^(${CARD}) fra (${HAND})`, 'i'), (_, c: string, h: string) => `${capital(card(c))} from ${hand(h)}`)
     .replace(/; lægger (Vest|Øst) en honnør, lægges der lille/g, (_, s: string) => `; if ${seat(s)} plays an honour, low is played`)

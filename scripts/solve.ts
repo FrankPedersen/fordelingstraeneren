@@ -70,7 +70,9 @@ const fileOf = (c: (typeof cases)[number]) =>
 function readCached(c: (typeof cases)[number]): Cached | null {
   const file = fileOf(c);
   if (!existsSync(file)) return null;
-  const entry = JSON.parse(readFileSync(file, 'utf8')) as Cached;
+  // Tekster i et ældre mellemlager skrives om (Franks valg 23. december 2026: knibning); teknikkernes id'er står.
+  const tekst = readFileSync(file, 'utf8').replace(/(?<![-#])kipning/g, 'knibning').replace(/Kipning/g, 'Knibning');
+  const entry = JSON.parse(tekst) as Cached;
   return entry.key === keyOf(c) && entry.lines === LINES_VERSION ? entry : null;
 }
 

@@ -90,7 +90,7 @@ export function underskudTekst(r: Regnskab): Tekst {
 // ---------------------------------------------------------------- kilderne
 
 /**
- * Én kilde med type og chance, fx "♥ kipning: 50,48 % for ét stik mere." En trumfning siger kun "på bordet", når den
+ * Én kilde med type og chance, fx "♥ knibning: 50,48 % for ét stik mere." En trumfning siger kun "på bordet", når den
  * korte trumfhånd er Nord; ellers "i hånden". En sikker kilde i sans kan koste et stik til modparten, fordi sikre stik
  * tages uden at afgive stikket. Er både ét og to stik mere sikre, står de sammen: "sikker for ét og to stik mere"
  * (rettelse 3, Franks svar 4. december 2026).
@@ -119,7 +119,7 @@ export function kildeTekst(k: Kilde, r: Regnskab): Tekst {
         en: `${c.chance === 1 ? 'sure' : procentEn(c.chance)} for ${flereEn(c.ekstra)}${c.ekstra === 1 ? modparten.en : ''}`,
       }));
   return {
-    da: `${f} ${k.type === 'etablering' ? 'etablering' : 'kipning'}: ${dele.map((d) => d.da).join(', ')}.`,
+    da: `${f} ${k.type === 'etablering' ? 'etablering' : 'knibning'}: ${dele.map((d) => d.da).join(', ')}.`,
     en: `${f} ${k.type === 'etablering' ? 'establishment' : 'finesse'}: ${dele.map((d) => d.en).join(', ')}.`,
   };
 }
@@ -199,12 +199,12 @@ export function forbehold(r: Regnskab): Tekst[] {
  * (Franks svar 4. december 2026); skærmen viser noten i boksen Bogens pointe.
  */
 const tempoNote = (spil: number): Tekst => ({
-  da: `Bogens spil ${spil} viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.`,
+  da: `Bogens spil ${spil} viser, hvorfor knibningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.`,
   en: `Deal ${spil} in the book shows why the ♣ finesse is chosen anyway: the opponents have the tempo, so the lead must not be given up. Tempo is not included here.`,
 });
 export const BOG_NOTER: Readonly<Record<number, Tekst>> = {
   1: {
-    da: 'Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her.',
+    da: 'Bogens spil 1 viser, hvorfor ♣ alligevel spilles som knibning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her.',
     en: 'Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here.',
   },
   5: tempoNote(5),

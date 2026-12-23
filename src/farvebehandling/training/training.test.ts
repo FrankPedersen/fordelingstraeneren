@@ -230,7 +230,7 @@ describe('Opgaverne', () => {
   });
 
   it('Hold eller par: holdkampens og parturneringens linje skal begge vælges rigtigt', () => {
-    // K 5 4 / E B 3 2, 3 stik: slå kongen og esset (77,0 %, 2,77 stik) mod kipning (69,0 %, 2,87 stik).
+    // K 5 4 / E B 3 2, 3 stik: slå kongen og esset (77,0 %, 2,77 stik) mod knibning (69,0 %, 2,87 stik).
     const item = byId('K54-AJ32');
     expect(possibleTypes(item, 3)).toContain('hold-eller-par');
     expect(possibleTypes(item, 4)).not.toContain('hold-eller-par');

@@ -12,7 +12,7 @@ export type PointAnswer =
   | { exercise: 'running'; W: number; E: number }
   /** Kan han have den?: ja eller nej. */
   | { exercise: 'can'; yes: boolean }
-  /** Hvem har den?, Kipningsretning og Fuldt regnskab: Vest, Øst eller kan ikke afgøres / det er et gæt. */
+  /** Hvem har den?, Knibningsretning og Fuldt regnskab: Vest, Øst eller kan ikke afgøres / det er et gæt. */
   | { exercise: 'who' | 'finesse' | 'full'; placement: Placement };
 
 export type Result = 'right' | 'half' | 'wrong';

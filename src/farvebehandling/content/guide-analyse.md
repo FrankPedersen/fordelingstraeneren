@@ -139,7 +139,7 @@ Med E D B 10 over 6 5 4 3 2, 5 stik, Syd inde og Nord ubegrænset afhænger chan
 | 2 | 45,22 % |
 | 3 eller ubegrænset | 50,00 % |
 
-Med to indgange taber linjen kun sidningen Kxxx–renonce (4,78 %), fordi kipningerne og den sidste lille i hånden kræver tre indgange til hånden. Med én indgang vinder den kun, når Vest har kongen single eller K x.
+Med to indgange taber linjen kun sidningen Kxxx–renonce (4,78 %), fordi knibningerne og den sidste lille i hånden kræver tre indgange til hånden. Med én indgang vinder den kun, når Vest har kongen single eller K x.
 
 ### 2.6 Spil den selv
 
@@ -198,7 +198,7 @@ To regler gør modellen realistisk:
 - **Spilføreren ser kun de spillede kort.** To sidninger, der ser ens ud for ham, får samme beslutning. Derfor bruges dobbeltdummy ikke: den vælger den heldige spillemåde i hver sidning og giver for høje tal.
 - **Modspillet kender alle kort og blander sine valg.** Et fast regelsæt for modspillet kan løseren udnytte. Med E 10 8 x over K B 9 x giver et regelstyret modspil 100 % for 4 stik, mod ca. 53 % i virkeligheden.
 
-Begrænset valg følger af sig selv. Har Øst K D, lægger han hver honnør halvdelen af gangene. Med singleton dame er han tvunget. Derfor vinder kipningen, når damen falder, 64,7 % med bordet E K 10 3 2 og hånden 7 6 5 4.
+Begrænset valg følger af sig selv. Har Øst K D, lægger han hver honnør halvdelen af gangene. Med singleton dame er han tvunget. Derfor vinder knibningen, når damen falder, 64,7 % med bordet E K 10 3 2 og hånden 7 6 5 4.
 
 **Med begrænsede forbindelser** er hvem der er inde og antallet af indgange en del af spillets tilstand. Ved udspil kan spilføreren kun vælge de hænder, der kan nås, og et udspil fra den anden hånd tæller dens indgange ned. Hvem der er inde og indgangene er offentlige, så de ændrer ikke, hvad spilføreren og modspillet ved. Uden begrænsning er spillet præcis som i banken. Kan ingen hånd med kort nås, slutter spillet med de stik, der er vundet.
 
@@ -278,7 +278,7 @@ Løseren er kontrolleret mod fire kilder:
 
 | Kilde | Omfang | Resultat |
 | --- | --- | --- |
-| Accepttests i Vitest | B432 / E1065, toppe eller kipning, begrænset valg, forbindelser m.fl. | Alle består |
+| Accepttests i Vitest | B432 / E1065, toppe eller knibning, begrænset valg, forbindelser m.fl. | Alle består |
 | De klassiske farvebehandlinger (inspiration: Suit Combinations in Bridge, Jethalal M. Shah) | Alle brugbare cases, begge fortolkninger af x | 14 mål og 3 cases fjernet som kildefejl; resten bruger løserens tal |
 | The Official Encyclopedia of Bridge | 55 kombinationer, 92 mål, 28 gennemsnit | Inden for 0,5 procentpoint, kendte afvigelser dokumenteret |
 | Uafhængig beregning | 11 eksempler | Samme procent med to decimaler i alle |

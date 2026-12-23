@@ -59,8 +59,8 @@ describe('Gemte linjer kan spilles som helhed (SPEC-linjeformat-39.md)', { timeo
       { leadFrom: 'S', card: 'high' },
     ]);
     expect(stored('2-AKJ543', 5).best.steps).toEqual([
-      'Lille fra bordet mod knægten (kipning); lægger Øst en honnør, tages den med esset.',
-      'Mislykkes kipningen, indkasseres esset og kongen.',
+      'Lille fra bordet mod knægten (knibning); lægger Øst en honnør, tages den med esset.',
+      'Mislykkes knibningen, indkasseres esset og kongen.',
     ]);
   });
 

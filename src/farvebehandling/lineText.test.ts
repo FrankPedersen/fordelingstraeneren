@@ -8,16 +8,16 @@ import { TEST_BANK } from './testBank';
 afterEach(() => setLang('da'));
 
 /** Danske ord fra løserens skabeloner, som ikke må stå tilbage på engelsk. */
-const DANISH = /[æøåÆØÅ]|\b(fra|lille|mod|kipning|slå|lægger|dækker|ellers|læg|bordet|hånden|tages|stikket|løbe|honnør|begge|esset|kongen|damen|knægten|eren)\b/i;
+const DANISH = /[æøåÆØÅ]|\b(fra|lille|mod|knibning|slå|lægger|dækker|ellers|læg|bordet|hånden|tages|stikket|løbe|honnør|begge|esset|kongen|damen|knægten|eren)\b/i;
 
 describe('Linjerne på engelsk', () => {
   it('oversætter skabelonerne', () => {
     expect(englishStep('Kongen og esset indkasseres.')).toBe('The king and ace are cashed.');
     expect(englishStep('Esset, kongen og damen indkasseres.')).toBe('The ace, king and queen are cashed.');
     expect(englishStep('Farven toppes med esset og kongen.')).toBe('The ace and king are played for the drop.');
-    expect(englishStep('Lykkes kipningen, indkasseres esset.')).toBe('If the finesse succeeds, the ace is cashed.');
-    expect(englishStep('Mislykkes kipningen, spilles der lille fra begge hænder to gange.')).toBe('If the finesse fails, low from both hands twice.');
-    expect(englishStep('Lille fra bordet mod knægten (kipning); lægger Øst en honnør, tages den med esset.')).toBe(
+    expect(englishStep('Lykkes knibningen, indkasseres esset.')).toBe('If the finesse succeeds, the ace is cashed.');
+    expect(englishStep('Mislykkes knibningen, spilles der lille fra begge hænder to gange.')).toBe('If the finesse fails, low from both hands twice.');
+    expect(englishStep('Lille fra bordet mod knægten (knibning); lægger Øst en honnør, tages den med esset.')).toBe(
       'Low from dummy towards the jack (finesse); if East plays an honour, it is won with the ace.',
     );
     expect(englishStep('Lille fra hånden til esset.')).toBe('Low from hand to the ace.');

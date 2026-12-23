@@ -27,7 +27,7 @@ vi.mock('../solver/client', async () => {
   };
 });
 
-// E D B 7 6 / 5 4 3 2 (hånden / bordet): kipningen mod kongen skal spilles fra bordet, så indgangene til Nord tæller.
+// E D B 7 6 / 5 4 3 2 (hånden / bordet): knibningen mod kongen skal spilles fra bordet, så indgangene til Nord tæller.
 const START = '5432-AQJ76';
 const BANK = [bankItem(START)];
 const click = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));

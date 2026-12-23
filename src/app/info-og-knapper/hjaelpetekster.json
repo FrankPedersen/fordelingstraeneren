@@ -285,7 +285,7 @@
     "Sandsynlighedsbåndet har én vandret søjle pr. linje, delt i sidninger efter deres chance. Mørkt felt med ✓: målet nås; lyst felt med ✕: målet nås ikke. Et tryk på et felt viser sidningen ved bordet."
   ],
   "da · Farvebehandling: splitprocenter": [
-    "Hvor ofte sidder modpartens kort i farven på en bestemt måde? Chancerne er a priori med 13 ledige pladser hos hver modspiller, og de hyppigste er grundlaget for at vælge mellem at toppe farven og en kipning."
+    "Hvor ofte sidder modpartens kort i farven på en bestemt måde? Chancerne er a priori med 13 ledige pladser hos hver modspiller, og de hyppigste er grundlaget for at vælge mellem at toppe farven og en knibning."
   ],
   "da · Farvebehandling: splitprocenter med facit": [],
   "da · Pointregnskab: sum 1": [
@@ -323,7 +323,7 @@
   "da · Pointregnskab: finesse 3": [
     "De honnører, du ikke har set. Et tryk på en chip noterer V, Ø eller ? (giver ikke point). Notaterne er slået fra fra niveau 4.",
     "Honnørerne, modspillerne har lagt, med den nyeste øverst. De tæller som vist.",
-    "Kipningen går mod den modspiller, der sikkert har honnøren. Sidder den ikke sikkert hos nogen af dem, er det et gæt.",
+    "Knibningen går mod den modspiller, der sikkert har honnøren. Sidder den ikke sikkert hos nogen af dem, er det et gæt.",
     "Regnskabet for hver modspiller: interval er de point, hans meldinger tillader, vist er de honnører, han har lagt, og rest er interval minus vist. Panelet viser aldrig løserens slutning, og det er skjult fra niveau 4.",
     "Øst og Vests meldinger med hp-intervallerne fra systemfilen. Pas i åbningsposition viser højst 11 hp. Svarerens pas viser 0–5 efter en åbning i 1 farve og 0–7 efter 1NT, men kun når Nord–Syd har passet imellem. Nord–Syds meldinger indgår ikke; kun kontrakten vises."
   ],

@@ -11,10 +11,10 @@ import { itemValues } from './natural';
  * Beskrivelsen stopper, når resultatet er afgjort i alle sidninger. Linjeformatet får trinene frem til det første
  * sted, hvor næste udspil afhænger af, hvad modspillet lagde; derefter spiller løseren videre ("Efter sidste trin").
  *
- * Efter en kipning (SPEC-esset-slaas.md, A og E) følger hovedvejen den gren, hvor målet endnu ikke er afgjort: lykkes
- * kipningen (4. hånd kan ikke stikke over), eller mislykkes den. Er målet åbent på begge grene, følger hovedvejen den mest
+ * Efter en knibning (SPEC-esset-slaas.md, A og E) følger hovedvejen den gren, hvor målet endnu ikke er afgjort: lykkes
+ * knibningen (4. hånd kan ikke stikke over), eller mislykkes den. Er målet åbent på begge grene, følger hovedvejen den mest
  * sandsynlige; ved lige stand stikker 4. hånd over som før. Teksten, der fortsætter, siger hvilken gren: "Lykkes
- * kipningen, …" eller "Mislykkes kipningen, …". Går to kipninger forud, nævner mærket kortet: "Lykkes kipningen mod
+ * knibningen, …" eller "Mislykkes knibningen, …". Går to knibninger forud, nævner mærket kortet: "Lykkes knibningen mod
  * knægten, …" (H, Franks afgørelse 6. november 2026).
  *
  * Et sikkert stik hedder "indkasseres", og høje kort, der spilles for at fælde en honnør, "toppes" (D): hører
@@ -33,14 +33,14 @@ export interface LineDescription {
 }
 
 export interface DescribeOptions {
-  /** Hovedvejen efter en kipning (A), mærket for grenen (E) og "to gange" (F). Hvad nu? bruger dem ikke. */
+  /** Hovedvejen efter en knibning (A), mærket for grenen (E) og "to gange" (F). Hvad nu? bruger dem ikke. */
   branches?: boolean;
   /** Modspillets kort, der allerede er spillet (Hvad nu?: kortene i første runde), så de ikke tælles som honnører. */
   gone?: ReadonlySet<Rank>;
 }
 
 /** Tællere til SPEC-esset-slaas.md, Resultat; løseren nulstiller dem ikke. */
-export const DESCRIBE_STATS = { kipninger: 0, enGren: 0, skift: 0, sandsynlig: 0, stop: 0, toppes: 0, indkasseres: 0, spilles: 0, thirdIf: 0 };
+export const DESCRIBE_STATS = { knibninger: 0, enGren: 0, skift: 0, sandsynlig: 0, stop: 0, toppes: 0, indkasseres: 0, spilles: 0, thirdIf: 0 };
 
 // Med FB_DESCRIBE_STATS skrives tællerne, når processen slutter (bankens løsning i scripts/solve.ts); i browseren og
 // i testene sker intet.
@@ -338,7 +338,7 @@ function branchThirds(game: Game, strategy: Int8Array, leadSlot: number, earlier
 /** En del af beskrivelsen; teksterne står med lille begyndelsesbogstav og uden punktum. */
 interface Part {
   text: string;
-  /** Formen efter "Lykkes kipningen, " (fx "spilles der lille fra begge hænder"). */
+  /** Formen efter "Lykkes knibningen, " (fx "spilles der lille fra begge hænder"). */
   after: string;
   /** Et sikkert stik, der spilles ud; lægges sammen med de næste. */
   cash: Rank | null;
@@ -352,7 +352,7 @@ interface Part {
   /** "lille fra begge hænder" uden mere; lægges sammen til "to gange". */
   lowBoth: boolean;
   label: 'Lykkes' | 'Mislykkes' | null;
-  /** Kipningens kort i mærket, når to kipninger går forud (H): "Lykkes kipningen mod knægten, …". */
+  /** Knibningens kort i mærket, når to knibninger går forud (H): "Lykkes knibningen mod knægten, …". */
   labelCard: Rank | null;
 }
 
@@ -364,7 +364,7 @@ export function describeFrom(game: Game, strategy: Int8Array, leadSlot: number, 
   let slot = leadSlot;
   let pendingLabel: Part['label'] = null;
   let pendingCard: Rank | null = null;
-  // Kipningerne på hovedvejen indtil nu; ved to eller flere nævner mærket kortet (H).
+  // Knibningerne på hovedvejen indtil nu; ved to eller flere nævner mærket kortet (H).
   let finesses = 0;
   const gone = new Set<Rank>(options.gone ?? []);
   for (let round = 0; round < MAX_ROUNDS; round++) {
@@ -400,7 +400,7 @@ export function describeFrom(game: Game, strategy: Int8Array, leadSlot: number, 
 
     let text = '';
     let cash: Rank | null = null;
-    let kipning = false;
+    let knibning = false;
     let finesseCard: Rank | null = null;
     let lowBoth = false;
     const ledLow = led.lowest && led.rank < TEN;
@@ -415,13 +415,13 @@ export function describeFrom(game: Game, strategy: Int8Array, leadSlot: number, 
       const toward = low ?? high;
       if (!toward) text = `lille${from}`;
       else if (toward.winner) text = `lille${from} til ${cardName(toward.rank)}`;
-      // Det laveste kort er kun "lille" under 10; en honnør, der ikke er sikker vinder, er en kipning (fx E D 10 / 3 2).
+      // Det laveste kort er kun "lille" under 10; en honnør, der ikke er sikker vinder, er en knibning (fx E D 10 / 3 2).
       else if (toward.lowest && toward.rank < TEN) {
         text = 'lille fra begge hænder';
         lowBoth = !entry;
       } else {
-        text = `lille${from} mod ${cardName(toward.rank)} (kipning)`;
-        kipning = true;
+        text = `lille${from} mod ${cardName(toward.rank)} (knibning)`;
+        knibning = true;
         finesseCard = toward.rank;
         finesses++;
       }
@@ -473,8 +473,8 @@ export function describeFrom(game: Game, strategy: Int8Array, leadSlot: number, 
     const cs4 = game.childStart[fourth], cc4 = game.childCount[fourth];
     let s4 = -1;
     let stopHere = false;
-    // Efter en kipning (A): den gren, hvor målet ikke er afgjort; er begge åbne, den mest sandsynlige.
-    if (kipning && options.branches && !partnerWins) {
+    // Efter en knibning (A): den gren, hvor målet ikke er afgjort; er begge åbne, den mest sandsynlige.
+    if (knibning && options.branches && !partnerWins) {
       pendingCard = finesses >= 2 ? finesseCard : null;
       const choiceAfter = afterFinesse(game, fourth, ours, values);
       if (choiceAfter?.one) {
@@ -482,7 +482,7 @@ export function describeFrom(game: Game, strategy: Int8Array, leadSlot: number, 
         DESCRIBE_STATS.enGren++;
         pendingLabel = choiceAfter.label;
       } else if (choiceAfter) {
-        DESCRIBE_STATS.kipninger++;
+        DESCRIBE_STATS.knibninger++;
         if (choiceAfter.stop) {
           stopHere = true;
           DESCRIBE_STATS.stop++;
@@ -519,7 +519,7 @@ export function describeFrom(game: Game, strategy: Int8Array, leadSlot: number, 
 }
 
 /**
- * Grenene efter en kipning ved 4. håndens knude: kipningen mislykkes i de sidninger, hvor 4. hånd kan stikke over, og
+ * Grenene efter en knibning ved 4. håndens knude: knibningen mislykkes i de sidninger, hvor 4. hånd kan stikke over, og
  * lykkes i resten. Findes kun den ene gren (`one`), er der intet at vælge: hovedvejen er dagens, og mærket er grenens.
  */
 function afterFinesse(game: Game, fourth: number, ours: number, values: Int32Array): { stop: boolean; slot: number; label: 'Lykkes' | 'Mislykkes'; byWeight: boolean; one?: boolean } | null {
@@ -618,7 +618,7 @@ const TIMES: Record<number, string> = { 2: ' to gange', 3: ' tre gange' };
 /**
  * Delene som sætninger: sikre stik i træk lægges sammen ("Esset og kongen indkasseres.", "Farven toppes med esset og
  * kongen."), og med `branches` også lille fra begge hænder ("Lille fra begge hænder to gange."). En del med mærket
- * begynder en ny sætning: "Lykkes kipningen, indkasseres esset."
+ * begynder en ny sætning: "Lykkes knibningen, indkasseres esset."
  */
 function joinParts(game: Game, strategy: Int8Array, values: Int32Array, parts: Part[], options: DescribeOptions): string[] {
   const groups: Part[][] = [];
@@ -653,7 +653,7 @@ function joinParts(game: Game, strategy: Int8Array, values: Int32Array, parts: P
       text = head.text;
       after = head.after;
     }
-    const label = head.labelCard ? `${head.label} kipningen mod ${cardName(head.labelCard)}` : `${head.label} kipningen`;
+    const label = head.labelCard ? `${head.label} knibningen mod ${cardName(head.labelCard)}` : `${head.label} knibningen`;
     return head.label ? `${label}, ${after}.` : `${capital(text)}.`;
   });
 }

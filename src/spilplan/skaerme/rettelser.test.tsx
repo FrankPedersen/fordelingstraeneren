@@ -29,11 +29,11 @@ afterEach(() => {
 });
 
 const SPIL1 = {
-  da: 'Bogens spil 1 viser, hvorfor ♣ alligevel spilles som kipning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her.',
+  da: 'Bogens spil 1 viser, hvorfor ♣ alligevel spilles som knibning mod bordet: taber den, får Øst stikket, og Vest med hjerterne må ikke komme ind. Den farlige hånd er ikke med her.',
   en: 'Deal 1 in the book shows why ♣ is still played as a finesse towards dummy: if it loses, East wins the trick, and West with the hearts must not get in. The danger hand is not included here.',
 };
-const SPIL1_FOER = 'Bogens spil 1 viser, hvorfor kipningen i ♣ vælges alligevel';
-const SPIL5 = 'Bogens spil 5 viser, hvorfor kipningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.';
+const SPIL1_FOER = 'Bogens spil 1 viser, hvorfor knibningen i ♣ vælges alligevel';
+const SPIL5 = 'Bogens spil 5 viser, hvorfor knibningen i ♣ vælges alligevel: modparten har tempoet, så stikket må ikke afgives. Tempoet er ikke med her.';
 const TEMPO = {
   da: 'Kontrakten går ned i de fleste fordelinger (dobbeltdummy). En typisk årsag er tempoet: modparten kommer først til og tager sine stik.',
   en: 'The contract fails in most deals (double dummy). A typical cause is tempo: the opponents get in first and take their tricks.',

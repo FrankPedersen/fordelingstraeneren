@@ -49,7 +49,7 @@ export interface RunningTask extends Base {
 }
 
 /**
- * Kan han have den?, Hvem har den?, Kipningsretning og Fuldt regnskab: et spørgsmål om én uset honnør. Fuldt regnskab
+ * Kan han have den?, Hvem har den?, Knibningsretning og Fuldt regnskab: et spørgsmål om én uset honnør. Fuldt regnskab
  * (og niveau 5) har Vests og Østs farvelængder fra 13-sudokuens generator i regnskabet.
  */
 export interface PlacementTask extends Base {
@@ -126,7 +126,7 @@ function runningTask(seed: number, level: Level, rng: Rng): RunningTask {
   return { exercise: 'running', seed, level, hands, m: opponentsPoints(hands.N, hands.S), clues, shown };
 }
 
-/** Kan Nord–Syd tage en kipning mod honnøren? De har kortet lige under og et højere kort i farven. */
+/** Kan Nord–Syd tage en knibning mod honnøren? De har kortet lige under og et højere kort i farven. */
 export function canFinesse(hands: Hands, card: Card): boolean {
   const ns = [...hands.N, ...hands.S];
   const top = (Math.floor(card / 13) + 1) * 13;

@@ -5,12 +5,13 @@
 
 /** Husets "Ikke"-ord og det ord, der skal stå i stedet. T1–T3 efter Franks svar (22. oktober 2026). */
 export const IKKE_ORD: readonly { pattern: RegExp; house: string }[] = [
-  { pattern: /\bdobbeltknib[a-zæøå]*/gi, house: 'dobbelt kipning' },
-  { pattern: /\bknib[a-zæøå]*/gi, house: 'kipning' },
-  // Kipning altid som navneord, og toppe farven i stedet for fald (Franks valg 31. oktober 2026): udsagnsordet skrives om.
-  { pattern: /\bkip(?:pe|per|pes|pet)?\b/gi, house: 'kipning (som navneord)' },
+  { pattern: /\bdobbelt(?:knib|kipn)[a-zæøå]*/gi, house: 'dobbelt knibning' },
+  // Knibning, ikke kipning (Franks valg 23. december 2026)
+  { pattern: /(?<![#a-zæøå])(?!dobbeltk)[a-zæøå]*kipning[a-zæøå]*/gi, house: 'knibning' },
+  // Knibning altid som navneord, og toppe farven i stedet for fald (Franks valg 31. oktober 2026): udsagnsordet skrives om.
+  { pattern: /\b(?:kip(?:pe|per|pes|pet)?|knib(?:e|er|es)?)\b/gi, house: 'knibning (som navneord)' },
   { pattern: /\bfald\s+eller\b|\bpå\s+fald\b|\bfald\s*=/gi, house: 'toppe farven' },
-  { pattern: /\bsnit(?:tet|ter|tene)?\b/gi, house: 'kipning' },
+  { pattern: /\bsnit(?:tet|ter|tene)?\b/gi, house: 'knibning' },
   { pattern: /\bblindemand[a-zæøå]*/gi, house: 'bordet' },
   { pattern: /\bden blinde\b/gi, house: 'bordet' },
   { pattern: /\bbroer(?:ne)?\b/gi, house: 'forbindelser, indgang' },

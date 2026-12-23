@@ -2,97 +2,97 @@
 
 Genereret af `scripts/solve.ts` til godkendelse (åbent punkt i specen: "Teknik pr. case"). Hver kombination får én teknik, og teknikken er rummet i paladset. Reglerne står i `src/farvebehandling/techniques.ts`:
 
-0. **Begrænset valg:** i første runde af den bedste linje falder én af to eller flere ligeværdige honnører hos modparten (i mindst 5 % af spillene), og så er kipning klart bedst.
+0. **Begrænset valg:** i første runde af den bedste linje falder én af to eller flere ligeværdige honnører hos modparten (i mindst 5 % af spillene), og så er knibning klart bedst.
 1. **Sikkerhedsspil:** til et lavere mål giver linjen med flest stik i gennemsnit mere end 0,5 procentpoint mindre end den bedste linje.
-2. **Hovedmålet** er det mål, hvor valget af linje betyder mest. Mål under 25 % tæller kun, hvis alle mål ligger under. Er flere linjer lige gode (inden for 0,5 procentpoint), vælges den mest lærerige: dobbelt kipning, enkelt kipning, spil mod honnør, sikkerhedsspil, toppe.
-3. **Hovedlinjens første kipning:** modpartens kort over kortet ligger i to huller (fx K og B over E D 10) = dobbelt kipning; spilles der mod det højeste kort, der er tilbage i hånden = spil mod honnør; ellers enkelt kipning, mod damen eller knægten med 8 kort eller flere toppe eller kipning.
-4. **Små kort fra begge hænder** er en kipning (som i punkt 3), når det laveste kort har en eller to af modpartens kort over sig; ellers et sikkerhedsspil.
-5. **Ingen kipning:** toppe eller kipning.
+2. **Hovedmålet** er det mål, hvor valget af linje betyder mest. Mål under 25 % tæller kun, hvis alle mål ligger under. Er flere linjer lige gode (inden for 0,5 procentpoint), vælges den mest lærerige: dobbelt knibning, enkelt knibning, spil mod honnør, sikkerhedsspil, toppe.
+3. **Hovedlinjens første knibning:** modpartens kort over kortet ligger i to huller (fx K og B over E D 10) = dobbelt knibning; spilles der mod det højeste kort, der er tilbage i hånden = spil mod honnør; ellers enkelt knibning, mod damen eller knægten med 8 kort eller flere toppe eller knibning.
+4. **Små kort fra begge hænder** er en knibning (som i punkt 3), når det laveste kort har en eller to af modpartens kort over sig; ellers et sikkerhedsspil.
+5. **Ingen knibning:** toppe eller knibning.
 
 
-## Enkelt kipning (102)
+## Enkelt knibning (102)
 
 | Rang | Hånd / bordet | Mål | Begrundelse |
 | --- | --- | --- | --- |
-| 7 | E D 7 6 5 / 4 3 2 | 4, 3, 2 | Kipning mod damen med 8 kort. |
-| 11 | E D 7 6 / 5 4 3 2 | 3, 2 | Kipning mod damen med 8 kort. |
-| 40 | E 10 6 5 / 4 3 2 | 2 | Kipning mod 10'eren med 7 kort. |
+| 7 | E D 7 6 5 / 4 3 2 | 4, 3, 2 | Knibning mod damen med 8 kort. |
+| 11 | E D 7 6 / 5 4 3 2 | 3, 2 | Knibning mod damen med 8 kort. |
+| 40 | E 10 6 5 / 4 3 2 | 2 | Knibning mod 10'eren med 7 kort. |
 | 51 | E D 4 / B 3 2 | 3, 2 | Knægten spilles ud og løber med 6 kort. |
 | 58 | E 10 6 5 4 / 3 2 | 3, 2 | 10'eren spilles ud og løber med 7 kort. |
-| 60 | E 10 5 4 / K 3 2 | 3 | Kipning mod 10'eren med 7 kort. |
-| 65 | E B 5 4 3 / K 2 | 5, 4, 3 | Kipning mod knægten med 7 kort. |
-| 75 | E B 4 / 10 3 2 | 2 | Kipning mod knægten med 6 kort. |
-| 89 | E K B 5 4 3 / 2 | 6, 5, 4, 3 | Kipning mod knægten med 7 kort. |
-| 91 | E D 6 5 / 10 4 3 2 | 4, 3 | Kipning mod damen med 8 kort. |
-| 97 | E D B 7 6 / 5 4 3 2 | 5, 4 | Kipning mod damen med 9 kort. |
-| 115 | E B 10 4 3 / 2 | 3, 2 | Kipning mod knægten med 6 kort. |
-| 127 | E 10 9 4 / 3 2 | 2 | Kipning mod 10'eren med 6 kort. |
-| 130 | E D 10 5 4 / B 3 2 | 5, 4 | Kipning mod damen med 8 kort. |
+| 60 | E 10 5 4 / K 3 2 | 3 | Knibning mod 10'eren med 7 kort. |
+| 65 | E B 5 4 3 / K 2 | 5, 4, 3 | Knibning mod knægten med 7 kort. |
+| 75 | E B 4 / 10 3 2 | 2 | Knibning mod knægten med 6 kort. |
+| 89 | E K B 5 4 3 / 2 | 6, 5, 4, 3 | Knibning mod knægten med 7 kort. |
+| 91 | E D 6 5 / 10 4 3 2 | 4, 3 | Knibning mod damen med 8 kort. |
+| 97 | E D B 7 6 / 5 4 3 2 | 5, 4 | Knibning mod damen med 9 kort. |
+| 115 | E B 10 4 3 / 2 | 3, 2 | Knibning mod knægten med 6 kort. |
+| 127 | E 10 9 4 / 3 2 | 2 | Knibning mod 10'eren med 6 kort. |
+| 130 | E D 10 5 4 / B 3 2 | 5, 4 | Knibning mod damen med 8 kort. |
 | 136 | B 10 4 3 / E K 2 | 4 | Knægten spilles ud og løber med 7 kort. |
-| 137 | E B 10 3 / 2 | 3, 2 | Kipning mod knægten med 5 kort. |
+| 137 | E B 10 3 / 2 | 3, 2 | Knibning mod knægten med 5 kort. |
 | 144 | E 5 4 3 / 10 9 2 | 2 | 10'eren spilles ud og løber med 7 kort. |
-| 151 | E B 10 4 3 / K 2 | 5, 4 | Kipning mod knægten med 7 kort. |
-| 165 | E B 10 / 4 3 2 | 2 | Kipning mod knægten med 6 kort. |
-| 169 | E 10 8 4 / 3 2 | 2 | Kipning mod 10'eren med 6 kort. |
-| 182 | E 10 4 3 / K 9 2 | 4, 3 | Kipning mod 9'eren med 7 kort. |
-| 187 | 10 9 4 3 / E D 2 | 4, 3 | Kipning mod damen med 7 kort. |
+| 151 | E B 10 4 3 / K 2 | 5, 4 | Knibning mod knægten med 7 kort. |
+| 165 | E B 10 / 4 3 2 | 2 | Knibning mod knægten med 6 kort. |
+| 169 | E 10 8 4 / 3 2 | 2 | Knibning mod 10'eren med 6 kort. |
+| 182 | E 10 4 3 / K 9 2 | 4, 3 | Knibning mod 9'eren med 7 kort. |
+| 187 | 10 9 4 3 / E D 2 | 4, 3 | Knibning mod damen med 7 kort. |
 | 205 | E 8 7 6 5 / D B 4 3 2 | 5 | Damen spilles ud og løber med 10 kort. |
-| 209 | E D 9 5 4 / B 3 2 | 5, 4, 3 | Kipning mod damen med 8 kort. |
-| 249 | E D B 8 7 6 / 5 4 3 2 | 6 | Kipning mod damen med 10 kort. |
+| 209 | E D 9 5 4 / B 3 2 | 5, 4, 3 | Knibning mod damen med 8 kort. |
+| 249 | E D B 8 7 6 / 5 4 3 2 | 6 | Knibning mod damen med 10 kort. |
 | 250 | D B 8 7 6 5 / E 4 3 2 | 6 | Damen spilles ud og løber med 10 kort. |
-| 254 | E K D 10 3 / 2 | 5, 4 | Kipning mod 10'eren med 6 kort. |
-| 256 | E B 9 3 / K 2 | 4, 3 | Kipning mod knægten med 6 kort. |
-| 260 | E 10 8 5 4 / 3 2 | 3, 2 | Kipning mod 10'eren med 7 kort. |
-| 276 | E D 9 5 / B 4 3 2 | 4, 3 | Kipning mod damen med 8 kort. |
-| 282 | E D B 9 5 4 / 3 2 | 6, 5, 4 | Kipning mod damen med 8 kort. |
-| 284 | E D 10 9 5 4 / 3 2 | 6, 5, 4 | Kipning mod damen med 8 kort. |
-| 297 | E D 8 4 / B 3 2 | 3 | Kipning mod damen med 7 kort. |
-| 311 | E D B 8 7 / 6 5 4 3 2 | 5 | Kipning mod damen med 10 kort. |
-| 322 | E B 10 9 3 / 2 | 4, 3 | Kipning mod knægten med 6 kort. |
-| 324 | E K B 10 / 4 3 2 | 4 | Kipning mod knægten med 7 kort. |
+| 254 | E K D 10 3 / 2 | 5, 4 | Knibning mod 10'eren med 6 kort. |
+| 256 | E B 9 3 / K 2 | 4, 3 | Knibning mod knægten med 6 kort. |
+| 260 | E 10 8 5 4 / 3 2 | 3, 2 | Knibning mod 10'eren med 7 kort. |
+| 276 | E D 9 5 / B 4 3 2 | 4, 3 | Knibning mod damen med 8 kort. |
+| 282 | E D B 9 5 4 / 3 2 | 6, 5, 4 | Knibning mod damen med 8 kort. |
+| 284 | E D 10 9 5 4 / 3 2 | 6, 5, 4 | Knibning mod damen med 8 kort. |
+| 297 | E D 8 4 / B 3 2 | 3 | Knibning mod damen med 7 kort. |
+| 311 | E D B 8 7 / 6 5 4 3 2 | 5 | Knibning mod damen med 10 kort. |
+| 322 | E B 10 9 3 / 2 | 4, 3 | Knibning mod knægten med 6 kort. |
+| 324 | E K B 10 / 4 3 2 | 4 | Knibning mod knægten med 7 kort. |
 | 335 | D B 7 6 5 4 3 / E 2 | 7, 6 | Damen spilles ud og løber med 9 kort. |
-| 343 | E K 4 3 2 / D 10 | 5, 4 | Kipning mod 10'eren med 7 kort. |
+| 343 | E K 4 3 2 / D 10 | 5, 4 | Knibning mod 10'eren med 7 kort. |
 | 346 | E D 9 5 4 3 / B 2 | 6, 5, 4 | Knægten spilles ud og løber med 8 kort. |
 | 355 | E 3 2 / D B 9 | 3 | Damen spilles ud og løber med 6 kort. |
 | 357 | E 3 2 / B 10 9 | 2 | Knægten spilles ud og løber med 6 kort. |
 | 363 | D B 9 6 5 / E 4 3 2 | 5, 4 | Damen spilles ud og løber med 9 kort. |
-| 374 | E K D 9 / 3 2 | 4 | Små kort fra begge hænder giver en kipning med 9'eren med 6 kort. |
-| 377 | E D B 9 / 3 2 | 4, 3 | Kipning mod damen med 6 kort. |
-| 379 | E K 10 9 / 3 2 | 4, 3 | Kipning mod 10'eren med 6 kort. |
-| 380 | E 9 3 2 / K 10 | 3 | Kipning mod 10'eren med 6 kort. |
-| 385 | E B 10 9 / 3 2 | 3 | Kipning mod knægten med 6 kort. |
+| 374 | E K D 9 / 3 2 | 4 | Små kort fra begge hænder giver en knibning med 9'eren med 6 kort. |
+| 377 | E D B 9 / 3 2 | 4, 3 | Knibning mod damen med 6 kort. |
+| 379 | E K 10 9 / 3 2 | 4, 3 | Knibning mod 10'eren med 6 kort. |
+| 380 | E 9 3 2 / K 10 | 3 | Knibning mod 10'eren med 6 kort. |
+| 385 | E B 10 9 / 3 2 | 3 | Knibning mod knægten med 6 kort. |
 | 389 | D B 8 7 6 5 4 / E 3 2 | 7 | Damen spilles ud og løber med 10 kort. |
 | 395 | K D 10 9 / 4 3 2 | 3 | Kongen spilles ud og løber med 7 kort. |
-| 397 | E B 10 9 / 4 3 2 | 3 | Kipning mod knægten med 7 kort. |
+| 397 | E B 10 9 / 4 3 2 | 3 | Knibning mod knægten med 7 kort. |
 | 398 | E 4 3 2 / B 10 9 | 3 | Knægten spilles ud og løber med 7 kort. |
-| 400 | E B 10 9 3 / K 2 | 5 | Kipning mod knægten med 7 kort. |
-| 404 | E D 9 6 5 4 / B 3 2 | 6, 5 | Kipning mod damen med 9 kort. |
+| 400 | E B 10 9 3 / K 2 | 5 | Knibning mod knægten med 7 kort. |
+| 404 | E D 9 6 5 4 / B 3 2 | 6, 5 | Knibning mod damen med 9 kort. |
 | 405 | D B 9 6 5 4 / E 3 2 | 6, 5 | Damen spilles ud og løber med 9 kort. |
-| 412 | E B 9 8 4 3 / 2 | 5, 4, 3, 2 | Kipning mod knægten med 7 kort. |
+| 412 | E B 9 8 4 3 / 2 | 5, 4, 3, 2 | Knibning mod knægten med 7 kort. |
 | 420 | E 10 9 3 / K 8 2 | 4, 3 | 10'eren spilles ud og løber med 7 kort. |
 | 421 | E B 8 / 10 3 2 | 2 | 10'eren spilles ud og løber med 6 kort. |
-| 425 | E 10 4 3 2 / K 9 | 4, 3 | Små kort fra begge hænder giver en kipning med 9'eren med 7 kort. |
-| 431 | E D 4 3 / B 9 8 2 | 4, 3 | Kipning mod damen med 8 kort. |
+| 425 | E 10 4 3 2 / K 9 | 4, 3 | Små kort fra begge hænder giver en knibning med 9'eren med 7 kort. |
+| 431 | E D 4 3 / B 9 8 2 | 4, 3 | Knibning mod damen med 8 kort. |
 | 432 | E 9 8 4 / D B 3 2 | 4, 3 | Damen spilles ud og løber med 8 kort. |
-| 445 | E 10 9 8 / 3 2 | 2 | Kipning mod 10'eren med 6 kort. |
-| 463 | E D 10 9 5 4 3 / 2 | 7, 6, 5 | Kipning mod damen med 8 kort. |
-| 474 | E K D 10 / 2 | 4 | Kipning mod 10'eren med 5 kort. |
-| 475 | E K B 10 / 2 | 4 | Kipning mod knægten med 5 kort. |
+| 445 | E 10 9 8 / 3 2 | 2 | Knibning mod 10'eren med 6 kort. |
+| 463 | E D 10 9 5 4 3 / 2 | 7, 6, 5 | Knibning mod damen med 8 kort. |
+| 474 | E K D 10 / 2 | 4 | Knibning mod 10'eren med 5 kort. |
+| 475 | E K B 10 / 2 | 4 | Knibning mod knægten med 5 kort. |
 | 479 | E K 3 2 / B 10 9 | 4 | Knægten spilles ud og løber med 7 kort. |
 | 481 | E B 8 / 10 2 | 2 | 10'eren spilles ud og løber med 5 kort. |
 | 482 | E 6 5 4 3 / D B 9 2 | 5, 4 | Damen spilles ud og løber med 9 kort. |
-| 493 | E B 10 9 / 2 | 3 | Kipning mod knægten med 5 kort. |
+| 493 | E B 10 9 / 2 | 3 | Knibning mod knægten med 5 kort. |
 | 506 | E D 9 8 4 3 / B 2 | 6, 5 | Knægten spilles ud og løber med 8 kort. |
 | 508 | E 9 8 5 4 / D B 3 2 | 5 | Damen spilles ud og løber med 9 kort. |
-| 509 | B 9 8 5 4 / E D 3 2 | 5 | Kipning mod damen med 9 kort. |
+| 509 | B 9 8 5 4 / E D 3 2 | 5 | Knibning mod damen med 9 kort. |
 | 510 | K D 9 5 4 / B 8 3 2 | 4 | Kongen spilles ud og løber med 9 kort. |
-| 513 | E 10 9 8 / 2 | 2 | Kipning mod 10'eren med 5 kort. |
-| 518 | E K B 10 9 / 3 2 | 5 | Kipning mod knægten med 7 kort. |
-| 528 | E B 10 9 8 3 / 2 | 5, 4 | Kipning mod knægten med 7 kort. |
-| 538 | B 5 4 3 2 / E D 9 | 5, 4, 3 | Kipning mod damen med 8 kort. |
+| 513 | E 10 9 8 / 2 | 2 | Knibning mod 10'eren med 5 kort. |
+| 518 | E K B 10 9 / 3 2 | 5 | Knibning mod knægten med 7 kort. |
+| 528 | E B 10 9 8 3 / 2 | 5, 4 | Knibning mod knægten med 7 kort. |
+| 538 | B 5 4 3 2 / E D 9 | 5, 4, 3 | Knibning mod damen med 8 kort. |
 | 547 | K D 7 4 / B 9 3 2 | 3 | Kongen spilles ud og løber med 8 kort. |
-| 554 | E D 10 8 7 / 6 5 4 3 2 | 5, 4 | Kipning mod damen med 10 kort. |
-| 557 | E D B 9 8 / 3 2 | 5, 4 | Kipning mod damen med 7 kort. |
+| 554 | E D 10 8 7 / 6 5 4 3 2 | 5, 4 | Knibning mod damen med 10 kort. |
+| 557 | E D B 9 8 / 3 2 | 5, 4 | Knibning mod damen med 7 kort. |
 | 561 | E D 8 6 5 / B 4 3 2 | 5, 4 | Knægten spilles ud og løber med 9 kort. |
 | 563 | K D 8 6 5 / B 4 3 2 | 4 | Knægten spilles ud og løber med 9 kort. |
 | 566 | E D 9 8 / B 2 | 4, 3 | Knægten spilles ud og løber med 6 kort. |
@@ -101,23 +101,23 @@ Genereret af `scripts/solve.ts` til godkendelse (åbent punkt i specen: "Teknik 
 | 583 | E 9 8 7 / B 3 2 | 3, 2 | Knægten spilles ud og løber med 7 kort. |
 | 593 | E B 9 7 6 5 / D 4 3 2 | 6 | Damen spilles ud og løber med 10 kort. |
 | 595 | E D 8 6 5 4 / B 3 2 | 6, 5 | Knægten spilles ud og løber med 9 kort. |
-| 596 | B 9 8 5 4 3 / E D 2 | 6 | Kipning mod damen med 9 kort. |
+| 596 | B 9 8 5 4 3 / E D 2 | 6 | Knibning mod damen med 9 kort. |
 | 598 | K D 9 5 4 3 / B 8 2 | 5 | Kongen spilles ud og løber med 9 kort. |
 | 599 | K D 8 6 5 4 / B 3 2 | 5 | Knægten spilles ud og løber med 9 kort. |
 | 601 | E D 4 3 2 / B 9 8 | 5, 4 | Knægten spilles ud og løber med 8 kort. |
-| 604 | E K 10 9 8 / 2 | 5, 4 | Kipning mod 10'eren med 6 kort. |
-| 607 | E B 10 9 8 / 2 | 4 | Kipning mod knægten med 6 kort. |
+| 604 | E K 10 9 8 / 2 | 5, 4 | Knibning mod 10'eren med 6 kort. |
+| 607 | E B 10 9 8 / 2 | 4 | Knibning mod knægten med 6 kort. |
 | 609 | E B 9 7 6 / D 5 4 3 2 | 5 | Damen spilles ud og løber med 10 kort. |
-| 621 | E D 9 7 4 / B 8 3 2 | 5 | Kipning mod damen med 9 kort. |
+| 621 | E D 9 7 4 / B 8 3 2 | 5 | Knibning mod damen med 9 kort. |
 | 628 | E B 9 7 6 5 4 / D 3 2 | 7 | Damen spilles ud og løber med 10 kort. |
-| 635 | B 7 4 3 2 / E D 9 | 5, 4, 3 | Kipning mod damen med 8 kort. |
+| 635 | B 7 4 3 2 / E D 9 | 5, 4, 3 | Knibning mod damen med 8 kort. |
 | 640 | E 6 5 4 3 2 / D B 9 | 6, 5 | Damen spilles ud og løber med 9 kort. |
-| 648 | E D 5 4 3 2 / B 9 8 | 6, 5 | Kipning mod damen med 9 kort. |
+| 648 | E D 5 4 3 2 / B 9 8 | 6, 5 | Knibning mod damen med 9 kort. |
 | 652 | E D 9 7 6 / B 8 2 | 5, 4 | Knægten spilles ud og løber med 8 kort. |
-| 654 | E D 7 4 3 2 / B 9 8 | 6 | Kipning mod damen med 9 kort. |
-| 657 | E D B 5 4 3 2 / 8 7 6 | 7 | Kipning mod damen med 10 kort. |
+| 654 | E D 7 4 3 2 / B 9 8 | 6 | Knibning mod damen med 9 kort. |
+| 657 | E D B 5 4 3 2 / 8 7 6 | 7 | Knibning mod damen med 10 kort. |
 
-## Toppe eller kipning (94)
+## Toppe eller knibning (94)
 
 | Rang | Hånd / bordet | Mål | Begrundelse |
 | --- | --- | --- | --- |
@@ -126,33 +126,33 @@ Genereret af `scripts/solve.ts` til godkendelse (åbent punkt i specen: "Teknik 
 | 33 | E K D 6 / 5 4 3 2 | 4 | Linjen topper farven med 8 kort. |
 | 48 | E K 4 / B 3 2 | 3 | Linjen topper farven med 6 kort. |
 | 77 | E K D 7 6 5 4 / 3 2 | 7 | Linjen topper farven med 9 kort. |
-| 90 | E 10 6 5 / K 4 3 2 | 4, 3 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 90 | E 10 6 5 / K 4 3 2 | 4, 3 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 96 | B 7 6 5 4 / E K 3 2 | 5, 4 | Linjen topper farven med 9 kort. |
-| 102 | E 10 6 5 4 / K 3 2 | 5, 4, 3 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 102 | E 10 6 5 4 / K 3 2 | 5, 4, 3 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 111 | E K D 6 5 4 3 / 2 | 7, 6 | Linjen topper farven med 8 kort. |
 | 153 | E K D 10 5 4 / 3 2 | 6, 5 | Linjen topper farven med 8 kort. |
-| 154 | E K B 10 5 4 / 3 2 | 6, 5 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 154 | E K B 10 5 4 / 3 2 | 6, 5 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 158 | E K D 10 5 / 4 3 2 | 5, 4 | Linjen topper farven med 8 kort. |
 | 166 | E K 10 6 5 / D 4 3 2 | 5 | Linjen topper farven med 9 kort. |
 | 168 | E B 7 6 5 / 10 4 3 2 | 4 | Linjen topper farven med 9 kort. |
 | 191 | E K D 4 3 2 / – | 5, 4 | Linjen topper farven med 6 kort. |
-| 195 | E 10 5 4 / K 9 3 2 | 4, 3 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 195 | E 10 5 4 / K 9 3 2 | 4, 3 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 199 | E K D B 3 / 2 | 5 | Linjen topper farven med 6 kort. |
 | 204 | E B 8 7 6 / K 5 4 3 2 | 5 | Linjen topper farven med 10 kort. |
-| 208 | E B 9 5 4 / K 3 2 | 5, 4, 3 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 208 | E B 9 5 4 / K 3 2 | 5, 4, 3 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 225 | E K 10 6 5 4 / D 3 2 | 6 | Linjen topper farven med 9 kort. |
 | 253 | E K 9 3 / D 2 | 4 | Linjen topper farven med 6 kort. |
 | 267 | E K B 3 2 / – | 3 | Linjen topper farven med 5 kort. |
 | 274 | E K 9 5 / D 4 3 2 | 4 | Linjen topper farven med 8 kort. |
-| 281 | E K B 9 5 4 / 3 2 | 6, 5, 4 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 281 | E K B 9 5 4 / 3 2 | 6, 5, 4 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 286 | E 10 7 6 5 4 / D 3 2 | 5 | Linjen topper farven med 9 kort. |
 | 290 | E B 7 6 5 4 / 10 3 2 | 5 | Linjen topper farven med 9 kort. |
 | 293 | E K D 5 4 3 2 / – | 7, 6, 5 | Linjen topper farven med 7 kort. |
-| 301 | E K 10 9 5 / 4 3 2 | 5, 4, 3 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 301 | E K 10 9 5 / 4 3 2 | 5, 4, 3 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 313 | E K D 9 4 3 / 2 | 6, 5, 4 | Linjen topper farven med 7 kort. |
 | 325 | E K D 10 6 5 4 / 3 2 | 7 | Linjen topper farven med 9 kort. |
 | 326 | E K D 10 6 / 5 4 3 2 | 5 | Linjen topper farven med 9 kort. |
-| 332 | E B 10 6 5 4 3 / 2 | 6, 5, 4 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 332 | E B 10 6 5 4 3 / 2 | 6, 5, 4 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 333 | E K 10 4 / D 9 3 2 | 4 | Linjen topper farven med 8 kort. |
 | 358 | E B 9 5 4 / K 10 3 2 | 5 | Linjen topper farven med 9 kort. |
 | 359 | E B 6 5 4 / K 9 3 2 | 5 | Linjen topper farven med 9 kort. |
@@ -165,43 +165,43 @@ Genereret af `scripts/solve.ts` til godkendelse (åbent punkt i specen: "Teknik 
 | 388 | E B 8 7 6 5 4 / K 3 2 | 7 | Linjen topper farven med 10 kort. |
 | 399 | E K 10 9 3 / D 2 | 5 | Linjen topper farven med 7 kort. |
 | 401 | E K D 10 / 5 4 3 2 | 4 | Linjen topper farven med 8 kort. |
-| 402 | E K B 10 / 5 4 3 2 | 4 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 402 | E K B 10 / 5 4 3 2 | 4 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 403 | E K 9 6 5 4 / B 3 2 | 6 | Linjen topper farven med 9 kort. |
 | 407 | E 10 9 6 5 4 / D 3 2 | 6, 5 | Linjen topper farven med 9 kort. |
-| 415 | E 10 7 6 5 4 3 / 2 | 5, 4 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 415 | E 10 7 6 5 4 3 / 2 | 5, 4 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 416 | E K D B 3 2 / – | 6, 5 | Linjen topper farven med 6 kort. |
 | 427 | E K 9 4 / D 8 3 2 | 4 | Linjen topper farven med 8 kort. |
-| 446 | E 10 7 6 5 / 9 4 3 2 | 4, 3 | 9'eren spilles ud og løber med 9 kort: toppe eller kipning. |
+| 446 | E 10 7 6 5 / 9 4 3 2 | 4, 3 | 9'eren spilles ud og løber med 9 kort: toppe eller knibning. |
 | 452 | D 7 6 5 4 3 / E 10 2 | 5 | Linjen topper farven med 9 kort. |
-| 465 | E B 10 9 5 4 3 / 2 | 6, 5 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 465 | E B 10 9 5 4 3 / 2 | 6, 5 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 467 | E K D B 4 3 2 / – | 7, 6 | Linjen topper farven med 7 kort. |
 | 472 | E K D 10 3 2 / – | 6, 5, 4 | Linjen topper farven med 6 kort. |
 | 473 | E K B 10 3 2 / – | 6, 5 | Linjen topper farven med 6 kort. |
 | 476 | E K D 10 9 3 / 2 | 6, 5 | Linjen topper farven med 7 kort. |
 | 489 | E K D 9 / 2 | 4 | Linjen topper farven med 5 kort. |
-| 500 | E K B 10 9 4 3 / 2 | 7 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 500 | E K B 10 9 4 3 / 2 | 7 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 501 | B 10 9 4 3 2 / E | 5, 4, 3 | Linjen topper farven med 7 kort. |
-| 502 | E B 9 6 5 4 3 / 2 | 6, 5, 4 | Kipning mod knægten med 8 kort: toppe eller kipning. |
-| 505 | E B 8 5 4 3 / K 2 | 6, 5, 4 | Kipning mod knægten med 8 kort: toppe eller kipning. |
+| 502 | E B 9 6 5 4 3 / 2 | 6, 5, 4 | Knibning mod knægten med 8 kort: toppe eller knibning. |
+| 505 | E B 8 5 4 3 / K 2 | 6, 5, 4 | Knibning mod knægten med 8 kort: toppe eller knibning. |
 | 507 | E K D 9 3 2 / – | 6, 5, 4 | Linjen topper farven med 6 kort. |
 | 511 | E 10 9 5 4 / D 8 3 2 | 5, 4 | Linjen topper farven med 9 kort. |
 | 517 | E K D 10 9 / 3 2 | 5 | Linjen topper farven med 7 kort. |
-| 519 | E K 10 9 / 5 4 3 2 | 4, 3 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 519 | E K 10 9 / 5 4 3 2 | 4, 3 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 525 | E B 6 5 4 3 / K 9 2 | 6 | Linjen topper farven med 9 kort. |
 | 530 | E B 9 6 5 / K 10 4 3 2 | 5 | Linjen topper farven med 10 kort. |
 | 531 | E K B 10 2 / – | 4 | Linjen topper farven med 5 kort. |
-| 534 | E K 4 3 2 / B 10 9 | 5 | Knægten spilles ud og løber med 8 kort: toppe eller kipning. |
-| 546 | E 10 8 3 / K B 9 2 | 4 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 534 | E K 4 3 2 / B 10 9 | 5 | Knægten spilles ud og løber med 8 kort: toppe eller knibning. |
+| 546 | E 10 8 3 / K B 9 2 | 4 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 553 | E D B 9 8 7 / 6 5 4 3 2 | 6 | Linjen topper farven med 11 kort. |
-| 555 | E B 10 8 7 / 6 5 4 3 2 | 4 | Kipning mod knægten med 10 kort: toppe eller kipning. |
-| 569 | E 10 5 4 3 2 / K 9 | 6, 5, 4 | Små kort fra begge hænder giver en kipning med 9'eren med 8 kort: toppe eller kipning. |
-| 579 | E 10 9 7 6 5 4 / 3 2 | 6, 5 | Kipning mod 10'eren med 9 kort: toppe eller kipning. |
+| 555 | E B 10 8 7 / 6 5 4 3 2 | 4 | Knibning mod knægten med 10 kort: toppe eller knibning. |
+| 569 | E 10 5 4 3 2 / K 9 | 6, 5, 4 | Små kort fra begge hænder giver en knibning med 9'eren med 8 kort: toppe eller knibning. |
+| 579 | E 10 9 7 6 5 4 / 3 2 | 6, 5 | Knibning mod 10'eren med 9 kort: toppe eller knibning. |
 | 581 | E K D 9 4 3 2 / – | 7, 6, 5 | Linjen topper farven med 7 kort. |
 | 587 | E K D 10 9 / 2 | 5 | Linjen topper farven med 6 kort. |
-| 589 | E 10 9 8 / K 4 3 2 | 4, 3 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 589 | E 10 9 8 / K 4 3 2 | 4, 3 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 592 | E K 9 7 6 5 / B 4 3 2 | 6 | Linjen topper farven med 10 kort. |
 | 608 | E K 9 7 6 / B 5 4 3 2 | 5 | Linjen topper farven med 10 kort. |
-| 613 | E 10 9 8 / 5 4 3 2 | 2 | Kipning mod 10'eren med 8 kort: toppe eller kipning. |
+| 613 | E 10 9 8 / 5 4 3 2 | 2 | Knibning mod 10'eren med 8 kort: toppe eller knibning. |
 | 615 | K 9 6 5 4 3 / E B 10 2 | 6 | Linjen topper farven med 10 kort. |
 | 618 | E K D 10 9 3 2 / – | 6, 5 | Linjen topper farven med 7 kort. |
 | 620 | E K B 8 4 3 2 / – | 6, 5, 4 | Linjen topper farven med 7 kort. |
@@ -209,9 +209,9 @@ Genereret af `scripts/solve.ts` til godkendelse (åbent punkt i specen: "Teknik 
 | 626 | 10 9 8 7 / K D 2 | 3 | Linjen topper farven med 7 kort. |
 | 627 | E K 9 7 6 5 4 / B 3 2 | 7 | Linjen topper farven med 10 kort. |
 | 633 | E K 6 5 4 / 10 9 8 3 2 | 5 | Linjen topper farven med 10 kort. |
-| 639 | E K B 9 8 7 3 / 2 | 7, 6 | Kipning mod knægten med 8 kort: toppe eller kipning. |
-| 642 | E 6 5 4 3 2 / B 10 9 | 5 | Knægten spilles ud og løber med 9 kort: toppe eller kipning. |
-| 643 | E 5 4 3 2 / B 10 9 8 | 4 | Knægten spilles ud og løber med 9 kort: toppe eller kipning. |
+| 639 | E K B 9 8 7 3 / 2 | 7, 6 | Knibning mod knægten med 8 kort: toppe eller knibning. |
+| 642 | E 6 5 4 3 2 / B 10 9 | 5 | Knægten spilles ud og løber med 9 kort: toppe eller knibning. |
+| 643 | E 5 4 3 2 / B 10 9 8 | 4 | Knægten spilles ud og løber med 9 kort: toppe eller knibning. |
 | 649 | D 8 5 4 3 2 / E 10 9 | 6, 5 | Linjen topper farven med 9 kort. |
 | 655 | E D 10 9 8 7 / 6 5 4 3 2 | 6 | Linjen topper farven med 11 kort. |
 | 656 | K 6 5 4 3 2 / E B 9 8 | 6 | Linjen topper farven med 10 kort. |
@@ -290,123 +290,123 @@ Genereret af `scripts/solve.ts` til godkendelse (åbent punkt i specen: "Teknik 
 | 549 | K D 9 7 4 / B 3 2 | 4 | Der spilles mod kongen, som er det højeste kort, der er tilbage i hånden. |
 | 558 | K D B 9 8 / 3 2 | 4 | Der spilles mod kongen, som er det højeste kort, der er tilbage i hånden. |
 
-## Dobbelt kipning (117)
+## Dobbelt knibning (117)
 
 | Rang | Hånd / bordet | Mål | Begrundelse |
 | --- | --- | --- | --- |
-| 10 | K 5 4 / B 3 2 | 2, 1 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 15 | K B 5 / 4 3 2 | 2, 1 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 38 | K 10 4 / 3 2 | 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 39 | D 10 4 / 3 2 | 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 42 | D 10 5 / 4 3 2 | 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 74 | E 4 3 / D 10 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 78 | K D 4 3 / 10 2 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 87 | K 5 4 3 / B 10 2 | 2 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 93 | E 6 5 4 / D 10 3 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 99 | K B 8 7 6 / 5 4 3 2 | 4, 3, 2 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 112 | E D 5 4 3 / 10 2 | 4, 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 116 | K 4 3 / B 9 2 | 2, 1 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 120 | D 10 7 6 / 5 4 3 2 | 2, 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 125 | K 10 3 / D 2 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 143 | K 5 4 3 / B 9 2 | 2, 1 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 146 | D 10 9 5 / 4 3 2 | 2, 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 157 | D B 9 3 / 2 | 2, 1 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 162 | K 6 5 4 3 / B 10 2 | 4, 3, 2 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 164 | E D 10 / 4 3 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 185 | E 10 9 4 / D 3 2 | 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 186 | E 10 4 3 / D 9 2 | 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 190 | D 4 3 2 / E 10 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 196 | E 10 5 4 / D 9 3 2 | 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 200 | E D 10 / 3 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 201 | D 3 2 / E 10 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 203 | K 3 2 / D 10 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 216 | E 10 9 5 4 / D 3 2 | 5, 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 217 | E B 9 6 5 / 4 3 2 | 4, 3, 2 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 221 | D 10 9 6 5 / 4 3 2 | 3, 2, 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 226 | E D 6 5 4 3 / 10 2 | 5, 4 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 10 | K 5 4 / B 3 2 | 2, 1 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 15 | K B 5 / 4 3 2 | 2, 1 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 38 | K 10 4 / 3 2 | 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 39 | D 10 4 / 3 2 | 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 42 | D 10 5 / 4 3 2 | 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 74 | E 4 3 / D 10 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 78 | K D 4 3 / 10 2 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 87 | K 5 4 3 / B 10 2 | 2 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 93 | E 6 5 4 / D 10 3 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 99 | K B 8 7 6 / 5 4 3 2 | 4, 3, 2 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 112 | E D 5 4 3 / 10 2 | 4, 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 116 | K 4 3 / B 9 2 | 2, 1 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 120 | D 10 7 6 / 5 4 3 2 | 2, 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 125 | K 10 3 / D 2 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 143 | K 5 4 3 / B 9 2 | 2, 1 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 146 | D 10 9 5 / 4 3 2 | 2, 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 157 | D B 9 3 / 2 | 2, 1 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 162 | K 6 5 4 3 / B 10 2 | 4, 3, 2 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 164 | E D 10 / 4 3 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 185 | E 10 9 4 / D 3 2 | 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 186 | E 10 4 3 / D 9 2 | 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 190 | D 4 3 2 / E 10 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 196 | E 10 5 4 / D 9 3 2 | 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 200 | E D 10 / 3 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 201 | D 3 2 / E 10 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 203 | K 3 2 / D 10 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 216 | E 10 9 5 4 / D 3 2 | 5, 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 217 | E B 9 6 5 / 4 3 2 | 4, 3, 2 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 221 | D 10 9 6 5 / 4 3 2 | 3, 2, 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 226 | E D 6 5 4 3 / 10 2 | 5, 4 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
 | 231 | E 10 8 3 / 2 | 2 | 8'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 235 | E B 9 4 3 / K 2 | 5, 4, 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 236 | K B 9 4 3 / E 2 | 5, 4, 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 245 | E D 10 9 4 / 3 2 | 5, 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 247 | K D 10 9 4 / 3 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 263 | K B 9 / 3 2 | 2, 1 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 265 | K 10 9 / 3 2 | 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 266 | D 10 9 / 3 2 | 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 272 | K 10 9 / 4 3 2 | 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 273 | D 10 9 / 4 3 2 | 1 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 279 | E 10 9 5 / D 4 3 2 | 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 280 | E 5 4 3 / D 10 9 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 304 | E D 10 9 5 / 4 3 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 235 | E B 9 4 3 / K 2 | 5, 4, 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 236 | K B 9 4 3 / E 2 | 5, 4, 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 245 | E D 10 9 4 / 3 2 | 5, 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 247 | K D 10 9 4 / 3 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 263 | K B 9 / 3 2 | 2, 1 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 265 | K 10 9 / 3 2 | 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 266 | D 10 9 / 3 2 | 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 272 | K 10 9 / 4 3 2 | 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 273 | D 10 9 / 4 3 2 | 1 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 279 | E 10 9 5 / D 4 3 2 | 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 280 | E 5 4 3 / D 10 9 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 304 | E D 10 9 5 / 4 3 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
 | 305 | E 9 5 4 3 / D 10 2 | 4, 3 | 9'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 308 | K 10 8 4 / B 3 2 | 3 | Kipningen går mod 8'eren, og modpartens kort over den ligger i to huller. |
-| 314 | E K B 9 4 3 / 2 | 6, 5, 4, 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 315 | E D B 9 3 / 2 | 4, 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 317 | K D B 9 3 / 2 | 4, 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 320 | D 5 4 3 2 / E 10 | 4, 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 331 | K D 10 6 5 4 3 / 2 | 6, 5, 4 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 350 | E 10 9 5 4 3 / D 2 | 5, 4 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 354 | E K 9 / B 3 2 | 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 356 | E 10 9 / D 3 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 372 | K 10 8 5 4 / B 3 2 | 4, 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 375 | E K B 9 / 3 2 | 4, 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 376 | E B 3 2 / K 9 | 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 378 | E D 3 2 / B 9 | 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 382 | E D 10 9 / 3 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 383 | D 9 3 2 / E 10 | 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 384 | K D 10 9 / 3 2 | 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 386 | K B 10 9 / 3 2 | 3 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 392 | E D 10 9 / 4 3 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 393 | E 4 3 2 / D 10 9 | 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 394 | D 4 3 2 / E 10 9 | 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 396 | K 4 3 2 / D 10 9 | 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 408 | D 10 9 6 5 4 / E 3 2 | 6, 5 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 409 | K D 10 8 4 3 / 2 | 5, 4, 3, 2 | Kipningen går mod 8'eren, og modpartens kort over den ligger i to huller. |
-| 411 | E B 10 8 4 3 / 2 | 5, 4, 3, 2 | Kipningen går mod 8'eren, og modpartens kort over den ligger i to huller. |
+| 308 | K 10 8 4 / B 3 2 | 3 | Knibningen går mod 8'eren, og modpartens kort over den ligger i to huller. |
+| 314 | E K B 9 4 3 / 2 | 6, 5, 4, 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 315 | E D B 9 3 / 2 | 4, 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 317 | K D B 9 3 / 2 | 4, 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 320 | D 5 4 3 2 / E 10 | 4, 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 331 | K D 10 6 5 4 3 / 2 | 6, 5, 4 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 350 | E 10 9 5 4 3 / D 2 | 5, 4 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 354 | E K 9 / B 3 2 | 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 356 | E 10 9 / D 3 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 372 | K 10 8 5 4 / B 3 2 | 4, 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 375 | E K B 9 / 3 2 | 4, 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 376 | E B 3 2 / K 9 | 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 378 | E D 3 2 / B 9 | 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 382 | E D 10 9 / 3 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 383 | D 9 3 2 / E 10 | 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 384 | K D 10 9 / 3 2 | 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 386 | K B 10 9 / 3 2 | 3 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 392 | E D 10 9 / 4 3 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 393 | E 4 3 2 / D 10 9 | 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 394 | D 4 3 2 / E 10 9 | 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 396 | K 4 3 2 / D 10 9 | 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 408 | D 10 9 6 5 4 / E 3 2 | 6, 5 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 409 | K D 10 8 4 3 / 2 | 5, 4, 3, 2 | Knibningen går mod 8'eren, og modpartens kort over den ligger i to huller. |
+| 411 | E B 10 8 4 3 / 2 | 5, 4, 3, 2 | Knibningen går mod 8'eren, og modpartens kort over den ligger i to huller. |
 | 413 | E B 8 5 4 3 / 2 | 4, 3, 2 | 8'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
 | 422 | K 9 8 / B 3 2 | 2, 1 | Knægten spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 423 | E D 4 3 2 / B 9 | 4, 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 424 | D B 4 3 2 / E 9 | 4, 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 426 | K D 4 3 2 / B 9 | 4, 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 436 | K 10 8 5 / B 4 3 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 448 | D 9 7 6 5 / B 4 3 2 | 3 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 449 | K 10 9 8 / 3 2 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 450 | D 10 9 8 / 3 2 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 451 | E 7 6 5 4 3 / D 10 2 | 6, 5, 4 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 423 | E D 4 3 2 / B 9 | 4, 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 424 | D B 4 3 2 / E 9 | 4, 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 426 | K D 4 3 2 / B 9 | 4, 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 436 | K 10 8 5 / B 4 3 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 448 | D 9 7 6 5 / B 4 3 2 | 3 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 449 | K 10 9 8 / 3 2 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 450 | D 10 9 8 / 3 2 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 451 | E 7 6 5 4 3 / D 10 2 | 6, 5, 4 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
 | 459 | D 10 9 4 3 / E 8 2 | 5, 4 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 464 | K D 10 9 5 4 3 / 2 | 6, 5 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 470 | E 10 9 / D 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 471 | D 10 9 / E 2 | 3, 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 484 | E 6 5 4 3 / D 10 9 2 | 5, 4 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 487 | K B 9 7 6 / 5 4 3 2 | 4, 3, 2 | Kipningen går mod knægten, og modpartens kort over den ligger i to huller. |
-| 490 | E D B 9 / 2 | 4, 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 491 | K D B 9 / 2 | 3 | Små kort fra begge hænder giver en kipning med 9'eren, og modpartens kort over den ligger i to huller. |
-| 492 | E D 10 9 / 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 499 | K 10 9 8 / 4 3 2 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 464 | K D 10 9 5 4 3 / 2 | 6, 5 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 470 | E 10 9 / D 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 471 | D 10 9 / E 2 | 3, 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 484 | E 6 5 4 3 / D 10 9 2 | 5, 4 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 487 | K B 9 7 6 / 5 4 3 2 | 4, 3, 2 | Knibningen går mod knægten, og modpartens kort over den ligger i to huller. |
+| 490 | E D B 9 / 2 | 4, 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 491 | K D B 9 / 2 | 3 | Små kort fra begge hænder giver en knibning med 9'eren, og modpartens kort over den ligger i to huller. |
+| 492 | E D 10 9 / 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 499 | K 10 9 8 / 4 3 2 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
 | 503 | K B 8 7 6 5 / 10 4 3 2 | 5 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
 | 512 | D 6 5 4 3 2 / E 10 | 4, 3 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 516 | D 10 9 8 / 2 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 521 | E D 10 9 / 5 4 3 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 526 | E D B 9 8 3 / 2 | 6, 5, 4 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 536 | E D 3 2 / B 9 8 | 4, 3 | Små kort fra begge hænder giver en kipning med 8'eren, og modpartens kort over den ligger i to huller. |
-| 539 | E 10 9 8 / D 3 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 516 | D 10 9 8 / 2 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 521 | E D 10 9 / 5 4 3 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 526 | E D B 9 8 3 / 2 | 6, 5, 4 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 536 | E D 3 2 / B 9 8 | 4, 3 | Små kort fra begge hænder giver en knibning med 8'eren, og modpartens kort over den ligger i to huller. |
+| 539 | E 10 9 8 / D 3 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
 | 540 | D 10 9 8 / E 3 2 | 4, 3 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 541 | E 5 4 3 2 / D 10 9 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 542 | K 5 4 3 2 / D 10 9 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 565 | E K 9 8 / B 2 | 4, 3 | Små kort fra begge hænder giver en kipning med 8'eren, og modpartens kort over den ligger i to huller. |
+| 541 | E 5 4 3 2 / D 10 9 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 542 | K 5 4 3 2 / D 10 9 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 565 | E K 9 8 / B 2 | 4, 3 | Små kort fra begge hænder giver en knibning med 8'eren, og modpartens kort over den ligger i to huller. |
 | 571 | D 10 9 8 / E 2 | 3 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
 | 572 | D 9 5 4 3 2 / E 10 | 5, 4 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 576 | E 10 9 6 5 4 3 / D 2 | 7, 6 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 577 | D 10 9 6 5 4 3 / E 2 | 7, 6 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 576 | E 10 9 6 5 4 3 / D 2 | 7, 6 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 577 | D 10 9 6 5 4 3 / E 2 | 7, 6 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
 | 584 | K 9 8 7 / B 3 2 | 3, 2 | Knægten spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 590 | E 10 9 8 / D 4 3 2 | 4, 3 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 591 | K 4 3 2 / D 10 9 8 | 3 | Små kort fra begge hænder giver en kipning med 8'eren, og modpartens kort over den ligger i to huller. |
+| 590 | E 10 9 8 / D 4 3 2 | 4, 3 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 591 | K 4 3 2 / D 10 9 8 | 3 | Små kort fra begge hænder giver en knibning med 8'eren, og modpartens kort over den ligger i to huller. |
 | 602 | E 9 4 3 2 / D 10 8 | 5, 4 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
-| 603 | E D B 9 8 / 2 | 5, 4 | Små kort fra begge hænder giver en kipning med 8'eren, og modpartens kort over den ligger i to huller. |
-| 605 | E D 10 9 8 / 2 | 5, 4 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 606 | K D 10 9 8 / 2 | 4 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 614 | K 10 9 8 / 5 4 3 2 | 2 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
-| 617 | E K 9 8 7 3 / B 2 | 6, 5 | Kipningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
-| 619 | E 10 9 8 5 4 3 / D 2 | 7, 6 | Kipningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 603 | E D B 9 8 / 2 | 5, 4 | Små kort fra begge hænder giver en knibning med 8'eren, og modpartens kort over den ligger i to huller. |
+| 605 | E D 10 9 8 / 2 | 5, 4 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 606 | K D 10 9 8 / 2 | 4 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 614 | K 10 9 8 / 5 4 3 2 | 2 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
+| 617 | E K 9 8 7 3 / B 2 | 6, 5 | Knibningen går mod 9'eren, og modpartens kort over den ligger i to huller. |
+| 619 | E 10 9 8 5 4 3 / D 2 | 7, 6 | Knibningen går mod 10'eren, og modpartens kort over den ligger i to huller. |
 | 629 | D 4 3 2 / E 10 8 7 | 4, 3, 2 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
 | 636 | E 9 7 3 2 / D 10 8 | 5, 4 | 10'eren spilles ud og løber, og modpartens kort over den ligger i to huller. |
 | 644 | K 5 4 3 2 / B 10 9 8 | 4 | Knægten spilles ud og løber, og modpartens kort over den ligger i to huller. |
@@ -598,101 +598,101 @@ Genereret af `scripts/solve.ts` til godkendelse (åbent punkt i specen: "Teknik 
 
 | Rang | Hånd / bordet | Mål | Begrundelse |
 | --- | --- | --- | --- |
-| 6 | D 8 7 6 / 5 4 3 2 | 2, 1 | Falder esset i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 8 | D 8 7 6 5 / 4 3 2 | 3, 2, 1 | Falder esset i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 12 | K 9 8 7 6 5 / 4 3 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (76,1 % mod 52,2 %). |
-| 21 | D 10 5 4 / 3 2 | 2, 1 | Falder esset i første runde, er kipning bedst (66,2 % mod 30,7 %). |
-| 28 | D B 7 6 5 / 4 3 2 | 3, 2, 1 | Falder esset i første runde, er kipning bedst (59,5 % mod 34,7 %). |
-| 32 | D 9 8 7 6 / 5 4 3 2 | 3, 2 | Falder knægten i første runde, er kipning bedst (100,0 % mod 35,3 %). |
-| 36 | B 8 7 6 / 5 4 3 2 | 1 | Falder esset i første runde, er kipning bedst (100,0 % mod 61,5 %). |
-| 44 | D 6 5 4 / 10 3 2 | 2, 1 | Falder esset i første runde, er kipning bedst (65,0 % mod 46,3 %). |
-| 45 | B 10 6 5 / 4 3 2 | 1 | Falder esset i første runde, er kipning bedst (65,1 % mod 48,4 %). |
-| 46 | B 6 5 4 / 10 3 2 | 1 | Falder esset i første runde, er kipning bedst (100,0 % mod 64,6 %). |
-| 47 | D 5 4 3 / 10 2 | 1 | Falder esset i første runde, er kipning bedst (33,8 % mod 30,7 %). |
-| 59 | D 10 6 5 4 / 3 2 | 3, 2, 1 | Falder esset i første runde, er kipning bedst (74,3 % mod 50,9 %). |
-| 67 | D B 7 6 5 4 / 3 2 | 4, 3, 2 | Falder esset i første runde, er kipning bedst (59,5 % mod 34,7 %). |
-| 71 | D B 10 5 4 / 3 2 | 3, 2 | Falder esset i første runde, er kipning bedst (56,8 % mod 39,0 %). |
-| 88 | D B 10 5 / 4 3 2 | 2 | Falder esset i første runde, er kipning bedst (77,8 % mod 39,0 %). |
-| 100 | D B 8 7 6 / 5 4 3 2 | 3, 2 | Falder esset i første runde, er kipning bedst (78,8 % mod 57,7 %). |
-| 101 | D 8 7 6 5 / B 4 3 2 | 3 | Falder esset i første runde, er kipning bedst (78,8 % mod 57,7 %). |
-| 107 | E B 10 6 5 / 4 3 2 | 4, 3, 2 | Falder kongen i første runde, er kipning bedst (59,5 % mod 34,7 %). |
-| 109 | D B 10 6 5 / 4 3 2 | 3, 2 | Falder esset i første runde, er kipning bedst (87,6 % mod 79,3 %). |
-| 110 | D 10 7 6 5 / 4 3 2 | 3, 2, 1 | Falder esset i første runde, er kipning bedst (100,0 % mod 80,8 %). |
-| 118 | D 9 6 5 / 4 3 2 | 2, 1 | Falder knægten i første runde, er kipning bedst (45,4 % mod 37,0 %). |
-| 119 | K 10 7 6 / 5 4 3 2 | 2, 1 | Falder damen i første runde, er kipning bedst (40,4 % mod 23,1 %). |
-| 121 | B 10 7 6 / 5 4 3 2 | 1 | Falder esset i første runde, er kipning bedst (91,7 % mod 79,3 %). |
-| 126 | E B 9 4 / 3 2 | 3, 2 | Falder kongen i første runde, er kipning bedst (66,2 % mod 30,7 %). |
-| 128 | D 10 9 4 / 3 2 | 2, 1 | Falder esset i første runde, er kipning bedst (100,0 % mod 43,4 %). |
-| 129 | B 10 9 4 / 3 2 | 1 | Falder esset i første runde, er kipning bedst (73,3 % mod 26,4 %). |
-| 133 | D B 10 6 5 4 / 3 2 | 4, 3 | Falder esset i første runde, er kipning bedst (79,3 % mod 34,7 %). |
-| 140 | K D 9 5 / 4 3 2 | 3, 2 | Falder knægten i første runde, er kipning bedst (68,7 % mod 41,6 %). |
-| 147 | D 5 4 3 / B 9 2 | 2, 1 | Falder esset i første runde, er kipning bedst (50,9 % mod 46,3 %). |
-| 148 | K 10 9 5 / 4 3 2 | 2, 1 | Falder damen i første runde, er kipning bedst (100,0 % mod 35,5 %). |
-| 149 | D 5 4 3 / 10 9 2 | 2, 1 | Falder esset i første runde, er kipning bedst (100,0 % mod 65,0 %). |
-| 170 | D B 8 4 / 3 2 | 2, 1 | Falder esset i første runde, er kipning bedst (71,7 % mod 37,3 %). |
-| 171 | D 10 8 4 / 3 2 | 2, 1 | Falder esset i første runde, er kipning bedst (73,6 % mod 27,8 %). |
-| 172 | B 10 8 4 / 3 2 | 1 | Falder esset i første runde, er kipning bedst (90,9 % mod 50,0 %). |
-| 198 | D 9 6 5 / B 4 3 2 | 2, 1 | Falder esset i første runde, er kipning bedst (55,8 % mod 28,8 %). |
-| 212 | E 10 9 5 4 / K 3 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (62,5 % mod 37,5 %). |
-| 215 | E D 9 6 5 / 4 3 2 | 4, 3, 2 | Falder knægten i første runde, er kipning bedst (40,4 % mod 23,1 %). |
-| 218 | B 10 9 5 4 / E 3 2 | 4, 3 | Falder kongen i første runde, er kipning bedst (87,6 % mod 79,3 %). |
-| 219 | E 10 6 5 4 / 9 3 2 | 3, 2 | Falder kongen i første runde, er kipning bedst (100,0 % mod 61,5 %). |
-| 220 | D B 9 6 5 / 4 3 2 | 3, 2 | Falder esset i første runde, er kipning bedst (73,1 % mod 28,8 %). |
-| 222 | D 10 9 5 4 / B 3 2 | 3 | Falder esset i første runde, er kipning bedst (100,0 % mod 34,7 %). |
-| 223 | K 10 9 6 5 / 4 3 2 | 3, 2 | Falder damen i første runde, er kipning bedst (78,8 % mod 28,8 %). |
-| 224 | K 10 6 5 4 / 9 3 2 | 3, 2 | Falder damen i første runde, er kipning bedst (100,0 % mod 90,4 %). |
-| 229 | E B 6 5 4 3 / 10 2 | 5, 4 | Falder kongen i første runde, er kipning bedst (91,7 % mod 79,3 %). |
-| 230 | E B 10 7 6 5 / 4 3 2 | 5, 4 | Falder kongen i første runde, er kipning bedst (67,3 % mod 57,7 %). |
-| 240 | E K 10 9 4 / 3 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (64,7 % mod 59,0 %). |
-| 248 | E B 10 9 4 / 3 2 | 4, 3 | Falder kongen i første runde, er kipning bedst (47,0 % mod 20,0 %). |
-| 283 | E K 10 9 5 4 / 3 2 | 6, 5, 4 | Falder damen i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 289 | E B 9 6 5 4 / 3 2 | 5, 4, 3 | Falder kongen i første runde, er kipning bedst (100,0 % mod 80,8 %). |
-| 291 | D B 9 6 5 4 / 3 2 | 4, 3, 2 | Falder esset i første runde, er kipning bedst (69,2 % mod 28,8 %). |
-| 309 | D 9 8 5 / 4 3 2 | 2, 1 | Falder knægten i første runde, er kipning bedst (68,4 % mod 53,3 %). |
-| 310 | B 10 8 5 / 4 3 2 | 1 | Falder esset i første runde, er kipning bedst (68,1 % mod 48,6 %). |
-| 328 | E 9 8 3 / 10 2 | 2 | Falder kongen i første runde, er kipning bedst (40,2 % mod 26,4 %). |
-| 329 | K 8 7 6 5 / 10 4 3 2 | 4, 3 | Falder damen i første runde, er kipning bedst (100,0 % mod 35,3 %). |
-| 334 | E D 9 6 / 5 4 3 2 | 3, 2 | Falder knægten i første runde, er kipning bedst (40,4 % mod 23,1 %). |
-| 336 | E D 9 8 4 / 3 2 | 4, 3, 2 | Falder knægten i første runde, er kipning bedst (81,7 % mod 69,9 %). |
-| 338 | E B 10 8 4 / 3 2 | 4, 3, 2 | Falder kongen i første runde, er kipning bedst (93,0 % mod 50,9 %). |
-| 339 | E B 9 8 4 / 3 2 | 4, 3, 2 | Falder kongen i første runde, er kipning bedst (93,0 % mod 65,0 %). |
-| 340 | E B 8 4 3 / 10 2 | 4, 3, 2 | Falder kongen i første runde, er kipning bedst (69,9 % mod 58,1 %). |
-| 341 | E B 8 4 3 / 9 2 | 4, 3, 2 | Falder kongen i første runde, er kipning bedst (93,0 % mod 65,0 %). |
-| 342 | E 10 9 8 4 / 3 2 | 3 | Falder kongen i første runde, er kipning bedst (78,7 % mod 66,6 %). |
-| 348 | E 10 9 5 4 3 / K 2 | 6, 5, 4 | Falder damen i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 351 | E B 10 5 4 3 / 9 2 | 5, 4 | Falder kongen i første runde, er kipning bedst (100,0 % mod 79,3 %). |
-| 352 | K 10 8 7 6 5 / 4 3 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (84,1 % mod 52,2 %). |
-| 353 | E 10 5 4 / K 8 3 2 | 4, 3 | Falder damen i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 365 | E 10 6 5 4 / K 9 3 2 | 5, 4 | Falder damen i første runde, er kipning bedst (64,7 % mod 35,3 %). |
-| 370 | E K 8 5 4 / 10 3 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 406 | E K 10 9 6 5 / 4 3 2 | 6, 5 | Falder damen i første runde, er kipning bedst (64,7 % mod 35,3 %). |
-| 414 | E 9 6 5 4 3 / B 2 | 5, 4, 3 | Falder kongen i første runde, er kipning bedst (100,0 % mod 70,6 %). |
-| 433 | E K 8 5 / 10 4 3 2 | 4, 3 | Falder damen i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 435 | E B 8 5 / 10 4 3 2 | 3, 2 | Falder kongen i første runde, er kipning bedst (55,8 % mod 28,8 %). |
-| 438 | E 10 9 8 5 4 / 3 2 | 4, 3 | Falder kongen i første runde, er kipning bedst (91,7 % mod 79,3 %). |
-| 442 | K 9 7 6 5 / D 4 3 2 | 4, 3 | Falder knægten i første runde, er kipning bedst (64,7 % mod 35,3 %). |
-| 443 | E 9 7 6 5 / B 4 3 2 | 4 | Falder kongen i første runde, er kipning bedst (100,0 % mod 35,3 %). |
-| 453 | K 8 7 6 5 4 / 10 3 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (100,0 % mod 35,3 %). |
-| 456 | E 10 5 4 3 / K 8 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (100,0 % mod 37,5 %). |
-| 460 | D 9 8 6 5 / 4 3 2 | 3, 2 | Falder knægten i første runde, er kipning bedst (92,8 % mod 78,3 %). |
-| 466 | D 8 7 6 5 4 3 / B 2 | 5 | Falder esset i første runde, er kipning bedst (78,8 % mod 57,7 %). |
-| 477 | E B 9 7 6 5 / 4 3 2 | 5, 4 | Falder kongen i første runde, er kipning bedst (64,7 % mod 35,3 %). |
-| 478 | K 10 9 7 6 5 / 4 3 2 | 5, 4, 3 | Falder damen i første runde, er kipning bedst (100,0 % mod 35,3 %). |
-| 480 | E B 10 9 6 5 4 / 3 2 | 6 | Falder kongen i første runde, er kipning bedst (67,3 % mod 57,7 %). |
-| 483 | E K 10 9 6 / 5 4 3 2 | 5, 4 | Falder damen i første runde, er kipning bedst (64,7 % mod 35,3 %). |
-| 486 | E B 9 7 6 / 5 4 3 2 | 4, 3 | Falder kongen i første runde, er kipning bedst (64,7 % mod 35,3 %). |
-| 488 | D 10 9 7 6 / 5 4 3 2 | 3 | Falder esset i første runde, er kipning bedst (100,0 % mod 68,6 %). |
-| 496 | K D 9 8 / 4 3 2 | 3, 2 | Falder knægten i første runde, er kipning bedst (85,0 % mod 70,1 %). |
-| 523 | E B 10 9 / 5 4 3 2 | 3 | Falder kongen i første runde, er kipning bedst (67,8 % mod 34,7 %). |
-| 527 | E 10 6 5 4 3 / K 9 2 | 6, 5 | Falder damen i første runde, er kipning bedst (64,7 % mod 35,3 %). |
-| 529 | E 9 7 6 5 4 / B 3 2 | 5, 4 | Falder kongen i første runde, er kipning bedst (100,0 % mod 35,3 %). |
-| 543 | E 5 4 3 2 / B 10 9 | 4, 3 | Falder kongen i første runde, er kipning bedst (100,0 % mod 61,5 %). |
-| 550 | E B 8 7 4 / 10 3 2 | 4, 3 | Falder kongen i første runde, er kipning bedst (55,8 % mod 28,8 %). |
-| 551 | E 9 8 7 4 / B 3 2 | 4, 3 | Falder kongen i første runde, er kipning bedst (23,1 % mod 11,5 %). |
-| 552 | E 8 7 5 4 / 10 3 2 | 3, 2 | Falder kongen i første runde, er kipning bedst (100,0 % mod 87,8 %). |
-| 564 | D B 8 6 5 / 10 4 3 2 | 3 | Falder esset i første runde, er kipning bedst (100,0 % mod 52,2 %). |
-| 578 | E B 9 7 6 5 4 / 3 2 | 6, 5 | Falder kongen i første runde, er kipning bedst (100,0 % mod 35,3 %). |
-| 580 | D B 9 7 6 5 4 / 3 2 | 5, 4 | Falder esset i første runde, er kipning bedst (84,1 % mod 52,2 %). |
-| 616 | K 9 8 7 6 / 5 4 3 2 | 4, 3, 2 | Falder damen i første runde, er kipning bedst (76,1 % mod 52,2 %). |
-| 630 | E 9 8 7 / B 4 3 2 | 3, 2 | Falder kongen i første runde, er kipning bedst (23,1 % mod 11,5 %). |
-| 632 | D 9 8 7 / B 4 3 2 | 2 | Falder esset i første runde, er kipning bedst (100,0 % mod 37,5 %). |
+| 6 | D 8 7 6 / 5 4 3 2 | 2, 1 | Falder esset i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 8 | D 8 7 6 5 / 4 3 2 | 3, 2, 1 | Falder esset i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 12 | K 9 8 7 6 5 / 4 3 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (76,1 % mod 52,2 %). |
+| 21 | D 10 5 4 / 3 2 | 2, 1 | Falder esset i første runde, er knibning bedst (66,2 % mod 30,7 %). |
+| 28 | D B 7 6 5 / 4 3 2 | 3, 2, 1 | Falder esset i første runde, er knibning bedst (59,5 % mod 34,7 %). |
+| 32 | D 9 8 7 6 / 5 4 3 2 | 3, 2 | Falder knægten i første runde, er knibning bedst (100,0 % mod 35,3 %). |
+| 36 | B 8 7 6 / 5 4 3 2 | 1 | Falder esset i første runde, er knibning bedst (100,0 % mod 61,5 %). |
+| 44 | D 6 5 4 / 10 3 2 | 2, 1 | Falder esset i første runde, er knibning bedst (65,0 % mod 46,3 %). |
+| 45 | B 10 6 5 / 4 3 2 | 1 | Falder esset i første runde, er knibning bedst (65,1 % mod 48,4 %). |
+| 46 | B 6 5 4 / 10 3 2 | 1 | Falder esset i første runde, er knibning bedst (100,0 % mod 64,6 %). |
+| 47 | D 5 4 3 / 10 2 | 1 | Falder esset i første runde, er knibning bedst (33,8 % mod 30,7 %). |
+| 59 | D 10 6 5 4 / 3 2 | 3, 2, 1 | Falder esset i første runde, er knibning bedst (74,3 % mod 50,9 %). |
+| 67 | D B 7 6 5 4 / 3 2 | 4, 3, 2 | Falder esset i første runde, er knibning bedst (59,5 % mod 34,7 %). |
+| 71 | D B 10 5 4 / 3 2 | 3, 2 | Falder esset i første runde, er knibning bedst (56,8 % mod 39,0 %). |
+| 88 | D B 10 5 / 4 3 2 | 2 | Falder esset i første runde, er knibning bedst (77,8 % mod 39,0 %). |
+| 100 | D B 8 7 6 / 5 4 3 2 | 3, 2 | Falder esset i første runde, er knibning bedst (78,8 % mod 57,7 %). |
+| 101 | D 8 7 6 5 / B 4 3 2 | 3 | Falder esset i første runde, er knibning bedst (78,8 % mod 57,7 %). |
+| 107 | E B 10 6 5 / 4 3 2 | 4, 3, 2 | Falder kongen i første runde, er knibning bedst (59,5 % mod 34,7 %). |
+| 109 | D B 10 6 5 / 4 3 2 | 3, 2 | Falder esset i første runde, er knibning bedst (87,6 % mod 79,3 %). |
+| 110 | D 10 7 6 5 / 4 3 2 | 3, 2, 1 | Falder esset i første runde, er knibning bedst (100,0 % mod 80,8 %). |
+| 118 | D 9 6 5 / 4 3 2 | 2, 1 | Falder knægten i første runde, er knibning bedst (45,4 % mod 37,0 %). |
+| 119 | K 10 7 6 / 5 4 3 2 | 2, 1 | Falder damen i første runde, er knibning bedst (40,4 % mod 23,1 %). |
+| 121 | B 10 7 6 / 5 4 3 2 | 1 | Falder esset i første runde, er knibning bedst (91,7 % mod 79,3 %). |
+| 126 | E B 9 4 / 3 2 | 3, 2 | Falder kongen i første runde, er knibning bedst (66,2 % mod 30,7 %). |
+| 128 | D 10 9 4 / 3 2 | 2, 1 | Falder esset i første runde, er knibning bedst (100,0 % mod 43,4 %). |
+| 129 | B 10 9 4 / 3 2 | 1 | Falder esset i første runde, er knibning bedst (73,3 % mod 26,4 %). |
+| 133 | D B 10 6 5 4 / 3 2 | 4, 3 | Falder esset i første runde, er knibning bedst (79,3 % mod 34,7 %). |
+| 140 | K D 9 5 / 4 3 2 | 3, 2 | Falder knægten i første runde, er knibning bedst (68,7 % mod 41,6 %). |
+| 147 | D 5 4 3 / B 9 2 | 2, 1 | Falder esset i første runde, er knibning bedst (50,9 % mod 46,3 %). |
+| 148 | K 10 9 5 / 4 3 2 | 2, 1 | Falder damen i første runde, er knibning bedst (100,0 % mod 35,5 %). |
+| 149 | D 5 4 3 / 10 9 2 | 2, 1 | Falder esset i første runde, er knibning bedst (100,0 % mod 65,0 %). |
+| 170 | D B 8 4 / 3 2 | 2, 1 | Falder esset i første runde, er knibning bedst (71,7 % mod 37,3 %). |
+| 171 | D 10 8 4 / 3 2 | 2, 1 | Falder esset i første runde, er knibning bedst (73,6 % mod 27,8 %). |
+| 172 | B 10 8 4 / 3 2 | 1 | Falder esset i første runde, er knibning bedst (90,9 % mod 50,0 %). |
+| 198 | D 9 6 5 / B 4 3 2 | 2, 1 | Falder esset i første runde, er knibning bedst (55,8 % mod 28,8 %). |
+| 212 | E 10 9 5 4 / K 3 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (62,5 % mod 37,5 %). |
+| 215 | E D 9 6 5 / 4 3 2 | 4, 3, 2 | Falder knægten i første runde, er knibning bedst (40,4 % mod 23,1 %). |
+| 218 | B 10 9 5 4 / E 3 2 | 4, 3 | Falder kongen i første runde, er knibning bedst (87,6 % mod 79,3 %). |
+| 219 | E 10 6 5 4 / 9 3 2 | 3, 2 | Falder kongen i første runde, er knibning bedst (100,0 % mod 61,5 %). |
+| 220 | D B 9 6 5 / 4 3 2 | 3, 2 | Falder esset i første runde, er knibning bedst (73,1 % mod 28,8 %). |
+| 222 | D 10 9 5 4 / B 3 2 | 3 | Falder esset i første runde, er knibning bedst (100,0 % mod 34,7 %). |
+| 223 | K 10 9 6 5 / 4 3 2 | 3, 2 | Falder damen i første runde, er knibning bedst (78,8 % mod 28,8 %). |
+| 224 | K 10 6 5 4 / 9 3 2 | 3, 2 | Falder damen i første runde, er knibning bedst (100,0 % mod 90,4 %). |
+| 229 | E B 6 5 4 3 / 10 2 | 5, 4 | Falder kongen i første runde, er knibning bedst (91,7 % mod 79,3 %). |
+| 230 | E B 10 7 6 5 / 4 3 2 | 5, 4 | Falder kongen i første runde, er knibning bedst (67,3 % mod 57,7 %). |
+| 240 | E K 10 9 4 / 3 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (64,7 % mod 59,0 %). |
+| 248 | E B 10 9 4 / 3 2 | 4, 3 | Falder kongen i første runde, er knibning bedst (47,0 % mod 20,0 %). |
+| 283 | E K 10 9 5 4 / 3 2 | 6, 5, 4 | Falder damen i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 289 | E B 9 6 5 4 / 3 2 | 5, 4, 3 | Falder kongen i første runde, er knibning bedst (100,0 % mod 80,8 %). |
+| 291 | D B 9 6 5 4 / 3 2 | 4, 3, 2 | Falder esset i første runde, er knibning bedst (69,2 % mod 28,8 %). |
+| 309 | D 9 8 5 / 4 3 2 | 2, 1 | Falder knægten i første runde, er knibning bedst (68,4 % mod 53,3 %). |
+| 310 | B 10 8 5 / 4 3 2 | 1 | Falder esset i første runde, er knibning bedst (68,1 % mod 48,6 %). |
+| 328 | E 9 8 3 / 10 2 | 2 | Falder kongen i første runde, er knibning bedst (40,2 % mod 26,4 %). |
+| 329 | K 8 7 6 5 / 10 4 3 2 | 4, 3 | Falder damen i første runde, er knibning bedst (100,0 % mod 35,3 %). |
+| 334 | E D 9 6 / 5 4 3 2 | 3, 2 | Falder knægten i første runde, er knibning bedst (40,4 % mod 23,1 %). |
+| 336 | E D 9 8 4 / 3 2 | 4, 3, 2 | Falder knægten i første runde, er knibning bedst (81,7 % mod 69,9 %). |
+| 338 | E B 10 8 4 / 3 2 | 4, 3, 2 | Falder kongen i første runde, er knibning bedst (93,0 % mod 50,9 %). |
+| 339 | E B 9 8 4 / 3 2 | 4, 3, 2 | Falder kongen i første runde, er knibning bedst (93,0 % mod 65,0 %). |
+| 340 | E B 8 4 3 / 10 2 | 4, 3, 2 | Falder kongen i første runde, er knibning bedst (69,9 % mod 58,1 %). |
+| 341 | E B 8 4 3 / 9 2 | 4, 3, 2 | Falder kongen i første runde, er knibning bedst (93,0 % mod 65,0 %). |
+| 342 | E 10 9 8 4 / 3 2 | 3 | Falder kongen i første runde, er knibning bedst (78,7 % mod 66,6 %). |
+| 348 | E 10 9 5 4 3 / K 2 | 6, 5, 4 | Falder damen i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 351 | E B 10 5 4 3 / 9 2 | 5, 4 | Falder kongen i første runde, er knibning bedst (100,0 % mod 79,3 %). |
+| 352 | K 10 8 7 6 5 / 4 3 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (84,1 % mod 52,2 %). |
+| 353 | E 10 5 4 / K 8 3 2 | 4, 3 | Falder damen i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 365 | E 10 6 5 4 / K 9 3 2 | 5, 4 | Falder damen i første runde, er knibning bedst (64,7 % mod 35,3 %). |
+| 370 | E K 8 5 4 / 10 3 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 406 | E K 10 9 6 5 / 4 3 2 | 6, 5 | Falder damen i første runde, er knibning bedst (64,7 % mod 35,3 %). |
+| 414 | E 9 6 5 4 3 / B 2 | 5, 4, 3 | Falder kongen i første runde, er knibning bedst (100,0 % mod 70,6 %). |
+| 433 | E K 8 5 / 10 4 3 2 | 4, 3 | Falder damen i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 435 | E B 8 5 / 10 4 3 2 | 3, 2 | Falder kongen i første runde, er knibning bedst (55,8 % mod 28,8 %). |
+| 438 | E 10 9 8 5 4 / 3 2 | 4, 3 | Falder kongen i første runde, er knibning bedst (91,7 % mod 79,3 %). |
+| 442 | K 9 7 6 5 / D 4 3 2 | 4, 3 | Falder knægten i første runde, er knibning bedst (64,7 % mod 35,3 %). |
+| 443 | E 9 7 6 5 / B 4 3 2 | 4 | Falder kongen i første runde, er knibning bedst (100,0 % mod 35,3 %). |
+| 453 | K 8 7 6 5 4 / 10 3 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (100,0 % mod 35,3 %). |
+| 456 | E 10 5 4 3 / K 8 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (100,0 % mod 37,5 %). |
+| 460 | D 9 8 6 5 / 4 3 2 | 3, 2 | Falder knægten i første runde, er knibning bedst (92,8 % mod 78,3 %). |
+| 466 | D 8 7 6 5 4 3 / B 2 | 5 | Falder esset i første runde, er knibning bedst (78,8 % mod 57,7 %). |
+| 477 | E B 9 7 6 5 / 4 3 2 | 5, 4 | Falder kongen i første runde, er knibning bedst (64,7 % mod 35,3 %). |
+| 478 | K 10 9 7 6 5 / 4 3 2 | 5, 4, 3 | Falder damen i første runde, er knibning bedst (100,0 % mod 35,3 %). |
+| 480 | E B 10 9 6 5 4 / 3 2 | 6 | Falder kongen i første runde, er knibning bedst (67,3 % mod 57,7 %). |
+| 483 | E K 10 9 6 / 5 4 3 2 | 5, 4 | Falder damen i første runde, er knibning bedst (64,7 % mod 35,3 %). |
+| 486 | E B 9 7 6 / 5 4 3 2 | 4, 3 | Falder kongen i første runde, er knibning bedst (64,7 % mod 35,3 %). |
+| 488 | D 10 9 7 6 / 5 4 3 2 | 3 | Falder esset i første runde, er knibning bedst (100,0 % mod 68,6 %). |
+| 496 | K D 9 8 / 4 3 2 | 3, 2 | Falder knægten i første runde, er knibning bedst (85,0 % mod 70,1 %). |
+| 523 | E B 10 9 / 5 4 3 2 | 3 | Falder kongen i første runde, er knibning bedst (67,8 % mod 34,7 %). |
+| 527 | E 10 6 5 4 3 / K 9 2 | 6, 5 | Falder damen i første runde, er knibning bedst (64,7 % mod 35,3 %). |
+| 529 | E 9 7 6 5 4 / B 3 2 | 5, 4 | Falder kongen i første runde, er knibning bedst (100,0 % mod 35,3 %). |
+| 543 | E 5 4 3 2 / B 10 9 | 4, 3 | Falder kongen i første runde, er knibning bedst (100,0 % mod 61,5 %). |
+| 550 | E B 8 7 4 / 10 3 2 | 4, 3 | Falder kongen i første runde, er knibning bedst (55,8 % mod 28,8 %). |
+| 551 | E 9 8 7 4 / B 3 2 | 4, 3 | Falder kongen i første runde, er knibning bedst (23,1 % mod 11,5 %). |
+| 552 | E 8 7 5 4 / 10 3 2 | 3, 2 | Falder kongen i første runde, er knibning bedst (100,0 % mod 87,8 %). |
+| 564 | D B 8 6 5 / 10 4 3 2 | 3 | Falder esset i første runde, er knibning bedst (100,0 % mod 52,2 %). |
+| 578 | E B 9 7 6 5 4 / 3 2 | 6, 5 | Falder kongen i første runde, er knibning bedst (100,0 % mod 35,3 %). |
+| 580 | D B 9 7 6 5 4 / 3 2 | 5, 4 | Falder esset i første runde, er knibning bedst (84,1 % mod 52,2 %). |
+| 616 | K 9 8 7 6 / 5 4 3 2 | 4, 3, 2 | Falder damen i første runde, er knibning bedst (76,1 % mod 52,2 %). |
+| 630 | E 9 8 7 / B 4 3 2 | 3, 2 | Falder kongen i første runde, er knibning bedst (23,1 % mod 11,5 %). |
+| 632 | D 9 8 7 / B 4 3 2 | 2 | Falder esset i første runde, er knibning bedst (100,0 % mod 37,5 %). |

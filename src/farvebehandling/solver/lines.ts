@@ -56,7 +56,7 @@ interface OpponentPlay {
 /**
  * Lægger 2. hånd lavt med barn-slottet `slot` ved knuden `node`? Et hul er lavt, når dets højeste kort er under B. Det
  * laveste hul, 2. hånd kan lægge fra, er også lavt, når det har et kort under B, selv om det går op til B eller højere:
- * kortene i et hul er ligeværdige, så B 10 9 8 7 under damen er små kort (SPEC-farvebehandling.md, Afklaret: kipninger).
+ * kortene i et hul er ligeværdige, så B 10 9 8 7 under damen er små kort (SPEC-farvebehandling.md, Afklaret: knibninger).
  * Beskrivelsen (describe.ts) skriver linjeformatet efter samme regel, som det læses med her.
  */
 export function secondPlaysLow(game: Game, node: number, slot: number): boolean {

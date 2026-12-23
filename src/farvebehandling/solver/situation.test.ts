@@ -80,7 +80,7 @@ describe('Situationen i løseren', { timeout: 300_000 }, () => {
     });
     if (line.kind !== 'line' || !line.lead) throw new Error('forkert svar');
     expect(percent2(line.lead.value)).toBe(84.78);
-    // Øst har ingen honnør: kipningen giver altid 5 stik.
+    // Øst har ingen honnør: knibningen giver altid 5 stik.
     const tricks = handleSolve({ kind: 'tricks', north: EDB10, south: X65432, situation: situation([0, 0], [10, 0]) });
     if (tricks.kind !== 'tricks') throw new Error('forkert svar');
     expect(tricks.result.value).toBeCloseTo(5, 9);

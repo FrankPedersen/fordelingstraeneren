@@ -30,8 +30,8 @@ describe('Beskrivende form', () => {
     expect(bydeform('Gå ind på hånden med en sideindgang, og spil lille.')).toHaveLength(1);
     expect(bydeform('Esset slås.')).toEqual([]);
     // Linjeteksterne fra SPEC-esset-slaas.md: "Lykkes" og "Mislykkes" er ikke bydeform.
-    expect(bydeform('Lykkes kipningen, indkasseres esset.')).toEqual([]);
-    expect(bydeform('Mislykkes kipningen, spilles der lille fra begge hænder to gange.')).toEqual([]);
+    expect(bydeform('Lykkes knibningen, indkasseres esset.')).toEqual([]);
+    expect(bydeform('Mislykkes knibningen, spilles der lille fra begge hænder to gange.')).toEqual([]);
     expect(bydeform('Farven toppes med esset og kongen.')).toEqual([]);
     expect(bydeform('Damen spilles fra hånden.')).toEqual([]);
     expect(bydeform('Damen fra hånden; dækker Vest, lægges der lille, ellers løber den.')).toEqual([]);
@@ -64,7 +64,7 @@ describe('Beskrivende form', () => {
       'Find hullet',
       'Vælg linjen',
       'Gæt chancen (valgfrit)',
-      'Øv dobbelt kipning i Selvvalgt',
+      'Øv dobbelt knibning i Selvvalgt',
     ]) {
       expect(bydeform(text), text).toEqual([]);
     }

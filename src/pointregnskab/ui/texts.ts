@@ -85,7 +85,7 @@ const DA = {
     running: 'Løbende tælling',
     can: 'Kan han have den?',
     who: 'Hvem har den?',
-    finesse: 'Kipningsretning',
+    finesse: 'Knibningsretning',
     full: 'Fuldt regnskab',
   } as Record<Exercise, string>,
 
@@ -127,7 +127,7 @@ const DA = {
   runningEast: 'Og Øst?',
   canPrompt: (seat: string, card: string) => `Kan ${seat} have ${card}?`,
   whoPrompt: (card: string) => `Hvem har ${card}?`,
-  finessePrompt: (card: string) => `Kipningen går mod ${card}. Hvilken vej?`,
+  finessePrompt: (card: string) => `Knibningen går mod ${card}. Hvilken vej?`,
   yes: 'Ja',
   no: 'Nej',
   cantTell: 'Kan ikke afgøres',
@@ -150,7 +150,7 @@ const DA = {
   canFacit: (yes: boolean, seat: string, card: string) => (yes ? `Ja, ${seat} kan have ${card}.` : `Nej, ${seat} kan ikke have ${card}.`),
   placementFacit: (holder: string, card: string) => `${card} sidder hos ${holder}.`,
   openFacit: (card: string) => `${card} kan ikke afgøres.`,
-  guessFacit: (card: string) => `Kipningen mod ${card} er et gæt.`,
+  guessFacit: (card: string) => `Knibningen mod ${card} er et gæt.`,
   /** Den anden kan ikke have den. */
   otherCannot: (other: string, max: number, card: string, value: number, holder: string) =>
     `${other} kan højst have ${max} hp tilbage, og ${card} er ${value}, så den sidder hos ${holder}.`,
@@ -172,7 +172,7 @@ const DA = {
   placementLine: (west: string, east: string) => `Vest: ${west} · Øst: ${east}`,
   nothing: 'ingen',
   solverRest: (west: string, east: string) => `Løserens restinterval: Vest ${west} hp, Øst ${east} hp.`,
-  finesseNote: 'En sikker placering afgør retningen for kipningen. Kombinationen kan ses i Farvebehandling under Analyse.',
+  finesseNote: 'En sikker placering afgør retningen for knibningen. Kombinationen kan ses i Farvebehandling under Analyse.',
 
   // Opvarmningen
   blockPrompt: 'Hvor mange hp er blokken?',
@@ -258,7 +258,7 @@ const DA = {
         'Honnørerne vises én ad gangen, som de falder. Du holder regnskab i hovedet og taster til sidst, hvor mange point Vest og Øst har vist. Ét af to tal rigtigt giver halvt. Visningstiden bliver kortere efter rigtige svar og længere efter fejl.',
       can: 'Kan modspilleren have honnøren med de point, hans meldinger tillader? Svaret er ja, hvis han kan; nej kun, hvis den sikkert sidder hos den anden.',
       who: 'Svaret er Vest eller Øst, hvis honnøren sidder samme sted i alle placeringer, der passer med meldingerne og de viste point; ellers "kan ikke afgøres". At svare sikkert, når det ikke kan afgøres, er forkert.',
-      finesse: 'Kipningen går mod den modspiller, der sikkert har honnøren. Sidder den ikke sikkert hos nogen af dem, er det et gæt.',
+      finesse: 'Knibningen går mod den modspiller, der sikkert har honnøren. Sidder den ikke sikkert hos nogen af dem, er det et gæt.',
       full: 'Som Hvem har den?, men Vests og Østs farvelængder fra en 13-sudoku er kendt: ingen kan have flere honnører i en farve, end han har kort i den.',
     } as Record<Exercise, string>,
     panel:

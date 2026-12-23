@@ -269,7 +269,7 @@ I 59 % af farvekontrakterne skal fem stik eller flere produceres.
 | 3+ stik | 0,8 % | 5,8 % |
 
 I over halvdelen af farvekontrakterne er det ligegyldigt hvor honnørerne
-sidder — der er ingen kipning der virker eller fejler.
+sidder — der er ingen knibning der virker eller fejler.
 
 ### Trumfens værdi (samme kort, farve mod sans)
 
@@ -287,7 +287,7 @@ sidder — der er ingen kipning der virker eller fejler.
 2. **Stikproduktion og optælling** — 4,78 stik per fordeling
 3. **Forbindelser** — implicit i alt ovenstående
 4. **Sikkerhedsspil** — 55 % af fordelingerne har en linje uden gæt
-5. **Kipning** — relevant i 45 %, typisk ét stik værd
+5. **Knibning** — relevant i 45 %, typisk ét stik værd
 6. **Slutspil og pres** — sjældne, men afgørende i den lille hale
 
 ---

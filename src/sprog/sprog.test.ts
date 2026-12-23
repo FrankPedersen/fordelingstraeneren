@@ -24,25 +24,25 @@ describe('Fagordstesten', () => {
     expect(errors).toEqual([]);
   });
 
-  it('fejler, hvis man skriver "knibning" i en dansk tekst', () => {
-    expect(fund('Spil en knibning mod damen.')).toEqual([{ word: 'knibning', house: 'kipning' }]);
-    expect(danishStrings("tx('Tag en knibning', 'Take a finesse')").flatMap(fund)).toHaveLength(1);
+  it('fejler, hvis man skriver "kipning" i en dansk tekst', () => {
+    expect(fund('Spil en kipning mod damen.')).toEqual([{ word: 'kipning', house: 'knibning' }]);
+    expect(danishStrings("tx('Tag en klørkipning', 'Take a finesse')").flatMap(fund)).toHaveLength(1);
     expect(fund('Læg kortene på blindemand, og brug broerne.')).toHaveLength(2);
     expect(fund('I snit giver linjen 2,3 stik.')).toEqual([]);
     expect(fund('Et snit mod damen.')).toHaveLength(1);
   });
 
-  it('kipning altid som navneord og toppe i stedet for fald (Franks valg 31. oktober 2026)', () => {
-    for (const ord of ['kip', 'kippe', 'kipper', 'kippes', 'kippet', 'Kip']) {
+  it('knibning altid som navneord og toppe i stedet for fald (Franks valg 31. oktober 2026)', () => {
+    for (const ord of ['kip', 'kippe', 'kippet', 'Kip', 'knibe', 'kniber', 'knibes']) {
       expect(fund(`Man skal ${ord} mod damen.`).map((f) => f.word), ord).toEqual([ord]);
     }
     expect(fund('Lille fra bordet mod kongen (kip)')).toHaveLength(1);
     // Teknikkens id i brugerens data er kode, ikke tekst.
     expect(fund('fald-eller-kip')).toEqual([]);
-    for (const tekst of ['Fald eller kipning', 'Med 9 kort spil på fald.', 'fald = 53,1 %']) {
+    for (const tekst of ['Fald eller knibning', 'Med 9 kort spil på fald.', 'fald = 53,1 %']) {
       expect(fund(tekst).map((f) => f.house), tekst).toEqual(['toppe farven']);
     }
-    expect(fund('Kipning, kipningen og kipninger; toppe og toppes; damen falder. Lille fra bordet mod kongen (kipning).')).toEqual([]);
+    expect(fund('Knibning, knibningen og knibninger; toppe og toppes; damen falder. Lille fra bordet mod kongen (knibning).')).toEqual([]);
   });
 
   it('T1–T3: hp, doubleton og fittet i dansk tekst', () => {

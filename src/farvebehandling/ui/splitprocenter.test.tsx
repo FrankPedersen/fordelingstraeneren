@@ -204,7 +204,7 @@ function expectFacit(q: Asked, lang: 'da' | 'en') {
 }
 
 /** Danske bogstaver og ord, som ikke må stå på skærmen på engelsk (som i ui/i18n.test.tsx). */
-const DANISH = /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|linje|linjen|kort|stik|bordet|hånden|fra|lille|mod|kipning|slå|lægger|dækker|ellers|ingen|hvor|hvad|vælg|tryk|svar|sidning|sidninger|chancen|målet)\b/i;
+const DANISH = /[æøåÆØÅ]|\b(og|af|til|med|ikke|eller|linje|linjen|kort|stik|bordet|hånden|fra|lille|mod|knibning|slå|lægger|dækker|ellers|ingen|hvor|hvad|vælg|tryk|svar|sidning|sidninger|chancen|målet)\b/i;
 
 function expectEnglish(where: string) {
   for (const button of screen.queryAllByRole('button', { name: /^Help: / })) fireEvent.click(button);

@@ -9,7 +9,7 @@ import { regnskab, type Kontrakt, type RegnskabFarve } from './regnskab';
  * Accepttest 5 i SPEC-spilplan.md, trin 2, for alle opgaver og bogens spil:
  * - hver kildes chancer er løserens: tæller og nævner er farver.json's (spilplan-facit.ts regner dem med `solve`, og
  *   spilplan-facit.test.ts regner en stikprøve igen), og et mål højst G har chancen 1;
- * - typen (etablering eller kipning) følger reglen med Vest og Øst byttet om, regnet her ud fra sidningerne i
+ * - typen (etablering eller knibning) følger reglen med Vest og Øst byttet om, regnet her ud fra sidningerne i
  *   farver.json; trumfning kun, hvor regnskabet har trumfninger;
  * - ingen kilde under 20 % for +1, og ingen farve er udeladt, der har mindst 20 % for +1 eller en trumfning;
  * - kilderne står sorteret: de sikre først, så efter chancen for +1 (ved lige chance ♠ ♥ ♦ ♣).
@@ -62,7 +62,7 @@ describe('Kilderne (accepttest 5)', () => {
           continue;
         }
         if (!kilde) continue;
-        // En trumfning er sikker, så den vinder over en etablering eller kipning i samme farve.
+        // En trumfning er sikker, så den vinder over en etablering eller knibning i samme farve.
         if (trumfninger > 0 && kilde.type !== 'trumfning') fejl.push(`${navn} ${FARVE[f]}: ${kilde.type}, men farven kan trumfes`);
         if (kilde.type === 'trumfning') {
           if (!trumfninger) fejl.push(`${navn} ${FARVE[f]}: trumfning uden trumfninger i regnskabet`);

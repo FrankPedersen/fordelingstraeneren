@@ -27,7 +27,7 @@ function ownLine(north: Rank[], south: Rank[], goal: number, line: Line, situati
 
 // E D B 10 / 6 5 4 3 2.
 const EDB10 = parseCards('AQJT'), X65432 = parseCards('65432');
-// 4 3 2 / E D 6 5: kipningen mod damen skal spilles fra bordet.
+// 4 3 2 / E D 6 5: knibningen mod damen skal spilles fra bordet.
 const X432 = parseCards('432'), AQ65 = parseCards('AQ65');
 // Bordet E, hånden K D B 3 2.
 const ACE = parseCards('A'), KQJ32 = parseCards('KQJ32');
@@ -38,8 +38,8 @@ describe('Linjerne med forbindelser (SPEC-forbindelser.md, trin 3)', { timeout: 
   it('et udspil, der bruger en indgang til hånden: "Hånden nås med en sideindgang, og der spilles …"', () => {
     // E D 6 5 / 4 3 2: bordet er inde, så udspillet fra hånden bruger dens ene indgang.
     const lead = solved(AQ65, X432, 3, connections('N', null, 1)).leads.find((l) => l.hand === 'S')!;
-    // Kipningen står i teksten (SPEC-farvebehandling.md, Afklaret: kipninger i linjeteksterne).
-    expect(lead.steps[0]).toBe('Hånden nås med en sideindgang, og der spilles lille mod damen (kipning); lægger Vest en honnør, tages den med esset.');
+    // Knibningen står i teksten (SPEC-farvebehandling.md, Afklaret: knibninger i linjeteksterne).
+    expect(lead.steps[0]).toBe('Hånden nås med en sideindgang, og der spilles lille mod damen (knibning); lægger Vest en honnør, tages den med esset.');
     setLang('en');
     expect(stepText(lead.steps[0])).toBe(
       'Hand is reached with a side entry, and low is led towards the queen (finesse); if West plays an honour, it is won with the ace.',
@@ -50,7 +50,7 @@ describe('Linjerne med forbindelser (SPEC-forbindelser.md, trin 3)', { timeout: 
   it('et udspil, der bruger en indgang til bordet: "Bordet nås med en sideindgang, og der spilles …"', () => {
     const lead = best(X432, AQ65, 3, connections('S', 1, null));
     expect(lead.hand).toBe('N');
-    expect(lead.steps[0]).toBe('Bordet nås med en sideindgang, og der spilles lille mod damen (kipning); lægger Øst en honnør, tages den med esset.');
+    expect(lead.steps[0]).toBe('Bordet nås med en sideindgang, og der spilles lille mod damen (knibning); lægger Øst en honnør, tages den med esset.');
     setLang('en');
     expect(stepText(lead.steps[0])).toBe(
       'Dummy is reached with a side entry, and low is led towards the queen (finesse); if East plays an honour, it is won with the ace.',
@@ -62,7 +62,7 @@ describe('Linjerne med forbindelser (SPEC-forbindelser.md, trin 3)', { timeout: 
   });
 
   it('de engelske skabeloner for sideindgange', () => {
-    expect(englishStep('Bordet nås med en sideindgang, og der spilles lille mod damen (kipning).')).toBe(
+    expect(englishStep('Bordet nås med en sideindgang, og der spilles lille mod damen (knibning).')).toBe(
       'Dummy is reached with a side entry, and low is led towards the queen (finesse).',
     );
     expect(englishStep('Hånden nås med en sideindgang, og der spilles lille til esset.')).toBe('Hand is reached with a side entry, and low is led to the ace.');

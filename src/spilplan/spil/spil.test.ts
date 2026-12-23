@@ -104,7 +104,7 @@ describe('hvad kostede kortet?', () => {
 
   it('et kort, der kun er dårligt med åbne kort, er "aabne"; en klar fejl er "reel"', async () => {
     const l = await loeser();
-    // Kendt kipning: ♠ E B 3 / D 10 5 med resten uvæsentligt. Nord–Syd spiller 3NT; hvert spillet kort bedømmes.
+    // Kendt knibning: ♠ E B 3 / D 10 5 med resten uvæsentligt. Nord–Syd spiller 3NT; hvert spillet kort bedømmes.
     const rng = mulberry32(9);
     const o = fil('3NT').opgaver[11];
     const r = await spilHele(o.pbn, o.kontrakt, l, (s) => {

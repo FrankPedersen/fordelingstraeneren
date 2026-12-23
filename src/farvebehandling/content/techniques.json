@@ -3,7 +3,7 @@
  "techniques": [
   {
    "id": "enkelt-kipning",
-   "name": "Enkelt kipning",
+   "name": "Enkelt knibning",
    "order": 1,
    "rule": "Udspillet går mod honnøren, ikke fra den.",
    "image": "Indbrudstyven, der lister ind bag vagten",
@@ -15,10 +15,10 @@
   },
   {
    "id": "fald-eller-kip",
-   "name": "Toppe eller kipning",
+   "name": "Toppe eller knibning",
    "order": 2,
-   "rule": "Med 8 kort tages kipningen, med 9 toppes farven.",
-   "image": "Vægten: 8 vipper mod kipningen, 9 mod at toppe farven",
+   "rule": "Med 8 kort tages knibningen, med 9 toppes farven.",
+   "image": "Vægten: 8 vipper mod knibningen, 9 mod at toppe farven",
    "en": {
     "name": "Drop or finesse",
     "rule": "With 8 cards finesse, with 9 play for the drop.",
@@ -39,9 +39,9 @@
   },
   {
    "id": "dobbelt-kipning",
-   "name": "Dobbelt kipning",
+   "name": "Dobbelt knibning",
    "order": 4,
-   "rule": "Den første kipning går mod det laveste hul.",
+   "rule": "Den første knibning går mod det laveste hul.",
    "image": "To låger, hvor den nederste åbnes først",
    "en": {
     "name": "Double finesse",
@@ -65,7 +65,7 @@
    "id": "begraenset-valg",
    "name": "Begrænset valg",
    "order": 6,
-   "rule": "Lagde de en honnør, havde de nok ikke valget – så tages kipningen.",
+   "rule": "Lagde de en honnør, havde de nok ikke valget – så tages knibningen.",
    "image": "Gæsten, der kun havde én stol at vælge",
    "en": {
     "name": "Restricted choice",
