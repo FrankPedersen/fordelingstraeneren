@@ -26,10 +26,10 @@ const hp = (kort: string[]) => kort.reduce((a, k) => a + Math.max(0, r(k) - 10),
 const farven = (kort: string[], f: string) => kort.filter((k) => k[0] === f).sort((a, b) => r(b) - r(a));
 
 describe('spillene', () => {
-  it('der er 18 spil, 6 af hver slags og mindst 2 modeksempler af hver', () => {
-    expect(SPIL).toHaveLength(18);
-    expect(new Set(SPIL.map((p) => p.id)).size).toBe(18);
-    for (const type of ['farlig', 'holdup', 'tempo'] as const) {
+  it('der er 24 spil, 6 af hver slags og mindst 2 modeksempler af hver', () => {
+    expect(SPIL).toHaveLength(24);
+    expect(new Set(SPIL.map((p) => p.id)).size).toBe(24);
+    for (const type of ['farlig', 'holdup', 'tempo', 'raekkefoelge'] as const) {
       const af = SPIL.filter((p) => p.type === type);
       expect(af).toHaveLength(6);
       expect(af.filter((p) => p.negativ).length).toBeGreaterThanOrEqual(2);
@@ -83,7 +83,7 @@ describe('spillene', () => {
         expect(holdt, p.id).toEqual([p.antal, p.antal]);
       } else {
         const naestbedst = Math.max(...holdt.filter((_, i) => i !== p.plan));
-        expect(bedst - naestbedst, p.id).toBeGreaterThanOrEqual(0.15 * p.antal);
+        expect(bedst - naestbedst, p.id).toBeGreaterThanOrEqual((p.type === 'raekkefoelge' ? 0.08 : 0.15) * p.antal);
       }
       expect(p.svar[p.facit], p.id).toBeDefined();
       if (p.type === 'holdup') expect(p.plan, p.id).toBe(p.facit);
@@ -107,13 +107,13 @@ describe('spillene', () => {
 });
 
 describe('runden og gemningen', () => {
-  it('har fire forskellige spil, højst to af hver slags, og de uløste først', () => {
+  it('har fire forskellige spil, ét af hver slags, og de uløste først', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const runde = vaelgRunde([], seed);
       expect(new Set(runde.map((p) => p.id)).size).toBe(4);
-      for (const type of ['farlig', 'holdup', 'tempo']) expect(runde.filter((p) => p.type === type).length).toBeLessThanOrEqual(2);
+      for (const type of ['farlig', 'holdup', 'tempo', 'raekkefoelge']) expect(runde.filter((p) => p.type === type)).toHaveLength(1);
     }
-    const uloeste = ['f1', 'h1', 't1', 't2'];
+    const uloeste = ['f1', 'h1', 'r1', 't1'];
     const loest = SPIL.map((p) => p.id).filter((id) => !uloeste.includes(id));
     expect(vaelgRunde(loest, 7).map((p) => p.id).sort()).toEqual(uloeste);
   });

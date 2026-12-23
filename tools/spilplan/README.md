@@ -70,4 +70,4 @@ Accepttestene står i `src/spilplan/data/` (trin 1) og `src/spilplan/model/` (tr
 
 ## Hvem har travlt? (travlt.py)
 
-`tools/spilplan/travlt.py` bygger de 18 spil til "Hvem har travlt?" (docs/specs/SPEC-hvem-har-travlt.md) af skabelonerne i filen, prøver hver plan mod 1.000 fordelinger, der passer til udspillet og de viste stik (modspillet med DDS, `endplay`), og skriver `src/spilplan/content/travlt.json`, som aldrig rettes i hånden. Kørslen tager ca. 4 minutter med 4 kerner; `--tjek` genregner og sammenligner med filen.
+`tools/spilplan/travlt.py` bygger de 24 spil til "Hvem har travlt?" (docs/specs/SPEC-hvem-har-travlt.md) af skabelonerne i filen, prøver hver plan mod 1.000 fordelinger, der passer til udspillet og de viste stik (modspillet med DDS, `endplay`), og skriver `src/spilplan/content/travlt.json`, som aldrig rettes i hånden. Kørslen tager ca. 10 minutter med 4 kerner; `--tjek` genregner og sammenligner med filen.

@@ -11,8 +11,9 @@ Et kort på Spilplans forside og skærmen `#spilplan/travlt`. Udspillet ligger p
 | Tempo | Vest har fem (fire) i udspilsfarven. Hvor mange gange kan modparten få stikket uden fare? | Ingen, én, to gange |
 | Hold-up | Vest har fem (fire) i udspilsfarven. Hvornår tages esset? | Første, anden, tredje gang |
 | Farlig hånd | Hvilken modspiller må ikke komme ind? | Vest, Øst, det er lige meget |
+| Rækkefølge af chancer | Du mangler ét stik. Hvordan fortsættes der? | Tre navngivne planer |
 
-18 spil, 6 af hver slags, mindst 2 modeksempler af hver. En runde er 4 spil: uløste først, højst 2 af samme slags. Et spil giver 10 XP, første gang det besvares rigtigt; de løste spil står i det valgfrie felt `travlt` i `spilplan:v1`.
+24 spil, 6 af hver slags, mindst 2 modeksempler af hver. En runde er 4 spil, ét af hver slags, de uløste først. Et spil giver 10 XP, første gang det besvares rigtigt; de løste spil står i det valgfrie felt `travlt` i `spilplan:v1`.
 
 ## Spillene og tallene
 
@@ -22,6 +23,19 @@ Et kort på Spilplans forside og skærmen `#spilplan/travlt`. Udspillet ligger p
 - Forudsætter et spørgsmål en længde, står den i opgaven.
 - Regel 11 nævnes kun ved lavt udspil og placerer ikke esset alene; det gør Østs højeste kort.
 
+## Rækkefølge af chancer (23. december 2026)
+
+Fire spil, hvor vinderne i en eller to farver indkasseres, før der knibes, og to modeksempler, hvor det lange kort kun kan rejses ved at give et stik fra, så knibningen tages straks. Vest har fem i udspilsfarven, og Syd tager tredje gang.
+
+- Planerne ser aldrig modhænderne. En vinder er et kort, der er højere end alle de kort, modparten har tilbage.
+- Så snart de ni stik kan indkasseres sikkert, gøres det, i alle planer. Uden den regel skyldtes en del af forskellene klodset spil og ikke rækkefølgen.
+- Farveordenen for de sidste vindere vælges pr. plan som den, der holder kontrakten oftest (samme orden i alle fordelinger).
+- Den anbefalede plan er mindst 8 procentpoint bedre end de to andre (de andre slags: 15).
+
+Fravalgt: et modeksempel, hvor selve toppningen bruger den forbindelse, knibningen skal bruge. Med 8 sikre stik og 15–17 hp i Syd kunne der ikke findes et ægte eksempel; de to modeksempler er derfor begge af typen "farven kræver et afgivet stik".
+
+Kilder (læst 23. december 2026): [ACBL, Take all your chances](https://acbl.org/take-all-your-chances-6/), [Play the odds](https://www.bridgewebs.com/duplicatelite/PlayTheOddsHandout.pdf), [Unit 539](https://unit539.bridgeresults.net/pdf/nws1255.pdf).
+
 ## Spil planen
 
 Genbruger "Spil spillet selv" (`Spil.tsx`) fra stillingen efter de viste stik: udspillet ligger fast, brugeren spiller Nord og Syd, DDS modspiller. Ingen XP.
@@ -29,7 +43,3 @@ Genbruger "Spil spillet selv" (`Spil.tsx`) fra stillingen efter de viste stik: u
 ## Kilder (læst 23. december 2026)
 
 [Avoidance play](https://en.wikipedia.org/wiki/Avoidance_play), [Bridge World, lektion 8](https://bridgeworld.com/pages/learn/elementary/lesson8.html), [Hold up](https://en.wikipedia.org/wiki/Hold_up_(bridge)), [Larry Cohen om syv-reglen](https://www.larryco.com/bridge-articles/rule-of-7), [Opening lead](https://en.wikipedia.org/wiki/Opening_lead).
-
-## Bagefter
-
-Rækkefølgen af chancer er en egen opgave.
