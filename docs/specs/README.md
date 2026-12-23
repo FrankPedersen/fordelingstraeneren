@@ -46,3 +46,4 @@ Afsluttede specer til Fordelingstræneren. De levende beskrivelser bliver i rode
 - [SPEC-farvebehandling-hvorfor.md](SPEC-farvebehandling-hvorfor.md) – kortet "Forskellen" i Farvebehandling siger, hvornår den bedste linje vinder; teksterne regnes ud af sidningerne og kontrolleres for alle 1.233 mål (23. december 2026).
 - [SPEC-skvisskolen.md](SPEC-skvisskolen.md) – Skvisskolen i Spilplan: fem lektioner om skvisen med åbne kort, hvor man selv vælger modspillerens afkast og slår en betingelse fra ad gangen (23. december 2026).
 - [SPEC-traek-trumf.md](SPEC-traek-trumf.md) – Træk trumf eller vent? i Spilplan: tolv spil, hvor udspillet ligger på bordet, og man vælger, hvad der sker først (23. december 2026).
+- [SPEC-hvem-har-travlt.md](SPEC-hvem-har-travlt.md) – "Hvem har travlt?" i Spilplan: 18 3NT-spil med udspil om tempo, hold-up og den farlige hånd, to navngivne planer prøvet på 1.000 fordelinger og "Spil planen" (23. december 2026).

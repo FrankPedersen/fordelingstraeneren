@@ -128,6 +128,10 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Spil stillingen færdig',
   // Skvisskolen (docs/specs/SPEC-skvisskolen.md): knapper og navne på lektionerne.
   'Start med lektion 1',
+  // Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): knapper og slagsen Hold-up.
+  'Start (4 spil)',
+  'Spil planen',
+  'Hold-up',
   'Fortsæt med lektion',
   'Gå igennem lektionerne igen',
   'Giv et stik væk',
