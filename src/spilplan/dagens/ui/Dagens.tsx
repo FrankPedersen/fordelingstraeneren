@@ -5,12 +5,15 @@ import type { Loeser } from '../../spil/spil';
 import { kortTekst } from '../../spil/tekster';
 import type { SpSaved } from '../../storage';
 import { Spil } from '../../ui/Spil';
+import { facitPaaMaal, laeringsmaal } from '../laering';
 import { dagensSpil, dansDato, hentDagens, type DagensData } from '../dagens';
 
 /**
  * Dagens spil: spillet spilles kort for kort mod DDS (samme skærm som "Spil spillet selv"). Kun det første resultat pr.
  * dag gemmes (det valgfrie felt `dagens` i `spilplan:v1`); ingen XP.
  */
+const tekst = (t: { da: string; en: string }) => (getLang() === 'en' ? t.en : t.da);
+
 export const TD = {
   titel: () => tx('Dagens spil', 'Deal of the day'),
   dato: (d: string) => new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'da-DK', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`)),
@@ -23,6 +26,8 @@ export const TD = {
   henter: () => tx('Spillet hentes …', 'Loading the deal …'),
   fejl: () => tx('Dagens spil kunne ikke hentes.', 'The deal of the day could not be loaded.'),
   tilbage: () => tx('Til Spilplan', 'To Game plan'),
+  maal: () => tx('Dagens læringsmål', 'Today’s learning goals'),
+  svar: () => tx('Efter spillet', 'After the deal'),
 };
 
 interface Props {
@@ -54,6 +59,7 @@ export function Dagens({ saved, update, onTilbage, data: givet, dato: givenDato,
     };
   }, [data]);
 
+  const [spillet, setSpillet] = useState(false);
   const resultat = saved.dagens?.dato === dato ? saved.dagens.stik : null;
   return (
     <>
@@ -73,6 +79,26 @@ export function Dagens({ saved, update, onTilbage, data: givet, dato: givenDato,
             <SuitText text={TD.intro(TD.dato(dato), kortTekst(spil.udspil, getLang() !== 'en'))} />
           </p>
           {resultat !== null && <p className="sp-note">{TD.foerste(resultat)}</p>}
+          <section className="card sp-sektion" aria-labelledby="sp-dagens-maal">
+            <h2 id="sp-dagens-maal">{TD.maal()}</h2>
+            <ul className="sp-maal">
+              {laeringsmaal(spil.alle, spil.udspil).map((t) => (
+                <li key={t.da}>
+                  <SuitText text={tekst(t)} />
+                </li>
+              ))}
+            </ul>
+            {(spillet || resultat !== null) && (
+              <div className="sp-facit" role="status">
+                <h3>{TD.svar()}</h3>
+                {facitPaaMaal(spil.alle).map((t) => (
+                  <p key={t.da}>
+                    <SuitText text={tekst(t)} />
+                  </p>
+                ))}
+              </div>
+            )}
+          </section>
           <div className="cols">
             <Spil
               opgave={{ kontrakt: '3NT', seed: spil.seed }}
@@ -81,7 +107,10 @@ export function Dagens({ saved, update, onTilbage, data: givet, dato: givenDato,
               udenXp
               xpGivet={false}
               tilbageTekst={TD.tilbage()}
-              onFaerdig={(stik) => resultat === null && update({ ...saved, dagens: { dato, stik } })}
+              onFaerdig={(stik) => {
+                setSpillet(true);
+                if (resultat === null) update({ ...saved, dagens: { dato, stik } });
+              }}
               onTilbage={onTilbage}
               loeser={loeser}
               fordelinger={fordelinger}

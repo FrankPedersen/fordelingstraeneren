@@ -420,6 +420,11 @@
   margin: 0;
 }
 
+.sp-maal {
+  margin: 0;
+  padding-left: var(--space-16);
+}
+
 .sp-tabel {
   width: 100%;
   border-collapse: collapse;
