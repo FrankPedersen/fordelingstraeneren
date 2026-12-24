@@ -3,7 +3,7 @@ import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
 import { Info, InfoList } from '../../ui/Info';
-import { VaelgNiveau } from '../../ui/VaelgNiveau';
+import { NiveauKnapper, niveauListe } from '../../ui/NiveauKnapper';
 import type { Level } from '../model/generator';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
@@ -115,8 +115,26 @@ export default function PointregnskabScreen({ start = false }: { start?: boolean
         <header className="screen-head">
           <h1>{TEXT.title}</h1>
           {/* Indstillingers hjælp står ved titlen på Indstillinger (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
-          <Info topic={TEXT.title}>{TEXT.help.screen}</Info>
-          <span className="pr-level">{TEXT.level(saved.level)}</span>
+          {/* Forsidens eneste ⓘ har kortenes forklaringer som emner; niveaumærket står kun i sessionen. */}
+          <Info topic={TEXT.title}>
+            {view === 'home' ? (
+              <InfoList
+                topics={[
+                  { id: 'spor', title: TEXT.title, text: TEXT.help.screen },
+                  { id: 'i-dag', title: TEXT.today, text: TEXT.help.today },
+                  { id: 'start', title: TEXT.start, text: TEXT.help.start },
+                  { id: 'vaelg-niveau', title: TEXT.chooseLevel, text: TEXT.help.chooseLevel },
+                  { id: 'niveauerne', title: TEXT.levelsTitle, text: niveauListe(TEXT.levelNames) },
+                  { id: 'husketeknikker', title: TEXT.techniques, text: TEXT.help.techniques },
+                  { id: 'blokke', title: TEXT.blocks, text: TEXT.help.blocks },
+                  { id: 'intervalkort', title: TEXT.rangeCards, text: TEXT.help.rangeCards },
+                ]}
+              />
+            ) : (
+              TEXT.help.screen
+            )}
+          </Info>
+          {view !== 'home' && <span className="pr-level">{TEXT.level(saved.level)}</span>}
         </header>
       )}
       {failed && (
@@ -155,34 +173,21 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
         </div>
       </div>
       <section className={`card ${SPALTE.venstre}`}>
-        <div className="with-info">
-          <h2>{TEXT.today}</h2>
-          <Info topic={TEXT.today}>
-            <InfoList
-              topics={[
-                { id: 'i-dag', title: TEXT.today, text: TEXT.help.today },
-                { id: 'start', title: TEXT.start, text: TEXT.help.start },
-              ]}
-            />
-          </Info>
-        </div>
+        <h2>{TEXT.today}</h2>
         <p>{TEXT.todayPlan(cards, saved.level, isBossSession(saved))}</p>
         {saved.streak.lastDay === today && <p className="pr-note">{TEXT.doneToday}</p>}
         <button type="button" className="btn primary wide" onClick={onStart}>
           {TEXT.start}
         </button>
+        <NiveauKnapper
+          text={TEXT.chooseLevelText}
+          label={TEXT.levelButton}
+          current={saved.level}
+          currentTag={TEXT.yourLevel}
+          onStart={onChoose}
+        />
         <p className="pr-note">{TEXT.ownTrack}</p>
       </section>
-      <VaelgNiveau
-        className={SPALTE.venstre}
-        title={TEXT.chooseLevel}
-        text={TEXT.chooseLevelText}
-        levels={([1, 2, 3, 4, 5] as const).map((level) => ({ level, label: TEXT.levelButton(level), name: TEXT.levelNames[level] }))}
-        current={saved.level}
-        currentTag={TEXT.yourLevel}
-        help={TEXT.help.chooseLevel}
-        onStart={(level) => onChoose(level as Level)}
-      />
       {prExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={TEXT.data}>
           <p className="pr-note">{TEXT.exportReminder}</p>
@@ -192,18 +197,7 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
         </section>
       )}
       <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="pr-techniques">
-        <div className="with-info">
-          <h2 id="pr-techniques">{TEXT.techniques}</h2>
-          <Info topic={TEXT.techniques}>
-            <InfoList
-              topics={[
-                { id: 'husketeknikker', title: TEXT.techniques, text: TEXT.help.techniques },
-                { id: 'blokke', title: TEXT.blocks, text: TEXT.help.blocks },
-                { id: 'intervalkort', title: TEXT.rangeCards, text: TEXT.help.rangeCards },
-              ]}
-            />
-          </Info>
-        </div>
+        <h2 id="pr-techniques">{TEXT.techniques}</h2>
         <dl className="pr-techniques">
           {TEXT.techniqueList.map((t) => (
             <div key={t.key}>

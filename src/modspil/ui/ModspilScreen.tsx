@@ -7,6 +7,7 @@ import { getLang } from '../../i18n';
 import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
+import { NiveauKnapper } from '../../ui/NiveauKnapper';
 import type { Niveau } from '../model/generator';
 import { bedoemUdspil, hentDatasaet, lavFindUdspil, type Datasaet, type FindUdspilOpgave, type UdspilSvar } from '../model/findUdspil';
 import { profilNavn } from '../model/metoder';
@@ -312,25 +313,7 @@ function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
         <button type="button" className="btn primary wide" onClick={onStart}>
           {T.start}
         </button>
-        {/* Vælg niveau (SPEC-vaelg-niveau.md): fem knapper på én linje lige under dagens session. */}
-        <div className="ms-vaelg" role="group" aria-labelledby="ms-vaelg-titel">
-          <p id="ms-vaelg-titel">{T.vaelgNiveauTekst}</p>
-          <div className="ms-vaelg-liste">
-            {([1, 2, 3, 4, 5] as const).map((level) => (
-              <button
-                key={level}
-                type="button"
-                className="btn"
-                data-level={level}
-                aria-label={level === saved.level ? `${T.niveauKnap(level)} · ${T.ditNiveau}` : T.niveauKnap(level)}
-                aria-current={level === saved.level || undefined}
-                onClick={() => onValg(level)}
-              >
-                {level}
-              </button>
-            ))}
-          </div>
-        </div>
+        <NiveauKnapper text={T.vaelgNiveauTekst} label={T.niveauKnap} current={saved.level} currentTag={T.ditNiveau} onStart={onValg} />
         <p className="ms-note">{T.egetSpor}</p>
       </section>
       {msExportDue(saved, today) && (

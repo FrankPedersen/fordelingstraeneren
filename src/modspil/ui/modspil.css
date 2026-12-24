@@ -864,24 +864,3 @@
     font-size: 1.5rem;
   }
 }
-
-/* Vælg niveau på forsiden: fem lige brede knapper på én linje; dit niveau er markeret som andre valgte elementer. */
-.ms-vaelg p {
-  margin: 0 0 8px;
-}
-
-.ms-vaelg-liste {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-
-.ms-vaelg-liste .btn {
-  min-height: 48px;
-  padding: 0;
-}
-
-.ms-vaelg-liste .btn[aria-current] {
-  background: var(--accent-soft);
-  border: 2px solid var(--accent-line);
-}

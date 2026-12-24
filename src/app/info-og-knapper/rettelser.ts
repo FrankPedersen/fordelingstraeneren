@@ -22,6 +22,9 @@ const ALLE = /./;
 
 export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
   da: [
+    // Samme forside i Pointregnskab og Håndevaluering (Franks ja 24. dec. 2026): niveauerne nævnes i titlens ⓘ.
+    { steder: /^pointregnskab( \(|$)/, fra: null, til: ["1: ét interval og én uset honnør; 2: ét interval og flere usete honnører; 3: to intervaller, så restintervallet skal bruges; 4: løbende tælling uden regnskabspanel; 5: fuldt regnskab med længder."] },
+    { steder: /^haandevaluering( \(|$)/, fra: null, til: ["1: hp og makkers krav; 2: støttepoint, og hvornår de må lægges til; 3: niveaubeslutningen; 4: farve eller sans og sammenlign metoder; 5: blandede opgaver."] },
     // Modspils forside har kun titlens ⓘ (Franks ønske 24. dec. 2026): titelteksten er delt, og niveauerne nævnes.
     { steder: /^modspil( \(|$)/, fra: "Modspil træner at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Indstillinger. I Find udspillet vælger du udspillet ud fra hånden og meldeforløbet. De andre øvelser har svaret \"Kan ikke afgøres\", når kortene ikke afgør det.", til: ["Modspil træner at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Indstillinger.", "I Find udspillet vælger du udspillet ud fra hånden og meldeforløbet. De andre øvelser har svaret \"Kan ikke afgøres\", når kortene ikke afgør det."] },
     { steder: /^modspil( \(|$)/, fra: null, til: ["1: makkers point, regel 11 og 12 og udspillets længde; 2: markeringerne og Vælg kortet; 3: første afkast, forsinket kald og \"kan ikke afgøres\"; 4: meldingerne indskrænker svaret; 5: tvetydige markeringer."] },
@@ -143,6 +146,9 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     },
   ],
   en: [
+    // Samme forside i Pointregnskab og Håndevaluering (Franks ja 24. dec. 2026): niveauerne nævnes i titlens ⓘ.
+    { steder: /^pointregnskab( \(|$)/, fra: null, til: ["1: one range and one unseen honour; 2: one range and several unseen honours; 3: two ranges, so the range left must be used; 4: running count without the count panel; 5: full count with lengths."] },
+    { steder: /^haandevaluering( \(|$)/, fra: null, til: ["1: HCP and what partner needs; 2: support points, and when they may be added; 3: the level decision; 4: suit or notrump and compare methods; 5: mixed tasks."] },
     // Modspils forside har kun titlens ⓘ (Franks ønske 24. dec. 2026): titelteksten er delt, og niveauerne nævnes.
     { steder: /^modspil( \(|$)/, fra: "Defence trains counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Settings. In Find the lead you choose the lead from the hand and the bidding. The other exercises have the answer \"Can't tell\" when the cards do not settle it.", til: ["Defence trains counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Settings.", "In Find the lead you choose the lead from the hand and the bidding. The other exercises have the answer \"Can't tell\" when the cards do not settle it."] },
     { steder: /^modspil( \(|$)/, fra: null, til: ["1: partner's points, the rule of 11 and 12 and the length from the lead; 2: the signals and Choose the card; 3: first discard, delayed signal and \"can't tell\"; 4: the bidding narrows the answer; 5: ambiguous signals."] },

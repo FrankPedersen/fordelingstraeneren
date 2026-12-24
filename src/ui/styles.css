@@ -2934,10 +2934,6 @@ button.cell {
 }
 
 /* Kortet "Vælg niveau" (src/ui/VaelgNiveau.tsx): knapper på fuld bredde med niveauets navn under. */
-.vaelg-niveau-note { margin: 0 0 8px; opacity: 0.8; }
-.vaelg-niveau-liste { display: grid; gap: 8px; }
-.vaelg-niveau-knap { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 48px; padding-block: 8px; gap: 2px; }
-.vaelg-niveau-knap small { opacity: 0.75; font-size: 0.85em; }
 
 /* Fordelings forside: Dagens træning og Vælg et bestemt niveau side om side, og værktøjskortene med undertitler. */
 .valg-raekke { display: grid; gap: 16px; }
@@ -2968,3 +2964,9 @@ h1.sidetitel,
   font-size: var(--sg-h1-size);
   line-height: var(--sg-h1-line);
 }
+
+/* Vælg niveau: fem lige brede knapper på én linje; dit niveau er markeret som andre valgte elementer. */
+.niveauvalg p { margin: 0 0 8px; }
+.niveauvalg-liste { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.niveauvalg-liste .btn { min-height: 48px; padding: 0; }
+.niveauvalg-liste .btn[aria-current] { background: var(--accent-soft); border: 2px solid var(--accent-line); }

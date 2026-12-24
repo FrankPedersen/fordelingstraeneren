@@ -61,10 +61,7 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: Vælg et bestemt niveau': null,
     },
     pointregnskab: {
-      'Hjælp: Pointregnskab': null,
-      'Hjælp: I dag': ['I dag', 'Start dagens session'],
-      'Hjælp: Vælg niveau': null,
-      'Hjælp: Husketeknikker': ['Husketeknikker', 'Blokke', 'Intervalkort'],
+      'Hjælp: Pointregnskab': ['Pointregnskab', 'I dag', 'Start dagens session', 'Vælg niveau', 'Niveauerne', 'Husketeknikker', 'Blokke', 'Intervalkort'],
     },
     farvebehandling: {
       'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse', 'Paladset', 'Klubaften', 'Statistik', 'Dine data'],
@@ -85,10 +82,7 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: Dine data': ['Dine data', 'Niveau'],
     },
     haandevaluering: {
-      'Hjælp: Håndevaluering': ['Håndevaluering', 'Niveau'],
-      'Hjælp: I dag': ['I dag', 'Start dagens session'],
-      'Hjælp: Vælg niveau': null,
-      'Hjælp: Husketeknikker': null,
+      'Hjælp: Håndevaluering': ['Håndevaluering', 'Niveau', 'I dag', 'Start dagens session', 'Vælg niveau', 'Niveauerne', 'Husketeknikker'],
     },
     indstillinger: {
       'Hjælp: Indstillinger': null,
