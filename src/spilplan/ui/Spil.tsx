@@ -40,6 +40,8 @@ export interface SpilProps {
   loeser?: Loeser;
   /** Antal blandinger pr. bedømt kort; uden værdi 20 på computer og 8 på telefon. */
   fordelinger?: number;
+  /** Hænderne som store overlappende kort i stedet for fire linjer (Dagens spil). */
+  vifte?: boolean;
 }
 
 const tekst = (t: Tekst) => (getLang() === 'en' ? t.en : t.da);
@@ -76,7 +78,30 @@ interface Note {
   b?: Bedoemmelse;
 }
 
-export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt }: { kort: readonly Kort[]; aktiv: boolean; lov: readonly Kort[]; onVaelg(k: Kort, fra: HTMLElement): void; valgt?: Kort | null }) {
+export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt, vifte }: { kort: readonly Kort[]; aktiv: boolean; lov: readonly Kort[]; onVaelg(k: Kort, fra: HTMLElement): void; valgt?: Kort | null; vifte?: boolean }) {
+  if (vifte) {
+    const sorteret = [...kort].sort((a, b) => FARVER.indexOf(a[0]) - FARVER.indexOf(b[0]) || RANG.indexOf(b[1]) - RANG.indexOf(a[1]));
+    return (
+      <span className="sp-vifte">
+        {sorteret.map((k) => {
+          const hjoerne = (
+            <>
+              <span>{rangTekst(k)}</span>
+              <SuitText text={'♠♥♦♣'[FARVER.indexOf(k[0])]} />
+            </>
+          );
+          return (
+            <button key={k} type="button" className="sp-spilkort sp-vkort" aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={(e) => onVaelg(k, e.currentTarget)}>
+              <span className="sp-vflade" aria-hidden="true">
+                <span className="sp-vhj">{hjoerne}</span>
+                <span className="sp-vhj sp-vbund">{hjoerne}</span>
+              </span>
+            </button>
+          );
+        })}
+      </span>
+    );
+  }
   return (
     <span className="sp-haand sp-spilhaand">
       {[...FARVER].map((f) => {
@@ -113,7 +138,7 @@ export function HaandTekst({ kort }: { kort: readonly Kort[] }) {
   );
 }
 
-function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGivet, onFaerdig, onIgen, onTilbage, onNaeste, loeser, fordelinger }: SpilProps & { onIgen(): void }) {
+function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGivet, onFaerdig, onIgen, onTilbage, onNaeste, loeser, fordelinger, vifte }: SpilProps & { onIgen(): void }) {
   const start = useMemo(() => fraStart ?? nyttSpil(opgavePbn({ haender: o.haender! }), trumfFra(o.kontrakt)), [o, fraStart]);
   const krav = kravStik(o.kontrakt);
   const [koe] = useState(() => lavKoe(loeser ?? ddsSolveBoard));
@@ -186,7 +211,7 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
           <figure className="sp-bord" aria-label={T.bordet}>
             <div className="sp-plads sp-nord">
               <span className="sp-navn">{T.nordBordet}</span>
-              <SpilHaand kort={s.haender.N} aktiv={minTur === 'N'} lov={lov} onVaelg={vaelg} />
+              <SpilHaand kort={s.haender.N} aktiv={minTur === 'N'} lov={lov} onVaelg={vaelg} vifte={vifte} />
             </div>
             <div className="sp-plads sp-vest">
               <span className="sp-navn">{T.vest}</span>
@@ -206,7 +231,7 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
               <span className="sp-skjult">{T.spilKortTal(antal('E'))}</span>
             </div>
             <div className="sp-plads sp-syd">
-              <SpilHaand kort={s.haender.S} aktiv={minTur === 'S'} lov={lov} onVaelg={vaelg} />
+              <SpilHaand kort={s.haender.S} aktiv={minTur === 'S'} lov={lov} onVaelg={vaelg} vifte={vifte} />
               <span className="sp-navn">{T.sydDig}</span>
             </div>
           </figure>

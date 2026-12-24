@@ -852,3 +852,89 @@
 .sp-trumfmidte .sp-k-midte .suit-red {
   color: var(--card-red);
 }
+
+/* Dagens spil: hånden som store overlappende kort (SPEC-dagens-spil.md). Hvert kort har en trykflade på 44 px, og
+   kortets flade går ind under det næste. På smalle skærme brydes rækken; fra 600 px står alle kort på én række. */
+.sp-vifte {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4) 0;
+  width: 100%;
+  padding-right: var(--space-12);
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-vifte .sp-vkort {
+  position: relative;
+  flex: 0 0 var(--touch-min);
+  min-width: 0;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-12);
+  background: none;
+}
+
+.sp-vflade {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 56px;
+  box-sizing: border-box;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius-12);
+  background: var(--card-face);
+  color: var(--card-ink);
+}
+
+.sp-vifte .sp-vkort:disabled .sp-vflade {
+  background: color-mix(in srgb, var(--card-face) 82%, var(--card-ink));
+}
+
+.sp-vifte .sp-vkort:not(:disabled) .sp-vflade {
+  border: 2px solid var(--accent-line);
+}
+
+.sp-vifte .sp-vkort:focus-visible {
+  z-index: 1;
+}
+
+.sp-vhj {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  display: grid;
+  justify-items: center;
+  min-width: 1.2em;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sp-vbund {
+  display: none;
+}
+
+.sp-vifte .suit-red {
+  color: var(--card-red);
+}
+
+@media (min-width: 600px) {
+  .sp-vifte {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, var(--touch-min));
+  }
+
+  .sp-vifte .sp-vkort {
+    height: 104px;
+  }
+
+  .sp-vbund {
+    top: auto;
+    bottom: var(--space-4);
+    display: grid;
+    transform: rotate(180deg);
+  }
+}

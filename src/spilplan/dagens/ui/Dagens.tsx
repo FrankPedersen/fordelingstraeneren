@@ -105,6 +105,7 @@ export function Dagens({ saved, update, onTilbage, data: givet, dato: givenDato,
               start={spil.start}
               alle={spil.alle}
               udenXp
+              vifte
               xpGivet={false}
               tilbageTekst={TD.tilbage()}
               onFaerdig={(stik) => {
