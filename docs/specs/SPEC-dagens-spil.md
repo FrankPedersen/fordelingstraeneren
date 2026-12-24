@@ -11,6 +11,10 @@ Godkendt af Frank 23. december 2026. Bygget på grenen `dagens-spil`.
 - Kortet "Dagens læringsmål" står over bordet. Før spillet er målene spørgsmål, der kun bygger på Nords og Syds hænder og udspillet (`src/spilplan/dagens/laering.ts`): sikre stik altid; hold-up, lang farve og knibning, når hænderne lægger op til det. Når spillet er spillet, står de sikre stik pr. farve og de knibbare honnørers plads.
 - Det valgte kort flyver fra hånden til feltet (`src/ui/flyvKort.ts`), også i "Spil spillet selv". Modpartens kort kommer lige efter. Kun med tilladelse til bevægelse; spillet venter ikke.
 
+## Hånden som kort (24. december 2026, Franks ønske)
+
+Nords og Syds hænder vises som store kort, der overlapper (rang og farve i hjørnet, ♠ ♥ ♦ ♣), i stedet for de fire linjer i docs/DESIGN.md, "Hænder og bord". Kun Dagens spil. Fra 600 px står hånden på én række; på smallere skærme brydes den, så hvert kort har en trykflade på 44 px. Kort, der ikke kan spilles nu, er dæmpede, og de lovlige har en markeret kant.
+
 ## Spillene
 
 - `tools/spilplan/dagens.py` skriver `public/dagens.json` (400 spil fra 23. december 2026), som både appen og forsiden læser. Filen rettes aldrig i hånden. `--tjek` genregner de første 20. Løber listen tør, begynder den forfra (først i januar 2028).
