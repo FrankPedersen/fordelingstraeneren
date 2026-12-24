@@ -9,6 +9,7 @@ import { ddsNode } from '../dds/node';
 import { kortVaerdier } from '../spil/spil';
 import { defaultSpSaved, readSpSaved } from '../storage';
 import { dagensSpil, dansDato, type DagensData } from './dagens';
+import { facitPaaMaal, laeringsmaal } from './laering';
 import { Dagens } from './ui/Dagens';
 
 /** Dagens spil: spillene i public/dagens.json kontrolleres uafhængigt af generatoren (Python). */
@@ -74,5 +75,28 @@ describe('skærmen', () => {
   it('feltet dagens overlever indlæsning', () => {
     const s = { ...defaultSpSaved(), dagens: { dato: '2026-12-23', stik: 9 } };
     expect(readSpSaved(JSON.parse(JSON.stringify(s))).saved.dagens).toEqual(s.dagens);
+  });
+});
+
+describe('læringsmålene', () => {
+  it('findes til alle spil, røber ingen skjulte kort og tæller de sikre stik rigtigt', () => {
+    for (const x of data.spil) {
+      const d = dagensSpil({ ...data, spil: [x] }, data.start);
+      const maal = laeringsmaal(d.alle, d.udspil);
+      expect(maal.length).toBeGreaterThanOrEqual(2);
+      const byttet = { ...d.alle, E: d.alle.W, W: d.alle.E };
+      expect(laeringsmaal(byttet, d.udspil)).toEqual(maal);
+      expect(facitPaaMaal(d.alle)[0].da).toMatch(/^Sikre stik: [1-8] /);
+    }
+  });
+
+  it('står på skærmen, og facit vises først, når spillet er spillet', () => {
+    const vis = (saved = defaultSpSaved()) => render(<Dagens saved={saved} update={() => {}} onTilbage={() => {}} data={data} dato={data.start} loeser={() => new Promise(() => {})} />);
+    vis();
+    expect(screen.getByRole('heading', { name: 'Dagens læringsmål' })).toBeTruthy();
+    expect(document.body.textContent).not.toContain('Efter spillet');
+    cleanup();
+    vis({ ...defaultSpSaved(), dagens: { dato: data.start, stik: 8 } });
+    expect(document.body.textContent).toContain('Efter spillet');
   });
 });

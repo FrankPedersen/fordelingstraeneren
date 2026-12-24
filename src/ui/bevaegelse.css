@@ -3,6 +3,7 @@
 .kb-kort { display: inline-block; }
 .sp-felt { position: relative; }
 .kb-stik { display: none; }
+@keyframes kb-skjult { from, to { opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Kort på bordet. */
@@ -11,6 +12,26 @@
   .sp-k-v .kb-kort, .ms-plads-W .ms-spillekort:not(.ms-tom) { animation: kb-kort-v 0.3s ease-out backwards; }
   .sp-k-oe .kb-kort, .ms-plads-E .ms-spillekort:not(.ms-tom) { animation: kb-kort-oe 0.3s ease-out backwards; }
   .sp-felt .kb-kort { position: relative; z-index: 2; }
+
+  /* Spillet kort for kort: det valgte kort flyver fra hånden (ui/flyvKort.ts) og står på feltet, når det lander;
+     modpartens kort kommer bagefter, så stikket kan følges. */
+  .kb-flyver {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: #fff;
+    color: #1a1a1a;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+  .kb-flyver.kb-roed { color: var(--suit-red); }
+  .sp-spilbord .sp-k-n .kb-kort, .sp-spilbord .sp-k-s .kb-kort { animation: kb-skjult 0.35s; }
+  .sp-spilbord .sp-k-v .kb-kort, .sp-spilbord .sp-k-oe .kb-kort { animation-delay: 0.35s; }
 
   /* Det færdige stik ligger oven på bogstaverne og under næste stiks kort. */
   .kb-stik {

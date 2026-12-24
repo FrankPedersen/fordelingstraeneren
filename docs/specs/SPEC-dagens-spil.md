@@ -6,6 +6,11 @@ Godkendt af Frank 23. december 2026. Bygget på grenen `dagens-spil`.
 
 Ét 3NT-spil pr. dag, det samme for alle, uden login. Kortet "Dagens spil" står øverst på forsiden (kontraktbridge.dk) på mini-øvelsens plads og viser Nords og Syds hænder og udspillet. Spillet spilles på `#spilplan/dagens`: brugeren spiller Nord og Syd, DDS modspiller, og facit er det samme som i "Spil spillet selv" (hvad kortene kostede, alle fire hænder). Ingen XP. Dagens første resultat gemmes i det valgfrie felt `dagens` i `spilplan:v1`.
 
+## Læringsmål og bevægelse (24. december 2026)
+
+- Kortet "Dagens læringsmål" står over bordet. Før spillet er målene spørgsmål, der kun bygger på Nords og Syds hænder og udspillet (`src/spilplan/dagens/laering.ts`): sikre stik altid; hold-up, lang farve og knibning, når hænderne lægger op til det. Når spillet er spillet, står de sikre stik pr. farve og de knibbare honnørers plads.
+- Det valgte kort flyver fra hånden til feltet (`src/ui/flyvKort.ts`), også i "Spil spillet selv". Modpartens kort kommer lige efter. Kun med tilladelse til bevægelse; spillet venter ikke.
+
 ## Spillene
 
 - `tools/spilplan/dagens.py` skriver `public/dagens.json` (400 spil fra 23. december 2026), som både appen og forsiden læser. Filen rettes aldrig i hånden. `--tjek` genregner de første 20. Løber listen tør, begynder den forfra (først i januar 2028).

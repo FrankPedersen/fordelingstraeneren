@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Card } from '../../domain/cards';
 import { getLang } from '../../i18n';
 import { mulberry32 } from '../../engine/rng';
+import { flyvKort } from '../../ui/flyvKort';
 import { BoardColumn } from '../../ui/BoardColumn';
 import { SuitText } from '../../ui/SuitText';
 import { FeltKort, StikSamles } from '../../ui/FeltKort';
@@ -75,7 +76,7 @@ interface Note {
   b?: Bedoemmelse;
 }
 
-export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt }: { kort: readonly Kort[]; aktiv: boolean; lov: readonly Kort[]; onVaelg(k: Kort): void; valgt?: Kort | null }) {
+export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt }: { kort: readonly Kort[]; aktiv: boolean; lov: readonly Kort[]; onVaelg(k: Kort, fra: HTMLElement): void; valgt?: Kort | null }) {
   return (
     <span className="sp-haand sp-spilhaand">
       {[...FARVER].map((f) => {
@@ -85,7 +86,7 @@ export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt }: { kort: readonly
             <SuitText text={'♠♥♦♣'[FARVER.indexOf(f)]} />
             {i.length === 0 && <span className="sp-renonce">–</span>}
             {i.map((k) => (
-              <button key={k} type="button" className={valgt === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={valgt === undefined ? undefined : valgt === k} aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={() => onVaelg(k)}>
+              <button key={k} type="button" className={valgt === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={valgt === undefined ? undefined : valgt === k} aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={(e) => onVaelg(k, e.currentTarget)}>
                 {rangTekst(k)}
               </button>
             ))}
@@ -145,8 +146,9 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [faerdig]);
 
-  function vaelg(kort: Kort) {
+  function vaelg(kort: Kort, fra?: HTMLElement) {
     if (faerdig || !erNS(tur(s))) return;
+    if (fra) flyvKort(fra, kortNavn(kort), tur(s) as 'N' | 'S');
     const foer = s;
     const idx = noter.length;
     setNoter((x) => [...x, { stik: Math.floor(foer.historik.length / 4) + 1, kort }]);
