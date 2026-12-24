@@ -26,11 +26,13 @@ const tekst = (t: Tekst) => (getLang() === 'en' ? t.en : t.da);
 const kortNavn = (k: Kort) => kortTekst(k, getLang() !== 'en');
 const FARVER = 'SHDC';
 const farveTegn = (f: string) => '♠♥♦♣'[FARVER.indexOf(f)];
-const kontraktNavn = (p: TrumfSpil) => `${p.kontrakt[0]}${farveTegn(p.kontrakt[1])}`;
+/** Det, bordet og "Spil spillet selv" skal bruge; deles med "Indgange og blokader". */
+export type BordSpil = Pick<TrumfSpil, 'id' | 'kontrakt' | 'udspil' | 'fordeling'>;
+const kontraktNavn = (p: BordSpil) => (p.kontrakt.endsWith('NT') ? p.kontrakt : `${p.kontrakt[0]}${farveTegn(p.kontrakt[1])}`);
 const RAEKKE: readonly Spiller[] = ['N', 'E', 'S', 'W'];
 
 /** Hænderne i spillets ene fordeling; Nord og Syd er ens i alle fordelinger. */
-const fordelingen = (p: TrumfSpil) => haender(p.fordeling);
+const fordelingen = (p: BordSpil) => haender(p.fordeling);
 
 export const antalLoest = (saved: SpSaved) => (saved.trumf ?? []).filter((id) => SPIL.some((p) => p.id === id)).length;
 const foersteUloeste = (saved: SpSaved) => Math.max(0, SPIL.findIndex((p) => !(saved.trumf ?? []).includes(p.id)));
@@ -53,7 +55,7 @@ export function TrumfKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: num
   );
 }
 
-function Midte({ p, stik }: { p: TrumfSpil; stik?: Partial<Record<Spiller, Kort>> }) {
+function Midte({ p, stik }: { p: BordSpil; stik?: Partial<Record<Spiller, Kort>> }) {
   const felt = (s: Spiller, bogstav: string) => (stik?.[s] ? <SuitText text={kortNavn(stik[s]!)} /> : bogstav);
   return (
     <div className="sp-kompas sp-trumfmidte" role="group" aria-label={tx('Midten af bordet', 'The middle of the table')}>
@@ -75,7 +77,7 @@ function Midte({ p, stik }: { p: TrumfSpil; stik?: Partial<Record<Spiller, Kort>
   );
 }
 
-function Bord({ p }: { p: TrumfSpil }) {
+export function Bord({ p }: { p: BordSpil }) {
   const h = useMemo(() => fordelingen(p), [p]);
   return (
     <section className="card sp-bordkort sp-spilbord">
@@ -212,14 +214,14 @@ export function Trumf({ saved, update, start, onTilbage, loeser }: Props) {
 }
 
 interface SelvProps {
-  p: TrumfSpil;
+  p: BordSpil;
   loeser?: Loeser;
   onTilbage(): void;
   onNaeste(): void;
 }
 
 /** Spillet selv: brugeren spiller Nord og Syd efter udspillet; modspillet er DDS-bedste (seedet) med skjulte hænder. */
-function Selv(props: SelvProps) {
+export function Selv(props: SelvProps) {
   const [kors, setKors] = useState(0);
   return <Koersel key={kors} {...props} onIgen={() => setKors((k) => k + 1)} />;
 }

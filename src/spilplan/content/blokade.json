@@ -1,0 +1,746 @@
+{
+ "spil": [
+  {
+   "id": "k01",
+   "type": "kort",
+   "kontrakt": "3NT",
+   "nord": "63.A54.432.AJT43",
+   "syd": "AK42.732.A865.KQ",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 1,
+   "svar": 0,
+   "valg": [
+    {
+     "N": [
+      "S3",
+      "C3",
+      "C4",
+      "HA"
+     ],
+     "S": [
+      "SA",
+      "CK",
+      "CQ",
+      "H2"
+     ]
+    },
+    {
+     "N": [
+      "S3",
+      "HA",
+      "CA",
+      "CJ"
+     ],
+     "S": [
+      "SA",
+      "H2",
+      "CK",
+      "CQ"
+     ]
+    },
+    {
+     "N": [
+      "S3",
+      "CA",
+      "CJ"
+     ],
+     "S": [
+      "SA",
+      "CK",
+      "CQ"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     40,
+     0,
+     17
+    ],
+    "af": 40
+   },
+   "fordeling": "N:63.A54.432.AJT43 T7.QT86.KQ7.9765 AK42.732.A865.KQ QJ985.KJ9.JT9.82"
+  },
+  {
+   "id": "k02",
+   "type": "kort",
+   "kontrakt": "3NT",
+   "nord": "752.862.QJT42.A5",
+   "syd": "AK3.A43.AK.98764",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 1,
+   "svar": 1,
+   "valg": [
+    {
+     "N": [
+      "S2",
+      "CA",
+      "DQ",
+      "DJ"
+     ],
+     "S": [
+      "S3",
+      "C4",
+      "DA",
+      "DK"
+     ]
+    },
+    {
+     "N": [
+      "S2",
+      "D2",
+      "D4",
+      "CA"
+     ],
+     "S": [
+      "SK",
+      "DA",
+      "DK",
+      "C4"
+     ]
+    },
+    {
+     "N": [
+      "S2",
+      "D2",
+      "CA",
+      "DQ"
+     ],
+     "S": [
+      "SK",
+      "DA",
+      "C4",
+      "DK"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     0,
+     40,
+     0
+    ],
+    "af": 40
+   },
+   "fordeling": "N:752.862.QJT42.A5 9864.JT.9765.KQ3 AK3.A43.AK.98764 QJT.KQ975.83.JT2"
+  },
+  {
+   "id": "k03",
+   "type": "kort",
+   "kontrakt": "3NT",
+   "nord": "A52.JT432.43.765",
+   "syd": "983.AKQ.AK52.A84",
+   "udspil": "CK",
+   "vest": [
+    "CQ"
+   ],
+   "seed": 1,
+   "svar": 2,
+   "valg": [
+    {
+     "N": [
+      "C5",
+      "SA",
+      "HJ",
+      "HT"
+     ],
+     "S": [
+      "CA",
+      "S3",
+      "HQ",
+      "HK"
+     ]
+    },
+    {
+     "N": [
+      "C5",
+      "H2",
+      "SA",
+      "HJ"
+     ],
+     "S": [
+      "CA",
+      "HA",
+      "S3",
+      "HQ"
+     ]
+    },
+    {
+     "N": [
+      "C5",
+      "H2",
+      "H3",
+      "H4",
+      "SA"
+     ],
+     "S": [
+      "CA",
+      "HA",
+      "HK",
+      "HQ",
+      "S3"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     0,
+     0,
+     40
+    ],
+    "af": 40
+   },
+   "fordeling": "N:A52.JT432.43.765 QJT7.98.QT986.J3 983.AKQ.AK52.A84 K64.765.J7.KQT92"
+  },
+  {
+   "id": "o01",
+   "type": "overtag",
+   "kontrakt": "3NT",
+   "nord": "654.432.32.KQT92",
+   "syd": "AK7.A65.A7654.AJ",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 1,
+   "svar": 1,
+   "valg": [
+    {
+     "N": [
+      "S4",
+      "C2",
+      "C9"
+     ],
+     "S": [
+      "SK",
+      "CA",
+      "CJ"
+     ]
+    },
+    {
+     "N": [
+      "S4",
+      "C2",
+      "CQ",
+      "CK"
+     ],
+     "S": [
+      "SK",
+      "CA",
+      "CJ"
+     ]
+    },
+    {
+     "N": [
+      "S4",
+      "C2",
+      "C9"
+     ],
+     "S": [
+      "SK",
+      "CJ",
+      "CA"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     0,
+     40,
+     0
+    ],
+    "af": 40
+   },
+   "fordeling": "N:654.432.32.KQT92 9832.JT.KJT9.874 AK7.A65.A7654.AJ QJT.KQ987.Q8.653"
+  },
+  {
+   "id": "o02",
+   "type": "overtag",
+   "kontrakt": "3NT",
+   "nord": "874.53.KJT94.632",
+   "syd": "AK5.A762.AQ.A854",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 1,
+   "svar": 0,
+   "valg": [
+    {
+     "N": [
+      "S4",
+      "D4",
+      "DK",
+      "DJ"
+     ],
+     "S": [
+      "SK",
+      "DA",
+      "DQ"
+     ]
+    },
+    {
+     "N": [
+      "S4",
+      "D4",
+      "D9"
+     ],
+     "S": [
+      "SK",
+      "DA",
+      "DQ"
+     ]
+    },
+    {
+     "N": [
+      "S4",
+      "D4",
+      "D9"
+     ],
+     "S": [
+      "SK",
+      "DQ",
+      "DA"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     40,
+     0,
+     0
+    ],
+    "af": 40
+   },
+   "fordeling": "N:874.53.KJT94.632 9632.JT.8653.KQ9 AK5.A762.AQ.A854 QJT.KQ984.72.JT7"
+  },
+  {
+   "id": "o03",
+   "type": "overtag",
+   "kontrakt": "3NT",
+   "nord": "743.AKT92.543.62",
+   "syd": "AK6.QJ.A762.A854",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 1,
+   "svar": 2,
+   "valg": [
+    {
+     "N": [
+      "S3",
+      "H2",
+      "H9"
+     ],
+     "S": [
+      "SK",
+      "HQ",
+      "HJ"
+     ]
+    },
+    {
+     "N": [
+      "S3",
+      "H2",
+      "H9"
+     ],
+     "S": [
+      "SK",
+      "HJ",
+      "HQ"
+     ]
+    },
+    {
+     "N": [
+      "S3",
+      "H2",
+      "HK",
+      "HA"
+     ],
+     "S": [
+      "SK",
+      "HQ",
+      "HJ"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     0,
+     0,
+     40
+    ],
+    "af": 40
+   },
+   "fordeling": "N:743.AKT92.543.62 9852.65.QT98.QJ7 AK6.QJ.A762.A854 QJT.8743.KJ.KT93"
+  },
+  {
+   "id": "a01",
+   "type": "kast",
+   "kontrakt": "3NT",
+   "nord": "432.AKQ.32.KQJT9",
+   "syd": "98765.4.A87654.A",
+   "udspil": "HJ",
+   "vest": [
+    "HT"
+   ],
+   "seed": 1,
+   "svar": 0,
+   "valg": [
+    {
+     "N": [
+      "HA",
+      "HK",
+      "HQ",
+      "CK",
+      "CQ"
+     ],
+     "S": [
+      "H4",
+      "CA"
+     ]
+    },
+    {
+     "N": [
+      "HA",
+      "C9"
+     ],
+     "S": [
+      "H4",
+      "CA"
+     ]
+    },
+    {
+     "N": [
+      "HA",
+      "HK",
+      "HQ",
+      "CK",
+      "CQ"
+     ],
+     "S": [
+      "H4",
+      "D4",
+      "D5",
+      "CA"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     40,
+     10,
+     0
+    ],
+    "af": 40
+   },
+   "fordeling": "N:432.AKQ.32.KQJT9 AJ.8632.KQ.87543 98765.4.A87654.A KQT.JT975.JT9.62"
+  },
+  {
+   "id": "a02",
+   "type": "kast",
+   "kontrakt": "3NT",
+   "nord": "AKQJ.43.KQJT9.T2",
+   "syd": "4.98765.A.876543",
+   "udspil": "ST",
+   "vest": [
+    "S9"
+   ],
+   "seed": 1,
+   "svar": 1,
+   "valg": [
+    {
+     "N": [
+      "SA",
+      "D9"
+     ],
+     "S": [
+      "S4",
+      "DA"
+     ]
+    },
+    {
+     "N": [
+      "SA",
+      "SK",
+      "SQ",
+      "DK",
+      "DQ"
+     ],
+     "S": [
+      "S4",
+      "DA"
+     ]
+    },
+    {
+     "N": [
+      "SA",
+      "SK",
+      "SQ",
+      "DK",
+      "DQ"
+     ],
+     "S": [
+      "S4",
+      "C3",
+      "C4",
+      "DA"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     0,
+     40,
+     0
+    ],
+    "af": 40
+   },
+   "fordeling": "N:AKQJ.43.KQJT9.T2 7653.KQ.86542.AJ 4.98765.A.876543 T982.AJT2.73.KQ9"
+  },
+  {
+   "id": "a03",
+   "type": "kast",
+   "kontrakt": "3NT",
+   "nord": "AKQ.432.32.QJT98",
+   "syd": "4.8765.A87654.AK",
+   "udspil": "SJ",
+   "vest": [
+    "ST"
+   ],
+   "seed": 1,
+   "svar": 2,
+   "valg": [
+    {
+     "N": [
+      "SA",
+      "C8",
+      "C9"
+     ],
+     "S": [
+      "S4",
+      "CA",
+      "CK"
+     ]
+    },
+    {
+     "N": [
+      "SA",
+      "SK",
+      "SQ",
+      "CQ",
+      "CJ"
+     ],
+     "S": [
+      "S4",
+      "CA",
+      "D4",
+      "CK"
+     ]
+    },
+    {
+     "N": [
+      "SA",
+      "SK",
+      "SQ",
+      "CQ",
+      "CJ"
+     ],
+     "S": [
+      "S4",
+      "CA",
+      "CK",
+      "D4"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     3,
+     0,
+     40
+    ],
+    "af": 40
+   },
+   "fordeling": "N:AKQ.432.32.QJT98 8765.AK9.QJT.763 4.8765.A87654.AK JT932.QJT.K9.542"
+  },
+  {
+   "id": "v01",
+   "type": "haand",
+   "kontrakt": "3NT",
+   "nord": "A52.43.KQJT9.654",
+   "syd": "K43.A652.32.AK32",
+   "udspil": "SQ",
+   "vest": [
+    "SJ",
+    "ST"
+   ],
+   "seed": 1,
+   "svar": 0,
+   "valg": [
+    {
+     "N": [
+      "S2",
+      "DK"
+     ],
+     "S": [
+      "SK",
+      "D2"
+     ]
+    },
+    {
+     "N": [
+      "SA",
+      "DK"
+     ],
+     "S": [
+      "S3",
+      "D2"
+     ]
+    },
+    {
+     "N": [
+      "SA",
+      "C4",
+      "DK"
+     ],
+     "S": [
+      "S3",
+      "CK",
+      "D2"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     40,
+     3,
+     3
+    ],
+    "af": 40
+   },
+   "fordeling": "N:A52.43.KQJT9.654 876.KJ97.865.QJ8 K43.A652.32.AK32 QJT9.QT8.A74.T97"
+  },
+  {
+   "id": "v02",
+   "type": "haand",
+   "kontrakt": "3NT",
+   "nord": "AK4.K3.32.A65432",
+   "syd": "632.A64.KQJT9.87",
+   "udspil": "HQ",
+   "vest": [
+    "HJ",
+    "HT"
+   ],
+   "seed": 1,
+   "svar": 1,
+   "valg": [
+    {
+     "N": [
+      "H3",
+      "D2"
+     ],
+     "S": [
+      "HA",
+      "DK"
+     ]
+    },
+    {
+     "N": [
+      "HK",
+      "D2"
+     ],
+     "S": [
+      "H4",
+      "DK"
+     ]
+    },
+    {
+     "N": [
+      "H3",
+      "SK",
+      "D2"
+     ],
+     "S": [
+      "HA",
+      "S2",
+      "DK"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     7,
+     40,
+     3
+    ],
+    "af": 40
+   },
+   "fordeling": "N:AK4.K3.32.A65432 JT985.85.A764.KT 632.A64.KQJT9.87 Q7.QJT972.85.QJ9"
+  },
+  {
+   "id": "v03",
+   "type": "haand",
+   "kontrakt": "3NT",
+   "nord": "A43.754.A3.QJT98",
+   "syd": "K52.AK8.K9765.32",
+   "udspil": "DQ",
+   "vest": [
+    "DJ",
+    "DT"
+   ],
+   "seed": 1,
+   "svar": 0,
+   "valg": [
+    {
+     "N": [
+      "D3",
+      "CQ"
+     ],
+     "S": [
+      "DK",
+      "C2"
+     ]
+    },
+    {
+     "N": [
+      "DA",
+      "CQ"
+     ],
+     "S": [
+      "D5",
+      "C2"
+     ]
+    },
+    {
+     "N": [
+      "DA",
+      "SA",
+      "CQ"
+     ],
+     "S": [
+      "D5",
+      "S2",
+      "C2"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     40,
+     13,
+     0
+    ],
+    "af": 40
+   },
+   "fordeling": "N:A43.754.A3.QJT98 JT986.J93.84.AK5 K52.AK8.K9765.32 Q7.QT62.QJT2.764"
+  }
+ ]
+}

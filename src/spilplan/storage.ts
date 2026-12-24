@@ -107,6 +107,8 @@ export interface SpSaved {
   skvis?: number[];
   /** Træk trumf eller vent?: id'erne på de spil, der er løst. Valgfrit felt (ingen ny skemaversion). */
   trumf?: string[];
+  /** Indgange og blokader: id'erne på de spil, der er løst. Valgfrit felt (ingen ny skemaversion). */
+  blokade?: string[];
 }
 
 export function defaultSpSaved(): SpSaved {
@@ -226,12 +228,13 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
   const bogensSpil = list<number>('bogensSpil', raw.bogensSpil, (v) => BOGENS_SPIL.includes(v as number));
 
   // Valgfrit felt: det kontrolleres kun, når det findes.
-  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, skvis: skvisIn, trumf: trumfIn, travlt: travltIn, dagens: dagensIn, ...rest } = raw;
+  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, skvis: skvisIn, trumf: trumfIn, blokade: blokadeIn, travlt: travltIn, dagens: dagensIn, ...rest } = raw;
   const helespil = helespilIn === undefined ? [] : [...new Set(list<string>('helespil', helespilIn, (v) => typeof v === 'string' && /^h\d$/.test(v)))];
   const teknikker = teknikkerIn === undefined ? [] : [...new Set(list<string>('teknikker', teknikkerIn, (v) => typeof v === 'string' && /^t\d{2}$/.test(v)))];
   const travlt = travltIn === undefined ? [] : [...new Set(list<string>('travlt', travltIn, (v) => typeof v === 'string' && /^[fht]\d$/.test(v)))];
   const skvis = skvisIn === undefined ? [] : [...new Set(list<number>('skvis', skvisIn, (v) => [1, 2, 3, 4].includes(v as number)))];
   const trumf = trumfIn === undefined ? [] : [...new Set(list<string>('trumf', trumfIn, (v) => typeof v === 'string' && /^[vnar]\d{2}$/.test(v)))];
+  const blokade = blokadeIn === undefined ? [] : [...new Set(list<string>('blokade', blokadeIn, (v) => typeof v === 'string' && /^[koav]\d{2}$/.test(v)))];
   const isDagens = (v: unknown) => isObject(v) && isDay((v as Raw).dato) && isNumber((v as Raw).stik);
   const dagens = dagensIn === undefined ? undefined : check<SpSaved['dagens']>('dagens', dagensIn, isDagens, undefined);
   const lastExport = lastExportIn === undefined ? undefined : check<string | undefined>('lastExport', lastExportIn, isDay, undefined);
@@ -250,6 +253,7 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
     ...(helespil.length ? { helespil } : {}),
     ...(skvis.length ? { skvis } : {}),
     ...(trumf.length ? { trumf } : {}),
+    ...(blokade.length ? { blokade } : {}),
     ...(travlt.length ? { travlt } : {}),
     ...(dagens ? { dagens } : {}),
   };

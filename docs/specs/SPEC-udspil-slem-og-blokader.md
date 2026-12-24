@@ -1,0 +1,29 @@
+# SPEC: Udspil mod slem og øvelser i blokader
+
+Frank sagde ja den 24. december 2026. Den fulde udgave med prøveregningen står i
+[Claude Docs](https://claude.ai/artifact/EvDrEjZjSY2a1MSUz4DrBe). Blokaderne bygges først.
+
+## Del 2: Indgange og blokader (bygget)
+
+- Kort på Spilplans forside og skærmen `#spilplan/blokade`: tolv faste 3NT-spil, tre pr. type: de høje kort fra den korte
+  hånd først (`k`), overtagelse af egen honnør (`o`), afblokering ved at kaste et højt kort (`a`) og udspillet vundet i den
+  rigtige hånd (`v`).
+- Spørgsmålet er altid "Hvordan spilles de første stik?" med tre muligheder. Facit forklarer hvorfor og viser, hvor tit
+  det valgte og det rigtige valg holdt kontrakten. Bagefter kan spillet spilles selv med skjulte modhænder.
+- 10 XP første gang pr. spil; løste spil står i det valgfrie felt `blokade` i `spilplan:v1` (ingen ny skemaversion).
+- Spillene står i `src/spilplan/content/blokade.json`. `tal` og `fordeling` skrives af
+  `PYTHONPATH=tools/spilplan python tools/spilplan/blokade_kontrol.py --skriv --antal 40` og rettes ikke i hånden.
+  Hver plan er kortene, Nord og Syd lægger; resten regnes med åbne kort. Kravet: den rigtige plan holder mindst 75 % af
+  fordelingerne, hver forkert højst 75 % og går ned mindst dobbelt så ofte.
+- Kilder læst til reglerne: se Claude Docs-udgaven. Alle tekster er egne.
+
+## Del 1: Udspil mod slem (ikke bygget endnu)
+
+- Tre nye situationer i "Find udspillet": 6NT (1NT–4NT–6NT), lilleslem uden sidefarve (1♥–2NT–4NT–svar–6♥) og lilleslem
+  med sidefarve (1♠–2♥–2♠–3♠–4NT–svar–6♠).
+- Facit er chancen for at sætte. Udspil inden for 2 procentpoint af det bedste er alle rigtige, og en opgave bruges kun,
+  hvis mindst én farve er 5 procentpoint dårligere (niveau 1–2: desuden mindst 5 procentpoint foran den næstbedste).
+- 50 opgaver pr. situation med 400 fordelinger. Giver 6NT under 30 brugbare hænder, spørges Frank. Storeslem er ikke med.
+- Kompendiet over modspilsaftaler omskrives med sidetal og lægges aldrig i repoet. Er kilderne uenige, afgør
+  dobbeltdummy, og forklaringen siger det. Vejledningen nævner forbeholdet om dobbeltdummy.
+- Data for de otte eksisterende situationer er uændrede. En variant med kontrolmeldinger kan komme senere.
