@@ -5,7 +5,7 @@ import { streakOn } from '../../engine/streak';
 import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
-import { VaelgNiveau } from '../../ui/VaelgNiveau';
+import { NiveauKnapper, niveauListe } from '../../ui/NiveauKnapper';
 import type { Level } from '../model/generator';
 import { heExportDue, HE_STORAGE_KEY, loadHeSaved, modelOf, saveHeSaved, type HeSaved } from '../storage';
 import { warmupQueue } from '../training/deck';
@@ -116,6 +116,7 @@ export default function HaandevalueringScreen({ start = false }: { start?: boole
 
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
+  const t = modelOf(saved) === 'normal' ? TEXT.normal : TEXT;
   return (
     <Ramme
       vis={frame}
@@ -131,12 +132,22 @@ export default function HaandevalueringScreen({ start = false }: { start?: boole
           <Info topic={TEXT.title}>
             <InfoList
               topics={[
-                { id: 'spor', title: TEXT.title, text: modelOf(saved) === 'normal' ? TEXT.normal.help.screen : TEXT.help.screen },
+                { id: 'spor', title: TEXT.title, text: t.help.screen },
                 { id: 'niveau', title: TEXT.levelInfo, text: TEXT.help.levelRule },
+                // Forsidens eneste ⓘ har også kortenes forklaringer som emner.
+                ...(view === 'home'
+                  ? [
+                      { id: 'i-dag', title: TEXT.today, text: t.help.today },
+                      { id: 'start', title: TEXT.start, text: TEXT.help.start },
+                      { id: 'vaelg-niveau', title: TEXT.chooseLevel, text: TEXT.help.chooseLevel },
+                      { id: 'niveauerne', title: TEXT.levelsTitle, text: niveauListe(t.levelNames) },
+                      { id: 'husketeknikker', title: TEXT.techniques, text: t.help.techniques },
+                    ]
+                  : []),
               ]}
             />
           </Info>
-          <span className="he-level">{TEXT.level(saved.level)}</span>
+          {view !== 'home' && <span className="he-level">{TEXT.level(saved.level)}</span>}
         </header>
       )}
       {failed && (
@@ -179,34 +190,21 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
         </div>
       </div>
       <section className={`card ${SPALTE.venstre}`}>
-        <div className="with-info">
-          <h2>{TEXT.today}</h2>
-          <Info topic={TEXT.today}>
-            <InfoList
-              topics={[
-                { id: 'i-dag', title: TEXT.today, text: t.help.today },
-                { id: 'start', title: TEXT.start, text: TEXT.help.start },
-              ]}
-            />
-          </Info>
-        </div>
+        <h2>{TEXT.today}</h2>
         <p>{t.todayPlan(cards, saved.level)}</p>
         {saved.streak.lastDay === today && <p className="he-note">{TEXT.doneToday}</p>}
         <button type="button" className="btn primary wide" onClick={onStart}>
           {TEXT.start}
         </button>
+        <NiveauKnapper
+          text={TEXT.chooseLevelText}
+          label={TEXT.levelButton}
+          current={saved.level}
+          currentTag={TEXT.yourLevel}
+          onStart={onChoose}
+        />
         <p className="he-note">{TEXT.ownTrack}</p>
       </section>
-      <VaelgNiveau
-        className={SPALTE.venstre}
-        title={TEXT.chooseLevel}
-        text={TEXT.chooseLevelText}
-        levels={([1, 2, 3, 4, 5] as const).map((level) => ({ level, label: TEXT.levelButton(level), name: t.levelNames[level] }))}
-        current={saved.level}
-        currentTag={TEXT.yourLevel}
-        help={TEXT.help.chooseLevel}
-        onStart={(level) => onChoose(level as Level)}
-      />
       {heExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={TEXT.data}>
           <p className="he-note">{TEXT.exportReminder}</p>
@@ -216,10 +214,7 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
         </section>
       )}
       <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="he-techniques">
-        <div className="with-info">
-          <h2 id="he-techniques">{TEXT.techniques}</h2>
-          <Info topic={TEXT.techniques}>{t.help.techniques}</Info>
-        </div>
+        <h2 id="he-techniques">{TEXT.techniques}</h2>
         <dl className="he-techniques">
           {t.techniqueList.map((technique) => (
             <div key={technique.key}>
