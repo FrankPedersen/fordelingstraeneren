@@ -51,9 +51,9 @@ export function laeringsmaal(h: Haender, udspil: Kort): Tekst[] {
   const L = udspil[0] as Farve;
   if (holdUp(h, L)) maal.push({ da: `Vurdere, hvornår ${TEGN[L]}-stikket skal tages (hold-up).`, en: `Decide when to win the ${TEGN[L]} trick (hold-up).` });
   const lange = FARVER.filter((f) => f !== L && iFarven(h, 'N', f).length + iFarven(h, 'S', f).length >= 8);
-  if (lange.length) maal.push({ da: `Se, om der kan rejses ekstra stik i ${liste(lange, 'og')}.`, en: `See whether extra tricks can be set up in ${liste(lange, 'and')}.` });
+  if (lange.length) maal.push({ da: `Undersøge, om der kan rejses ekstra stik i ${liste(lange, 'og')}.`, en: `See whether extra tricks can be set up in ${liste(lange, 'and')}.` });
   const knib = FARVER.filter((f) => knibningsHonnoer(h, f));
-  if (knib.length) maal.push({ da: `Finde ud af, om og hvornår der skal knibes i ${liste(knib, 'eller')}.`, en: `Work out whether and when to finesse in ${liste(knib, 'or')}.` });
+  if (knib.length) maal.push({ da: `Finde ud af, om og hvornår en knibning i ${liste(knib, 'eller')} skal tages.`, en: `Work out whether and when to finesse in ${liste(knib, 'or')}.` });
   maal.push({ da: 'Vælge, hvilken farve der skal spilles først, og holde forbindelsen mellem hånden og bordet.', en: 'Choose which suit to play first, and keep the entries between hand and dummy.' });
   return maal;
 }
