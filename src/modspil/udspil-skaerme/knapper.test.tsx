@@ -52,7 +52,7 @@ describe('Svarknapperne (accepttest 2, trin 3)', () => {
       expect(k.svar, `${navn(o)}: et klik svarer med farven`).toEqual(muligeSvar(o));
       set++;
     }
-    expect(set).toBe(3 * (3 + 8));
+    expect(set).toBe(3 * (3 + 10));
   }, 60_000);
 
   it('niveau 3–5: Vests 13 kort som knapper farve for farve og faldende, og et klik svarer med kortet', () => {
@@ -63,7 +63,7 @@ describe('Svarknapperne (accepttest 2, trin 3)', () => {
       expect(k.aktive.every(Boolean), `${navn(o)}: alle kort kan vælges`).toBe(true);
       expect(k.svar, `${navn(o)}: et klik svarer med kortet`).toEqual(muligeSvar(o));
     }
-    expect(opgaver.length).toBe(3 * 16 + 3);
+    expect(opgaver.length).toBe(3 * 20 + 3);
   }, 60_000);
 
   it('en farve uden kort er deaktiveret på niveau 1 og 2, og et klik på den svarer ikke', () => {

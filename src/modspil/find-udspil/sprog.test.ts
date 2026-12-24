@@ -73,8 +73,8 @@ describe('"Ved bordet" (accepttest 7)', () => {
   it('én tekst pr. situation, der består sprogtjekket', () => {
     const tekster = SITUATIONER.map((id) => vedBordet(id));
     expect(SITUATIONER.flatMap((id, i) => tjek(id, tekster[i]))).toEqual([]);
-    expect(new Set(tekster.map((t) => t.da)).size).toBe(8);
-    expect(new Set(tekster.map((t) => t.en)).size).toBe(8);
+    expect(new Set(tekster.map((t) => t.da)).size).toBe(10);
+    expect(new Set(tekster.map((t) => t.en)).size).toBe(10);
   });
 });
 

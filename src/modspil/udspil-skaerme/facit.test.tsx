@@ -110,7 +110,7 @@ describe('Facit (accepttest 3, trin 3)', () => {
         if (forkert) tjekFacit(o, forkert, opslag);
         set++;
       }
-      expect(set).toBe(3 + 8 + 8 + 8);
+      expect(set).toBe(3 + 10 + 10 + 10);
     }, 120_000);
   }
 

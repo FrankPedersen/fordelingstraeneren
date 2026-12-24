@@ -48,4 +48,4 @@ Afsluttede specer til Fordelingstræneren. De levende beskrivelser bliver i rode
 - [SPEC-traek-trumf.md](SPEC-traek-trumf.md) – Træk trumf eller vent? i Spilplan: tolv spil, hvor udspillet ligger på bordet, og man vælger, hvad der sker først (23. december 2026).
 - [SPEC-hvem-har-travlt.md](SPEC-hvem-har-travlt.md) – "Hvem har travlt?" i Spilplan: 24 3NT-spil med udspil om tempo, hold-up, den farlige hånd og rækkefølgen af chancer, to eller tre navngivne planer prøvet på 1.000 fordelinger og "Spil planen" (23. december 2026).
 - [SPEC-dagens-spil.md](SPEC-dagens-spil.md): Dagens spil, ét 3NT-spil pr. dag med forsidekort (23. december 2026).
-- [SPEC-udspil-slem-og-blokader.md](SPEC-udspil-slem-og-blokader.md) – Indgange og blokader i Spilplan: tolv 3NT-spil om rækkefølgen af de første stik (24. december 2026). Udspil mod slem i Find udspillet er beskrevet, men ikke bygget endnu.
+- [SPEC-udspil-slem-og-blokader.md](SPEC-udspil-slem-og-blokader.md) – Indgange og blokader i Spilplan: tolv 3NT-spil om rækkefølgen af de første stik (24. december 2026). Og to lilleslemmer i Find udspillet (S9, S10) med chancen for at sætte som facit.

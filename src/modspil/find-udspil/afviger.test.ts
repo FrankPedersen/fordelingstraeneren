@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { forklarUdspil, lavFindUdspil, pulje, udspilFacit, type Svarform, type UdspilFacit } from '../model/findUdspil';
-import { alleOpgaver, datasaet, PROFILER, situation, SYMBOL } from './hjaelp';
+import { alleOpgaver, datasaet, PROFILER, situation, SLEM, SYMBOL } from './hjaelp';
 
 /*
  * Accepttest 5 i SPEC-modspil-v2.md, trin 2: en opgave afviger fra Kompendiet, når den er klar, og den bedste farve
@@ -78,7 +78,8 @@ describe.each(PROFILER)('Afviger fra Kompendiet (accepttest 5): %s', (_, p) => {
 describe.each(PROFILER)('Forklaringen nævner situationen, tallene og Kompendiets råd med siden (Facit og forklaringen): %s', (_, p) => {
   it('alle opgaver, med farve og med kort', TUNG, () => {
     const fejl: string[] = [];
-    for (const t of ALLE) {
+    // Slemopgaverne nævner chancen for at sætte, ikke middelstik; de dækkes af slem.test.ts.
+    for (const t of ALLE.filter((x) => !SLEM.includes(x.situation))) {
       const s = situation(t.situation);
       const f: UdspilFacit = udspilFacit(t.situation, t.opgave, p);
       const top = Math.max(...f.tabel.map((r) => r.middel));

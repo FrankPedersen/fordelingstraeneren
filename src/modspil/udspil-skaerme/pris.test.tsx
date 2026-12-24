@@ -83,7 +83,9 @@ function tjekRaekker(o: FindUdspilOpgave, svar: UdspilSvar, raekker: PrisRaekke[
     else expect(r.kort, `${her}: niveau 1–2 har intet kort`).toBeUndefined();
   });
   const farverne = raekker.filter((r, i) => raekker.findIndex((x) => x.farve === r.farve) === i);
-  for (let i = 1; i < farverne.length; i++) expect(h(farverne[i].middel) <= h(farverne[i - 1].middel), `${hvor}: flest stik først`).toBe(true);
+  // Slem sorteres efter chancen for at sætte.
+  const v = (r: { middel: number; saet: number }) => (o.facit.slem ? r.saet : h(r.middel));
+  for (let i = 1; i < farverne.length; i++) expect(v(farverne[i]) <= v(farverne[i - 1]), `${hvor}: flest stik først`).toBe(true);
 }
 
 describe('Eksemplet fra mock-up\'en (accepttest 10, trin 3)', () => {

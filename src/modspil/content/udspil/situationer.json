@@ -219,6 +219,7 @@
       "sider": [22],
       "opgaver": 200,
       "fordelinger": 400,
+      "maal": "saet",
       "par": { "hp": [31, 34], "es": 3 },
       "krav": {
         "S": { "hp": [15, 19], "min": { "H": 5 } },
@@ -231,7 +232,7 @@
         "tekstEn": "Against a small slam in a suit the lead is passive when nothing else calls for more. A side-suit singleton is good.",
         "regler": [{ "udvalg": "laengde", "laengde": 1, "blandt": ["S", "D", "C"] }, { "udvalg": "udenHonnoer", "blandt": ["S", "D", "C"] }]
       },
-      "eksempler": []
+      "eksempler": [{ "haand": "J8643.642.J765.8", "seed": 3612242 }]
     },
     {
       "id": "S10-slem-sidefarve",
@@ -245,6 +246,7 @@
       "sider": [23],
       "opgaver": 135,
       "fordelinger": 400,
+      "maal": "saet",
       "par": { "hp": [30, 33], "es": 3 },
       "krav": {
         "S": { "hp": [14, 18], "min": { "S": 5 } },
@@ -257,7 +259,7 @@
         "tekstEn": "When the opponents have shown a side suit, the shortest side suit is often led, and a singleton in dummy's suit is good.",
         "regler": [{ "udvalg": "korteste", "blandt": ["H", "D", "C"] }]
       },
-      "eksempler": []
+      "eksempler": [{ "haand": "942.T986.95432.7", "seed": 3612243 }]
     }
   ]
 }

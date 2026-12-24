@@ -13,7 +13,7 @@ import {
 } from '../model/findUdspil';
 import type { Profil } from '../model/metoder';
 import { kortNavn } from '../model/tekst';
-import { alleOpgaver, datasaet, NIVEAU1, NIVEAUER, PROFILER, SITUATIONER, situation } from './hjaelp';
+import { alleOpgaver, datasaet, GAMLE, NIVEAU1, NIVEAUER, PROFILER, SITUATIONER, situation, SLEM } from './hjaelp';
 
 /*
  * Accepttest 4 i SPEC-modspil-v2.md, trin 2: niveauerne. Niveau 1–2 giver kun klare opgaver og svar i farver, niveau 1
@@ -38,7 +38,9 @@ import { alleOpgaver, datasaet, NIVEAU1, NIVEAUER, PROFILER, SITUATIONER, situat
  */
 
 const data = datasaet();
-const ALLE = alleOpgaver(data);
+// Slem har egne grænser (brugbar, procentpoint) og står i slem.test.ts; puljerne her er de otte situationers.
+const ALLE = alleOpgaver(data).filter((t) => !SLEM.includes(t.situation));
+const uden = (r: OpgaveRef) => !SLEM.includes(r.situation);
 const noegle = (r: OpgaveRef) => `${r.situation}#${r.indeks}`;
 const farveAf = (c: Card) => Math.floor(c / 13);
 const navn = (c: Card, sprog: 'da' | 'en') => kortNavn(farveAf(c), (c % 13) + 2, sprog);
@@ -56,7 +58,7 @@ const forventetPulje = (p: Profil, tag: (s: SituationId, f: UdspilFacit) => bool
 describe.each(PROFILER)('Niveauerne (accepttest 4): %s', (_, p) => {
   it('niveau 1: de klare opgaver i S1, S5 og S7, der ikke afviger fra Kompendiet', TUNG, () => {
     const forventet = forventetPulje(p, (s, f) => NIVEAU1.includes(s) && f.klar && !f.afviger);
-    const p1 = pulje(1, p, data);
+    const p1 = pulje(1, p, data).filter(uden);
     expect(p1.map(noegle)).toEqual(forventet);
     expect([...new Set(p1.map((r) => r.situation))]).toEqual([...NIVEAU1]);
   });
@@ -64,14 +66,14 @@ describe.each(PROFILER)('Niveauerne (accepttest 4): %s', (_, p) => {
   it('niveau 2 og 3: de klare opgaver i alle otte situationer, der ikke afviger fra Kompendiet', TUNG, () => {
     const forventet = forventetPulje(p, (_s, f) => f.klar && !f.afviger);
     for (const niveau of [2, 3] as const) {
-      const pl = pulje(niveau, p, data);
+      const pl = pulje(niveau, p, data).filter(uden);
       expect(pl.map(noegle), `niveau ${niveau}`).toEqual(forventet);
-      expect([...new Set(pl.map((r) => r.situation))], `niveau ${niveau}`).toEqual([...SITUATIONER]);
+      expect([...new Set(pl.map((r) => r.situation))], `niveau ${niveau}`).toEqual([...GAMLE]);
     }
   });
 
   it('niveau 4 og 5: alle opgaver, også de tætte og dem, der afviger fra Kompendiet', TUNG, () => {
-    for (const niveau of [4, 5] as const) expect(pulje(niveau, p, data).map(noegle), `niveau ${niveau}`).toEqual(ALLE.map(noegle));
+    for (const niveau of [4, 5] as const) expect(pulje(niveau, p, data).filter(uden).map(noegle), `niveau ${niveau}`).toEqual(ALLE.map(noegle));
     const facit = alleFacit(p);
     expect(facit.filter((f) => !f.klar).length).toBeGreaterThan(0);
     expect(facit.filter((f) => f.afviger).length).toBeGreaterThan(0);
@@ -97,7 +99,7 @@ describe.each(PROFILER)('Niveauerne (accepttest 4): %s', (_, p) => {
         expect(o.forklaring, hvor).toEqual(tekst.forklaring);
         expect(o.afvigelse, hvor).toEqual(tekst.afvigelse);
         expect(o.vedBordet, hvor).toEqual(vedBordet(o.situation));
-        if (niveau <= 3) expect([o.facit.klar, o.facit.afviger], hvor).toEqual([true, false]);
+        if (niveau <= 3 && !SLEM.includes(o.situation)) expect([o.facit.klar, o.facit.afviger], hvor).toEqual([true, false]);
         if (niveau === 1) expect(NIVEAU1, hvor).toContain(o.situation);
       }
     }

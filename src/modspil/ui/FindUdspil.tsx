@@ -300,7 +300,7 @@ export function FindUdspil({ opgave: o, nummer, antal, svar, onSvar, onNaeste, o
         <section className="card ms-spoergsmaal">
           <div className="with-info">
             <span className="eyebrow">{navn}</span>
-            <Info topic={navn}>{T.udspil.hjaelp}</Info>
+            <Info topic={navn}>{o.facit.slem ? `${T.udspil.hjaelp} ${T.udspil.hjaelpSlem}` : T.udspil.hjaelp}</Info>
           </div>
           <h1 className="ms-spm">{o.svar === 'farve' ? T.udspil.spmFarve : T.udspil.spmKort}</h1>
           {o.svar === 'farve' ? (

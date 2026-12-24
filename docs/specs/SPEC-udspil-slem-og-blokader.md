@@ -17,13 +17,17 @@ Frank sagde ja den 24. december 2026. Den fulde udgave med prøveregningen står
   fordelingerne, hver forkert højst 75 % og går ned mindst dobbelt så ofte.
 - Kilder læst til reglerne: se Claude Docs-udgaven. Alle tekster er egne.
 
-## Del 1: Udspil mod slem (ikke bygget endnu)
+## Del 1: Udspil mod slem (bygget)
 
-- Tre nye situationer i "Find udspillet": 6NT (1NT–4NT–6NT), lilleslem uden sidefarve (1♥–2NT–4NT–svar–6♥) og lilleslem
-  med sidefarve (1♠–2♥–2♠–3♠–4NT–svar–6♠).
-- Facit er chancen for at sætte. Udspil inden for 2 procentpoint af det bedste er alle rigtige, og en opgave bruges kun,
-  hvis mindst én farve er 5 procentpoint dårligere (niveau 1–2: desuden mindst 5 procentpoint foran den næstbedste).
-- 50 opgaver pr. situation med 400 fordelinger. Giver 6NT under 30 brugbare hænder, spørges Frank. Storeslem er ikke med.
-- Kompendiet over modspilsaftaler omskrives med sidetal og lægges aldrig i repoet. Er kilderne uenige, afgør
-  dobbeltdummy, og forklaringen siger det. Vejledningen nævner forbeholdet om dobbeltdummy.
+- To nye situationer i "Find udspillet": S9 lilleslem uden sidefarve (1♥–2NT–4NT–svar–6♥) og S10 lilleslem med sidefarve
+  (1♠–2♥–2♠–3♠–4NT–svar–6♠). Syd og Nord har tilsammen mindst tre af de fire esser, fordi parret ellers var standset.
+  Svaret på esspørgsmålet (5♣) indskrænker ikke fordelingerne yderligere.
+- Facit er chancen for at sætte, regnet på 400 fordelinger. Udspil inden for 2 procentpoint af det bedste er alle rigtige,
+  og en opgave bruges kun, hvis mindst én farve er 5 procentpoint dårligere. Niveau 1–2 kræver desuden 5 procentpoint
+  foran den næstbedste (niveau 1 har kun S1, S5 og S7). Niveau 3 har også de tætte slemopgaver.
+- Fordi parret har mindst tre esser, er kun ca. hver fjerde til tredje hånd brugbar. Der regnes derfor 200 (S9) og 135 (S10)
+  opgaver.
+- 6NT er ikke med: i prøven var kun 6 af 24 hænder brugbare, og ingen havde et klart bedste udspil. Storeslem er ikke med.
+- Kompendiet over modspilsaftaler omskrives med sidetal (s. 22 og 23) og lægges aldrig i repoet. Er det uenigt med
+  dobbeltdummy, afgør dobbeltdummy, og forklaringen siger det. Vejledningen nævner forbeholdet om dobbeltdummy.
 - Data for de otte eksisterende situationer er uændrede. En variant med kontrolmeldinger kan komme senere.

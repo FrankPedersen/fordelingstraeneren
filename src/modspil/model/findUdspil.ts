@@ -40,8 +40,8 @@ import { honnoerUdspil, muligeUdspil, udspilKategori } from './udspil';
  *   middelstikkene har to decimaler, og forskellen mellem to kommatal ikke altid er præcis.
  * - Niveauerne: 1 de klare i S1, S5 og S7, 2 og 3 de klare i alle otte (niveau 1–2 svarer med farven, 3 og op med
  *   kortet), 4–5 alle opgaver. Niveau 1–3 har ingen, der afviger fra Kompendiet.
- * - Udvalget: `mulberry32(seed)` trækker først situationen med lige stor chance for hver af niveauets situationer og
- *   derefter hånden blandt situationens opgaver på niveauet (Franks valg 25. nov. 2026).
+ * - Udvalget: `mulberry32(seed)` trækker først situationen med lige stor chance for hver af niveauets situationer
+ *   (slem af en forskudt talrække, så de gamle seeds giver samme opgave) og derefter hånden blandt situationens opgaver på niveauet (Franks valg 25. nov. 2026).
  *
  * Farverne har indeks ♠ 0, ♥ 1, ♦ 2, ♣ 3 og kortene 0–51 som i `domain/cards.ts` (farve × 13 + valør − 2).
  */
@@ -206,6 +206,8 @@ const KLAR = 20;
 /** Slem: grænserne i hundrededele procentpoint: under 2 er lige godt, mindst 5 er klar og mindst 5 gør opgaven brugbar. */
 const SLEM_LIGE_GODT = 200;
 const SLEM_KLAR = 500;
+/** Forskyder talrækken til valget mellem slem og de øvrige situationer. */
+const SLEM_SEED = 0x536c656d;
 
 function situationData(id: SituationId): SituationData {
   const s = FIL.situationer.find((x) => x.id === id);
@@ -482,10 +484,16 @@ export function pulje(niveau: Niveau, profil: Profil, data: Datasaet): OpgaveRef
  * trækker først situationen med lige stor chance blandt niveauets situationer og så hånden blandt situationens opgaver.
  */
 export function lavFindUdspil(niveau: Niveau, seed: number, profil: Profil, data: Datasaet): FindUdspilOpgave {
-  const rng = mulberry32(seed);
   const p = puljeEfterSituation(niveau, profil, data);
-  const situationer = [...p.keys()];
-  if (situationer.length === 0) throw new Error(`Niveau ${niveau} har ingen opgaver med profilen`);
+  const alle = [...p.keys()];
+  if (alle.length === 0) throw new Error(`Niveau ${niveau} har ingen opgaver med profilen`);
+  // Alle situationer har samme chance. Slem trækkes af sin egen talrække, så seeds i de otte øvrige giver samme opgave
+  // som før slemsituationerne kom til.
+  const slem = alle.filter((id) => slemN(id) !== undefined);
+  const rngSlem = mulberry32((seed ^ SLEM_SEED) >>> 0);
+  const erSlem = slem.length > 0 && rngSlem.int(alle.length) < slem.length;
+  const situationer = erSlem ? slem : alle.filter((id) => !slem.includes(id));
+  const rng = erSlem ? rngSlem : mulberry32(seed);
   const situation = situationer[rng.int(situationer.length)];
   const indekser = p.get(situation)!;
   const indeks = indekser[rng.int(indekser.length)];

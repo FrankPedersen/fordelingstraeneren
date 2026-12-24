@@ -37,7 +37,7 @@ import type { AppData, Raa, RaaOpgave, Situation, Situationsfil, Udvalg } from '
 const ROD = `${resolve(dirname(fileURLToPath(import.meta.url)), '../../..')}/`;
 const json = <T>(sti: string): T => JSON.parse(readFileSync(ROD + sti, 'utf8')) as T;
 
-const SITUATIONER = json<Situationsfil>('src/modspil/content/udspil/situationer.json').situationer;
+const SITUATIONER = json<Situationsfil>('src/modspil/content/udspil/situationer.json').situationer.slice(0, 8); // slem (chancen for at sætte) står i slem.test.ts
 const PROFILER: Profil[] = json<{ profiler: { id: string; valg: Record<string, string> }[] }>('src/modspil/content/metoder.json').profiler.map((p) => ({
   id: p.id,
   valg: { ...p.valg } as unknown as Profil['valg'],

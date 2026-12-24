@@ -1,5 +1,5 @@
 import type { Card } from '../../domain/cards';
-import { bedoemUdspil, slemN, vaerdiH, type FindUdspilOpgave, type KortRaekke, type UdspilSvar } from './findUdspil';
+import { bedoemUdspil, vaerdiH, type FindUdspilOpgave, type KortRaekke, type UdspilSvar } from './findUdspil';
 
 /*
  * Prisen i øvelse 8 (SPEC-modspil-v2.md, trin 3, "Prisen"; Franks valg 25. nov. 2026, mock-up'ens variant med prisen).
@@ -59,7 +59,7 @@ export const UNDER_TIENDEDEL = 10;
 /** Middelstikket i hundrededele. */
 const h = (middel: number): number => Math.round(middel * 100);
 /** Værdien i opgaven: middelstikket, eller i slem chancen for at sætte (hundrededele procentpoint). */
-const vaerdi = (o: FindUdspilOpgave, r: { middel: number; saet: number }): number => vaerdiH(r, slemN(o.situation));
+const vaerdi = (o: FindUdspilOpgave, r: { middel: number; saet: number }): number => vaerdiH(r, o.facit.slem ? o.facit.fordelinger : undefined);
 const farveAf = (c: Card): number => Math.floor(c / 13);
 
 function kortRaekke(o: FindUdspilOpgave, kort: Card): KortRaekke {
@@ -76,7 +76,7 @@ export function vaerdikort(o: FindUdspilOpgave, kort: readonly Card[]): Card {
   let bedst: KortRaekke | undefined;
   for (const c of kort) {
     const k = kortRaekke(o, c);
-    const slem = slemN(o.situation) !== undefined;
+    const slem = o.facit.slem === true;
     const v = (x: KortRaekke) => (slem ? [x.saet, h(x.middel)] : [h(x.middel), x.saet]);
     if (!bedst || v(k)[0] > v(bedst)[0] || (v(k)[0] === v(bedst)[0] && v(k)[1] > v(bedst)[1])) bedst = k;
   }

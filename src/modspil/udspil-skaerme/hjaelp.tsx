@@ -255,6 +255,8 @@ export function visteRaekker(tabel: HTMLTableElement): VistRaekke[] {
 
 /** Middelstik i hundrededele. */
 export const h = (middel: number): number => Math.round(middel * 100);
+/** Værdien bag prisen: middelstikket, i slem chancen for at sætte i hundrededele procentpoint. */
+const v = (o: FindUdspilOpgave, r: { middel: number; saet: number }): number => (o.facit.slem ? Math.round((r.saet * 10000) / o.facit.fordelinger) : h(r.middel));
 
 /** Rækken, som testene venter den, regnet uafhængigt af byggeriet ud fra facit fra trin 2. */
 export interface ForventetRaekke {
@@ -280,9 +282,9 @@ export const erRigtigt = (o: FindUdspilOpgave, svar: UdspilSvar): boolean => ('f
 /** Svarets pris i hundrededele (null ved et rigtigt svar): det bedste svars middelstik minus svarets. */
 export function forventetPris(o: FindUdspilOpgave, svar: UdspilSvar): number | null {
   if (erRigtigt(o, svar)) return null;
-  const top = Math.max(...o.facit.tabel.map((r) => h(r.middel)));
-  const valgt = 'farve' in svar ? o.facit.tabel.find((r) => r.farve === svar.farve)!.middel : o.facit.kortTabel.find((k) => k.kort === svar.kort)!.middel;
-  return top - h(valgt);
+  const top = Math.max(...o.facit.tabel.map((r) => v(o, r)));
+  const valgt = 'farve' in svar ? o.facit.tabel.find((r) => r.farve === svar.farve)! : o.facit.kortTabel.find((k) => k.kort === svar.kort)!;
+  return top - v(o, valgt);
 }
 
 /**
@@ -298,24 +300,24 @@ export function forventetPris(o: FindUdspilOpgave, svar: UdspilSvar): number | n
  */
 export function forventedeRaekker(o: FindUdspilOpgave, svar: UdspilSvar): ForventetRaekke[] {
   const rigtigt = erRigtigt(o, svar);
-  const top = Math.max(...o.facit.tabel.map((r) => h(r.middel)));
+  const top = Math.max(...o.facit.tabel.map((r) => v(o, r)));
   const k = (c: Card) => o.facit.kortTabel.find((x) => x.kort === c)!;
   const ud: ForventetRaekke[] = [];
-  for (const r of [...o.facit.tabel].sort((a, b) => h(b.middel) - h(a.middel))) {
+  for (const r of [...o.facit.tabel].sort((a, b) => v(o, b) - v(o, a))) {
     const rigtig = o.facit.farver.includes(r.farve);
     const stigende = [...r.kort].sort((a, b) => a - b);
-    const vaerdi = o.svar === 'kort' ? stigende.reduce((b, c) => (h(k(c).middel) > h(k(b).middel) || (h(k(c).middel) === h(k(b).middel) && k(c).saet > k(b).saet) ? c : b)) : undefined;
+    const vaerdi = o.svar === 'kort' ? stigende.reduce((b, c) => (o.facit.slem ? (k(c).saet > k(b).saet || (k(c).saet === k(b).saet && h(k(c).middel) > h(k(b).middel)) ? c : b) : h(k(c).middel) > h(k(b).middel) || (h(k(c).middel) === h(k(b).middel) && k(c).saet > k(b).saet) ? c : b)) : undefined;
     const andet = o.svar === 'kort' && r.kort.length === 2 ? r.kort.find((c) => c !== vaerdi) : undefined;
     const valgtAndet = andet !== undefined && 'kort' in svar && svar.kort === andet;
     const ditSvar = !rigtigt && !valgtAndet && ('farve' in svar ? svar.farve === r.farve : r.kort.includes(svar.kort));
-    ud.push({ farve: r.farve, kort: vaerdi === undefined ? [] : [vaerdi], middel: r.middel, saet: r.saet, rigtig, ditSvar, egen: false, tableFeeling: false, koster: rigtigt || rigtig ? null : top - h(r.middel) });
+    ud.push({ farve: r.farve, kort: vaerdi === undefined ? [] : [vaerdi], middel: r.middel, saet: r.saet, rigtig, ditSvar, egen: false, tableFeeling: false, koster: rigtigt || rigtig ? null : top - v(o, r) });
     if (andet !== undefined) {
       const x = k(andet);
-      ud.push({ farve: r.farve, kort: [andet], middel: x.middel, saet: x.saet, rigtig: false, ditSvar: valgtAndet, egen: false, tableFeeling: true, koster: top - h(x.middel) });
+      ud.push({ farve: r.farve, kort: [andet], middel: x.middel, saet: x.saet, rigtig: false, ditSvar: valgtAndet, egen: false, tableFeeling: true, koster: top - v(o, x) });
     }
     if (!rigtigt && 'kort' in svar && farveAf(svar.kort) === r.farve && !r.kort.includes(svar.kort)) {
       const x = k(svar.kort);
-      ud.push({ farve: r.farve, kort: [svar.kort], middel: x.middel, saet: x.saet, rigtig: false, ditSvar: true, egen: true, tableFeeling: false, koster: top - h(x.middel) });
+      ud.push({ farve: r.farve, kort: [svar.kort], middel: x.middel, saet: x.saet, rigtig: false, ditSvar: true, egen: true, tableFeeling: false, koster: top - v(o, x) });
     }
   }
   return ud;
@@ -373,7 +375,7 @@ export function tjekTabel(o: FindUdspilOpgave, svar: UdspilSvar, sprog: 'da' | '
     else expect(r.koster, `${her}: Koster under 0,1 stik`).not.toBe('–');
   });
   // Rækkefølgen: farvernes rækker med flest stik først (står to farver lige, må de bytte plads).
-  const middel = (f: number) => h(o.facit.tabel.find((r) => r.farve === f)!.middel);
+  const middel = (f: number) => v(o, o.facit.tabel.find((r) => r.farve === f)!);
   const farverne = farveI.filter((f, i) => farveI.indexOf(f) === i);
   for (let i = 1; i < farverne.length; i++) expect(middel(farverne[i]) <= middel(farverne[i - 1]), `${hvor}: flest stik først (${farverne.map((f) => SYMBOLER[f]).join(' ')})`).toBe(true);
 }
