@@ -19,7 +19,14 @@ export const SITUATIONER: readonly SituationId[] = [
   'S6-trumf',
   'S7-makker-aabnet',
   'S8-delkontrakt',
+  'S9-slem-farve',
+  'S10-slem-sidefarve',
 ];
+
+/** De to lilleslemmer (SPEC-udspil-slem-og-blokader.md), der afgøres på chancen for at sætte. */
+export const SLEM: readonly SituationId[] = ['S9-slem-farve', 'S10-slem-sidefarve'];
+/** De otte situationer fra SPEC-modspil-v2.md, der afgøres på stik. */
+export const GAMLE: readonly SituationId[] = SITUATIONER.filter((id) => !SLEM.includes(id));
 
 /** Niveau 1 har kun de tre situationer (specens niveautabel; Franks valg efter session 2a: S5 i stedet for S4). */
 export const NIVEAU1: readonly SituationId[] = ['S1-1nt-3nt', 'S5-sidefarve', 'S7-makker-aabnet'];

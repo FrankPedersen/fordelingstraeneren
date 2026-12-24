@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Tekst } from '../model/forklaring';
-import { datasaet, PROFILER, SITUATIONER } from '../find-udspil/hjaelp';
+import { datasaet, PROFILER, GAMLE } from '../find-udspil/hjaelp';
 import { forklarUdspil, type SituationId, type Svarform } from '../model/findUdspil';
 import foer from './foer.json';
 import { FASTE, facitHash, nye, NYE_DA, NYE_EN, SVAR, uden } from './hjaelp';
@@ -48,8 +48,8 @@ function placering(t: string, re: RegExp, foranTF: string): { sidst: boolean; ef
 describe('Forklaringen er ellers uændret (accepttest 5)', () => {
   it('foer.json har 3 opgaver pr. situation, hver profil og begge svarformer', () => {
     expect(foer.tag).toBe('v51-foer-udspilstal');
-    expect(FORKLARINGER).toHaveLength(SITUATIONER.length * 3 * PROFILER.length * SVAR.length);
-    for (const id of SITUATIONER) expect(FASTE[id], id).toHaveLength(3);
+    expect(FORKLARINGER).toHaveLength(GAMLE.length * 3 * PROFILER.length * SVAR.length);
+    for (const id of GAMLE) expect(FASTE[id], id).toHaveLength(3);
   });
 
   it('den nye forklaring er den gamle med de nye sætninger indsat de beskrevne steder og intet andet', () => {
@@ -89,7 +89,7 @@ describe('Forklaringen er ellers uændret (accepttest 5)', () => {
 
 describe('Facit er uændret (accepttest 6)', () => {
   it('udspilFacit og prisen for alle 1200 opgaver og de tre profiler er som ved tagget', TUNG, () => {
-    expect(SITUATIONER.reduce((n, id) => n + data[id].opgaver.length, 0)).toBe(1200);
+    expect(GAMLE.reduce((n, id) => n + data[id].opgaver.length, 0)).toBe(1200);
     expect(facitHash(data)).toBe(foer.facitHash);
   });
 });

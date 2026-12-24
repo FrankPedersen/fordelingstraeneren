@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { PROFILER, SITUATIONER } from '../find-udspil/hjaelp';
+import { PROFILER, GAMLE } from '../find-udspil/hjaelp';
 import { udspilFacit, type Datasaet, type FindUdspilOpgave, type SituationId, type Svarform } from '../model/findUdspil';
 import { udspilPris } from '../model/udspilPris';
 
@@ -17,7 +17,7 @@ export const SVAR: readonly Svarform[] = ['farve', 'kort'];
  * Accepttest 5: tre faste opgaver pr. situation (indeks i datasættet), valgt, så de dækker reglerne bag Kompendiets råd,
  * "table feeling" (E K, K D, D B og B 10) og opgaver, der afviger fra Kompendiet.
  */
-export const FASTE: Readonly<Record<SituationId, readonly number[]>> = {
+export const FASTE: Readonly<Partial<Record<SituationId, readonly number[]>>> = {
   'S1-1nt-3nt': [28, 42, 55],
   'S2-stayman': [1, 18, 130],
   'S3-transfer': [0, 8, 43],
@@ -34,7 +34,7 @@ export const FASTE: Readonly<Record<SituationId, readonly number[]>> = {
  */
 export function facitHash(data: Datasaet): string {
   const hash = createHash('sha256');
-  for (const id of SITUATIONER) {
+  for (const id of GAMLE) {
     data[id].opgaver.forEach((o, indeks) => {
       for (const [navn, p] of PROFILER) {
         const f = udspilFacit(id, o, p);

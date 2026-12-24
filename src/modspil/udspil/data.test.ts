@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deal } from '../../domain/dealer';
 import { mulberry32 } from '../../engine/rng';
-import { alleOpfyldt, appSti, fordeling, laes, maal, middelHundrededele, raaSti, situationsfil, type AppData, type Raa, type RaaOpgave, type Situation } from './hjaelp';
+import { alleOpfyldt, appSti, fordeling, laes, parOpfyldt, maal, middelHundrededele, raaSti, situationsfil, type AppData, type Raa, type RaaOpgave, type Situation } from './hjaelp';
 
 /*
  * Accepttest 3–5 i SPEC-modspil-v2.md, trin 1 (Kontrollen). Røde, indtil Frank har kørt generatoren
@@ -24,14 +24,14 @@ function tjekOpgave(s: Situation, o: RaaOpgave, fastHaand: boolean): void {
   if (!fastHaand) {
     const h = deal(o.seed);
     expect([...h.W].sort((a, b) => a - b), `opgave ${o.seed}: Vests hånd`).toEqual(o.vest);
-    expect(alleOpfyldt(h, s.krav), `opgave ${o.seed}: kravene til de fire hænder`).toBe(true);
+    expect(alleOpfyldt(h, s.krav) && parOpfyldt(h, s.par), `opgave ${o.seed}: kravene til de fire hænder`).toBe(true);
   } else {
     expect(alleOpfyldt({ N: [], E: [], S: [], W: o.vest }, s.krav, ['W']), 'eksemplets hånd opfylder kravet til Vest').toBe(true);
   }
   for (const f of o.fordelinger) {
     const h = fordeling(o.vest, f);
     expect(new Set([...h.N, ...h.E, ...h.S, ...h.W]).size).toBe(52);
-    if (!alleOpfyldt(h, s.krav, ['N', 'E', 'S'])) throw new Error(`${s.id}, opgave ${o.seed}: fordelingen ${f} opfylder ikke kravene`);
+    if (!(alleOpfyldt(h, s.krav, ['N', 'E', 'S']) && parOpfyldt(h, s.par))) throw new Error(`${s.id}, opgave ${o.seed}: fordelingen ${f} opfylder ikke kravene`);
   }
 }
 
@@ -53,7 +53,8 @@ describe.each(fil.situationer.map((s) => [s.id, s] as const))('%s', (id, s) => {
     let seed = rng.uint32();
     let sprunget = 0;
     while (seed !== foerste.seed) {
-      if (alleOpfyldt(deal(seed), s.krav)) throw new Error(`${id}: seed ${seed} opfylder kravene, men blev sprunget over`);
+      const hn = deal(seed);
+      if (alleOpfyldt(hn, s.krav) && parOpfyldt(hn, s.par)) throw new Error(`${id}: seed ${seed} opfylder kravene, men blev sprunget over`);
       seed = rng.uint32();
       if (++sprunget > 10_000_000) throw new Error(`${id}: den første opgaves seed findes ikke i situationens række`);
     }
@@ -64,7 +65,8 @@ describe.each(fil.situationer.map((s) => [s.id, s] as const))('%s', (id, s) => {
     while (brugt.length < foerste.fordelinger.length) {
       const f = r.uint32();
       forsoeg++;
-      if (alleOpfyldt(fordeling(foerste.vest, f), s.krav, ['N', 'E', 'S'])) brugt.push(f);
+      const h = fordeling(foerste.vest, f);
+      if (alleOpfyldt(h, s.krav, ['N', 'E', 'S']) && parOpfyldt(h, s.par)) brugt.push(f);
     }
     expect(brugt).toEqual(foerste.fordelinger);
     expect(forsoeg).toBe(foerste.forsoeg);
@@ -90,17 +92,19 @@ describe.each(fil.situationer.map((s) => [s.id, s] as const))('%s', (id, s) => {
     }
   });
 
-  it('antallet: 150 opgaver, 100 fordelinger, 13 kort og stik mellem 0 og 13 (accepttest 5)', () => {
+  it('antallet: situationens opgaver og fordelinger, 13 kort og stik mellem 0 og 13 (accepttest 5)', () => {
     const raa = laes<Raa>(raaSti(id));
     expect(raa.id).toBe(id);
     expect(raa.kontrakt).toBe(s.kontrakt);
-    expect(raa.fordelinger).toBe(fil.fordelinger);
-    expect(raa.opgaver).toHaveLength(fil.opgaver);
-    expect(new Set(raa.opgaver.map((o) => o.seed)).size).toBe(fil.opgaver);
+    const fordelinger = s.fordelinger ?? fil.fordelinger;
+    const antal = s.opgaver ?? fil.opgaver;
+    expect(raa.fordelinger).toBe(fordelinger);
+    expect(raa.opgaver).toHaveLength(antal);
+    expect(new Set(raa.opgaver.map((o) => o.seed)).size).toBe(antal);
     expect(raa.eksempler).toHaveLength(s.eksempler.length);
     for (const o of [...raa.opgaver, ...raa.eksempler]) {
-      expect(o.fordelinger).toHaveLength(fil.fordelinger);
-      expect(o.stik).toHaveLength(fil.fordelinger);
+      expect(o.fordelinger).toHaveLength(fordelinger);
+      expect(o.stik).toHaveLength(fordelinger);
       for (const r of o.stik) {
         expect(r).toHaveLength(13);
         for (const x of r) expect(Number.isInteger(x) && x >= 0 && x <= 13).toBe(true);

@@ -40,7 +40,9 @@ def modspillets_stik(fordelinger: list, benaevnelse: str) -> list:
     """For hver fordeling modspillets stik for hvert af Vests kort (i stigende kortorden), med Vest i udspil."""
     vest = sorted(fordelinger[0]["W"])
     ud = []
-    for loest in solve_all_boards([_deal(h, benaevnelse) for h in fordelinger]):
+    # DDS tager højst 200 spil ad gangen.
+    loeste = (l for i in range(0, len(fordelinger), 200) for l in solve_all_boards([_deal(h, benaevnelse) for h in fordelinger[i:i + 200]]))
+    for loest in loeste:
         stik = {_kort(card): n for card, n in loest}
         if sorted(stik) != vest:
             raise RuntimeError("DDS gav ikke stik for præcis Vests 13 kort")

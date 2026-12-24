@@ -11,6 +11,7 @@ import {
   kortSaetning,
   raadSaetning,
   raadTalI,
+  slemSaetning,
   talSaetning,
   toppenSaetning,
   trumfSaetning,
@@ -53,10 +54,12 @@ export type SituationId =
   | 'S5-sidefarve'
   | 'S6-trumf'
   | 'S7-makker-aabnet'
-  | 'S8-delkontrakt';
+  | 'S8-delkontrakt'
+  | 'S9-slem-farve'
+  | 'S10-slem-sidefarve';
 
-/** Kontrakterne i de otte situationer; Syd spiller, og Vest spiller ud. */
-export type UdspilKontrakt = '3NT' | '4H' | '4S' | '2C' | '3S';
+/** Kontrakterne i situationerne; Syd spiller, og Vest spiller ud. */
+export type UdspilKontrakt = '3NT' | '4H' | '4S' | '2C' | '3S' | '6H' | '6S';
 
 /** Svaret: farven (niveau 1–2) eller kortet (niveau 3–5). */
 export type Svarform = 'farve' | 'kort';
@@ -127,8 +130,10 @@ export interface UdspilFacit {
   raad: number[];
   /** Klar, og den bedste farve er ikke blandt `raad`. */
   afviger: boolean;
-  /** Antal fordelinger bag tallene (100). */
+  /** Antal fordelinger bag tallene (100, i slem 400). */
   fordelinger: number;
+  /** Kun i slem (S9 og S10): facit er chancen for at sætte, og forspringet er i procentpoint. */
+  slem?: true;
 }
 
 /** En opgave i datasættet: situationen og opgavens indeks i situationens `opgaver`. */
@@ -183,6 +188,9 @@ interface SituationData {
   kontrakt: UdspilKontrakt;
   sider: number[];
   kompendieraad: { regler: RaadRegel[] };
+  fordelinger?: number;
+  /** Slem: facit er chancen for at sætte (SPEC-udspil-slem-og-blokader.md). */
+  maal?: 'saet';
 }
 
 const FIL = situationsfil as unknown as { fordelinger: number; situationer: SituationData[] };
@@ -195,6 +203,9 @@ const NIVEAU1: readonly SituationId[] = ['S1-1nt-3nt', 'S5-sidefarve', 'S7-makke
 /** Grænserne i hundrededele stik: under 10 er lige godt, mindst 20 er klar. */
 const LIGE_GODT = 10;
 const KLAR = 20;
+/** Slem: grænserne i hundrededele procentpoint: under 2 er lige godt, mindst 5 er klar og mindst 5 gør opgaven brugbar. */
+const SLEM_LIGE_GODT = 200;
+const SLEM_KLAR = 500;
 
 function situationData(id: SituationId): SituationData {
   const s = FIL.situationer.find((x) => x.id === id);
@@ -212,6 +223,18 @@ const stigende = (xs: readonly number[]) => [...xs].sort((a, b) => a - b);
 /** Middelstikket i hundrededele. */
 const h = (middel: number) => Math.round(middel * 100);
 
+/**
+ * Værdien, facit sammenligner: middelstikket i hundrededele, eller i slem (n = antal fordelinger) chancen for at sætte i
+ * hundrededele procentpoint.
+ */
+export const vaerdiH = (r: { middel: number; saet?: number }, n?: number): number => (n === undefined ? h(r.middel) : Math.round(((r.saet ?? 0) * 10000) / n));
+
+/** Antal fordelinger, når situationen afgøres på chancen for at sætte, ellers undefined. */
+export function slemN(id: SituationId): number | undefined {
+  const s = situationData(id);
+  return s.maal === 'saet' ? (s.fordelinger ?? FIL.fordelinger) : undefined;
+}
+
 // ---------------------------------------------------------------- datasættet hentes dovent
 
 const HENT: Readonly<Record<SituationId, () => Promise<{ default: unknown }>>> = {
@@ -223,11 +246,13 @@ const HENT: Readonly<Record<SituationId, () => Promise<{ default: unknown }>>> =
   'S6-trumf': () => import('../content/udspil/S6-trumf.json'),
   'S7-makker-aabnet': () => import('../content/udspil/S7-makker-aabnet.json'),
   'S8-delkontrakt': () => import('../content/udspil/S8-delkontrakt.json'),
+  'S9-slem-farve': () => import('../content/udspil/S9-slem-farve.json'),
+  'S10-slem-sidefarve': () => import('../content/udspil/S10-slem-sidefarve.json'),
 };
 
 let hentet: Promise<Datasaet> | null = null;
 
-/** Datasættet, hentet dovent første gang (de otte datafiler). */
+/** Datasættet, hentet dovent første gang (datafilerne). */
 export function hentDatasaet(): Promise<Datasaet> {
   hentet ??= Promise.all(SITUATIONER.map(async (id) => [id, (await HENT[id]()).default as UdspilData] as const)).then(
     (par) => Object.fromEntries(par) as unknown as Datasaet,
@@ -244,57 +269,66 @@ const valoerer = (vest: readonly Card[], farve: number) => vest.filter((c) => fa
 const profilensKort = (vest: readonly Card[], farve: number, art: Kontraktart, profil: Profil): Card[] =>
   stigende(muligeUdspil(valoerer(vest, farve), art, profil).map((v) => kortAf(farve, v)));
 
-/** Kortet, der giver farvens værdi: det højeste middelstik og, står to kort lige, det højeste antal sætninger. */
-function vaerdikort(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, kort: readonly Card[]): number {
+/** Kortet, der giver farvens værdi: det højeste middelstik og, står to kort lige, det højeste antal sætninger (i slem omvendt). */
+function vaerdikort(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, kort: readonly Card[], n?: number): number {
   let bedst = -1;
   for (const c of kort) {
     const i = opgave.vest.indexOf(c);
     if (i < 0) throw new Error(`Kortet ${c} er ikke Vests`);
-    if (bedst < 0 || h(opgave.middel[i]) > h(opgave.middel[bedst]) || (h(opgave.middel[i]) === h(opgave.middel[bedst]) && opgave.saet[i] > opgave.saet[bedst])) bedst = i;
+    const v = (j: number) => [h(opgave.middel[j]), opgave.saet[j]];
+    const [a, b] = n === undefined ? [v(i), bedst < 0 ? [] : v(bedst)] : [v(i).reverse(), bedst < 0 ? [] : v(bedst).reverse()];
+    if (bedst < 0 || a[0] > b[0] || (a[0] === b[0] && a[1] > b[1])) bedst = i;
   }
   return bedst;
 }
 
 /** Farvernes værdi og kort med profilens udspilsregel (accepttest 1). */
-export function farvevaerdier(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, art: Kontraktart, profil: Profil): FarveRaekke[] {
+export function farvevaerdier(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, art: Kontraktart, profil: Profil, n?: number): FarveRaekke[] {
   const raekker: FarveRaekke[] = [];
   for (let farve = 0; farve < 4; farve++) {
     if (!opgave.vest.some((c) => farveAf(c) === farve)) continue;
     const kort = profilensKort(opgave.vest, farve, art, profil);
-    const i = vaerdikort(opgave, kort);
+    const i = vaerdikort(opgave, kort, n);
     raekker.push({ farve, kort, middel: opgave.middel[i], saet: opgave.saet[i] });
   }
   return raekker;
 }
 
-type Vaerdier = readonly Pick<FarveRaekke, 'farve' | 'middel'>[];
+type Vaerdier = readonly (Pick<FarveRaekke, 'farve' | 'middel'> & { saet?: number })[];
 
-/** De rigtige farver: under 0,1 stik fra den bedste (accepttest 2). */
-export function rigtigeFarver(tabel: Vaerdier): number[] {
-  const top = Math.max(...tabel.map((r) => h(r.middel)));
-  return stigende(tabel.filter((r) => top - h(r.middel) < LIGE_GODT).map((r) => r.farve));
+/** De rigtige farver: under 0,1 stik (i slem 2 procentpoint) fra den bedste (accepttest 2). */
+export function rigtigeFarver(tabel: Vaerdier, n?: number): number[] {
+  const top = Math.max(...tabel.map((r) => vaerdiH(r, n)));
+  return stigende(tabel.filter((r) => top - vaerdiH(r, n) < (n === undefined ? LIGE_GODT : SLEM_LIGE_GODT)).map((r) => r.farve));
 }
 
 /** Forspringet i hundrededele; uendeligt med kun én farve. */
-function forspringH(tabel: Vaerdier): number {
-  const v = tabel.map((r) => h(r.middel)).sort((a, b) => b - a);
+function forspringH(tabel: Vaerdier, n?: number): number {
+  const v = tabel.map((r) => vaerdiH(r, n)).sort((a, b) => b - a);
   return v.length > 1 ? v[0] - v[1] : Infinity;
 }
 
 /** Den bedste farves forspring for den næstbedste, rundet til to decimaler (accepttest 2). */
-export function forspring(tabel: Vaerdier): number {
-  return forspringH(tabel) / 100;
+export function forspring(tabel: Vaerdier, n?: number): number {
+  return forspringH(tabel, n) / 100;
 }
 
 /** Klar: forspringet er mindst 0,2 stik (accepttest 2). */
-export function erKlar(tabel: Vaerdier): boolean {
-  return forspringH(tabel) >= KLAR;
+export function erKlar(tabel: Vaerdier, n?: number): boolean {
+  return forspringH(tabel, n) >= (n === undefined ? KLAR : SLEM_KLAR);
+}
+
+/** Slem: opgaven bruges kun, når mindst én farve er 5 procentpoint dårligere end den bedste. */
+export function erBrugbar(tabel: Vaerdier, n: number | undefined): boolean {
+  if (n === undefined) return true;
+  const v = tabel.map((r) => vaerdiH(r, n));
+  return Math.max(...v) - Math.min(...v) >= SLEM_KLAR;
 }
 
 /** Den bedste farve; står flere lige, den første i orden ♠ ♥ ♦ ♣. */
-function bedsteFarve(tabel: Vaerdier): number {
-  const top = Math.max(...tabel.map((r) => h(r.middel)));
-  return tabel.find((r) => h(r.middel) === top)!.farve;
+function bedsteFarve(tabel: Vaerdier, n?: number): number {
+  const top = Math.max(...tabel.map((r) => vaerdiH(r, n)));
+  return tabel.find((r) => vaerdiH(r, n) === top)!.farve;
 }
 
 // ---------------------------------------------------------------- Kompendiets råd
@@ -356,20 +390,22 @@ function raadFor(vest: readonly Card[], regler: readonly RaadRegel[]): { farver:
 /** Facit for en opgave i datasættet med profilen (accepttest 3). */
 export function udspilFacit(situation: SituationId, opgave: UdspilDataOpgave, profil: Profil): UdspilFacit {
   const s = situationData(situation);
-  const tabel = farvevaerdier(opgave, artAf(s.kontrakt), profil);
-  const farver = rigtigeFarver(tabel);
-  const klar = erKlar(tabel);
+  const n = slemN(situation);
+  const tabel = farvevaerdier(opgave, artAf(s.kontrakt), profil, n);
+  const farver = rigtigeFarver(tabel, n);
+  const klar = erKlar(tabel, n);
   const raad = raadFor(opgave.vest, s.kompendieraad.regler).farver;
   return {
     tabel,
     kortTabel: opgave.vest.map((kort, i) => ({ kort, middel: opgave.middel[i], saet: opgave.saet[i] })),
     farver,
     kort: stigende(tabel.filter((r) => farver.includes(r.farve)).flatMap((r) => r.kort)),
-    forspring: forspring(tabel),
+    forspring: forspring(tabel, n),
     klar,
     raad,
-    afviger: klar && !raad.includes(bedsteFarve(tabel)),
-    fordelinger: FIL.fordelinger,
+    afviger: klar && !raad.includes(bedsteFarve(tabel, n)),
+    fordelinger: n ?? FIL.fordelinger,
+    ...(n === undefined ? {} : { slem: true as const }),
   };
 }
 
@@ -381,6 +417,7 @@ const profilNoegle = (p: Profil) => KATEGORIER.map((k) => p.valg[k]).join('|');
 interface Klasse {
   klar: boolean;
   afviger: boolean;
+  brugbar: boolean;
 }
 
 /** Pr. datasæt og profil: hver opgaves klasse; pr. niveau: puljen ordnet efter situation. */
@@ -398,7 +435,7 @@ function klasser(data: Datasaet, profil: Profil): Readonly<Record<SituationId, r
         id,
         data[id].opgaver.map((o) => {
           const f = udspilFacit(id, o, profil);
-          return { klar: f.klar, afviger: f.afviger };
+          return { klar: f.klar, afviger: f.afviger, brugbar: erBrugbar(f.tabel, slemN(id)) };
         }),
       ]),
     ) as Record<SituationId, Klasse[]>;
@@ -418,7 +455,13 @@ function puljeEfterSituation(niveau: Niveau, profil: Profil, data: Datasaet): Re
     const situationer = niveau === 1 ? NIVEAU1 : SITUATIONER;
     const m = new Map<SituationId, number[]>();
     for (const id of situationer) {
-      const indeks = k[id].flatMap((c, i) => (niveau >= 4 || (c.klar && !c.afviger) ? [i] : []));
+      const indeks = k[id].flatMap((c, i) => {
+        if (!c.brugbar) return [];
+        if (niveau >= 4) return [i];
+        // Slem: niveau 3 har også de tætte; kun niveau 1–2 kræver et forspring på 5 procentpoint.
+        const tilladt = slemN(id) !== undefined && niveau === 3 ? !c.afviger : c.klar && !c.afviger;
+        return tilladt ? [i] : [];
+      });
       if (indeks.length > 0) m.set(id, indeks);
     }
     pr.set(noegle, (p = m));
@@ -488,8 +531,10 @@ export function forklarUdspil(situation: SituationId, opgave: UdspilDataOpgave, 
   const s = situationData(situation);
   const art = artAf(s.kontrakt);
   const f = udspilFacit(situation, opgave, profil);
-  const raekker: TalRaekke[] = f.tabel.map((r) => ({ ...r, vaerdikort: opgave.vest[vaerdikort(opgave, r.kort)] }));
-  const dele: Tekst[] = [INDLEDNING[situation], talSaetning(raekker, f.farver, f.klar, s.kontrakt, f.fordelinger, svar === 'kort')];
+  const n = slemN(situation);
+  const raekker: TalRaekke[] = f.tabel.map((r) => ({ ...r, vaerdikort: opgave.vest[vaerdikort(opgave, r.kort, n)] }));
+  const tal0 = n === undefined ? talSaetning : slemSaetning;
+  const dele: Tekst[] = [INDLEDNING[situation], tal0(raekker, f.farver, f.klar, s.kontrakt, f.fordelinger, svar === 'kort')];
 
   if (svar === 'kort') {
     for (const farve of f.farver) {
@@ -512,7 +557,7 @@ export function forklarUdspil(situation: SituationId, opgave: UdspilDataOpgave, 
   }
 
   const raad = raadFor(opgave.vest, s.kompendieraad.regler);
-  const raadTekst = raadSaetning(s.sider, raad.regel, raad.farver, trumfAf(s.kontrakt), f.afviger, bedsteFarve(f.tabel));
+  const raadTekst = raadSaetning(s.sider, raad.regel, raad.farver, trumfAf(s.kontrakt), f.afviger, bedsteFarve(f.tabel, n), n !== undefined);
   dele.push(raadTekst);
   // Tallet fra afsnit 7a for reglen, der gav rådet, sidst og uden for afvigelsen (SPEC-udspilstal.md).
   const tal = dobbeltdummyFor(situation, opgave.vest, raad.regel, s.kompendieraad.regler);
@@ -550,6 +595,8 @@ const RAADRAEKKE: Readonly<Record<SituationId, readonly ('majorer' | ParRaekke |
   'S6-trumf': ['P8'],
   'S7-makker-aabnet': [null, null, null],
   'S8-delkontrakt': ['P5', 'P6', 'P8'],
+  'S9-slem-farve': [null, null],
+  'S10-slem-sidefarve': [null],
 };
 
 /** En honnør (E, K, D eller B) i valører. */

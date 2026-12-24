@@ -17,7 +17,7 @@ const S1S2: Tekst = {
   en: 'With double dummy, leading the shorter major actually gives 0.10 fewer tricks than the longer one, while a short major and a four-card minor with an honour are equally good.',
 };
 
-const NY: Readonly<Record<SituationId, Tekst | null>> = {
+const NY: Readonly<Partial<Record<SituationId, Tekst | null>>> = {
   'S1-1nt-3nt': S1S2,
   'S2-stayman': S1S2,
   'S3-transfer': {

@@ -100,3 +100,10 @@ def opfyldt(haand, krav: dict) -> bool:
 
 def alle_opfyldt(haender: dict, krav: dict, pladser=("N", "E", "S", "W")) -> bool:
     return all(opfyldt(haender[p], krav[p]) for p in pladser)
+
+
+def par_opfyldt(syd, nord, par: dict) -> bool:
+    """Parrets krav (slem): samlet hp i intervallet og mindst `es` esser (kort % 13 == 12)."""
+    lo, hi = par["hp"]
+    begge = list(syd) + list(nord)
+    return lo <= hp(begge) <= hi and sum(1 for c in begge if c % 13 == 12) >= par["es"]

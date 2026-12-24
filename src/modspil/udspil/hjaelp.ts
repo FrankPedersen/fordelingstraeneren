@@ -63,6 +63,11 @@ export interface Situation {
   krav: Record<Seat, Krav>;
   kompendieraad: { tekst: string; tekstEn: string; regler: Udvalg[] };
   eksempler: { haand: string; seed: number }[];
+  /** Kun i slem (SPEC-udspil-slem-og-blokader.md): egne antal, facit på chancen for at sætte og parrets krav. */
+  opgaver?: number;
+  fordelinger?: number;
+  maal?: 'saet';
+  par?: { hp: [number, number]; es: number };
 }
 
 export interface Situationsfil {
@@ -297,3 +302,11 @@ export function bedsteFarver(vaerdier: Partial<Record<Farve, number>>): Farve[] 
 
 /** Middelstikket i hundrededele, rundet halvt op med heltal som i generatoren: round(100 × sum / n). */
 export const middelHundrededele = (kolonne: readonly number[]) => Math.floor((200 * kolonne.reduce((s, x) => s + x, 0) + kolonne.length) / (2 * kolonne.length));
+
+/** Parrets krav (slem): Syds og Nords samlede hp i intervallet og mindst `es` esser. */
+export function parOpfyldt(h: Pick<Hands, 'N' | 'S'>, par: Situation['par']): boolean {
+  if (!par) return true;
+  const begge = [...h.S, ...h.N];
+  const point = hcpOf(h.S) + hcpOf(h.N);
+  return point >= par.hp[0] && point <= par.hp[1] && begge.filter((c) => c % 13 === 12).length >= par.es;
+}

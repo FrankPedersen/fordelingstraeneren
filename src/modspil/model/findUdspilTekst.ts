@@ -47,6 +47,14 @@ export const VED_BORDET: Readonly<Record<SituationId, Tekst>> = {
     da: 'Mod en delkontrakt, hvor Nord har vist firekortsstøtte, er en singleton næsten altid det rigtige udspil, og en doubleton uden honnører er bedre end sit rygte. E x og D x er værd at overveje, mens trumf ud ofte er det svageste valg.',
     en: 'Against a part score where North has shown four-card support, a singleton is almost always the right lead, and a doubleton without honours is better than its reputation. A x and Q x are worth considering, while a trump lead is often the weakest choice.',
   },
+  'S9-slem-farve': {
+    da: 'Mod en lilleslem spilles der passivt ud, når intet andet taler for noget. En singleton i en sidefarve er god, fordi makker måske har esset i farven eller en trumftak, der kan bruges til en trumfning.',
+    en: 'Against a small slam the lead is passive when nothing else calls for more. A singleton in a side suit is good, because partner may hold the ace of the suit or a trump trick that can be used for a ruff.',
+  },
+  'S10-slem-sidefarve': {
+    da: 'Når bordet har vist en lang sidefarve, skal stikket ofte tages, før farven rejses. Den korteste sidefarve er ofte bedst, og en singleton i bordets farve kan give en trumfning.',
+    en: 'When dummy has shown a long side suit, the trick often has to be taken before the suit is set up. The shortest side suit is often best, and a singleton in dummy\'s suit can produce a ruff.',
+  },
 };
 
 /** Indledningen til forklaringen: meldeforløbet (situationens navn) og det, det viser. */
@@ -82,6 +90,14 @@ export const INDLEDNING: Readonly<Record<SituationId, Tekst>> = {
   'S8-delkontrakt': {
     da: 'Efter 1♠ – 3♠ spiller Syd en delkontrakt, og Nord har vist firekortsstøtte.',
     en: 'After 1♠ – 3♠ South plays a part score, and North has shown four-card support.',
+  },
+  'S9-slem-farve': {
+    da: 'Efter 1♥ – 2NT – 4NT – 5♣ – 6♥ har parret mindst tre af de fire esser og mange trumfer, og ingen sidefarve er vist.',
+    en: 'After 1♥ – 2NT – 4NT – 5♣ – 6♥ the pair holds at least three of the four aces and many trumps, and no side suit has been shown.',
+  },
+  'S10-slem-sidefarve': {
+    da: 'Efter 1♠ – 2♥ – 2♠ – 3♠ – 4NT – 5♣ – 6♠ har bordet vist fem eller flere ♥ og støtte i ♠.',
+    en: 'After 1♠ – 2♥ – 2♠ – 3♠ – 4NT – 5♣ – 6♠ dummy has shown five or more hearts and spade support.',
   },
 };
 
@@ -164,6 +180,29 @@ export function talSaetning(raekker: readonly TalRaekke[], rigtige: readonly num
     da: `${tal.da} Forspringet til ${navn(naest, 'da')} er kun ${hundrededele(forspring, 'da')} stik.`,
     en: `${tal.en} The margin over ${navn(naest, 'en')} is only ${hundrededele(forspring, 'en')} tricks.`,
   };
+}
+
+/** Tallene i slem: farven (eller kortet), der oftest sætter kontrakten, og den næstbedste; chancen afgør, ikke stikkene. */
+export function slemSaetning(raekker: readonly TalRaekke[], rigtige: readonly number[], klar: boolean, kontrakt: string, n: number, medKort: boolean): Tekst {
+  const sorteret = [...raekker].sort((a, b) => b.saet - a.saet || a.farve - b.farve);
+  const navn = (r: TalRaekke, sprog: Sprog) => (medKort ? kortTekst(r.vaerdikort, sprog) : SYMBOLER[r.farve]);
+  const k = kontraktTekst(kontrakt);
+  const [bedst, ...resten] = sorteret;
+  const hoved = {
+    da: `${navn(bedst, 'da')} sætter ${k} i ${pct(bedst.saet, n, 'da')} af fordelingerne`,
+    en: `${navn(bedst, 'en')} defeats ${k} in ${pct(bedst.saet, n, 'en')} of the deals`,
+  };
+  if (rigtige.length > 1) {
+    const lige = sorteret.filter((r) => rigtige.includes(r.farve));
+    return {
+      da: `${og(lige.map((r) => navn(r, 'da')), 'da')} er lige gode (under 2 procentpoint fra den bedste): ${hoved.da}.`,
+      en: `${og(lige.map((r) => navn(r, 'en')), 'en')} are equally good (within 2 percentage points of the best): ${hoved.en}.`,
+    };
+  }
+  const naest = resten[0];
+  if (!naest) return { da: `${hoved.da}.`, en: `${hoved.en}.` };
+  const tal = { da: `${hoved.da}; ${navn(naest, 'da')} i ${pct(naest.saet, n, 'da')}.`, en: `${hoved.en}; ${navn(naest, 'en')} in ${pct(naest.saet, n, 'en')}.` };
+  return klar ? tal : { da: `${tal.da} Forspringet er lille.`, en: `${tal.en} The margin is small.` };
 }
 
 export interface KortGrundlag {
@@ -274,19 +313,21 @@ export function raadSaetning(
   trumf: number | null,
   afviger: boolean,
   bedste: number,
+  slem = false,
 ): Tekst {
   const b = SYMBOLER[bedste];
+  const gevinst = slem ? { da: `sætter ${b} oftest kontrakten`, en: `${b} defeats the contract most often` } : { da: `giver ${b} flest stik`, en: `${b} gives the most tricks` };
   const side = { da: sideTekst(sider, 'da'), en: sideTekst(sider, 'en') };
   if (!regel || farver.length === 0) {
     return {
-      da: `Kompendiets råd efter dette forløb (${side.da}) peger ikke på en farve, Vest har${afviger ? `, og med denne hånd giver ${b} flest stik` : ''}.`,
-      en: `The Compendium's advice after this auction (${side.en}) points to no suit West holds${afviger ? `, and with this hand ${b} gives the most tricks` : ''}.`,
+      da: `Kompendiets råd efter dette forløb (${side.da}) peger ikke på en farve, Vest har${afviger ? `, og med denne hånd ${gevinst.da}` : ''}.`,
+      en: `The Compendium's advice after this auction (${side.en}) points to no suit West holds${afviger ? `, and with this hand ${gevinst.en}` : ''}.`,
     };
   }
   const a = anbefaling(regel, farver, trumf);
   return {
-    da: `Kompendiet (${side.da}) anbefaler ${a.da.hvad} efter dette forløb${a.da.her}${afviger ? `, men med denne hånd giver ${b} flest stik` : ''}.`,
-    en: `The Compendium (${side.en}) recommends ${a.en.hvad} after this auction${a.en.her}${afviger ? `, but with this hand ${b} gives the most tricks` : ''}.`,
+    da: `Kompendiet (${side.da}) anbefaler ${a.da.hvad} efter dette forløb${a.da.her}${afviger ? `, men med denne hånd ${gevinst.da}` : ''}.`,
+    en: `The Compendium (${side.en}) recommends ${a.en.hvad} after this auction${a.en.her}${afviger ? `, but with this hand ${gevinst.en}` : ''}.`,
   };
 }
 
@@ -603,6 +644,9 @@ function vedBordetLed(situation: SituationId, fil: RaadTalFil): { led: Led[]; bi
       return { led: [], binding: 'liste' };
     case 'S8-delkontrakt':
       return { led: [par('P5', VB.P5, 'A'), par('P6', VB.P6, null), flereLed(TRUMF, modHver(fil, 'P8', situation), SIDEFARVER, 'B')], binding: 'liste' };
+    case 'S9-slem-farve':
+    case 'S10-slem-sidefarve':
+      return { led: [], binding: 'liste' };
   }
 }
 

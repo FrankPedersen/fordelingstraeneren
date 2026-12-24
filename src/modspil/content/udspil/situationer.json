@@ -206,6 +206,58 @@
         ]
       },
       "eksempler": [{ "haand": "763.K8542.6.Q974", "seed": 3611248 }]
+    },
+    {
+      "id": "S9-slem-farve",
+      "navn": "1♥ – 2NT – 4NT – 5 – 6♥",
+      "navnEn": "1♥ – 2NT – 4NT – 5 – 6♥",
+      "seed": 2612242,
+      "giver": "S",
+      "meldinger": ["S:1H", "W:P", "N:2NT", "E:P", "S:4NT", "W:P", "N:5C", "E:P", "S:6H", "W:P", "N:P", "E:P"],
+      "kontrakt": "6H",
+      "spilfoerer": "S",
+      "sider": [22],
+      "opgaver": 200,
+      "fordelinger": 400,
+      "par": { "hp": [31, 34], "es": 3 },
+      "krav": {
+        "S": { "hp": [15, 19], "min": { "H": 5 } },
+        "N": { "hp": [13, 17], "min": { "H": 4 } },
+        "E": {},
+        "W": {}
+      },
+      "kompendieraad": {
+        "tekst": "Mod lilleslem i farve spilles der passivt ud, når intet andet taler for noget. En singleton i en sidefarve er god.",
+        "tekstEn": "Against a small slam in a suit the lead is passive when nothing else calls for more. A side-suit singleton is good.",
+        "regler": [{ "udvalg": "laengde", "laengde": 1, "blandt": ["S", "D", "C"] }, { "udvalg": "udenHonnoer", "blandt": ["S", "D", "C"] }]
+      },
+      "eksempler": []
+    },
+    {
+      "id": "S10-slem-sidefarve",
+      "navn": "1♠ – 2♥ – 2♠ – 3♠ – 4NT – 5 – 6♠",
+      "navnEn": "1♠ – 2♥ – 2♠ – 3♠ – 4NT – 5 – 6♠",
+      "seed": 2612243,
+      "giver": "S",
+      "meldinger": ["S:1S", "W:P", "N:2H", "E:P", "S:2S", "W:P", "N:3S", "E:P", "S:4NT", "W:P", "N:5C", "E:P", "S:6S", "W:P", "N:P", "E:P"],
+      "kontrakt": "6S",
+      "spilfoerer": "S",
+      "sider": [23],
+      "opgaver": 135,
+      "fordelinger": 400,
+      "par": { "hp": [30, 33], "es": 3 },
+      "krav": {
+        "S": { "hp": [14, 18], "min": { "S": 5 } },
+        "N": { "hp": [13, 17], "min": { "H": 5, "S": 3 } },
+        "E": {},
+        "W": {}
+      },
+      "kompendieraad": {
+        "tekst": "Har modparten vist en sidefarve, spilles den korteste sidefarve ofte ud, og en singleton i bordets farve er god.",
+        "tekstEn": "When the opponents have shown a side suit, the shortest side suit is often led, and a singleton in dummy's suit is good.",
+        "regler": [{ "udvalg": "korteste", "blandt": ["H", "D", "C"] }]
+      },
+      "eksempler": []
     }
   ]
 }

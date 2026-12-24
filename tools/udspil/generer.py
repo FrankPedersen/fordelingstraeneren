@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dds import fra_pbn, modspillets_stik  # noqa: E402
 from dealer import deal_hvis, fordeling_hvis  # noqa: E402
-from krav import alle_opfyldt, opfyldt  # noqa: E402
+from krav import alle_opfyldt, opfyldt, par_opfyldt  # noqa: E402
 from rng import Mulberry32  # noqa: E402
 
 GENERATOR_VERSION = 1
@@ -71,8 +71,19 @@ def kontraktens_maal(kontrakt: str) -> tuple:
 
 
 def tjek(sit: dict, pladser: str) -> dict:
-    """Kravene som funktioner pr. plads, til deal_hvis og fordeling_hvis."""
-    return {p: (lambda h, k=sit["krav"][p]: opfyldt(h, k)) for p in pladser}
+    """Kravene som funktioner pr. plads, til deal_hvis og fordeling_hvis.
+
+    Har situationen "par" (slem: parrets samlede hp og antal es), kontrolleres det sammen med Nords krav. Syd bliver altid
+    blandet færdig før Nord (rækkefølgen V, S, Ø, N), så Syds hånd er kendt, når Nord kontrolleres.
+    """
+    ud = {p: (lambda h, k=sit["krav"][p]: opfyldt(h, k)) for p in pladser}
+    par = sit.get("par")
+    if par:
+        syd = []
+        ud_s, ud_n = ud["S"], ud["N"]
+        ud["S"] = lambda h: ud_s(h) and (syd.__setitem__(slice(None), h) or True)
+        ud["N"] = lambda h: ud_n(h) and par_opfyldt(syd, h, par)
+    return ud
 
 
 def find_opgaver(sit: dict):
@@ -240,11 +251,10 @@ def main() -> None:
     situationer = fil["situationer"] if a.alle else [s for s in fil["situationer"] if s["id"] == a.situation]
     if not situationer:
         sys.exit(f"Ukendt situation: {a.situation}. Kendte: {', '.join(s['id'] for s in fil['situationer'])}")
-    antal = a.antal or fil["opgaver"]
     raa_mappe = a.ud / "raa" if a.ud else HER / "raa"
     app_mappe = a.ud / "app" if a.ud else SITUATIONER.parent
     for sit in situationer:
-        koer(sit, antal, fil["fordelinger"], raa_mappe / f"{sit['id']}.json", app_mappe / f"{sit['id']}.json")
+        koer(sit, a.antal or sit.get("opgaver", fil["opgaver"]), sit.get("fordelinger", fil["fordelinger"]), raa_mappe / f"{sit['id']}.json", app_mappe / f"{sit['id']}.json")
 
 
 if __name__ == "__main__":

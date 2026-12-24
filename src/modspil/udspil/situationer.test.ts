@@ -12,7 +12,7 @@ import { FARVER, situationsfil, type Krav } from './hjaelp';
  */
 
 const fil = situationsfil();
-const ID = ['S1-1nt-3nt', 'S2-stayman', 'S3-transfer', 'S4-kun-en-farve', 'S5-sidefarve', 'S6-trumf', 'S7-makker-aabnet', 'S8-delkontrakt'];
+const ID = ['S1-1nt-3nt', 'S2-stayman', 'S3-transfer', 'S4-kun-en-farve', 'S5-sidefarve', 'S6-trumf', 'S7-makker-aabnet', 'S8-delkontrakt', 'S9-slem-farve', 'S10-slem-sidefarve'];
 const NIVEAU_FARVE = /^([1-7])(C|D|H|S|NT)$/;
 const ORDEN = ['C', 'D', 'H', 'S', 'NT'];
 const KOMPENDIETS_SIDER = 27;
@@ -30,11 +30,12 @@ function kravFelter(k: Krav): string[] {
 }
 
 describe('Situationsfilen (accepttest 1)', () => {
-  it('har de otte situationer i rækkefølge og 150 opgaver med 100 fordelinger', () => {
+  it('har de ti situationer i rækkefølge og 150 opgaver med 100 fordelinger (slem: egne antal og 400)', () => {
     expect(fil.situationer.map((s) => s.id)).toEqual(ID);
     expect(fil.opgaver).toBe(150);
     expect(fil.fordelinger).toBe(100);
-    expect(new Set(fil.situationer.map((s) => s.seed)).size).toBe(8);
+    expect(new Set(fil.situationer.map((s) => s.seed)).size).toBe(10);
+    for (const s of fil.situationer.slice(8)) expect([s.opgaver, s.fordelinger, s.maal], s.id).toEqual([s.id === 'S9-slem-farve' ? 200 : 135, 400, 'saet']);
   });
 
   it.each(ID)('%s har alle felter og et gyldigt meldeforløb, der ender i kontrakten', (id) => {

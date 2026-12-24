@@ -184,7 +184,7 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
           {dom.rigtig ? '✓' : '✗'}
         </span>
         <h2 id="ms-dom">
-          <SuitText text={T.dom(dom.rigtig, T.udspil.flestStik(bedste))} />
+          <SuitText text={T.dom(dom.rigtig, o.facit.slem ? T.udspil.saetterOftest(bedste) : T.udspil.flestStik(bedste))} />
         </h2>
       </div>
       <p className="ms-note ms-dit-svar">
@@ -192,7 +192,11 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
         {pris !== null && (
           <>
             {' · '}
-            <span className="ms-pris">{pris < UNDER_TIENDEDEL ? T.udspil.kosterUnder(prisTekst(UNDER_TIENDEDEL, sprog)) : T.udspil.koster(prisTekst(pris, sprog))}</span>
+            <span className="ms-pris">
+              {pris < UNDER_TIENDEDEL
+                ? (o.facit.slem ? T.udspil.kosterUnderSlem : T.udspil.kosterUnder)(prisTekst(UNDER_TIENDEDEL, sprog))
+                : (o.facit.slem ? T.udspil.kosterSlem : T.udspil.koster)(prisTekst(pris, sprog))}
+            </span>
           </>
         )}
         {meta && ` · ${meta}`}
@@ -226,7 +230,7 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
         </tbody>
       </table>
       <p className="ms-note ms-tabel-note">
-        <SuitText text={T.udspil.tabelNote(kontraktTekst(o.kontrakt), o.facit.fordelinger)} />
+        <SuitText text={(o.facit.slem ? T.udspil.tabelNoteSlem : T.udspil.tabelNote)(kontraktTekst(o.kontrakt), o.facit.fordelinger)} />
       </p>
       <p className="ms-forklaring">
         <SuitText text={o.forklaring[sprog]} />

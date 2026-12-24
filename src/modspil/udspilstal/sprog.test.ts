@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bydeform } from '../../sprog/bydeform';
 import { fund } from '../../sprog/fagord';
 import type { Tekst } from '../model/forklaring';
-import { alleOpgaver, datasaet, PROFILER, SITUATIONER } from '../find-udspil/hjaelp';
+import { alleOpgaver, datasaet, PROFILER, GAMLE } from '../find-udspil/hjaelp';
 import { forklarUdspil, vedBordet } from '../model/findUdspil';
 import { TEKSTER } from '../ui/tekster';
 import foer from './foer.json';
@@ -62,7 +62,7 @@ describe('Sproget i de nye sætninger (accepttest 7)', () => {
   it('"Ved bordet": den nye sætning består sprogtjekket i alle situationer', () => {
     const fejl: string[] = [];
     let saetninger = 0;
-    for (const id of SITUATIONER) {
+    for (const id of GAMLE) {
       const t = vedBordet(id);
       const nyeDa = nye(t.da, NYE_DA);
       const nyeEn = nye(t.en, NYE_EN);

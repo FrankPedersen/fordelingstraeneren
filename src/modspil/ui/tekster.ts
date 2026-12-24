@@ -238,7 +238,7 @@ const DA = {
   udspil: {
     navn: 'Find udspillet',
     hjaelp:
-      'Du sidder som Vest og vælger udspillet ud fra din hånd og meldeforløbet: farven på niveau 1–2 og fra niveau 3 kortet efter profilens udspilsregel. Facit er regnet med dobbeltdummy på 100 fordelinger, der passer med meldingerne, og det bedste udspil giver flest stik i gennemsnit. Sætningerne "Med dobbeltdummy …" er gennemsnit over hænderne i meldeforløbet. Dobbeltdummy kender alle kort, så passive udspil undervurderes, og honnørudspil overvurderes.',
+      'Du sidder som Vest og vælger udspillet ud fra din hånd og meldeforløbet: farven på niveau 1–2 og fra niveau 3 kortet efter profilens udspilsregel. Facit er regnet med dobbeltdummy på 100 fordelinger, der passer med meldingerne, og det bedste udspil giver flest stik i gennemsnit. Sætningerne "Med dobbeltdummy …" er gennemsnit over hænderne i meldeforløbet. I slem er facit chancen for at sætte kontrakten, regnet på 400 fordelinger. Dobbeltdummy kender alle kort, så passive udspil undervurderes, og honnørudspil overvurderes.',
     spmFarve: 'Hvilken farve spilles ud?',
     spmKort: 'Hvilket kort spilles ud?',
     vist: (min: number, max: number) => `Syd har vist ${min}–${max} hp.`,
@@ -247,8 +247,11 @@ const DA = {
     antalKort: (n: number) => `${n} kort`,
     farveLabel: (farve: number, n: number) => `${KORTFARVE_DA[farve]}, ${n} kort`,
     flestStik: (svar: readonly string[]) => `${ogMed('og')(svar)} giver flest stik`,
+    saetterOftest: (svar: readonly string[]) => `${ogMed('og')(svar)} sætter oftest kontrakten`,
     koster: (pris: string) => `koster ${pris} stik i snit`,
     kosterUnder: (pris: string) => `koster under ${pris} stik i snit`,
+    kosterSlem: (pris: string) => `koster ${pris} procentpoint`,
+    kosterUnderSlem: (pris: string) => `koster under ${pris} procentpoint`,
     kolonner: ['Udspil', 'Stik', 'Sætter', 'Koster'],
     tabelNavn: 'Udspillene',
     bedst: 'bedst',
@@ -257,6 +260,8 @@ const DA = {
     procent: (n: number) => `${n} %`,
     tabelNote: (kontrakt: string, n: number) =>
       `Middelstik til modspillet og chancen for at sætte ${kontrakt} over ${n} fordelinger, der passer med meldingerne (dobbeltdummy).`,
+    tabelNoteSlem: (kontrakt: string, n: number) =>
+      `Chancen for at sætte ${kontrakt} og middelstik over ${n} fordelinger, der passer med meldingerne (dobbeltdummy). Koster er i procentpoint.`,
     henter: 'Opgaven hentes …',
     hentFejl: 'Opgaven kunne ikke hentes og springes over.',
   },
@@ -522,7 +527,7 @@ const EN: Tekster = {
   udspil: {
     navn: 'Find the lead',
     hjaelp:
-      'You sit West and choose the opening lead from your hand and the bidding: the suit at levels 1–2 and from level 3 the card by your profile\'s lead rule. The solution is computed double dummy on 100 deals that fit the bidding, and the best lead gives the most tricks on average. The sentences "With double dummy …" are averages over the hands in the auction. Double dummy knows all the cards, so passive leads are underrated and honour leads overrated.',
+      'You sit West and choose the opening lead from your hand and the bidding: the suit at levels 1–2 and from level 3 the card by your profile\'s lead rule. The solution is computed double dummy on 100 deals that fit the bidding, and the best lead gives the most tricks on average. The sentences "With double dummy …" are averages over the hands in the auction. At slam the solution is the chance of defeating the contract, computed on 400 deals. Double dummy knows all the cards, so passive leads are underrated and honour leads overrated.',
     spmFarve: 'Which suit is led?',
     spmKort: 'Which card is led?',
     vist: (min: number, max: number) => `South has shown ${min}–${max} HCP.`,
@@ -531,8 +536,11 @@ const EN: Tekster = {
     antalKort: (n: number) => `${n} ${n === 1 ? 'card' : 'cards'}`,
     farveLabel: (farve: number, n: number) => `${['Spades', 'Hearts', 'Diamonds', 'Clubs'][farve]}, ${n} ${n === 1 ? 'card' : 'cards'}`,
     flestStik: (svar: readonly string[]) => `${ogMed('and')(svar)} ${svar.length > 1 ? 'give' : 'gives'} the most tricks`,
+    saetterOftest: (svar: readonly string[]) => `${ogMed('and')(svar)} ${svar.length > 1 ? 'defeat' : 'defeats'} the contract most often`,
     koster: (pris: string) => `costs ${pris} tricks on average`,
     kosterUnder: (pris: string) => `costs less than ${pris} tricks on average`,
+    kosterSlem: (pris: string) => `costs ${pris} percentage points`,
+    kosterUnderSlem: (pris: string) => `costs less than ${pris} percentage points`,
     kolonner: ['Lead', 'Tricks', 'Defeats', 'Cost'],
     tabelNavn: 'The leads',
     bedst: 'best',
@@ -541,6 +549,8 @@ const EN: Tekster = {
     procent: (n: number) => `${n}%`,
     tabelNote: (kontrakt: string, n: number) =>
       `Average tricks for the defence and the chance of defeating ${kontrakt} over ${n} deals that fit the bidding (double dummy).`,
+    tabelNoteSlem: (kontrakt: string, n: number) =>
+      `The chance of defeating ${kontrakt} and the average tricks over ${n} deals that fit the bidding (double dummy). Cost is in percentage points.`,
     henter: 'Loading the task …',
     hentFejl: 'The task could not be loaded and is skipped.',
   },

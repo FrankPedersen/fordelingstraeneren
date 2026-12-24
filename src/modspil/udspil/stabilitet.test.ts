@@ -49,7 +49,7 @@ describe('Stabiliteten (Kontrollen, trin 1)', () => {
       const st = laes<Raa>(stabilSti(s.id));
       const raa = laes<Raa>(raaSti(s.id));
       expect(st.opgaver.map((o) => o.seed), s.id).toEqual(raa.opgaver.slice(0, 5).map((o) => o.seed));
-      for (const o of st.opgaver) expect(o.fordelinger).toHaveLength(fil.fordelinger);
+      for (const o of st.opgaver) expect(o.fordelinger).toHaveLength(s.fordelinger ?? fil.fordelinger);
     }
   });
 
@@ -57,7 +57,8 @@ describe('Stabiliteten (Kontrollen, trin 1)', () => {
     let klare = 0;
     let samme = 0;
     const afvigelser: string[] = [];
-    for (const s of fil.situationer) {
+    // Slem afgøres på chancen for at sætte, ikke stik; dér tjekkes kun, at de 5 opgaver er regnet igen (testen over).
+    for (const s of fil.situationer.filter((x) => x.maal !== 'saet')) {
       const raa = laes<Raa>(raaSti(s.id));
       const st = laes<Raa>(stabilSti(s.id));
       expect(maal(s.kontrakt).saet).toBeGreaterThan(0);

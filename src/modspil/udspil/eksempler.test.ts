@@ -23,7 +23,9 @@ describe('Faste eksempler fra Kompendiet (accepttest 6)', () => {
       expect(o.vest).toEqual(fraPbn(eks.haand));
       const raad = kompendieraad(o.vest, s.kompendieraad.regler);
       expect(raad.length, `${eks.haand}: rådet peger på mindst én farve`).toBeGreaterThan(0);
-      const bedste = bedsteFarver(farvevaerdier(o.vest, o.middel, s.kontrakt));
+      // Slem: farvens værdi er chancen for at sætte (procentpoint / 100, så grænsen på 0,1 svarer til 10 fordelinger af 400).
+      const vaerdi = s.maal === 'saet' ? o.saet.map((x) => x / 80) : o.middel;
+      const bedste = bedsteFarver(farvevaerdier(o.vest, vaerdi, s.kontrakt));
       expect(
         bedste.some((f) => raad.includes(f)),
         `${eks.haand}: bedste ${bedste.join(' ')}, rådet ${raad.join(' ')}`,

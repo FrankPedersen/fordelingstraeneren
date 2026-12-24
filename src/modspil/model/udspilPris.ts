@@ -1,5 +1,5 @@
 import type { Card } from '../../domain/cards';
-import { bedoemUdspil, type FindUdspilOpgave, type KortRaekke, type UdspilSvar } from './findUdspil';
+import { bedoemUdspil, slemN, vaerdiH, type FindUdspilOpgave, type KortRaekke, type UdspilSvar } from './findUdspil';
 
 /*
  * Prisen i øvelse 8 (SPEC-modspil-v2.md, trin 3, "Prisen"; Franks valg 25. nov. 2026, mock-up'ens variant med prisen).
@@ -58,6 +58,8 @@ export const UNDER_TIENDEDEL = 10;
 
 /** Middelstikket i hundrededele. */
 const h = (middel: number): number => Math.round(middel * 100);
+/** Værdien i opgaven: middelstikket, eller i slem chancen for at sætte (hundrededele procentpoint). */
+const vaerdi = (o: FindUdspilOpgave, r: { middel: number; saet: number }): number => vaerdiH(r, slemN(o.situation));
 const farveAf = (c: Card): number => Math.floor(c / 13);
 
 function kortRaekke(o: FindUdspilOpgave, kort: Card): KortRaekke {
@@ -74,52 +76,54 @@ export function vaerdikort(o: FindUdspilOpgave, kort: readonly Card[]): Card {
   let bedst: KortRaekke | undefined;
   for (const c of kort) {
     const k = kortRaekke(o, c);
-    if (!bedst || h(k.middel) > h(bedst.middel) || (h(k.middel) === h(bedst.middel) && k.saet > bedst.saet)) bedst = k;
+    const slem = slemN(o.situation) !== undefined;
+    const v = (x: KortRaekke) => (slem ? [x.saet, h(x.middel)] : [h(x.middel), x.saet]);
+    if (!bedst || v(k)[0] > v(bedst)[0] || (v(k)[0] === v(bedst)[0] && v(k)[1] > v(bedst)[1])) bedst = k;
   }
   if (!bedst) throw new Error('Farven har intet kort');
   return bedst.kort;
 }
 
 /** Det bedste svars middelstik i hundrededele: den bedste farves værdi. */
-const topAf = (o: FindUdspilOpgave): number => Math.max(...o.facit.tabel.map((r) => h(r.middel)));
+const topAf = (o: FindUdspilOpgave): number => Math.max(...o.facit.tabel.map((r) => vaerdi(o, r)));
 
 /** Prisen og facit-tabellens rækker for svaret. */
 export function udspilPris(opgave: FindUdspilOpgave, svar: UdspilSvar): UdspilPris {
   const rigtigt = bedoemUdspil(opgave, svar).rigtig;
   const top = topAf(opgave);
-  const valgt = 'farve' in svar ? opgave.facit.tabel.find((r) => r.farve === svar.farve)?.middel : kortRaekke(opgave, svar.kort).middel;
+  const valgt = 'farve' in svar ? opgave.facit.tabel.find((r) => r.farve === svar.farve) : kortRaekke(opgave, svar.kort);
   if (valgt === undefined) throw new Error('Vest har ingen kort i farven');
 
   // Flest stik først; står to farver lige, i orden ♠ ♥ ♦ ♣ (sorteringen er stabil).
-  const sorteret = [...opgave.facit.tabel].sort((a, b) => h(b.middel) - h(a.middel));
+  const sorteret = [...opgave.facit.tabel].sort((a, b) => vaerdi(opgave, b) - vaerdi(opgave, a));
   const raekker: PrisRaekke[] = [];
   for (const r of sorteret) {
     const rigtig = opgave.facit.farver.includes(r.farve);
-    const vaerdi = opgave.svar === 'kort' ? vaerdikort(opgave, [...r.kort].sort((a, b) => a - b)) : undefined;
+    const vk = opgave.svar === 'kort' ? vaerdikort(opgave, [...r.kort].sort((a, b) => a - b)) : undefined;
     // "Table feeling": profilens andet kort i farven får sin egen række lige under (SPEC-modspil-kompas.md).
-    const andet = vaerdi !== undefined && r.kort.length === 2 ? r.kort.find((c) => c !== vaerdi) : undefined;
+    const andet = vk !== undefined && r.kort.length === 2 ? r.kort.find((c) => c !== vk) : undefined;
     const valgtAndet = andet !== undefined && 'kort' in svar && svar.kort === andet;
     const ditSvar = !rigtigt && !valgtAndet && ('farve' in svar ? svar.farve === r.farve : r.kort.includes(svar.kort));
     raekker.push({
       farve: r.farve,
-      ...(vaerdi !== undefined ? { kort: vaerdi } : {}),
+      ...(vk !== undefined ? { kort: vk } : {}),
       middel: r.middel,
       saet: r.saet,
       rigtig,
       ditSvar,
-      koster: rigtigt || rigtig ? null : top - h(r.middel),
+      koster: rigtigt || rigtig ? null : top - vaerdi(opgave, r),
     });
     if (andet !== undefined) {
       const k = kortRaekke(opgave, andet);
-      raekker.push({ farve: r.farve, kort: andet, middel: k.middel, saet: k.saet, rigtig: false, ditSvar: valgtAndet, koster: top - h(k.middel), tableFeeling: true });
+      raekker.push({ farve: r.farve, kort: andet, middel: k.middel, saet: k.saet, rigtig: false, ditSvar: valgtAndet, koster: top - vaerdi(opgave, k), tableFeeling: true });
     }
     // Et kort, der ikke er profilens, får sin egen række lige under sin farves række.
     if (!rigtigt && 'kort' in svar && farveAf(svar.kort) === r.farve && !r.kort.includes(svar.kort)) {
       const k = kortRaekke(opgave, svar.kort);
-      raekker.push({ farve: r.farve, kort: svar.kort, middel: k.middel, saet: k.saet, rigtig: false, ditSvar: true, koster: top - h(k.middel) });
+      raekker.push({ farve: r.farve, kort: svar.kort, middel: k.middel, saet: k.saet, rigtig: false, ditSvar: true, koster: top - vaerdi(opgave, k) });
     }
   }
-  return { pris: rigtigt ? null : top - h(valgt), raekker };
+  return { pris: rigtigt ? null : top - vaerdi(opgave, valgt), raekker };
 }
 
 /** Prisen med én decimal, rundet halvt op fra hundrededele som `tiendedele`: 45 → "0,5", 44 → "0,4"; på engelsk "0.5". */
@@ -134,7 +138,7 @@ export function prisTekst(hundrededele: number, sprog: 'da' | 'en'): string {
  */
 export function bedsteSvar(opgave: FindUdspilOpgave): ({ farve: number } | { kort: Card })[] {
   return [...opgave.facit.tabel]
-    .sort((a, b) => h(b.middel) - h(a.middel))
+    .sort((a, b) => vaerdi(opgave, b) - vaerdi(opgave, a))
     .filter((r) => opgave.facit.farver.includes(r.farve))
     .map((r) => (opgave.svar === 'kort' ? { kort: vaerdikort(opgave, r.kort) } : { farve: r.farve }));
 }

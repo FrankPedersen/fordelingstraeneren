@@ -255,6 +255,10 @@ function sections(): Section[] {
                 `The solution in Find the lead is computed double dummy on 100 deals of the other three hands that fit the bidding, by the method of Bird and Anthias' Winning Notrump Leads and Winning Suit Contract Leads. The table shows for each suit the average tricks for the defence and the chance of defeating the contract, and the best lead gives the most tricks on average (as at pairs). Suits within 0.1 tricks of the best are equally good and all right; from level 3 it is the profile's card in those suits. A wrong answer shows what it costs in tricks on average.`,
               ),
               tx(
+                'Mod de to lilleslemmer er facit chancen for at sætte kontrakten, regnet på 400 fordelinger. Udspil inden for 2 procentpoint af det bedste er lige gode, og en opgave bruges kun, når mindst én farve er 5 procentpoint dårligere.',
+                'Against the two small slams the solution is the chance of defeating the contract, computed on 400 deals. Leads within 2 percentage points of the best are equally good, and a task is used only when at least one suit is 5 percentage points worse.',
+              ),
+              tx(
                 'Markeringer indgår ikke i Find udspillet, fordi dobbeltdummy ikke regner med dem: alle kort er synlige. Kortet i en farve følger profilens udspilsregel, så profilen Kompendiet spiller ALA ud mod sans.',
                 `Signals are not part of Find the lead, because double dummy does not account for them: all cards are visible. The card in a suit follows your profile's lead rule, so the Compendium profile leads ALA against notrump.`,
               ),
