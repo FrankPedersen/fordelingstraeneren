@@ -63,7 +63,7 @@ const DA = {
   egetSpor: 'Modspil har sin egen streak og XP, adskilt fra de andre spor.',
   start: 'Start dagens session',
   vaelgNiveau: 'Vælg niveau',
-  vaelgNiveauTekst: 'En session med fire opgaver af ét niveau.',
+  vaelgNiveauTekst: 'Eller fire opgaver af et valgt niveau:',
   niveauKnap: (n: number) => `Niveau ${n}`,
   ditNiveau: 'Dit niveau',
   valgtMeta: (n: number) => `Niveau ${n} valgt`,
@@ -299,7 +299,12 @@ const DA = {
 
   hjaelp: {
     skaerm:
-      'Modspil træner at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Indstillinger. I Find udspillet vælger du udspillet ud fra hånden og meldeforløbet. De andre øvelser har svaret "Kan ikke afgøres", når kortene ikke afgør det.',
+      'Modspil træner at tælle og aflæse som modspiller: makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger i Indstillinger.',
+    svareneTitel: 'Svarene',
+    svarene:
+      'I Find udspillet vælger du udspillet ud fra hånden og meldeforløbet. De andre øvelser har svaret "Kan ikke afgøres", når kortene ikke afgør det.',
+    niveauerneTitel: 'Niveauerne',
+    niveauerne: '1: makkers point, regel 11 og 12 og udspillets længde; 2: markeringerne og Vælg kortet; 3: første afkast, forsinket kald og "kan ikke afgøres"; 4: meldingerne indskrænker svaret; 5: tvetydige markeringer.',
     iDag: 'Dagens session har fire opgaver: først højst to øvelser til repetition, så opgaver på dit niveau. Sessionen tæller i din streak, når status vises.',
     vaelgNiveau: 'Her øver du ét niveau ad gangen: fire opgaver af det niveau, du vælger, uden repetition. Svarene tæller i statistikken, men giver ingen XP og ingen streak og ændrer ikke dit tilpassede niveau.',
     start: 'Sessionen tager få minutter. Efter hvert svar står facit med forklaringen, og Næste opgave går videre.',
@@ -349,7 +354,7 @@ const EN: Tekster = {
   egetSpor: 'Defence has its own streak and XP, separate from the other tracks.',
   start: "Start today's session",
   vaelgNiveau: 'Choose level',
-  vaelgNiveauTekst: 'A session with four tasks of one level.',
+  vaelgNiveauTekst: 'Or four tasks of a chosen level:',
   niveauKnap: (n: number) => `Level ${n}`,
   ditNiveau: 'Your level',
   valgtMeta: (n: number) => `Level ${n} chosen`,
@@ -578,7 +583,12 @@ const EN: Tekster = {
 
   hjaelp: {
     skaerm:
-      "Defence trains counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Settings. In Find the lead you choose the lead from the hand and the bidding. The other exercises have the answer \"Can't tell\" when the cards do not settle it.",
+      "Defence trains counting and reading the cards as a defender: partner's points, the rule of 11 and 12, the length from the lead and signals by the methods you choose in Settings.",
+    svareneTitel: 'The answers',
+    svarene:
+      "In Find the lead you choose the lead from the hand and the bidding. The other exercises have the answer \"Can't tell\" when the cards do not settle it.",
+    niveauerneTitel: 'The levels',
+    niveauerne: "1: partner's points, the rule of 11 and 12 and the length from the lead; 2: the signals and Choose the card; 3: first discard, delayed signal and \"can't tell\"; 4: the bidding narrows the answer; 5: ambiguous signals.",
     iDag: "Today's session has four tasks: first at most two exercises for review, then tasks at your level. The session counts in your streak when the status is shown.",
     vaelgNiveau: 'Here you practise one level at a time: four tasks of the level you choose, without review. The answers count in the statistics, but give no XP and no streak and do not change your adapted level.',
     start: 'The session takes a few minutes. After each answer the solution is shown with the explanation, and Next task moves on.',

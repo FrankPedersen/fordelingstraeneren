@@ -15,12 +15,12 @@ afterEach(() => {
 });
 
 describe('Vælg niveau på Modspils forside', () => {
-  it('kortet har fem knapper, én ⓘ og mærket Dit niveau; et tryk starter en session uden at skrive', () => {
+  it('fem knapper, dit niveau markeret og kun én ⓘ på siden; et tryk starter en session uden at skrive', () => {
     render(<ModspilScreen />);
-    const card = screen.getByRole('region', { name: 'Vælg niveau' });
+    const card = screen.getByRole('group', { name: /valgt niveau/ });
     expect(card.querySelectorAll('button[data-level]').length).toBe(5);
-    expect(card.querySelectorAll('[aria-label^="Hjælp"]').length).toBe(1);
-    expect(card.textContent).toContain('Dit niveau');
+    expect(document.querySelectorAll('[aria-label^="Hjælp"]').length).toBe(1);
+    expect(card.querySelector('[aria-current]')?.getAttribute('aria-label')).toBe('Niveau 1 · Dit niveau');
     fireEvent.click(card.querySelector('button[data-level="1"]')!);
     expect(screen.getByText('Niveau 1 valgt')).toBeTruthy();
     expect(localStorage.getItem('modspil:v1')).toBeNull();
@@ -29,6 +29,6 @@ describe('Vælg niveau på Modspils forside', () => {
   it('findes på engelsk', () => {
     setLang('en');
     render(<ModspilScreen />);
-    expect(screen.getByRole('region', { name: 'Choose level' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: /chosen level/ })).toBeTruthy();
   });
 });

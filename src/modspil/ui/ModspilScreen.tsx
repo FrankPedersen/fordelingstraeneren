@@ -7,7 +7,6 @@ import { getLang } from '../../i18n';
 import { Info, InfoList } from '../../ui/Info';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
-import { VaelgNiveau } from '../../ui/VaelgNiveau';
 import type { Niveau } from '../model/generator';
 import { bedoemUdspil, hentDatasaet, lavFindUdspil, type Datasaet, type FindUdspilOpgave, type UdspilSvar } from '../model/findUdspil';
 import { profilNavn } from '../model/metoder';
@@ -280,8 +279,21 @@ function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
     <>
       <header className="screen-head">
         <h1>{T.titel}</h1>
-        <Info topic={T.titel}>{T.hjaelp.skaerm}</Info>
-        <span className="ms-niveau">{T.niveau(saved.level)}</span>
+        {/* Forsidens eneste ⓘ: kortenes forklaringer står her som emner (Franks ønske 24. december 2026). */}
+        <Info topic={T.titel}>
+          <InfoList
+            topics={[
+              { id: 'modspil', title: T.titel, text: T.hjaelp.skaerm },
+              { id: 'svarene', title: T.hjaelp.svareneTitel, text: T.hjaelp.svarene },
+              { id: 'i-dag', title: T.iDag, text: T.hjaelp.iDag },
+              { id: 'start', title: T.start, text: T.hjaelp.start },
+              { id: 'vaelg-niveau', title: T.vaelgNiveau, text: T.hjaelp.vaelgNiveau },
+              { id: 'niveauerne', title: T.hjaelp.niveauerneTitel, text: T.hjaelp.niveauerne },
+              { id: 'metoderne', title: T.metoder, text: T.hjaelp.metoder },
+              { id: 'indstillinger', title: T.indstillinger, text: T.hjaelp.indstillinger },
+            ]}
+          />
+        </Info>
       </header>
       <div className={`stats ${SPALTE.venstre}`}>
         <div className="stat">
@@ -294,34 +306,33 @@ function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
         </div>
       </div>
       <section className={`card ${SPALTE.venstre}`} aria-labelledby="ms-i-dag">
-        <div className="with-info">
-          <h2 id="ms-i-dag">{T.iDag}</h2>
-          <Info topic={T.iDag}>
-            <InfoList
-              topics={[
-                { id: 'i-dag', title: T.iDag, text: T.hjaelp.iDag },
-                { id: 'start', title: T.start, text: T.hjaelp.start },
-              ]}
-            />
-          </Info>
-        </div>
+        <h2 id="ms-i-dag">{T.iDag}</h2>
         <p>{T.dagensPlan(repetition, ANTAL_OPGAVER, saved.level)}</p>
         {saved.streak.lastDay === today && <p className="ms-note">{T.gennemfoertIDag}</p>}
         <button type="button" className="btn primary wide" onClick={onStart}>
           {T.start}
         </button>
+        {/* Vælg niveau (SPEC-vaelg-niveau.md): fem knapper på én linje lige under dagens session. */}
+        <div className="ms-vaelg" role="group" aria-labelledby="ms-vaelg-titel">
+          <p id="ms-vaelg-titel">{T.vaelgNiveauTekst}</p>
+          <div className="ms-vaelg-liste">
+            {([1, 2, 3, 4, 5] as const).map((level) => (
+              <button
+                key={level}
+                type="button"
+                className="btn"
+                data-level={level}
+                aria-label={level === saved.level ? `${T.niveauKnap(level)} · ${T.ditNiveau}` : T.niveauKnap(level)}
+                aria-current={level === saved.level || undefined}
+                onClick={() => onValg(level)}
+              >
+                {level}
+              </button>
+            ))}
+          </div>
+        </div>
         <p className="ms-note">{T.egetSpor}</p>
       </section>
-      <VaelgNiveau
-        className={SPALTE.venstre}
-        title={T.vaelgNiveau}
-        text={T.vaelgNiveauTekst}
-        levels={([1, 2, 3, 4, 5] as const).map((level) => ({ level, label: T.niveauKnap(level), name: T.niveauNavne[level] }))}
-        current={saved.level}
-        currentTag={T.ditNiveau}
-        help={T.hjaelp.vaelgNiveau}
-        onStart={(niveau) => onValg(niveau as Niveau)}
-      />
       {msExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={T.data}>
           <p className="ms-note">{T.eksportPaamindelse}</p>
@@ -331,17 +342,7 @@ function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
         </section>
       )}
       <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="ms-metoder">
-        <div className="with-info">
-          <h2 id="ms-metoder">{T.metoder}</h2>
-          <Info topic={T.metoder}>
-            <InfoList
-              topics={[
-                { id: 'metoderne', title: T.metoder, text: T.hjaelp.metoder },
-                { id: 'indstillinger', title: T.indstillinger, text: T.hjaelp.indstillinger },
-              ]}
-            />
-          </Info>
-        </div>
+        <h2 id="ms-metoder">{T.metoder}</h2>
         <p>{T.dinProfil(getLang() === 'en' ? navn.tekstEn : navn.tekst)}</p>
         <button type="button" className="btn" onClick={onSettings}>
           {T.indstillinger}
