@@ -77,10 +77,7 @@ describe('Placeringerne fra session 4a', () => {
     },
     'farvebehandling/palads': { 'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse'], 'Hjælp: Paladset': null },
     modspil: {
-      'Hjælp: Modspil': null,
-      'Hjælp: I dag': ['I dag', 'Start dagens session'],
-      'Hjælp: Vælg niveau': null,
-      'Hjælp: Metoderne': ['Metoderne', 'Indstillinger'],
+      'Hjælp: Modspil': ['Modspil', 'Svarene', 'I dag', 'Start dagens session', 'Vælg niveau', 'Niveauerne', 'Metoderne', 'Indstillinger'],
     },
     'modspil/indstillinger': {
       'Hjælp: Indstillinger': null,
