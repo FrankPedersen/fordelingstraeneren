@@ -16,7 +16,12 @@ import App from './App';
 const nodeFs = 'node:fs';
 const fs = (await import(/* @vite-ignore */ nodeFs)) as { readFileSync(path: string, encoding: 'utf8'): string };
 const cwd = (globalThis as unknown as { process: { cwd(): string } }).process.cwd();
-const css = fs.readFileSync(`${cwd}/src/ui/styles.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+// Afstande og hjørner står som variabler fra tokens.css; de slås op, så testen stadig låser målene i px.
+const faelles = new Map([...fs.readFileSync(`${cwd}/src/tokens.css`, 'utf8').matchAll(/(--sg-(?:space|radius)-[\w-]+):([^;]+);/g)].map((m) => [m[1], m[2]]));
+const css = fs
+  .readFileSync(`${cwd}/src/ui/styles.css`, 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/var\((--sg-(?:space|radius)-[\w-]+)\)/g, (hele, navn: string) => faelles.get(navn) ?? hele);
 
 /** Reglerne i en CSS-tekst som [selektor, erklæringer]; en @media-blok springes over og står i `media`. */
 function rules(text: string): { rules: [string, string][]; media: Map<string, string> } {

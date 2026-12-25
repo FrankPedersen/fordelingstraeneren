@@ -22,9 +22,9 @@
     z-index: 50;
     pointer-events: none;
     background: #fff;
-    color: #1a1a1a;
+    color: var(--sg-ink);
     border-radius: 6px;
-    padding: 4px 8px;
+    padding: var(--sg-space-xs) var(--sg-space-sm);
     font-weight: 600;
     white-space: nowrap;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
@@ -45,7 +45,7 @@
     opacity: 0;
     animation: kb-saml 0.8s ease-in forwards;
   }
-  .kb-stik span { background: #fff; color: #1a1a1a; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+  .kb-stik span { background: #fff; color: var(--sg-ink); border-radius: 6px; padding: var(--sg-space-xxs) 6px; white-space: nowrap; }
   .kb-stik-N { grid-area: n; }
   .kb-stik-S { grid-area: s; }
   .kb-stik-W { grid-area: v; }

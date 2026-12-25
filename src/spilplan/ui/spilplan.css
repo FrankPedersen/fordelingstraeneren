@@ -543,7 +543,7 @@
  */
 @media (min-width: 1000px) {
   .sp-opgave.cols {
-    gap: 0 24px;
+    gap: 0 var(--sg-space-xl);
   }
 
   .sp-spm {

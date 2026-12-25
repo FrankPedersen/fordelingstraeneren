@@ -818,15 +818,15 @@
 @media (min-width: 1000px) {
   .screen.ms-screen:has(.ms-opgave) {
     max-width: calc(var(--wide-width) + 64px);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 
   .ms-opgave {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
-    gap: var(--space-16) 24px;
+    gap: var(--space-16) var(--sg-space-xl);
   }
 
   .ms-hoved {
