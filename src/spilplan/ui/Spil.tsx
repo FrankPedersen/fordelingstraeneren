@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Card } from '../../domain/cards';
 import { getLang } from '../../i18n';
 import { mulberry32 } from '../../engine/rng';
+import { Kortflade } from './Kortflade';
 import { flyvKort } from '../../ui/flyvKort';
 import { BoardColumn } from '../../ui/BoardColumn';
 import { SuitText } from '../../ui/SuitText';
@@ -84,18 +85,9 @@ export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt, vifte }: { kort: r
     return (
       <span className="sp-vifte">
         {sorteret.map((k) => {
-          const hjoerne = (
-            <>
-              <span>{rangTekst(k)}</span>
-              <SuitText text={'♠♥♦♣'[FARVER.indexOf(k[0])]} />
-            </>
-          );
           return (
             <button key={k} type="button" className="sp-spilkort sp-vkort" aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={(e) => onVaelg(k, e.currentTarget)}>
-              <span className="sp-vflade" aria-hidden="true">
-                <span className="sp-vhj">{hjoerne}</span>
-                <span className="sp-vhj sp-vbund">{hjoerne}</span>
-              </span>
+              <Kortflade kort={k} rang={rangTekst(k)} />
             </button>
           );
         })}
@@ -204,7 +196,7 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
   return (
     <>
       <BoardColumn>
-        <section className="card sp-bordkort sp-spilbord">
+        <section className={vifte ? 'card sp-bordkort sp-spilbord sp-kortbord' : 'card sp-bordkort sp-spilbord'}>
           <span className="eyebrow">
             <SuitText text={T.kontraktLinje(kontraktNavn(o.kontrakt))} />
           </span>
