@@ -853,15 +853,15 @@
   color: var(--card-red);
 }
 
-/* Dagens spil: hånden som store overlappende kort (SPEC-dagens-spil.md). Hvert kort har en trykflade på 44 px, og
-   kortets flade går ind under det næste. På smalle skærme brydes rækken; fra 600 px står alle kort på én række. */
+/* Dagens spil: hånden som spillekort (SPEC-dagens-spil.md). Hvert kort har en trykflade på mindst 44 px, og kortets
+   flade går lidt ind under det næste, så symboler og billeder kan ses. Rækken brydes, hvor der ikke er plads. */
 .sp-vifte {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-4) 0;
   width: 100%;
-  padding-right: var(--space-12);
+  padding-right: var(--space-14);
   box-sizing: border-box;
   font-variant-numeric: tabular-nums;
 }
@@ -870,7 +870,7 @@
   position: relative;
   flex: 0 0 var(--touch-min);
   min-width: 0;
-  height: 76px;
+  height: 86px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-12);
@@ -880,10 +880,11 @@
 .sp-vflade {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 56px;
+  width: 58px;
   box-sizing: border-box;
+  overflow: hidden;
   border: 1px solid var(--card-edge);
-  border-radius: var(--radius-12);
+  border-radius: 8px;
   background: var(--card-face);
   color: var(--card-ink);
 }
@@ -903,38 +904,81 @@
 .sp-vhj {
   position: absolute;
   top: var(--space-4);
-  left: var(--space-4);
+  left: var(--space-2);
   display: grid;
   justify-items: center;
-  min-width: 1.2em;
-  font-size: 1.2rem;
+  width: 1.3em;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .sp-vbund {
-  display: none;
+  top: auto;
+  bottom: var(--space-4);
+  transform: rotate(180deg);
+}
+
+.sp-vmidte {
+  position: absolute;
+  inset: 13% 30% 13% 40%;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.sp-vprik {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.sp-vvendt {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.sp-ves {
+  font-size: 2rem;
+}
+
+.sp-vbillede {
+  position: absolute;
+  top: 12%;
+  left: 30%;
+  width: 66%;
+  height: 76%;
+  object-fit: fill;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.sp-vifte .sp-vkort:disabled .sp-vbillede {
+  filter: brightness(0.82);
 }
 
 .sp-vifte .suit-red {
   color: var(--card-red);
 }
 
+/* Kortene på det grønne felt er små hvide kort. */
+.sp-kortbord .sp-felt .kb-kort {
+  padding: var(--space-4) var(--space-6);
+  border-radius: 6px;
+  background: var(--card-face);
+  color: var(--card-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+  white-space: nowrap;
+}
+
+.sp-kortbord .sp-felt .suit-red {
+  color: var(--card-red);
+}
+
 @media (min-width: 600px) {
-  .sp-vifte {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, var(--touch-min));
-  }
-
   .sp-vifte .sp-vkort {
-    height: 104px;
+    flex-basis: 52px;
+    height: 98px;
   }
 
-  .sp-vbund {
-    top: auto;
-    bottom: var(--space-4);
-    display: grid;
-    transform: rotate(180deg);
+  .sp-vflade {
+    width: 66px;
   }
 }
