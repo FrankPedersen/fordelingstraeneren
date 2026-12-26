@@ -6,7 +6,7 @@
 //
 // Kræver Node 22+ og Chrome eller Edge.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -72,6 +72,11 @@ const åbn = async (skærm, bredde, højde = 900) => {
 };
 const MÅL = `(() => {
   const f = document.querySelector('footer.site-footer');
+  const foldet = [...f.querySelectorAll('details')].map((d) => !d.open);
+  const faner = [...f.querySelectorAll('summary')].map((s) => s.tabIndex);
+  const lukket = Math.round(f.getBoundingClientRect().height);
+  const greb = [...f.querySelectorAll('summary')].map((s) => Math.round(s.getBoundingClientRect().height));
+  [...f.querySelectorAll('details')].forEach((d) => { d.open = true; });
   const t = (e) => e.textContent.replace(/\\s+/g, ' ').trim();
   const k = (e) => e.getBoundingClientRect();
   const cs = getComputedStyle(f);
@@ -83,27 +88,27 @@ const MÅL = `(() => {
   const titel = f.querySelector('nav h2');
   const logoCs = getComputedStyle(logo);
   return {
-    højde: Math.round(k(f).height),
+    foldet, faner, greb, højde: lukket,
     kolonner: [...f.querySelectorAll('nav')].map((n) => ({ titel: t(n.querySelector('h2')), links: [...n.querySelectorAll('a')].map((a) => [t(a), a.getAttribute('href')]) })),
     polstring: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(' '),
     skrift: cs.fontSize + '/' + cs.lineHeight,
     hjørne: cs.borderTopLeftRadius,
     logo: [Math.round(k(logo).width), Math.round(k(logo).height), logoCs.fontSize],
     rækker: li.map((a) => Math.round(k(a).height)),
-    afstand: Math.round(k(li[1]).top - k(li[0]).bottom),
     titel: getComputedStyle(titel).fontSize + '/' + getComputedStyle(titel).lineHeight,
     samme: Math.abs((k(knap).top + k(knap).height / 2) - (k(navn).top + k(navn).height / 2)) < 2,
     knapHøjde: Math.round(k(knap).height),
     knap: knap.innerText.replace(/\\s+/g, ' ').trim(),
-    linje: f.querySelector('.site-footer-about p').getClientRects().length > 0,
     legal: f.querySelector('.site-footer-legal').innerText.replace(/\\s+/g, ' ').trim(),
     ud: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     tekst: t(f),
   };
 })()`;
+// Den fælles liste (src/ui/topbjaelke.json), som topbjælken også bruger.
+const FAELLES = JSON.parse(readFileSync(new URL('../src/ui/topbjaelke.json', import.meta.url), 'utf8'));
 const KOLONNER = JSON.stringify([
-  { titel: 'Trænere', links: [['Konventionstræner', '/konventionstraener/'], ['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Modspil', '/fordelingstraeneren/#modspil'], ['Post Mortem', '/postmortem/'], ['Bridgelove', '/bridgelove/']] },
-  { titel: 'Opslag', links: [['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/'], ['Bridgelove', '/bridgelove/']] },
+  ...FAELLES.omraader.map((o) => ({ titel: o.navn.da, links: FAELLES.traenere.filter((p) => p.omraade === o.id).map((p) => [p.navn.da, p.href]) })),
+  { titel: FAELLES.grupper.opslag.fod.da, links: FAELLES.opslag.map((p) => [p.navn.da, p.href]) },
 ]);
 
 try {
@@ -113,17 +118,19 @@ try {
       const f = await kør(MÅL);
       const hvor = `${skærm || 'forsiden'} ved ${bredde} px`;
       tjek(JSON.stringify(f.kolonner) === KOLONNER, `${hvor}: Trænere og Opslag i rigtig rækkefølge`, JSON.stringify(f.kolonner));
-      tjek(f.skrift === '14px/20px' && f.titel === '11px/16px' && f.hjørne === '20px', `${hvor}: 14/20 px, titler 11/16 px og hjørner 20 px`, JSON.stringify([f.skrift, f.titel, f.hjørne]));
+      tjek(f.skrift === '14px/20px' && f.titel === (bredde === 1280 ? '14px/20px' : '16px/24px') && f.hjørne === '24px', `${hvor}: tekst 14/20 px, titler ${bredde === 1280 ? '14/20' : '16/24'} px og hjørner 24 px`, JSON.stringify([f.skrift, f.titel, f.hjørne]));
       tjek(!/bridgeentusiast|Skriv til mig/.test(f.tekst), `${hvor}: Om mig og Kontakt er væk`, f.tekst.slice(0, 120));
       if (bredde === 1280) {
-        tjek(f.polstring === '24px 28px 18px 28px' && f.logo[0] === 32 && f.logo[2] === '12px' && f.afstand === 4 && f.knapHøjde === 36 && f.linje, `${hvor}: polstring 24/28 px, logo 32 px, 4 px mellem links, knappen 36 px og linjen`, JSON.stringify([f.polstring, f.logo, f.afstand, f.knapHøjde, f.linje]));
-        tjek(f.legal === '© 2026 Frank Pedersen' && f.knap === 'Om mig og kontakt →', `${hvor}: ©-linjen og knappen med pil`, JSON.stringify([f.legal, f.knap]));
+        tjek(f.polstring === '24px 24px 24px 24px' && f.logo[0] === 32 && f.knapHøjde === 44, `${hvor}: polstring 24 px, logo 32 px og knappen 44 px`, JSON.stringify([f.polstring, f.logo, f.knapHøjde]));
+        tjek(f.foldet.every((x) => !x) && f.faner.every((x) => x === -1), `${hvor}: grupperne står åbne og kan ikke foldes`, JSON.stringify([f.foldet, f.faner]));
+        tjek(f.rækker.every((h) => h >= 28), `${hvor}: alle links har mindst 28 px rækkehøjde`, f.rækker.join());
       } else {
-        tjek(f.polstring === '18px 18px 14px 18px' && f.logo[0] === 30 && f.logo[2] === '11px' && f.afstand === 2 && !f.linje, `${hvor}: polstring 18 px, logo 30 px, 2 px mellem links og uden linjen`, JSON.stringify([f.polstring, f.logo, f.afstand, f.linje]));
+        tjek(f.polstring === '16px 16px 16px 16px' && f.logo[0] === 32, `${hvor}: polstring 16 px og logo 32 px`, JSON.stringify([f.polstring, f.logo]));
         tjek(f.samme && f.knapHøjde >= 44, `${hvor}: logo og knappen på én række, med en trykflade på 44 px`, JSON.stringify([f.samme, f.knapHøjde]));
-        tjek(f.rækker.every((h) => h >= 24), `${hvor}: alle links har mindst 24 px rækkehøjde`, f.rækker.join());
-        tjek(f.legal === '© 2026 Frank Pedersen · Gratis bridgetræning i browseren' && f.knap === 'Om mig og kontakt', `${hvor}: ©-linjen og knappen uden pil`, JSON.stringify([f.legal, f.knap]));
+        tjek(f.foldet.every((x) => x) && f.faner.every((x) => x === 0) && f.højde <= 340, `${hvor}: grupperne er foldet sammen, og sidefoden er højst 340 px`, JSON.stringify([f.foldet, f.faner, f.højde]));
+        tjek(f.greb.every((h) => h >= 44) && f.rækker.every((h) => h >= 44), `${hvor}: grupper og links har mindst 44 px trykflade`, JSON.stringify([f.greb, f.rækker]));
       }
+      tjek(f.legal === '© 2026 Frank Pedersen. Alle rettigheder forbeholdes' && f.knap === 'Om mig og kontakt', `${hvor}: ©-linjen og knappen`, JSON.stringify([f.legal, f.knap]));
       tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
     }
     await åbn(skærm, 320, 700);

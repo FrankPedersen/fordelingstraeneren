@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { setLang } from './i18n';
 import { Footer } from './ui/Footer';
 
@@ -42,7 +42,7 @@ describe('Sidefoden', () => {
       ['Bridgeordbog', '/ordbog/'],
       ['Scoring i bridge', '/scoring/'],
     ]);
-    expect(document.querySelector('.site-footer-legal')?.textContent).toContain('© 2026 Frank Pedersen');
+    expect(document.querySelector('.site-footer-legal')?.textContent).toBe('© 2026 Frank Pedersen. Alle rettigheder forbeholdes');
   });
 
   it('har ikke længere afsnittene Om mig og Kontakt; de står på om-mig-siden', () => {
@@ -53,7 +53,22 @@ describe('Sidefoden', () => {
     expect(within(footer).queryByRole('link', { name: 'Skriv til mig' })).toBeNull();
     expect(footer.textContent).not.toMatch(/bridgeentusiast/);
     expect(footer.querySelector('a[href^="mailto:"]')).toBeNull();
-    expect(within(footer).getByText('Gratis bridgetræning i browseren. Lavet af Frank Pedersen.')).toBeTruthy();
+  });
+
+  it.each([
+    ['foldet sammen under 1000 px', false, 0],
+    ['åbne fra 1000 px uden at kunne nås med Tab', true, -1],
+  ])('har grupperne %s', (_navn, bred, tab) => {
+    vi.stubGlobal('matchMedia', () => ({ matches: bred, addEventListener() {}, removeEventListener() {} }));
+    try {
+      render(<Footer />);
+      const grupper = [...document.querySelectorAll<HTMLDetailsElement>('footer details')];
+      expect(grupper).toHaveLength(4);
+      expect(grupper.map((d) => d.open)).toEqual([bred, bred, bred, bred]);
+      expect(grupper.map((d) => d.querySelector('summary')?.tabIndex)).toEqual([tab, tab, tab, tab]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('er på engelsk uden dansk', () => {
@@ -64,7 +79,7 @@ describe('Sidefoden', () => {
     expect(links('Play and defence').map((l) => l[0])).toEqual(['Suit combinations', 'Game plan', 'Defence']);
     expect(links('Counting and laws').map((l) => l[0])).toEqual(['Distribution', 'Point count', 'Laws of bridge']);
     expect(links('Analysis and reference').map((l) => l[0])).toEqual(['Post Mortem', 'Suit analysis', 'Bridge dictionary', 'Scoring in bridge']);
-    expect(document.querySelector('footer')?.textContent).toContain('Free bridge training in the browser. Made by Frank Pedersen.');
+    expect(document.querySelector('footer')?.textContent).toContain('All rights reserved');
     expect(document.querySelector('footer')?.textContent).not.toMatch(/[æøåÆØÅ]/);
   });
 });
