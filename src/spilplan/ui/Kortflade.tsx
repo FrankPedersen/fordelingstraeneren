@@ -1,12 +1,10 @@
 /**
  * Forsiden af et spillekort (Dagens spil): hjørnetal med danske bogstaver, talkort med det rigtige antal
- * farvesymboler og billedkort med tegning (kort/LICENS.md). Kun pynt; knappen omkring bærer kortets navn.
+ * farvesymboler og billedkort med flad tegning (Billedkort.tsx). Kun pynt; knappen omkring bærer kortets navn.
  */
 import type { Kort } from '../dds/dds';
+import { Billedkort } from './Billedkort';
 import { SuitText } from '../../ui/SuitText';
-
-const billeder = import.meta.glob<string>('./kort/*.webp', { eager: true, query: '?url', import: 'default' });
-const BILLED: Record<string, string> = { J: 'B', Q: 'D', K: 'K' };
 
 /** Symbolernes pladser som på et rigtigt kort: [vandret, lodret] i procent af kortets midte. */
 const V = 0;
@@ -31,7 +29,7 @@ export const PLADSER: Record<string, [number, number][]> = {
 
 export function Kortflade({ kort, rang }: { kort: Kort; rang: string }) {
   const symbol = '♠♥♦♣'['SHDC'.indexOf(kort[0])];
-  const billede = BILLED[kort[1]] && billeder[`./kort/${BILLED[kort[1]]}${kort[0]}.webp`];
+  const billede = kort[1] === 'K' || kort[1] === 'Q' || kort[1] === 'J' ? kort[1] : null;
   const hjoerne = (
     <>
       <span>{rang}</span>
@@ -44,7 +42,7 @@ export function Kortflade({ kort, rang }: { kort: Kort; rang: string }) {
     <span className="sp-vflade" aria-hidden="true">
       <span className="sp-vhj">{hjoerne}</span>
       {billede ? (
-        <img className="sp-vbillede" src={billede} alt="" />
+        <Billedkort rang={billede} roed={kort[0] === 'H' || kort[0] === 'D'} />
       ) : (
         <span className={kort[1] === 'A' ? 'sp-vmidte sp-ves' : 'sp-vmidte'}>
           {PLADSER[kort[1]].map(([x, y]) => (

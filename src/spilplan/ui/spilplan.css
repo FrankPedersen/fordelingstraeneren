@@ -944,14 +944,47 @@
 }
 
 .sp-vbillede {
+  --bk-kuloer: var(--card-ink);
   position: absolute;
-  top: 12%;
+  top: 10%;
   left: 30%;
   width: 66%;
-  height: 76%;
-  object-fit: fill;
-  background: #fff;
-  border-radius: 3px;
+  height: 80%;
+}
+
+.sp-vroed {
+  --bk-kuloer: var(--card-red);
+}
+
+.bk-bund {
+  fill: color-mix(in srgb, #f2b233 16%, #fff);
+}
+
+.bk-dragt {
+  fill: var(--bk-kuloer);
+}
+
+.bk-guld {
+  fill: #f2b233;
+}
+
+.bk-hud {
+  fill: #f6cfae;
+}
+
+.bk-haar {
+  fill: #6b4630;
+}
+
+.bk-streg {
+  fill: #1c1f26;
+}
+
+.bk-smil {
+  fill: none;
+  stroke: #8a4a3a;
+  stroke-width: 1.3;
+  stroke-linecap: round;
 }
 
 .sp-vifte .sp-vkort:disabled .sp-vbillede {
