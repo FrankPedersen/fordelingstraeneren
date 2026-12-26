@@ -35,7 +35,9 @@ export function Kortflade({ kort, rang }: { kort: Kort; rang: string }) {
   const hjoerne = (
     <>
       <span>{rang}</span>
-      <SuitText text={symbol} />
+      <span className="sp-vsymbol">
+        <SuitText text={symbol} />
+      </span>
     </>
   );
   return (

@@ -854,7 +854,7 @@
 }
 
 /* Dagens spil: hånden som spillekort (SPEC-dagens-spil.md). Hvert kort har en trykflade på mindst 44 px, og kortets
-   flade går lidt ind under det næste, så symboler og billeder kan ses. Rækken brydes, hvor der ikke er plads. */
+   flade går lidt ind under det næste, så symboler og billeder kan ses. En hånd står på højst to rækker (7 + 6). */
 .sp-vifte {
   display: flex;
   flex-wrap: wrap;
@@ -868,9 +868,9 @@
 
 .sp-vifte .sp-vkort {
   position: relative;
-  flex: 0 0 var(--touch-min);
+  flex: 0 0 min(var(--touch-min), 14.28%);
   min-width: 0;
-  height: 86px;
+  height: 68px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-12);
@@ -880,7 +880,7 @@
 .sp-vflade {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 58px;
+  width: calc(100% + var(--space-14));
   box-sizing: border-box;
   overflow: hidden;
   border: 1px solid var(--card-edge);
@@ -908,9 +908,13 @@
   display: grid;
   justify-items: center;
   width: 1.3em;
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1;
+}
+
+.sp-vsymbol {
+  font-size: 0.75em;
 }
 
 .sp-vbund {
@@ -922,7 +926,7 @@
 .sp-vmidte {
   position: absolute;
   inset: 13% 30% 13% 40%;
-  font-size: 0.8rem;
+  font-size: 0.52rem;
   line-height: 1;
 }
 
@@ -936,7 +940,7 @@
 }
 
 .sp-ves {
-  font-size: 2rem;
+  font-size: 1.2rem;
 }
 
 .sp-vbillede {
@@ -958,6 +962,13 @@
   color: var(--card-red);
 }
 
+/* Nords og Syds hænder fylder bordets bredde, så kortene kan fordeles på den. */
+.sp-kortbord .sp-nord,
+.sp-kortbord .sp-syd,
+.sp-kortbord .sp-vifte {
+  justify-self: stretch;
+}
+
 /* Kortene på det grønne felt er små hvide kort. */
 .sp-kortbord .sp-felt .kb-kort {
   padding: var(--space-4) var(--space-6);
@@ -974,11 +985,27 @@
 
 @media (min-width: 600px) {
   .sp-vifte .sp-vkort {
-    flex-basis: 52px;
+    flex-basis: min(52px, 14.28%);
     height: 98px;
   }
 
-  .sp-vflade {
-    width: 66px;
+  .sp-vhj {
+    font-size: 1rem;
+    line-height: 1.05;
+  }
+
+  .sp-vmidte {
+    font-size: 0.65rem;
+  }
+
+  .sp-ves {
+    font-size: 1.5rem;
+  }
+}
+
+/* På telefonen er feltet lavere, så bordet fylder mindre. */
+@media (max-width: 599.98px) {
+  .sp-kortbord .sp-kompas {
+    min-height: 108px;
   }
 }
