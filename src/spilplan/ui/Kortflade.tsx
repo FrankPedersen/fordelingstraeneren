@@ -1,6 +1,6 @@
 /**
  * Forsiden af et spillekort (Dagens spil): hjørnetal med danske bogstaver, talkort med det rigtige antal
- * farvesymboler og billedkort med flad tegning (Billedkort.tsx). Kun pynt; knappen omkring bærer kortets navn.
+ * farvesymboler og billedkort i 1920-stil (Billedkort.tsx). Kun pynt; knappen omkring bærer kortets navn.
  */
 import type { Kort } from '../dds/dds';
 import { Billedkort } from './Billedkort';
