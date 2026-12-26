@@ -1019,7 +1019,7 @@ textarea {
 }
 
 .playing-card.red {
-  color: var(--suit-red);
+  color: var(--card-red);
 }
 
 .playing-card.back {
