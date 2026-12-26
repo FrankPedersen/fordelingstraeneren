@@ -29,7 +29,7 @@
     white-space: nowrap;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   }
-  .kb-flyver.kb-roed { color: var(--suit-red); }
+  .kb-flyver.kb-roed { color: var(--card-red); }
   .sp-spilbord .sp-k-n .kb-kort, .sp-spilbord .sp-k-s .kb-kort { animation: kb-skjult 0.35s; }
   .sp-spilbord .sp-k-v .kb-kort, .sp-spilbord .sp-k-oe .kb-kort { animation-delay: 0.35s; }
 
