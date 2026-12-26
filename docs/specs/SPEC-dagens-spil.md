@@ -13,7 +13,7 @@ Godkendt af Frank 23. december 2026. Bygget på grenen `dagens-spil`.
 
 ## Hånden som kort (24. december 2026, Franks ønske)
 
-Nords og Syds hænder vises som store kort, der overlapper (rang og farve i hjørnet, ♠ ♥ ♦ ♣), i stedet for de fire linjer i docs/DESIGN.md, "Hænder og bord". Kun Dagens spil. Kortene ligner rigtige spillekort (25. december 2026): talkort har det rigtige antal symboler, og knægt, dame og konge har tegninger (public domain, `src/spilplan/ui/kort/LICENS.md`); bogstaverne er de danske E, K, D og B. Fra 600 px står hånden på én række; på smallere skærme brydes den, så hvert kort har en trykflade på 44 px. Kort, der ikke kan spilles nu, er dæmpede, og de lovlige har en markeret kant.
+Nords og Syds hænder vises som store kort, der overlapper (rang og farve i hjørnet, ♠ ♥ ♦ ♣), i stedet for de fire linjer i docs/DESIGN.md, "Hænder og bord". Kun Dagens spil. Kortene ligner rigtige spillekort (25. december 2026): talkort har det rigtige antal symboler, og knægt, dame og konge har tegninger (public domain, `src/spilplan/ui/kort/LICENS.md`); bogstaverne er de danske E, K, D og B. En hånd står på højst to rækker, 7 + 6 (26. december 2026, Franks ønske); på de smalleste skærme er trykfladen derfor smallere end 44 px (ca. 35 px ved 320 px, 68 px høj). Kort, der ikke kan spilles nu, er dæmpede, og de lovlige har en markeret kant.
 
 ## Spillene
 
