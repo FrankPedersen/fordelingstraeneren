@@ -178,7 +178,7 @@ p {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--sg-space-lg);
   padding: calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
 }
 
@@ -186,7 +186,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .spacer {
@@ -196,7 +196,7 @@ p {
 .card {
   display: grid;
   gap: 10px;
-  padding: 16px;
+  padding: var(--sg-space-lg);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -206,8 +206,8 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px 10px 16px;
+  gap: var(--sg-space-md);
+  padding: 10px var(--sg-space-md) 10px var(--sg-space-lg);
   background: var(--surface-2);
   border-radius: var(--radius-12);
 }
@@ -228,7 +228,7 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: 56px;
   padding: 0 20px;
   border: 1px solid var(--line);
@@ -265,7 +265,7 @@ p {
 
 .btn.small-btn {
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--sg-space-lg);
 }
 
 .btn.wide {
@@ -277,7 +277,7 @@ p {
 .eksport-import {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .eksport-import > .btn {
@@ -316,12 +316,12 @@ p {
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .stat {
   display: grid;
-  padding: 14px 16px;
+  padding: 14px var(--sg-space-lg);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -360,7 +360,7 @@ p {
 .session-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .phase {
@@ -390,7 +390,7 @@ p {
 
 .task {
   display: grid;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .prompt {
@@ -406,16 +406,16 @@ p {
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .choice {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: 64px;
-  padding: 16px 8px;
+  padding: var(--sg-space-lg) var(--sg-space-sm);
   background: var(--surface);
   border: 2px solid var(--line);
   border-radius: var(--radius-12);
@@ -452,14 +452,14 @@ p {
 .choice-facit {
   display: grid;
   justify-items: center;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
 
 .badge {
   display: inline-block;
-  padding: 2px 10px;
+  padding: var(--sg-space-xxs) 10px;
   border-radius: var(--radius-pill);
   background: var(--ok);
   color: var(--surface);
@@ -469,8 +469,8 @@ p {
 
 .feedback {
   display: grid;
-  gap: 8px;
-  padding: 14px 16px;
+  gap: var(--sg-space-sm);
+  padding: 14px var(--sg-space-lg);
   border-radius: var(--radius-12);
 }
 
@@ -507,7 +507,7 @@ p {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--sg-space-xs);
 }
 
 .skyline-bars {
@@ -625,7 +625,7 @@ p {
 .keypad-keys {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .key {
@@ -657,7 +657,7 @@ p {
   align-items: center;
   gap: 10px;
   min-height: 48px;
-  padding: 4px 6px 4px 12px;
+  padding: var(--sg-space-xs) 6px var(--sg-space-xs) var(--sg-space-md);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
@@ -700,7 +700,7 @@ p {
 
 .facit {
   display: grid;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .facit-table {
@@ -711,7 +711,7 @@ p {
 
 .facit-table th,
 .facit-table td {
-  padding: 6px 4px;
+  padding: 6px var(--sg-space-xs);
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
@@ -733,7 +733,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--sg-space-lg);
 }
 
 .status {
@@ -751,13 +751,13 @@ p {
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   width: 100%;
   margin: 0;
 }
 
 .facts div {
-  padding: 8px 12px;
+  padding: var(--sg-space-sm) var(--sg-space-md);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
@@ -809,7 +809,7 @@ p {
 
 .summary th,
 .summary td {
-  padding: 6px 4px;
+  padding: 6px var(--sg-space-xs);
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
@@ -828,7 +828,7 @@ p {
 
 .dialog {
   display: grid;
-  gap: 12px;
+  gap: var(--sg-space-md);
   width: 100%;
   max-width: 448px;
   margin: 0 auto;
@@ -871,7 +871,7 @@ p {
 
 .memory {
   display: grid;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   width: 100%;
 }
 
@@ -880,7 +880,7 @@ p {
 }
 
 .hint {
-  padding: 12px 16px;
+  padding: var(--sg-space-md) var(--sg-space-lg);
   background: var(--surface-2);
   border-radius: var(--radius-12);
 }
@@ -893,7 +893,7 @@ p {
 .memory-box {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .route-room {
@@ -911,15 +911,15 @@ p {
 .route-stations {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .choice.station {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: 52px;
-  padding: 10px 12px;
+  padding: 10px var(--sg-space-md);
   text-align: left;
   font-weight: 600;
 }
@@ -940,13 +940,13 @@ p {
 
 .field {
   display: grid;
-  gap: 4px;
+  gap: var(--sg-space-xs);
 }
 
 input,
 textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px var(--sg-space-md);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
@@ -965,7 +965,7 @@ textarea {
 
 .stations {
   display: grid;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -977,7 +977,7 @@ textarea {
   gap: 10px;
   width: 100%;
   min-height: 52px;
-  padding: 8px 10px;
+  padding: var(--sg-space-sm) 10px;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -987,7 +987,7 @@ textarea {
 .station-editor {
   display: grid;
   gap: 10px;
-  padding: 12px 4px 4px;
+  padding: var(--sg-space-md) var(--sg-space-xs) var(--sg-space-xs);
 }
 
 .loft-row {
@@ -1011,7 +1011,7 @@ textarea {
   aspect-ratio: 5 / 7;
   background: #ffffff;
   border: 1px solid #c9ced6;
-  border-radius: 8px;
+  border-radius: var(--sg-radius-sm);
   color: #1c2330;
   font-size: 1.05rem;
   font-weight: 600;
@@ -1019,7 +1019,7 @@ textarea {
 }
 
 .playing-card.red {
-  color: #c62828;
+  color: var(--card-red);
 }
 
 .playing-card.back {
@@ -1029,7 +1029,7 @@ textarea {
 
 .sorted-hand {
   display: grid;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   padding: 10px 14px;
   background: #ffffff;
   border: 1px solid #c9ced6;
@@ -1080,7 +1080,7 @@ textarea {
   display: grid;
   place-items: end center;
   aspect-ratio: 1;
-  padding: 3px 2px 2px;
+  padding: 3px var(--sg-space-xxs) var(--sg-space-xxs);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -1124,7 +1124,7 @@ textarea {
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0 var(--sg-space-md);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
@@ -1150,16 +1150,16 @@ textarea {
 .album-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .slot {
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 4px;
+  gap: var(--sg-space-xs);
   min-height: 96px;
-  padding: 10px 4px;
+  padding: 10px var(--sg-space-xs);
   background: var(--surface-2);
   border: 1px dashed var(--line);
   border-radius: var(--radius-12);
@@ -1188,7 +1188,7 @@ textarea {
 
 .quiz-options {
   display: grid;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .dialog {
@@ -1306,7 +1306,7 @@ button.cell {
 }
 
 .badge.boss {
-  margin-left: 8px;
+  margin-left: var(--sg-space-sm);
   vertical-align: middle;
   background: var(--ink);
   color: var(--ink-text);
@@ -1322,8 +1322,8 @@ button.cell {
 
 .chart-frame {
   display: grid;
-  gap: 4px;
-  border-radius: 8px;
+  gap: var(--sg-space-xs);
+  border-radius: var(--sg-radius-sm);
 }
 
 .chart svg {
@@ -1402,7 +1402,7 @@ button.cell {
 
 .chart-table th,
 .chart-table td {
-  padding: 4px;
+  padding: var(--sg-space-xs);
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
@@ -1415,7 +1415,7 @@ button.cell {
 /* Lynaflæsning med kortene sorteret efter farve: én blok pr. farve */
 .hand-sorted {
   display: grid;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .choice-btn.selected {
@@ -1429,7 +1429,7 @@ button.cell {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .with-info > .btn {
@@ -1481,10 +1481,10 @@ button.cell {
   z-index: 20;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 8px;
+  gap: var(--sg-space-sm);
   width: min(640px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
-  padding: 14px 16px;
+  padding: 14px var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-16);
   background: var(--surface);
@@ -1498,7 +1498,7 @@ button.cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .info-box-body {
@@ -1523,7 +1523,7 @@ button.cell {
 /* Den samlede ⓘ: en kort liste med fed overskrift pr. emne (SPEC-design-som-forsiden.md, Del 3). */
 .info-list {
   display: grid;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .info-item,
@@ -1534,7 +1534,7 @@ button.cell {
 .info-text {
   display: block;
   flex-basis: 100%;
-  padding: 10px 12px;
+  padding: 10px var(--sg-space-md);
   border-left: 3px solid var(--ink);
   border-radius: var(--radius-12);
   background: var(--surface-2);
@@ -1554,20 +1554,20 @@ button.cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 /* Forsidens grupper (SPEC-navigation.md): afsnit med en overskrift, ikke undermenuer */
 .home-group {
   display: grid;
-  gap: 12px;
-  padding-top: 12px;
+  gap: var(--sg-space-md);
+  padding-top: var(--sg-space-md);
   border-top: 1px solid var(--line);
 }
 
 .home-track {
   display: grid;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 /* Grupperne i én beholder (SPEC-forside-bred.md); under 1000 px står de som før direkte i skærmens kolonne. */
@@ -1587,11 +1587,11 @@ button.cell {
 }
 
 .guide details > :not(summary) {
-  margin-top: 8px;
+  margin-top: var(--sg-space-sm);
 }
 
 .guide ul {
-  margin: 8px 0 0;
+  margin: var(--sg-space-sm) 0 0;
   padding-left: 20px;
 }
 
@@ -1602,7 +1602,7 @@ button.cell {
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--sg-radius-sm);
   background: var(--footer-accent);
   color: var(--footer-bg);
   font-family: var(--font-display);
@@ -1625,7 +1625,7 @@ button.cell {
 .site-footer {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--sg-space-md);
   margin-top: auto;
   padding: 18px 18px 14px;
   background: var(--footer-bg);
@@ -1638,14 +1638,14 @@ button.cell {
 .site-footer-top {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .site-footer-about {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--sg-space-md);
 }
 
 .site-footer-about p {
@@ -1657,7 +1657,7 @@ button.cell {
 .site-footer .site-footer-name {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 16px;
@@ -1670,7 +1670,7 @@ button.cell {
 .site-footer .site-footer-cta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   min-height: 44px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
@@ -1692,17 +1692,17 @@ button.cell {
 .site-footer-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 12px;
+  gap: 6px var(--sg-space-md);
 }
 
 .site-footer-col {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
 }
 
 .site-footer-col h2 {
-  margin: 0 0 2px;
+  margin: 0 0 var(--sg-space-xxs);
   color: #9aa0a6;
   font-family: var(--font-sans);
   font-size: 11px;
@@ -1715,7 +1715,7 @@ button.cell {
 .site-footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sg-space-xxs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1731,14 +1731,14 @@ button.cell {
 }
 
 .site-footer-col a:hover {
-  color: #ffc48f;
+  color: var(--sg-primary-active);
   text-decoration-color: currentColor;
 }
 
 .site-footer .site-footer-legal {
   margin: 0;
   padding-top: 10px;
-  border-top: 1px solid #4a4a4a;
+  border-top: 1px solid var(--sg-body);
   color: #9aa0a6;
   font-size: 12px;
   line-height: 16px;
@@ -1746,8 +1746,8 @@ button.cell {
 
 @media (min-width: 1000px) {
   .site-footer {
-    gap: 16px;
-    padding: 24px 28px 18px;
+    gap: var(--sg-space-lg);
+    padding: var(--sg-space-xl) 28px 18px;
   }
 
   .site-footer-top {
@@ -1755,7 +1755,7 @@ button.cell {
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 20px 48px;
+    gap: 20px var(--sg-space-3xl);
   }
 
   .site-footer-about {
@@ -1793,12 +1793,12 @@ button.cell {
   .site-footer-cols {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 28px;
+    gap: var(--sg-space-lg) 28px;
   }
 
   .site-footer-col,
   .site-footer-col ul {
-    gap: 4px;
+    gap: var(--sg-space-xs);
   }
 
   .site-footer-col a {
@@ -1807,7 +1807,7 @@ button.cell {
   }
 
   .site-footer .site-footer-legal {
-    padding-top: 12px;
+    padding-top: var(--sg-space-md);
   }
 
   .site-footer-legal-extra {
@@ -1821,9 +1821,9 @@ button.cell {
  */
 .track-card {
   display: grid;
-  gap: 8px;
+  gap: var(--sg-space-sm);
   width: 100%;
-  padding: 16px;
+  padding: var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -1841,7 +1841,7 @@ button.cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--sg-space-md);
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.3;
@@ -1849,7 +1849,7 @@ button.cell {
 
 .track-card-body {
   display: grid;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .track-card-arrow,
@@ -1864,13 +1864,13 @@ button.cell {
 .track-card-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 14px;
+  gap: var(--sg-space-xxs) 14px;
   font-size: 0.92rem;
 }
 
 .track-badge {
   justify-self: start;
-  padding: 4px 10px;
+  padding: var(--sg-space-xs) 10px;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1894,7 +1894,7 @@ button.cell {
 /* Forsidens hoved: på en meget smal skærm brydes sprogknappen ned på næste linje i stedet for at dække navnet. */
 .home-head {
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--sg-space-sm);
 }
 
 .home-head h1 {
@@ -1912,10 +1912,10 @@ button.cell {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: start;
-    column-gap: 24px;
+    column-gap: var(--sg-space-xl);
     max-width: var(--home-width);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 
   .screen.home > * {
@@ -1943,7 +1943,7 @@ button.cell {
   /* I dag: teksten til venstre og knappen til højre i samme kort. */
   .home > [aria-labelledby='today'] {
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 24px;
+    column-gap: var(--sg-space-xl);
     align-items: center;
   }
 
@@ -1965,7 +1965,7 @@ button.cell {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 24px;
+    gap: var(--sg-space-xl);
   }
 
   .home .home-group {
@@ -1996,15 +1996,15 @@ button.cell {
 @media (min-width: 1000px) {
   .screen.wide-screen {
     max-width: calc(var(--wide-width) + 64px);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 
   /* Dobbelt klasse, så reglen vinder over containerens egen gap; mellemrummet står som margen under hvert element. */
   .cols.cols {
     display: grid;
     grid-template-columns: var(--board-column) minmax(400px, 1fr);
-    column-gap: 24px;
+    column-gap: var(--sg-space-xl);
     row-gap: 0;
     align-items: start;
     grid-auto-flow: row dense;
@@ -2014,7 +2014,7 @@ button.cell {
   .cols > * {
     grid-column: 2;
     min-width: 0;
-    margin-bottom: var(--wide-gap, 16px);
+    margin-bottom: var(--wide-gap, var(--sg-space-lg));
   }
 
   .cols > .wide-full {
@@ -2032,7 +2032,7 @@ button.cell {
   .wide-right {
     display: grid;
     align-content: start;
-    gap: var(--wide-gap, 16px);
+    gap: var(--wide-gap, var(--sg-space-lg));
     min-width: 0;
   }
 
@@ -2060,7 +2060,7 @@ button.cell {
   .card.cols > .wide-left,
   .card.cols > .wide-right {
     margin-bottom: 0;
-    padding: 16px;
+    padding: var(--sg-space-lg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
@@ -2113,7 +2113,7 @@ button.cell {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
     align-items: start;
-    column-gap: 24px;
+    column-gap: var(--sg-space-xl);
   }
 
   .settings-grid > :not(.card) {
@@ -2133,14 +2133,14 @@ button.cell {
 
   .screen.text-screen {
     max-width: calc(70ch + 64px);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 
   .guide-cols {
     display: grid;
     grid-template-columns: 240px minmax(0, 70ch);
-    column-gap: 32px;
+    column-gap: var(--sg-space-2xl);
     align-items: start;
   }
 
@@ -2150,7 +2150,7 @@ button.cell {
 
   .guide-toc {
     display: grid;
-    gap: 4px;
+    gap: var(--sg-space-xs);
   }
 
   .guide-toc h2 {
@@ -2178,8 +2178,8 @@ button.cell {
 @media (min-width: 1000px) {
   .fb-screen.fb-screen {
     max-width: calc(var(--wide-width) + 64px);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 
   .fb-narrow.fb-session,
@@ -2228,7 +2228,7 @@ button.cell {
     grid-row: span 40;
     margin-bottom: 0;
     gap: var(--space-16);
-    padding: 22px 24px;
+    padding: 22px var(--sg-space-xl);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
@@ -2241,7 +2241,7 @@ button.cell {
    */
   .fb-analysis .card {
     gap: 14px;
-    padding: 22px 24px;
+    padding: 22px var(--sg-space-xl);
   }
 
   .fb-analysis h2 {
@@ -2752,7 +2752,7 @@ button.cell {
   .fb-guide.fb-guide {
     max-width: none;
     grid-template-columns: 240px minmax(0, 70ch);
-    column-gap: 32px;
+    column-gap: var(--sg-space-2xl);
     row-gap: 0;
     align-items: start;
   }
@@ -2832,7 +2832,7 @@ button.cell {
 }
 
 .ramme > main.screen {
-  padding-bottom: 16px;
+  padding-bottom: var(--sg-space-lg);
 }
 
 /* Beskeden om en ny version står under topbjælken i samme bredde som sidefoden. */
@@ -2840,7 +2840,7 @@ button.cell {
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 12px 16px 0;
+  padding: var(--sg-space-md) var(--sg-space-lg) 0;
 }
 
 .ramme-fod {
@@ -2852,7 +2852,7 @@ button.cell {
 
 /* Under 1000 px står sidefoden 16 px over bunden som før; fra 1000 px står den helt nede. */
 .ramme-fod > .site-footer {
-  margin-bottom: 16px;
+  margin-bottom: var(--sg-space-lg);
 }
 
 /* Grupperne i den brede skabelon er usynlige under 1000 px, så alt er som før dér. */
@@ -2870,8 +2870,8 @@ button.cell {
   .ramme-opdatering,
   .ramme-fod {
     max-width: var(--home-width);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 
   .ramme-fod > .site-footer {
@@ -2881,8 +2881,8 @@ button.cell {
   /* Den brede skabelon (sporenes forsider): rammen som på appens forside, så kortene flugter med sidefoden. */
   .screen.skabelon-bred {
     max-width: var(--home-width);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 
   /*
@@ -2893,7 +2893,7 @@ button.cell {
   .spalter.spalter {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 0 24px;
+    gap: 0 var(--sg-space-xl);
     align-items: start;
     align-content: start;
     grid-auto-flow: row dense;
@@ -2903,7 +2903,7 @@ button.cell {
   .spalter > * {
     grid-column: 1 / -1;
     min-width: 0;
-    margin-bottom: 16px;
+    margin-bottom: var(--sg-space-lg);
   }
 
   .spalter > .spalte-venstre {
@@ -2922,31 +2922,31 @@ button.cell {
   .spalter > .spalte-gruppe {
     display: grid;
     align-content: start;
-    gap: 16px;
+    gap: var(--sg-space-lg);
   }
 
   /* Den smalle skabelon (Indstillinger og "Hvilken model?"): én spalte på højst 70 tegn, centreret, som vejledningen. */
   .screen.skabelon-smal {
     max-width: calc(70ch + 64px);
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: var(--sg-space-2xl);
+    padding-right: var(--sg-space-2xl);
   }
 }
 
 /* Kortet "Vælg niveau" (src/ui/VaelgNiveau.tsx): knapper på fuld bredde med niveauets navn under. */
 
 /* Fordelings forside: Dagens træning og Vælg et bestemt niveau side om side, og værktøjskortene med undertitler. */
-.valg-raekke { display: grid; gap: 16px; }
-.valg-note { margin: 0 0 8px; opacity: 0.8; }
-.valg-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.valg-knap { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; min-height: 56px; padding: 12px 16px; }
-.valg-tekst { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.valg-raekke { display: grid; gap: var(--sg-space-lg); }
+.valg-note { margin: 0 0 var(--sg-space-sm); opacity: 0.8; }
+.valg-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sg-space-sm); }
+.valg-knap { display: flex; align-items: center; justify-content: space-between; gap: var(--sg-space-md); text-align: left; min-height: 56px; padding: var(--sg-space-md) var(--sg-space-lg); }
+.valg-tekst { display: flex; flex-direction: column; gap: var(--sg-space-xxs); flex: 1; min-width: 0; }
 .valg-tekst small { opacity: 0.75; font-size: 0.85em; }
 .valg-tekst .meter { display: block; margin-top: 6px; width: 100%; }
 .valg-mark { font-weight: 400; }
-.valg-start { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 0.9rem; padding-left: 2px; }
-.valg-vaerktoej { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
-.valg-vaerktoej-knap { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; min-height: 64px; padding: 12px 16px; }
+.valg-start { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 0.9rem; padding-left: var(--sg-space-xxs); }
+.valg-vaerktoej { display: grid; gap: var(--sg-space-sm); grid-template-columns: 1fr 1fr; }
+.valg-vaerktoej-knap { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sg-space-xxs); text-align: left; min-height: 64px; padding: var(--sg-space-md) var(--sg-space-lg); }
 .valg-vaerktoej-knap small { opacity: 0.75; font-size: 0.85em; font-weight: 400; }
 @media (min-width: 1000px) {
   .valg-raekke { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -2966,7 +2966,7 @@ h1.sidetitel,
 }
 
 /* Vælg niveau: fem lige brede knapper på én linje; dit niveau er markeret som andre valgte elementer. */
-.niveauvalg p { margin: 0 0 8px; }
-.niveauvalg-liste { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.niveauvalg p { margin: 0 0 var(--sg-space-sm); }
+.niveauvalg-liste { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sg-space-sm); }
 .niveauvalg-liste .btn { min-height: 48px; padding: 0; }
 .niveauvalg-liste .btn[aria-current] { background: var(--accent-soft); border: 2px solid var(--accent-line); }

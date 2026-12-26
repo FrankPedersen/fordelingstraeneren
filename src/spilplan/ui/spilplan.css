@@ -543,7 +543,7 @@
  */
 @media (min-width: 1000px) {
   .sp-opgave.cols {
-    gap: 0 24px;
+    gap: 0 var(--sg-space-xl);
   }
 
   .sp-spm {
@@ -884,7 +884,7 @@
   box-sizing: border-box;
   overflow: hidden;
   border: 1px solid var(--card-edge);
-  border-radius: 8px;
+  border-radius: var(--sg-radius-sm);
   background: var(--card-face);
   color: var(--card-ink);
 }

@@ -46,6 +46,6 @@ describe('Den sorterede hånd (SPEC-sorte-tal.md)', () => {
     const mørk = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'));
     expect(/:root\s*\{[^}]*--card-red:\s*#c62828;/.exec(css)).not.toBeNull();
     expect(mørk.slice(0, mørk.indexOf('\n}'))).not.toMatch(/--card-red/);
-    expect(/\.playing-card\.red\s*\{([^}]*)\}/.exec(css)?.[1].trim()).toBe('color: #c62828;');
+    expect(/\.playing-card\.red\s*\{([^}]*)\}/.exec(css)?.[1].trim()).toBe('color: var(--card-red);');
   });
 });
