@@ -3,6 +3,7 @@ import type { Card } from '../../domain/cards';
 import type { Seat } from '../../domain/dealer';
 import { getLang } from '../../i18n';
 import { Info } from '../../ui/Info';
+import { FarveTegn } from '../../ui/FarveTegn';
 import { SuitText } from '../../ui/SuitText';
 import type { ModspilOpgave } from '../model/generator';
 import { meldingTekst } from '../model/meldinger';
@@ -70,7 +71,7 @@ function Haandlinje({ kort, daempet }: { kort: readonly Card[]; daempet?: (farve
         if (!v.length) return null;
         return (
           <span key={f} className={daempet?.(f) ? 'ms-farvelinje ms-resten' : 'ms-farvelinje'}>
-            <SuitText text={SYMBOLER[f]} /> {v.map((x) => valoer(x, sprog)).join('')}
+            <FarveTegn tegn={SYMBOLER[f]} /> {v.map((x) => valoer(x, sprog)).join('')}
           </span>
         );
       })}

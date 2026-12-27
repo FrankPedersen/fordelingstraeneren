@@ -82,8 +82,17 @@
 
 /* Hænderne */
 
+/* De to hænder står side om side med farverne under hinanden, som i Håndevaluering. */
+.pr-hands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-20);
+}
+
 .pr-hand {
   display: grid;
+  flex: 1 1 40%;
+  align-content: start;
   gap: var(--space-2);
 }
 
@@ -100,9 +109,8 @@
 }
 
 .pr-suits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-14);
+  display: grid;
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--type-h3);
   font-variant-numeric: tabular-nums;

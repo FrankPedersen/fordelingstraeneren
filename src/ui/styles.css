@@ -1228,6 +1228,12 @@ h3 {
   color: var(--suit-red);
 }
 
+/* Farvetegnet først på håndens linje: samme bredde for alle fire, så kortene står lige under hinanden. */
+.farvetegn {
+  display: inline-block;
+  width: 0.95em;
+}
+
 .grid4 td {
   padding: 0;
   text-align: center;

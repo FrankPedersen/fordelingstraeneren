@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { Card } from '../../domain/cards';
 import { getLang } from '../../i18n';
 import { BoardColumn } from '../../ui/BoardColumn';
-import { FarveTegn } from './FarveTegn';
+import { FarveTegn } from '../../ui/FarveTegn';
 import { SuitText } from '../../ui/SuitText';
 import { bedoem, type Dom, type Svar } from '../model/dom';
 import {

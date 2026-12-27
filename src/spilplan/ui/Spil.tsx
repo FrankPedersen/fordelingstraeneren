@@ -5,7 +5,7 @@ import { mulberry32 } from '../../engine/rng';
 import { Kortflade } from './Kortflade';
 import { flyvKort } from '../../ui/flyvKort';
 import { BoardColumn } from '../../ui/BoardColumn';
-import { FarveTegn } from './FarveTegn';
+import { FarveTegn } from '../../ui/FarveTegn';
 import { SuitText } from '../../ui/SuitText';
 import { FeltKort, StikSamles } from '../../ui/FeltKort';
 import type { Kort, Spiller } from '../dds/dds';

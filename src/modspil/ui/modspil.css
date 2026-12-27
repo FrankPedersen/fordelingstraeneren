@@ -152,6 +152,11 @@
   gap: var(--space-2);
 }
 
+/* En lang farve brydes ikke, så kortene bliver lige under hinanden. */
+.ms-bord .ms-farvelinje {
+  white-space: nowrap;
+}
+
 /* "hp" står med små bogstaver, også i etiketterne med versaler. */
 .ms-hp {
   text-transform: none;
@@ -780,6 +785,35 @@
 
 .ms-raekke-bedst {
   color: var(--ok);
+}
+
+/* På de smalleste telefoner er feltet, kortene og hånden lidt mindre, så en lang farve er på én linje ved siden af feltet. */
+@media (max-width: 379.98px) {
+  .ms-bord {
+    grid-template-columns: minmax(150px, 1fr) auto;
+    column-gap: var(--space-6);
+  }
+
+  .ms-bord[data-plads='W'] {
+    grid-template-columns: auto minmax(150px, 1fr);
+  }
+
+  .ms-bord .ms-haandlinje {
+    font-size: 1rem;
+  }
+
+  .ms-bord .ms-spillekort {
+    width: 34px;
+    height: 48px;
+  }
+
+  .ms-bord .ms-plads-W {
+    left: var(--space-4);
+  }
+
+  .ms-bord .ms-plads-E {
+    right: var(--space-4);
+  }
 }
 
 /* Under 1000 px står facit alene som i mock-up 2; spørgsmålet og bordet står over det fra 1000 px. */
