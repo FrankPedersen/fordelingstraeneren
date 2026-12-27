@@ -14,7 +14,7 @@ import { erFaerdig, erNS, lovlige, modspilsKort, spilKort, tur, type Loeser, typ
 import { kortTekst } from '../../spil/tekster';
 import type { SpSaved } from '../../storage';
 import { HaandTekst, SpilHaand } from '../../ui/Spil';
-import { HeleSpilListe } from '../../helespil/ui/HeleSpil';
+import { Felter } from '../../ui/Felter';
 import { STILLINGER, TEKNIKNAVNE, antalStik, dom, facit, stillingen, type Dom, type Facit, type Teknikstilling } from '../teknikker';
 
 /**
@@ -130,8 +130,8 @@ export const foersteUloeste = (saved: SpSaved) => {
 };
 const navnPaa = (p: Teknikstilling) => (p.negativ ? TK.men(tekst(TEKNIKNAVNE[p.teknik])) : tekst(TEKNIKNAVNE[p.teknik]));
 
-/** Kortet på Spilplans forside: fremgang, rækken af stillinger og knappen til den næste. */
-export function TeknikKort({ saved, onAabn, onHelt }: { saved: SpSaved; onAabn(index: number): void; onHelt(index: number): void }) {
+/** Kortet på Spilplans forside: fremgang, felterne med stillingerne og knappen til den næste. */
+export function TeknikKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: number): void }) {
   const loest = saved.teknikker ?? [];
   const n = antalLoest(saved);
   const naeste = foersteUloeste(saved);
@@ -147,19 +147,16 @@ export function TeknikKort({ saved, onAabn, onHelt }: { saved: SpSaved; onAabn(i
       <p>{TK.intro()}</p>
       <p className="sp-fed">{TK.loest(n, STILLINGER.length)}</p>
       <progress className="sp-fremgang" max={STILLINGER.length} value={n} aria-label={TK.loest(n, STILLINGER.length)} />
-      <ol className="sp-stillinger">
-        {STILLINGER.map((p, i) => (
-          <li key={p.id}>
-            <button type="button" className="sp-stillingsknap" data-stilling={p.id} data-loest={loest.includes(p.id)} onClick={() => onAabn(i)}>
-              <span className="sp-nr">{i + 1}</span> <span>{loest.includes(p.id) ? `✓ ${navnPaa(p)}` : TK.stilling(i + 1)}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      <Felter
+        antal={STILLINGER.length}
+        navn={(i) => TK.stilling(i + 1)}
+        loest={(i) => (loest.includes(STILLINGER[i].id) ? navnPaa(STILLINGER[i]) : undefined)}
+        data={(i) => ({ 'data-stilling': STILLINGER[i].id })}
+        onAabn={onAabn}
+      />
       <button type="button" className="btn primary wide" onClick={() => onAabn(alle ? 0 : naeste)}>
         {alle ? TK.igen() : n === 0 ? TK.start() : TK.fortsaet(naeste + 1)}
       </button>
-      <HeleSpilListe saved={saved} onAabn={onHelt} />
     </section>
   );
 }

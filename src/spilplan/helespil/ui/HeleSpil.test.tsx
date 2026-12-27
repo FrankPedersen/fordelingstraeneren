@@ -6,7 +6,7 @@ import { solveBoard } from '../../dds/dds';
 import { ddsNode } from '../../dds/node';
 import type { Loeser } from '../../spil/spil';
 import { SPIL, TEKNIKNAVNE } from '../helespil';
-import { HeleSpil, HeleSpilListe } from './HeleSpil';
+import { HeleSpil, HeleSpilKort } from './HeleSpil';
 
 afterEach(cleanup);
 
@@ -28,12 +28,13 @@ async function spil(oenske: string[]) {
 }
 
 describe('Hele spil: skærmene', () => {
-  it('rækkerne hedder Spil 1 til Spil 6, og navnet står kun på et vundet spil', () => {
+  it('felterne hedder Spil 1 til Spil 6, og navnet står kun på et vundet spil', () => {
     const aabn = vi.fn();
-    render(<HeleSpilListe saved={{ ...defaultSpSaved(), helespil: ['h2'] }} onAabn={aabn} />);
-    expect(screen.getByRole('button', { name: '1 Spil 1' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: '2 ✓ Dyk, men …' }));
+    render(<HeleSpilKort saved={{ ...defaultSpSaved(), helespil: ['h2'] }} onAabn={aabn} />);
+    expect(screen.getByRole('button', { name: 'Spil 1' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Spil 2, løst: Dyk, men …' }));
     expect(aabn).toHaveBeenCalledWith(1);
+    expect(screen.getByText('1 af 6 vundet')).toBeTruthy();
     expect(screen.getAllByRole('button')).toHaveLength(SPIL.length);
   });
 
