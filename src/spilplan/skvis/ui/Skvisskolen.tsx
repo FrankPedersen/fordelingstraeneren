@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { tx } from '../../../i18n';
 import { BoardColumn } from '../../../ui/BoardColumn';
+import { FarveTegn } from '../../ui/FarveTegn';
 import { SuitText } from '../../../ui/SuitText';
 import type { Kort, Spiller } from '../../dds/dds';
 import { ddsSolveBoard } from '../../dds/client';
@@ -58,7 +59,7 @@ function Haand({ kort, marker }: { kort: readonly Kort[]; marker: readonly Kort[
         const iFarven = kort.filter((k) => k[0] === f).sort((a, b) => RANG.indexOf(b[1]) - RANG.indexOf(a[1]));
         return (
           <span key={f} className="sp-farvelinje">
-            <SuitText text={'♠♥♦♣'[i]} />{' '}
+            <FarveTegn tegn={'♠♥♦♣'[i]} />{' '}
             {iFarven.length === 0
               ? '–'
               : iFarven.map((k) => (
