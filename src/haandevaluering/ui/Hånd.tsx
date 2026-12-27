@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { SUIT_SYMBOLS, type Card } from '../../domain/cards';
+import { FarveTegn } from '../../ui/FarveTegn';
 import { TEXT } from './texts';
 
 /** En hånd som spillekort: én linje pr. farve (♠ ♥ ♦ ♣), honnørerne i fed og ♥ og ♦ i rødt. */
@@ -15,7 +16,7 @@ export function Hånd({ label, cards }: { label: string; cards: readonly Card[] 
             .sort((a, b) => b - a);
           return (
             <li key={symbol}>
-              <span className={suit === 1 || suit === 2 ? 'suit-red' : undefined}>{symbol}</span>{' '}
+              <FarveTegn tegn={symbol} />{' '}
               {ranks.length
                 ? ranks.map((r, i) => (
                     <Fragment key={r}>

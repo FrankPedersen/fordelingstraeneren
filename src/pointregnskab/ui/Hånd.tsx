@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { SUIT_SYMBOLS, type Card } from '../../domain/cards';
+import { FarveTegn } from '../../ui/FarveTegn';
 import { TEXT } from './texts';
 
 interface HåndProps {
@@ -26,7 +27,7 @@ export function Hånd({ label, cards, hp }: HåndProps) {
             .sort((a, b) => b - a);
           return (
             <span key={symbol} className="pr-suit">
-              <span className={suit === 1 || suit === 2 ? 'suit-red' : undefined}>{symbol}</span>{' '}
+              <FarveTegn tegn={symbol} />{' '}
               {ranks.length
                 ? ranks.map((r, i) => (
                     <Fragment key={r}>

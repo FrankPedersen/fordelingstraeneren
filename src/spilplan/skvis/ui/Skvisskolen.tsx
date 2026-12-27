@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { tx } from '../../../i18n';
 import { BoardColumn } from '../../../ui/BoardColumn';
-import { FarveTegn } from '../../ui/FarveTegn';
+import { FarveTegn } from '../../../ui/FarveTegn';
 import { SuitText } from '../../../ui/SuitText';
 import type { Kort, Spiller } from '../../dds/dds';
 import { ddsSolveBoard } from '../../dds/client';

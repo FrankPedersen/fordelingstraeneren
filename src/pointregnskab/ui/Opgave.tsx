@@ -91,8 +91,10 @@ export function Opgave({ task, showMs, onQuestion, onAnswer }: OpgaveProps) {
     return (
       <div className="task cols">
         <BoardColumn>
-          <Hånd label={TEXT.dummy} cards={task.hands.N} />
-          <Hånd label={TEXT.you} cards={task.hands.S} />
+          <div className="pr-hands">
+            <Hånd label={TEXT.dummy} cards={task.hands.N} />
+            <Hånd label={TEXT.you} cards={task.hands.S} />
+          </div>
         </BoardColumn>
         <Prompt exercise="sum" text={TEXT.sumPrompt} />
         <NumberPad onSubmit={(points) => onAnswer({ exercise: 'sum', points })} />
@@ -179,8 +181,10 @@ function PlacementView({
     <div className="task cols">
       <BoardColumn>
       <Meldelinje auction={task.auction} />
-      <Hånd label={TEXT.dummy} cards={task.hands.N} hp={hcpOf(task.hands.N)} />
-      <Hånd label={TEXT.you} cards={task.hands.S} hp={hcpOf(task.hands.S)} />
+      <div className="pr-hands">
+        <Hånd label={TEXT.dummy} cards={task.hands.N} hp={hcpOf(task.hands.N)} />
+        <Hånd label={TEXT.you} cards={task.hands.S} hp={hcpOf(task.hands.S)} />
+      </div>
       <p className="pr-total">{TEXT.opponentsHave(task.m)}</p>
       {W.lengths && E.lengths && (
         <div className="with-info">

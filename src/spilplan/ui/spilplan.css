@@ -184,11 +184,6 @@
   font-weight: 600;
 }
 
-.sp-tegn {
-  display: inline-block;
-  width: 0.95em;
-}
-
 .sp-nord,
 .sp-syd {
   justify-self: stretch;
