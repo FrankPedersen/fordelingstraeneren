@@ -123,17 +123,20 @@
   font-weight: 600;
 }
 
-/* Bordet som klassisk diagram: Nord øverst, Vest og Øst ved siderne af kompasset og Syd nederst. */
+/*
+ * Bordet som klassisk diagram: Nord øverst, Vest og Øst ved siderne af kompasset og Syd nederst. Nord og Syd deler de tre
+ * midterste spalter, der er så brede som den bredeste af de to hænder, så hænderne begynder på samme lodrette linje.
+ */
 .sp-bord {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
   grid-template-areas:
-    'nord nord nord'
-    'vest kompas oest'
-    'syd syd syd';
+    '. nord nord nord .'
+    'vest vest kompas oest oest'
+    '. syd syd syd .';
   align-items: center;
   justify-items: center;
-  gap: var(--space-8);
+  gap: var(--space-8) 0;
   margin: 0;
 }
 
@@ -179,6 +182,31 @@
 
 .sp-farvelinje {
   font-weight: 600;
+}
+
+.sp-tegn {
+  display: inline-block;
+  width: 0.95em;
+}
+
+.sp-nord,
+.sp-syd {
+  justify-self: stretch;
+}
+
+.sp-nord .sp-haand,
+.sp-syd .sp-haand {
+  justify-self: start;
+}
+
+/* En hånd som tekst er smallere end kompasset; indrykningen holder den omtrent midt over det. */
+.sp-nord .sp-haand:not(.sp-spilhaand),
+.sp-syd .sp-haand:not(.sp-spilhaand) {
+  padding-left: calc(var(--space-16) * 2);
+}
+
+.sp-bord .sp-kompas {
+  margin-inline: var(--space-8);
 }
 
 .sp-skjult {
@@ -1033,7 +1061,10 @@
 
 /* Nords og Syds hænder fylder bordets bredde, så kortene kan fordeles på den. */
 .sp-kortbord .sp-nord,
-.sp-kortbord .sp-syd,
+.sp-kortbord .sp-syd {
+  grid-column: 1 / -1;
+}
+
 .sp-kortbord .sp-vifte {
   justify-self: stretch;
 }

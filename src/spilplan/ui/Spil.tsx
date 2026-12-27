@@ -5,6 +5,7 @@ import { mulberry32 } from '../../engine/rng';
 import { Kortflade } from './Kortflade';
 import { flyvKort } from '../../ui/flyvKort';
 import { BoardColumn } from '../../ui/BoardColumn';
+import { FarveTegn } from './FarveTegn';
 import { SuitText } from '../../ui/SuitText';
 import { FeltKort, StikSamles } from '../../ui/FeltKort';
 import type { Kort, Spiller } from '../dds/dds';
@@ -100,7 +101,7 @@ export function SpilHaand({ kort, aktiv, lov, onVaelg, valgt, vifte }: { kort: r
         const i = kort.filter((k) => k[0] === f).sort((a, b) => RANG.indexOf(b[1]) - RANG.indexOf(a[1]));
         return (
           <span key={f} className="sp-farvelinje sp-spilfarve">
-            <SuitText text={'♠♥♦♣'[FARVER.indexOf(f)]} />
+            <FarveTegn tegn={'♠♥♦♣'[FARVER.indexOf(f)]} />
             {i.length === 0 && <span className="sp-renonce">–</span>}
             {i.map((k) => (
               <button key={k} type="button" className={valgt === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={valgt === undefined ? undefined : valgt === k} aria-label={kortNavn(k)} disabled={!aktiv || !lov.includes(k)} onClick={(e) => onVaelg(k, e.currentTarget)}>
@@ -122,7 +123,7 @@ export function HaandTekst({ kort }: { kort: readonly Kort[] }) {
         const i = kort.filter((k) => k[0] === f).sort((a, b) => RANG.indexOf(b[1]) - RANG.indexOf(a[1]));
         return (
           <span key={f} className="sp-farvelinje">
-            <SuitText text={'♠♥♦♣'[FARVER.indexOf(f)]} /> {i.length ? i.map(rangTekst).join('') : '–'}
+            <FarveTegn tegn={'♠♥♦♣'[FARVER.indexOf(f)]} /> {i.length ? i.map(rangTekst).join('') : '–'}
           </span>
         );
       })}

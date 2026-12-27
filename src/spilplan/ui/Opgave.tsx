@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { Card } from '../../domain/cards';
 import { getLang } from '../../i18n';
 import { BoardColumn } from '../../ui/BoardColumn';
+import { FarveTegn } from './FarveTegn';
 import { SuitText } from '../../ui/SuitText';
 import { bedoem, type Dom, type Svar } from '../model/dom';
 import {
@@ -72,7 +73,7 @@ function Haand({ kort, farver = [0, 1, 2, 3] }: { kort: readonly Card[]; farver?
     <span className="sp-haand">
       {farver.map((f) => (
         <span key={f} className="sp-farvelinje">
-          <SuitText text={FARVE[f]} /> {kortTekst(kort, f)}
+          <FarveTegn tegn={FARVE[f]} /> {kortTekst(kort, f)}
         </span>
       ))}
     </span>
