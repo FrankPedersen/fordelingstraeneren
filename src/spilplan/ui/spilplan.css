@@ -493,7 +493,7 @@
   font-weight: 600;
 }
 
-.sp-trumf > * {
+tr.sp-trumf > * {
   background: var(--accent-soft);
 }
 
@@ -689,8 +689,25 @@
 
 /* Avancerede teknikker (SPEC-avancerede-teknikker.md, trin 2): kortet på forsiden og stillingerne. */
 .sp-fremgang {
+  appearance: none;
   width: 100%;
   height: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.sp-fremgang::-webkit-progress-bar {
+  background: var(--surface-2);
+}
+
+.sp-fremgang::-webkit-progress-value {
+  background: var(--ink);
+}
+
+.sp-fremgang::-moz-progress-bar {
+  background: var(--ink);
 }
 
 .sp-stillinger {

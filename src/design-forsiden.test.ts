@@ -207,13 +207,13 @@ describe('Farverne (SPEC-design-som-forsiden.md, Del 1)', () => {
 });
 
 describe('Hjørnerne (SPEC-design-som-forsiden.md, Del 1)', () => {
-  it('kort har 24 px, felter og knapper 12 px, og chips og piller 9999 px', () => {
+  it('kort og knapper har 24 px, felter og svarvalg 12 px, og chips og piller 9999 px', () => {
     expect(lengths.get('radius')).toBe('24px');
     expect(lengths.get('radius-12')).toBe('12px');
     expect(lengths.get('radius-pill')).toBe('9999px');
     expect(lengths.has('radius-10')).toBe(false);
-    for (const s of ['.card', '.dialog', '.track-card', '.stat']) expect(regel(s), s).toMatch(/border-radius: var\(--radius\);/);
-    for (const s of ['.btn', '.choice', '.tool', 'input, textarea', '.key', '.cell', '.info-text', '.fb-tab', '.fb-bank-item', '.fb-input', '.fb-import-input', '.fb-editor textarea', '.fb-editor-step']) {
+    for (const s of ['.card', '.dialog', '.track-card', '.stat', '.btn']) expect(regel(s), s).toMatch(/border-radius: var\(--radius\);/);
+    for (const s of ['.choice', '.tool', 'input, textarea', '.key', '.cell', '.info-text', '.fb-tab', '.fb-bank-item', '.fb-input', '.fb-import-input', '.fb-editor textarea', '.fb-editor-step']) {
       expect(regel(s), s).toMatch(/border-radius: var\(--radius-12\);/);
     }
     for (const s of ['.badge', '.track-badge', '.legend-chip', '.station-number', '.fb-chip', '.fb-badge', '.pr-chip']) expect(regel(s), s).toMatch(/border-radius: var\(--radius-pill\);/);
