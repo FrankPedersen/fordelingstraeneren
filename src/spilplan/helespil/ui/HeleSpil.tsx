@@ -1,3 +1,4 @@
+import { Felter } from '../../ui/Felter';
 import { useEffect, useRef, useState } from 'react';
 import { addXp } from '../../../engine/xp';
 import { getLang, tx } from '../../../i18n';
@@ -47,6 +48,7 @@ export const HS = {
   taenker: () => tx('tænker …', 'thinking …'),
   stik: (i: number, ns: number, k: number) => tx(`Stik ${i}. Nord–Syd har ${ns} af de ${k} stik, der kræves.`, `Trick ${i}. North–South have ${ns} of the ${k} tricks needed.`),
   sidste: (t: string) => tx(`Sidste stik: ${t}`, `Last trick: ${t}`),
+  fremgang: (n: number, af: number) => tx(`${n} af ${af} vundet`, `${n} of ${af} won`),
   vundet: (ns: number, k: number) => tx(`✓ Kontrakten holdt: ${ns} stik, ${k} krævet`, `✓ Contract made: ${ns} tricks, ${k} needed`),
   tabt: (ns: number, k: number) => tx(`✗ Kontrakten gik ned: ${ns} stik, ${k} krævet`, `✗ Contract defeated: ${ns} tricks, ${k} needed`),
   xp: (n: number) => tx(`+${n} XP`, `+${n} XP`),
@@ -65,23 +67,25 @@ export const HS = {
 
 const navnPaa = (p: HeltSpil) => (p.negativ ? HS.men(tekst(TEKNIKNAVNE[p.teknik])) : tekst(TEKNIKNAVNE[p.teknik]));
 
-/** Rækkerne på kortet Avancerede teknikker: navnet står først på et vundet spil. */
-export function HeleSpilListe({ saved, onAabn }: { saved: SpSaved; onAabn(index: number): void }) {
+/** Kortet på Spilplans forside: fremgang og felterne med spillene. */
+export function HeleSpilKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: number): void }) {
   const vundet = saved.helespil ?? [];
+  const n = SPIL.filter((p) => vundet.includes(p.id)).length;
   return (
-    <>
-      <h3>{HS.titel()}</h3>
+    <section className="card sp-helespil" aria-labelledby="sp-helespil">
+      <h2 id="sp-helespil">{HS.titel()}</h2>
       <p>{HS.intro()}</p>
-      <ol className="sp-stillinger">
-        {SPIL.map((p, i) => (
-          <li key={p.id}>
-            <button type="button" className="sp-stillingsknap" data-helespil={p.id} data-loest={vundet.includes(p.id)} onClick={() => onAabn(i)}>
-              <span className="sp-nr">{i + 1}</span> <span>{vundet.includes(p.id) ? `✓ ${navnPaa(p)}` : HS.spil(i + 1)}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </>
+      <p className="sp-fed">{HS.fremgang(n, SPIL.length)}</p>
+      <progress className="sp-fremgang" max={SPIL.length} value={n} aria-label={HS.fremgang(n, SPIL.length)} />
+      <Felter
+        faa
+        antal={SPIL.length}
+        navn={(i) => HS.spil(i + 1)}
+        loest={(i) => (vundet.includes(SPIL[i].id) ? navnPaa(SPIL[i]) : undefined)}
+        data={(i) => ({ 'data-helespil': SPIL[i].id })}
+        onAabn={onAabn}
+      />
+    </section>
   );
 }
 

@@ -710,6 +710,45 @@ tr.sp-trumf > * {
   background: var(--ink);
 }
 
+.sp-felter {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-felter-faa {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sp-felt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-felt[data-loest='true'] {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.sp-felt-ok {
+  color: var(--ok);
+}
+
 .sp-stillinger {
   display: grid;
   gap: var(--space-4);

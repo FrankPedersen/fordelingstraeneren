@@ -21,7 +21,7 @@ import { Travlt, TravltKort } from '../travlt/ui/Travlt';
 import { Teknikker, TeknikKort } from '../teknikker/ui/Teknikker';
 import { Blokade, BlokadeKort } from '../blokade/ui/Blokade';
 import { Trumf, TrumfKort } from '../trumf/ui/Trumf';
-import { HeleSpil } from '../helespil/ui/HeleSpil';
+import { HeleSpil, HeleSpilKort } from '../helespil/ui/HeleSpil';
 import { Opgave } from './Opgave';
 import { T } from './tekster';
 import '../../farvebehandling/ui/tokens.css';
@@ -386,42 +386,45 @@ function Forside({ saved, update, onStart, onTeknikker, onHelt, onSkvis, onTrumf
           </button>
         </section>
       )}
-      {/* Fra 1000 px: Vælg selv og Bogens regel i højre spalte for sig. */}
-      <div className={`${SPALTE.hoejreHele} ${SPALTE.gruppe}`}>
-        <section className="card sp-vaelg" aria-labelledby="sp-vaelg-selv">
-          <div className="with-info">
-            <h2 id="sp-vaelg-selv">{T.vaelgSelv}</h2>
-            <Info topic={T.vaelgSelv}>{T.hjaelp.vaelgSelv}</Info>
-          </div>
-          <p>{T.vaelgSelvTekst}</p>
-          <div className="sp-typer">
-            {([0, 1, 2, 3] as OpgaveNr[]).map((nr) => (
-              <button key={nr} type="button" className="sp-typeknap" data-vaelg={nr} onClick={() => onStart(nr)}>
-                <span className="sp-typenavn">{T.typer[nr]}</span>{' '}
-                <span className="sp-typetekst">
-                  <SuitText text={T.typeTekst[nr]} />
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
+      <section className={`card sp-vaelg ${SPALTE.venstre}`} aria-labelledby="sp-vaelg-selv">
+        <div className="with-info">
+          <h2 id="sp-vaelg-selv">{T.vaelgSelv}</h2>
+          <Info topic={T.vaelgSelv}>{T.hjaelp.vaelgSelv}</Info>
+        </div>
+        <p>{T.vaelgSelvTekst}</p>
+        <div className="sp-typer">
+          {([0, 1, 2, 3] as OpgaveNr[]).map((nr) => (
+            <button key={nr} type="button" className="sp-typeknap" data-vaelg={nr} onClick={() => onStart(nr)}>
+              <span className="sp-typenavn">{T.typer[nr]}</span>{' '}
+              <span className="sp-typetekst">
+                <SuitText text={T.typeTekst[nr]} />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+      <div className={SPALTE.venstre}>
         <TrumfKort saved={saved} onAabn={onTrumf} />
+      </div>
+      {/* Fra 1000 px: de øvrige øvelser i højre spalte for sig; resten står til venstre, så spalterne er omtrent lige lange. */}
+      <div className={`${SPALTE.hoejreHele} ${SPALTE.gruppe}`}>
         <BlokadeKort saved={saved} onAabn={onBlokade} />
         <TravltKort saved={saved} onAabn={onTravlt} />
         <SkvisKort saved={saved} onAabn={onSkvis} />
-        <TeknikKort saved={saved} onAabn={onTeknikker} onHelt={onHelt} />
-        <section className="card sp-regel" aria-labelledby="sp-bogens-regel">
-          <div className="with-info">
-            <h2 id="sp-bogens-regel">{T.bogensRegel}</h2>
-            <Info topic={T.bogensRegel}>{T.hjaelp.bogensRegel}</Info>
-          </div>
-          {T.regler.map((r) => (
-            <p key={r.navn}>
-              <strong>{r.navn}:</strong> {r.tekst}
-            </p>
-          ))}
-        </section>
+        <TeknikKort saved={saved} onAabn={onTeknikker} />
+        <HeleSpilKort saved={saved} onAabn={onHelt} />
       </div>
+      <section className={`card sp-regel ${SPALTE.venstre}`} aria-labelledby="sp-bogens-regel">
+        <div className="with-info">
+          <h2 id="sp-bogens-regel">{T.bogensRegel}</h2>
+          <Info topic={T.bogensRegel}>{T.hjaelp.bogensRegel}</Info>
+        </div>
+        {T.regler.map((r) => (
+          <p key={r.navn}>
+            <strong>{r.navn}:</strong> {r.tekst}
+          </p>
+        ))}
+      </section>
       <div className={`sp-indstillinger ${SPALTE.venstre}`}>
         <button type="button" className="btn wide" onClick={onSettings}>
           {T.indstillinger}
