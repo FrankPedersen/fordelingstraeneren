@@ -41,10 +41,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.sp-stats .stat-label {
-  text-align: center;
-}
-
 .sp-typer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
