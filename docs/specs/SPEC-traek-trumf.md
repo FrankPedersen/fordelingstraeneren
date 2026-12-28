@@ -58,3 +58,13 @@ Ved byg: svarknapperne føjes til listen i `src/sprog/bydeform.ts`.
 - **Accepttest ændret:** den rigtige plan holder kontrakten i mindst 75 % af de prøvede fordelinger, og den fristende plan går ned mindst dobbelt så ofte. De to øvrige svar prøves ikke. Kravet om, at de tre andre går ned, kunne ikke kontrolleres for planer, der ikke findes i spillet.
 - Facit viser tallene for den rigtige plan og for fristelsen i stedet for en tabel pr. trumfsidning.
 - De tre spil med "Rejs en sidefarve først" bygger på samme grundform med forskellige farver.
+
+## Tilføjelse: krydstrumfning (28. december 2026)
+
+Godkendt af Frank 28. december 2026 ud fra mock-up ("Ja, byg som vist").
+
+- Femte svar: "Trumf på begge hænder først". Tre nye spil (k01–k03) sidst i rækken, 15 i alt. Facit har mærket Krydstrumfning.
+- Planen i kontrollen (`bind.art = "kryds"`): kun de to sidefarver spilles ud, og hver hånd trumfer sin farve to gange; resten løses med åbne kort.
+- Kontrol (40 fordelinger): den rigtige plan holder i 39-40, at trække trumf i 0. At trumfe to gange på bordet og derefter trække trumf holder i 0-2, så svaret "Trumf tabere på bordet først" er forkert i alle tre spil.
+- Accepttest: `trumf.test.ts` (tre spil pr. svar, DDS efter udspillet) og `Trumf.test.tsx`.
+- Kritisk: de tre spil bygger på samme grundform (kort trumffarve på begge hænder med hver sin lange sidefarve), og modparten prøves uden at kunne skifte plan efter udspillet ud over det, DDS finder.

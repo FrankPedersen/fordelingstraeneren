@@ -21,7 +21,7 @@ export const TT = {
     {
       id: 'regel',
       title: tx('Huskereglen', 'The rule of thumb'),
-      text: tx('Trumf trækkes, medmindre der er en grund til at vente. Grunden kan være trumfning på bordet, et afkast eller en sidefarve, der bruger bordets indkomst.', "Trumps are drawn unless there is a reason to wait. The reason may be a ruff in dummy, a discard or a side suit that needs dummy's entry."),
+      text: tx('Trumf trækkes, medmindre der er en grund til at vente. Grunden kan være trumfning på bordet, et afkast, en sidefarve, der bruger bordets indkomst, eller krydstrumfning, hvor begge hænder tager trumfstik hver for sig.', "Trumps are drawn unless there is a reason to wait. The reason may be a ruff in dummy, a discard, a side suit that needs dummy's entry, or a cross-ruff, where both hands score their trumps separately."),
     },
     {
       id: 'tal',
@@ -29,6 +29,7 @@ export const TT = {
       text: tx('Planen er prøvet i tilfældige fordelinger af modpartens kort med bedste modspil. Resten af spillet er regnet med åbne kort, så tallene er lidt i spilførerens favør.', "The plan is tried on random layouts of the defenders' cards against best defence. The rest of the play is computed with open cards, so the numbers favour declarer slightly."),
     },
   ],
+  kryds: () => tx('Krydstrumfning', 'Cross-ruff'),
   spoergsmaal: () => tx('Hvad gør du først?', 'What do you do first?'),
   svar: (s: Svar) =>
     ({
@@ -36,6 +37,7 @@ export const TT = {
       trumf: tx('Trumf tabere på bordet først', 'Ruff losers in dummy first'),
       afkast: tx('Hent et afkast først', 'Take a discard first'),
       rejs: tx('Rejs en sidefarve først', 'Set up a side suit first'),
+      kryds: tx('Trumf på begge hænder først', 'Ruff in both hands first'),
     })[s],
   udspil: (kort: string) => tx(`Udspil ${kort}`, `Lead ${kort}`),
   midte: (kontrakt: string, udspil: string) => tx(`${kontrakt} · Udspil ${udspil}`, `${kontrakt} · Lead ${udspil}`),
@@ -110,5 +112,17 @@ export const FORKLARING: Record<string, { hvorfor: Tekst; plan: Tekst }> = {
   r03: {
     hvorfor: { da: 'Ruderen på bordet kan give de manglende stik, men ♦E skal ud først. ♥K er vejen ind til de rejste stik, så den må ikke bruges på at trække trumf.', en: "Dummy's diamonds can provide the missing tricks, but the ♦A has to go first. The ♥K is the way back to them, so it must not be spent drawing trumps." },
     plan: { da: '♣E, derefter ♦4 fra hånden til bordet, og der fortsættes, til esset er ude. Så trækkes trumf, med ♥K som indkomst til resten af farven.', en: 'The ♣A, then the ♦4 to dummy, continuing until the ace is gone. Then trumps, keeping the ♥K as the entry to the rest of the suit.' },
+  },
+  k01: {
+    hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♥E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, hjerter på bordet og ruder på hånden.', en: 'There are three sure tricks outside trumps: the ♥A, ♦A and ♣A. The trumps have to score separately, hearts in dummy and diamonds in hand.' },
+    plan: { da: '♣E, ♥E og ♦E tages, og derefter trumfes der skiftevis. Trumferne trækkes ikke.', en: 'The ♣A, ♥A and ♦A are cashed, then ruffs go back and forth. Trumps are not drawn.' },
+  },
+  k02: {
+    hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♠E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, ruder på bordet og spar på hånden.', en: 'There are three sure tricks outside trumps: the ♠A, ♦A and ♣A. The trumps have to score separately, diamonds in dummy and spades in hand.' },
+    plan: { da: '♣E, ♠E og ♦E tages, og derefter trumfes der skiftevis. Trumferne trækkes ikke.', en: 'The ♣A, ♠A and ♦A are cashed, then ruffs go back and forth. Trumps are not drawn.' },
+  },
+  k03: {
+    hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♥E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, hjerter på bordet og ruder på hånden.', en: 'There are three sure tricks outside trumps: the ♥A, ♦A and ♣A. The trumps have to score separately, hearts in dummy and diamonds in hand.' },
+    plan: { da: '♣E, ♥E og ♦E tages, og derefter trumfes der skiftevis. Trumferne trækkes ikke.', en: 'The ♣A, ♥A and ♦A are cashed, then ruffs go back and forth. Trumps are not drawn.' },
   },
 };

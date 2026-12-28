@@ -1187,3 +1187,9 @@ tr.sp-trumf > * {
     min-height: 108px;
   }
 }
+
+/* I en sektion er pillen kun så bred som ordet. */
+.sp-sektion > .sp-pille {
+  justify-self: start;
+  align-self: flex-start;
+}
