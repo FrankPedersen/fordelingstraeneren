@@ -19,6 +19,7 @@ import { FindUdspil } from './FindUdspil';
 import { downloadMsExport, Indstillinger } from './Indstillinger';
 import { Opgave } from './Opgave';
 import { T } from './tekster';
+import { Kortfoering, KortfoeringKort } from '../kortfoering/ui/Kortfoering';
 import '../../farvebehandling/ui/tokens.css';
 import './modspil.css';
 
@@ -36,9 +37,9 @@ function browserStorage(): Storage {
   }
 }
 
-type View = 'home' | 'session' | 'settings';
+type View = 'home' | 'session' | 'settings' | 'kortfoering';
 
-/** Sporets adresse (#modspil); underskærmene er #modspil/session og #modspil/indstillinger. */
+/** Sporets adresse (#modspil); underskærmene er #modspil/session, #modspil/kortfoering og #modspil/indstillinger. */
 const SPOR = 'modspil';
 
 /** En ny session med den første opgave; intet gemmes, før brugeren svarer. */
@@ -64,7 +65,7 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
   });
   const under = underAf(useAdresse(), SPOR);
   const [session, setSession] = useState<MsSession | null>(() => (start ? nySession(saved) : null));
-  const view: View = under === 'indstillinger' ? 'settings' : under === 'session' && session ? 'session' : 'home';
+  const view: View = under === 'indstillinger' ? 'settings' : under === 'kortfoering' ? 'kortfoering' : under === 'session' && session ? 'session' : 'home';
   // Indstillinger åbnet inde fra en session (opgavens mærke med profilen) står i sessionen: uden topbjælke og med den runde
   // ← tilbage til sessionen, der fortsætter (SPEC-navigation-og-layout.md, del 1, rådgiverens svar 5). En session findes
   // kun, mens adressen er sessionens eller dens underskærms, for sporets forside afslutter den.
@@ -122,6 +123,10 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
 
   const indstillinger = () => {
     aabn(`${SPOR}/indstillinger`);
+    window.scrollTo(0, 0);
+  };
+  const kortfoering = () => {
+    aabn(`${SPOR}/kortfoering`);
     window.scrollTo(0, 0);
   };
   /** ✕ og "Tilbage til Modspil": sessionen ender på sporets forside, som med browserens Tilbage. */
@@ -186,6 +191,8 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
         <Indstillinger saved={saved} update={update} />
       </>
     );
+  } else if (view === 'kortfoering') {
+    indhold = <Kortfoering saved={saved} update={update} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'session' && session) {
     indhold = session.done ? (
       <Status saved={saved} session={session} onExit={hjem} onIgen={session.valgt ? () => startValgt(session.valgt!) : undefined} />
@@ -243,13 +250,13 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
       </>
     );
   } else {
-    indhold = <Forside saved={saved} update={update} onStart={startSession} onValg={startValgt} onSettings={indstillinger} />;
+    indhold = <Forside saved={saved} update={update} onStart={startSession} onValg={startValgt} onSettings={indstillinger} onKortfoering={kortfoering} />;
   }
 
   return (
     <Ramme
       vis={frame}
-      className={`screen ms-screen${view === 'home' ? ` ${SPALTER}` : ''}`}
+      className={`screen ms-screen${view === 'home' ? ` ${SPALTER}` : view === 'kortfoering' ? ' sp-screen wide-screen' : ''}`}
       skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
     >
       {failed && (
@@ -268,10 +275,11 @@ interface ForsideProps {
   onStart(): void;
   onValg(niveau: Niveau): void;
   onSettings(): void;
+  onKortfoering(): void;
 }
 
 /** Sporets forside: streak og XP, dagens plan, startknappen, profilen og Indstillinger. */
-function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onValg, onSettings, onKortfoering }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const repetition = Math.min(REPETITIONER, repetitionsKoe(saved, today).length);
@@ -290,6 +298,7 @@ function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
               { id: 'start', title: T.start, text: T.hjaelp.start },
               { id: 'vaelg-niveau', title: T.vaelgNiveau, text: T.hjaelp.vaelgNiveau },
               { id: 'niveauerne', title: T.hjaelp.niveauerneTitel, text: T.hjaelp.niveauerne },
+              { id: 'kortfoering', title: T.hjaelp.kortfoeringTitel, text: T.hjaelp.kortfoering },
               { id: 'metoderne', title: T.metoder, text: T.hjaelp.metoder },
               { id: 'indstillinger', title: T.indstillinger, text: T.hjaelp.indstillinger },
             ]}
@@ -324,13 +333,16 @@ function Forside({ saved, update, onStart, onValg, onSettings }: ForsideProps) {
           </button>
         </section>
       )}
-      <section className={`card ${SPALTE.hoejreHele}`} aria-labelledby="ms-metoder">
+      <div className={`${SPALTE.hoejreHele} ${SPALTE.gruppe}`}>
+      <KortfoeringKort saved={saved} onAabn={onKortfoering} />
+      <section className="card" aria-labelledby="ms-metoder">
         <h2 id="ms-metoder">{T.metoder}</h2>
         <p>{T.dinProfil(getLang() === 'en' ? navn.tekstEn : navn.tekst)}</p>
         <button type="button" className="btn" onClick={onSettings}>
           {T.indstillinger}
         </button>
       </section>
+      </div>
     </>
   );
 }
