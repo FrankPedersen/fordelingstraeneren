@@ -24,7 +24,7 @@ describe('Træk trumf eller vent?: skærmen', () => {
   it('kortet viser fremgang og åbner det første uløste spil', () => {
     const aabn = vi.fn();
     render(<TrumfKort saved={{ ...defaultSpSaved(), trumf: [SPIL[0].id] }} onAabn={aabn} />);
-    expect(screen.getByText('1 af 15 løst')).toBeTruthy();
+    expect(screen.getByText('1 af 18 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med spil 2' }));
     expect(aabn).toHaveBeenCalledWith(1);
   });

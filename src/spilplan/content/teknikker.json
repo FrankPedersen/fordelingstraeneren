@@ -5,7 +5,8 @@
     "dobbeltskvis": { "da": "Dobbeltskvis", "en": "Double squeeze" },
     "kast-ind-skvis": { "da": "Skvis med indspil", "en": "Squeeze endplay" },
     "indspil": { "da": "Indspil", "en": "Endplay" },
-    "vienna-coup": { "da": "Vienna Coup", "en": "Vienna Coup" }
+    "vienna-coup": { "da": "Vienna Coup", "en": "Vienna Coup" },
+    "trumfkup": { "da": "Trumfkup", "en": "Trump coup" }
   },
   "stillinger": [
     {
@@ -126,6 +127,22 @@
       "forklaring": [
         { "da": "Ligner den foregående Vienna Coup, men ♠E sidder hos Øst efter bordet, så bordet har ingen sikker trussel i spar.", "en": "Similar to the earlier Vienna Coup, but the ♠A is with East, after the dummy, so the dummy has no sure threat in spades." },
         { "da": "Hvis ♥E indkasseres først, bliver Østs ♥K en vinder. Klørtopperne tages i stedet, og der er fire stik at hente.", "en": "If the ♥A is cashed first, East's ♥K becomes a winner. The top clubs are cashed instead, and four tricks are available." }
+      ]
+    },
+    {
+      "id": "t16", "teknik": "trumfkup", "svaerhed": 3, "negativ": false,
+      "pbn": "N:..A.KQ KJ..3. AQ..2. ...432", "trumf": "S", "kraev": 3, "noegle": ["D2"],
+      "forklaring": [
+        { "da": "Øst har ♠K og ♠B bag Syds ♠E og ♠D. Bordet har ingen spar at spille ud, så en knibning er ikke mulig.", "en": "East has the ♠K and ♠J behind South's ♠A and ♠Q. Dummy has no spade to lead, so a finesse is not possible." },
+        { "da": "Syd spiller ♦2 til ♦E. Når bordet derefter spiller klør, har Øst kun trumf tilbage og må trumfe foran Syd, som stikker over.", "en": "South leads the ♦2 to the ♦A. When dummy then leads a club, East has only trumps left and must ruff before South, who overruffs." }
+      ]
+    },
+    {
+      "id": "t17", "teknik": "trumfkup", "svaerhed": 3, "negativ": false,
+      "pbn": "N:.A.A.KQ KJ..43. AQ.2.2. ...8765", "trumf": "S", "kraev": 4, "noegle": ["D2"],
+      "forklaring": [
+        { "da": "Øst skal ende med kun trumf, når bordet spiller ud i tredje stik.", "en": "East has to be left with nothing but trumps when dummy leads to the third trick." },
+        { "da": "♦E tages først, så Øst må bekende. Tages ♥E først, kan Øst kaste en trumf og beholde en ruder til senere.", "en": "The ♦A is cashed first so that East has to follow. If the ♥A is cashed first, East can throw a trump and keep a diamond for later." }
       ]
     }
   ]

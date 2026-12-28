@@ -175,9 +175,12 @@ def holder(st, f, memo):
 def _holder(st, f, memo):
     if antal_tilbage(st) == 0:
         return st.ns >= KRAV
+    # Planen kan aldrig give flere stik end åbne kort; rækker de ikke, er sagen afgjort (kun en genvej).
+    if aaben(st) < KRAV:
+        return False
     tilladt = f(st)
     if tilladt is None:
-        return aaben(st) >= KRAV
+        return True
     legal = st.legal()
     ns = st.turn() in "NS"
     valg = (tilladt or legal) if ns else legal

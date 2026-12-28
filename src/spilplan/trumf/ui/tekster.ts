@@ -21,7 +21,7 @@ export const TT = {
     {
       id: 'regel',
       title: tx('Huskereglen', 'The rule of thumb'),
-      text: tx('Trumf trækkes, medmindre der er en grund til at vente. Grunden kan være trumfning på bordet, et afkast, en sidefarve, der bruger bordets indkomst, eller krydstrumfning, hvor begge hænder tager trumfstik hver for sig.', "Trumps are drawn unless there is a reason to wait. The reason may be a ruff in dummy, a discard, a side suit that needs dummy's entry, or a cross-ruff, where both hands score their trumps separately."),
+      text: tx('Trumf trækkes, medmindre der er en grund til at vente. Grunden kan være trumfning på bordet, et afkast, en sidefarve, der bruger bordets indkomst, eller krydstrumfning, hvor begge hænder tager trumfstik hver for sig, eller omvendt trumfning, hvor den lange trumfhånd trumfer, og bordet trækker modpartens trumf.', "Trumps are drawn unless there is a reason to wait. The reason may be a ruff in dummy, a discard, a side suit that needs dummy's entry, or a cross-ruff, where both hands score their trumps separately, or a dummy reversal, where the long trump hand ruffs and dummy draws the trumps."),
     },
     {
       id: 'tal',
@@ -30,6 +30,7 @@ export const TT = {
     },
   ],
   kryds: () => tx('Krydstrumfning', 'Cross-ruff'),
+  omvendt: () => tx('Omvendt trumfning', 'Dummy reversal'),
   spoergsmaal: () => tx('Hvad gør du først?', 'What do you do first?'),
   svar: (s: Svar) =>
     ({
@@ -38,6 +39,7 @@ export const TT = {
       afkast: tx('Hent et afkast først', 'Take a discard first'),
       rejs: tx('Rejs en sidefarve først', 'Set up a side suit first'),
       kryds: tx('Trumf på begge hænder først', 'Ruff in both hands first'),
+      omvendt: tx('Trumf på den lange trumfhånd først', 'Ruff in the long trump hand first'),
     })[s],
   udspil: (kort: string) => tx(`Udspil ${kort}`, `Lead ${kort}`),
   midte: (kontrakt: string, udspil: string) => tx(`${kontrakt} · Udspil ${udspil}`, `${kontrakt} · Lead ${udspil}`),
@@ -124,5 +126,17 @@ export const FORKLARING: Record<string, { hvorfor: Tekst; plan: Tekst }> = {
   k03: {
     hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♥E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, hjerter på bordet og ruder på hånden.', en: 'There are three sure tricks outside trumps: the ♥A, ♦A and ♣A. The trumps have to score separately, hearts in dummy and diamonds in hand.' },
     plan: { da: '♣E, ♥E og ♦E tages, og derefter trumfes der skiftevis. Trumferne trækkes ikke.', en: 'The ♣A, ♥A and ♦A are cashed, then ruffs go back and forth. Trumps are not drawn.' },
+  },
+  o01: {
+    hvorfor: { da: 'Med trumftræk er der kun ni stik: fem trumfer og ♥E, ♦E, ♣E og ♣K. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'With trumps drawn there are only nine tricks: five trumps and the ♥A, ♦A, ♣A and ♣K. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
+    plan: { da: '♥E tages, og en hjerter trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♥A is cashed and a heart is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
+  },
+  o02: {
+    hvorfor: { da: 'Med trumftræk er der kun ni stik: fem trumfer og ♥E, ♦E, ♣E og ♣K. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'With trumps drawn there are only nine tricks: five trumps and the ♥A, ♦A, ♣A and ♣K. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
+    plan: { da: '♦E tages, og en ruder trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♦A is cashed and a diamond is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
+  },
+  o03: {
+    hvorfor: { da: 'Med trumftræk er der kun ni stik: fem trumfer og ♠E, ♦E, ♦K og ♣E. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'With trumps drawn there are only nine tricks: five trumps and the ♠A, ♦A, ♦K and ♣A. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
+    plan: { da: '♣E tages, og en klør trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♣A is cashed and a club is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
   },
 };
