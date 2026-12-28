@@ -23,10 +23,10 @@ describe('Avancerede teknikker: skærmene', () => {
     const saved = { ...defaultSpSaved(), teknikker: ['t01', 't02', 't03'] };
     const aabn = vi.fn();
     render(<TeknikKort saved={saved} onAabn={aabn} />);
-    expect(screen.getByText('3 af 15 løst')).toBeTruthy();
+    expect(screen.getByText('3 af 17 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med stilling 4' }));
     expect(aabn).toHaveBeenCalledWith(3);
-    expect(screen.getAllByRole('button').filter((b) => b.getAttribute('data-stilling'))).toHaveLength(15);
+    expect(screen.getAllByRole('button').filter((b) => b.getAttribute('data-stilling'))).toHaveLength(17);
     // Teknikken står kun i navnet på et løst felt.
     expect(screen.getAllByRole('button', { name: /^Stilling \d+, løst: / })).toHaveLength(3);
     expect(screen.getByRole('button', { name: 'Stilling 4' })).toBeTruthy();

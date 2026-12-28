@@ -68,3 +68,9 @@ Godkendt af Frank 28. december 2026 ud fra mock-up ("Ja, byg som vist").
 - Kontrol (40 fordelinger): den rigtige plan holder i 39-40, at trække trumf i 0. At trumfe to gange på bordet og derefter trække trumf holder i 0-2, så svaret "Trumf tabere på bordet først" er forkert i alle tre spil.
 - Accepttest: `trumf.test.ts` (tre spil pr. svar, DDS efter udspillet) og `Trumf.test.tsx`.
 - Kritisk: de tre spil bygger på samme grundform (kort trumffarve på begge hænder med hver sin lange sidefarve), og modparten prøves uden at kunne skifte plan efter udspillet ud over det, DDS finder.
+
+## Tilføjelse: omvendt trumfning (28. december 2026)
+
+- Sjette svar: "Trumf på den lange trumfhånd først". Tre nye spil (o01–o03), 18 i alt. Planen i kontrollen: tre trumfninger i hånden, derefter trumftræk.
+- Kontrol (40 fordelinger): planen holder i 35–36, at trække trumf i 12–17.
+- Afvigelse fra mock-up'ens kort "Flere spilteknikker": kun omvendt trumfning kunne konstrueres og kontrolleres med skjulte modhænder, så det står her. Trumfkup står som to stillinger med åbne kort (t16, t17) i Avancerede teknikker. Taber på taber, undgåelsesspil og Morton's Fork mangler; snydespil kan ikke kontrolleres med DDS, fordi modparten ser alle kort.

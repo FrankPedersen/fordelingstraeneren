@@ -1,12 +1,12 @@
 import data from '../content/trumf.json';
 
 /**
- * Træk trumf eller vent? (docs/specs/SPEC-traek-trumf.md): femten faste spil, tre pr. svar. `tal` og `fordeling` skrives
+ * Træk trumf eller vent? (docs/specs/SPEC-traek-trumf.md): atten faste spil, tre pr. svar. `tal` og `fordeling` skrives
  * af `tools/spilplan/trumf_kontrol.py --skriv` og rettes ikke i hånden.
  */
 
 /** Svarene i fast rækkefølge. */
-export const SVAR = ['traek', 'trumf', 'afkast', 'rejs', 'kryds'] as const;
+export const SVAR = ['traek', 'trumf', 'afkast', 'rejs', 'kryds', 'omvendt'] as const;
 export type Svar = (typeof SVAR)[number];
 
 export interface TrumfSpil {
@@ -26,12 +26,12 @@ export interface TrumfSpil {
   fordeling: string;
 }
 
-type Raa = (typeof data.spil)[number] & { tal?: TrumfSpil['tal']; fordeling?: string };
+type Raa = (typeof data.spil)[number] & { tal?: TrumfSpil['tal']; fordeling?: string; svar?: string };
 
 const somSvar = (art: string): Svar => art as Svar;
 
 /** Spillene blandet, så samme svar ikke står tre gange i træk. */
-const RAEKKEFOELGE = ['v01', 'n01', 'a01', 'r01', 'n02', 'v02', 'r02', 'a02', 'v03', 'a03', 'r03', 'n03', 'k01', 'k02', 'k03'];
+const RAEKKEFOELGE = ['v01', 'n01', 'a01', 'r01', 'n02', 'v02', 'r02', 'a02', 'v03', 'a03', 'r03', 'n03', 'k01', 'k02', 'k03', 'o01', 'o02', 'o03'];
 
 export const SPIL: TrumfSpil[] = RAEKKEFOELGE.map((id) => {
   const p = (data.spil as Raa[]).find((x) => x.id === id)!;
@@ -41,7 +41,7 @@ export const SPIL: TrumfSpil[] = RAEKKEFOELGE.map((id) => {
     nord: p.nord,
     syd: p.syd,
     udspil: p.udspil,
-    svar: somSvar(p.bind.art),
+    svar: somSvar(p.svar ?? p.bind.art),
     fristelse: somSvar(p.fristelse.art),
     tal: p.tal!,
     fordeling: p.fordeling!,
