@@ -62,7 +62,7 @@ afterEach(() => {
 });
 
 describe('Indstillinger (accepttest 3, trin 2)', () => {
-  it('de tre profiler som radioknapper og de syv metoder som rullelister; Standard er valgt for nye brugere', () => {
+  it('de tre profiler som radioknapper og de otte metoder som rullelister; Standard er valgt for nye brugere', () => {
     aabn();
     const r = radioer();
     expect(r).toHaveLength(3);
@@ -70,7 +70,7 @@ describe('Indstillinger (accepttest 3, trin 2)', () => {
     expect(r[0].closest('fieldset')).toBeTruthy();
     expect(valgt()).toEqual(['Standard']);
     expect(overskrift()).toBe('Metoderne i Standard');
-    expect(screen.getAllByRole('combobox')).toHaveLength(7);
+    expect(screen.getAllByRole('combobox')).toHaveLength(8);
     KATEGORI_DATA.forEach((k, i) => {
       const s = rulleliste(i);
       expect([...s.options].map((o) => o.value), k.id).toEqual(k.metoder.map((m) => m.id));

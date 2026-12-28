@@ -3,8 +3,8 @@ import type { Seat } from '../../domain/dealer';
 import { getLang } from '../../i18n';
 import type { Allowed } from '../../pointregnskab/model/points';
 import type { ModspilOpgave } from '../model/generator';
-import { analyserRegel11, type Facit, type Signal } from '../model/loeser';
-import { afkastetsFarve, afkastlaesning, andreFarver, tilspilsart } from '../model/markering';
+import { analyserRegel11, type Facit, type Forsinket, type Signal } from '../model/loeser';
+import { afkastetsFarve, afkastlaesning, andreFarver, smithRegel, tilspilsart } from '../model/markering';
 import { hpKrav, makkersPoint, meldingTekst, tilladt } from '../model/meldinger';
 import { metode, profilId, profilNavn, regel } from '../model/metoder';
 import { farveAf, kontraktTekst, kortTekst, SYMBOLER, vaerdiAf } from '../model/tekst';
@@ -38,7 +38,8 @@ export const vaelgerKort = (o: ModspilOpgave): boolean => o.ovelse === 'vaelg-ko
 export function spilbareKort(o: ModspilOpgave): Card[] {
   if (!vaelgerKort(o)) return [];
   const egne = egneKort(o);
-  return o.ovelse === 'afkast' ? egne : egne.filter((c) => farveAf(c) === o.farve);
+  if (o.ovelse !== 'afkast') return egne.filter((c) => farveAf(c) === o.farve);
+  return laengdeAfkast(o) ? egne.filter((c) => farveAf(c) === o.sporgsmaal.onske) : egne;
 }
 
 /** Hp i en hånd (E 4, K 3, D 2, B 1). */
@@ -52,6 +53,10 @@ export function intervalTekst(a: Allowed): string {
 const spanTekst = (min: number, max: number) => (min === max ? `${min}` : `${min}–${max}`);
 
 // ---------------------------------------------------------------- øvelsens navn og spørgsmålet
+
+/** Første afkast læst som længdemarkering. */
+const laengdeAfkast = (o: ModspilOpgave): boolean => o.ovelse === 'afkast' && afkastlaesning(o.kontrakt, o.profil).laesning === 'laengde';
+const smith = (o: ModspilOpgave): boolean => o.ovelse === 'forsinket' && smithRegel(o.profil) !== undefined;
 
 const lavtMetode = (o: ModspilOpgave) => (o.metode ? metode(o.metode.kategori, o.metode.id) : undefined);
 const metodeTekst = (o: ModspilOpgave): string | undefined => {
@@ -71,7 +76,7 @@ export function maerke(o: ModspilOpgave): string {
 export function ovelsesNavn(o: ModspilOpgave): string {
   if (o.ovelse === 'regel11' && erFjerde(o)) return T.regel11;
   if (o.ovelse === 'afkast' && o.sporgsmaal.variant === 'vaelg') return T.vaelgAfkastet;
-  return T.ovelser[o.ovelse];
+  return smith(o) ? T.smith : T.ovelser[o.ovelse];
 }
 
 const udspillet = (o: ModspilOpgave): Card => o.spillet[0].kort;
@@ -97,14 +102,23 @@ export function spoergsmaal(o: ModspilOpgave): string {
       const til = onske === 'skift-lav' ? andre.lav : andre.hoej;
       return T.vaelgKortSpm(onske === 'kald' ? 'kald' : onske === 'afvisning' ? 'afvisning' : 'skift', o.farve, til);
     }
-    case 'afkast':
-      if (o.sporgsmaal.variant === 'vaelg') return T.afkastVaelgSpm(o.sporgsmaal.onske as number);
-      return T.afkastAflaesSpm(kt(o.spillet[o.spillet.length - 1].kort));
+    case 'afkast': {
+      const sidst = o.spillet[o.spillet.length - 1].kort;
+      if (o.sporgsmaal.variant === 'vaelg') {
+        return laengdeAfkast(o) ? T.laengdeVaelgSpm(o.sporgsmaal.onske as number) : T.afkastVaelgSpm(o.sporgsmaal.onske as number);
+      }
+      return laengdeAfkast(o) ? T.laengdeAflaesSpm(kt(sidst), farveAf(sidst)) : T.afkastAflaesSpm(kt(sidst));
+    }
     case 'forsinket': {
-      if (o.sporgsmaal.variant === 'vaelg') return T.forsinketVaelgSpm(o.sporgsmaal.onske as 'passiv' | 'aktiv', o.farve);
+      const u = o.sporgsmaal.udspilsfarve;
+      if (o.sporgsmaal.variant === 'vaelg') {
+        const onske = o.sporgsmaal.onske as Forsinket;
+        if (u !== undefined) return T.smithVaelgSpm(symbol(u), onske === 'god', o.farve);
+        return T.forsinketVaelgSpm(onske === 'aktiv' ? 'aktiv' : 'passiv', o.farve);
+      }
       const makker = o.plads === 'W' ? 'E' : 'W';
       const [a, b] = spilletAf(o, makker);
-      return T.forsinketAflaesSpm(kt(a), kt(b));
+      return u !== undefined ? T.smithAflaesSpm(symbol(u), kt(a), kt(b)) : T.forsinketAflaesSpm(kt(a), kt(b));
     }
   }
 }
@@ -170,8 +184,8 @@ function laengdeValg(o: ModspilOpgave): Valg[] {
 }
 
 /** Spilførers mulige længder efter ALA-kongen: én mulighed pr. paritet af makkers antal (højst to længder). */
-function spilfoerersLaengder(o: ModspilOpgave): number[][] {
-  const skjulte = 13 - vaerdier(o.haender.W, o.farve).length - vaerdier(o.haender.N, o.farve).length;
+function spilfoerersLaengder(o: ModspilOpgave, farve = o.farve, laeser: Seat = 'W'): number[][] {
+  const skjulte = 13 - vaerdier(o.haender[laeser], farve).length - vaerdier(o.haender.N, farve).length;
   const ud: number[][] = [];
   for (const paritet of [0, 1]) {
     const syd: number[] = [];
@@ -205,6 +219,9 @@ const afkastFarver = (o: ModspilOpgave) => ({ farve: farveAf(o.spillet[o.spillet
 
 function afkastValg(o: ModspilOpgave): Valg[] {
   const { farve, sf } = afkastFarver(o);
+  if (laengdeAfkast(o)) {
+    return spilfoerersLaengder(o, farve, o.plads).map((l) => ({ svar: { type: 'laengder', laengder: l }, tekst: laengdeTekst(l) }));
+  }
   const { laesning } = afkastlaesning(o.kontrakt, o.profil);
   const andre = andreFarver(sf, farve);
   const skift = [signalValg('skift-lav', T.skifteTil(symbol(andre.lav))), signalValg('skift-hoej', T.skifteTil(symbol(andre.hoej)))];
@@ -228,6 +245,13 @@ export function svarValg(o: ModspilOpgave): Valg[] {
     case 'afkast':
       return afkastValg(o);
     case 'forsinket':
+      if (smith(o)) {
+        const u = symbol(o.sporgsmaal.udspilsfarve as number);
+        return [
+          { svar: { type: 'forsinket', vaerdi: 'god' }, tekst: T.erGod(u) },
+          { svar: { type: 'forsinket', vaerdi: 'ikke-god' }, tekst: T.erIkkeGod(u) },
+        ];
+      }
       return [
         { svar: { type: 'forsinket', vaerdi: 'passiv' }, tekst: T.passivt },
         { svar: { type: 'forsinket', vaerdi: 'aktiv' }, tekst: T.aktivt },
@@ -300,10 +324,14 @@ export function facitTekst(o: ModspilOpgave): string {
     case 'tal':
       return o.hvilke?.type === 'kort' && o.hvilke.kort.length ? T.facit.regel11Hvilke(f.tal, kortListe(o.hvilke.kort)) : T.facit.regel11(f.tal);
     case 'laengder':
-      return o.ovelse === 'markering' ? T.facit.spilfoerersLaengde(laengdeTekst(f.laengder)) : T.facit.laengde(laengdeTekst(f.laengder));
+      return o.ovelse === 'markering' || o.ovelse === 'afkast' ? T.facit.spilfoerersLaengde(laengdeTekst(f.laengder)) : T.facit.laengde(laengdeTekst(f.laengder));
     case 'signal':
       return o.ovelse === 'afkast' ? afkastFacit(o, f.signal) : signalFacit(o, f.signal);
     case 'forsinket':
+      if (f.vaerdi === 'god' || f.vaerdi === 'ikke-god') {
+        const u = symbol(o.sporgsmaal.udspilsfarve as number);
+        return f.vaerdi === 'god' ? T.erGod(u) : T.erIkkeGod(u);
+      }
       return f.vaerdi === 'passiv' ? T.facit.passiv : T.facit.aktiv;
     case 'kort':
       return T.facit.kort(kortEller(f.kort));
@@ -335,6 +363,10 @@ export function vedBordet(o: ModspilOpgave): string {
     case 'vaelg-kort':
       return T.ved.vaelgKort;
     case 'afkast': {
+      if (laengdeAfkast(o)) {
+        if (o.sporgsmaal.variant !== 'vaelg') return T.ved.spilfoerersLaengde;
+        return f.type === 'kort' && f.tvetydig ? T.ved.afkastTvetydig : T.ved.laengdeVaelg(symbol(o.sporgsmaal.onske as number));
+      }
       if (o.sporgsmaal.variant === 'vaelg') {
         if (f.type === 'kort' && f.tvetydig) return T.ved.afkastTvetydig;
         return T.ved.afkastVaelg(symbol(o.sporgsmaal.onske as number));
@@ -346,6 +378,11 @@ export function vedBordet(o: ModspilOpgave): string {
       return T.ved.afkastBeder(symbol(til ?? farve));
     }
     case 'forsinket':
+      if (smith(o)) {
+        const u = symbol(o.sporgsmaal.udspilsfarve as number);
+        if (o.sporgsmaal.variant === 'vaelg') return T.ved.smithVaelg(u);
+        return f.type === 'forsinket' && f.vaerdi === 'god' ? T.ved.smithGod(u) : T.ved.smithIkkeGod(u);
+      }
       if (o.sporgsmaal.variant === 'vaelg') return o.sporgsmaal.onske === 'passiv' ? T.ved.vaelgPassiv : T.ved.vaelgAktiv;
       return f.type === 'forsinket' && f.vaerdi === 'passiv' ? T.ved.passiv : T.ved.aktiv;
   }
@@ -366,6 +403,7 @@ export function opslag(o: ModspilOpgave): { id: string; tekst: string } {
         if (o.metode?.kategori === 'laengde') return 'fordelingssignal';
         return tilspilsart(o.kontrakt, vaerdiAf(udspillet(o)), o.profil) === 'romersk' ? 'modspilssignal' : 'kald-afvisning';
       case 'afkast':
+        if (laengdeAfkast(o)) return 'fordelingssignal';
         return afkastlaesning(o.kontrakt, o.profil).laesning === 'retning' ? 'lavinthal-signal' : 'afkast';
       case 'forsinket':
         return 'modspilssignal';

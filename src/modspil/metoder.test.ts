@@ -63,17 +63,18 @@ interface ProfilData {
 }
 const FIL = fil as unknown as { kategorier: KategoriData[]; profiler: ProfilData[] };
 
-const KATEGORI_IDER = ['udspil-sans', 'udspil-farve', 'honnoerudspil', 'kald', 'laengde', 'afkast', 'forsinket'];
+const KATEGORI_IDER = ['udspil-sans', 'udspil-farve', 'honnoerudspil', 'kald', 'laengde', 'afkast', 'forsinket', 'senere-udspil'];
 
 /** Specens tabel "Metoderne og profilerne" med id'er. */
 const METODER: Record<string, string[]> = {
-  'udspil-sans': ['fjerde-hoejeste', 'tredje-femte', 'kompendiets'],
-  'udspil-farve': ['fjerde-hoejeste', 'tredje-femte'],
-  honnoerudspil: ['top-af-sekvens', 'ala-mod-sans'],
+  'udspil-sans': ['fjerde-hoejeste', 'tredje-femte', 'anden-fjerde', 'kompendiets'],
+  'udspil-farve': ['fjerde-hoejeste', 'tredje-femte', 'anden-fjerde'],
+  honnoerudspil: ['top-af-sekvens', 'ala-mod-sans', 'rusinow'],
   kald: ['hoejt-kald', 'lavt-kald', 'romersk-kald'],
   laengde: ['hoejt-lavt-lige', 'lavt-hoejt-lige'],
-  afkast: ['som-kald-afvisning', 'ulige-lige', 'lavinthal'],
-  forsinket: ['intet-forsinket', 'omvendt-forsinket'],
+  afkast: ['som-kald-afvisning', 'ulige-lige', 'lavinthal', 'laengdemarkering'],
+  forsinket: ['intet-forsinket', 'omvendt-forsinket', 'smith', 'omvendt-smith'],
+  'senere-udspil': ['som-foerste-udspil', 'lavt-fra-honnoer'],
 };
 
 const PROFILTABEL: Record<string, Record<string, string>> = {
@@ -85,6 +86,7 @@ const PROFILTABEL: Record<string, Record<string, string>> = {
     laengde: 'hoejt-lavt-lige',
     afkast: 'som-kald-afvisning',
     forsinket: 'intet-forsinket',
+    'senere-udspil': 'som-foerste-udspil',
   },
   omvendt: {
     'udspil-sans': 'fjerde-hoejeste',
@@ -94,6 +96,7 @@ const PROFILTABEL: Record<string, Record<string, string>> = {
     laengde: 'lavt-hoejt-lige',
     afkast: 'som-kald-afvisning',
     forsinket: 'intet-forsinket',
+    'senere-udspil': 'som-foerste-udspil',
   },
   kompendiet: {
     'udspil-sans': 'kompendiets',
@@ -103,6 +106,7 @@ const PROFILTABEL: Record<string, Record<string, string>> = {
     laengde: 'lavt-hoejt-lige',
     afkast: 'ulige-lige',
     forsinket: 'omvendt-forsinket',
+    'senere-udspil': 'som-foerste-udspil',
   },
 };
 
@@ -119,7 +123,7 @@ const ID = /^[a-z]+(?:-[a-z]+)*$/;
 const kategori = (id: string) => FIL.kategorier.find((k) => k.id === id)!;
 
 describe('Metodefilen (accepttest 1)', () => {
-  it('har specens syv kategorier i specens orden og specens metoder', () => {
+  it('har specens otte kategorier i specens orden og specens metoder', () => {
     expect(FIL.kategorier.map((k) => k.id)).toEqual(KATEGORI_IDER);
     expect(Object.fromEntries(FIL.kategorier.map((k) => [k.id, k.metoder.map((m) => m.id)]))).toEqual(METODER);
   });
@@ -148,8 +152,12 @@ describe('Metodefilen (accepttest 1)', () => {
       k.metoder.filter((m) => m.sans !== undefined || m.farve !== undefined).map((m) => ({ kategori: k.id, id: m.id, sans: m.sans, farve: m.farve })),
     );
     expect(skift).toEqual([
+      // Rusinow er top af sekvens mod sans.
       { kategori: 'honnoerudspil', id: 'ala-mod-sans', sans: undefined, farve: 'top-af-sekvens' },
+      { kategori: 'honnoerudspil', id: 'rusinow', sans: 'top-af-sekvens', farve: undefined },
       { kategori: 'kald', id: 'romersk-kald', sans: 'lavt-kald', farve: undefined },
+      { kategori: 'forsinket', id: 'smith', sans: undefined, farve: 'intet-forsinket' },
+      { kategori: 'forsinket', id: 'omvendt-smith', sans: undefined, farve: 'intet-forsinket' },
     ]);
   });
 

@@ -9,6 +9,8 @@ import { faldende, kontraktart, lavtUdspilPasser, type Kontrakt } from './udspil
  * et tal, en liste af længder eller "kan ikke afgøres".
  */
 
+export type Forsinket = 'passiv' | 'aktiv' | 'god' | 'ikke-god';
+
 export type Signal = 'kald' | 'afvisning' | 'skift-lav' | 'skift-hoej' | 'skift';
 
 export type Facit =
@@ -18,7 +20,8 @@ export type Facit =
   | { type: 'signal'; signal: Signal }
   /** `tvetydig` kun i Vælg afkastet, når intet kort er entydigt (Franks svar 1, 17. nov. 2026). */
   | { type: 'kort'; kort: Card[]; tvetydig?: true }
-  | { type: 'forsinket'; vaerdi: 'passiv' | 'aktiv' }
+  /** 'god' og 'ikke-god' er Smiths dom over udspilsfarven. */
+  | { type: 'forsinket'; vaerdi: Forsinket }
   | { type: 'kan-ikke-afgoeres' }
   | { type: 'tvetydig' };
 

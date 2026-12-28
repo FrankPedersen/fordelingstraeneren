@@ -84,7 +84,7 @@ export type BruteFacit =
   | { type: 'laengder'; laengder: number[] }
   | { type: 'signal'; signal: Signal }
   | { type: 'kort'; kort: Card[]; tvetydig?: true }
-  | { type: 'forsinket'; vaerdi: 'passiv' | 'aktiv' }
+  | { type: 'forsinket'; vaerdi: 'passiv' | 'aktiv' | 'god' | 'ikke-god' }
   | { type: 'kan-ikke-afgoeres' }
   | { type: 'tvetydig' };
 
@@ -126,6 +126,7 @@ export function effektivMetode(profil: ProfilData, kategori: string, art: Art): 
   const id = profil.valg[kategori];
   if (kategori === 'kald' && id === 'romersk-kald' && art === 'sans') return 'lavt-kald';
   if (kategori === 'honnoerudspil' && id === 'ala-mod-sans' && art === 'farve') return 'top-af-sekvens';
+  if (kategori === 'honnoerudspil' && id === 'rusinow' && art === 'sans') return 'top-af-sekvens';
   return id;
 }
 
@@ -143,6 +144,10 @@ function lavtKort(h: readonly number[], metode: string): number {
       return n >= 4 ? h[3] : h[0] >= 11 ? h[2] : h[0];
     case 'tredje-femte':
       return n >= 5 ? h[4] : h[2];
+    case 'anden-fjerde':
+      // Honnør (10 eller højere): den fjerde fra oven, fra tre den nederste. Uden honnør: nummer to fra oven.
+      if (h[0] < 10) return h[1];
+      return n === 3 ? h[2] : h[3];
     case 'kompendiets':
       if (h[0] <= 9) return h[n - 3];
       if (h[0] === 10) return h[1];
@@ -180,6 +185,8 @@ function honnoerUdspil(h: readonly number[], art: Art, metode: string, lav: numb
   const seq2 = n >= 2 && h[0] >= 11 && h[1] === h[0] - 1;
   const seq3 = n >= 3 && h[0] >= 10 && h[1] === h[0] - 1 && h[2] === h[0] - 2;
   const brudt = n >= 3 && seq2 && h[2] === h[0] - 3;
+  // Rusinow (kun mod farve): den næsthøjeste af to i træk fra 10 og op; fra doubleton den højeste.
+  if (metode === 'rusinow') return n >= 2 && h[0] >= 10 && h[0] - h[1] === 1 ? [n === 2 ? h[0] : h[1]] : null;
   if (art === 'farve') return seq3 || seq2 ? [h[0]] : null;
   if (metode === 'ala-mod-sans') {
     const ala = alaTabel(h);
@@ -417,6 +424,41 @@ export function vaelgAfkastBF(kontrakt: string, spilfoerersFarve: number, haand:
   return { kort: stigende(andele.filter(([, a]) => a === bedst).map(([k]) => k)), tvetydig: true };
 }
 
+// ---------------------------------------------------------------- længdemarkering som første afkast
+
+const lavtErLigeBF = (kontrakt: string, profil: ProfilData): boolean => effektivMetode(profil, 'laengde', artAf(kontrakt)) === 'lavt-hoejt-lige';
+
+/** Spilførers mulige antal kort, når makkers afkast viser længden; `a` er de kort, læseren ikke kan se. */
+export function laesLaengdeAfkastBF(vaerdi: number, a: readonly number[], kontrakt: string, profil: ProfilData): BruteFacit {
+  const lavt = stigende(a).indexOf(vaerdi) <= 1;
+  const rest = lavtErLigeBF(kontrakt, profil) === lavt ? 0 : 1;
+  const syd: number[] = [];
+  for (let n = a.length; n >= 1; n--) if (n % 2 === rest) syd.push(a.length - n);
+  return syd.length >= 1 && syd.length <= 2 ? { type: 'laengder', laengder: syd } : KAN_IKKE;
+}
+
+export function vaelgLaengdeAfkastBF(kontrakt: string, haand: readonly Card[], synlige: readonly Card[], farve: number, profil: ProfilData): { kort: Card[]; tvetydig: boolean } {
+  const set = new Set([...haand, ...synlige]);
+  const egne = iFarven(haand, farve);
+  const skjulte: number[] = [];
+  for (let w = 2; w <= 14; w++) if (!set.has(kortAf(farve, w))) skjulte.push(w);
+  const andele: [Card, number][] = [];
+  for (const v of egne) {
+    if (v > 10) continue;
+    let rigtige = 0;
+    for (let maske = 0; maske < 1 << skjulte.length; maske++) {
+      const spilfoerers = skjulte.filter((_, i) => ((maske >> i) & 1) === 0);
+      const lavt = stigende([...egne, ...spilfoerers]).indexOf(v) <= 1;
+      const laestLige = lavtErLigeBF(kontrakt, profil) === lavt;
+      if (laestLige === (egne.length % 2 === 0)) rigtige++;
+    }
+    andele.push([kortAf(farve, v), rigtige / (1 << skjulte.length)]);
+  }
+  const bedst = Math.max(0, ...andele.map(([, a]) => a));
+  if (bedst === 0) return { kort: [], tvetydig: false };
+  return { kort: stigende(andele.filter(([, a]) => a === bedst).map(([k]) => k)), tvetydig: bedst < 1 };
+}
+
 // ---------------------------------------------------------------- omvendt forsinket kald
 
 export const aflaesForsinketBF = (foerste: number, anden: number): 'passiv' | 'aktiv' => (foerste < anden ? 'passiv' : 'aktiv');
@@ -474,7 +516,7 @@ const makker = (plads: 'W' | 'E'): 'W' | 'E' => (plads === 'W' ? 'E' : 'W');
 interface Spoergsmaal {
   hvilke?: boolean;
   variant?: 'aflaes' | 'vaelg';
-  onske?: Signal | number | 'passiv' | 'aktiv';
+  onske?: Signal | number | 'passiv' | 'aktiv' | 'god' | 'ikke-god';
 }
 
 /** Øvelse 2 og 3: situationen og hp-kravet fra niveau 4. */
@@ -559,27 +601,39 @@ export function bruteFacit(o: ModspilOpgave): BruteSvar {
         const ser = new Set([...o.haender[o.plads], ...o.haender.N, ...foer]);
         const a: number[] = [];
         for (let v = 2; v <= 14; v++) if (!ser.has(kortAf(d, v))) a.push(v);
+        if (o.profil.valg.afkast === 'laengdemarkering') return { facit: laesLaengdeAfkastBF(vaerdiAf(sidste.kort), a, o.kontrakt, o.profil), metode };
         return { facit: signal(laesAfkastBF(vaerdiAf(sidste.kort), a, o.kontrakt, o.profil)), metode };
       }
       const spillede = new Set(o.spillet.filter((k) => k.plads === o.plads).map((k) => k.kort));
       const haand = o.haender[o.plads].filter((c) => !spillede.has(c));
       if (haand.some((c) => farveAf(c) === spilfoerersFarve)) fejl('brugeren kan stadig bekende');
       const synlige = [...o.haender.N, ...o.spillet.map((k) => k.kort)];
-      const { kort, tvetydig } = vaelgAfkastBF(o.kontrakt, spilfoerersFarve, haand, synlige, q.onske as number, o.profil);
+      const { kort, tvetydig } =
+        o.profil.valg.afkast === 'laengdemarkering'
+          ? vaelgLaengdeAfkastBF(o.kontrakt, haand, synlige, q.onske as number, o.profil)
+          : vaelgAfkastBF(o.kontrakt, spilfoerersFarve, haand, synlige, q.onske as number, o.profil);
       if (!kort.length) fejl('intet afkast kan vise den ønskede farve');
       return { facit: tvetydig ? { type: 'kort', kort, tvetydig: true } : { type: 'kort', kort }, metode };
     }
     case 'forsinket': {
-      if (o.profil.valg.forsinket !== 'omvendt-forsinket') fejl('profilen har ikke omvendt forsinket kald');
-      const metode = { kategori: 'forsinket', id: 'omvendt-forsinket' };
+      const id = o.profil.valg.forsinket;
+      const smith = id === 'smith' || id === 'omvendt-smith';
+      if (id !== 'omvendt-forsinket' && !(smith && art === 'sans')) fejl('profilen har ikke signalet i spilførers første farve');
+      const metode = { kategori: 'forsinket', id };
       const farve = o.farve;
       if (q.variant === 'aflaes') {
         const makkers = o.spillet.filter((k) => k.plads === makker(o.plads) && farveAf(k.kort) === farve).map((k) => vaerdiAf(k.kort));
         if (makkers.length < 2) fejl('makker har ikke lagt to kort i farven');
+        if (smith) {
+          const god = (makkers[0] > makkers[1]) === (id === 'smith');
+          return { facit: { type: 'forsinket', vaerdi: god ? 'god' : 'ikke-god' }, metode };
+        }
         return { facit: { type: 'forsinket', vaerdi: aflaesForsinketBF(makkers[0], makkers[1]) }, metode };
       }
       if (o.spillet.some((k) => k.plads === o.plads && farveAf(k.kort) === farve)) fejl('brugeren har allerede lagt et kort i farven');
-      const v = vaelgForsinketBF(iFarven(o.haender[o.plads], farve), q.onske as 'passiv' | 'aktiv');
+      // Smith oversættes til samme rækkefølge: høj-lav er "aktiv", lav-høj er "passiv".
+      const onske = smith ? ((q.onske === 'god') === (id === 'smith') ? 'aktiv' : 'passiv') : (q.onske as 'passiv' | 'aktiv');
+      const v = vaelgForsinketBF(iFarven(o.haender[o.plads], farve), onske);
       return { facit: { type: 'kort', kort: [kortAf(farve, v)] }, metode };
     }
   }

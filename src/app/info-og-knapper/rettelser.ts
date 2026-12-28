@@ -22,6 +22,9 @@ const ALLE = /./;
 
 export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
   da: [
+    // Smith og længde i første afkast (Franks ja 28. dec. 2026): øvelsernes hjælp nævner begge aftaler.
+    { steder: ALLE, fra: 'Første gang en modspiller ikke kan bekende, viser afkastet, hvilken farve han vil have spillet, efter jeres aftale om afkast.', til: ['Første gang en modspiller ikke kan bekende, viser afkastet efter jeres aftale enten, hvilken farve han vil have spillet, eller hvor mange kort han har i afkastfarven.'] },
+    { steder: ALLE, fra: 'I spilførers første farve viser rækkefølgen af kortene, om modspilleren spiller passivt (lav-høj) eller aktivt (høj-lav).', til: ['I spilførers første farve viser rækkefølgen af kortene noget efter jeres aftale: passivt eller aktivt (omvendt forsinket kald), eller om udspilsfarven er god (Smith, kun mod sans).'] },
     // Samme forside i Pointregnskab og Håndevaluering (Franks ja 24. dec. 2026): niveauerne nævnes i titlens ⓘ.
     { steder: /^pointregnskab( \(|$)/, fra: null, til: ["1: ét interval og én uset honnør; 2: ét interval og flere usete honnører; 3: to intervaller, så restintervallet skal bruges; 4: løbende tælling uden regnskabspanel; 5: fuldt regnskab med længder."] },
     { steder: /^haandevaluering( \(|$)/, fra: null, til: ["1: hp og makkers krav; 2: støttepoint, og hvornår de må lægges til; 3: niveaubeslutningen; 4: farve eller sans og sammenlign metoder; 5: blandede opgaver."] },
@@ -146,6 +149,9 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     },
   ],
   en: [
+    // Smith og længde i første afkast (Franks ja 28. dec. 2026): øvelsernes hjælp nævner begge aftaler.
+    { steder: ALLE, fra: 'The first time a defender cannot follow suit, the discard shows which suit he wants played, by your discard agreement.', til: ['The first time a defender cannot follow suit, the discard shows, by your agreement, either which suit he wants played or how many cards he holds in the suit discarded.'] },
+    { steder: ALLE, fra: "In declarer's first suit the order of the cards shows whether the defender plays passively (low-high) or actively (high-low).", til: ["In declarer's first suit the order of the cards shows, by your agreement, passive or active defence (reverse delayed signal) or whether the suit led is good (Smith, against notrump only)."] },
     // Samme forside i Pointregnskab og Håndevaluering (Franks ja 24. dec. 2026): niveauerne nævnes i titlens ⓘ.
     { steder: /^pointregnskab( \(|$)/, fra: null, til: ["1: one range and one unseen honour; 2: one range and several unseen honours; 3: two ranges, so the range left must be used; 4: running count without the count panel; 5: full count with lengths."] },
     { steder: /^haandevaluering( \(|$)/, fra: null, til: ["1: HCP and what partner needs; 2: support points, and when they may be added; 3: the level decision; 4: suit or notrump and compare methods; 5: mixed tasks."] },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { profil } from './model/metoder';
+import { medMetode, profil } from './model/metoder';
 import { mindsteLaengde, muligeUdspil, udspil } from './model/udspil';
 
 /*
@@ -106,5 +106,34 @@ describe('Udspilsreglen (accepttest 2)', () => {
     expect(mindsteLaengde('farve', omvendt)).toBe(3);
     expect(mindsteLaengde('sans', kompendiet)).toBe(3);
     expect(mindsteLaengde('farve', kompendiet)).toBe(3);
+  });
+});
+
+describe('2./4. (Franks valg 28. december 2026)', () => {
+  const p = medMetode(medMetode(standard, 'udspil-sans', 'anden-fjerde'), 'udspil-farve', 'anden-fjerde');
+
+  it('4.-højeste fra honnør fjerde, det laveste fra honnør tredje, næsthøjeste uden honnør', () => {
+    for (const art of ['sans', 'farve'] as const) {
+      expect(udspil([K, 9, 6, 3, 2], art, p), art).toBe(3);
+      expect(udspil([10, 8, 6, 2], art, p), art).toBe(2);
+      expect(udspil([K, 9, 6], art, p), art).toBe(6);
+      expect(udspil([9, 6, 3], art, p), art).toBe(6);
+      expect(udspil([8, 6, 3, 2], art, p), art).toBe(6);
+      expect(udspil([8, 3], art, p), art).toBe(8);
+    }
+  });
+});
+
+describe('Rusinow (28. december 2026)', () => {
+  const p = medMetode(standard, 'honnoerudspil', 'rusinow');
+
+  it('den næsthøjeste af to i træk mod farve; fra doubleton den højeste; mod sans toppen', () => {
+    expect(udspil([E, K, 4], 'farve', p)).toBe(K);
+    expect(udspil([K, D, B], 'farve', p)).toBe(D);
+    expect(udspil([D, B, 3], 'farve', p)).toBe(B);
+    expect(udspil([B, 10, 3], 'farve', p)).toBe(10);
+    expect(udspil([10, 9, 3], 'farve', p)).toBe(9);
+    expect(udspil([E, K], 'farve', p)).toBe(E);
+    expect(udspil([K, D, B], 'sans', p)).toBe(K);
   });
 });

@@ -1,6 +1,6 @@
 import type { Allowed } from '../../pointregnskab/model/points';
-import type { Facit, Regel11Analyse, Signal } from './loeser';
-import type { AfkastAflaesning, TilspilsAflaesning } from './markering';
+import type { Facit, Forsinket, Regel11Analyse, Signal } from './loeser';
+import type { AfkastAflaesning, LaengdeAfkastAflaesning, TilspilsAflaesning } from './markering';
 import type { Metode } from './metoder';
 import { eller, kortNavn, og, SYMBOLER, type Sprog } from './tekst';
 
@@ -213,7 +213,7 @@ export interface AfkastGrundlag {
   m: Metode;
   /** Kaldmetoden, når afkastet læses som kald eller afvisning. */
   kald?: Metode;
-  laesning: 'paritet' | 'retning' | 'kald';
+  laesning: 'paritet' | 'retning' | 'kald' | 'laengde';
   viaKald: boolean;
   hoejtErKald: boolean;
 }
@@ -306,21 +306,75 @@ export function forklarVaelgAfkast(g: AfkastGrundlag, onske: number, kortene: re
   };
 }
 
-// ---------------------------------------------------------------- øvelse 7
+// ---------------------------------------------------------------- øvelse 6 med længdemarkering
 
-export function forklarAflaesForsinket(m: Metode, farve: number, foerste: number, anden: number): Tekst {
-  const a = kort(farve, foerste);
-  const b = kort(farve, anden);
-  const passiv = foerste < anden;
+export function forklarAflaesLaengdeAfkast(m: Metode, laengde: Metode, farve: number, vaerdi: number, d: LaengdeAfkastAflaesning): Tekst {
+  const k = kort(farve, vaerdi);
+  const to = (sprog: Sprog) => og(d.usete.slice(0, 2).map((v) => kortNavn(farve, v, sprog)), sprog);
+  const lige = d.makkersLaengder[0] % 2 === 0;
+  const syd = d.facit.type === 'laengder' ? d.facit.laengder : null;
   return {
-    da: `Med ${m.tekst} betyder lav-høj passivt og høj-lav aktivt. Makker lagde ${a.da} og derefter ${b.da}, altså ${passiv ? 'lav-høj: passivt' : 'høj-lav: aktivt'}.`,
-    en: `With ${m.tekstEn} low-high means passive and high-low active. Partner played ${a.en} and then ${b.en}, so ${passiv ? 'low-high: passive' : 'high-low: active'}.`,
+    da:
+      `Første afkast læses som ${m.tekst}, og med ${laengde.tekst} er makkers ${k.da} ${d.lavt ? 'lavt' : 'højt'} (de to laveste kort, du ikke kan se, er ${to('da')}), ` +
+      `så makker har et ${lige ? 'lige' : 'ulige'} antal. ` +
+      (syd ? `Der er ${d.skjulte} kort hos makker og spilfører, så spilfører har ${tal(syd, 'da')}.` : `Der er ${d.skjulte} kort hos makker og spilfører, og det giver mere end to muligheder.`),
+    en:
+      `The first discard is read as ${m.tekstEn}, and with ${laengde.tekstEn} partner's ${k.en} is ${d.lavt ? 'low' : 'high'} (the two lowest cards you cannot see are ${to('en')}), ` +
+      `so partner has an ${lige ? 'even' : 'odd'} number. ` +
+      (syd ? `Partner and declarer hold ${d.skjulte} cards, so declarer has ${tal(syd, 'en')}.` : `Partner and declarer hold ${d.skjulte} cards, which leaves more than two possibilities.`),
   };
 }
 
-export function forklarVaelgForsinket(m: Metode, farve: number, vaerdi: number, onske: 'passiv' | 'aktiv'): Tekst {
+export function forklarVaelgLaengdeAfkast(m: Metode, laengde: Metode, farve: number, antal: number, kortene: readonly number[], andel?: number): Tekst {
+  const liste = (sprog: Sprog) => og(kortene.map((c) => kortNavn(Math.floor(c / 13), (c % 13) + 2, sprog)), sprog);
+  const flere = kortene.length > 1;
+  const s = SYMBOLER[farve];
+  const lige = antal % 2 === 0;
+  const da = `Første afkast læses som ${m.tekst} med ${laengde.tekst}, og du har et ${lige ? 'lige' : 'ulige'} antal ${s} (${antal}). Makker læser et kort som lavt, når det er et af de to laveste, han ikke kan se. `;
+  const en = `The first discard is read as ${m.tekstEn} with ${laengde.tekstEn}, and you have an ${lige ? 'even' : 'odd'} number of ${s} (${antal}). Partner reads a card as low when it is one of the two lowest he cannot see. `;
+  if (andel !== undefined) {
+    const pct = Math.min(99, Math.max(1, Math.round(andel * 100)));
+    return {
+      da: `${da}Intet kort læses rigtigt, uanset hvor de kort, du ikke kan se, sidder, så opgaven er tvetydig. Bedst er ${liste('da')}, der læses rigtigt i ${pct} % af de mulige fordelinger.`,
+      en: `${en}No card is read correctly wherever the cards you cannot see lie, so the task is ambiguous. The best ${flere ? 'are' : 'is'} ${liste('en')}, read correctly in ${pct}% of the possible layouts.`,
+    };
+  }
+  return {
+    da: `${da}Uanset hvor de kort, du ikke kan se, sidder, læses ${liste('da')} rigtigt.`,
+    en: `${en}Wherever the cards you cannot see lie, ${liste('en')} ${flere ? 'are' : 'is'} read correctly.`,
+  };
+}
+
+// ---------------------------------------------------------------- øvelse 7
+
+export function forklarAflaesForsinket(m: Metode, farve: number, foerste: number, anden: number, smith?: { farve: number; god: boolean }): Tekst {
+  const a = kort(farve, foerste);
+  const b = kort(farve, anden);
+  const lavHoej = foerste < anden;
+  if (smith) {
+    const u = SYMBOLER[smith.farve];
+    return {
+      da: `Med ${m.tekst} siger rækkefølgen noget om udspilsfarven ${u}. Makker lagde ${a.da} og derefter ${b.da}, altså ${lavHoej ? 'lav-høj' : 'høj-lav'}: ${u} er ${smith.god ? 'god' : 'ikke god'}.`,
+      en: `With ${m.tekstEn} the order says something about the suit led, ${u}. Partner played ${a.en} and then ${b.en}, ${lavHoej ? 'low-high' : 'high-low'}: ${u} is ${smith.god ? 'good' : 'not good'}.`,
+    };
+  }
+  return {
+    da: `Med ${m.tekst} betyder lav-høj passivt og høj-lav aktivt. Makker lagde ${a.da} og derefter ${b.da}, altså ${lavHoej ? 'lav-høj: passivt' : 'høj-lav: aktivt'}.`,
+    en: `With ${m.tekstEn} low-high means passive and high-low active. Partner played ${a.en} and then ${b.en}, so ${lavHoej ? 'low-high: passive' : 'high-low: active'}.`,
+  };
+}
+
+export function forklarVaelgForsinket(m: Metode, farve: number, vaerdi: number, onske: Forsinket, udspilsfarve: number | undefined, hoejLav: boolean): Tekst {
   const k = kort(farve, vaerdi);
-  const passiv = onske === 'passiv';
+  if (udspilsfarve !== undefined) {
+    const u = SYMBOLER[udspilsfarve];
+    const god = onske === 'god';
+    return {
+      da: `Med ${m.tekst} siges "${u} er ${god ? 'god' : 'ikke god'}" med ${hoejLav ? 'høj-lav, så du begynder med det højeste kort under B' : 'lav-høj, så du begynder med det laveste kort'}: ${k.da}.`,
+      en: `With ${m.tekstEn} "${u} is ${god ? 'good' : 'not good'}" is shown ${hoejLav ? 'high-low, so you start with the highest card below the jack' : 'low-high, so you start with the lowest card'}: ${k.en}.`,
+    };
+  }
+  const passiv = !hoejLav;
   return {
     da: `Med ${m.tekst} begynder ${passiv ? 'passivt (lav-høj) med det laveste kort' : 'aktivt (høj-lav) med det højeste kort under B'}: ${k.da}.`,
     en: `With ${m.tekstEn} ${passiv ? 'passive (low-high) starts with the lowest card' : 'active (high-low) starts with the highest card below the jack'}: ${k.en}.`,

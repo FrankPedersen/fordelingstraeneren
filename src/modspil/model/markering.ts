@@ -1,5 +1,5 @@
 import type { Card } from '../../domain/cards';
-import type { Facit, Signal } from './loeser';
+import type { Facit, Forsinket, Signal } from './loeser';
 import { kanIkkeAfgoeres, tvetydig } from './loeser';
 import { gaeldende, regel, type KategoriId, type Kontraktart, type Profil } from './metoder';
 import { kontraktart, trumf, type Kontrakt } from './udspil';
@@ -154,13 +154,14 @@ export function vaelgTilspil(v: { kontrakt: Kontrakt; udspil: number; oest: read
  * kald eller afvisning tæller alle kort. Afkastet selv er blandt de usete kort.
  */
 
-export type AfkastLaesning = 'paritet' | 'retning' | 'kald';
+export type AfkastLaesning = 'paritet' | 'retning' | 'kald' | 'laengde';
 
 /** Hvordan afkastet læses i kontrakten: ulige og lige, retning eller kald og afvisning med høj = kald eller ej. */
 export function afkastlaesning(kontrakt: Kontrakt, profil: Profil): { laesning: AfkastLaesning; viaKald: boolean; hoejtErKald: boolean } {
   const art = kontraktart(kontrakt);
   const a = regel(profil, 'afkast', art).laesning;
   const k = regel(profil, 'kald', art);
+  if (a === 'laengde') return { laesning: 'laengde', viaKald: false, hoejtErKald: k.hoejtErKald };
   if (a === 'paritet') return { laesning: 'paritet', viaKald: false, hoejtErKald: k.hoejtErKald };
   if (a === 'retning') return { laesning: 'retning', viaKald: false, hoejtErKald: k.hoejtErKald };
   return { laesning: k.romersk ? 'paritet' : 'kald', viaKald: true, hoejtErKald: k.hoejtErKald };
@@ -305,7 +306,70 @@ export function vaelgAfkastFacit(v: AfkastValg, profil: Profil): Facit {
   return vaelgAfkastDetaljer(v, profil).facit;
 }
 
-// ---------------------------------------------------------------- omvendt forsinket kald
+// ---------------------------------------------------------------- længdemarkering som første afkast
+
+/** Et lavt kort viser et lige antal? (aftalen om længdemarkering i kontrakten) */
+const lavtErLigeI = (kontrakt: Kontrakt, profil: Profil): boolean => regel(profil, 'laengde', kontraktart(kontrakt)).lavtErLige;
+
+export interface LaengdeAfkastAflaesning {
+  facit: Facit;
+  /** De usete kort i afkastfarven, stigende; afkastet er med. */
+  usete: number[];
+  lavt: boolean;
+  /** Antallet af kort hos makker og spilfører tilsammen. */
+  skjulte: number;
+  /** Makkers mulige antal kort i farven (afkastet er med). */
+  makkersLaengder: number[];
+}
+
+/** Aflæsningen af makkers afkast som længde: facit er spilførers mulige antal kort i farven (højst to). */
+export function aflaesAfkastLaengde(a: Afkast, profil: Profil): LaengdeAfkastAflaesning {
+  const synlige = new Set(a.synlige);
+  if (synlige.has(a.kort)) throw new Error('Afkastet er blandt de kort, læseren kan se');
+  const usete: number[] = [];
+  for (let v = 2; v <= 14; v++) if (!synlige.has(v)) usete.push(v);
+  const lavt = usete.indexOf(a.kort) < 2;
+  const lige = lavtErLigeI(a.kontrakt, profil) === lavt;
+  const skjulte = usete.length;
+  const makkersLaengder: number[] = [];
+  for (let n = 1; n <= skjulte; n++) if (erLige(n) === lige) makkersLaengder.push(n);
+  const syd = makkersLaengder.map((n) => skjulte - n).sort((x, y) => x - y);
+  const facit: Facit = syd.length >= 1 && syd.length <= 2 ? { type: 'laengder', laengder: syd } : kanIkkeAfgoeres();
+  return { facit, usete, lavt, skjulte, makkersLaengder };
+}
+
+/** Valget af afkast, der viser makker længden i `farve`. */
+export interface LaengdeAfkastValg {
+  kontrakt: Kontrakt;
+  haand: readonly Card[];
+  synlige: readonly Card[];
+  farve: number;
+}
+
+/**
+ * Facit, når brugeren viser sin længde: de kort under B i farven, makker læser rigtigt i alle fordelinger, ellers dem,
+ * der læses rigtigt i flest (opgaven er tvetydig). `kort` er de kort, der kan vælges imellem, med deres andele.
+ */
+export function vaelgAfkastLaengdeDetaljer(v: LaengdeAfkastValg, profil: Profil): VaelgAfkastDetaljer & { andele: { kort: Card; andel: number }[] } {
+  const set = new Set([...v.haand, ...v.synlige]);
+  const egne = v.haand.filter((c) => Math.floor(c / 13) === v.farve).map((c) => (c % 13) + 2);
+  const skjulte: number[] = [];
+  for (let w = 2; w <= 14; w++) if (!set.has(v.farve * 13 + w - 2)) skjulte.push(w);
+  const lavtErLige = lavtErLigeI(v.kontrakt, profil);
+  const rigtig = (erLavt: boolean) => (lavtErLige === erLavt) === erLige(egne.length);
+  const andele = egne
+    .filter((w) => w <= 10)
+    .map((w) => {
+      const lavt = andelLavt(w, egne, skjulte, () => true);
+      return { kort: v.farve * 13 + w - 2, andel: (rigtig(true) ? lavt : 0) + (rigtig(false) ? 1 - lavt : 0) };
+    });
+  const bedst = Math.max(0, ...andele.map((a) => a.andel));
+  const kort = bedst === 0 ? [] : stigende(andele.filter((a) => a.andel === bedst).map((a) => a.kort));
+  const facit = bedst > 0 && bedst < 1 ? { type: 'kort' as const, kort, tvetydig: true as const } : { type: 'kort' as const, kort };
+  return { facit, andel: bedst, andele };
+}
+
+// ---------------------------------------------------------------- omvendt forsinket kald og Smith
 
 /** Har profilen forsinket kald (omvendt forsinket kald)? */
 export function harForsinketKald(profil: Profil): boolean {
@@ -316,18 +380,30 @@ function kraevForsinket(profil: Profil): void {
   if (!harForsinketKald(profil)) throw new Error('Profilen har ikke omvendt forsinket kald');
 }
 
-/** Lav-høj er passivt, høj-lav er aktivt. */
+/** Smith-reglen i profilen, eller undefined ved omvendt forsinket kald. */
+export const smithRegel = (profil: Profil) => regel(profil, 'forsinket', 'sans').smith;
+
+/** Omvendt forsinket kald: lav-høj er passivt, høj-lav aktivt. Smith: rækkefølgen siger, om udspilsfarven er god. */
 export function aflaesForsinket(foerste: number, anden: number, profil: Profil): Facit {
   kraevForsinket(profil);
-  return { type: 'forsinket', vaerdi: foerste < anden ? 'passiv' : 'aktiv' };
+  const hoejLav = foerste > anden;
+  const s = smithRegel(profil);
+  if (s) return { type: 'forsinket', vaerdi: hoejLav === s.hoejtErGod ? 'god' : 'ikke-god' };
+  return { type: 'forsinket', vaerdi: hoejLav ? 'aktiv' : 'passiv' };
 }
 
-/** Det første kort: det laveste for passivt og det højeste kort under B for aktivt. */
-export function vaelgForsinket(holding: readonly number[], onske: 'passiv' | 'aktiv', profil: Profil): number {
+/** Skal `onske` vises høj-lav? */
+export function kraeverHoejLav(onske: Forsinket, profil: Profil): boolean {
+  const s = smithRegel(profil);
+  return s ? (onske === 'god') === s.hoejtErGod : onske === 'aktiv';
+}
+
+/** Det første kort: det laveste for lav-høj og det højeste kort under B for høj-lav. */
+export function vaelgForsinket(holding: readonly number[], onske: Forsinket, profil: Profil): number {
   kraevForsinket(profil);
   const x = [...holding].sort((a, b) => a - b);
   if (x.length < 2) throw new Error('Færre end to kort i farven');
-  if (onske === 'passiv') return x[0];
+  if (!kraeverHoejLav(onske, profil)) return x[0];
   const smaa = x.filter((k) => k <= 10);
   if (smaa.length < 2) throw new Error('Intet højt kort under B');
   return smaa[smaa.length - 1];

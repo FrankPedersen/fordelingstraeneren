@@ -30,3 +30,37 @@ kontrolSuite(
   ]),
   2_000,
 );
+
+kontrolSuite(
+  'Egen 3 (2./4. mod sans og farve, lavt fra honnør senere i spillet)',
+  egen(profil('standard'), [
+    ['udspil-sans', 'anden-fjerde'],
+    ['udspil-farve', 'anden-fjerde'],
+    ['senere-udspil', 'lavt-fra-honnoer'],
+  ]),
+  2_000,
+);
+
+kontrolSuite(
+  'Egen 4 (Rusinow mod farve)',
+  egen(profil('standard'), [['honnoerudspil', 'rusinow']]),
+  2_000,
+);
+
+kontrolSuite(
+  'Egen 5 (Smith og længdemarkering som første afkast)',
+  egen(profil('standard'), [
+    ['forsinket', 'smith'],
+    ['afkast', 'laengdemarkering'],
+  ]),
+  2_000,
+);
+
+kontrolSuite(
+  'Egen 6 (omvendt Smith, længdemarkering med lavt-højt = lige)',
+  egen(profil('omvendt'), [
+    ['forsinket', 'omvendt-smith'],
+    ['afkast', 'laengdemarkering'],
+  ]),
+  2_000,
+);

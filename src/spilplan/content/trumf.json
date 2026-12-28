@@ -299,6 +299,90 @@
     "af": 40
    },
    "fordeling": "N:743.K8.KQJT9.642 KJT9.64.A852.J97 A86.AQJT975.4.A5 Q52.32.763.KQT83"
+  },
+  {
+   "id": "k01",
+   "kontrakt": "4S",
+   "nord": "QJT8.5.A8642.974",
+   "syd": "AK97.A8642.5.A52",
+   "udspil": "CK",
+   "vest": [
+    "CQ"
+   ],
+   "bind": {
+    "art": "kryds",
+    "farver": {
+     "N": "H",
+     "S": "D"
+    },
+    "antal": 2
+   },
+   "fristelse": {
+    "art": "traek"
+   },
+   "seed": 1,
+   "tal": {
+    "rigtig": 40,
+    "anden": 0,
+    "af": 40
+   },
+   "fordeling": "N:QJT8.5.A8642.974 5432.JT.KJT93.J6 AK97.A8642.5.A52 6.KQ973.Q7.KQT83"
+  },
+  {
+   "id": "k02",
+   "kontrakt": "4H",
+   "nord": "A9753.QJT9.6.842",
+   "syd": "4.AK86.A9752.A63",
+   "udspil": "CK",
+   "vest": [
+    "CQ"
+   ],
+   "bind": {
+    "art": "kryds",
+    "farver": {
+     "N": "D",
+     "S": "S"
+    },
+    "antal": 2
+   },
+   "fristelse": {
+    "art": "traek"
+   },
+   "seed": 1,
+   "tal": {
+    "rigtig": 39,
+    "anden": 0,
+    "af": 40
+   },
+   "fordeling": "N:A9753.QJT9.6.842 QJT8.75.KJT83.J7 4.AK86.A9752.A63 K62.432.Q4.KQT95"
+  },
+  {
+   "id": "k03",
+   "kontrakt": "4S",
+   "nord": "QJT9.7.A9653.863",
+   "syd": "AK86.A9542.4.A72",
+   "udspil": "CK",
+   "vest": [
+    "CQ"
+   ],
+   "bind": {
+    "art": "kryds",
+    "farver": {
+     "N": "H",
+     "S": "D"
+    },
+    "antal": 2
+   },
+   "fristelse": {
+    "art": "traek"
+   },
+   "seed": 1,
+   "tal": {
+    "rigtig": 40,
+    "anden": 0,
+    "af": 40
+   },
+   "fordeling": "N:QJT9.7.A9653.863 5432.JT.KJT82.J5 AK86.A9542.4.A72 7.KQ863.Q7.KQT94"
   }
  ]
 }
