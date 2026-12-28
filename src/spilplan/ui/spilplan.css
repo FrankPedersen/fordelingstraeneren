@@ -181,6 +181,13 @@
   width: calc(50% - var(--kompas) / 2 - var(--space-8));
 }
 
+/* Vises hånden, begynder navn og kort samme sted, som hos Nord og Syd; blokken er midtstillet på pladsen. */
+.sp-vest:has(.sp-haand),
+.sp-oest:has(.sp-haand) {
+  justify-content: center;
+  justify-items: start;
+}
+
 .sp-vest {
   justify-self: start;
 }
