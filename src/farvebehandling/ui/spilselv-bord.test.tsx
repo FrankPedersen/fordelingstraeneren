@@ -123,9 +123,12 @@ describe('Bordet i Spil den selv (SPEC-forside-bred.md, del 3)', () => {
 });
 
 describe('Rettelserne på grenen forside-bred-2 (SPEC-forside-bred.md, Afklaret 22–23)', () => {
-  it('Vest og Øst står ved siderne af kompasset ved alle bredder: Analyses grid med Nord og Syd over hele bredden', () => {
-    expect(decl('.fb-table-play')).toMatch(/grid-template-areas:\s*'north north north'\s*'west center east'\s*'south south south'/);
-    expect(decl('.fb-table-play')).not.toMatch(/display:\s*flex/);
+  it('Vest og Øst står ved siderne af kompasset ved alle bredder: Analyses symmetriske grid med Nord og Syd i midterspalten', () => {
+    // Bordet er symmetrisk (docs/DESIGN.md): siderne er lige brede, og navne og hænder begynder på samme linje.
+    const styles = fs.readFileSync(`${cwd}/src/ui/styles.css`, 'utf8');
+    expect(styles).toContain('Bridgebordets spalter i Farvebehandling: siderne er lige brede');
+    expect(css).toMatch(/\.fb-seat-north,\s*\.fb-seat-south \{\s*justify-self: stretch;\s*justify-items: start;/);
+    expect(css).toMatch(/\.fb-seat-west,\s*\.fb-seat-east \{[^}]*width: calc\(50% - var\(--compass\) \/ 2 - var\(--space-4\)\);/);
     // Ingen regel lægger Vest og Øst over og under kompasset.
     expect(css).not.toMatch(/\.fb-table-play\s+\.fb-seat-(west|east)/);
   });
@@ -170,10 +173,9 @@ describe('Vests og Østs kort, når spillet er slut (SPEC-forside-bred.md, Afkla
     }
     // Til sammen har Vest og Øst modpartens seks kort.
     expect(heardAll.sort()).toEqual(['10', '8', '9', 'B', 'D', 'E']);
-    // Hånden brydes ikke over flere linjer; ved 320 px er der plads med 1 rem og 4 px mellem kolonnerne (Franks valg).
+    // Hånden brydes ikke over flere linjer; ved 320 px er kompasset og skriften mindre, når spillet er slut (styles.css).
     expect(decl('.fb-revealed')).toMatch(/white-space:\s*nowrap/);
     expect(decl('.fb-revealed')).toMatch(/font-size:\s*var\(--type-h3\)/);
-    expect(decl('.fb-table-play')).toMatch(/column-gap:\s*var\(--space-4\)/);
   });
 });
 

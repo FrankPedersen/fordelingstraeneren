@@ -139,36 +139,19 @@
 }
 
 /*
- * Bordet som klassisk diagram: Nord øverst, Vest og Øst ved siderne af kompasset og Syd nederst. Nord og Syd deler de tre
- * midterste spalter, der er så brede som den bredeste af de to hænder, så hænderne begynder på samme lodrette linje.
+ * Bordet som klassisk diagram og symmetrisk om feltet (docs/DESIGN.md, "Hænder og bord"). Nord og Syd deler
+ * midterspalten, der er så bred som det bredeste navn eller den bredeste hånd: begge navne og begge hænder begynder på
+ * samme lodrette linje, og blokken står midt over feltet. Feltet, Vest og Øst går over alle tre spalter, så feltet ikke
+ * gør midterspalten bredere; Vest og Øst har hver halvdelen af det, feltet lader tilbage (--kompas er dets bredde).
  */
 .sp-bord {
+  --kompas: calc(var(--touch-min) * 3);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
-  grid-template-areas:
-    '. nord nord nord .'
-    'vest vest kompas oest oest'
-    '. syd syd syd .';
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   justify-items: center;
   gap: var(--space-8) 0;
   margin: 0;
-}
-
-.sp-nord {
-  grid-area: nord;
-}
-
-.sp-vest {
-  grid-area: vest;
-}
-
-.sp-oest {
-  grid-area: oest;
-}
-
-.sp-syd {
-  grid-area: syd;
 }
 
 .sp-plads {
@@ -176,6 +159,41 @@
   justify-items: center;
   min-width: 0;
   gap: var(--space-2);
+}
+
+.sp-nord {
+  grid-area: 1 / 2;
+}
+
+.sp-syd {
+  grid-area: 3 / 2;
+}
+
+.sp-nord,
+.sp-syd {
+  justify-self: stretch;
+  justify-items: start;
+}
+
+.sp-vest,
+.sp-oest {
+  grid-area: 2 / 1 / auto / -1;
+  width: calc(50% - var(--kompas) / 2 - var(--space-8));
+}
+
+/* Vises hånden, begynder navn og kort samme sted, som hos Nord og Syd; blokken er midtstillet på pladsen. */
+.sp-vest:has(.sp-haand),
+.sp-oest:has(.sp-haand) {
+  justify-content: center;
+  justify-items: start;
+}
+
+.sp-vest {
+  justify-self: start;
+}
+
+.sp-oest {
+  justify-self: end;
 }
 
 .sp-navn {
@@ -199,26 +217,6 @@
   font-weight: 600;
 }
 
-.sp-nord,
-.sp-syd {
-  justify-self: stretch;
-}
-
-.sp-nord .sp-haand,
-.sp-syd .sp-haand {
-  justify-self: start;
-}
-
-/* En hånd som tekst er smallere end kompasset; indrykningen holder den omtrent midt over det. */
-.sp-nord .sp-haand:not(.sp-spilhaand),
-.sp-syd .sp-haand:not(.sp-spilhaand) {
-  padding-left: calc(var(--space-16) * 2);
-}
-
-.sp-bord .sp-kompas {
-  margin-inline: var(--space-8);
-}
-
 .sp-skjult {
   color: var(--muted);
   font-size: 1.4rem;
@@ -226,7 +224,7 @@
 }
 
 .sp-kompas {
-  grid-area: kompas;
+  grid-area: 2 / 1 / auto / -1;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
@@ -236,7 +234,7 @@
   align-items: center;
   justify-items: center;
   gap: var(--space-2);
-  width: calc(var(--touch-min) * 3);
+  width: var(--kompas);
   min-height: calc(var(--touch-min) * 3);
   padding: var(--space-6);
   border-radius: var(--radius-12);
@@ -270,8 +268,11 @@
 
 /* Ved 320 px er der ikke plads til et 132 px felt og "13 kort" på hver side. */
 @media (max-width: 379px) {
+  .sp-bord {
+    --kompas: 112px;
+  }
+
   .sp-kompas {
-    width: 112px;
     min-height: 112px;
   }
 
@@ -602,8 +603,11 @@ tr.sp-trumf > * {
     font-size: 1.4rem;
   }
 
+  .sp-bord {
+    --kompas: 152px;
+  }
+
   .sp-kompas {
-    width: 152px;
     min-height: 152px;
     font-size: 1.15rem;
   }
@@ -738,7 +742,7 @@ tr.sp-trumf > * {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.sp-felt {
+.sp-talfelt {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -755,7 +759,7 @@ tr.sp-trumf > * {
   cursor: pointer;
 }
 
-.sp-felt[data-loest='true'] {
+.sp-talfelt[data-loest='true'] {
   border-color: var(--accent-line);
   background: var(--accent-soft);
 }
@@ -854,9 +858,11 @@ tr.sp-trumf > * {
 
 /* Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): udspillet står på et hvidt mærke, så ♥ og ♦ kan være røde. */
 /* midten er kun så bred som udspilsmærket, så en femfarve med 10'eren kan stå ved siden af på 320 px */
+.sp-travlt-bord {
+  --kompas: 100px;
+}
+
 .sp-travlt-midt {
-  width: auto;
-  min-width: 0;
   padding-inline: var(--space-4);
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: none;
@@ -877,8 +883,11 @@ tr.sp-trumf > * {
 }
 
 @media (max-width: 359px) {
+  .sp-travlt-bord {
+    --kompas: 76px;
+  }
+
   .sp-travlt-midt {
-    max-width: 76px;
     text-align: center;
   }
 
@@ -952,7 +961,6 @@ tr.sp-trumf > * {
 .sp-vifte {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-4) 0;
   width: 100%;
   padding-right: var(--space-14);
@@ -1125,14 +1133,13 @@ tr.sp-trumf > * {
   color: var(--card-red);
 }
 
-/* Nords og Syds hænder fylder bordets bredde, så kortene kan fordeles på den. */
+/* Nord og Syd er begge syv kort brede og står midt over feltet, så navnene og de første kort flugter (7 + 6 kort). */
 .sp-kortbord .sp-nord,
 .sp-kortbord .sp-syd {
+  --kortbredde: var(--touch-min);
   grid-column: 1 / -1;
-}
-
-.sp-kortbord .sp-vifte {
-  justify-self: stretch;
+  justify-self: center;
+  width: min(100%, calc(var(--kortbredde) * 7 + var(--space-14)));
 }
 
 /* Kortene på det grønne felt er små hvide kort. */
@@ -1150,6 +1157,11 @@ tr.sp-trumf > * {
 }
 
 @media (min-width: 600px) {
+  .sp-kortbord .sp-nord,
+  .sp-kortbord .sp-syd {
+    --kortbredde: 52px;
+  }
+
   .sp-vifte .sp-vkort {
     flex-basis: min(52px, 14.28%);
     height: 98px;

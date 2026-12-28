@@ -174,17 +174,16 @@
   letter-spacing: var(--letter-eyebrow);
 }
 
-/* Bridgebordet: klassisk diagram med et kompas i midten (det godkendte artboard "Analysevindue v2", SPEC-tema.md) */
-
+/*
+ * Bridgebordet: klassisk diagram med et kompas i midten (det godkendte artboard "Analysevindue v2", SPEC-tema.md),
+ * symmetrisk om kompasset (docs/DESIGN.md, "Hænder og bord"). Nord og Syd deler midterspalten: navne og hænder begynder
+ * på samme lodrette linje, og blokken står midt over kompasset. Kompasset, Vest og Øst går over alle tre spalter.
+ * --compass er kompassets bredde; spalterne står i src/ui/styles.css (komponentreglen: ingen tal med enhed her).
+ */
 .fb-table {
+  --compass: calc(var(--touch-min) * 3);
   display: grid;
-  grid-template-columns: auto auto auto;
-  justify-content: space-between;
-  grid-template-areas:
-    '. north .'
-    'west center east'
-    '. south .';
-  gap: var(--space-8);
+  gap: var(--space-8) 0;
   align-items: center;
   justify-items: center;
   margin: 0;
@@ -198,28 +197,40 @@
 }
 
 .fb-seat-north {
-  grid-area: north;
-}
-
-.fb-seat-west {
-  grid-area: west;
-}
-
-.fb-seat-east {
-  grid-area: east;
+  grid-area: 1 / 2;
 }
 
 .fb-seat-south {
-  grid-area: south;
+  grid-area: 3 / 2;
+}
+
+.fb-seat-north,
+.fb-seat-south {
+  justify-self: stretch;
+  justify-items: start;
+}
+
+.fb-seat-west,
+.fb-seat-east {
+  grid-area: 2 / 1 / auto / -1;
+  width: calc(50% - var(--compass) / 2 - var(--space-4));
+}
+
+.fb-seat-west {
+  justify-self: start;
+}
+
+.fb-seat-east {
+  justify-self: end;
 }
 
 .fb-compass {
-  grid-area: center;
+  grid-area: 2 / 1 / auto / -1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  width: calc(var(--touch-min) * 3);
+  width: var(--compass);
   min-height: calc(var(--touch-min) * 3);
   padding: var(--space-6);
   border-radius: var(--radius-12);
@@ -953,15 +964,8 @@
 
 /*
  * Bordet i Spil den selv er Bridgebord (SPEC-forside-bred.md, del 3) med samme mål, skrift og farver som i Analyse.
- * Vest og Øst står ved siderne af kompasset ved alle bredder; Nord og Syd står over hele bredden, så hænderne har plads.
+ * Vest og Øst står ved siderne af kompasset ved alle bredder; Nord og Syd bruger hele bredden, når hænderne er lange.
  */
-.fb-table-play {
-  grid-template-areas:
-    'north north north'
-    'west center east'
-    'south south south';
-  column-gap: var(--space-4);
-}
 
 /* Antallet af kort under "♠ ?" på en linje for sig, så Vest og Øst er smalle nok ved 320 px (Afklaret 22). */
 .fb-hidden-count {
@@ -975,7 +979,6 @@
 .fb-hand-play {
   display: inline-flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
   gap: var(--space-4);
 }
@@ -999,8 +1002,8 @@
 }
 
 /*
- * Vests og Østs rigtige kort, når spillet er slut, på én linje som i systemnotatet (Afklaret 26). Med 1 rem og 4 px
- * mellem kolonnerne er der plads ved 320 px, også når en modspiller har alle seks kort (Franks valg).
+ * Vests og Østs rigtige kort, når spillet er slut, på én linje som i systemnotatet (Afklaret 26). På en smal telefon og
+ * i den brede spalte er skriften og kompasset mindre (src/ui/styles.css), så en modspiller kan have alle seks kort.
  */
 .fb-revealed {
   font-size: var(--type-h3);
