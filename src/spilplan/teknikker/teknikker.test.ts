@@ -19,9 +19,9 @@ async function loeser(): Promise<Loeser> {
 }
 
 describe('stillingerne', () => {
-  it('der er 17 stillinger med unikke id, kendte teknikker og lige mange kort pr. hånd', () => {
-    expect(STILLINGER).toHaveLength(17);
-    expect(new Set(STILLINGER.map((p) => p.id)).size).toBe(17);
+  it('der er 22 stillinger med unikke id, kendte teknikker og lige mange kort pr. hånd', () => {
+    expect(STILLINGER).toHaveLength(22);
+    expect(new Set(STILLINGER.map((p) => p.id)).size).toBe(22);
     for (const p of STILLINGER) {
       expect(Object.keys(TEKNIKNAVNE)).toContain(p.teknik);
       const h = haender(p.pbn);

@@ -51,8 +51,8 @@ export const TK = {
       id: 'hvad',
       title: tx('Hvad er det?', 'What is it?'),
       text: tx(
-        'Stillinger, hvor teknikken afgør, om kontrakten holder: skvis, indspil og Vienna Coup. Alle fire hænder er åbne, og Syd er inde.',
-        'Positions where the technique decides whether the contract makes: squeezes, endplays and the Vienna Coup. All four hands are open, and South is on lead.',
+        'Stillinger, hvor teknikken afgør, om kontrakten holder: skvis, indspil, trumfkup, taber på taber og andre spilteknikker. Alle fire hænder er åbne, og Syd er inde.',
+        'Positions where the technique decides whether the contract makes: squeezes, endplays, trump coups, loser on loser and other card play techniques. All four hands are open, and South is on lead.',
       ),
     },
     {

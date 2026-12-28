@@ -6,7 +6,10 @@
     "kast-ind-skvis": { "da": "Skvis med indspil", "en": "Squeeze endplay" },
     "indspil": { "da": "Indspil", "en": "Endplay" },
     "vienna-coup": { "da": "Vienna Coup", "en": "Vienna Coup" },
-    "trumfkup": { "da": "Trumfkup", "en": "Trump coup" }
+    "trumfkup": { "da": "Trumfkup", "en": "Trump coup" },
+    "taber-paa-taber": { "da": "Taber på taber", "en": "Loser on loser" },
+    "undgaaelse": { "da": "Undgåelsesspil", "en": "Avoidance play" },
+    "mortons-fork": { "da": "Morton's Fork", "en": "Morton's Fork" }
   },
   "stillinger": [
     {
@@ -143,6 +146,46 @@
       "forklaring": [
         { "da": "Øst skal ende med kun trumf, når bordet spiller ud i tredje stik.", "en": "East has to be left with nothing but trumps when dummy leads to the third trick." },
         { "da": "♦E tages først, så Øst må bekende. Tages ♥E først, kan Øst kaste en trumf og beholde en ruder til senere.", "en": "The ♦A is cashed first so that East has to follow. If the ♥A is cashed first, East can throw a trump and keep a diamond for later." }
+      ]
+    },
+    {
+      "id": "t18", "teknik": "taber-paa-taber", "svaerhed": 3, "negativ": false,
+      "pbn": "N:J..A3.8 .Q.9.97 .7..K53 2.K.T7.", "trumf": "S", "kraev": 3, "noegle": ["H7"],
+      "forklaring": [
+        { "da": "Syd spiller ♥7, og Vest vinder med ♥K. Bordet kaster ♦3 i stedet for at trumfe med ♠B.", "en": "South leads the ♥7, and West wins with the ♥K. Dummy discards the ♦3 instead of ruffing with the ♠J." },
+        { "da": "♠B er gemt til Vests sidste trumf, og ♣8 er stadig vejen over til Syds ♣K. Kun ét stik tabes.", "en": "The ♠J is kept for West's last trump, and the ♣8 is still the way over to South's ♣K. Only one trick is lost." }
+      ]
+    },
+    {
+      "id": "t19", "teknik": "taber-paa-taber", "svaerhed": 3, "negativ": false,
+      "pbn": "N:J.J.A8. Q.K53.. A4.6..3 .2.K.T8", "trumf": "S", "kraev": 3, "noegle": ["C3"],
+      "forklaring": [
+        { "da": "Syd spiller ♣3, og Vest vinder. Bordet kaster ♥B i stedet for at trumfe: en taber lægges på en taber.", "en": "South leads the ♣3, and West wins. Dummy discards the ♥J instead of ruffing: a loser goes on a loser." },
+        { "da": "Nu er bordet renonce i hjerter, og ♠B bruges til at trumfe en hjerter senere.", "en": "Now dummy is void in hearts, and the ♠J is used to ruff a heart later." }
+      ]
+    },
+    {
+      "id": "t20", "teknik": "undgaaelse", "svaerhed": 3, "negativ": false,
+      "pbn": "N:.T.AK93. ..8762.6 .2.Q4.K3 .KQ.5.AQ", "trumf": "NT", "kraev": 4, "noegle": ["DQ"],
+      "forklaring": [
+        { "da": "Øst er den farlige modspiller: kommer Øst ind, spilles klør gennem ♣K til Vests ♣E og ♣D.", "en": "East is the dangerous defender: if East gets in, a club comes through the ♣K to West's ♣A and ♣Q." },
+        { "da": "Syd spiller ♦D først og derefter ♦4 til bordet. Så holder bordet alle ruderstikkene, og Øst kommer ikke ind. Spilles ♦4 først, får Øst det fjerde ruderstik.", "en": "South cashes the ♦Q first and then leads the ♦4 to dummy. Dummy then holds all the diamond tricks, and East does not get in. If the ♦4 is led first, East gets the fourth diamond trick." }
+      ]
+    },
+    {
+      "id": "t21", "teknik": "undgaaelse", "svaerhed": 3, "negativ": false,
+      "pbn": "N:.T.AK82. ..7643.5 .3.J5.K3 .Q6.T.AQ", "trumf": "NT", "kraev": 4, "noegle": ["DJ"],
+      "forklaring": [
+        { "da": "Øst er den farlige modspiller, fordi en klør fra Øst går gennem ♣K til Vests ♣E og ♣D.", "en": "East is the dangerous defender, because a club from East goes through the ♣K to West's ♣A and ♣Q." },
+        { "da": "♦B spilles først, så den ikke spærrer for bordets ruder, og Øst aldrig kommer ind.", "en": "The ♦J is played first so that it does not block dummy's diamonds, and East never gets in." }
+      ]
+    },
+    {
+      "id": "t22", "teknik": "mortons-fork", "svaerhed": 3, "negativ": false,
+      "pbn": "N:.KQT.J. A..4.K9 2.2..65 .A83.7.", "trumf": "NT", "kraev": 3, "noegle": ["H2"],
+      "forklaring": [
+        { "da": "Syd spiller ♥2 mod bordets ♥K, ♥D og ♥10. Vest, der har ♥E, kan vælge at stikke eller dukke, og begge dele giver Nord–Syd tre stik.", "en": "South leads the ♥2 towards dummy's ♥K, ♥Q and ♥10. West, who has the ♥A, can win or duck, and either way North–South take three tricks." },
+        { "da": "Stikker Vest, står bordets to hjerterhonnører og ♦B. Dukker Vest, vinder bordet straks og får ♦B og endnu et hjerterstik.", "en": "If West wins, dummy's two heart honours and the ♦J are good. If West ducks, dummy wins at once and takes the ♦J and one more heart trick." }
       ]
     }
   ]
