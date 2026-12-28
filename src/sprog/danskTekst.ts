@@ -23,6 +23,7 @@ const DATA = [
   /^src\/farvebehandling\/content\/app\/side-\d+\.json$/,
   /^src\/farvebehandling\/content\/techniques\.json$/,
   /^src\/haandevaluering\/content\/p-model\.json$/,
+  /^src\/modspil\/content\/kortfoering\.json$/,
   /^src\/pointregnskab\/content\/pas-regler\.json$/,
   /^src\/system\/dk-2over1\.json$/,
   /^src\/ui\/topbjaelke\.json$/,

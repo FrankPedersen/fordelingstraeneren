@@ -148,6 +148,12 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Start med spil 1',
   'Fortsæt med spil',
   'Gå igennem spillene igen',
+  // Kortføring i Modspil (SPEC-kortfoering-i-modspil.md): temaets navn og knapperne.
+  'Giv makker en trumfning',
+  'Vælg tema',
+  'Start med første opgave',
+  'Fortsæt med næste opgave',
+  'Gå igennem opgaverne igen',
 ];
 
 /** Sætninger, der begynder med et af ordene, men ikke er bydeform: meldingen pas, en knap eller opgave som grundled og lister med navne. */
