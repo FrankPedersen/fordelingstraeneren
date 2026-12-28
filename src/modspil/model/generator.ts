@@ -5,6 +5,8 @@ import { hcpOf } from '../../system/interpreter';
 import {
   forklarAflaesAfkast,
   forklarAflaesForsinket,
+  forklarAflaesLaengdeAfkast,
+  forklarVaelgLaengdeAfkast,
   forklarLaengde,
   forklarPoint,
   forklarRegel11,
@@ -15,18 +17,22 @@ import {
   type AfkastGrundlag,
   type Tekst,
 } from './forklaring';
-import { analyserRegel11, erUklar, kanIkkeAfgoeres, muligeLaengder, type Facit, type Signal, type Udspilssituation } from './loeser';
+import { analyserRegel11, erUklar, kanIkkeAfgoeres, muligeLaengder, type Facit, type Forsinket, type Signal, type Udspilssituation } from './loeser';
 import {
   aflaesAfkastDetaljer,
+  aflaesAfkastLaengde,
   aflaesForsinket,
   aflaesTilspilDetaljer,
   afkastetsFarve,
   afkastlaesning,
   andreFarver,
   harForsinketKald,
+  kraeverHoejLav,
+  smithRegel,
   muligeOensker,
   tilspilsart,
   vaelgAfkastDetaljer,
+  vaelgAfkastLaengdeDetaljer,
   vaelgForsinket,
   vaelgTilspil,
 } from './markering';
@@ -76,8 +82,13 @@ export interface SpilletKort {
 export interface Sporgsmaal {
   /** Øvelse 6 og 7: brugeren aflæser makkers kort eller vælger selv. */
   variant?: 'aflaes' | 'vaelg';
-  /** Øvelse 5: signalet; øvelse 6: farven, brugeren vil have spillet; øvelse 7: passivt eller aktivt. */
-  onske?: Signal | number | 'passiv' | 'aktiv';
+  /**
+   * Øvelse 5: signalet; øvelse 6: farven, brugeren vil have spillet (eller vise længden i); øvelse 7: passivt eller
+   * aktivt, med Smith om udspilsfarven er god.
+   */
+  onske?: Signal | number | Forsinket;
+  /** Smith: farven, der blev spillet ud. */
+  udspilsfarve?: number;
 }
 
 export interface ModspilOpgave {
@@ -142,11 +153,9 @@ const FARVER = [0, 1, 2, 3] as const;
 
 // ---------------------------------------------------------------- øvelserne og profilen
 
-/** Findes øvelsen i profilens metoder? Forsinket kald kræver omvendt forsinket kald, og Smith og længde i afkast har ingen øvelse. */
+/** Findes øvelsen i profilens metoder? Signalet i spilførers første farve kræver omvendt forsinket kald eller Smith. */
 export function harOvelse(ovelse: Ovelse, profil: Profil): boolean {
-  if (ovelse === 'forsinket') return harForsinketKald(profil);
-  // Længdemarkering som første afkast har endnu ingen øvelse.
-  return ovelse !== 'afkast' || regel(profil, 'afkast', 'sans').laesning !== 'laengde';
+  return ovelse !== 'forsinket' || harForsinketKald(profil);
 }
 
 /**
@@ -402,8 +411,9 @@ const RUNDE: readonly Seat[] = ['S', 'W', 'N', 'E'];
 
 function afkast(g: Grundlag): ModspilOpgave | null {
   const plads: 'W' | 'E' = g.rng.int(2) ? 'E' : 'W';
-  // Kun Vælg afkastet kan være tvetydig; aflæsningen af makkers afkast er altid klar.
-  const variant: 'aflaes' | 'vaelg' = g.maal === 'uklar' || g.rng.int(2) ? 'vaelg' : 'aflaes';
+  const laengdeAftale = afkastlaesning(g.kontrakt, g.profil).laesning === 'laengde';
+  // Kun Vælg afkastet kan være tvetydig, undtagen med længdemarkering, hvor aflæsningen også kan være uklar.
+  const variant: 'aflaes' | 'vaelg' = (g.maal === 'uklar' && !laengdeAftale) || g.rng.int(2) ? 'vaelg' : 'aflaes';
   // Den, der ikke kan bekende: makker, når brugeren aflæser, og brugeren selv, når han vælger.
   const viser = variant === 'aflaes' ? makker(plads) : plads;
   const anden = makker(viser);
@@ -437,6 +447,17 @@ function afkast(g: Grundlag): ModspilOpgave | null {
     const f = farveAf(afkastet);
     // Brugeren læser afkastet og kan se sin egen hånd, bordet og de kort, der er spillet før afkastet.
     const synlige = [...iFarven(g.haender[plads], f), ...iFarven(g.haender.N, f), ...iFarven(spillet.map((k) => k.kort), f)];
+    if (laengdeAftale) {
+      const l3 = aflaesAfkastLaengde({ kontrakt: g.kontrakt, kort: vaerdiAf(afkastet), synlige }, g.profil);
+      if (!passerMaal(l3.facit, g.maal)) return null;
+      return opgave(g, {
+        ...faelles,
+        spillet: [...spillet, { plads: viser, kort: afkastet }],
+        sporgsmaal: { variant },
+        facit: l3.facit,
+        forklaring: forklarAflaesLaengdeAfkast(grundlag.m, metode('laengde', gaeldendeId(g.profil, 'laengde', art)), f, vaerdiAf(afkastet), l3),
+      });
+    }
     const d = aflaesAfkastDetaljer({ kontrakt: g.kontrakt, kort: vaerdiAf(afkastet), synlige }, g.profil);
     return opgave(g, {
       ...faelles,
@@ -449,6 +470,25 @@ function afkast(g: Grundlag): ModspilOpgave | null {
   const haand = g.haender[plads].filter((c) => farveAf(c) !== sf);
   // Brugeren ser bordet og de spillede kort ud over sin hånd; makker læser afkastet.
   const synlige = [...g.haender.N, ...spillet.map((k) => k.kort)];
+  if (laengdeAftale) {
+    const vaelg = (f: number) => vaelgAfkastLaengdeDetaljer({ kontrakt: g.kontrakt, haand, synlige, farve: f }, g.profil);
+    // Mindst to kort at vælge imellem, og ikke alle er lige gode.
+    const mulige = FARVER.filter((f) => {
+      if (f === sf) return false;
+      const d = vaelg(f);
+      return d.facit.kort.length > 0 && d.andele.some((a) => a.andel < d.andel) && passerMaal(d.facit, g.maal);
+    });
+    if (!mulige.length) return null;
+    const f = valg(g.rng, mulige);
+    const d = vaelg(f);
+    return opgave(g, {
+      ...faelles,
+      spillet,
+      sporgsmaal: { variant, onske: f },
+      facit: d.facit,
+      forklaring: forklarVaelgLaengdeAfkast(grundlag.m, metode('laengde', gaeldendeId(g.profil, 'laengde', art)), f, iFarven(haand, f).length, d.facit.kort, d.facit.tvetydig ? d.andel : undefined),
+    });
+  }
   // Klare opgaver har et entydigt kort; tvetydige har intet, men mindst ét kort, der kan læses rigtigt.
   const detaljerTil = (f: number) => vaelgAfkastDetaljer({ kontrakt: g.kontrakt, spilfoerersFarve: sf, haand, synlige, onske: f }, g.profil);
   const oensker = FARVER.filter((f) => {
@@ -473,19 +513,31 @@ function forsinket(g: Grundlag): ModspilOpgave | null {
   const variant: 'aflaes' | 'vaelg' = g.rng.int(2) ? 'vaelg' : 'aflaes';
   const mak = makker(plads);
   const l = (p: Seat, f: number) => laengde(g.haender[p], f);
-  const farver = spilfoerersFarver(g, (f) =>
+  const med = spilfoerersFarver(g, (f) =>
     variant === 'aflaes'
       ? l(mak, f) >= 2 && l(plads, f) >= 2 && l('S', f) >= 2 && l('N', f) >= 2
       : l(plads, f) >= 2 && l('S', f) >= 1 && l('N', f) >= 1 && (plads === 'W' || l('W', f) >= 1),
   );
+  // Smith: signalet lægges med småkort. Aflæses det, har makker to kort under B; vælges det, har brugeren mindst ét.
+  const smaa = (p: Seat, f: number) => iFarven(g.haender[p], f).filter((v) => v <= 10).length;
+  const farver = smithRegel(g.profil) ? med.filter((f) => (variant === 'aflaes' ? smaa(mak, f) >= 2 : smaa(plads, f) >= 1)) : med;
   if (!farver.length) return null;
   const sf = valg(g.rng, farver);
   const art = kontraktart(g.kontrakt);
+  // Smith gælder kun mod sans.
+  if (!regel(g.profil, 'forsinket', art).findes) return null;
+  const smith = smithRegel(g.profil);
+  // Smith: udspillet var i Vests længste farve uden for spilførers, mindst fire kort.
+  const udspilsfarve = smith
+    ? [...FARVER].filter((f) => f !== sf && l('W', f) >= 4).sort((a, b) => l('W', b) - l('W', a))[0]
+    : undefined;
+  if (smith && udspilsfarve === undefined) return null;
+  const ekstra = udspilsfarve === undefined ? {} : { udspilsfarve };
   const m = metode('forsinket', gaeldendeId(g.profil, 'forsinket', art));
   const faelles = { plads, farve: sf, brugerHp: false, metode: gaeldende(g.profil, 'forsinket', art) };
   const tilbage = stikIFarven(g, sf);
   if (variant === 'aflaes') {
-    // Makker vælger passivt (lav-høj) eller aktivt (høj-lav med det højeste kort under B først).
+    // Makker lægger lav-høj eller høj-lav (med det højeste kort under B først).
     const hans = tilbage[mak];
     const smaa = hans.filter((c) => vaerdiAf(c) <= 10);
     const aktiv = smaa.length >= 2 && g.rng.int(2) === 1;
@@ -499,13 +551,15 @@ function forsinket(g: Grundlag): ModspilOpgave | null {
     return opgave(g, {
       ...faelles,
       spillet,
-      sporgsmaal: { variant },
+      sporgsmaal: { variant, ...ekstra },
       facit: aflaesForsinket(a, b, g.profil),
-      forklaring: forklarAflaesForsinket(m, sf, a, b),
+      forklaring: forklarAflaesForsinket(m, sf, a, b, udspilsfarve === undefined ? undefined : { farve: udspilsfarve, god: (a > b) === smith!.hoejtErGod }),
     });
   }
   const holding = iFarven(g.haender[plads], sf);
-  const oensker: ('passiv' | 'aktiv')[] = holding.filter((v) => v <= 10).length >= 2 ? ['passiv', 'aktiv'] : ['passiv'];
+  const begge: Forsinket[] = smith ? ['god', 'ikke-god'] : ['passiv', 'aktiv'];
+  const to = holding.filter((v) => v <= 10).length >= 2;
+  const oensker = begge.filter((o) => to || !kraeverHoejLav(o, g.profil));
   const onske = valg(g.rng, oensker);
   const vaerdi = vaelgForsinket(holding, onske, g.profil);
   const spillet: SpilletKort[] = [];
@@ -516,9 +570,9 @@ function forsinket(g: Grundlag): ModspilOpgave | null {
   return opgave(g, {
     ...faelles,
     spillet,
-    sporgsmaal: { variant, onske },
+    sporgsmaal: { variant, onske, ...ekstra },
     facit: { type: 'kort', kort: [kortAf(sf, vaerdi)] },
-    forklaring: forklarVaelgForsinket(m, sf, vaerdi, onske),
+    forklaring: forklarVaelgForsinket(m, sf, vaerdi, onske, udspilsfarve, kraeverHoejLav(onske, g.profil)),
   });
 }
 

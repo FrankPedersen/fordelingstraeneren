@@ -604,3 +604,14 @@ udspilsøvelserne. Smith og længdemarkering i afkast har endnu ingen øvelse og
 øvelse. Kildetjek og valg står i `konventionstraener/docs/specs/SPEC-modspil-aftaler-2.md`.
 
 **Rusinow** (28. dec 2026, Franks ønske): en metode under honnørudspil. Mod farve spilles den næsthøjeste af to honnører i træk (fra doubleton den højeste), mod sans toppen af sekvens. Kilder og afgrænsning står i Konventionstrænerens `docs/specs/SPEC-modspil-aftaler-2.md`. Schneider-Rusinow er ikke fundet i nogen kilde og er ikke bygget.
+
+**Øvelser i Smith og længde i første afkast** (28. dec 2026, Franks ja). Ingen nye øvelser eller felter i `modspil:v1`; de to
+aftaler bruger de øvelser, der findes til kategorien.
+
+- **Signal i spilførers første farve** med Smith eller omvendt Smith: kun mod sans. Udspillet var Vests længste farve uden
+  for spilførers (mindst fire kort). Aflæs: makkers to kort viser, om udspilsfarven er god. Vælg: brugeren vælger det kort,
+  der begynder signalet. Signalet lægges med småkort. At længden går forud, står i aftalen og trænes ikke her.
+- **Første afkast** med længdemarkering: aflæs spilførers antal kort i afkastfarven (højst to muligheder, ellers "kan ikke
+  afgøres"), eller vælg det kort i en given farve, der viser egen længde. Et kort er lavt, når det er et af de to laveste,
+  læseren ikke kan se, som i de andre markeringer. Er intet kort sikkert, er facit de bedste, og opgaven er tvetydig.
+- Facit kontrolleres mod den uafhængige gennemregning i `kontrol-egen.test.ts` (Egen 5 og 6).

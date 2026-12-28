@@ -46,3 +46,21 @@ kontrolSuite(
   egen(profil('standard'), [['honnoerudspil', 'rusinow']]),
   2_000,
 );
+
+kontrolSuite(
+  'Egen 5 (Smith og længdemarkering som første afkast)',
+  egen(profil('standard'), [
+    ['forsinket', 'smith'],
+    ['afkast', 'laengdemarkering'],
+  ]),
+  2_000,
+);
+
+kontrolSuite(
+  'Egen 6 (omvendt Smith, længdemarkering med lavt-højt = lige)',
+  egen(profil('omvendt'), [
+    ['forsinket', 'omvendt-smith'],
+    ['afkast', 'laengdemarkering'],
+  ]),
+  2_000,
+);

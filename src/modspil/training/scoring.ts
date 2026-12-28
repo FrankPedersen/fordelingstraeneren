@@ -1,6 +1,6 @@
 import type { Card } from '../../domain/cards';
 import type { ModspilOpgave } from '../model/generator';
-import type { Signal } from '../model/loeser';
+import type { Forsinket, Signal } from '../model/loeser';
 
 /**
  * Svaret på en opgave og dommen (SPEC-modspil.md, trin 2). Facit kommer fra trin 1's generator; her sammenlignes kun.
@@ -15,7 +15,7 @@ export type Svar =
   | { type: 'tal'; tal: number; hvilke?: Card[] | 'kan-ikke-afgoeres' }
   | { type: 'laengder'; laengder: number[] }
   | { type: 'signal'; signal: Signal }
-  | { type: 'forsinket'; vaerdi: 'passiv' | 'aktiv' }
+  | { type: 'forsinket'; vaerdi: Forsinket }
   | { type: 'kort'; kort: Card };
 
 /** XP for et rigtigt svar; et forkert giver 0. */

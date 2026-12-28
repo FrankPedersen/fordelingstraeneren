@@ -101,6 +101,8 @@ export interface AfkastRegel {
 export interface ForsinketRegel {
   /** Rækkefølgen i spilførers første farve betyder passivt eller aktivt (omvendt forsinket kald). */
   findes: boolean;
+  /** Smith: signalet siger, om udspilsfarven er god; høj-lav er god (omvendt: lav-høj). */
+  smith?: { hoejtErGod: boolean };
 }
 
 export interface SenereUdspilRegel {
@@ -229,9 +231,8 @@ export const REGLER: { readonly [K in KategoriId]: Readonly<Record<string, Regel
   forsinket: {
     'intet-forsinket': { findes: false },
     'omvendt-forsinket': { findes: true },
-    // Smith har endnu ingen øvelse (SPEC-modspil-aftaler-2, trin 2).
-    smith: { findes: false },
-    'omvendt-smith': { findes: false },
+    smith: { findes: true, smith: { hoejtErGod: true } },
+    'omvendt-smith': { findes: true, smith: { hoejtErGod: false } },
   },
   'senere-udspil': {
     'som-foerste-udspil': { somFoerste: true },
