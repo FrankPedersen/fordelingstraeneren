@@ -123,10 +123,29 @@ def afgivet(st, farve, hand, trumfet):
     return k
 
 
+def kryds(b):
+    """Krydstrumfning: modfarverne spilles ud, og hver hånd trumfer sin farve "antal" gange. Resten løses åbent."""
+    farver = b["farver"]
+
+    def f(st):
+        if all(afgivet(st, s, h, True) >= b.get("antal", 2) for h, s in farver.items()):
+            return None
+        p = st.turn()
+        if p in "NS" and not st.trick:
+            return [c for s in farver.values() for c in alle(st, p, s)]
+        if p in farver and st.trick and st.trick[0][1][0] == farver[p] and not st.h[p][farver[p]]:
+            return [c for c in st.legal() if c[0] == TRUMF]
+        return []
+
+    return f
+
+
 def plan(b):
     """Planen som en begrænsning på spilførerens udspil. Efter planen trækkes der trumf."""
     if b["art"] == "traek":
         return traek
+    if b["art"] == "kryds":
+        return kryds(b)
     farve = b["farve"]
 
     def f(st):

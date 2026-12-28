@@ -5,9 +5,9 @@ import { kortVaerdier, kravStik, nyttSpil, spilKort, trumfFra, tur } from '../sp
 import { SPIL, SVAR } from './trumf';
 import { FORKLARING } from './ui/tekster';
 
-describe('Træk trumf eller vent?: de tolv spil', () => {
+describe('Træk trumf eller vent?: de femten spil', () => {
   it('har tre spil til hvert svar og en forklaring til hvert', () => {
-    expect(SPIL).toHaveLength(12);
+    expect(SPIL).toHaveLength(15);
     for (const s of SVAR) expect(SPIL.filter((p) => p.svar === s)).toHaveLength(3);
     for (const p of SPIL) expect(FORKLARING[p.id]).toBeTruthy();
   });

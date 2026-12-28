@@ -177,6 +177,7 @@ export function Trumf({ saved, update, start, onTilbage, loeser }: Props) {
                   <h2 className="sp-spm" data-rigtigt={valgt === p.svar}>
                     {valgt === p.svar ? TT.rigtigt(xp) : TT.forkert(TT.svar(p.svar))}
                   </h2>
+                  {p.svar === 'kryds' && <span className="sp-pille">{TT.kryds()}</span>}
                   <p>
                     <SuitText text={tekst(f.hvorfor)} />
                   </p>

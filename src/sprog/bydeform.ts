@@ -141,6 +141,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   // Træk trumf eller vent? (docs/specs/SPEC-traek-trumf.md): navn, svarknapper og knapper.
   'Træk trumf eller vent?',
   'Træk trumf nu',
+  'Trumf på begge hænder først',
   'Hent et afkast først',
   'Rejs en sidefarve først',
   'Start med spil 1',
