@@ -595,3 +595,10 @@ Som trin 1. Efter "godkendt": flet, push og live-tjek af Modspil på www.kontrak
   - **Arkiv-committen** er `691d715` på `main`. Den er pushet, og GitHub Actions var grøn (kørsel 44379040339, 18. nov. 19:18–19:27 UTC).
 - **`SYSTEM.md`:** rækken for Modspil trin 2 (18. nov. 2026) siger "Godkendt af Frank og udgivet 18. nov. 2026" med session 5, flettecommitten, tagget, Actions og live-tjekket. Oversigten har Modspil blandt Fordelingstrænerens dele, og `modspil:v1` står under data uden forbehold.
 - **Tokenforbrug, session 5** (nye input, skrevet til cachen, læst fra cachen og output; fra logfilen): agenten (frisk session med specen som kontekst; 18. nov. 18:45–19:27 UTC): 73 svar; nye input 156, skrevet til cachen 622.382, læst fra cachen 9.483.689, output 45.383; i alt 10.151.610. Dette commit og rapporten er ikke talt med.
+
+## Flere aftaler (28. december 2026)
+
+`metoder.json` har fået 2./4. (udspil mod sans og farve), længdemarkering som første afkast, Smith og omvendt Smith
+(i kategorien Signal i spilførers første farve, kun mod sans) og kategorien Senere udspil. 2./4. trænes i
+udspilsøvelserne. Smith og længdemarkering i afkast har endnu ingen øvelse og springes over; Senere udspil har ingen
+øvelse. Kildetjek og valg står i `konventionstraener/docs/specs/SPEC-modspil-aftaler-2.md`.

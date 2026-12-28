@@ -7,7 +7,7 @@ import fil from '../content/metoder.json';
  * (accepttest 1 (a) og (b)).
  */
 
-export type KategoriId = 'udspil-sans' | 'udspil-farve' | 'honnoerudspil' | 'kald' | 'laengde' | 'afkast' | 'forsinket';
+export type KategoriId = 'udspil-sans' | 'udspil-farve' | 'honnoerudspil' | 'kald' | 'laengde' | 'afkast' | 'forsinket' | 'senere-udspil';
 export type ProfilId = 'standard' | 'omvendt' | 'kompendiet';
 
 /** Kontraktens art: mod sans eller mod farve. */
@@ -92,15 +92,20 @@ export interface LaengdeRegel {
 }
 
 /** Hvordan første afkast læses: efter aftalen om kald eller afvisning, ulige/lige eller retning (lavt/højt). */
-export type Afkastlaesning = 'efter-kaldet' | 'paritet' | 'retning';
+export type Afkastlaesning = 'efter-kaldet' | 'paritet' | 'retning' | 'laengde';
 
 export interface AfkastRegel {
   laesning: Afkastlaesning;
 }
 
 export interface ForsinketRegel {
-  /** Rækkefølgen i spilførers første farve betyder passivt eller aktivt. */
+  /** Rækkefølgen i spilførers første farve betyder passivt eller aktivt (omvendt forsinket kald). */
   findes: boolean;
+}
+
+export interface SenereUdspilRegel {
+  /** Farveskift senere i spillet følger aftalerne for første udspil (ellers lavt fra honnør, højt uden). */
+  somFoerste: boolean;
 }
 
 interface RegelTyper {
@@ -111,6 +116,7 @@ interface RegelTyper {
   laengde: LaengdeRegel;
   afkast: AfkastRegel;
   forsinket: ForsinketRegel;
+  'senere-udspil': SenereUdspilRegel;
 }
 
 /** De øverste kort i træk: to honnørkort fra B, tre kort fra 10 og en brudt sekvens (K D 10, D B 9). */
@@ -175,10 +181,17 @@ const KOMPENDIETS: LavtUdspilRegel = {
   kortOver: null,
 };
 
+const ANDEN_FJERDE: LavtUdspilRegel = {
+  // Honnør (10 eller højere): 4.-højeste, fra Hxx det laveste. Uden honnør: næsthøjeste.
+  lavtKort: (h) => (h[0] >= 10 ? (h.length >= 4 ? h[3] : h[2]) : h[1]),
+  mindsteLaengde: 3,
+  kortOver: null,
+};
+
 /** Koden pr. metode: præcis filens kategorier og metoder (kontrolleres, når modulet indlæses). */
 export const REGLER: { readonly [K in KategoriId]: Readonly<Record<string, RegelTyper[K]>> } = {
-  'udspil-sans': { 'fjerde-hoejeste': FJERDE, 'tredje-femte': TREDJE_FEMTE, kompendiets: KOMPENDIETS },
-  'udspil-farve': { 'fjerde-hoejeste': FJERDE, 'tredje-femte': TREDJE_FEMTE },
+  'udspil-sans': { 'fjerde-hoejeste': FJERDE, 'tredje-femte': TREDJE_FEMTE, 'anden-fjerde': ANDEN_FJERDE, kompendiets: KOMPENDIETS },
+  'udspil-farve': { 'fjerde-hoejeste': FJERDE, 'tredje-femte': TREDJE_FEMTE, 'anden-fjerde': ANDEN_FJERDE },
   honnoerudspil: {
     'top-af-sekvens': {
       udspil(h, art) {
@@ -206,10 +219,18 @@ export const REGLER: { readonly [K in KategoriId]: Readonly<Record<string, Regel
     'som-kald-afvisning': { laesning: 'efter-kaldet' },
     'ulige-lige': { laesning: 'paritet' },
     lavinthal: { laesning: 'retning' },
+    laengdemarkering: { laesning: 'laengde' },
   },
   forsinket: {
     'intet-forsinket': { findes: false },
     'omvendt-forsinket': { findes: true },
+    // Smith har endnu ingen øvelse (SPEC-modspil-aftaler-2, trin 2).
+    smith: { findes: false },
+    'omvendt-smith': { findes: false },
+  },
+  'senere-udspil': {
+    'som-foerste-udspil': { somFoerste: true },
+    'lavt-fra-honnoer': { somFoerste: false },
   },
 };
 

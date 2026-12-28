@@ -30,3 +30,13 @@ kontrolSuite(
   ]),
   2_000,
 );
+
+kontrolSuite(
+  'Egen 3 (2./4. mod sans og farve, lavt fra honnør senere i spillet)',
+  egen(profil('standard'), [
+    ['udspil-sans', 'anden-fjerde'],
+    ['udspil-farve', 'anden-fjerde'],
+    ['senere-udspil', 'lavt-fra-honnoer'],
+  ]),
+  2_000,
+);

@@ -161,6 +161,7 @@ export function afkastlaesning(kontrakt: Kontrakt, profil: Profil): { laesning: 
   const art = kontraktart(kontrakt);
   const a = regel(profil, 'afkast', art).laesning;
   const k = regel(profil, 'kald', art);
+  if (a === 'laengde') throw new Error('Første afkast som længdemarkering har ingen øvelse');
   if (a === 'paritet') return { laesning: 'paritet', viaKald: false, hoejtErKald: k.hoejtErKald };
   if (a === 'retning') return { laesning: 'retning', viaKald: false, hoejtErKald: k.hoejtErKald };
   return { laesning: k.romersk ? 'paritet' : 'kald', viaKald: true, hoejtErKald: k.hoejtErKald };

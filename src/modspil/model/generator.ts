@@ -142,9 +142,11 @@ const FARVER = [0, 1, 2, 3] as const;
 
 // ---------------------------------------------------------------- øvelserne og profilen
 
-/** Findes øvelsen i profilens metoder? Forsinket kald kræver omvendt forsinket kald. */
+/** Findes øvelsen i profilens metoder? Forsinket kald kræver omvendt forsinket kald, og Smith og længde i afkast har ingen øvelse. */
 export function harOvelse(ovelse: Ovelse, profil: Profil): boolean {
-  return ovelse !== 'forsinket' || harForsinketKald(profil);
+  if (ovelse === 'forsinket') return harForsinketKald(profil);
+  // Længdemarkering som første afkast har endnu ingen øvelse.
+  return ovelse !== 'afkast' || regel(profil, 'afkast', 'sans').laesning !== 'laengde';
 }
 
 /**

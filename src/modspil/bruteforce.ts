@@ -143,6 +143,10 @@ function lavtKort(h: readonly number[], metode: string): number {
       return n >= 4 ? h[3] : h[0] >= 11 ? h[2] : h[0];
     case 'tredje-femte':
       return n >= 5 ? h[4] : h[2];
+    case 'anden-fjerde':
+      // Honnør (10 eller højere): den fjerde fra oven, fra tre den nederste. Uden honnør: nummer to fra oven.
+      if (h[0] < 10) return h[1];
+      return n === 3 ? h[2] : h[3];
     case 'kompendiets':
       if (h[0] <= 9) return h[n - 3];
       if (h[0] === 10) return h[1];

@@ -20,6 +20,13 @@
           "aftaleEn": "From three and four cards the third highest is led, from five or more cards the fifth highest."
         },
         {
+          "id": "anden-fjerde",
+          "tekst": "2./4.",
+          "tekstEn": "second and fourth",
+          "aftale": "Fra mindst fire kort med en honnør (10 eller højere) spilles 4.-højeste ud, fra honnør tredje det laveste. Fra tre kort eller flere uden honnør spilles det næsthøjeste.",
+          "aftaleEn": "From four or more cards with an honour (ten or higher) the fourth highest is led, from honour third the lowest. From three or more cards without an honour the second highest is led."
+        },
+        {
           "id": "kompendiets",
           "tekst": "Kompendiets udspil",
           "tekstEn": "the Compendium's leads",
@@ -47,6 +54,13 @@
           "tekstEn": "third and fifth highest",
           "aftale": "Fra tre og fire kort spilles det tredjehøjeste kort ud, fra fem kort eller flere det femtehøjeste.",
           "aftaleEn": "From three and four cards the third highest is led, from five or more cards the fifth highest."
+        },
+        {
+          "id": "anden-fjerde",
+          "tekst": "2./4.",
+          "tekstEn": "second and fourth",
+          "aftale": "Fra mindst fire kort med en honnør (10 eller højere) spilles 4.-højeste ud, fra honnør tredje det laveste. Fra tre kort eller flere uden honnør spilles det næsthøjeste.",
+          "aftaleEn": "From four or more cards with an honour (ten or higher) the fourth highest is led, from honour third the lowest. From three or more cards without an honour the second highest is led."
         }
       ]
     },
@@ -150,13 +164,20 @@
           "tekstEn": "Lavinthal",
           "aftale": "Afkastet beder om en af de to andre farver: et lavt kort om den laveste, et højt kort om den højeste.",
           "aftaleEn": "The discard asks for one of the two other suits: a low card for the lower, a high card for the higher."
+        },
+        {
+          "id": "laengdemarkering",
+          "tekst": "længdemarkering",
+          "tekstEn": "count",
+          "aftale": "Første afkast viser antallet af kort i afkastfarven efter aftalen om længdemarkering, ikke ønske om farve.",
+          "aftaleEn": "The first discard shows the number of cards in the suit discarded, following the count agreement, not a wish for a suit."
         }
       ]
     },
     {
       "id": "forsinket",
-      "tekst": "Forsinket kald i spilførers første farve",
-      "tekstEn": "Delayed signal in declarer's first suit",
+      "tekst": "Signal i spilførers første farve",
+      "tekstEn": "Signal in declarer's first suit",
       "metoder": [
         {
           "id": "intet-forsinket",
@@ -172,6 +193,43 @@
           "kilde": "Kompendium over modspilsaftaler, s. 26",
           "aftale": "I den første farve, spilfører spiller, gælder for både udspiller og tilspiller: lav-høj betyder \"fortsæt i farven, intet vigtigere at fortælle\" (passivt), og høj-lav betyder \"skift farve, spil aktivt\".",
           "aftaleEn": "In the first suit declarer plays, for both the opening leader and his partner: low-high means \"continue, nothing more important to tell\" (passive), and high-low means \"switch, play actively\"."
+        },
+        {
+          "id": "smith",
+          "tekst": "Smith",
+          "tekstEn": "Smith",
+          "farve": "intet-forsinket",
+          "aftale": "Mod sans, i den første farve, spilfører spiller, gælder for begge modspillere: høj-lav betyder, at udspilsfarven er god, lav-høj at den ikke er det. Længdemarkering går forud, når makker skal kende antallet.",
+          "aftaleEn": "Against notrump, in the first suit declarer plays, for both defenders: high-low means the suit led is good, low-high that it is not. Count takes priority when partner needs to know the length."
+        },
+        {
+          "id": "omvendt-smith",
+          "tekst": "omvendt Smith",
+          "tekstEn": "reverse Smith",
+          "farve": "intet-forsinket",
+          "aftale": "Mod sans, i den første farve, spilfører spiller, gælder for begge modspillere: lav-høj betyder, at udspilsfarven er god, høj-lav at den ikke er det. Længdemarkering går forud, når makker skal kende antallet.",
+          "aftaleEn": "Against notrump, in the first suit declarer plays, for both defenders: low-high means the suit led is good, high-low that it is not. Count takes priority when partner needs to know the length."
+        }
+      ]
+    },
+    {
+      "id": "senere-udspil",
+      "tekst": "Senere udspil",
+      "tekstEn": "Later leads",
+      "metoder": [
+        {
+          "id": "som-foerste-udspil",
+          "tekst": "som første udspil",
+          "tekstEn": "as the opening lead",
+          "aftale": "Skifter en modspiller farve senere i spillet, vælges kortet efter de samme aftaler som i første udspil.",
+          "aftaleEn": "When a defender switches suit later in the play, the card is chosen by the same agreements as for the opening lead."
+        },
+        {
+          "id": "lavt-fra-honnoer",
+          "tekst": "lavt fra honnør",
+          "tekstEn": "low from an honour",
+          "aftale": "Skifter en modspiller farve senere i spillet, spilles lavt fra en farve med honnør og højt fra en farve uden. Fra en honnørsekvens spilles toppen.",
+          "aftaleEn": "When a defender switches suit later in the play, a low card is led from a suit with an honour and a high card from a suit without one. From an honour sequence the top card is led."
         }
       ]
     }
@@ -188,7 +246,8 @@
         "kald": "hoejt-kald",
         "laengde": "hoejt-lavt-lige",
         "afkast": "som-kald-afvisning",
-        "forsinket": "intet-forsinket"
+        "forsinket": "intet-forsinket",
+        "senere-udspil": "som-foerste-udspil"
       }
     },
     {
@@ -202,7 +261,8 @@
         "kald": "lavt-kald",
         "laengde": "lavt-hoejt-lige",
         "afkast": "som-kald-afvisning",
-        "forsinket": "intet-forsinket"
+        "forsinket": "intet-forsinket",
+        "senere-udspil": "som-foerste-udspil"
       }
     },
     {
@@ -216,7 +276,8 @@
         "kald": "romersk-kald",
         "laengde": "lavt-hoejt-lige",
         "afkast": "ulige-lige",
-        "forsinket": "omvendt-forsinket"
+        "forsinket": "omvendt-forsinket",
+        "senere-udspil": "som-foerste-udspil"
       }
     }
   ]
