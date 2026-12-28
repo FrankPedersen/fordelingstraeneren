@@ -74,3 +74,9 @@ Godkendt af Frank 28. december 2026 ud fra mock-up ("Ja, byg som vist").
 - Sjette svar: "Trumf på den lange trumfhånd først". Tre nye spil (o01–o03), 18 i alt. Planen i kontrollen: tre trumfninger i hånden, derefter trumftræk.
 - Kontrol (40 fordelinger): planen holder i 35–36, at trække trumf i 12–17.
 - Afvigelse fra mock-up'ens kort "Flere spilteknikker": kun omvendt trumfning kunne konstrueres og kontrolleres med skjulte modhænder, så det står her. Trumfkup står som to stillinger med åbne kort (t16, t17) i Avancerede teknikker. Taber på taber, undgåelsesspil og Morton's Fork mangler; snydespil kan ikke kontrolleres med DDS, fordi modparten ser alle kort.
+
+## Tilføjelse: taber på taber, undgåelsesspil og Morton's Fork (28. december 2026)
+
+- Fem stillinger med åbne kort (t18–t22) i Avancerede teknikker, 22 i alt: to taber på taber, to undgåelsesspil, én Morton's Fork. Fundet ved søgning og kontrolleret med begge DDS-løsere; forklaringerne er holdt mod et dobbeltdummy-forløb.
+- Undgåelsesspillene er også en afblokering: nøglekortet holder den farlige hånd ude.
+- Snydespil er ikke bygget: dobbeltdummy ser alle kort og kan ikke snydes. Frank afgør, om det skal udgå.
