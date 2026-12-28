@@ -300,6 +300,14 @@ Et nyt, selvstændigt spor, der lærer modspilleren at aflæse makkers point, re
 - **Tallene fra afsnit 7a i forklaringerne** (SPEC-udspilstal.md; bygget på grenen `udspilstal`, appen før er tagget `v51-foer-udspilstal`): `node tools/udspil/raadanalyse.mjs --app` skriver `appTal` til `src/modspil/content/udspil/raadtal.json` (rettes aldrig i hånden); `findUdspil.ts` vælger rækken efter reglen bag Kompendiets råd (`RAADRAEKKE`) og sætter "Med dobbeltdummy …" sidst i forklaringen, efter "table feeling" i S1 og S2 (P9) og sidst i "Ved bordet" (`vedBordetSaetning` i `findUdspilTekst.ts`); formen følger kun `dom` og `udenPraktiskBetydning`, og facit, niveauer, udvalg og pris er uændrede. Accepttestene står i `src/modspil/udspilstal/` (`foer.json` er skrevet med koden ved tagget).
 - **Vitest køres i PowerShell** (fx `npx vitest run src/modspil`); i Git Bash fejler alle testfiler med "Cannot read properties of undefined (reading 'config')", sandsynligvis på grund af "æ" i stien.
 
+## Modspil: Kortføring
+
+Kort på Modspils forside og skærmen `#modspil/kortfoering`, hvor en modspiller vælger ét kort med to skjulte hænder. **[SPEC-kortfoering-i-modspil.md](docs/specs/SPEC-kortfoering-i-modspil.md) beskriver den** i tre hold; valgene står under Afklaret.
+
+- Opgaverne står i `src/modspil/content/kortfoering.json`. Hænder, spillede kort og forklaringer er skrevet i hånden; `tal`, `eksempel` og `forloeb` skrives af `python tools/modspil/kortfoering_kontrol.py --skriv [--kun id,id]` (endplay og numpy) og rettes aldrig i hånden. `--tjek` regner med et andet seed. Meldeforløbenes krav står i `tools/modspil/forloeb.py`, og `soeg.py` og `skabelon.py` finder nye stillinger.
+- Model og tekster ligger i `src/modspil/kortfoering/`, skærmen i `kortfoering/ui/Kortfoering.tsx` (Spilplans bord og felter). DDS hentes ikke i appen.
+- Løste opgaver står i det valgfrie felt `kortfoering` i `modspil:v1`; 10 XP første gang. Dagens session er uændret.
+
 ## Spilplan
 
 Et nyt, selvstændigt spor i Spilføring om regnskabet før første stik efter kapitel 2 i Planen der vinder: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik (engelsk "Game plan"). **[SPEC-spilplan.md](docs/specs/SPEC-spilplan.md) beskriver sporet** i tre leverancetrin; Franks svar og Claude Codes valg står under Afklaret. Trin 1 (datasættet; grenen `spilplan-data`, appen før er tagget `v53-foer-spilplan-data`) og trin 2 (modellen uden brugerflade; grenen `spilplan-model`, appen før er tagget `v54-foer-spilplan-model`) er godkendt af Frank og flettet. Trin 3 (skærmene; grenen `spilplan-skaerme`, appen før er tagget `v55-foer-spilplan-skaerme`) er godkendt, flettet og udgivet 4. december 2026. Motoren, Farvebehandlings spiltræ og løser og Modspil bruges som bibliotek og ændres ikke; kræver noget alligevel en ændring i eksisterende kode, spørges Frank først.

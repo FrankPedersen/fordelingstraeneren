@@ -16,6 +16,7 @@
     {"sti": "#spilplan/indstillinger", "sektion": "spilplan", "engelsk": true, "gruppe": "traenere", "punkt": "spilplan", "under": true, "side": {"da": "Indstillinger", "en": "Settings"}},
     {"sti": "#modspil", "sektion": "modspil", "engelsk": true, "gruppe": "traenere", "punkt": "modspil"},
     {"sti": "#modspil/indstillinger", "sektion": "modspil", "engelsk": true, "gruppe": "traenere", "punkt": "modspil", "under": true, "side": {"da": "Indstillinger", "en": "Settings"}},
+    {"sti": "#modspil/kortfoering", "sektion": "modspil", "engelsk": true, "gruppe": "traenere", "punkt": "modspil", "under": true, "side": {"da": "Kortføring", "en": "Card play"}},
     {"sti": "#haandevaluering", "sektion": "haandevaluering", "engelsk": true, "gruppe": "traenere", "punkt": "haandevaluering"},
     {"sti": "#haandevaluering/indstillinger", "sektion": "haandevaluering", "engelsk": true, "gruppe": "traenere", "punkt": "haandevaluering", "under": true, "side": {"da": "Indstillinger", "en": "Settings"}},
     {"sti": "#haandevaluering/hvilken-model", "sektion": "haandevaluering", "engelsk": true, "gruppe": "traenere", "punkt": "haandevaluering", "under": true, "side": {"da": "Hvilken model?", "en": "Which model?"}, "foraelder": {"da": "Indstillinger", "en": "Settings", "href": "/fordelingstraeneren/#haandevaluering/indstillinger"}},

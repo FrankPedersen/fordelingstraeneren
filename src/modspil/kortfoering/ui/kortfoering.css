@@ -1,0 +1,67 @@
+/*
+ * Kortføring (docs/specs/SPEC-kortfoering-i-modspil.md): temaernes gitter, stikkene under bordet og facits tal.
+ * Bordet, svarkortene og felterne er Spilplans (spilplan.css), og meldeskemaet er Modspils (modspil.css).
+ */
+
+.kf-temaer {
+  display: grid;
+  gap: var(--sg-space-lg);
+  align-items: stretch;
+}
+
+/* Felterne står nederst i kortet, så de flugter på tværs af temaerne. */
+.kf-temaer > .card {
+  align-content: start;
+}
+
+@media (min-width: 1000px) {
+  .kf-temaer {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sg-space-xl);
+  }
+}
+
+/* Verdenshjørnet og rollen har hver sin linje ved siderne, hvor pladsen er smal. */
+.kf-navn {
+  display: grid;
+}
+
+/* Under 380 px er feltet smallere, så lange farver hos Vest og Øst kan være ved siden af det. */
+@media (max-width: 379px) {
+  .kf-bord .sp-bord {
+    --kompas: calc(var(--touch-min) * 2);
+  }
+
+  .kf-bord .sp-haand {
+    font-size: var(--type-note);
+  }
+}
+
+.kf-stikkene {
+  display: grid;
+  gap: var(--sg-space-xs);
+}
+
+.kf-stikkene h3 {
+  font-size: var(--type-small);
+}
+
+.kf-stikkene ol {
+  display: grid;
+  gap: var(--sg-space-xxs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kf-tal thead th:nth-child(n + 2) {
+  text-align: right;
+}
+
+.kf-tal tbody th {
+  font-weight: 400;
+}
+
+.kf-tal tr[data-rigtig='true'] > * {
+  font-weight: 600;
+}

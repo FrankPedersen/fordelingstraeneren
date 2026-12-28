@@ -245,6 +245,11 @@ function sections(): Section[] {
               tx('Øvelserne: Makkers point, Regel 11 og 12, Udspillets længde, Aflæs markeringen, Vælg kortet, Første afkast, Forsinket kald og Find udspillet. Øvelser, som metoderne ikke har, springes over.', 'The exercises: Partner’s points, Rule of 11 and 12, Length from the lead, Read the signal, Choose the card, First discard, Delayed signal and Find the lead. Exercises the methods do not have are skipped.'),
               tx('Opgaven viser meldeforløbet, bordet, stikket og din hånd. "Kan ikke afgøres" er altid et svar, og at vide, hvornår kortene ikke afgør det, er en del af færdigheden.', `The task shows the bidding, dummy, the trick and your hand. "Can't tell" is always an answer, and knowing when the cards do not settle it is part of the skill.`),
               tx('Facit nævner metoden og har regnestykket, forklaringen, hvad du gør ved bordet, og et link til ordbogen.', 'The solution names the method and has the sum, the explanation, what you do at the table and a link to the dictionary.'),
+              // Kortføring (SPEC-kortfoering-i-modspil.md).
+              tx(
+                'Kortføring er opgaver i selve modspillet, ordnet efter tema: bordet og din egen hånd er åbne, og svaret er ét kort. Facit er regnet med dobbeltdummy på 1.000 fordelinger, der passer med meldinger, udspil og spillede kort. Et kort er rigtigt, når det ligger under 0,1 stik fra det bedste og giver næsten samme chance for bet.',
+                'Card play has problems in the defence itself, sorted by theme: dummy and your own hand are open, and the answer is one card. The solution is computed double dummy on 1,000 deals that fit the bidding, the lead and the cards played. A card is right when it is less than 0.1 tricks from the best and gives almost the same chance of beating the contract.',
+              ),
               // Øvelse 8, Find udspillet (SPEC-modspil-v2.md, trin 3).
               tx(
                 'Øvelse 8, Find udspillet, viser din hånd som Vest og meldeforløbet, men ikke bordet, fordi det er udspillet. Svaret er farven på niveau 1–2 og fra niveau 3 kortet efter profilens udspilsregel; der er ingen "Kan ikke afgøres".',
