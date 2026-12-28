@@ -602,3 +602,5 @@ Som trin 1. Efter "godkendt": flet, push og live-tjek af Modspil på www.kontrak
 (i kategorien Signal i spilførers første farve, kun mod sans) og kategorien Senere udspil. 2./4. trænes i
 udspilsøvelserne. Smith og længdemarkering i afkast har endnu ingen øvelse og springes over; Senere udspil har ingen
 øvelse. Kildetjek og valg står i `konventionstraener/docs/specs/SPEC-modspil-aftaler-2.md`.
+
+**Rusinow** (28. dec 2026, Franks ønske): en metode under honnørudspil. Mod farve spilles den næsthøjeste af to honnører i træk (fra doubleton den højeste), mod sans toppen af sekvens. Kilder og afgrænsning står i Konventionstrænerens `docs/specs/SPEC-modspil-aftaler-2.md`. Schneider-Rusinow er ikke fundet i nogen kilde og er ikke bygget.

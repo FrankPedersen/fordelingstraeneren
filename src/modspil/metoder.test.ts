@@ -69,7 +69,7 @@ const KATEGORI_IDER = ['udspil-sans', 'udspil-farve', 'honnoerudspil', 'kald', '
 const METODER: Record<string, string[]> = {
   'udspil-sans': ['fjerde-hoejeste', 'tredje-femte', 'anden-fjerde', 'kompendiets'],
   'udspil-farve': ['fjerde-hoejeste', 'tredje-femte', 'anden-fjerde'],
-  honnoerudspil: ['top-af-sekvens', 'ala-mod-sans'],
+  honnoerudspil: ['top-af-sekvens', 'ala-mod-sans', 'rusinow'],
   kald: ['hoejt-kald', 'lavt-kald', 'romersk-kald'],
   laengde: ['hoejt-lavt-lige', 'lavt-hoejt-lige'],
   afkast: ['som-kald-afvisning', 'ulige-lige', 'lavinthal', 'laengdemarkering'],
@@ -152,7 +152,9 @@ describe('Metodefilen (accepttest 1)', () => {
       k.metoder.filter((m) => m.sans !== undefined || m.farve !== undefined).map((m) => ({ kategori: k.id, id: m.id, sans: m.sans, farve: m.farve })),
     );
     expect(skift).toEqual([
+      // Rusinow er top af sekvens mod sans.
       { kategori: 'honnoerudspil', id: 'ala-mod-sans', sans: undefined, farve: 'top-af-sekvens' },
+      { kategori: 'honnoerudspil', id: 'rusinow', sans: 'top-af-sekvens', farve: undefined },
       { kategori: 'kald', id: 'romersk-kald', sans: 'lavt-kald', farve: undefined },
       { kategori: 'forsinket', id: 'smith', sans: undefined, farve: 'intet-forsinket' },
       { kategori: 'forsinket', id: 'omvendt-smith', sans: undefined, farve: 'intet-forsinket' },

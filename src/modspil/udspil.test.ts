@@ -123,3 +123,17 @@ describe('2./4. (Franks valg 28. december 2026)', () => {
     }
   });
 });
+
+describe('Rusinow (28. december 2026)', () => {
+  const p = medMetode(standard, 'honnoerudspil', 'rusinow');
+
+  it('den næsthøjeste af to i træk mod farve; fra doubleton den højeste; mod sans toppen', () => {
+    expect(udspil([E, K, 4], 'farve', p)).toBe(K);
+    expect(udspil([K, D, B], 'farve', p)).toBe(D);
+    expect(udspil([D, B, 3], 'farve', p)).toBe(B);
+    expect(udspil([B, 10, 3], 'farve', p)).toBe(10);
+    expect(udspil([10, 9, 3], 'farve', p)).toBe(9);
+    expect(udspil([E, K], 'farve', p)).toBe(E);
+    expect(udspil([K, D, B], 'sans', p)).toBe(K);
+  });
+});

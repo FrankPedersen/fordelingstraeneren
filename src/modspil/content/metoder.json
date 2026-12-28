@@ -84,6 +84,14 @@
           "farve": "top-af-sekvens",
           "aftale": "Mod sans følger honnørudspillet ALA-tabellen: E K x x x(+) → K, E K x x → E, E K D x(x) → E, E K B 10(x) → K, K D B og K D 10 9(x) → K, K D x x(x) → D, D B 10 og D B 9 → D, B 10 9 og 10 9 8 → toppen. Es og dame beder om kald eller afvisning, kongen om længdemarkering. Mod farve spilles toppen af sekvensen.",
           "aftaleEn": "Against notrump honour leads follow the ALA table: A K x x x(+) → K, A K x x → A, A K Q x(x) → A, A K J 10(x) → K, K Q J and K Q 10 9(x) → K, K Q x x(x) → Q, Q J 10 and Q J 9 → Q, J 10 9 and 10 9 8 → the top. Ace and queen ask for attitude, the king for count. Against a suit contract the top of the sequence is led."
+        },
+        {
+          "id": "rusinow",
+          "tekst": "Rusinow",
+          "tekstEn": "Rusinow",
+          "sans": "top-af-sekvens",
+          "aftale": "Mod farve spilles den næsthøjeste ud fra to honnører i træk: K fra E K, D fra K D, B fra D B, 10 fra B 10 og 9 fra 10 9. Fra doubleton spilles den højeste. Mod sans spilles toppen af sekvensen.",
+          "aftaleEn": "Against a suit contract the second of two touching honours is led: K from A K, Q from K Q, J from Q J, 10 from J 10 and 9 from 10 9. From a doubleton the higher card is led. Against notrump the top of the sequence is led."
         }
       ]
     },

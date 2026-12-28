@@ -201,6 +201,11 @@ export const REGLER: { readonly [K in KategoriId]: Readonly<Record<string, Regel
       },
       kongenBederOmLaengde: false,
     },
+    rusinow: {
+      // Kun mod farve ("sans" i metodefilen peger på top af sekvens).
+      udspil: (h) => (h.length >= 2 && h[0] >= 10 && h[1] === h[0] - 1 ? (h.length === 2 ? h[0] : h[1]) : null),
+      kongenBederOmLaengde: false,
+    },
     'ala-mod-sans': {
       udspil: (h) => alaKort(h) ?? toHonnoerer(h),
       kongenBederOmLaengde: true,

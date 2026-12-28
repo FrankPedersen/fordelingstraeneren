@@ -40,3 +40,9 @@ kontrolSuite(
   ]),
   2_000,
 );
+
+kontrolSuite(
+  'Egen 4 (Rusinow mod farve)',
+  egen(profil('standard'), [['honnoerudspil', 'rusinow']]),
+  2_000,
+);

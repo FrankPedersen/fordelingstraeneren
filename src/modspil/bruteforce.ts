@@ -126,6 +126,7 @@ export function effektivMetode(profil: ProfilData, kategori: string, art: Art): 
   const id = profil.valg[kategori];
   if (kategori === 'kald' && id === 'romersk-kald' && art === 'sans') return 'lavt-kald';
   if (kategori === 'honnoerudspil' && id === 'ala-mod-sans' && art === 'farve') return 'top-af-sekvens';
+  if (kategori === 'honnoerudspil' && id === 'rusinow' && art === 'sans') return 'top-af-sekvens';
   return id;
 }
 
@@ -184,6 +185,8 @@ function honnoerUdspil(h: readonly number[], art: Art, metode: string, lav: numb
   const seq2 = n >= 2 && h[0] >= 11 && h[1] === h[0] - 1;
   const seq3 = n >= 3 && h[0] >= 10 && h[1] === h[0] - 1 && h[2] === h[0] - 2;
   const brudt = n >= 3 && seq2 && h[2] === h[0] - 3;
+  // Rusinow (kun mod farve): den næsthøjeste af to i træk fra 10 og op; fra doubleton den højeste.
+  if (metode === 'rusinow') return n >= 2 && h[0] >= 10 && h[0] - h[1] === 1 ? [n === 2 ? h[0] : h[1]] : null;
   if (art === 'farve') return seq3 || seq2 ? [h[0]] : null;
   if (metode === 'ala-mod-sans') {
     const ala = alaTabel(h);
