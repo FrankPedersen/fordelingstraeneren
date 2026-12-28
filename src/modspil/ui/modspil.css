@@ -876,7 +876,7 @@
   }
 
   .ms-haandlinje {
-    gap: var(--space-4) 18px;
+    gap: var(--space-4) var(--sg-space-lg);
     font-size: 1.25rem;
   }
 

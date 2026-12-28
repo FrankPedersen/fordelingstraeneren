@@ -45,7 +45,7 @@
     opacity: 0;
     animation: kb-saml 0.8s ease-in forwards;
   }
-  .kb-stik span { background: #fff; color: var(--sg-ink); border-radius: 6px; padding: var(--sg-space-xxs) 6px; white-space: nowrap; }
+  .kb-stik span { background: #fff; color: var(--sg-ink); border-radius: 6px; padding: var(--sg-space-xxs) var(--sg-space-xs); white-space: nowrap; }
   .kb-stik-N { grid-area: n; }
   .kb-stik-S { grid-area: s; }
   .kb-stik-W { grid-area: v; }

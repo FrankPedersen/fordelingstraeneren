@@ -1,18 +1,1 @@
-{
-  "public/404.html": {
-    "afstand": 11,
-    "farve": 0
-  },
-  "src/modspil/ui/modspil.css": {
-    "afstand": 1,
-    "farve": 0
-  },
-  "src/ui/bevaegelse.css": {
-    "afstand": 1,
-    "farve": 0
-  },
-  "src/ui/styles.css": {
-    "afstand": 76,
-    "farve": 0
-  }
-}
+{}

@@ -179,7 +179,7 @@ p {
   display: flex;
   flex-direction: column;
   gap: var(--sg-space-lg);
-  padding: calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  padding: calc(var(--sg-space-md) + env(safe-area-inset-top)) var(--sg-space-lg) calc(var(--sg-space-lg) + env(safe-area-inset-bottom));
 }
 
 .screen-head {
@@ -195,7 +195,7 @@ p {
 
 .card {
   display: grid;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   padding: var(--sg-space-lg);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -207,7 +207,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: var(--sg-space-md);
-  padding: 10px var(--sg-space-md) 10px var(--sg-space-lg);
+  padding: var(--sg-space-md) var(--sg-space-md) var(--sg-space-md) var(--sg-space-lg);
   background: var(--surface-2);
   border-radius: var(--radius-12);
 }
@@ -303,13 +303,13 @@ p {
 
 .actions {
   display: grid;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 /* Hjem */
@@ -322,7 +322,7 @@ p {
 
 .stat {
   display: grid;
-  padding: 14px var(--sg-space-lg);
+  padding: var(--sg-space-md) var(--sg-space-lg);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -355,7 +355,7 @@ p {
 /* Session */
 
 .session {
-  gap: 14px;
+  gap: var(--sg-space-lg);
 }
 
 .session-bar {
@@ -376,7 +376,7 @@ p {
 
 .progress {
   height: 4px;
-  margin-top: -6px;
+  margin-top: calc(-1 * var(--sg-space-sm));
   overflow: hidden;
   background: var(--surface-2);
   border-radius: 2px;
@@ -400,7 +400,7 @@ p {
 }
 
 .instruction {
-  margin-top: -6px;
+  margin-top: calc(-1 * var(--sg-space-sm));
   color: var(--muted);
 }
 
@@ -460,7 +460,7 @@ p {
 
 .badge {
   display: inline-block;
-  padding: var(--sg-space-xxs) 10px;
+  padding: var(--sg-space-xxs) var(--sg-space-sm);
   border-radius: var(--radius-pill);
   background: var(--ok);
   color: var(--surface);
@@ -471,7 +471,7 @@ p {
 .feedback {
   display: grid;
   gap: var(--sg-space-sm);
-  padding: 14px var(--sg-space-lg);
+  padding: var(--sg-space-md) var(--sg-space-lg);
   border-radius: var(--radius-12);
 }
 
@@ -499,7 +499,7 @@ p {
 
 .stake {
   display: grid;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 /* Skyline: fire faldende søjler i familiens farve */
@@ -597,14 +597,14 @@ p {
 
 .keypad {
   display: grid;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .keypad-display {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--sg-space-sm);
   min-height: 48px;
   background: var(--surface-2);
   border-radius: var(--radius-12);
@@ -647,7 +647,7 @@ p {
 
 .entries {
   display: grid;
-  gap: 6px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -656,9 +656,9 @@ p {
 .entries li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   min-height: 48px;
-  padding: var(--sg-space-xs) 6px var(--sg-space-xs) var(--sg-space-md);
+  padding: var(--sg-space-xs) var(--sg-space-sm) var(--sg-space-xs) var(--sg-space-md);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
@@ -683,7 +683,7 @@ p {
 
 .entry-tools {
   display: flex;
-  gap: 6px;
+  gap: var(--sg-space-xs);
   margin-left: auto;
 }
 
@@ -712,7 +712,7 @@ p {
 
 .facit-table th,
 .facit-table td {
-  padding: 6px var(--sg-space-xs);
+  padding: var(--sg-space-sm) var(--sg-space-xs);
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
@@ -781,17 +781,21 @@ p {
 .stepper {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .stepper > span {
   flex: 1;
 }
 
-/* Ved 320 px gør mindre mellemrum plads til − og + inden for kortet (../SPEC-navigation-og-layout.md, del 2c). */
+/* Ved 320 px står navnet over − og +, så knapperne bliver inden for kortet (../SPEC-navigation-og-layout.md, del 2c). */
 @media (max-width: 359px) {
   .stepper {
-    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .stepper > span {
+    flex-basis: 100%;
   }
 }
 
@@ -810,7 +814,7 @@ p {
 
 .summary th,
 .summary td {
-  padding: 6px var(--sg-space-xs);
+  padding: var(--sg-space-sm) var(--sg-space-xs);
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
@@ -823,7 +827,7 @@ p {
   z-index: 10;
   display: grid;
   align-items: end;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: var(--sg-space-lg) var(--sg-space-lg) calc(var(--sg-space-lg) + env(safe-area-inset-bottom));
   background: rgb(0 0 0 / 0.45);
 }
 
@@ -833,7 +837,7 @@ p {
   width: 100%;
   max-width: 448px;
   margin: 0 auto;
-  padding: 20px;
+  padding: var(--sg-space-xl);
   background: var(--surface);
   border-radius: var(--radius);
 }
@@ -899,7 +903,7 @@ p {
 
 .route-room {
   display: grid;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .route-room h3 {
@@ -920,7 +924,7 @@ p {
   align-items: center;
   gap: var(--sg-space-sm);
   min-height: 52px;
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   text-align: left;
   font-weight: 600;
 }
@@ -947,7 +951,7 @@ p {
 input,
 textarea {
   width: 100%;
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-12);
@@ -975,10 +979,10 @@ textarea {
 .station-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   width: 100%;
   min-height: 52px;
-  padding: var(--sg-space-sm) 10px;
+  padding: var(--sg-space-sm) var(--sg-space-md);
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -987,14 +991,14 @@ textarea {
 
 .station-editor {
   display: grid;
-  gap: 10px;
+  gap: var(--sg-space-sm);
   padding: var(--sg-space-md) var(--sg-space-xs) var(--sg-space-xs);
 }
 
 .loft-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 /* Lynaflæsning: kortene har bridgekortenes egne farver, rød og sort, på hvid bund */
@@ -1002,7 +1006,7 @@ textarea {
 .hand {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+  gap: var(--sg-space-xs);
 }
 
 .playing-card {
@@ -1031,7 +1035,7 @@ textarea {
 .sorted-hand {
   display: grid;
   gap: var(--sg-space-xxs);
-  padding: 10px 14px;
+  padding: var(--sg-space-md) var(--sg-space-lg);
   background: #ffffff;
   border: 1px solid #c9ced6;
   border-radius: var(--radius-12);
@@ -1068,20 +1072,20 @@ textarea {
 
 .club {
   display: grid;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .club-grid {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  gap: 3px;
+  gap: var(--sg-space-xs);
 }
 
 .club-cell {
   display: grid;
   place-items: end center;
   aspect-ratio: 1;
-  padding: 3px var(--sg-space-xxs) var(--sg-space-xxs);
+  padding: var(--sg-space-xxs);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -1117,13 +1121,13 @@ textarea {
 .club-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .legend-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sg-space-sm);
   min-height: 40px;
   padding: 0 var(--sg-space-md);
   background: var(--surface);
@@ -1160,7 +1164,7 @@ textarea {
   align-content: start;
   gap: var(--sg-space-xs);
   min-height: 96px;
-  padding: 10px var(--sg-space-xs);
+  padding: var(--sg-space-md) var(--sg-space-xs);
   background: var(--surface-2);
   border: 1px dashed var(--line);
   border-radius: var(--radius-12);
@@ -1184,7 +1188,7 @@ textarea {
 
 .quiz {
   display: grid;
-  gap: 10px;
+  gap: var(--sg-space-sm);
 }
 
 .quiz-options {
@@ -1297,7 +1301,7 @@ button.cell {
 .grid-keys {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .grid-keys .key {
@@ -1307,7 +1311,7 @@ button.cell {
 
 .clues {
   display: grid;
-  gap: 6px;
+  gap: var(--sg-space-sm);
   margin: 0;
   padding-left: 1.4em;
 }
@@ -1324,7 +1328,7 @@ button.cell {
 .chart {
   --chart-series: #d55181;
   display: grid;
-  gap: 6px;
+  gap: var(--sg-space-sm);
 }
 
 .chart-frame {
@@ -1491,7 +1495,7 @@ button.cell {
   gap: var(--sg-space-sm);
   width: min(640px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
-  padding: 14px var(--sg-space-lg);
+  padding: var(--sg-space-md) var(--sg-space-lg);
   border: 1px solid var(--line);
   border-radius: var(--radius-16);
   background: var(--surface);
@@ -1519,7 +1523,7 @@ button.cell {
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: -10px -10px -10px 0;
+  margin: calc(-1 * var(--sg-space-sm)) calc(-1 * var(--sg-space-sm)) calc(-1 * var(--sg-space-sm)) 0;
   padding: 0;
   border: 0;
   border-radius: var(--radius-12);
@@ -1541,7 +1545,7 @@ button.cell {
 .info-text {
   display: block;
   flex-basis: 100%;
-  padding: 10px var(--sg-space-md);
+  padding: var(--sg-space-md) var(--sg-space-md);
   border-left: 3px solid var(--ink);
   border-radius: var(--radius-12);
   background: var(--surface-2);
@@ -1585,7 +1589,7 @@ button.cell {
 /* Vejledningen */
 .guide details {
   border-top: 1px solid var(--line);
-  padding: 10px 0;
+  padding: var(--sg-space-md) 0;
 }
 
 .guide summary {
@@ -1599,7 +1603,7 @@ button.cell {
 
 .guide ul {
   margin: var(--sg-space-sm) 0 0;
-  padding-left: 20px;
+  padding-left: var(--sg-space-xl);
 }
 
 .kb-logo {
@@ -1889,13 +1893,13 @@ button.cell {
 .track-card-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sg-space-xxs) 14px;
+  gap: var(--sg-space-xxs) var(--sg-space-lg);
   font-size: 0.92rem;
 }
 
 .track-badge {
   justify-self: start;
-  padding: var(--sg-space-xs) 10px;
+  padding: var(--sg-space-xs) var(--sg-space-sm);
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
@@ -2002,7 +2006,7 @@ button.cell {
 
   /* Gruppens overskrift med ⓘ og en streg under. */
   .home-group > .with-info:first-child {
-    padding-bottom: 10px;
+    padding-bottom: var(--sg-space-sm);
     border-bottom: 1px solid var(--line);
   }
 }
@@ -2101,7 +2105,7 @@ button.cell {
   .screen.session > .memory,
   .screen.session > .stake,
   .screen.session > .feedback {
-    margin-left: calc(var(--board-column) + 24px);
+    margin-left: calc(var(--board-column) + var(--sg-space-xl));
   }
 
   /* .memory har width: 100% og ville med margenen gå 444 px ud over højre spalte; auto lader skærmens flex-kolonne
@@ -2207,7 +2211,7 @@ button.cell {
   .guide-toc a {
     display: inline-block;
     min-height: 44px;
-    padding: 10px 0;
+    padding: var(--sg-space-md) 0;
   }
 }
 
@@ -2272,7 +2276,7 @@ button.cell {
     grid-row: span 40;
     margin-bottom: 0;
     gap: var(--space-16);
-    padding: 22px var(--sg-space-xl);
+    padding: var(--sg-space-xl) var(--sg-space-xl);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
@@ -2284,8 +2288,8 @@ button.cell {
    * spalte er kortet, og de to sektioner ikke har deres egen flade.
    */
   .fb-analysis .card {
-    gap: 14px;
-    padding: 22px var(--sg-space-xl);
+    gap: var(--sg-space-md);
+    padding: var(--sg-space-xl) var(--sg-space-xl);
   }
 
   .fb-analysis h2 {
@@ -2325,7 +2329,7 @@ button.cell {
   .fb-analysis .fb-segment .btn,
   .fb-analysis .fb-goals .btn {
     min-height: 38px;
-    padding: 0 14px;
+    padding: 0 var(--sg-space-md);
     font-size: 0.875rem;
   }
 
@@ -2349,7 +2353,7 @@ button.cell {
   .fb-analysis .fb-filter .btn {
     position: relative;
     min-height: 34px;
-    padding: 0 10px;
+    padding: 0 var(--sg-space-sm);
     border-radius: var(--radius-pill);
     color: var(--text);
     font-size: 0.8125rem;
@@ -2444,7 +2448,7 @@ button.cell {
   .fb-analysis [aria-labelledby='fb-problem'] .fb-table {
     --compass: 168px;
     padding: 0;
-    row-gap: 10px;
+    row-gap: var(--sg-space-sm);
   }
 
   .fb-analysis [aria-labelledby='fb-problem'] .fb-table::before {
@@ -2610,7 +2614,7 @@ button.cell {
     grid-row: 3;
     align-self: start;
     margin-top: var(--space-10);
-    padding-left: 18px;
+    padding-left: var(--sg-space-lg);
     font-size: 0.875rem;
     line-height: 1.45;
   }
@@ -2688,12 +2692,12 @@ button.cell {
 
   .fb-analysis .fb-layout-table th,
   .fb-analysis .fb-layout-table td {
-    padding: var(--space-4) 3px;
+    padding: var(--space-4) var(--sg-space-xxs);
   }
 
   .fb-analysis .fb-layout-table .fb-chip {
     min-width: 0;
-    padding: 1px 3px;
+    padding: 1px var(--sg-space-xxs);
   }
 
   .fb-analysis .fb-layout-table .fb-each {
@@ -2707,7 +2711,7 @@ button.cell {
 
   /* Resultatet på mørk flade med chancen fremhævet. #c9cdd2 på footer-bg giver 11,6:1, som i topbjælken. */
   .fb-analysis .fb-result {
-    gap: 10px;
+    gap: var(--sg-space-sm);
     border-color: var(--line);
     background: var(--footer-bg);
     color: var(--footer-text);
@@ -2831,14 +2835,14 @@ button.cell {
 @media (min-width: 1000px) {
   .fb-play.cols ~ .btn {
     width: auto;
-    margin-left: calc(var(--board-column) + 24px);
+    margin-left: calc(var(--board-column) + var(--sg-space-xl));
   }
 }
 
 /* Pointregnskabets facit fra 1000 px (SPEC-bred-layout.md): i højre spalte, hvor spørgsmålet stod; under 1000 px er intet ændret. */
 @media (min-width: 1000px) {
   .pr-session > .feedback {
-    margin-left: calc(var(--board-column) + 24px);
+    margin-left: calc(var(--board-column) + var(--sg-space-xl));
   }
 
   /* Hænderne, blokken og intervalkortet i venstre spalte er større, ligesom bordet. */
@@ -2903,7 +2907,7 @@ button.cell {
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 0 16px env(safe-area-inset-bottom);
+  padding: 0 var(--sg-space-lg) env(safe-area-inset-bottom);
 }
 
 /* Under 1000 px står sidefoden 16 px over bunden som før; fra 1000 px står den helt nede. */
@@ -2953,7 +2957,7 @@ button.cell {
     align-items: start;
     align-content: start;
     grid-auto-flow: row dense;
-    margin-bottom: -16px;
+    margin-bottom: calc(-1 * var(--sg-space-lg));
   }
 
   .spalter > * {
@@ -2998,7 +3002,7 @@ button.cell {
 .valg-knap { display: flex; align-items: center; justify-content: space-between; gap: var(--sg-space-md); text-align: left; min-height: 56px; padding: var(--sg-space-md) var(--sg-space-lg); }
 .valg-tekst { display: flex; flex-direction: column; gap: var(--sg-space-xxs); flex: 1; min-width: 0; }
 .valg-tekst small { opacity: 0.75; font-size: 0.85em; }
-.valg-tekst .meter { display: block; margin-top: 6px; width: 100%; }
+.valg-tekst .meter { display: block; margin-top: var(--sg-space-xs); width: 100%; }
 .valg-mark { font-weight: 400; }
 .valg-start { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 0.9rem; padding-left: var(--sg-space-xxs); }
 .valg-vaerktoej { display: grid; gap: var(--sg-space-sm); grid-template-columns: 1fr 1fr; }
