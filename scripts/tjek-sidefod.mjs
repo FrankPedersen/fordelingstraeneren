@@ -123,7 +123,7 @@ try {
       if (bredde === 1280) {
         tjek(f.polstring === '24px 24px 24px 24px' && f.logo[0] === 32 && f.knapHøjde === 44, `${hvor}: polstring 24 px, logo 32 px og knappen 44 px`, JSON.stringify([f.polstring, f.logo, f.knapHøjde]));
         tjek(f.foldet.every((x) => !x) && f.faner.every((x) => x === -1), `${hvor}: grupperne står åbne og kan ikke foldes`, JSON.stringify([f.foldet, f.faner]));
-        tjek(f.rækker.every((h) => h >= 28), `${hvor}: alle links har mindst 28 px rækkehøjde`, f.rækker.join());
+        tjek(f.rækker.every((h) => h >= 44), `${hvor}: alle links har mindst 44 px rækkehøjde`, f.rækker.join());
       } else {
         tjek(f.polstring === '16px 16px 16px 16px' && f.logo[0] === 32, `${hvor}: polstring 16 px og logo 32 px`, JSON.stringify([f.polstring, f.logo]));
         tjek(f.samme && f.knapHøjde >= 44, `${hvor}: logo og knappen på én række, med en trykflade på 44 px`, JSON.stringify([f.samme, f.knapHøjde]));
