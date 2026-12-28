@@ -1,1 +1,20 @@
-{"mappe":"dist","moerk":true}
+{
+  "mappe": "dist",
+  "moerk": true,
+  "tilstande": [
+    {"navn": "Fordeling, opgave", "sti": "#fordeling", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.btn.primary.wide", "tekst": "Videre"}], "vent": "button.key"},
+    {"navn": "Fordeling, facit", "sti": "#fordeling", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.btn.primary.wide", "tekst": "Videre"}, {"klik": "button.key", "tekst": "3"}, {"klik": "button.key", "tekst": "2"}, {"klik": "button.key", "tekst": "4"}, {"klik": "button.key", "tekst": "1"}, {"klik": "button.key", "tekst": "5"}, {"klik": "button.key", "tekst": "0"}, {"klik": "button.btn.primary", "tekst": "Svar"}, {"vent": "button.btn", "tekst": "Næste"}]},
+    {"navn": "Pointregnskab, opgave", "sti": "#pointregnskab", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}], "vent": "button.key.ok"},
+    {"navn": "Pointregnskab, facit", "sti": "#pointregnskab", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.key", "tekst": "1"}, "button.key.ok", {"vent": "button.btn", "tekst": "Næste"}]},
+    {"navn": "Farvebehandling, opgave", "sti": "#farvebehandling", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.btn.primary", "tekst": "Prøv den", "valgfri": true}], "vent": "button.fb-line, button.btn.small-btn"},
+    {"navn": "Farvebehandling, facit", "sti": "#farvebehandling", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.btn.primary", "tekst": "Prøv den", "valgfri": true}, {"klik": "button.fb-line-option", "valgfri": true}, {"klik": "button.btn.small-btn", "valgfri": true}, {"klik": "button.btn.primary.wide", "tekst": "Svar", "valgfri": true}, {"vent": "button.btn", "tekst": "Næste"}]},
+    {"navn": "Håndevaluering, opgave", "sti": "#haandevaluering", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}], "vent": "button.key.ok"},
+    {"navn": "Håndevaluering, facit", "sti": "#haandevaluering", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.key", "tekst": "1"}, "button.key.ok", {"vent": "button.btn", "tekst": "Næste"}]},
+    {"navn": "Modspil, opgave", "sti": "#modspil", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}], "vent": "button.ms-valg"},
+    {"navn": "Modspil, facit", "sti": "#modspil", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, "button.ms-valg", {"vent": "button.btn", "tekst": "Næste opgave"}]},
+    {"navn": "Spilplan, opgave", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}], "vent": "button.btn"},
+    {"navn": "Spilplan, facit", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}, {"klik": "button.btn", "tekst": "Træk trumf nu"}, {"vent": "button.btn", "tekst": "Spil spillet selv"}]},
+    {"navn": "Spil spillet selv", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}, {"klik": "button.btn", "tekst": "Træk trumf nu"}, {"klik": "button.btn", "tekst": "Spil spillet selv"}]},
+    {"navn": "en ⓘ åben", "sti": "#fordeling", "klik": ["button.info-btn"], "vent": "button.info-btn[aria-expanded=true]"}
+  ]
+}
