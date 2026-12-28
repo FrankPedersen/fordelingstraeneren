@@ -21,7 +21,7 @@ export function Felter({ antal, navn, loest, data, onAabn, faa }: FelterProps) {
         const tekst = teknik === undefined ? navn(i) : tx(`${navn(i)}, løst: ${teknik}`, `${navn(i)}, solved: ${teknik}`);
         return (
           <li key={i}>
-            <button type="button" className="sp-felt" aria-label={tekst} title={tekst} data-loest={teknik !== undefined} {...data(i)} onClick={() => onAabn(i)}>
+            <button type="button" className="sp-talfelt" aria-label={tekst} title={tekst} data-loest={teknik !== undefined} {...data(i)} onClick={() => onAabn(i)}>
               <span>{i + 1}</span>
               {teknik !== undefined && <span className="sp-felt-ok">✓</span>}
             </button>
