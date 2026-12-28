@@ -2119,6 +2119,22 @@ button.cell {
   }
 }
 
+/* Bridgebordets spalter i Farvebehandling: siderne er lige brede, så kompasset og Nord og Syd står midt på bordet. */
+.fb-table {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+/* Når Spil den selv er slut, skal alle seks kort hos én modspiller kunne stå på én linje ved siden af kompasset. */
+@media (max-width: 389.98px) {
+  .fb-table:has(.fb-revealed) {
+    --compass: 92px;
+  }
+
+  .fb-table .fb-revealed {
+    font-size: 0.85rem;
+  }
+}
+
 /*
  * Skærme uden bord fra 1000 px (SPEC-bred-layout.md): indstillingerne står i to kolonner, kurver og album i et
  * gitter, Klubaften i højst 70 tegns bredde, og vejledningen har indholdsfortegnelsen i en venstre spalte på 240 px,
@@ -2212,8 +2228,11 @@ button.cell {
     max-width: var(--wide-width);
   }
 
+  .wide-left .fb-table {
+    --compass: 210px;
+  }
+
   .wide-left .fb-compass {
-    width: 210px;
     min-height: 210px;
   }
 
@@ -2423,6 +2442,7 @@ button.cell {
 
   /* Bordet i en grå flade med billedteksten under; fladen er et gitterfelt bag de fire sider, uden z-index. */
   .fb-analysis [aria-labelledby='fb-problem'] .fb-table {
+    --compass: 168px;
     padding: 0;
     row-gap: 10px;
   }
@@ -2454,7 +2474,6 @@ button.cell {
   }
 
   .fb-analysis [aria-labelledby='fb-problem'] .fb-compass {
-    width: 168px;
     min-height: 128px;
   }
 
@@ -2465,14 +2484,26 @@ button.cell {
   }
 
   /* Spil den selv i spalten på 400 px: kompasset er lidt mindre, så Vest og Øst kan stå ved siden af. */
+  .fb-analysis .fb-play .fb-table {
+    --compass: 180px;
+  }
+
   .fb-analysis .fb-play .fb-compass {
-    width: 180px;
     min-height: 180px;
   }
 
   .fb-analysis .fb-play .fb-hand,
   .fb-analysis .fb-play .fb-hidden-hand {
     font-size: 1.25rem;
+  }
+
+  /* Når spillet er slut, er kompasset smallere og skriften mindre, så en modspiller med alle seks kort har plads. */
+  .wide-left .fb-play .fb-table:has(.fb-revealed) {
+    --compass: 160px;
+  }
+
+  .wide-left .fb-play .fb-revealed {
+    font-size: 1rem;
   }
 
   /* Linjerne: tre eller færre i én række, fire som 2 × 2, fem eller flere i rækker af tre; chancen fremhævet, mærket under, og Sammenlign og snittet nederst. */
