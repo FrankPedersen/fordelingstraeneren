@@ -59,6 +59,10 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   /^Flyt .* op$/,
   'Skriv til mig',
   'Spil den selv ▶',
+  // BridgeMentor: sloganet (Franks) og knappen på planskærmen.
+  'Spil.',
+  'Tænk.',
+  'Spil kortene',
   'Prøv den',
   'Vælg kombination',
   'Regn den ud',
