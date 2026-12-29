@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { FireHaender } from './FireHaender';
 import type { Card } from '../../domain/cards';
 import { getLang } from '../../i18n';
 import { mulberry32 } from '../../engine/rng';
@@ -309,14 +310,7 @@ function Koersel({ opgave: o, start: fraStart, alle, udenXp, tilbageTekst, xpGiv
         {faerdig && (
           <section className="card sp-alle" aria-labelledby="sp-spil-alle">
             <h2 id="sp-spil-alle">{T.spilAlle}</h2>
-            <div className="sp-fire">
-              {(['N', 'E', 'S', 'W'] as const).map((p) => (
-                <div key={p} className="sp-plads">
-                  <span className="sp-navn">{T.spilSpiller[p]}</span>
-                  <HaandTekst kort={(alle ?? start.haender)[p]} />
-                </div>
-              ))}
-            </div>
+            <FireHaender haender={alle ?? start.haender} navn={(p) => T.spilSpiller[p]} />
           </section>
         )}
         <div className="sp-handlinger sp-spilknapper">

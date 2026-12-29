@@ -35,7 +35,8 @@ describe('Hele spil: skærmene', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Spil 2, løst: Dyk, men …' }));
     expect(aabn).toHaveBeenCalledWith(1);
     expect(screen.getByText('1 af 6 vundet')).toBeTruthy();
-    expect(screen.getAllByRole('button')).toHaveLength(SPIL.length);
+    // Felterne og kortets ⓘ.
+    expect(screen.getAllByRole('button')).toHaveLength(SPIL.length + 1);
   });
 
   it('tages esset straks i spil 1, går kontrakten ned, og vendepunktet vises til sidst', async () => {

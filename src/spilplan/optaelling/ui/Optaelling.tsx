@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { FireHaender } from '../../ui/FireHaender';
 import { addXp } from '../../../engine/xp';
 import { getLang, tx } from '../../../i18n';
 import { BoardColumn } from '../../../ui/BoardColumn';
@@ -19,6 +20,7 @@ import {
   kanRegnes,
   knibStraks,
   kortAf,
+  kravIgen,
   mangler,
   rest,
   rigtigt,
@@ -56,8 +58,8 @@ export const OT = {
   bordet: () => tx('Spillet', 'The play'),
   stikket: () => tx('Stikket', 'The trick'),
   stikNr: (n: number) => tx(`Stik ${n}`, `Trick ${n}`),
-  bordetNavn: () => tx('Nord (bordet)', 'North (dummy)'),
-  syd: () => tx('Syd (dig)', 'South (you)'),
+  bordetNavn: () => tx('Nord · bordet', 'North · dummy'),
+  syd: () => tx('Syd · dig', 'South · you'),
   naesteStik: () => tx('Næste stik', 'Next trick'),
   sidsteStik: () => tx('Sidste stik', 'Last trick'),
   fortsaet: () => tx('Fortsæt', 'Continue'),
@@ -75,6 +77,7 @@ export const OT = {
   sidefarve: () => tx('Spil først en sidefarve', 'Play a side suit first'),
   valgNoteret: () => tx('Valget er noteret. Spillet fortsætter.', 'Your choice is recorded. The play continues.'),
   stop: () => tx('Spillet stopper her', 'The play stops here'),
+  kraever: (kontrakt: string, n: number) => tx(`${kontrakt} kræver alle ${n} resterende stik.`, `${kontrakt} needs all ${n} remaining tricks.`),
   laengderSpm: (et: boolean, f: Farve) => (et ? tx(`Hvor mange ${TEGN[f]} havde Vest fra start?`, `How many ${TEGN[f]} did West start with?`) : tx('Hvor mange kort havde Vest fra start i hver farve?', 'How many cards did West start with in each suit?')),
   metodeSpm: (f: Farve) => tx(`Hvordan spilles ${TEGN[f]}?`, `How is ${TEGN[f]} played?`),
   metode: (m: Metode) => (m === 'vest' ? tx('Knibning mod Vest', 'Finesse West') : m === 'oest' ? tx('Knibning mod Øst', 'Finesse East') : tx('Top farven', 'Play for the drop')),
@@ -105,6 +108,9 @@ export const OT = {
   spaerrede: (f: Farve, krit: Farve) => tx(`Vest spærrede i ${TEGN[f]} og har alligevel flest ${TEGN[krit]}. Meldingen alene afgør derfor ikke, hvor damen sidder.`, `West pre-empted in ${TEGN[f]} and still has more ${TEGN[krit]}. The bidding alone does not decide where the queen is.`),
   alle: () => tx('Alle fire hænder', 'All four hands'),
   forloeb: () => tx('Stikkene', 'The tricks'),
+  stikKol: () => tx('Stik', 'Trick'),
+  udspil: () => tx('udspil', 'lead'),
+  udspilFed: () => tx('Udspillet til hvert stik står med fed skrift på farvet bund.', 'The lead to each trick is in bold on a tinted background.'),
   igen: () => tx('Prøv igen', 'Try again'),
   naeste: () => tx('Næste spil', 'Next deal'),
   tilbage: () => tx('Tilbage til Spilplan', 'Back to Game plan'),
@@ -121,7 +127,12 @@ export function OptaellingKort({ saved, onAabn }: { saved: SpSaved; onAabn(index
   const n = SPIL.filter((p) => loest.includes(p.id)).length;
   return (
     <section className="card sp-optaelling" aria-labelledby="sp-optaelling">
-      <h2 id="sp-optaelling">{OT.titel()}</h2>
+      <div className="with-info">
+        <h2 id="sp-optaelling">{OT.titel()}</h2>
+        <Info topic={OT.titel()}>
+          <InfoList topics={OT.hjaelp()} />
+        </Info>
+      </div>
       <p>{OT.intro()}</p>
       <p className="sp-fed">{OT.fremgang(n)}</p>
       <progress className="sp-fremgang" max={SPIL.length} value={n} aria-label={OT.fremgang(n)} />
@@ -370,12 +381,15 @@ function Meldinger({ p }: { p: TaelSpil }) {
 }
 
 /** Talfelt til et antal kort, udfyldt i hånden. */
-function TalFelt({ farve, vaerdi, onChange }: { farve: Farve; vaerdi: string; onChange(v: string): void }) {
+function TalFelt({ farve, vaerdi, alene, onChange }: { farve: Farve; vaerdi: string; alene?: boolean; onChange(v: string): void }) {
   return (
     <label className="sp-talsvar">
-      <span>
-        <FarveTegn tegn={TEGN[farve]} />
-      </span>
+      {/* Står feltet alene, siger spørgsmålet allerede farven. */}
+      {!alene && (
+        <span>
+          <FarveTegn tegn={TEGN[farve]} />
+        </span>
+      )}
       <input type="number" inputMode="numeric" min={0} max={13} value={vaerdi} aria-label={farveNavn(farve)} onChange={(e) => onChange(e.target.value)} />
     </label>
   );
@@ -435,7 +449,7 @@ function Pause({ p, farve, efter, onVidere }: { p: TaelSpil; farve: Farve; efter
         <SuitText text={OT.pauseSpm(farve)} />
       </h2>
       <div className="sp-talsvarene">
-        <TalFelt farve={farve} vaerdi={v} onChange={setV} />
+        <TalFelt alene farve={farve} vaerdi={v} onChange={setV} />
       </div>
       {svar !== null && (
         <p data-rigtigt={svar === rigtige}>
@@ -462,6 +476,17 @@ function Pause({ p, farve, efter, onVidere }: { p: TaelSpil; farve: Farve; efter
   );
 }
 
+/** Siges kun, når kontrakten ikke tåler et tabt stik mere. */
+function Kraever({ p }: { p: TaelSpil }) {
+  const n = 13 - p.stik.length;
+  if (kravIgen(p) !== n) return null;
+  return (
+    <p>
+      <SuitText text={OT.kraever(meldingTekst(p.kontrakt), n)} />
+    </p>
+  );
+}
+
 function Stop({ p, onSvar }: { p: TaelSpil; onSvar(svar: Partial<Record<Farve, number>>, metode: Metode): void }) {
   const farver = spoergFarver(p);
   const [v, setV] = useState<Partial<Record<Farve, string>>>({});
@@ -480,12 +505,13 @@ function Stop({ p, onSvar }: { p: TaelSpil; onSvar(svar: Partial<Record<Farve, n
   return (
     <form onSubmit={tjek} noValidate>
       <h2 className="sp-spm">{OT.stop()}</h2>
+      <Kraever p={p} />
       <p className="sp-fed">
         <SuitText text={OT.laengderSpm(farver.length === 1, p.krit)} />
       </p>
       <div className="sp-talsvarene">
         {farver.map((f) => (
-          <TalFelt key={f} farve={f} vaerdi={v[f] ?? ''} onChange={(x) => (setBesked(''), setV((o) => ({ ...o, [f]: x })))} />
+          <TalFelt key={f} alene={farver.length === 1} farve={f} vaerdi={v[f] ?? ''} onChange={(x) => (setBesked(''), setV((o) => ({ ...o, [f]: x })))} />
         ))}
       </div>
       <p className="sp-fed">
@@ -523,6 +549,7 @@ function FacitDel({ p, facit, valgForkert }: { p: TaelSpil; facit: Facit; valgFo
       <p>
         {OT.laengderne(facit.laengder)} {OT.metoden(facit.metode)}
       </p>
+      <Kraever p={p} />
       {valgForkert && <p>{OT.valget(knibStraks(p))}</p>}
       <p>
         <SuitText text={OT.chanceTekst(p)} />
@@ -544,22 +571,49 @@ function FacitDel({ p, facit, valgForkert }: { p: TaelSpil; facit: Facit; valgFo
         <SuitText text={OT.altsaa(dele, sum, vestLaengde(p, p.krit), p.krit)} />
       </p>
       <h3>{OT.alle()}</h3>
-      <div className="sp-fire">
-        {RAEKKE.map((h) => (
-          <div key={h} className="sp-plads">
-            <span className="sp-navn">{navn(h)}</span>
-            <HaandTekst kort={kortAf(p.haender[h])} />
-          </div>
-        ))}
-      </div>
+      <FireHaender haender={Object.fromEntries(RAEKKE.map((h) => [h, kortAf(p.haender[h])])) as Record<Spiller, string[]>} navn={navn} />
       <h3>{OT.forloeb()}</h3>
-      <ol className="sp-stikliste">
-        {p.stik.map((_, i) => (
-          <li key={i}>
-            <SuitText text={stikTekst(p, i + 1)} />
-          </li>
-        ))}
-      </ol>
+      <Stiktabel p={p} />
     </>
+  );
+}
+
+/** Stikkene i kolonner som meldeskemaet; udspillet står fremhævet. */
+function Stiktabel({ p }: { p: TaelSpil }) {
+  const orden: Spiller[] = ['W', 'N', 'E', 'S'];
+  return (
+    <table className="sp-meldinger sp-stiktabel">
+      <caption>{OT.udspilFed()}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{OT.stikKol()}</th>
+          {orden.map((s) => (
+            <th key={s} scope="col">
+              {navn(s)}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {p.stik.map((_, i) => {
+          const lagt = stikket(p, i + 1);
+          return (
+            <tr key={i}>
+              <th scope="row">{i + 1}</th>
+              {orden.map((s) => {
+                const k = lagt.find((x) => x.spiller === s)!;
+                const ud = lagt[0].spiller === s;
+                return (
+                  <td key={s} data-udspil={ud || undefined}>
+                    <SuitText text={kortNavn(k.kort)} />
+                    {ud && <span className="sp-kun-laeser"> ({OT.udspil()})</span>}
+                  </td>
+                );
+              })}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }

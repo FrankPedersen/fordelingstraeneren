@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { Info, InfoList } from '../../../ui/Info';
 import { tx } from '../../../i18n';
 import { BoardColumn } from '../../../ui/BoardColumn';
 import { FarveTegn } from '../../../ui/FarveTegn';
@@ -41,7 +42,12 @@ export function SkvisKort({ saved, onAabn }: { saved: SpSaved; onAabn(lektion: n
   const naeste = naesteLektion(saved);
   return (
     <section className="card sp-skvis" aria-labelledby="sp-skvis">
-      <h2 id="sp-skvis">{SK.titel()}</h2>
+      <div className="with-info">
+        <h2 id="sp-skvis">{SK.titel()}</h2>
+        <Info topic={SK.titel()}>
+          <InfoList topics={SK.hjaelp()} />
+        </Info>
+      </div>
       <p>{SK.intro()}</p>
       <p className="sp-fed">{SK.fremgang(n, ANTAL_LEKTIONER)}</p>
       <progress className="sp-fremgang" max={ANTAL_LEKTIONER} value={n} aria-label={SK.fremgang(n, ANTAL_LEKTIONER)} />

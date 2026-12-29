@@ -66,6 +66,12 @@ export function stikket(p: TaelSpil, nr: number): { spiller: Spiller; kort: stri
   return p.stik[nr - 1].map((kort, i) => ({ spiller: raekke[(fra + i) % 4], kort }));
 }
 
+/** Antal stik, Nord og Syd stadig mangler for kontrakten, når spillet stopper. */
+export function kravIgen(p: TaelSpil): number {
+  const vindere = [...p.udspillere.slice(1, p.stik.length), p.inde];
+  return Number(p.kontrakt[0]) + 6 - vindere.filter((s) => s === 'N' || s === 'S').length;
+}
+
 /** Kan Vests længde i farven regnes efter de viste stik? */
 export const kanRegnes = (p: TaelSpil, farve: Farve, antal: number) => p.kendt[farve] <= antal;
 

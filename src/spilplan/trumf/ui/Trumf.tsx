@@ -44,7 +44,12 @@ export function TrumfKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: num
   const alle = n === SPIL.length;
   return (
     <section className="card sp-trumf" aria-labelledby="sp-trumf">
-      <h2 id="sp-trumf">{TT.titel()}</h2>
+      <div className="with-info">
+        <h2 id="sp-trumf">{TT.titel()}</h2>
+        <Info topic={TT.titel()}>
+          <InfoList topics={TT.hjaelp()} />
+        </Info>
+      </div>
       <p>{TT.intro()}</p>
       <p className="sp-fed">{TT.loest(n, SPIL.length)}</p>
       <progress className="sp-fremgang" max={SPIL.length} value={n} aria-label={TT.loest(n, SPIL.length)} />
