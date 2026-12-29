@@ -1128,7 +1128,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: var(--sg-space-sm);
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 var(--sg-space-md);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1593,6 +1593,7 @@ button.cell {
 }
 
 .guide summary {
+  padding: var(--sg-space-md) 0;
   font-weight: 600;
   cursor: pointer;
 }
@@ -2324,7 +2325,7 @@ button.cell {
 
   .fb-analysis .fb-segment .btn,
   .fb-analysis .fb-goals .btn {
-    min-height: 38px;
+    min-height: var(--touch-min);
     padding: 0 var(--sg-space-md);
     font-size: 0.875rem;
   }
@@ -2345,21 +2346,13 @@ button.cell {
     margin-right: var(--space-4);
   }
 
-  /* Pillerne er 34 px høje, men har stadig en trykflade på 44 px. */
   .fb-analysis .fb-filter .btn {
-    position: relative;
-    min-height: 34px;
+    min-height: var(--touch-min);
     padding: 0 var(--sg-space-sm);
     border-radius: var(--radius-pill);
     color: var(--text);
     font-size: 0.8125rem;
     font-weight: 400;
-  }
-
-  .fb-analysis .fb-filter .btn::after {
-    content: '';
-    position: absolute;
-    inset: -5px 0;
   }
 
   .fb-analysis .fb-filter .selected {
@@ -2381,7 +2374,7 @@ button.cell {
   }
 
   .fb-analysis .fb-bank-item {
-    min-height: 38px;
+    min-height: 40px;
     padding: var(--space-8) var(--space-14);
     font-size: 0.875rem;
   }
@@ -2421,7 +2414,7 @@ button.cell {
 
   .fb-analysis [aria-labelledby='fb-situation'] > .fb-room-row > .btn {
     width: 100%;
-    min-height: 40px;
+    min-height: var(--touch-min);
     font-size: 0.875rem;
   }
 
@@ -2533,7 +2526,7 @@ button.cell {
   .fb-analysis [aria-labelledby='fb-lines'] > .fb-own-add {
     order: 2;
     grid-column: 2;
-    min-height: 40px;
+    min-height: var(--touch-min);
     font-size: 0.875rem;
   }
 
@@ -2638,7 +2631,7 @@ button.cell {
     grid-row: 5;
     align-self: end;
     margin: var(--space-10) 0 0;
-    min-height: 26px;
+    min-height: var(--touch-min);
     font-size: 0.75rem;
   }
 
@@ -2670,7 +2663,7 @@ button.cell {
 
   .fb-analysis [aria-labelledby='fb-details'] > .btn {
     width: 100%;
-    min-height: 40px;
+    min-height: var(--touch-min);
   }
 
   /* Den smalle tabel: kolonnen hedder kun bogstavet, og "afgør" står over tabellen, når kun de afgørende sidninger vises. */

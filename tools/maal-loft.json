@@ -1,16 +1,7 @@
 {
   "trykflade": [
     {"side":"/fordelingstraeneren/#analyse","element":"div.fb-band-bar > button.fb-field","bredder":[320,390,768,1280]},
-    {"side":"/fordelingstraeneren/#analyse","element":"div.fb-filter > button.btn","bredder":[1280]},
-    {"side":"/fordelingstraeneren/#analyse","element":"div.fb-goals > button.btn","bredder":[1280]},
-    {"side":"/fordelingstraeneren/#analyse","element":"div.fb-room-row > button.btn","bredder":[1280]},
-    {"side":"/fordelingstraeneren/#analyse","element":"div.fb-segment > button.btn","bredder":[1280]},
-    {"side":"/fordelingstraeneren/#analyse","element":"label.fb-compare > input","bredder":[1280]},
-    {"side":"/fordelingstraeneren/#analyse","element":"section.card > button.btn","bredder":[1280]},
-    {"side":"/fordelingstraeneren/#analyse","element":"tr.fb-row-decides > button.fb-row-select","bredder":[320,390]},
-    {"side":"/fordelingstraeneren/#analyse","element":"ul.fb-bank > button.fb-bank-item","bredder":[1280]},
-    {"side":"/fordelingstraeneren/#klubaften","element":"div.club-legend > button.legend-chip","bredder":[320,390,768,1280]},
-    {"side":"/fordelingstraeneren/#vejledning","element":"details#guide-N > summary","bredder":[320,390,768,1280]}
+    {"side":"/fordelingstraeneren/#analyse","element":"ul.fb-bank > button.fb-bank-item","bredder":[1280]}
   ],
   "kulør": []
 }
