@@ -671,6 +671,10 @@
     grid-column: 2;
   }
 
+  .un-spoerg > .un-resultat {
+    grid-column: 1 / -1;
+  }
+
   .un-gennemgang > .un-resten {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;

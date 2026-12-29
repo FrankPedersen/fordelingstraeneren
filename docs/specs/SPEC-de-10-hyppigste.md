@@ -8,7 +8,7 @@ Franks ønske og valg 29. december 2026 (regel, liste, skitse og "Byg og sæt li
 - **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et kort med den næste pakke (nr. 11 til 15).
 - **Gennemgangen** (`#farvebehandling/situation-1` … `-15`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
 - **Spil selv** står på gennemgangens bord ved siden af Vis mig (Franks valg 29. december 2026; se nedenfor).
-- **Spørg mig** (`#farvebehandling/spoerg-mig`): én farve, ét mål og tre planer. Efter svaret vises chancen for alle tre, og stikket spilles med animation.
+- **Spørg mig** (`#farvebehandling/spoerg-mig`): runder på 5 spørgsmål med et resultat til sidst (se "Korte runder"). Hvert spørgsmål har én farve, ét mål og tre planer. Efter svaret vises chancen for alle tre, og stikket spilles med animation.
 - Senere pakker (+5 eller +10, op til 100) lægges ind som data; skærmene ændres ikke.
 
 ## Reglen for, hvad der er én situation
@@ -76,7 +76,17 @@ Forsidens grønne top brød designskabelonen: den grønne farve er kun til bridg
 
 Tilbagelinket ("← De 10 hyppigste") vises kun under 600 px, hvor brødkrummen i topbjælken ikke viser forælderen (Franks spørgsmål samme aften). Fra 600 px står forælderen i brødkrummen som i resten af appen, og naboknapperne står på overtitlens linje.
 
-Svarene i Spørg mig nævner den topper, der spilles først ("Esset toppes først" eller "Kongen toppes først"), efter kortene i spørgsmålet. Boksen siger, hvor mange spørgsmål der er.
+Svarene i Spørg mig nævner den topper, der spilles først ("Esset toppes først" eller "Kongen toppes først"), efter kortene i spørgsmålet.
+
+### Korte runder i Spørg mig (29. december 2026)
+
+Frank fandt, at 42 spørgsmål på en gang er for mange, og valgte korte runder på 5 på et kort med alternativer.
+
+- En runde har højst 5 blandede spørgsmål (`RUNDE` og `nyRunde` i `fremgang.ts`): først situationerne med et forkert svar i runden før, så dem, der ikke er lært, med færrest rigtige i træk først, og til sidst de lærte som repetition. Hver situation kommer én gang, før en kommer igen, og intet spørgsmål kommer to gange.
+- Der spørges kun i de situationer, der er set, ellers i de 10 første. Er kun én set, har runden dens 2–3 spørgsmål. "Spørg mig om den" i en gennemgang giver altid en runde med kun den situation.
+- Over spørgsmålet står "Spørgsmål 2 af 5". Efter det sidste vises resultatet: antal rigtige, "Værd at se igen" (mindst ét forkert svar) og "Det sidder" (kun rigtige svar, med "Næsten lært" eller "✓ Lært"). Rækkerne fører til gennemgangen, og "Ny runde" begynder med det forkerte.
+- Runden bliver i hukommelsen, så den fortsætter efter "Se gennemgangen", og knappen på forsiden siger da "Fortsæt runden". Den gemmes ikke, når siden lukkes; svarene er gemt som før.
+- Boksen på forsiden siger, hvor lang runden er, og hvornår en situation er lært.
 
 ## Fremgang
 
