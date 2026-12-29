@@ -13,6 +13,9 @@ import { tx } from '../i18n';
 /** Sporene, hvis forside er `#<spor>`. Analyse er et modul uden underskærme. */
 export const SPOR = ['fordeling', 'pointregnskab', 'farvebehandling', 'spilplan', 'modspil', 'haandevaluering'] as const;
 
+/** Gennemgangene i De 10 hyppigste er nummereret efter hyppighed. */
+const SITUATIONSNUMRE = Array.from({ length: 10 }, (_, i) => i + 1);
+
 /**
  * Adressetabellen: hver gyldig adresse og dens forælder (tekstlinkets mål, '' er appens forside). En session har intet
  * tekstlink; dens forælder er sporets forside, hvor den ender.
@@ -38,6 +41,10 @@ const FORAELDER: Readonly<Record<string, string>> = {
   'farvebehandling/klubaften': 'farvebehandling',
   'farvebehandling/statistik': 'farvebehandling',
   'farvebehandling/data': 'farvebehandling',
+  // De 10 hyppigste (SPEC-de-10-hyppigste.md): universets forside, gennemgangene og Spørg mig.
+  'farvebehandling/hyppigste': 'farvebehandling',
+  'farvebehandling/spoerg-mig': 'farvebehandling/hyppigste',
+  ...Object.fromEntries(SITUATIONSNUMRE.map((n) => [`farvebehandling/situation-${n}`, 'farvebehandling/hyppigste'])),
   spilplan: '',
   'spilplan/session': 'spilplan',
   'spilplan/indstillinger': 'spilplan',
@@ -79,6 +86,9 @@ const NAVNE: Record<string, { da: string; en: string }> = {
   'farvebehandling/klubaften': { da: 'Klubaften', en: 'Club evening' },
   'farvebehandling/statistik': { da: 'Statistik', en: 'Statistics' },
   'farvebehandling/data': { da: 'Dine data', en: 'Your data' },
+  'farvebehandling/hyppigste': { da: 'De 10 hyppigste', en: 'The 10 most frequent' },
+  'farvebehandling/spoerg-mig': { da: 'Spørg mig', en: 'Quiz me' },
+  ...Object.fromEntries(SITUATIONSNUMRE.map((n) => [`farvebehandling/situation-${n}`, { da: `Nr. ${n}`, en: `No. ${n}` }])),
   spilplan: { da: 'Spilplan', en: 'Game plan' },
   'spilplan/indstillinger': { da: 'Indstillinger', en: 'Settings' },
   'spilplan/teknikker': { da: 'Avancerede teknikker', en: 'Advanced techniques' },

@@ -27,6 +27,7 @@ import { Palads } from './Palads';
 import { Statistik } from './Statistik';
 import { TEXT } from './texts';
 import { Info, InfoList } from '../../ui/Info';
+import { UniversBoks } from '../univers/ui/Univers';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
 
 /** Sporets adresse (#farvebehandling) og Trænings underskærme som adresser (SPEC-navigation-og-layout.md, del 1). */
@@ -97,7 +98,7 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
   const fresh = freshToday(saved, bank, today).length;
   const streak = streakOn(saved.streak, today).current;
   return (
-    <div className="fb-narrow">
+    <div className="fb-narrow un-hjem">
       <div className="stats">
         <div className="stat">
           <span className="stat-value">{streak}</span>
@@ -127,6 +128,7 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
         </button>
         <p className="fb-note">{TEXT.ownTrack}</p>
       </section>
+      <UniversBoks saved={saved} />
       {exportDue(saved, today) && (
         <section className="card" aria-label={TEXT.data}>
           <p className="fb-note">{TEXT.exportReminder}</p>

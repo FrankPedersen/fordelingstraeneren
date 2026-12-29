@@ -1,0 +1,332 @@
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { mulberry32, randomSeed, type Rng } from '../../../engine/rng';
+import { aabn, gaaTil } from '../../../ui/adresse';
+import { rankText, parseCards } from '../../model/cards';
+import type { FbSaved } from '../../storage';
+import { antalMed, naesteSituation, setGennemgang, statusFor, svar, vaelgSpoergsmaal, type Valgt } from '../fremgang';
+import { SITUATIONER, type Farve, type Situation } from '../situationer';
+import { fordelingen, haenderne, laesStik, spilPlanen, vundne } from '../spil';
+import tal from '../tal.json';
+import { chance, procent, tekst, TU } from '../tekster';
+import { Bord } from './Bord';
+import './univers.css';
+
+/**
+ * De 10 hyppigste (SPEC-de-10-hyppigste.md): et læringsunivers for sig ved siden af Farvebehandlings træning, med en
+ * forside, en gennemgang pr. situation og Spørg mig. Ingen XP og ingen dage i træk.
+ */
+
+const FORSIDE = 'farvebehandling/hyppigste';
+const SPOERG = 'farvebehandling/spoerg-mig';
+const adressen = (i: number) => `farvebehandling/situation-${i + 1}`;
+
+const HYPPIGHED = tal.hyppighed as Record<string, number>;
+const FARVER = tal.farver as Record<string, { bedst: number; planer: Record<string, number> }>;
+const chancen = (f: Farve, plan = f.plan) => chance(FARVER[`${f.nord}/${f.syd}:${f.maal}`].planer[plan]);
+const kortene = (h: string) => `♠ ${parseCards(h).map(rankText).join(' ')}`;
+
+/** Er underskærmen af Farvebehandling en del af universet? */
+export const iUniverset = (under: string) => under === 'hyppigste' || under === 'spoerg-mig' || /^situation-\d+$/.test(under);
+
+interface Props {
+  saved: FbSaved;
+  update(next: FbSaved): void;
+}
+
+/** Tekstlinket tilbage til forælderen. */
+function Tilbage({ maal, children }: { maal: string; children: ReactNode }) {
+  const tilbage = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    gaaTil(maal);
+  };
+  return (
+    <a className="un-tilbage" href={`#${maal}`} onClick={tilbage}>
+      {children}
+    </a>
+  );
+}
+
+/** Boksen på fanen Træning, som fører ind i universet. */
+export function UniversBoks({ saved }: { saved: FbSaved }) {
+  const laert = antalMed(saved, 'laert');
+  return (
+    <section className="card un-boks" aria-labelledby="un-boks">
+      <p className="un-overtitel">{TU.overtitel()}</p>
+      <h2 id="un-boks">{TU.titel()}</h2>
+      <p>{TU.boks()}</p>
+      <Fremgang saved={saved} />
+      <p className="un-lille">{TU.fremgang(laert, antalMed(saved, 'i-gang'), SITUATIONER.length)}</p>
+      <button type="button" className="btn wide" onClick={() => aabn(FORSIDE)}>
+        {TU.gaaInd()}
+      </button>
+    </section>
+  );
+}
+
+/** Ét felt pr. situation: tomt, halvt (i gang) eller fyldt (lært). Tallene står som tekst ved siden af. */
+function Fremgang({ saved }: { saved: FbSaved }) {
+  return (
+    <span className="un-fremgang" aria-hidden="true">
+      {SITUATIONER.map((s) => (
+        <span key={s.id} data-status={statusFor(saved, s.id)} />
+      ))}
+    </span>
+  );
+}
+
+export function Univers({ under, saved, update }: Props & { under: string }) {
+  // Situationen, som Spørg mig er begrænset til, når den åbnes fra en gennemgang.
+  const [kun, setKun] = useState<string | undefined>();
+  useEffect(() => {
+    // Nyere browsere svarer med et løfte, som en effekt ikke må returnere.
+    void window.scrollTo?.(0, 0);
+  }, [under]);
+  const spoerg = (id?: string) => {
+    setKun(id);
+    aabn(SPOERG);
+  };
+  const nr = Number(/^situation-(\d+)$/.exec(under)?.[1] ?? 0);
+  if (nr) return <Gennemgang key={nr} nr={nr} saved={saved} update={update} onSpoerg={spoerg} />;
+  if (under === 'spoerg-mig') return <SpoergMig saved={saved} update={update} kun={kun} />;
+  return <Forside saved={saved} onSpoerg={() => spoerg()} />;
+}
+
+function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
+  const laert = antalMed(saved, 'laert');
+  const alle = laert === SITUATIONER.length;
+  const naeste = naesteSituation(saved);
+  return (
+    <div className="un un-forside">
+      <Tilbage maal="farvebehandling">{TU.tilbageTilTraening()}</Tilbage>
+      <header className="un-top">
+        <p>{TU.overtitel()}</p>
+        <h1 className="sidetitel">{TU.titel()}</h1>
+        <p>{TU.fremgang(laert, antalMed(saved, 'i-gang'), SITUATIONER.length)}</p>
+        <Fremgang saved={saved} />
+        {!alle && (
+          <button type="button" className="btn primary" onClick={() => aabn(adressen(naeste))}>
+            {TU.begynd(naeste + 1, statusFor(saved, SITUATIONER[naeste].id) === 'ny')}
+          </button>
+        )}
+      </header>
+      <section className="card un-kort-luft" aria-labelledby="un-liste">
+        <h2 id="un-liste">{TU.situationerne()}</h2>
+        <ol className="un-liste">
+          {SITUATIONER.map((s, i) => {
+            const status = statusFor(saved, s.id);
+            return (
+              <li key={s.id}>
+                <button type="button" onClick={() => aabn(adressen(i))}>
+                  <span className="un-nr">{i + 1}</span>
+                  <span className="un-tekst">
+                    <span className="un-navnet">{tekst(s.navn)}</span>
+                    <span className="un-lille">{tekst(s.har)}</span>
+                  </span>
+                  <span className="un-tal">
+                    <span>{chance(HYPPIGHED[s.id])}</span>
+                    <span className="un-lille" data-status={status}>
+                      {TU.status[status]()}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="un-lille">{TU.procentNote()}</p>
+      </section>
+      <div className="un-side">
+        <section className="card un-kort-luft" aria-labelledby="un-spoerg">
+          <h2 id="un-spoerg">{TU.spoergMig()}</h2>
+          <p>{TU.spoergIntro()}</p>
+          <button type="button" className="btn wide" onClick={onSpoerg}>
+            {TU.blivSpurgt()}
+          </button>
+        </section>
+        <section className="card un-kort-luft un-laast" aria-labelledby="un-pakke">
+          <h2 id="un-pakke">{TU.naestePakke()}</h2>
+          <p className="un-lille">{alle ? TU.paaVej() : TU.laast()}</p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/** Farvens fordeling på de fire hænder med en stille henvisning til Fordelingstræneren. */
+function Fordelt({ f, vest, oest }: { f: Farve; vest: string; oest: string }) {
+  const h = haenderne(f, vest, oest);
+  const d = fordelingen(h);
+  return (
+    <div className="un-stille">
+      <h3>{TU.fordeling()}</h3>
+      <p>{TU.fordelt(h.S.length, h.W.length, h.N.length, h.E.length, d.moenster.id.replaceAll('-', '\u2011'), procent(d.procent))}</p>
+      <p>{TU.sidder(h.N.length, h.S.length, h.W.length, h.E.length, procent(d.sidder))}</p>
+      <a href="#fordeling">{TU.oevFordelinger()}</a>
+    </div>
+  );
+}
+
+function Gennemgang({ nr, saved, update, onSpoerg }: Props & { nr: number; onSpoerg(id: string): void }) {
+  const s = SITUATIONER[nr - 1];
+  const [valgt, setValgt] = useState(0);
+  const sit = s.sits[valgt];
+  const stik = useMemo(() => sit.stik.map(laesStik), [sit]);
+  // Gennemgangen er åbnet: situationen er i gang.
+  useEffect(() => {
+    if (statusFor(saved, s.id) === 'ny') update(setGennemgang(saved, s.id));
+  }, [saved, s.id, update]);
+  return (
+    <div className="un un-gennemgang">
+      <Tilbage maal={FORSIDE}>{TU.tilbage()}</Tilbage>
+      <header className="un-hoved">
+        <p className="un-overtitel">{TU.nummer(nr, chance(HYPPIGHED[s.id]))}</p>
+        <h1 className="sidetitel">{tekst(s.navn)}</h1>
+        <p className="un-regel">{tekst(s.regel)}</p>
+        <p className="un-lille">{TU.maal(s.eksempel.maal, chancen(s.eksempel))}</p>
+      </header>
+      <section className="card un-kort-luft un-bordkort" aria-label={TU.bordet()}>
+        <Bord key={valgt} h={haenderne(s.eksempel, sit.vest, sit.oest)} stik={stik} maal={s.eksempel.maal} />
+      </section>
+      <section className="card un-kort-luft un-sits" aria-labelledby="un-sits">
+        <h2 id="un-sits">{TU.sits()}</h2>
+        <div className="un-valg">
+          {s.sits.map((x, i) => {
+            const naar = vundne(x.stik.map(laesStik)) >= s.eksempel.maal;
+            return (
+              <button key={i} type="button" className="un-chip" aria-pressed={i === valgt} onClick={() => setValgt(i)}>
+                <span className={naar ? 'un-ja' : 'un-nej'}>{naar ? '✓' : '✗'}</span> {tekst(x.navn)}
+              </button>
+            );
+          })}
+        </div>
+        <p>{tekst(sit.forklaring)}</p>
+        <Fordelt f={s.eksempel} vest={sit.vest} oest={sit.oest} />
+      </section>
+      <div className="un-resten">
+        <section className="card un-kort-luft" aria-labelledby="un-hvorfor">
+          <h2 id="un-hvorfor">{TU.hvorfor()}</h2>
+          {s.hvorfor.map((t, i) => (
+            <p key={i}>{tekst(t)}</p>
+          ))}
+          <h3>{TU.faelde()}</h3>
+          <p>{tekst(s.faelde)}</p>
+        </section>
+        <section className="card un-kort-luft" aria-labelledby="un-ogsaa">
+          <h2 id="un-ogsaa">{TU.ogsaa()}</h2>
+          <ul className="un-ogsaa">
+            {s.ogsaa.map((f) => (
+              <li key={`${f.nord}/${f.syd}`}>
+                <span>{TU.overFor(kortene(f.nord), kortene(f.syd))}</span>
+                <span className="un-lille">{TU.stikOgChance(f.maal, chancen(f))}</span>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="btn wide" onClick={() => onSpoerg(s.id)}>
+            {TU.spoergOm()}
+          </button>
+        </section>
+        <nav className="un-videre" aria-label={TU.situationer()}>
+          {nr > 1 && (
+            <button type="button" className="btn" onClick={() => aabn(adressen(nr - 2))}>
+              {TU.forrigeSituation(nr - 1)}
+            </button>
+          )}
+          {nr < SITUATIONER.length && (
+            <button type="button" className="btn" onClick={() => aabn(adressen(nr))}>
+              {TU.naesteSituation(nr + 1)}
+            </button>
+          )}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
+const planer = (s: Situation) => [s.rigtig, ...s.forkerte];
+
+function SpoergMig({ saved, update, kun }: Props & { kun?: string }) {
+  const rng = useRef<Rng | null>(null);
+  rng.current ??= mulberry32(randomSeed());
+  const [q, setQ] = useState<Valgt>(() => vaelgSpoergsmaal(saved, null, rng.current!, kun));
+  const [valgt, setValgt] = useState<number | null>(null);
+  const [regnskab, setRegnskab] = useState({ rigtige: 0, alle: 0 });
+  const [laert, setLaert] = useState(false);
+  const bord = useRef<HTMLElement>(null);
+  const { situation: s } = q;
+  const f = s.spoergsmaal[q.nummer];
+  const h = haenderne(f, f.vest, f.oest);
+  const stik = useMemo(() => spilPlanen(f, f.vest, f.oest), [f]);
+  const svaret = valgt !== null;
+
+  function svarer(plan: number) {
+    const rigtigt = plan === 0;
+    const naeste = svar(saved, s.id, rigtigt);
+    setValgt(plan);
+    setRegnskab((r) => ({ rigtige: r.rigtige + (rigtigt ? 1 : 0), alle: r.alle + 1 }));
+    setLaert(statusFor(saved, s.id) !== 'laert' && statusFor(naeste, s.id) === 'laert');
+    update(naeste);
+  }
+  // Bordet, hvor planen nu spilles, skal kunne ses.
+  useEffect(() => {
+    if (svaret) bord.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [svaret]);
+  function naeste() {
+    setQ(vaelgSpoergsmaal(saved, q, rng.current!, kun));
+    setValgt(null);
+    setLaert(false);
+    window.scrollTo?.(0, 0);
+  }
+
+  return (
+    <div className="un un-spoerg">
+      <Tilbage maal={FORSIDE}>{TU.tilbage()}</Tilbage>
+      <header className="un-hoved">
+        <h1 className="sidetitel">{TU.spoergMig()}</h1>
+      </header>
+      <section ref={bord} className="card un-kort-luft un-bordkort" aria-label={svaret ? TU.spilles() : TU.bordet()}>
+        <Bord key={`${s.id}${q.nummer}${svaret}${regnskab.alle}`} h={h} stik={stik} maal={f.maal} skjult={!svaret} auto={svaret} />
+      </section>
+      <section className="card un-kort-luft un-svar" aria-labelledby="un-q">
+        <h2 id="un-q">{TU.spoergsmaal(f.maal)}</h2>
+        <div className="un-planer">
+          {q.orden.map((plan) => {
+            const tilstand = !svaret ? '' : plan === 0 ? ' right' : plan === valgt ? ' wrong' : '';
+            return (
+              <button key={plan} type="button" className={`choice un-plan${tilstand}`} disabled={svaret} onClick={() => svarer(plan)}>
+                <span>
+                  {svaret && plan === 0 ? '✓ ' : svaret && plan === valgt ? '✗ ' : ''}
+                  {tekst(planer(s)[plan])}
+                </span>
+                {svaret && <span className="un-tal">{chancen(f, plan === 0 ? f.plan : f.forkerte[plan - 1])}</span>}
+              </button>
+            );
+          })}
+        </div>
+        <div role="status" className="un-dom">
+          {/* Fælden handler om den første forkerte plan; ellers forklares den rigtige. */}
+          {svaret && (
+            <p>
+              <strong>{valgt === 0 ? TU.rigtigt() : TU.forkert()}</strong> {tekst(valgt === 1 ? s.faelde : s.hvorfor[0])}
+              {laert && <strong> {TU.laertNu(tekst(s.navn))}</strong>}
+            </p>
+          )}
+        </div>
+        {svaret && (
+          <>
+            <div className="un-videre">
+              <button type="button" className="btn primary" onClick={naeste}>
+                {TU.naesteSpoergsmaal()}
+              </button>
+              <button type="button" className="btn" onClick={() => aabn(adressen(SITUATIONER.indexOf(s)))}>
+                {TU.seGennemgang()}
+              </button>
+            </div>
+            <p className="un-lille">{TU.antalSvar(regnskab.rigtige, regnskab.alle)}</p>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
+

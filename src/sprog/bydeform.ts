@@ -156,6 +156,16 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Start med første opgave',
   'Fortsæt med næste opgave',
   'Gå igennem opgaverne igen',
+  // De 10 hyppigste (SPEC-de-10-hyppigste.md): situationernes navne og knapperne.
+  'Læg småt først',
+  'Spil to gange op mod dem',
+  'Spil op mod kongen og damen',
+  'Spil op mod knægten først',
+  'Giv et stik først',
+  'Gå ind i universet',
+  'Fortsæt med nr.',
+  'Øv fordelinger →',
+  'Se gennemgangen',
 ];
 
 /** Sætninger, der begynder med et af ordene, men ikke er bydeform: meldingen pas, en knap eller opgave som grundled og lister med navne. */

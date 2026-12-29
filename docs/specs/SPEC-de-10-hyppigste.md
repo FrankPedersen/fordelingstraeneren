@@ -1,0 +1,79 @@
+# SPEC: De 10 hyppigste – et læringsunivers i Farvebehandling
+
+Franks ønske og valg 29. december 2026 (regel, liste, skitse og "Byg og sæt live"). Sporets spec er SPEC-farvebehandling.md, som henviser hertil.
+
+## Hvad der bygges
+
+- **Boksen:** fanen Træning får kortet "De 10 hyppigste". Fra 1000 px står det til højre for det nuværende indhold, under 1000 px lige efter "I dag". Selvvalgt, Analyse og resten af Træning er uændret.
+- **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et låst kort med den næste pakke.
+- **Gennemgangen** (`#farvebehandling/situation-1` … `-10`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 2–4 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
+- **Spørg mig** (`#farvebehandling/spoerg-mig`): én farve, ét mål og tre planer. Efter svaret vises chancen for alle tre, og stikket spilles med animation.
+- Senere pakker (+5 eller +10, op til 100) lægges ind som data; skærmene ændres ikke.
+
+## Reglen for, hvad der er én situation
+
+Samme mål og samme plan er én situation, også når et kort eller to er anderledes; de andre udgaver står under "Gælder også". Skifter den bedste plan (fx fra knibning til at toppe damen med 9 kort), er det en ny situation. Situationer uden et reelt valg (kun småkort, kun høje kort der tages ovenfra) tæller ikke med.
+
+## Hyppigheden
+
+`node scripts/univers.ts` regner alle klasser af farver med 7–9 kort og mindst 2 i hver hånd: hvor E, K, D, B og 10 sidder, og hvor mange små kort hver hånd har. Løseren regner den bedste linje til flest stik, og en klasse tæller med i en situation, når situationens plan ligger højst 0,03 stik under den bedste. Procenten er det forventede antal af sådanne farver pr. spil (summen over de fire farver, som `model/frequency.ts`). Intet tal er tastet ind; det hele står i `src/farvebehandling/univers/tal.json`.
+
+| Nr. | Situation | I har | Pr. spil |
+| --- | --- | --- | --- |
+| 1 | Knibning mod kongen | E D (B) | 14,7 % |
+| 2 | Læg småt først | K, D eller B alene | 14,1 % |
+| 3 | Spil to gange op mod dem | D og B | 12,1 % |
+| 4 | Knibning mod damen | E K B, 7-8 kort | 9,1 % |
+| 5 | Spil op mod kongen og damen | K D (B) | 8,9 % |
+| 6 | Esset først, så mod damen | E over for D (B) | 5,8 % |
+| 7 | Spil op mod knægten først | K B | 5,6 % |
+| 8 | Esset først, så mod knægten | E over for B | 5,5 % |
+| 9 | Giv et stik først | K over for D | 4,9 % |
+| 10 | To knibninger | E B (10) | 4,9 % |
+
+Uden for pakken: E K 10 4,6 %, E K B, 9 kort 2,5 %, E 10 2,1 %, D 10 2,1 %, K 10 2,0 %.
+
+Ændringer i forhold til udkastet, Frank så 29. december: "E over for D", "E over for B" og "K over for D" er hyppigere end tre af udkastets situationer. E K 10, E 10 og E K B med 9 kort er derfor først i den næste pakke. 9 kort nævnes i nr. 4 som undtagelsen.
+
+## Hver situation
+
+- Ét typisk eksempel med mål. Planen skal være den bedste til målet efter løseren (højst 0,5 procentpoint under den bedste chance).
+- Sitsene er skrevet i hånden, stik for stik, og testes: lovlige kort, normalt modspil (`model/normalDefense.ts`), spilføreren vælger ens i sits, der ser ens ud indtil da, og ✓/✗ passer med antallet af stik.
+- "Gælder også" har mål og chance fra løseren.
+- Svarmulighederne i Spørg mig er planer i linjeformatet. Den rigtige er den bedste, og de forkerte er mindst 2,5 procentpoint dårligere.
+- Fordelingen: hvor tit farven fordeler sig som på bordet (samme tal som i Fordelingstræneren), og hvor tit modpartens kort sidder sådan, når I har jeres.
+
+## Animationen
+
+Et kort flyver fra hånden til feltet (0,35 s), stikket samles mod vinderen (0,8 s), og feltet med jeres stik fyldes. Det spillede kort bliver stående i hånden i svag farve, så hånden stadig har alle sine kort. Forrige, Næste, Helt stik og Afspil; Afspil stopper ved tryk. Uden tilladelse til bevægelse står kortene der med det samme. Intet kører i ring (docs/DESIGN.md, "Bevægelse").
+
+## Fremgang
+
+Det valgfrie felt `univers` i `farvebehandling:v1`: pr. situation om gennemgangen er set, og hvor mange rigtige svar i træk. En situation er lært efter 2 rigtige svar i træk. Ingen XP, ingen dage i træk, og dagens session er uændret.
+
+## Kritisk gennemgang
+
+1. **"Hyppigst" kan misforstås.** Procenten er, hvor tit I får kortene, ikke chancen for at lykkes. De to tal står aldrig i samme linje, og chancen hedder altid "chancen". Procenten er det forventede antal pr. 100 spil, så et spil med to sådanne farver tæller to gange.
+2. **Damen og knægten alene hører til nr. 2.** Målet er det samme (ét stik), og honnøren spilles aldrig selv ud. Med damen eller knægten er det ofte bedst at spille mod den med det samme. Det står i gennemgangen.
+3. **D B og K B i samme hånd eller delt.** D over for B har samme mål og plan som D B i én hånd og er med i nr. 3. K over for D har et andet mål (to stik) og er for sig.
+4. **Grænsen er tæt.** Nr. 9 og 10 ligger 0,2–0,3 procentpoint over nr. 11 (E K 10). Rækkefølgen er regnet med samme regel for alle.
+5. **Forbindelserne:** eksemplerne regner med, at man kan komme over til den anden hånd i en anden farve. Det står i linjen under bordet, før kortene spilles.
+6. **Optimalt modspil:** chancen er løserens mod det bedste modspil. Sitsene spilles med normalt modspil, og ✓/✗ er ens i begge.
+7. **"Lært" efter 2 rigtige** og låsen på næste pakke er Claudes valg, nævnt for Frank i skitsen.
+
+## Kilder, der er læst og holdt op mod tallene
+
+- Wikipedia, "Suit combination" og "Finesse": K D 10 over for småt spilles mod kongen og derefter mod damen (nr. 5); E B 10 over for småt spilles med to knibninger og giver ca. 75 % for mindst ét ekstra stik (nr. 10); K alene spilles der op mod (nr. 2).
+- La Jolla Bridge, "How to play different card combinations": E x x x over for D x x x spilles med esset og derefter småt mod damen (nr. 6); E K B 10 x med 8 kort: først en topper, så knibning (nr. 4).
+- Larry Cohen, "Suit Combinations": E D B 2 over for 10 6 5 spilles småt mod knægten, ikke honnøren ud (nr. 1).
+- kwbridge.com, "Odds": 3-2 er 68 %, 3-3 er 36 %, og én af to knibninger er 75 %, som løserens tal bygger på.
+- `scripts/encyclopedia-regression.json` (The Official Encyclopedia of Bridge): nr. 78 (E B x x over for K x x) og nr. 100 (E B x x x over for K 9 x, 34 % for fem stik) svarer til nr. 4.
+
+## Accepttest
+
+1. `npm test` er grøn med de nye tests i `src/farvebehandling/univers/`.
+2. Situationerne står i faldende hyppighed, og ingen beregnet situation uden for listen er hyppigere end nr. 10.
+3. Hver plan, hvert sit, hver "Gælder også" og hvert svar er kontrolleret af løseren.
+4. Selvvalgt og Analyse er uændret; Trænings eget indhold står i samme rækkefølge.
+5. 320, 390, 768 og 1280 px: ingen vandret rulning, trykflader mindst 44 px, kort rører ikke bogstaverne på feltet.
+6. Dansk og engelsk; beskrivende form; ingen kildenavne i appen.

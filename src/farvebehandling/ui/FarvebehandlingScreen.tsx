@@ -13,6 +13,7 @@ import { getLang } from '../../i18n';
 import { Info, InfoList } from '../../ui/Info';
 import { gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Ramme } from '../../ui/Ramme';
+import { iUniverset, Univers } from '../univers/ui/Univers';
 
 type Tab = 'training' | 'practice' | 'analysis';
 
@@ -140,6 +141,20 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
   // Guide står til højre i titellinjen; Analysevindue sætter knappen derop.
   const [guideSlot, setGuideSlot] = useState<HTMLDivElement | null>(null);
   const slot = <div ref={setGuideSlot} className="fb-guide-slot" />;
+
+  // De 10 hyppigste er et univers for sig: uden titellinjen og fanerne, og det venter ikke på banken.
+  if (iUniverset(under)) {
+    return (
+      <Ramme className="fb-screen" fbFod>
+        {failed && (
+          <p role="alert" className="fb-note">
+            {TEXT.saveFailed}
+          </p>
+        )}
+        <Univers under={under} saved={saved} update={update} />
+      </Ramme>
+    );
+  }
 
   const frame = !(tab === 'training' && inSession);
   return (
