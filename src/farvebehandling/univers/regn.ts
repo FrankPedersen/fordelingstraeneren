@@ -69,6 +69,8 @@ interface Familie {
   dyk?: boolean;
   /** Planen må begynde med esset eller kongen. */
   top?: boolean;
+  /** Kortet løber selv fra hånden med de to honnører; dækkes det, tages det med det højeste. */
+  loeb?: boolean;
   antal?: readonly [number, number];
 }
 
@@ -84,12 +86,16 @@ export const FAMILIER: Record<string, Familie> = {
   'es-saa-knaegt': { kort: { 'J/A': 11 }, top: true },
   'giv-et-stik': { kort: { 'K/Q': 13, 'Q/K': 12 }, dyk: true },
   'to-knibninger': { kort: { 'AJ/': 11 }, top: true },
-  // Uden for pakken: de næste i rækken.
-  'E K 10': { kort: { 'AK/': 10, 'A/K': 10, 'K/A': 10 }, top: true },
-  'E K B, 9 kort': { kort: { 'AKJ/': 0, 'AJ/K': 0, 'KJ/A': 0 }, antal: [9, 9] },
-  'E 10': { kort: { 'A/': 10 } },
+  'dyb-knibning': { kort: { 'AK/': 10, 'A/K': 10, 'K/A': 10 }, top: true },
+  'op-mod-hver-sin': { kort: { 'K/J': 13, 'J/K': 11 } },
+  'ni-kort': { kort: { 'AKJ/': 0, 'AJ/K': 0, 'KJ/A': 0, 'AK/J': 0 }, antal: [9, 9] },
+  'damen-loeber': { kort: { 'QJ/A': 12 }, loeb: true },
+  'dame-ti': { kort: { 'Q/': 10 } },
+  // Uden for pakkerne: de næste i rækken.
   'K 10': { kort: { 'K/': 10 } },
-  'D 10': { kort: { 'Q/': 10 } },
+  'K 10 over for B': { kort: { 'K/J': 10 } },
+  'E over for D 10': { kort: { 'Q/A': 10 }, top: true },
+  'E D 10': { kort: { 'AQ/': 10 } },
 };
 
 const BOGSTAV: Record<number, string> = { 14: 'A', 13: 'K', 12: 'Q', 11: 'J', 10: 'T' };
@@ -132,6 +138,8 @@ export function familierFor({ n, s }: Pick<Klasse, 'n' | 's'>): string[] {
       ramt.some(({ h, o, mod, fra, kort }) => {
         const godt = (steps: LineStep[]) => loest.value - vaerdi(steps) <= TILLADT;
         const toppe = hænder.flatMap((x) => ([14, 13] as Rank[]).filter((c) => x.mod.includes(c)).map((c) => ({ leadFrom: x.h, card: BOGSTAV[c], third: lav })));
+        const loeb = { leadFrom: h, card: BOGSTAV[kort], third: { ifSecondPlays: 'low', play: 'low', else: 'high' } };
+        if (f.loeb) return godt([loeb]) || toppe.some((x) => godt([x, loeb]));
         if (kort === 0) return toppe.some((x) => godt([x]));
         if (foersteKnibning === NAVN[kort]) return true;
         if (Math.min(...fra) >= 10) return false;

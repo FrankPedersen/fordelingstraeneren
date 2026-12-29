@@ -12,6 +12,7 @@ import { END, LEAD, THIRD, type Game, type Hand } from './game';
 export interface ThirdRule {
   ifSecondPlays: string;
   play: string;
+  /** Som `play`, eller "cover": det billigste kort, der slår 2. hånds, ellers det laveste (kun univers/plan.ts). */
   else: string;
 }
 
@@ -242,7 +243,8 @@ export function lineMask(game: Game, line: Line): LineMask {
         second.high === 0 ? false : cond === 'low' ? second.isLow === true : second.high >= rankFromSymbol(cond) && rankFromSymbol(cond) >= second.low;
       want = plays ? rule.play : rule.else;
     }
-    const card = choose(state.physical[hand], want);
+    const over = state.physical[hand].filter((r) => r > second.high);
+    const card = want === 'cover' ? Math.min(...(over.length ? over : state.physical[hand])) : choose(state.physical[hand], want);
     const slot = card === null ? -1 : slotFor(game, node, hand, state, card, false);
     if (card === null || slot < 0) {
       errors.add(`Trin ${number}: ${cardName(want)} kan ikke spilles fra ${handName(hand)} som 3. hånd.`);

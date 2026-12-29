@@ -5,8 +5,8 @@ Franks ønske og valg 29. december 2026 (regel, liste, skitse og "Byg og sæt li
 ## Hvad der bygges
 
 - **Boksen:** fanen Træning får kortet "De 10 hyppigste". Fra 1000 px står det til højre for det nuværende indhold, under 1000 px lige efter "I dag". Selvvalgt, Analyse og resten af Træning er uændret.
-- **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et låst kort med den næste pakke.
-- **Gennemgangen** (`#farvebehandling/situation-1` … `-10`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
+- **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et kort med den næste pakke (nr. 11 til 15).
+- **Gennemgangen** (`#farvebehandling/situation-1` … `-15`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
 - **Spil selv** står på gennemgangens bord ved siden af Vis mig (Franks valg 29. december 2026; se nedenfor).
 - **Spørg mig** (`#farvebehandling/spoerg-mig`): én farve, ét mål og tre planer. Efter svaret vises chancen for alle tre, og stikket spilles med animation.
 - Senere pakker (+5 eller +10, op til 100) lægges ind som data; skærmene ændres ikke.
@@ -31,10 +31,23 @@ Samme mål og samme plan er én situation, også når et kort eller to er anderl
 | 8 | Esset først, så mod knægten | E over for B | 5,5 % |
 | 9 | Giv et stik først | K over for D | 4,9 % |
 | 10 | To knibninger | E B (10) | 4,9 % |
+| 11 | Knibning mod knægten | E K 10 | 4,6 % |
+| 12 | Spil op mod dem hver for sig | K over for B | 4,2 % |
+| 13 | Top farven med 9 kort | E K B, 9 kort | 3,4 % |
+| 14 | Lad damen løbe | D B 10 over for E | 2,7 % |
+| 15 | 10'eren før damen | D 10 | 2,1 % |
 
-Uden for pakken: E K 10 4,6 %, E K B, 9 kort 2,5 %, E 10 2,1 %, D 10 2,1 %, K 10 2,0 %.
+Uden for pakkerne: K 10 2,0 %, K 10 over for B 2,0 %, E over for D 10 1,9 %, E D 10 1,2 %.
 
-Ændringer i forhold til udkastet, Frank så 29. december: "E over for D", "E over for B" og "K over for D" er hyppigere end tre af udkastets situationer. E K 10, E 10 og E K B med 9 kort er derfor først i den næste pakke. 9 kort nævnes i nr. 4 som undtagelsen.
+Ændringer i forhold til udkastet, Frank så 29. december: "E over for D", "E over for B" og "K over for D" er hyppigere end tre af udkastets situationer. 9 kort nævnes i nr. 4 som undtagelsen.
+
+## Den næste pakke, nr. 11 til 15 (Franks "godkendt byg gerne de næste" 29. december 2026)
+
+- Alle 1.631 klasser er grupperet efter mål og plan. Uden for listen er K D B delt på to hænder (4,3 %), fordi 84 % af kortene ikke har noget valg, og E 10 (2,1 %), fordi planerne ligger højst 0,05 stik fra hinanden.
+- E K over for B med 10'eren har samme plan som nr. 4, og K 10 over for B ligner nr. 7. De ændrer ikke rækkefølgen.
+- Pakken er åben fra begyndelsen. Låsen fra første version er fjernet, så indholdet kan ses. Fremgangskortet går først videre til nr. 11, når de 10 er lært, og Spørg mig spørger kun i de situationer, der er set (ellers i de 10 første).
+- Nr. 15 har 4 3 2 over for D 10 7 6 5 med målet 3 stik som eksempel. Med D 10 6 5 og målet 1 stik er det i én sidning (Vest har esset og kongen alene) bedre at lade et stik gå, før der spilles mod damen, så den enkle plan er ikke helt den bedste dér.
+- Planerne har to nye tegn: `N>T*` (en honnør fra Øst tages med det billigste kort, der slår den; ellers småt) og `S=Q!` (damen løber, og dækker Vest, tages den med det højeste kort). `ThirdRule.else` i løseren kan derfor være `cover`; bankens linjer bruger det ikke, og `LINES_VERSION` er uændret.
 
 ## Hver situation
 
@@ -59,7 +72,11 @@ Et kort flyver fra hånden til feltet (0,35 s), stikket samles mod vinderen (0,8
 
 ## Toppen (rettet 29. december 2026)
 
-Forsidens grønne top brød designskabelonen: den grønne farve er kun til bridgebordet, og titlen skal stå på sidens baggrund. Titlen og overtitlen står nu som på de andre sider, og fremgangen og knappen er et hvidt kort. I gennemgangen står "Nr. 2 →" øverst til højre på linje med tilbagelinket; "← Nr. 1" vises fra 600 px.
+Forsidens grønne top brød designskabelonen: den grønne farve er kun til bridgebordet, og titlen skal stå på sidens baggrund. Titlen og overtitlen står nu som på de andre sider, og fremgangen og knappen er et hvidt kort. I gennemgangen står "Nr. 2 →" øverst til højre; "← Nr. 1" vises fra 600 px.
+
+Tilbagelinket ("← De 10 hyppigste") vises kun under 600 px, hvor brødkrummen i topbjælken ikke viser forælderen (Franks spørgsmål samme aften). Fra 600 px står forælderen i brødkrummen som i resten af appen, og naboknapperne står på overtitlens linje.
+
+Svarene i Spørg mig nævner den topper, der spilles først ("Esset toppes først" eller "Kongen toppes først"), efter kortene i spørgsmålet. Boksen siger, hvor mange spørgsmål der er.
 
 ## Fremgang
 
@@ -73,7 +90,7 @@ Det valgfrie felt `univers` i `farvebehandling:v1`: pr. situation om gennemgange
 4. **Grænsen er tæt.** Nr. 9 og 10 ligger 0,2–0,3 procentpoint over nr. 11 (E K 10). Rækkefølgen er regnet med samme regel for alle.
 5. **Forbindelserne:** eksemplerne regner med, at man kan komme over til den anden hånd i en anden farve. Det står i linjen under bordet, før kortene spilles.
 6. **Optimalt modspil:** chancen er løserens mod det bedste modspil. Sitsene spilles med normalt modspil, og ✓/✗ er ens i begge.
-7. **"Lært" efter 2 rigtige** og låsen på næste pakke er Claudes valg, nævnt for Frank i skitsen.
+7. **"Lært" efter 2 rigtige** er Claudes valg, nævnt for Frank i skitsen.
 
 8. **Rettelserne 29. december:** Spil selv viser planen over bordet, så øvelsen er at føre den igennem med skjulte kort. Spørg mig er stadig prøven uden hjælp.
 
@@ -85,10 +102,16 @@ Det valgfrie felt `univers` i `farvebehandling:v1`: pr. situation om gennemgange
 - kwbridge.com, "Odds": 3-2 er 68 %, 3-3 er 36 %, og én af to knibninger er 75 %, som løserens tal bygger på.
 - `scripts/encyclopedia-regression.json` (The Official Encyclopedia of Bridge): nr. 78 (E B x x over for K x x) og nr. 100 (E B x x x over for K 9 x, 34 % for fem stik) svarer til nr. 4.
 
+- Nr. 11: Wikipedia, "Finesse": E K 10 over for 7 4 3 spilles småt til 10'eren og lykkes, når Vest har både dame og knægt.
+- Nr. 12: Card Combinations (bridge-tips.co.il), SS: K x x x over for B x x spilles først mod den ene honnør og så mod den anden.
+- Nr. 13: samme kilde: med 9 kort uden damen toppes farven ("nine never").
+- Nr. 14: kwbridge.com, "The Finesse": E 4 3 2 over for D B 10 9: damen spilles ud og løber, og knibningen gentages med knægten.
+- Nr. 15: ingen af de læste kilder har D 10 over for småt. Planen bygger kun på løseren.
+
 ## Accepttest
 
 1. `npm test` er grøn med de nye tests i `src/farvebehandling/univers/`.
-2. Situationerne står i faldende hyppighed, og ingen beregnet situation uden for listen er hyppigere end nr. 10.
+2. Situationerne står i faldende hyppighed, og ingen beregnet situation uden for listen er hyppigere end nr. 15.
 3. Hver plan, hvert sit, hver "Gælder også" og hvert svar er kontrolleret af løseren.
 4. Selvvalgt og Analyse er uændret; Trænings eget indhold står i samme rækkefølge.
 5. 320, 390, 768 og 1280 px: ingen vandret rulning, trykflader mindst 44 px, kort rører ikke bogstaverne på feltet.

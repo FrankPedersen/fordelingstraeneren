@@ -1,6 +1,6 @@
 import type { Rng } from '../../engine/rng';
 import type { FbSaved } from '../storage';
-import { SITUATIONER, type Situation } from './situationer';
+import { PAKKER, SITUATIONER, type Situation } from './situationer';
 
 /**
  * Fremgangen i De 10 hyppigste: det valgfrie felt `univers` i `farvebehandling:v1`. Ingen XP, dage i træk eller
@@ -18,7 +18,10 @@ export function statusFor(saved: FbSaved, id: string): Status {
   return f.raek >= LAERT ? 'laert' : 'i-gang';
 }
 
-export const antalMed = (saved: FbSaved, status: Status) => SITUATIONER.filter((s) => statusFor(saved, s.id) === status).length;
+export const antalMed = (saved: FbSaved, status: Status, pakke: readonly Situation[]) => pakke.filter((s) => statusFor(saved, s.id) === status).length;
+
+/** Pakken, fremgangen vises for: den første, der ikke er lært, ellers den sidste. */
+export const aktuelPakke = (saved: FbSaved): readonly Situation[] => PAKKER.find((p) => antalMed(saved, 'laert', p) < p.length) ?? PAKKER[PAKKER.length - 1];
 
 /** Gennemgangen er åbnet. */
 export function setGennemgang(saved: FbSaved, id: string): FbSaved {
@@ -48,13 +51,13 @@ export interface Valgt {
 }
 
 /**
- * Det næste spørgsmål: blandt de situationer, der er set (ellers alle), helst en, der ikke er lært, og ikke den samme
+ * Det næste spørgsmål: blandt de situationer, der er set (ellers den første pakke), helst en, der ikke er lært, og ikke den samme
  * som sidst. Med `kun` spørges der kun i den situation.
  */
 export function vaelgSpoergsmaal(saved: FbSaved, sidst: Valgt | null, rng: Rng, kun?: string): Valgt {
   const alle = kun ? SITUATIONER.filter((s) => s.id === kun) : SITUATIONER;
   const sete = alle.filter((s) => statusFor(saved, s.id) !== 'ny');
-  const mulige = sete.length ? sete : [...alle];
+  const mulige = sete.length ? sete : kun ? [...alle] : [...PAKKER[0]];
   const uden = mulige.filter((s) => s !== sidst?.situation);
   const andre = uden.length ? uden : mulige;
   const mangler = andre.filter((s) => statusFor(saved, s.id) !== 'laert');

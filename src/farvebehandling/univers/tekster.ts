@@ -58,11 +58,15 @@ export const TU = {
   prSpil: (p: string) => tx(`${p} af spillene`, `${p} of deals`),
   status: { ny: () => tx('Ny', 'New'), 'i-gang': () => tx('I gang', 'In progress'), laert: () => tx('✓ Lært', '✓ Learned') },
   spoergMig: () => tx('Spørg mig', 'Quiz me'),
-  spoergIntro: () => tx('Tre planer for samme farve. En situation er lært efter to rigtige svar i træk.', 'Three plans for the same suit. A situation is learned after two correct answers in a row.'),
-  blivSpurgt: () => tx('Bliv spurgt', 'Start the quiz'),
-  naestePakke: () => tx('Næste pakke: 5 situationer', 'Next set: 5 situations'),
-  laast: () => tx('Pakken låses op, når de 10 er lært.', 'The set unlocks when the 10 are learned.'),
-  paaVej: () => tx('De 10 er lært. Den næste pakke er på vej.', 'The 10 are learned. The next set is on its way.'),
+  spoergIntro: (antal: number) =>
+    tx(
+      `${antal} spørgsmål. Du ser en farve og et mål og vælger mellem tre planer. To rigtige svar i træk, og situationen er lært.`,
+      `${antal} questions. You see a suit and a target and choose between three plans. Two correct answers in a row, and the situation is learned.`,
+    ),
+  blivSpurgt: () => tx('Start', 'Start'),
+  naestePakke: (fra: number, til: number) => tx(`Næste pakke: nr. ${fra} til ${til}`, `Next set: no. ${fra} to ${til}`),
+  pakkeIntro: () => tx('De næste på listen. De er lettest, når de 10 første er lært.', 'The next on the list. They are easiest once the first 10 are learned.'),
+  numre: (fra: number, til: number) => tx(`Nr. ${fra} til ${til}: `, `No. ${fra} to ${til}: `),
   tilbageTilTraening: () => tx('← Farvebehandling', '← Suit combinations'),
   tilbage: () => tx('← De 10 hyppigste', '← The 10 most frequent'),
 

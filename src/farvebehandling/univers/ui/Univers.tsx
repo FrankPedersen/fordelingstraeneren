@@ -3,8 +3,8 @@ import { mulberry32, randomSeed, type Rng } from '../../../engine/rng';
 import { aabn, gaaTil } from '../../../ui/adresse';
 import { rankText, parseCards } from '../../model/cards';
 import type { FbSaved } from '../../storage';
-import { antalMed, naesteSituation, setGennemgang, statusFor, svar, vaelgSpoergsmaal, type Valgt } from '../fremgang';
-import { SITUATIONER, type Farve, type Situation } from '../situationer';
+import { aktuelPakke, antalMed, naesteSituation, setGennemgang, statusFor, svar, vaelgSpoergsmaal, type Valgt } from '../fremgang';
+import { PAKKER, SITUATIONER, type Farve, type Situation, type Spoergsmaal } from '../situationer';
 import { fordelingen, haenderne, laesStik, spilPlanen, vundne } from '../spil';
 import tal from '../tal.json';
 import { chance, procent, tekst, TU } from '../tekster';
@@ -37,7 +37,7 @@ interface Props {
   onAnalyse?(farve: Farve): void;
 }
 
-/** Tekstlinket tilbage til forælderen. */
+/** Forælderen, når brødkrummen ikke viser den: linket er kun synligt under 600 px (`univers.css`). */
 function Tilbage({ maal, children }: { maal: string; children: ReactNode }) {
   const tilbage = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -53,14 +53,13 @@ function Tilbage({ maal, children }: { maal: string; children: ReactNode }) {
 
 /** Boksen på fanen Træning, som fører ind i universet. */
 export function UniversBoks({ saved }: { saved: FbSaved }) {
-  const laert = antalMed(saved, 'laert');
   return (
     <section className="card un-boks" aria-labelledby="un-boks">
       <p className="un-overtitel">{TU.overtitel()}</p>
       <h2 id="un-boks">{TU.titel()}</h2>
       <p>{TU.boks()}</p>
-      <Fremgang saved={saved} />
-      <p className="un-lille">{TU.fremgang(laert, antalMed(saved, 'i-gang'), SITUATIONER.length)}</p>
+      <Fremgang saved={saved} pakke={aktuelPakke(saved)} />
+      <p className="un-lille">{fremgangen(saved, aktuelPakke(saved))}</p>
       <button type="button" className="btn wide" onClick={() => aabn(FORSIDE)}>
         {TU.gaaInd()}
       </button>
@@ -69,13 +68,51 @@ export function UniversBoks({ saved }: { saved: FbSaved }) {
 }
 
 /** Ét felt pr. situation: tomt, halvt (i gang) eller fyldt (lært). Tallene står som tekst ved siden af. */
-function Fremgang({ saved }: { saved: FbSaved }) {
+function Fremgang({ saved, pakke }: { saved: FbSaved; pakke: readonly Situation[] }) {
   return (
     <span className="un-fremgang" aria-hidden="true">
-      {SITUATIONER.map((s) => (
+      {pakke.map((s) => (
         <span key={s.id} data-status={statusFor(saved, s.id)} />
       ))}
     </span>
+  );
+}
+
+/** Pakkens første og sidste nummer. */
+const numrene = (pakke: readonly Situation[]): [number, number] => {
+  const fra = SITUATIONER.indexOf(pakke[0]) + 1;
+  return [fra, fra + pakke.length - 1];
+};
+/** "0 af 10 lært · 0 i gang"; ved de næste pakker med numrene foran. */
+const fremgangen = (saved: FbSaved, pakke: readonly Situation[]) =>
+  (pakke === PAKKER[0] ? '' : TU.numre(...numrene(pakke))) + TU.fremgang(antalMed(saved, 'laert', pakke), antalMed(saved, 'i-gang', pakke), pakke.length);
+
+/** Pakkens situationer med hyppighed og status; hver række åbner gennemgangen. */
+function Liste({ saved, pakke }: { saved: FbSaved; pakke: readonly Situation[] }) {
+  const [fra] = numrene(pakke);
+  return (
+    <ol className="un-liste" start={fra}>
+      {pakke.map((s, i) => {
+        const status = statusFor(saved, s.id);
+        return (
+          <li key={s.id}>
+            <button type="button" onClick={() => aabn(adressen(fra - 1 + i))}>
+              <span className="un-nr">{fra + i}</span>
+              <span className="un-tekst">
+                <span className="un-navnet">{tekst(s.navn)}</span>
+                <span className="un-lille">{tekst(s.har)}</span>
+              </span>
+              <span className="un-tal">
+                <span>{chance(HYPPIGHED[s.id])}</span>
+                <span className="un-lille" data-status={status}>
+                  {TU.status[status]()}
+                </span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -96,9 +133,11 @@ export function Univers({ under, saved, update, onAnalyse }: Props & { under: st
   return <Forside saved={saved} onSpoerg={() => spoerg()} />;
 }
 
+/** Antallet af forskellige spørgsmål i Spørg mig. */
+const SPOERGSMAAL = SITUATIONER.reduce((n, s) => n + s.spoergsmaal.length, 0);
+
 function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
-  const laert = antalMed(saved, 'laert');
-  const alle = laert === SITUATIONER.length;
+  const alle = antalMed(saved, 'laert', SITUATIONER) === SITUATIONER.length;
   const naeste = naesteSituation(saved);
   return (
     <div className="un un-forside">
@@ -108,8 +147,8 @@ function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
         <h1 className="sidetitel">{TU.titel()}</h1>
       </header>
       <section className="card un-kort-luft un-fremgangskort" aria-label={TU.dinFremgang()}>
-        <p>{TU.fremgang(laert, antalMed(saved, 'i-gang'), SITUATIONER.length)}</p>
-        <Fremgang saved={saved} />
+        <p>{fremgangen(saved, aktuelPakke(saved))}</p>
+        <Fremgang saved={saved} pakke={aktuelPakke(saved)} />
         {!alle && (
           <button type="button" className="btn primary" onClick={() => aabn(adressen(naeste))}>
             {TU.begynd(naeste + 1, statusFor(saved, SITUATIONER[naeste].id) === 'ny')}
@@ -118,42 +157,27 @@ function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
       </section>
       <section className="card un-kort-luft" aria-labelledby="un-liste">
         <h2 id="un-liste">{TU.situationerne()}</h2>
-        <ol className="un-liste">
-          {SITUATIONER.map((s, i) => {
-            const status = statusFor(saved, s.id);
-            return (
-              <li key={s.id}>
-                <button type="button" onClick={() => aabn(adressen(i))}>
-                  <span className="un-nr">{i + 1}</span>
-                  <span className="un-tekst">
-                    <span className="un-navnet">{tekst(s.navn)}</span>
-                    <span className="un-lille">{tekst(s.har)}</span>
-                  </span>
-                  <span className="un-tal">
-                    <span>{chance(HYPPIGHED[s.id])}</span>
-                    <span className="un-lille" data-status={status}>
-                      {TU.status[status]()}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        <Liste saved={saved} pakke={PAKKER[0]} />
         <p className="un-lille">{TU.procentNote()}</p>
       </section>
       <div className="un-side">
         <section className="card un-kort-luft" aria-labelledby="un-spoerg">
           <h2 id="un-spoerg">{TU.spoergMig()}</h2>
-          <p>{TU.spoergIntro()}</p>
+          <p>{TU.spoergIntro(SPOERGSMAAL)}</p>
           <button type="button" className="btn wide" onClick={onSpoerg}>
             {TU.blivSpurgt()}
           </button>
         </section>
-        <section className="card un-kort-luft un-laast" aria-labelledby="un-pakke">
-          <h2 id="un-pakke">{TU.naestePakke()}</h2>
-          <p className="un-lille">{alle ? TU.paaVej() : TU.laast()}</p>
-        </section>
+        {PAKKER.slice(1).map((pakke) => {
+          const [fra, til] = numrene(pakke);
+          return (
+            <section key={fra} className="card un-kort-luft" aria-labelledby={`un-pakke-${fra}`}>
+              <h2 id={`un-pakke-${fra}`}>{TU.naestePakke(fra, til)}</h2>
+              <p>{TU.pakkeIntro()}</p>
+              <Liste saved={saved} pakke={pakke} />
+            </section>
+          );
+        })}
       </div>
     </div>
   );
@@ -274,7 +298,7 @@ function Gennemgang({ nr, saved, update, onSpoerg, onAnalyse }: Props & { nr: nu
   );
 }
 
-const planer = (s: Situation) => [s.rigtig, ...s.forkerte];
+const planer = (s: Situation, f: Spoergsmaal) => [f.rigtig ?? s.rigtig, ...s.forkerte];
 
 function SpoergMig({ saved, update, kun }: Props & { kun?: string }) {
   const rng = useRef<Rng | null>(null);
@@ -327,7 +351,7 @@ function SpoergMig({ saved, update, kun }: Props & { kun?: string }) {
               <button key={plan} type="button" className={`choice un-plan${tilstand}`} disabled={svaret} onClick={() => svarer(plan)}>
                 <span>
                   {svaret && plan === 0 ? '✓ ' : svaret && plan === valgt ? '✗ ' : ''}
-                  {tekst(planer(s)[plan])}
+                  {tekst(planer(s, f)[plan])}
                 </span>
                 {svaret && <span className="un-tal">{chancen(f, plan === 0 ? f.plan : f.forkerte[plan - 1])}</span>}
               </button>

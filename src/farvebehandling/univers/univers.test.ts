@@ -5,7 +5,7 @@ import { buildGame, layoutOf } from '../solver/game';
 import { solveLine } from '../solver/solve';
 import { linjen, planen } from './plan';
 import { chancer, klasser } from './regn';
-import { SITUATIONER, type Farve, type Tekst } from './situationer';
+import { PAKKER, SITUATIONER, type Farve, type Tekst } from './situationer';
 import { erHel, fordelingen, haenderne, laesStik, RAEKKEFOELGE, spilPlanen, stikketsSlut, stillingen, vores, vundne, type Haender, type Stik } from './spil';
 import tal from './tal.json';
 
@@ -36,13 +36,14 @@ function kontrol(h: Haender, alle: readonly Stik[]) {
 }
 
 describe('pakken', () => {
-  it('har 10 situationer i hyppighedens orden, og ingen anden familie er hyppigere', () => {
+  it('har 10 og 5 situationer i hyppighedens orden, og ingen anden familie er hyppigere', () => {
     const h = tal.hyppighed as Record<string, number>;
-    expect(SITUATIONER).toHaveLength(10);
+    expect(PAKKER.map((p) => p.length)).toEqual([10, 5]);
+    expect(new Set(SITUATIONER.map((s) => s.id)).size).toBe(15);
     const raekke = SITUATIONER.map((s) => h[s.id]);
     expect(raekke).toEqual([...raekke].sort((a, b) => b - a));
     const andre = Object.keys(h).filter((id) => !SITUATIONER.some((s) => s.id === id));
-    for (const id of andre) expect(h[id]).toBeLessThan(raekke[9]);
+    for (const id of andre) expect(h[id]).toBeLessThan(raekke[raekke.length - 1]);
   });
 
   it('regner hyppigheden med alle klasser: 7-9 kort er den rigtige andel af alle spil', () => {
@@ -141,6 +142,8 @@ describe('tallene', () => {
     ['5432', 'KJ6', 1, 'N>J,N>K'],
     ['A432', 'Q765', 2, 'N=A,N>Q'],
     ['Q432', 'K765', 2, 'N>-,N>K'],
+    ['A432', 'QJT6', 4, 'S=Q!'],
+    ['432', 'QT65', 1, 'N>T*'],
   ] as const)('er løserens: %s / %s, %i stik', (nord, syd, maal, plan) => {
     const { bedst, planer } = chancer({ nord, syd, maal }, [plan]);
     const gemt = farver[`${nord}/${syd}:${maal}`];
@@ -177,5 +180,21 @@ describe('afspilningen', () => {
       const h = haenderne(x.eksempel, sit.vest, sit.oest);
       expect([...h.W, ...h.E].sort((a, b) => b - a)).toEqual(missingCards(h.N, h.S));
     }
+  });
+});
+
+describe('svarene i Spørg mig', () => {
+  it('siger, om det er esset eller kongen, der toppes først', () => {
+    let antal = 0;
+    // Nr. 4 og 11: den første topper er esset eller kongen, alt efter hvor de sidder.
+    for (const s of SITUATIONER.filter((x) => ['knib-dame', 'dyb-knibning'].includes(x.id)))
+      for (const q of s.spoergsmaal) {
+        const foerst = /^[NS]=([AK]),N>/.exec(q.plan)?.[1];
+        const { da, en } = q.rigtig ?? s.rigtig;
+        if (foerst) antal++;
+        expect(/^(Esset|Kongen) toppes først/.exec(da)?.[1], `${s.id} ${q.nord}/${q.syd}`).toBe(foerst && { A: 'Esset', K: 'Kongen' }[foerst]);
+        expect(/^The (ace|king) is cashed first/.exec(en)?.[1]).toBe(foerst && { A: 'ace', K: 'king' }[foerst]);
+      }
+    expect(antal).toBe(6);
   });
 });
