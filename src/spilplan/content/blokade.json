@@ -741,6 +741,294 @@
     "af": 40
    },
    "fordeling": "N:A43.754.A3.QJT98 JT986.J93.84.AK5 K52.AK8.K9765.32 Q7.QT62.QJT2.764"
+  },
+  {
+   "id": "d01",
+   "type": "dyk",
+   "kontrakt": "3NT",
+   "nord": "743.85.AK874.962",
+   "syd": "AK5.AK72.632.AK4",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 3,
+   "svar": 1,
+   "valg": [
+    {
+     "S": [
+      "D2",
+      "D3"
+     ],
+     "N": [
+      "DA",
+      "DK"
+     ]
+    },
+    {
+     "dyk": "D"
+    },
+    {
+     "S": [
+      "D2",
+      "D3"
+     ],
+     "N": [
+      "DA",
+      "D4"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     0,
+     114,
+     80
+    ],
+    "af": 120
+   },
+   "fordeling": "N:743.85.AK874.962 T982.QT6.QJT5.J7 AK5.AK72.632.AK4 QJ6.J943.9.QT853"
+  },
+  {
+   "id": "d02",
+   "type": "dyk",
+   "kontrakt": "3NT",
+   "nord": "732.75.A97543.85",
+   "syd": "AK5.A64.K62.A743",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 3,
+   "svar": 0,
+   "valg": [
+    {
+     "dyk": "D"
+    },
+    {
+     "S": [
+      "DK",
+      "D2"
+     ],
+     "N": [
+      "D3",
+      "DA"
+     ]
+    },
+    {
+     "S": [
+      "D2",
+      "DK"
+     ],
+     "N": [
+      "DA",
+      "D3"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     110,
+     37,
+     37
+    ],
+    "af": 120
+   },
+   "fordeling": "N:732.75.A97543.85 T864.JT32.T.KQT6 AK5.A64.K62.A743 QJ9.KQ98.QJ8.J92"
+  },
+  {
+   "id": "d03",
+   "type": "dyk",
+   "kontrakt": "3NT",
+   "nord": "2.32.A97642.8764",
+   "syd": "AK875.AQJ.K83.AT",
+   "udspil": "SQ",
+   "vest": [
+    "SJ"
+   ],
+   "seed": 3,
+   "svar": 2,
+   "valg": [
+    {
+     "S": [
+      "DK",
+      "D3"
+     ],
+     "N": [
+      "D2",
+      "DA"
+     ]
+    },
+    {
+     "S": [
+      "D3",
+      "DK"
+     ],
+     "N": [
+      "DA",
+      "D2"
+     ]
+    },
+    {
+     "dyk": "D"
+    }
+   ],
+   "tal": {
+    "valg": [
+     40,
+     40,
+     111
+    ],
+    "af": 120
+   },
+   "fordeling": "N:2.32.A97642.8764 T643.9854.T.KQ93 AK875.AQJ.K83.AT QJ9.KT76.QJ5.J52"
+  },
+  {
+   "id": "d04",
+   "type": "dyk",
+   "kontrakt": "3NT",
+   "nord": "75.AQ4.AK652.873",
+   "syd": "A63.K52.73.AKQ42",
+   "udspil": "SK",
+   "vest": [
+    "SQ"
+   ],
+   "seed": 3,
+   "svar": 1,
+   "valg": [
+    {
+     "dyk": "D"
+    },
+    {
+     "S": [
+      "CA",
+      "CK",
+      "CQ"
+     ]
+    },
+    {
+     "S": [
+      "D3",
+      "D7"
+     ],
+     "N": [
+      "DA",
+      "D2"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     56,
+     120,
+     88
+    ],
+    "af": 120
+   },
+   "fordeling": "N:75.AQ4.AK652.873 T42.J983.QJT84.J A63.K52.73.AKQ42 KQJ98.T76.9.T965"
+  },
+  {
+   "id": "v04",
+   "type": "haand",
+   "kontrakt": "4H",
+   "nord": "J973.J6.AQT5.A43",
+   "syd": "T82.AKT542.K.K82",
+   "udspil": "CQ",
+   "vest": [
+    "CJ"
+   ],
+   "seed": 3,
+   "svar": 2,
+   "valg": [
+    {
+     "N": [
+      "CA"
+     ],
+     "S": [
+      "C2"
+     ]
+    },
+    {
+     "S": [
+      "CK",
+      "C2"
+     ],
+     "N": [
+      "C3",
+      "CA"
+     ]
+    },
+    {
+     "S": [
+      "CK",
+      "DK"
+     ],
+     "N": [
+      "C3",
+      "D5"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     126,
+     114,
+     174
+    ],
+    "af": 200
+   },
+   "fordeling": "N:J973.J6.AQT5.A43 AQ65.98.J9632.96 T82.AKT542.K.K82 K4.Q73.874.QJT75"
+  },
+  {
+   "id": "v05",
+   "type": "haand",
+   "kontrakt": "4S",
+   "nord": "AJ9.AQ95.J83.T84",
+   "syd": "KQ8743.K2.T7.Q52",
+   "udspil": "HJ",
+   "vest": [
+    "HT"
+   ],
+   "seed": 3,
+   "svar": 0,
+   "valg": [
+    {
+     "S": [
+      "HK"
+     ],
+     "N": [
+      "H5"
+     ]
+    },
+    {
+     "N": [
+      "HA"
+     ],
+     "S": [
+      "H2"
+     ]
+    },
+    {
+     "S": [
+      "HK",
+      "H2"
+     ],
+     "N": [
+      "H5",
+      "HA",
+      "HQ"
+     ]
+    }
+   ],
+   "tal": {
+    "valg": [
+     196,
+     78,
+     55
+    ],
+    "af": 200
+   },
+   "fordeling": "N:AJ9.AQ95.J83.T84 T65.874.A9652.K7 KQ8743.K2.T7.Q52 2.JT63.KQ4.AJ963"
   }
  ]
 }

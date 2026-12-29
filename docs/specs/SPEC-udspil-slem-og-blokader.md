@@ -31,3 +31,7 @@ Frank sagde ja den 24. december 2026. Den fulde udgave med prøveregningen står
 - Kompendiet over modspilsaftaler omskrives med sidetal (s. 22 og 23) og lægges aldrig i repoet. Er det uenigt med
   dobbeltdummy, afgør dobbeltdummy, og forklaringen siger det. Vejledningen nævner forbeholdet om dobbeltdummy.
 - Data for de otte eksisterende situationer er uændrede. En variant med kontrolmeldinger kan komme senere.
+
+## Tilføjelse: dyk og farvekontrakt (29. december 2026)
+
+Seks spil mere, 18 i alt: dyk (d01–d04, hvor d04 er et modeksempel) og udspillet vundet i den rigtige hånd i farvekontrakt (v04, v05). Se [SPEC-hold-1-og-dyk.md](SPEC-hold-1-og-dyk.md).

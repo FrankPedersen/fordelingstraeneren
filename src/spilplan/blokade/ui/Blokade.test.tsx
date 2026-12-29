@@ -23,7 +23,7 @@ describe('Indgange og blokader: skærmen', () => {
   it('kortet viser fremgang og åbner det første uløste spil', () => {
     const aabn = vi.fn();
     render(<BlokadeKort saved={{ ...defaultSpSaved(), blokade: [SPIL[0].id] }} onAabn={aabn} />);
-    expect(screen.getByText('1 af 12 løst')).toBeTruthy();
+    expect(screen.getByText('1 af 18 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med spil 2' }));
     expect(aabn).toHaveBeenCalledWith(1);
   });
@@ -66,8 +66,8 @@ describe('Indgange og blokader: skærmen', () => {
   }, 30000);
 
   it('løste spil overlever en indlæsning', () => {
-    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), blokade: ['k01', 'x', 'v03'] });
-    expect(saved.blokade).toEqual(['k01', 'v03']);
+    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), blokade: ['k01', 'x', 'v03', 'd04'] });
+    expect(saved.blokade).toEqual(['k01', 'v03', 'd04']);
     expect(problems.length).toBeGreaterThan(0);
   });
 });
