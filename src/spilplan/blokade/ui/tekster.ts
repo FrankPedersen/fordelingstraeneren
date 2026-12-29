@@ -10,7 +10,7 @@ export const BT = {
     {
       id: 'hvad',
       title: tx('Hvad øves?', 'What is practised?'),
-      text: tx('Rækkefølgen, så en lang farve kan løbe. Du er Syd og spilfører i 3NT, 4♠ eller 4♥.', 'The order of play that lets a long suit run. You are South, declarer in 3NT, 4♠ or 4♥.'),
+      text: tx('Rækkefølgen, så en lang farve kan løbe. Du er Syd og spilfører i 3NT eller en udgang i farve.', 'The order of play that lets a long suit run. You are South, declarer in 3NT or a suit game.'),
     },
     {
       id: 'regel',
