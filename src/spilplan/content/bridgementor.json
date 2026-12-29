@@ -10,6 +10,7 @@
    "nord": "7.862.A643.98542",
    "syd": "A643.AKQJ5.K5.K3",
    "meld": {
+    "zone": "ns",
     "giver": "S",
     "bud": [
      "1♥",
@@ -150,6 +151,7 @@
    "nord": "954.K62.4.Q86542",
    "syd": "AKQJ8.A5.A862.73",
    "meld": {
+    "zone": "ingen",
     "giver": "S",
     "bud": [
      "1♠",
@@ -287,6 +289,7 @@
    "nord": "82.754.AJT98.K62",
    "syd": "A54.AK3.Q765.A84",
    "meld": {
+    "zone": "alle",
     "giver": "S",
     "bud": [
      "1NT",
@@ -427,6 +430,7 @@
    "nord": "K43.52.K72.AJT98",
    "syd": "AJ5.A74.AQ64.Q65",
    "meld": {
+    "zone": "oev",
     "giver": "S",
     "bud": [
      "1NT",
@@ -567,6 +571,7 @@
    "nord": "743.QJT92.A52.64",
    "syd": "AK2.AK.8643.A985",
    "meld": {
+    "zone": "ns",
     "giver": "S",
     "bud": [
      "1♦",
@@ -722,6 +727,7 @@
    "nord": "843.742.KQJ92.42",
    "syd": "AK5.A863.AT.A653",
    "meld": {
+    "zone": "alle",
     "giver": "S",
     "bud": [
      "1♣",
@@ -876,6 +882,7 @@
    "nord": "A6.KQ65.AJ72.853",
    "syd": "K3.AJT94.KT4.K72",
    "meld": {
+    "zone": "ns",
     "giver": "S",
     "bud": [
      "1♥",
@@ -1033,6 +1040,7 @@
    "nord": "KQ65.A4.K75.AJ83",
    "syd": "AJT94.K3.862.KT4",
    "meld": {
+    "zone": "ingen",
     "giver": "N",
     "bud": [
      "1NT",

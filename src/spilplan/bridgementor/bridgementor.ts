@@ -41,6 +41,8 @@ export interface Laering {
   tekst: Tekst;
 }
 
+export type Zone = 'ingen' | 'ns' | 'oev' | 'alle';
+
 export interface Spil {
   id: string;
   /** Spil i samme par træner samme teknik. */
@@ -51,7 +53,7 @@ export interface Spil {
   nord: string;
   syd: string;
   fordeling: string;
-  meld: { giver: string; bud: string[] };
+  meld: { zone: Zone; giver: string; bud: string[] };
   meldtekst: Tekst;
   planer: Tekst[];
   rigtig: number;

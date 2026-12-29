@@ -50,3 +50,89 @@
   border-radius: var(--radius-12);
   background: var(--accent-soft);
 }
+
+.bm-zone {
+  justify-self: start;
+  align-self: start;
+  margin: 0;
+  padding: var(--space-4) var(--space-12);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.bm-zone[data-i-zonen] {
+  border-color: var(--card-red);
+}
+
+/* Viften: Nord og Syd får hele bordets bredde, og kortene står i en bue med samme afstand. */
+.sp-kortbord.bm-bord .sp-nord,
+.sp-kortbord.bm-bord .sp-syd {
+  justify-self: stretch;
+  justify-items: center;
+  width: 100%;
+}
+
+.sp-vifte.bm-vifte {
+  --bm-b: 62px;
+  display: block;
+  position: relative;
+  /* Plads til, at de yderste kort hælder ud. */
+  width: min(100% - 44px, var(--bm-b) + var(--bm-mellemrum) * 30px);
+  height: 146px;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.sp-vifte.bm-vifte .sp-vkort {
+  position: absolute;
+  left: calc((100% - var(--bm-b)) * var(--bm-i) / max(var(--bm-mellemrum), 1));
+  top: calc(32px + var(--bm-t) * var(--bm-t) * 0.55px);
+  width: var(--bm-b);
+  height: 92px;
+  transform: rotate(calc(var(--bm-t) * 2.4deg));
+  transform-origin: 50% 100%;
+}
+
+.sp-vifte.bm-vifte .sp-vkort.sp-valgt {
+  top: calc(6px + var(--bm-t) * var(--bm-t) * 0.55px);
+}
+
+.bm-vifte .sp-vflade {
+  width: var(--bm-b);
+  box-shadow: -1px 0 4px rgb(0 0 0 / 25%);
+}
+
+.bm-vifte .sp-vhj {
+  top: var(--space-4);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+/* Kort, der ikke må spilles, er kun dæmpet i den hånd, der har turen. */
+.sp-vifte.bm-vifte:not([data-aktiv]) .sp-vkort:disabled .sp-vflade {
+  background: var(--card-face);
+}
+
+.sp-vifte.bm-vifte:not([data-aktiv]) .sp-vkort:disabled .sp-vbillede {
+  filter: none;
+}
+
+/* Smal telefon (320 px): mindre kort og mindre hældning, så hele "10" kan ses. */
+@media (max-width: 359.98px) {
+  .sp-vifte.bm-vifte {
+    --bm-b: 52px;
+    width: min(100% - 24px, var(--bm-b) + var(--bm-mellemrum) * 30px);
+  }
+
+  .sp-vifte.bm-vifte .sp-vkort {
+    transform: rotate(calc(var(--bm-t) * 1.6deg));
+  }
+
+  .bm-vifte .sp-vhj {
+    left: 0;
+    font-size: 0.9rem;
+    letter-spacing: -0.1em;
+  }
+}

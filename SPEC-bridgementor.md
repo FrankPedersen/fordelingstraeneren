@@ -78,6 +78,13 @@ I første udkast af denne spec foreslog jeg, at appen automatisk bremsede alle t
 
 `content/bridgementor.json`, pr. spil: id, par, niveau, giver, zone, kontrakt, fordeling (PBN), udspil, meldinger med forklaring, planvalg og rigtig plan, kritiske stillinger (betingelse, stoppede kort, forklaring), hints (betingelse, da/en), læringspunkter (id, titel, tekst). Lagring som valgfrit felt i `spilplan:v1` (løste spil, punkter, kasse og forfaldsdag) med validering i `storage.ts`.
 
+## 6a. Vifte og zone (godkendt af Frank 29. december 2026 efter skitse)
+
+- Nords og Syds hænder står som spillekort (samme kortflader og billedkort som Dagens spil) i én bue pr. hånd, sorteret ♠♥♦♣ og højt til lavt.
+- Kortene ligger tæt (ca. 15-30 px synlig strimmel), så første tryk løfter kortet, og andet tryk spiller det. Det gælder også mus og tastatur.
+- Kort, der ikke må spilles, er kun dæmpet i den hånd, der har turen.
+- Hvert spil har en zonestilling (`meld.zone`: ingen, ns, oev eller alle), vist over bordet og ved meldingerne. Rød kant betyder, at mindst ét par er i zonen. Zonen ændrer ikke spilføringen, og meldeforløbene er uændrede.
+
 ## 7. Kritisk gennemgang
 
 | Indvending | Svar |
@@ -113,6 +120,6 @@ I første udkast af denne spec foreslog jeg, at appen automatisk bremsede alle t
 - Et trumfudspil stoppes først, når bordet ellers får færre trumfer end de trumfninger, der mangler. En enkelt trumfrunde er derfor tilladt.
 - Hintene er tre faste tekster pr. spil. Er det kritiske øjeblik forbi, siger trin 3 det i stedet.
 - "Det gjorde du" viser farvernes rækkefølge, antal trumfudspil, bordets trumfninger og stoppene.
-- Feltet `zone` fra datamodellen er udeladt (alle spil er uden for zonen som udgangspunkt, og ingen forklaring bruger den).
+- Zonen står som `meld.zone` (afsnit 6a). Ingen forklaring bruger den.
 - Lagringen er det valgfrie felt `bridgementor` i `spilplan:v1` (ingen ny skemaversion).
 - Spillet har intet kort på Spilplans forside; det nås fra feltet under Viden på `#spilplan/bridgementor`.
