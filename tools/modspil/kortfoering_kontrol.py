@@ -6,15 +6,19 @@
 Hver opgave regnes over 1.000 fordelinger, som passer med meldinger, udspilsaftaler, spillede kort og renoncer (eller
 over alle, når der findes færre). En
 opgave godkendes, når de rigtige kort er klart bedre end de andre, og når et andet seed og de løse krav (kun point og
-længder) peger på det samme kort. Opgaver med `noegle` (Tæl spilføreren ned) er ren udledning (`optael.py`). Kræver endplay 0.5.12 og numpy.
+længder) peger på det samme kort. Opgaver med `noegle` (Tæl spilføreren ned) er ren udledning (`optael.py`),
+og opgaver med `aaben` (alle fire hænder er åbne) er dobbeltdummy på det ene spil. Kræver endplay 0.5.12 og numpy.
 """
 import argparse
 import json
 import sys
 from multiprocessing import Pool
 
+from endplay.dds import solve_board
+
+from aaben_soeg import i_foelge
 from forloeb import FORLOEB
-from kf import FARVER, FIL, HP, facit, hp, indhold, kort, laengde, passer, regn, skriv, spil_igennem, trumf
+from kf import FARVER, FIL, HP, PLADSER, bord, facit, hp, indhold, kort, laengde, navn, passer, regn, skriv, spil_igennem, trumf
 from optael import udled
 
 ANTAL = 1000
@@ -71,8 +75,36 @@ def optaelling(o, fl):
     return fejl, facit_
 
 
+def aabne_kort(o):
+    """Form 3: nøglekortet (eller kort i følge) tager mindst ét stik mere end alle andre kort."""
+    makker = 'W' if o['plads'] == 'E' else 'E'
+    h = {'N': kort(o['nord']), 'S': kort(o['eksempel']['syd']), o['plads']: kort(o['dig']), makker: kort(o['eksempel']['makker'])}
+    fejl = []
+    if len({len(v) for v in h.values()}) != 1 or len(set(sum(h.values(), []))) != 4 * len(h['N']):
+        fejl.append('hænderne passer ikke sammen')
+    p, igang = o['aaben']['leder'], []
+    for k in o['spillet']:
+        h[p].remove(k)
+        igang.append((p, k))
+        p = PLADSER[(PLADSER.index(p) + 1) % 4]
+    if p != o['plads']:
+        fejl.append(f'{p} er i tur')
+    fuld = {p: h[p] + [k for q, k in igang if q == p] for p in PLADSER}
+    v = {navn(c): n for c, n in solve_board(bord(fuld, set(), igang, o['aaben']['leder'], o['aaben']['trumf']))}
+    bedst = max(v.values())
+    rigtige = [k for k in v if v[k] == bedst]
+    if len(rigtige) == len(v) or not i_foelge(rigtige, [k for q in PLADSER if q != o['plads'] for k in fuld[q]]):
+        fejl.append(f'ikke ét rigtigt kort: {v}')
+    tal = [dict(kort=k, stik=n, bet=0, rigtig=n == bedst) for k, n in sorted(v.items(), key=lambda x: (-x[1], 'SHDC'.index(x[0][0]), 'AKQJT98765432'.index(x[0][1])))]
+    if o['tal'] and o['tal'] != tal:
+        fejl.append('tallene i filen passer ikke')
+    return o['id'], fejl, tal, o['eksempel']
+
+
 def et(arg):
     o, tjek = arg
+    if 'aaben' in o:
+        return aabne_kort(o)
     fl = FORLOEB[o['forloeb']]
     fejl = lovlig(o)
     if fejl:

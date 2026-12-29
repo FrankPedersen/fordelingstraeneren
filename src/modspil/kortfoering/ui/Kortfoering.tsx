@@ -12,7 +12,7 @@ import { Info, InfoList } from '../../../ui/Info';
 import { SuitText } from '../../../ui/SuitText';
 import { meldingTekst } from '../../model/meldinger';
 import type { MsSaved } from '../../storage';
-import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, opgaverI, raekker, situationen, type Hos, type Opgave, type Situation } from '../kortfoering';
+import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, kortene, opgaverI, raekker, situationen, type Hos, type Opgave, type Situation } from '../kortfoering';
 import { iAlt, makkersHp, sikreStik, svarTal, udfyldt } from '../optaelling';
 import { TK } from '../tekster';
 import '../../../spilplan/ui/spilplan.css';
@@ -160,18 +160,19 @@ function Bord({ o, aabent }: { o: Opgave; aabent: boolean }) {
   const alle = useMemo(() => eksemplet(o), [o]);
   const rolle = (p: Spiller) => (p === o.plads ? TK.dig() : TK.makker());
   const haand = (p: Spiller) => {
+    if (o.aaben) return <HaandTekst kort={alle[p].filter((k) => !o.spillet.includes(k))} />;
     if (aabent) return <HaandTekst kort={alle[p]} />;
     if (p === 'N') return <HaandTekst kort={s.nord} />;
     if (p === o.plads) return <HaandTekst kort={s.dig} />;
     return <span className="sp-skjult">{TK.kort(s.antal[p])}</span>;
   };
   const felt = (p: Spiller) => {
-    const lagt = aabent ? undefined : s.igang.find((x) => x.spiller === p);
+    const lagt = aabent && !o.aaben ? undefined : s.igang.find((x) => x.spiller === p);
     return lagt ? <FeltKort kort={kortNavn(lagt.kort)} /> : TK.bogstav(p);
   };
   return (
     <section className="card sp-bordkort sp-spilbord kf-bord">
-      <figure className="sp-bord" aria-label={aabent ? TK.bordAlle() : TK.bord()}>
+      <figure className="sp-bord" aria-label={aabent && !o.aaben ? TK.bordAlle() : TK.bord()}>
         <div className="sp-plads sp-nord">
           <span className="sp-navn">{TK.bordet()}</span>
           {haand('N')}
@@ -346,7 +347,7 @@ function VaelgKort({ o, s, onSvar }: { o: Opgave; s: Situation; onSvar(kort: Kor
 
 const Status = ({ o, s }: { o: Opgave; s: Situation }) => (
   <p>
-    <SuitText text={TK.status(forloebet(o).kontrakt, s.modspil, s.krav)} />
+    <SuitText text={o.aaben ? TK.statusAaben(o.aaben.trumf, s.krav, kortene(o.dig).length) : TK.status(forloebet(o).kontrakt, s.modspil, s.krav)} />
   </p>
 );
 
@@ -377,7 +378,7 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
       <div className="cols sp-opgave">
         <div className="wide-left">
           <BoardColumn>
-            <Meldinger o={o} />
+            {!o.aaben && <Meldinger o={o} />}
             <Bord o={o} aabent={svaret !== null} />
           </BoardColumn>
         </div>
@@ -447,7 +448,7 @@ function Facit({ o, kort, rigtigt, xp }: { o: Opgave } & Svaret) {
           <table className="sp-tabel kf-tal">
             <thead>
               <tr>
-                {TK.kol().map((k) => (
+                {(o.aaben ? TK.kolAaben() : TK.kol()).map((k) => (
                   <th key={k} scope="col">
                     {k}
                   </th>
@@ -462,14 +463,14 @@ function Facit({ o, kort, rigtigt, xp }: { o: Opgave } & Svaret) {
                     <SuitText text={flereKort(r.kort)} />
                     {kort && r.kort.includes(kort) && <span className="sp-note"> · {TK.dit()}</span>}
                   </th>
-                  <td className="sp-tal">{TK.snit(r.stik)}</td>
-                  <td className="sp-tal">{TK.procent(r.bet)}</td>
+                  <td className="sp-tal">{o.aaben ? r.stik : TK.snit(r.stik)}</td>
+                  {!o.aaben && <td className="sp-tal">{TK.procent(r.bet)}</td>}
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="sp-note">
-            {TK.regnet(o.eksempel.af)} {TK.eksempel(o.eksempel.afgoer)}
+            {o.aaben ? TK.regnetAaben() : `${TK.regnet(o.eksempel.af)} ${TK.eksempel(o.eksempel.afgoer)}`}
           </p>
         </>
       )}

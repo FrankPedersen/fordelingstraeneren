@@ -4,7 +4,7 @@ import data from '../content/kortfoering.json';
 
 /**
  * Kortføring i modspil (docs/specs/SPEC-kortfoering-i-modspil.md): en modspiller skal vælge ét kort med to skjulte
- * hænder. `tal` og `eksempel` er skrevet af `tools/modspil/kortfoering_kontrol.py` (dobbeltdummy over 1.000
+ * hænder, eller i de sidste temaer med åbne kort. `tal` og `eksempel` er skrevet af `tools/modspil/kortfoering_kontrol.py` (dobbeltdummy over 1.000
  * fordelinger, der passer med meldinger, udspil og spillede kort) og rettes aldrig i hånden. Syd er altid spilfører,
  * og Vest spiller ud.
  */
@@ -21,9 +21,13 @@ export type TemaId =
   | 'optaelling'
   | 'daek'
   | 'haand'
-  | 'afblokering';
+  | 'afblokering'
+  | 'merrimac'
+  | 'kup'
+  | 'udgang'
+  | 'garder';
 
-/** Ét lovligt kort: modspillets stik i snit, chancen for bet i procent, og om kortet er et af de rigtige. */
+/** Ét lovligt kort: modspillets stik i snit, chancen for bet i procent (0 med åbne kort), og om kortet er et af de rigtige. */
 export interface KortTal {
   kort: Kort;
   stik: number;
@@ -39,9 +43,12 @@ export interface Opgave {
   tema: TemaId;
   /** Et modeksempel: teknikken ligner det rigtige, men et andet kort er bedre. */
   nej?: boolean;
+  /** Tom med åbne kort. */
   forloeb: string;
+  /** Åbne kort: en slutstilling uden meldinger, hvor alle fire hænder ses. `spillet` er stikket i gang, som `leder` begyndte. */
+  aaben?: { trumf: string | null; leder: Spiller };
   plads: Modspiller;
-  /** Nords og brugerens hånd fra start (13 kort, "AK2.QJ3.…" i ♠ ♥ ♦ ♣). */
+  /** Nords og brugerens hånd fra start (13 kort, med åbne kort dem, der er tilbage før stikket; "AK2.QJ3.…" i ♠ ♥ ♦ ♣). */
   nord: string;
   dig: string;
   spillet: Kort[];
@@ -123,6 +130,26 @@ export const TEMAER: { id: TemaId; navn: Tekst; tekst: Tekst }[] = [
     navn: { da: 'Afblokering', en: 'Unblocking' },
     tekst: { da: 'Et højt kort lægges væk, så makkers farve kan løbe.', en: 'A high card is played early, so partner’s suit can run.' },
   },
+  {
+    id: 'merrimac',
+    navn: { da: 'Merrimac-kup', en: 'Merrimac coup' },
+    tekst: { da: 'Kongen ofres for at fjerne bordets eneste indgang.', en: 'The king is sacrificed to remove dummy’s only entry.' },
+  },
+  {
+    id: 'kup',
+    navn: { da: 'Krokodillekup og Deschapelles', en: 'Crocodile and Deschapelles coups' },
+    tekst: { da: 'Åbne kort: makkers honnør overtages, eller din egen ofres.', en: 'Open cards: partner’s honour is overtaken, or your own is sacrificed.' },
+  },
+  {
+    id: 'udgang',
+    navn: { da: 'Udgangskort', en: 'Exit cards' },
+    tekst: { da: 'Åbne kort: et kort at komme ud med uden at forære et stik væk.', en: 'Open cards: a card to get off lead with without giving a trick away.' },
+  },
+  {
+    id: 'garder',
+    navn: { da: 'Garder mod skvis', en: 'Guards against a squeeze' },
+    tekst: { da: 'Åbne kort: du beholder den farve, som makker ikke kan passe på.', en: 'Open cards: you keep the suit that partner cannot guard.' },
+  },
 ];
 
 export const XP_FOR_KORTFOERING = 10;
@@ -135,7 +162,7 @@ const RANG = 'AKQJT98765432';
 const ORDEN: readonly Spiller[] = ['N', 'E', 'S', 'W'];
 export const makkerAf = (p: Modspiller): Modspiller => (p === 'E' ? 'W' : 'E');
 export const kortene = (haand: string): Kort[] => haand.split('.').flatMap((s, i) => [...s].map((r) => `${FARVER[i]}${r}` as Kort));
-export const trumfen = (o: Opgave) => (forloebet(o).kontrakt.endsWith('NT') ? null : forloebet(o).kontrakt[1]);
+export const trumfen = (o: Opgave) => (o.aaben ? o.aaben.trumf : forloebet(o).kontrakt.endsWith('NT') ? null : forloebet(o).kontrakt[1]);
 
 export interface Lagt {
   spiller: Spiller;
@@ -157,7 +184,7 @@ export interface Situation {
   stik: Lagt[][];
   igang: Lagt[];
   tur: Spiller;
-  /** Modspillets stik indtil nu, og hvor mange der skal til for at sætte kontrakten. */
+  /** Modspillets stik indtil nu, og hvor mange der skal til for at sætte kontrakten (med åbne kort: dem, der kan tages). */
   modspil: number;
   krav: number;
   /** De kort, der er tilbage hos bordet og brugeren. */
@@ -173,9 +200,10 @@ export function situationen(o: Opgave): Situation {
   const trumf = trumfen(o);
   const stik: Lagt[][] = [];
   let igang: Lagt[] = [];
-  let leder: Spiller = 'W';
+  let leder: Spiller = o.aaben?.leder ?? 'W';
   let modspil = 0;
-  const antal: Record<Spiller, number> = { N: 13, E: 13, S: 13, W: 13 };
+  const fra = kortene(o.dig).length;
+  const antal: Record<Spiller, number> = { N: fra, E: fra, S: fra, W: fra };
   for (const kort of o.spillet) {
     const spiller = ORDEN[(ORDEN.indexOf(leder) + igang.length) % 4];
     igang.push({ spiller, kort });
@@ -195,7 +223,7 @@ export function situationen(o: Opgave): Situation {
     igang,
     tur: ORDEN[(ORDEN.indexOf(leder) + igang.length) % 4],
     modspil,
-    krav: 8 - Number(forloebet(o).kontrakt[0]),
+    krav: o.aaben ? Math.max(...o.tal.map((t) => t.stik)) : 8 - Number(forloebet(o).kontrakt[0]),
     nord: tilbage(o.nord),
     dig,
     antal,

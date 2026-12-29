@@ -9,7 +9,7 @@ const kontrakten = (k: string) => (k.endsWith('NT') ? k : `${k[0]}${'♠♥♦�
 /** Al ordlyd på Kortføring-skærmen, på dansk og engelsk. */
 export const TK = {
   titel: () => tx('Kortføring', 'Card play'),
-  intro: () => tx('Du er modspiller og vælger ét kort. To hænder er skjulte som ved bordet.', 'You are a defender and choose one card. Two hands are hidden, as at the table.'),
+  intro: () => tx('Du er modspiller og vælger ét kort. To hænder er skjulte som ved bordet, og i tre temaer er alle fire åbne.', 'You are a defender and choose one card. Two hands are hidden, as at the table, and in three themes all four are open.'),
   loest: (n: number, af: number) => tx(`${n} af ${af} løst`, `${n} of ${af} solved`),
   aabn: () => tx('Vælg tema', 'Choose a theme'),
   naesteUloeste: (n: number) => (n === 0 ? tx('Start med første opgave', 'Start with the first problem') : tx('Fortsæt med næste opgave', 'Continue with the next problem')),
@@ -33,6 +33,11 @@ export const TK = {
     tx(
       `${kontrakten(kontrakt)} af Syd. Modspillet har ${har} stik og skal have ${krav} for at sætte kontrakten.`,
       `${kontrakten(kontrakt)} by South. The defence has ${har} ${har === 1 ? 'trick' : 'tricks'} and needs ${krav} to beat the contract.`,
+    ),
+  statusAaben: (trumf: string | null, krav: number, af: number) =>
+    tx(
+      `Alle fire hænder er åbne, og ${trumf ? `${'♠♥♦♣'['SHDC'.indexOf(trumf)]} er trumf` : 'der er ingen trumf'}. Modspillet kan tage ${krav} af de sidste ${af} stik.`,
+      `All four hands are open, and ${trumf ? `${'♠♥♦♣'['SHDC'.indexOf(trumf)]} is trumps` : 'there are no trumps'}. The defence can take ${krav} of the last ${af} tricks.`,
     ),
   spoergsmaal: (udspil: boolean) => (udspil ? tx('Du er inde. Hvilket kort spiller du?', 'You have the lead. Which card do you play?') : tx('Hvilket kort lægger du?', 'Which card do you play?')),
   // Planlægning i stik 1
@@ -75,6 +80,8 @@ export const TK = {
   modeksempel: () => tx('Undtagelse fra reglen', 'Exception to the rule'),
   tabel: () => tx('Dine kort i tal', 'Your cards in numbers'),
   kol: () => [tx('Kort', 'Card'), tx('Stik i snit', 'Tricks on average'), tx('Bet', 'Contract beaten')] as const,
+  kolAaben: () => [tx('Kort', 'Card'), tx('Modspillets stik', 'Defence’s tricks')] as const,
+  regnetAaben: () => tx('Regnet med bedste spil fra alle fire hænder.', 'Computed with best play from all four hands.'),
   snit: (n: number) => formatDecimal(n, 1),
   procent: (n: number) => (getLang() === 'en' ? `${n}%` : `${n} %`),
   dit: () => tx('dit kort', 'your card'),
@@ -105,6 +112,14 @@ export const TK = {
       text: tx(
         'Hvert kort er spillet til ende med bedste spil fra alle fire hænder i 1.000 fordelinger, der passer med det, du kan se. Et kort er rigtigt, når det ligger under 0,1 stik fra det bedste og giver næsten samme chance for bet.',
         'Every card is played out with best play from all four hands in 1,000 deals that fit what you can see. A card is right when it is less than 0.1 tricks from the best and gives almost the same chance of beating the contract.',
+      ),
+    },
+    {
+      id: 'aabne',
+      title: tx('Hvorfor er nogle opgaver med åbne kort?', 'Why are some problems with open cards?'),
+      text: tx(
+        'Krokodillekup, Deschapelles, udgangskort og garder afgøres i slutspillet, hvor kortene ofte er talt op. Dér ses alle fire hænder, og ét kort giver mindst ét stik mere end de andre.',
+        'Crocodile and Deschapelles coups, exit cards and guards are decided in the ending, where the cards have often been counted. There you see all four hands, and one card gives at least one trick more than the others.',
       ),
     },
     {

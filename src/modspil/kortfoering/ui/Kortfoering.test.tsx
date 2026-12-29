@@ -170,3 +170,21 @@ describe('Kortføring: Tæl spilføreren ned', () => {
     expect(document.querySelectorAll('.kf-laengde')).toHaveLength(4);
   });
 });
+
+describe('Kortføring: åbne kort', () => {
+  const p = OPGAVER.find((x) => x.id === 'ku2')!;
+
+  it('viser alle fire hænder og stikket i gang uden meldinger, og facit har modspillets stik uden bet', () => {
+    render(<Ramme start={defaultMsSaved()} />);
+    aabn(p.id);
+    expect(document.querySelectorAll('.sp-skjult')).toHaveLength(0);
+    expect(document.querySelector('.ms-meldeskema')).toBeNull();
+    expect(screen.getByText('Alle fire hænder er åbne, og der er ingen trumf. Modspillet kan tage 2 af de sidste 3 stik.')).toBeTruthy();
+    fireEvent.click(kortknap(p, true));
+    fireEvent.click(knap('Svar'));
+    expect(screen.getByRole('heading', { name: '✓ Rigtigt · +10 XP' })).toBeTruthy();
+    expect(screen.getAllByRole('columnheader').map((x) => x.textContent)).toEqual(['Kort', 'Modspillets stik']);
+    expect(screen.getByText('Regnet med bedste spil fra alle fire hænder.')).toBeTruthy();
+    expect(gemt.kortfoering).toEqual(['ku2']);
+  });
+});
