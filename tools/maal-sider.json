@@ -24,6 +24,8 @@
     {"navn": "Spilplan, opgave", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}], "vent": "button.btn"},
     {"navn": "Spilplan, facit", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}, {"klik": "button.btn", "tekst": "Træk trumf nu"}, {"vent": "button.btn", "tekst": "Spil spillet selv"}]},
     {"navn": "Spil spillet selv", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}, {"klik": "button.btn", "tekst": "Træk trumf nu"}, {"klik": "button.btn", "tekst": "Spil spillet selv"}]},
+    {"navn": "Tæl modspillerne ud, stik", "sti": "#spilplan", "klik": ["button[data-optaelling=o05]"], "vent": "button.btn.primary"},
+    {"navn": "Tæl modspillerne ud, stop", "sti": "#spilplan", "klik": ["button[data-optaelling=o05]", {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}], "vent": "input[type=number]"},
     {"navn": "en ⓘ åben", "sti": "#fordeling", "klik": ["button.info-btn"], "vent": "button.info-btn[aria-expanded=true]"}
   ]
 }

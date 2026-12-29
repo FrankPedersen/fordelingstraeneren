@@ -99,6 +99,8 @@ export interface SpSaved {
   teknikker?: string[];
   /** Hele spil (SPEC-hele-spil.md): id'erne på de vundne spil. Valgfrit felt. */
   helespil?: string[];
+  /** Løste spil i Tæl modspillerne ud (SPEC-taelmodspillerne.md). */
+  optaelling?: string[];
   /** Hvem har travlt?: id'erne på de spil, der er besvaret rigtigt. Valgfrit felt. */
   travlt?: string[];
   /** Dagens spil: datoen og Nord–Syds stik i dagens første forsøg. Valgfrit felt. */
@@ -228,8 +230,9 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
   const bogensSpil = list<number>('bogensSpil', raw.bogensSpil, (v) => BOGENS_SPIL.includes(v as number));
 
   // Valgfrit felt: det kontrolleres kun, når det findes.
-  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, skvis: skvisIn, trumf: trumfIn, blokade: blokadeIn, travlt: travltIn, dagens: dagensIn, ...rest } = raw;
+  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, optaelling: optaellingIn, skvis: skvisIn, trumf: trumfIn, blokade: blokadeIn, travlt: travltIn, dagens: dagensIn, ...rest } = raw;
   const helespil = helespilIn === undefined ? [] : [...new Set(list<string>('helespil', helespilIn, (v) => typeof v === 'string' && /^h\d$/.test(v)))];
+  const optaelling = optaellingIn === undefined ? [] : [...new Set(list<string>('optaelling', optaellingIn, (v) => typeof v === 'string' && /^o\d\d$/.test(v)))];
   const teknikker = teknikkerIn === undefined ? [] : [...new Set(list<string>('teknikker', teknikkerIn, (v) => typeof v === 'string' && /^t\d{2}$/.test(v)))];
   const travlt = travltIn === undefined ? [] : [...new Set(list<string>('travlt', travltIn, (v) => typeof v === 'string' && /^[fhtr]\d{1,2}$/.test(v)))];
   const skvis = skvisIn === undefined ? [] : [...new Set(list<number>('skvis', skvisIn, (v) => [1, 2, 3, 4].includes(v as number)))];
@@ -251,6 +254,7 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
     ...(lastExport ? { lastExport } : {}),
     ...(teknikker.length ? { teknikker } : {}),
     ...(helespil.length ? { helespil } : {}),
+    ...(optaelling.length ? { optaelling } : {}),
     ...(skvis.length ? { skvis } : {}),
     ...(trumf.length ? { trumf } : {}),
     ...(blokade.length ? { blokade } : {}),

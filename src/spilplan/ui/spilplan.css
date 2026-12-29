@@ -1193,3 +1193,68 @@ tr.sp-trumf > * {
   justify-self: start;
   align-self: flex-start;
 }
+
+/* Tæl modspillerne ud (SPEC-taelmodspillerne.md). */
+.sp-meldinger {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.sp-meldinger caption {
+  color: var(--muted);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--letter-eyebrow);
+  text-transform: uppercase;
+}
+
+.sp-meldinger th {
+  color: var(--muted);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+}
+
+.sp-meldinger td,
+.sp-meldinger th {
+  padding: var(--space-2) var(--space-4);
+}
+
+.sp-talsvarene {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.sp-talsvar {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  font-weight: 600;
+}
+
+.sp-talsvar input {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+
+.sp-trumfsvar .btn[aria-pressed='true'] {
+  border: 2px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.sp-laengder,
+.sp-stikliste {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding-inline-start: var(--space-20);
+}

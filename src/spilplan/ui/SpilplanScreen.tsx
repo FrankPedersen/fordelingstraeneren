@@ -22,6 +22,7 @@ import { Teknikker, TeknikKort } from '../teknikker/ui/Teknikker';
 import { Blokade, BlokadeKort } from '../blokade/ui/Blokade';
 import { Trumf, TrumfKort } from '../trumf/ui/Trumf';
 import { HeleSpil, HeleSpilKort } from '../helespil/ui/HeleSpil';
+import { Optaelling, OptaellingKort } from '../optaelling/ui/Optaelling';
 import { Opgave } from './Opgave';
 import { T } from './tekster';
 import '../../farvebehandling/ui/tokens.css';
@@ -66,7 +67,7 @@ export function downloadSpExport(saved: SpSaved, now = Date.now()): string {
   return today;
 }
 
-type View = 'home' | 'session' | 'settings' | 'teknikker' | 'helespil' | 'skvis' | 'trumf' | 'blokade' | 'travlt' | 'dagens';
+type View = 'home' | 'session' | 'settings' | 'teknikker' | 'helespil' | 'optaelling' | 'skvis' | 'trumf' | 'blokade' | 'travlt' | 'dagens';
 
 /** Sporets adresse (#spilplan); underskærmene er #spilplan/session og #spilplan/indstillinger. */
 const SPOR = 'spilplan';
@@ -99,12 +100,14 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   const [teknikStart, setTeknikStart] = useState(0);
   /** Spillet, Hele spil åbner med. */
   const [heltStart, setHeltStart] = useState(0);
+  /** Spillet, Tæl modspillerne ud åbner med. */
+  const [taelStart, setTaelStart] = useState(0);
   /** Spillet, Træk trumf eller vent? åbner med. */
   const [trumfStart, setTrumfStart] = useState(0);
   const [blokadeStart, setBlokadeStart] = useState(0);
   /** Lektionen, Skvisskolen står på. */
   const [lektion, setLektion] = useState(1);
-  const view: View = under === 'indstillinger' ? 'settings' : under === 'teknikker' ? 'teknikker' : under === 'helespil' ? 'helespil' : under === 'skvis' ? 'skvis' : under === 'trumf' ? 'trumf' : under === 'blokade' ? 'blokade' : under === 'travlt' ? 'travlt' : under === 'dagens' ? 'dagens' : under === 'session' && (session || venter) ? 'session' : 'home';
+  const view: View = under === 'indstillinger' ? 'settings' : under === 'teknikker' ? 'teknikker' : under === 'helespil' ? 'helespil' : under === 'optaelling' ? 'optaelling' : under === 'skvis' ? 'skvis' : under === 'trumf' ? 'trumf' : under === 'blokade' ? 'blokade' : under === 'travlt' ? 'travlt' : under === 'dagens' ? 'dagens' : under === 'session' && (session || venter) ? 'session' : 'home';
   const savedRef = useRef(saved);
   savedRef.current = saved;
 
@@ -215,6 +218,8 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
         onTilbage={() => gaaTil(SPOR)}
       />
     );
+  } else if (view === 'optaelling') {
+    indhold = <Optaelling key={taelStart} saved={saved} update={update} start={taelStart} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'helespil') {
     indhold = <HeleSpil key={heltStart} saved={saved} update={update} start={heltStart} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'session') {
@@ -282,6 +287,10 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
           aabn(`${SPOR}/skvis`);
           window.scrollTo(0, 0);
         }}
+        onTael={(i) => {
+          setTaelStart(i);
+          aabn(`${SPOR}/optaelling`);
+        }}
         onHelt={(i) => {
           setHeltStart(i);
           aabn(`${SPOR}/helespil`);
@@ -302,7 +311,7 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   return (
     <Ramme
       vis={frame}
-      className={`screen sp-screen${view === 'session' || view === 'teknikker' || view === 'helespil' || view === 'skvis' || view === 'trumf' || view === 'blokade' || view === 'travlt' || view === 'dagens' ? ' wide-screen' : ''}`}
+      className={`screen sp-screen${view === 'session' || view === 'teknikker' || view === 'helespil' || view === 'optaelling' || view === 'skvis' || view === 'trumf' || view === 'blokade' || view === 'travlt' || view === 'dagens' ? ' wide-screen' : ''}`}
       skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
     >
       {failed && (
@@ -333,6 +342,7 @@ interface ForsideProps {
   onStart(valg: SpValg): void;
   onTeknikker(index: number): void;
   onHelt(index: number): void;
+  onTael(index: number): void;
   onSettings(): void;
   onSkvis(lektion: number): void;
   onTrumf(index: number): void;
@@ -341,7 +351,7 @@ interface ForsideProps {
 }
 
 /** Sporets forside (board 1 og 13): hovedet, streak, XP og repetition, I dag, Vælg selv, Bogens regel og Indstillinger. */
-function Forside({ saved, update, onStart, onTeknikker, onHelt, onSkvis, onTrumf, onBlokade, onTravlt, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onTeknikker, onHelt, onTael, onSkvis, onTrumf, onBlokade, onTravlt, onSettings }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const tilRepetition = forfaldne(saved, today);
@@ -413,6 +423,7 @@ function Forside({ saved, update, onStart, onTeknikker, onHelt, onSkvis, onTrumf
         <SkvisKort saved={saved} onAabn={onSkvis} />
         <TeknikKort saved={saved} onAabn={onTeknikker} />
         <HeleSpilKort saved={saved} onAabn={onHelt} />
+        <OptaellingKort saved={saved} onAabn={onTael} />
       </div>
       <section className={`card sp-regel ${SPALTE.venstre}`} aria-labelledby="sp-bogens-regel">
         <div className="with-info">
