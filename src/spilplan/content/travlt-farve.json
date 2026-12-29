@@ -1,0 +1,603 @@
+{
+ "kilde": "tools/spilplan/travlt_farve.py",
+ "spil": [
+  {
+   "id": "f7",
+   "type": "farlig",
+   "negativ": false,
+   "kontrakt": "4S",
+   "pbn": "N:KQ54.A3.AJ84.962 872.7654.Q62.JT3 AJT93.K2.KT3.K75 6.QJT98.975.AQ84",
+   "udspil": "HQ",
+   "sekvens": true,
+   "stik": [
+    [
+     "HQ",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 1,
+   "plan": 0,
+   "spm": {
+    "da": "Vest har ♣E. Hvilken modspiller må ikke komme ind?",
+    "en": "West has the ♣A. Which defender must not get the lead?"
+   },
+   "svar": [
+    {
+     "da": "Vest",
+     "en": "West"
+    },
+    {
+     "da": "Øst",
+     "en": "East"
+    },
+    {
+     "da": "Det er lige meget",
+     "en": "It does not matter"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♦B fra bordet (kun Vest kan få stik på damen)",
+      "en": "Draw trumps, then the ♦J from dummy (only West can win the queen)"
+     },
+     "holdt": 946,
+     "vist": 11
+    },
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♦10 fra hånden (kun Øst kan få stik på damen)",
+      "en": "Draw trumps, then the ♦10 from hand (only East can win the queen)"
+     },
+     "holdt": 588,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "H",
+    "A": "C",
+    "B": "D",
+    "C": "S"
+   }
+  },
+  {
+   "id": "f8",
+   "type": "farlig",
+   "negativ": false,
+   "kontrakt": "4H",
+   "pbn": "N:A3.KQ54.942.AJ75 T75.8762.Q7.Q632 K2.AJT93.K83.KT4 QJ9864..AJT65.98",
+   "udspil": "SQ",
+   "sekvens": true,
+   "stik": [
+    [
+     "SQ",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 1,
+   "plan": 0,
+   "spm": {
+    "da": "Vest har ♦E. Hvilken modspiller må ikke komme ind?",
+    "en": "West has the ♦A. Which defender must not get the lead?"
+   },
+   "svar": [
+    {
+     "da": "Vest",
+     "en": "West"
+    },
+    {
+     "da": "Øst",
+     "en": "East"
+    },
+    {
+     "da": "Det er lige meget",
+     "en": "It does not matter"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♣B fra bordet (kun Vest kan få stik på damen)",
+      "en": "Draw trumps, then the ♣J from dummy (only West can win the queen)"
+     },
+     "holdt": 934,
+     "vist": 11
+    },
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♣10 fra hånden (kun Øst kan få stik på damen)",
+      "en": "Draw trumps, then the ♣10 from hand (only East can win the queen)"
+     },
+     "holdt": 595,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "D",
+    "B": "C",
+    "C": "H"
+   }
+  },
+  {
+   "id": "f9",
+   "type": "farlig",
+   "negativ": false,
+   "kontrakt": "4H",
+   "pbn": "N:A3.KQT95.K74.AJ3 T9876.632.AQ53.7 K2.AJ84.962.KT85 QJ54.7.JT8.Q9642",
+   "udspil": "SQ",
+   "sekvens": true,
+   "stik": [
+    [
+     "SQ",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 0,
+   "plan": 1,
+   "spm": {
+    "da": "Øst har ♦E. Hvilken modspiller må ikke komme ind?",
+    "en": "East has the ♦A. Which defender must not get the lead?"
+   },
+   "svar": [
+    {
+     "da": "Vest",
+     "en": "West"
+    },
+    {
+     "da": "Øst",
+     "en": "East"
+    },
+    {
+     "da": "Det er lige meget",
+     "en": "It does not matter"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♣B fra bordet (kun Vest kan få stik på damen)",
+      "en": "Draw trumps, then the ♣J from dummy (only West can win the queen)"
+     },
+     "holdt": 677,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♣10 fra hånden (kun Øst kan få stik på damen)",
+      "en": "Draw trumps, then the ♣10 from hand (only East can win the queen)"
+     },
+     "holdt": 970,
+     "vist": 10
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "D",
+    "B": "C",
+    "C": "H"
+   }
+  },
+  {
+   "id": "f10",
+   "type": "farlig",
+   "negativ": false,
+   "kontrakt": "4S",
+   "pbn": "N:QT54.K75.A3.AJ64 8762.AT84.987.98 AKJ93.962.K2.KT5 .QJ3.QJT654.Q732",
+   "udspil": "DQ",
+   "sekvens": true,
+   "stik": [
+    [
+     "DQ",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 0,
+   "plan": 1,
+   "spm": {
+    "da": "Øst har ♥E. Hvilken modspiller må ikke komme ind?",
+    "en": "East has the ♥A. Which defender must not get the lead?"
+   },
+   "svar": [
+    {
+     "da": "Vest",
+     "en": "West"
+    },
+    {
+     "da": "Øst",
+     "en": "East"
+    },
+    {
+     "da": "Det er lige meget",
+     "en": "It does not matter"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♣B fra bordet (kun Vest kan få stik på damen)",
+      "en": "Draw trumps, then the ♣J from dummy (only West can win the queen)"
+     },
+     "holdt": 688,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "Trumfen trækkes, derefter ♣10 fra hånden (kun Øst kan få stik på damen)",
+      "en": "Draw trumps, then the ♣10 from hand (only East can win the queen)"
+     },
+     "holdt": 924,
+     "vist": 11
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "D",
+    "A": "H",
+    "B": "C",
+    "C": "S"
+   }
+  },
+  {
+   "id": "h7",
+   "type": "holdup",
+   "negativ": false,
+   "kontrakt": "4S",
+   "pbn": "N:AKT4.KQ74.AT.A87 87.AT8632.872.J5 QJ6532.9.Q53.632 9.J5.KJ964.KQT94",
+   "udspil": "CK",
+   "sekvens": true,
+   "stik": [
+    [
+     "CK",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 1,
+   "plan": 1,
+   "spm": {
+    "da": "Vest har fem ♣. Hvornår tager du ♣E?",
+    "en": "West has five ♣. When do you take the ♣A?"
+   },
+   "svar": [
+    {
+     "da": "Første gang",
+     "en": "The first time"
+    },
+    {
+     "da": "Anden gang",
+     "en": "The second time"
+    },
+    {
+     "da": "Tredje gang",
+     "en": "The third time"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♣E tages første gang",
+      "en": "Take the ♣A the first time"
+     },
+     "holdt": 475,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♣E tages anden gang",
+      "en": "Take the ♣A the second time"
+     },
+     "holdt": 1000,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "♣E tages tredje gang",
+      "en": "Take the ♣A the third time"
+     },
+     "holdt": 261,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "C",
+    "A": "D",
+    "B": "H",
+    "C": "S"
+   }
+  },
+  {
+   "id": "h8",
+   "type": "holdup",
+   "negativ": false,
+   "kontrakt": "4H",
+   "pbn": "N:863.QJ84.A8.J543 T4.T9.KT73.Q9876 A95.AK752.QJ2.AT KQJ72.63.9654.K2",
+   "udspil": "SK",
+   "sekvens": true,
+   "stik": [
+    [
+     "SK",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 1,
+   "plan": 1,
+   "spm": {
+    "da": "Vest har fem ♠. Hvornår tager du ♠E?",
+    "en": "West has five ♠. When do you take the ♠A?"
+   },
+   "svar": [
+    {
+     "da": "Første gang",
+     "en": "The first time"
+    },
+    {
+     "da": "Anden gang",
+     "en": "The second time"
+    },
+    {
+     "da": "Tredje gang",
+     "en": "The third time"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♠E tages første gang",
+      "en": "Take the ♠A the first time"
+     },
+     "holdt": 483,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♠E tages anden gang",
+      "en": "Take the ♠A the second time"
+     },
+     "holdt": 994,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "♠E tages tredje gang",
+      "en": "Take the ♠A the third time"
+     },
+     "holdt": 521,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "C",
+    "B": "D",
+    "C": "H"
+   }
+  },
+  {
+   "id": "h9",
+   "type": "holdup",
+   "negativ": false,
+   "kontrakt": "4H",
+   "pbn": "N:A53.AQ94.AJT7.K5 J9.865.Q432.AQ86 876.KJ732.6.JT93 KQT42.T.K985.742",
+   "udspil": "SK",
+   "sekvens": true,
+   "stik": [
+    [
+     "SK",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 1,
+   "plan": 1,
+   "spm": {
+    "da": "Vest har fem ♠. Hvornår tager du ♠E?",
+    "en": "West has five ♠. When do you take the ♠A?"
+   },
+   "svar": [
+    {
+     "da": "Første gang",
+     "en": "The first time"
+    },
+    {
+     "da": "Anden gang",
+     "en": "The second time"
+    },
+    {
+     "da": "Tredje gang",
+     "en": "The third time"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♠E tages første gang",
+      "en": "Take the ♠A the first time"
+     },
+     "holdt": 652,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♠E tages anden gang",
+      "en": "Take the ♠A the second time"
+     },
+     "holdt": 928,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "♠E tages tredje gang",
+      "en": "Take the ♠A the third time"
+     },
+     "holdt": 206,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "C",
+    "B": "D",
+    "C": "H"
+   }
+  },
+  {
+   "id": "h10",
+   "type": "holdup",
+   "negativ": true,
+   "kontrakt": "4H",
+   "pbn": "N:QJ8.AT9.743.AKQ7 AKT65.542.JT.JT6 974.KQJ873.A62.5 32.6.KQ985.98432",
+   "udspil": "DK",
+   "sekvens": true,
+   "stik": [
+    [
+     "DK",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 0,
+   "plan": 0,
+   "spm": {
+    "da": "Vest har fem ♦. Hvornår tager du ♦E?",
+    "en": "West has five ♦. When do you take the ♦A?"
+   },
+   "svar": [
+    {
+     "da": "Første gang",
+     "en": "The first time"
+    },
+    {
+     "da": "Anden gang",
+     "en": "The second time"
+    },
+    {
+     "da": "Tredje gang",
+     "en": "The third time"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♦E tages første gang",
+      "en": "Take the ♦A the first time"
+     },
+     "holdt": 1000,
+     "vist": 11
+    },
+    {
+     "navn": {
+      "da": "♦E tages anden gang",
+      "en": "Take the ♦A the second time"
+     },
+     "holdt": 636,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♦E tages tredje gang",
+      "en": "Take the ♦A the third time"
+     },
+     "holdt": 141,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "D",
+    "A": "C",
+    "B": "S",
+    "C": "H"
+   }
+  },
+  {
+   "id": "h11",
+   "type": "holdup",
+   "negativ": true,
+   "kontrakt": "4S",
+   "pbn": "N:984.AKJT8.632.KT KT32.9432.JT.AQ7 AQJ765.Q.A97.943 .765.KQ854.J8652",
+   "udspil": "DK",
+   "sekvens": true,
+   "stik": [
+    [
+     "DK",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 0,
+   "plan": 0,
+   "spm": {
+    "da": "Vest har fem ♦. Hvornår tager du ♦E?",
+    "en": "West has five ♦. When do you take the ♦A?"
+   },
+   "svar": [
+    {
+     "da": "Første gang",
+     "en": "The first time"
+    },
+    {
+     "da": "Anden gang",
+     "en": "The second time"
+    },
+    {
+     "da": "Tredje gang",
+     "en": "The third time"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♦E tages første gang",
+      "en": "Take the ♦A the first time"
+     },
+     "holdt": 888,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "♦E tages anden gang",
+      "en": "Take the ♦A the second time"
+     },
+     "holdt": 670,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♦E tages tredje gang",
+      "en": "Take the ♦A the third time"
+     },
+     "holdt": 367,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "D",
+    "A": "C",
+    "B": "H",
+    "C": "S"
+   }
+  }
+ ]
+}

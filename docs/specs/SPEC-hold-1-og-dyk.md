@@ -64,14 +64,14 @@ I h7–h9 skal Øst være tom for farven, når Øst kommer ind. I modeksemplerne
 
 ### 2.4 Den farlige hånd i farvekontrakt (Hvem har travlt?)
 
-Trumf dame mangler, og der kan knibes begge veje. Der knibes den vej, hvor den farlige modspiller ikke kan komme ind.
+Trumfen er uden tabere. I en sidefarve mangler damen (E B på bordet, K 10 på hånden), så knibningen kan tages begge veje, og den tages den vej, hvor den farlige modspiller ikke kan komme ind. Tabellen viser de endelige spil; hvorfor de første blev skiftet ud, står i afsnit 9.
 
 | Id | Kontrakt | Nord | Syd | Udspil | Oplyst | Farlig | Rigtig vej | Forkert vej |
 |---|---|---|---|---|---|---|---|---|
-| f7 | 4♥ | ♠109 ♥EB976 ♦D106 ♣K63 | ♠EB43 ♥K1053 ♦K8 ♣E104 | ♣D | Vest har ♦E | Øst | **93 %** | 48 % |
-| f8 | 4♠ | ♠EB984 ♥K10 ♦9532 ♣65 | ♠K1072 ♥E5 ♦K104 ♣EK32 | ♥D | Vest har ♦E | Øst | **91 %** | 73 % |
-| f9 | 4♥ | ♠E95 ♥EB53 ♦K5 ♣B632 | ♠D4 ♥K10874 ♦E32 ♣K109 | ♦D | Vest har ♣E | Øst | **87 %** | 67 % |
-| f10 | 4♥ | ♠E54 ♥EB964 ♦E107 ♣KB | ♠108 ♥K10532 ♦K6 ♣9764 | ♦D | Øst har ♣E | Vest | **99 %** | 64 % |
+| f7 | 4♠ | ♠KD54 ♥E3 ♦EB84 ♣962 | ♠EB1093 ♥K2 ♦K103 ♣K75 | ♥D | Vest har ♣E | Øst | **95 %** | 59 % |
+| f8 | 4♥ | ♠E3 ♥KD54 ♦942 ♣EB75 | ♠K2 ♥EB1093 ♦K83 ♣K104 | ♠D | Vest har ♦E | Øst | **93 %** | 60 % |
+| f9 | 4♥ | ♠E3 ♥KD1095 ♦K74 ♣EB3 | ♠K2 ♥EB84 ♦962 ♣K1085 | ♠D | Øst har ♦E | Vest | **97 %** | 68 % |
+| f10 | 4♠ | ♠D1054 ♥K75 ♦E3 ♣EB64 | ♠EKB93 ♥962 ♦K2 ♣K105 | ♦D | Øst har ♥E | Vest | **92 %** | 69 % |
 
 Esset skal være oplyst. Uden den oplysning var forskellen højst 12 procentpoint i de fem spil, der blev efterregnet, og kravet er 15. Sitet gør allerede det samme, når et spørgsmål bygger på en længde ("Vest har fem ♦").
 
@@ -176,3 +176,12 @@ Byggeriet deles i tre pull requests, én pr. øvelse. Fejlen med r1–r6 rettes 
 - I d02 og d03 er den tredje mulighed "♦E, derefter ♦K". De to forkerte muligheder er lige dårlige.
 - Årsagen er kontrolleret i 40 fordelinger pr. spil: d02 og d03 afgøres af 3-1, og d01 af 4-1, hvor der er brug for at dykke to gange.
 - `blokade_kontrol.py` kender nu farvekontrakter og muligheden `{"dyk": farve}`. Spillene k01 og v01 giver samme tal som før.
+
+### Hvem har travlt? (29. december 2026)
+
+- De første fire spil om den farlige hånd er alle skiftet ud. Knibningen lå i trumf, og med ni eller ti trumfer var det bedre at toppe trumfen (93-100 % mod 76-93 % for den vej, facit anbefalede). I flere af dem kom faren heller ikke fra den farve, spørgsmålet pegede på. Nu ligger knibningen i en sidefarve med syv kort.
+- Tredje plan til kontrol, "E og K i sidefarven" (100 fordelinger, vises ikke på siden): f7 70 %, f9 78 % og f10 72 %, mod 88, 97 og 92 % for den rigtige vej i samme prøve. f8: 44 mod 58 af 60.
+- Årsagen er kontrolleret i 60 fordelinger pr. spil: den forkerte vej går næsten kun ned, når damen sidder hos den farlige modspiller (f7: 13 af 34 holder mod 26 af 26).
+- Endelige tal med nyt seed, 1.000 fordelinger. Hold-up (første, anden, tredje gang): h7 475, 1.000, 261; h8 483, 994, 521; h9 652, 928, 206; h10 1.000, 636, 141; h11 888, 670, 367. Den farlige hånd (rigtig mod forkert vej): f7 946 mod 588, f8 934 mod 595, f9 970 mod 677, f10 924 mod 688.
+- Hold-up-fordelingerne har Vest med præcis fem kort i udspilsfarven. Årsagen er kontrolleret i 150 fordelinger pr. spil: i h7-h9 går første gang næsten kun ned, når Øst har det kort, der lukker ind (♥E, ♦K, ♣E eller ♣D).
+- Kun udspillet vises, for fordelingerne er ikke bundet til Østs kort i første stik.

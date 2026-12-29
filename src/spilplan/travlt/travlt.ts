@@ -1,13 +1,16 @@
 /**
- * Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): udspil, tempo, hold-up og den farlige hånd i 3NT. Spillene og
- * planernes tal står i content/travlt.json, skrevet af tools/spilplan/travlt.py (rettes aldrig i hånden). Her er kun
+ * Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): udspil, tempo, hold-up og den farlige hånd i 3NT, og hold-up og
+ * den farlige hånd i farvekontrakt (SPEC-hold-1-og-dyk.md). Spillene og planernes tal står i content/travlt.json og
+ * content/travlt-farve.json, skrevet af tools/spilplan/travlt.py og travlt_farve.py (rettes aldrig i hånden). Her er kun
  * modellen: stillingen efter de viste stik, runden på fire spil og forklaringerne på dansk og engelsk. Ingen skærm.
  */
 import data from '../content/travlt.json';
+import farvedata from '../content/travlt-farve.json';
 import { mulberry32 } from '../../engine/rng';
 import { haender, type Kort, type Spiller } from '../dds/dds';
 import type { Tekst } from '../model/forklaring';
-import { nyttSpil, spilKort, stikVinder, type Stilling } from '../spil/spil';
+import type { Kontrakt } from '../model/regnskab';
+import { nyttSpil, spilKort, stikVinder, trumfFra, type Stilling } from '../spil/spil';
 import { kortTekst } from '../spil/tekster';
 
 export type TravltType = 'farlig' | 'holdup' | 'tempo' | 'raekkefoelge';
@@ -25,12 +28,12 @@ export interface TravltSpil {
   type: TravltType;
   /** Modeksempel: det oplagte svar er forkert. */
   negativ: boolean;
-  kontrakt: '3NT';
+  kontrakt: Kontrakt;
   pbn: string;
   udspil: Kort;
   /** Udspillet er toppen af en sekvens; ellers 4. højeste. */
   sekvens: boolean;
-  /** De viste stik: [Vest, Nord, Øst, Syd]. Syds kort er null, når det er brugerens valg i stik 1. */
+  /** De viste stik: [Vest, Nord, Øst, Syd]. Syds kort er null, når det er brugerens valg i stik 1. I farvekontrakt vises kun udspillet. */
   stik: (Kort | null)[][];
   /** Indeks i `svar`. */
   facit: number;
@@ -40,11 +43,12 @@ export interface TravltSpil {
   svar: Tekst[];
   planer: TravltPlan[];
   antal: number;
-  /** Farverne i spillet: L er udspilsfarven, A og B de andre. */
+  /** Farverne i spillet: L er udspilsfarven, A og B de andre. I farvekontrakt er C trumfen, og ved den farlige hånd er B farven med knibningen og A farven i fare. */
   farver: { L: string; A: string; B: string; C: string };
 }
 
-export const SPIL = data.spil as unknown as TravltSpil[];
+export const SPIL = [...data.spil, ...farvedata.spil] as unknown as TravltSpil[];
+export const erFarvekontrakt = (p: TravltSpil) => !p.kontrakt.endsWith('NT');
 export const XP_FOR_SVAR = 10;
 export const RUNDE = 4;
 
@@ -84,9 +88,9 @@ export function vaelgRunde(loest: readonly string[], seed: number): TravltSpil[]
   return valgt;
 }
 
-/** Stillingen efter de viste stik (ved hold-up mangler Syds kort i stik 1). */
+/** Stillingen efter de viste stik (ved hold-up mangler Syds kort i stik 1; i farvekontrakt ligger kun udspillet). */
 export function begyndStilling(p: TravltSpil): Stilling {
-  let s = nyttSpil(p.pbn, 'NT', 'W');
+  let s = nyttSpil(p.pbn, trumfFra(p.kontrakt), 'W');
   for (const stik of p.stik) {
     for (const spiller of ['W', 'N', 'E', 'S'] as const) {
       const k = stik[['W', 'N', 'E', 'S'].indexOf(spiller)];
@@ -105,9 +109,11 @@ export const procent = (p: TravltSpil, plan: TravltPlan) => Math.round((100 * pl
 /** Hvad der er sket, før spørgsmålet: udspillet og de viste stik. */
 export function forloeb(p: TravltSpil): Tekst {
   const foerste = p.stik[0];
-  const [w, n, e, s] = foerste as [Kort, Kort, Kort, Kort | null];
+  const w = foerste[0] as Kort;
   const slags: Tekst = p.sekvens ? { da: 'toppen af en sekvens', en: 'top of a sequence' } : { da: '4. højeste', en: '4th best' };
   const udspil: Tekst = { da: `Vest spiller ud med ${da(w)} (${slags.da}).`, en: `West leads the ${en(w)} (${slags.en}).` };
+  if (foerste[1] === null) return { da: `${udspil.da} Det er din tur.`, en: `${udspil.en} It is your turn.` };
+  const [, n, e, s] = foerste as [Kort, Kort, Kort, Kort | null];
   if (s === null) {
     return { da: `${udspil.da} Bordet lægger ${da(n)}, og Øst lægger ${da(e)}. Det er din tur.`, en: `${udspil.en} Dummy plays the ${en(n)} and East the ${en(e)}. It is your turn.` };
   }
@@ -141,6 +147,7 @@ const laengde = (p: TravltSpil, spiller: Spiller, farve: string) => alleHaender(
 
 /** Hvorfor svaret er rigtigt (et par korte afsnit). */
 export function hvorfor(p: TravltSpil): Tekst[] {
+  if (erFarvekontrakt(p)) return p.type === 'farlig' ? farligIFarve(p) : HOLDUP_I_FARVE[p.id];
   const L = SYMBOL[p.farver.L];
   const B = SYMBOL[p.farver.B];
   const A = SYMBOL[p.farver.A];
@@ -214,6 +221,87 @@ export function hvorfor(p: TravltSpil): Tekst[] {
     },
   ];
 }
+
+/** Den farlige hånd i farvekontrakt: kongen i A er i fare fra den ene side, og knibningen i B vælger, hvem der kan komme ind. */
+function farligIFarve(p: TravltSpil): Tekst[] {
+  const A = SYMBOL[p.farver.A];
+  const B = SYMBOL[p.farver.B];
+  const oest = p.facit === 1;
+  const [farlig, anden] = oest ? [NAVN.E, NAVN.W] : [NAVN.W, NAVN.E];
+  return [
+    {
+      da: `Kommer ${farlig.da} ind, kan ${farlig.da} spille ${A} gennem ${oest ? 'din' : 'bordets'} ${A}K. ${anden.da} har ${A}E, så modparten får tre stik i ${A} og ét på ${B}D, og kontrakten går ned.`,
+      en: `If ${farlig.en} gets in, ${farlig.en} can lead a ${A} through ${oest ? 'your' : 'dummy’s'} ${A}K. ${anden.en} has the ${A}A, so the opponents take three ${A} tricks and the ${B}Q, and the contract fails.`,
+    },
+    {
+      da: `Kommer ${anden.da} ind, giver ${A} fra den side ${A}K et stik. Så er der tid til at kaste en ${A} på den lange ${B}, og der tabes højst tre stik.`,
+      en: `If ${anden.en} gets in, a ${A} lead from that side gives the ${A}K a trick. Then there is time to throw a ${A} on the long ${B}, and at most three tricks are lost.`,
+    },
+    oest
+      ? {
+          da: `Derfor spilles ${B}B fra bordet. Sidder ${B}D hos Øst, fanges den, og sidder den hos Vest, kommer kun Vest ind.`,
+          en: `So the ${B}J is led from dummy. If East has the ${B}Q, it is caught, and if West has it, only West gets in.`,
+        }
+      : {
+          da: `Derfor spilles ${B}10 fra hånden. Sidder ${B}D hos Vest, fanges den, og sidder den hos Øst, kommer kun Øst ind.`,
+          en: `So the ${B}10 is led from hand. If West has the ${B}Q, it is caught, and if East has it, only East gets in.`,
+        },
+  ];
+}
+
+/** Hold-up i farvekontrakt: forklaringen skrives pr. spil, fordi taberne er forskellige (kontrolleret mod fordelingerne). */
+const HOLDUP_I_FARVE: Record<string, Tekst[]> = {
+  h7: [
+    {
+      da: 'Vest har fem ♣, så Øst har to. Tages ♣E første gang, kan Øst komme ind på ♥E og spille sin sidste ♣ til Vest. Så tabes to ♣, ♥E og en ♦.',
+      en: 'West has five ♣, so East has two. If the ♣A is taken the first time, East can get in with the ♥A and lead the last ♣ to West. Then two ♣, the ♥A and a ♦ are lost.',
+    },
+    {
+      da: 'Tages esset anden gang, har Øst ingen ♣ tilbage. Når ♥E er ude, tager ♥K og ♥D to af dine tabere. Tredje gang er for sent, for så kan Øst trumfe.',
+      en: 'If the ace is taken the second time, East has no ♣ left. Once the ♥A is gone, the ♥K and ♥Q take care of two of your losers. The third time is too late, because East can ruff.',
+    },
+  ],
+  h8: [
+    {
+      da: 'Vest har fem ♠, så Øst har to. Tages ♠E første gang, og får Øst stik på ♦K, spiller Øst sin sidste ♠ til Vest. Så tabes to ♠, ♦K og en ♣.',
+      en: 'West has five ♠, so East has two. If the ♠A is taken the first time and East wins the ♦K, East leads the last ♠ to West. Then two ♠, the ♦K and a ♣ are lost.',
+    },
+    {
+      da: 'Tages esset anden gang, har Øst ingen ♠ tilbage. Så kan bordets sidste ♠ kastes på den tredje ♦. Tredje gang er for sent, for så kan Øst trumfe.',
+      en: 'If the ace is taken the second time, East has no ♠ left. Then dummy’s last ♠ can be thrown on the third ♦. The third time is too late, because East can ruff.',
+    },
+  ],
+  h9: [
+    {
+      da: 'Vest har fem ♠, så Øst har to. Modparten har ♣E og ♣D. Tages ♠E første gang, og kommer Øst ind i ♣, spiller Øst sin sidste ♠ til Vest. Så tabes to ♠ og to ♣.',
+      en: 'West has five ♠, so East has two. The opponents have the ♣A and ♣Q. If the ♠A is taken the first time and East gets in with a ♣, East leads the last ♠ to West. Then two ♠ and two ♣ are lost.',
+    },
+    {
+      da: 'Tages esset anden gang, har Øst ingen ♠ tilbage. Det giver tid til at etablere ♣ og kaste bordets sidste ♠. Tredje gang er for sent, for så kan Øst trumfe.',
+      en: 'If the ace is taken the second time, East has no ♠ left. That gives time to set up the ♣ and throw dummy’s last ♠. The third time is too late, because East can ruff.',
+    },
+  ],
+  h10: [
+    {
+      da: 'Du har travlt. ♦E tages straks, trumfen trækkes, og ♣E, ♣K og ♣D giver plads til at kaste begge de tabende ♦. Så kan der kun tabes tre stik i ♠.',
+      en: 'You are in a hurry. The ♦A is taken at once, trumps are drawn, and the ♣A, ♣K and ♣Q let you throw both losing ♦. Then only three ♠ tricks can be lost.',
+    },
+    {
+      da: 'Venter du, er et stik i ♦ tabt, og modparten kan skifte til ♠. Tre stik dér sætter kontrakten.',
+      en: 'If you hold up, a ♦ trick is lost and the opponents can switch to ♠. Three tricks there beat the contract.',
+    },
+  ],
+  h11: [
+    {
+      da: 'Du har travlt. ♦E tages straks, og ♥D overtages på bordet. De næste høje ♥ giver plads til at kaste begge de tabende ♦, og derefter følger knibningen i trumf.',
+      en: 'You are in a hurry. The ♦A is taken at once, and the ♥Q is overtaken in dummy. The next high ♥ let you throw both losing ♦, and then you finesse in trumps.',
+    },
+    {
+      da: 'Venter du, er et stik i ♦ tabt, og modparten kan skifte til ♣. Sidder ♣E hos Øst, er bordets ♣K ikke noget værd.',
+      en: 'If you hold up, a ♦ trick is lost and the opponents can switch to ♣. If East has the ♣A, dummy’s ♣K is worth nothing.',
+    },
+  ],
+};
 
 /** Rækkefølge af chancer: hvad der er bedst, og hvorfor. */
 function raekkefoelgeHvorfor(p: TravltSpil, mangler: Tekst): Tekst[] {

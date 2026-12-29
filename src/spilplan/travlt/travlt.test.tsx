@@ -3,14 +3,14 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it } from 'vitest';
 import { solveBoard } from '../dds/dds';
 import { ddsNode } from '../dds/node';
-import { kortVaerdier, lovlige, tur, type Loeser } from '../spil/spil';
+import { kortVaerdier, kravStik, lovlige, tur, type Loeser } from '../spil/spil';
 import { defaultSpSaved, readSpSaved, type SpSaved } from '../storage';
-import { SPIL, alleHaender, begyndStilling, essetHos, forloeb, hvorfor, sikreStik, vaelgRunde, type TravltSpil } from './travlt';
+import { SPIL, alleHaender, begyndStilling, erFarvekontrakt, essetHos, forloeb, hvorfor, sikreStik, vaelgRunde, type TravltSpil } from './travlt';
 import { Travlt } from './ui/Travlt';
 
 /**
  * Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md). Planernes tal genregnes af `tools/spilplan/travlt.py --tjek`
- * (Python med endplay); her kontrolleres resten uafhængigt: hænderne, udspillet, de viste stik, facit og skærmen.
+ * og `travlt_farve.py` (Python med endplay); her kontrolleres resten uafhængigt: hænderne, udspillet, de viste stik, facit og skærmen.
  */
 
 afterEach(cleanup);
@@ -25,19 +25,23 @@ const r = (k: string) => RANG.indexOf(k[1]) + 2;
 const hp = (kort: string[]) => kort.reduce((a, k) => a + Math.max(0, r(k) - 10), 0);
 const farven = (kort: string[], f: string) => kort.filter((k) => k[0] === f).sort((a, b) => r(b) - r(a));
 
+const SANS = SPIL.filter((p) => !erFarvekontrakt(p));
+const FARVE = SPIL.filter(erFarvekontrakt);
+
 describe('spillene', () => {
-  it('der er 24 spil, 6 af hver slags og mindst 2 modeksempler af hver', () => {
-    expect(SPIL).toHaveLength(24);
-    expect(new Set(SPIL.map((p) => p.id)).size).toBe(24);
+  it('der er 24 spil i 3NT, 6 af hver slags og mindst 2 modeksempler af hver, og 9 i farvekontrakt', () => {
+    expect(SANS).toHaveLength(24);
+    expect(FARVE.map((p) => p.id)).toEqual(['f7', 'f8', 'f9', 'f10', 'h7', 'h8', 'h9', 'h10', 'h11']);
+    expect(new Set(SPIL.map((p) => p.id)).size).toBe(33);
     for (const type of ['farlig', 'holdup', 'tempo', 'raekkefoelge'] as const) {
-      const af = SPIL.filter((p) => p.type === type);
+      const af = SANS.filter((p) => p.type === type);
       expect(af).toHaveLength(6);
       expect(af.filter((p) => p.negativ).length).toBeGreaterThanOrEqual(2);
     }
   });
 
   it('hænderne er hele, Syd passer til 1NT, og udspillet følger reglen fra Vests længste farve', () => {
-    for (const p of SPIL) {
+    for (const p of SANS) {
       const h = alleHaender(p);
       expect(new Set([...h.N, ...h.E, ...h.S, ...h.W]).size, p.id).toBe(52);
       for (const x of [h.N, h.E, h.S, h.W]) expect(x, p.id).toHaveLength(13);
@@ -56,12 +60,43 @@ describe('spillene', () => {
     }
   });
 
+  it('i farvekontrakt er hænderne hele, udspillet er toppen af en sekvens, og det oplyste passer', () => {
+    for (const p of FARVE) {
+      const h = alleHaender(p);
+      expect(new Set([...h.N, ...h.E, ...h.S, ...h.W]).size, p.id).toBe(52);
+      const l = farven(h.W, p.udspil[0]);
+      expect(p.udspil, p.id).toBe(l[0]);
+      expect(r(l[0]) - r(l[1]), p.id).toBe(1);
+      expect(p.stik, p.id).toEqual([[p.udspil, null, null, null]]);
+      expect(p.farver.C, p.id).toBe(p.kontrakt[1]);
+      expect([...'SHDC'].sort(), p.id).toEqual(Object.values(p.farver).sort());
+      const trumf = farven([...h.N, ...h.S], p.farver.C);
+      expect(trumf.length, p.id).toBeGreaterThanOrEqual(8);
+      if (p.type === 'holdup') {
+        expect(p.spm.da, p.id).toContain('Vest har fem');
+        expect(l, p.id).toHaveLength(5);
+        // Forklaringen siger, at Øst har to, og at Øst kan trumfe tredje gang.
+        if (p.facit === 1) expect(farven(h.E, p.farver.L), p.id).toHaveLength(2);
+        continue;
+      }
+      const es = p.facit === 1 ? h.W : h.E;
+      const symbol = { S: '♠', H: '♥', D: '♦', C: '♣' }[p.farver.A];
+      expect(es, p.id).toContain(`${p.farver.A}A`);
+      expect(p.spm.da, p.id).toBe(`${p.facit === 1 ? 'Vest' : 'Øst'} har ${symbol}E. Hvilken modspiller må ikke komme ind?`);
+      expect(p.facit === 1 ? h.S : h.N, p.id).toContain(`${p.farver.A}K`);
+      for (const k of ['A', 'J']) expect(h.N, p.id).toContain(p.farver.B + k);
+      for (const k of ['K', 'T']) expect(h.S, p.id).toContain(p.farver.B + k);
+    }
+  });
+
   it('de viste stik er lovlige, og kontrakten kan stadig vindes bagefter', async () => {
     const l = await loeser();
     for (const p of SPIL) {
       const s = begyndStilling(p);
       expect(lovlige(s).length, p.id).toBeGreaterThan(0);
-      if (p.type === 'holdup') {
+      if (erFarvekontrakt(p)) {
+        expect(tur(s), p.id).toBe('N');
+      } else if (p.type === 'holdup') {
         expect(tur(s), p.id).toBe('S');
         expect(p.stik[0][3], p.id).toBeNull();
       }
@@ -69,7 +104,7 @@ describe('spillene', () => {
       const bedst = Math.max(...v.map((x) => x.stik));
       const tilbage = 13 - Math.floor(s.historik.length / 4);
       const ns = s.ns + (tur(s) === 'N' || tur(s) === 'S' ? bedst : tilbage - bedst);
-      expect(ns, p.id).toBeGreaterThanOrEqual(9);
+      expect(ns, p.id).toBeGreaterThanOrEqual(kravStik(p.kontrakt));
     }
   }, 30_000);
 
@@ -78,7 +113,8 @@ describe('spillene', () => {
       const holdt = p.planer.map((x) => x.holdt);
       const bedst = Math.max(...holdt);
       expect(holdt[p.plan], p.id).toBe(bedst);
-      expect(p.planer[p.plan].vist, p.id).toBeGreaterThanOrEqual(9);
+      expect(p.planer[p.plan].vist, p.id).toBeGreaterThanOrEqual(kravStik(p.kontrakt));
+      if (erFarvekontrakt(p)) expect(holdt[p.plan], p.id).toBeGreaterThanOrEqual(0.75 * p.antal);
       if (p.type === 'farlig' && p.facit === 2) {
         expect(holdt, p.id).toEqual([p.antal, p.antal]);
       } else {
@@ -93,7 +129,7 @@ describe('spillene', () => {
 
   it('forklaringerne passer til hænderne', () => {
     for (const p of SPIL) {
-      expect(sikreStik(p), p.id).toBeLessThan(9);
+      if (!erFarvekontrakt(p)) expect(sikreStik(p), p.id).toBeLessThan(9);
       expect(forloeb(p).da, p.id).toContain('Vest');
       expect(hvorfor(p).length, p.id).toBeGreaterThanOrEqual(2);
       const regel = essetHos(p)?.[1];
@@ -146,6 +182,16 @@ describe('skærmen', () => {
     expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(3);
     fireEvent.click(screen.getByRole('button', { name: 'Afslut runden' }));
     expect(screen.getByText('1 af 1 rigtige')).toBeTruthy();
+  });
+
+  it('viser farvekontrakten uden meldeforløbet i 3NT, og facit tæller fordelingerne med det oplyste', () => {
+    const p = SPIL.find((x) => x.id === 'f7')!;
+    render(<Ramme runde={[p]} gemt={[defaultSpSaved()]} />);
+    expect(within(screen.getByRole('figure', { name: 'Spillet' })).getByText('4♠')).toBeTruthy();
+    expect(screen.queryByRole('group', { name: 'Meldeforløbet' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Øst' }));
+    expect(screen.getByText(/✓ Rigtigt: Øst må ikke komme ind/)).toBeTruthy();
+    expect(screen.getByText(/passer til udspillet og det, opgaven oplyser/)).toBeTruthy();
   });
 
   it('giver ingen XP for et forkert svar', async () => {
