@@ -3,7 +3,7 @@ import { mulberry32, randomSeed, type Rng } from '../../../engine/rng';
 import { aabn, gaaTil } from '../../../ui/adresse';
 import { rankText, parseCards } from '../../model/cards';
 import type { FbSaved } from '../../storage';
-import { aktuelPakke, antalMed, naesteSituation, setGennemgang, statusFor, svar, vaelgSpoergsmaal, type Valgt } from '../fremgang';
+import { aktuelPakke, antalMed, naesteSituation, nyRunde, resultatet, rundensLaengde, setGennemgang, statusFor, svar, type Runde } from '../fremgang';
 import { PAKKER, SITUATIONER, type Farve, type Situation, type Spoergsmaal } from '../situationer';
 import { fordelingen, haenderne, laesStik, spilPlanen, vundne } from '../spil';
 import tal from '../tal.json';
@@ -117,26 +117,27 @@ function Liste({ saved, pakke }: { saved: FbSaved; pakke: readonly Situation[] }
 }
 
 export function Univers({ under, saved, update, onAnalyse }: Props & { under: string }) {
-  // Situationen, som Spørg mig er begrænset til, når den åbnes fra en gennemgang.
-  const [kun, setKun] = useState<string | undefined>();
+  // Runden i Spørg mig bliver her, så den fortsætter efter et kig i en gennemgang.
+  const rng = useRef<Rng | null>(null);
+  rng.current ??= mulberry32(randomSeed());
+  const [runde, setRunde] = useState<Runde>(() => nyRunde(saved, rng.current!));
   useEffect(() => {
     // Nyere browsere svarer med et løfte, som en effekt ikke må returnere.
     void window.scrollTo?.(0, 0);
   }, [under]);
   const spoerg = (id?: string) => {
-    setKun(id);
+    setRunde(nyRunde(saved, rng.current!, { kun: id, foer: id ? undefined : runde }));
     aabn(SPOERG);
   };
   const nr = Number(/^situation-(\d+)$/.exec(under)?.[1] ?? 0);
   if (nr) return <Gennemgang key={nr} nr={nr} saved={saved} update={update} onSpoerg={spoerg} onAnalyse={onAnalyse} />;
-  if (under === 'spoerg-mig') return <SpoergMig saved={saved} update={update} kun={kun} />;
-  return <Forside saved={saved} onSpoerg={() => spoerg()} />;
+  if (under === 'spoerg-mig') return <SpoergMig saved={saved} update={update} runde={runde} setRunde={setRunde} onNy={() => setRunde(nyRunde(saved, rng.current!, { foer: runde }))} />;
+  // En runde, der er begyndt og ikke færdig, fortsættes fra forsiden.
+  const igang = runde.svar.length > 0 && runde.nr < runde.spoergsmaal.length;
+  return <Forside saved={saved} igang={igang} onSpoerg={() => (igang ? aabn(SPOERG) : spoerg())} />;
 }
 
-/** Antallet af forskellige spørgsmål i Spørg mig. */
-const SPOERGSMAAL = SITUATIONER.reduce((n, s) => n + s.spoergsmaal.length, 0);
-
-function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
+function Forside({ saved, igang, onSpoerg }: { saved: FbSaved; igang: boolean; onSpoerg(): void }) {
   const alle = antalMed(saved, 'laert', SITUATIONER) === SITUATIONER.length;
   const naeste = naesteSituation(saved);
   return (
@@ -163,9 +164,10 @@ function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
       <div className="un-side">
         <section className="card un-kort-luft" aria-labelledby="un-spoerg">
           <h2 id="un-spoerg">{TU.spoergMig()}</h2>
-          <p>{TU.spoergIntro(SPOERGSMAAL)}</p>
+          <p>{TU.spoergIntro(rundensLaengde(saved))}</p>
+          <p className="un-lille">{TU.laertNaar()}</p>
           <button type="button" className="btn wide" onClick={onSpoerg}>
-            {TU.blivSpurgt()}
+            {TU.blivSpurgt(igang)}
           </button>
         </section>
         {PAKKER.slice(1).map((pakke) => {
@@ -300,47 +302,102 @@ function Gennemgang({ nr, saved, update, onSpoerg, onAnalyse }: Props & { nr: nu
 
 const planer = (s: Situation, f: Spoergsmaal) => [f.rigtig ?? s.rigtig, ...s.forkerte];
 
-function SpoergMig({ saved, update, kun }: Props & { kun?: string }) {
-  const rng = useRef<Rng | null>(null);
-  rng.current ??= mulberry32(randomSeed());
-  const [q, setQ] = useState<Valgt>(() => vaelgSpoergsmaal(saved, null, rng.current!, kun));
-  const [valgt, setValgt] = useState<number | null>(null);
-  const [regnskab, setRegnskab] = useState({ rigtige: 0, alle: 0 });
-  const [laert, setLaert] = useState(false);
+interface RundeProps extends Props {
+  runde: Runde;
+  setRunde(r: Runde): void;
+  /** En ny, blandet runde. */
+  onNy(): void;
+}
+
+function SpoergMig(props: RundeProps) {
+  const { runde } = props;
+  useEffect(() => {
+    void window.scrollTo?.(0, 0);
+  }, [runde.nr, runde.spoergsmaal]);
+  return runde.nr < runde.spoergsmaal.length ? <Spoergsmaalet key={runde.nr} {...props} /> : <Resultat {...props} />;
+}
+
+/** Runden er slut: hvad der sidder, og hvad der er værd at se igen. */
+function Resultat({ saved, runde, onNy }: RundeProps) {
+  const { rigtige, igen, sidder } = resultatet(runde);
+  const liste = (id: string, titel: string, situationer: Situation[], hoejre: (s: Situation) => string) =>
+    situationer.length > 0 && (
+      <>
+        <h2 id={id}>{titel}</h2>
+        <ul className="un-liste" aria-labelledby={id}>
+          {situationer.map((s) => {
+            const i = SITUATIONER.indexOf(s);
+            return (
+              <li key={s.id}>
+                <button type="button" onClick={() => aabn(adressen(i))}>
+                  <span className="un-nr">{i + 1}</span>
+                  <span className="un-tekst">
+                    <span className="un-navnet">{tekst(s.navn)}</span>
+                    <span className="un-lille">{tekst(s.har)}</span>
+                  </span>
+                  <span className="un-tal un-lille" data-status={statusFor(saved, s.id)}>
+                    {hoejre(s)}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    );
+  return (
+    <div className="un un-spoerg">
+      <Tilbage maal={FORSIDE}>{TU.tilbage()}</Tilbage>
+      <header className="un-hoved">
+        <p className="un-overtitel">{TU.resultat()}</p>
+        <h1 className="sidetitel">{TU.antalSvar(rigtige, runde.spoergsmaal.length)}</h1>
+        <p className="un-regel">{TU.resultatNote(igen.length)}</p>
+      </header>
+      <section className="card un-kort-luft un-resultat" aria-label={TU.resultat()}>
+        {liste('un-igen', TU.igen(), igen, () => TU.tilGennemgang())}
+        {liste('un-sidder', TU.sidderNu(), sidder, (s) => (statusFor(saved, s.id) === 'laert' ? TU.status.laert() : TU.naestenLaert()))}
+        <div className="un-videre">
+          <button type="button" className="btn primary" onClick={onNy}>
+            {TU.nyRunde()}
+          </button>
+          <button type="button" className="btn" onClick={() => gaaTil(FORSIDE)}>
+            {TU.faerdig()}
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Spoergsmaalet({ saved, update, runde, setRunde }: RundeProps) {
+  const q = runde.spoergsmaal[runde.nr];
+  const svaret = runde.nr < runde.svar.length;
+  const { plan: valgt, laert } = runde.svar[runde.nr] ?? { plan: null, laert: false };
   const bord = useRef<HTMLElement>(null);
   const { situation: s } = q;
   const f = s.spoergsmaal[q.nummer];
   const h = haenderne(f, f.vest, f.oest);
   const stik = useMemo(() => spilPlanen(f, f.vest, f.oest), [f]);
-  const svaret = valgt !== null;
 
   function svarer(plan: number) {
-    const rigtigt = plan === 0;
-    const naeste = svar(saved, s.id, rigtigt);
-    setValgt(plan);
-    setRegnskab((r) => ({ rigtige: r.rigtige + (rigtigt ? 1 : 0), alle: r.alle + 1 }));
-    setLaert(statusFor(saved, s.id) !== 'laert' && statusFor(naeste, s.id) === 'laert');
+    const naeste = svar(saved, s.id, plan === 0);
+    setRunde({ ...runde, svar: [...runde.svar, { plan, laert: statusFor(saved, s.id) !== 'laert' && statusFor(naeste, s.id) === 'laert' }] });
     update(naeste);
   }
   // Bordet, hvor planen nu spilles, skal kunne ses.
   useEffect(() => {
     if (svaret) bord.current?.scrollIntoView?.({ block: 'nearest' });
   }, [svaret]);
-  function naeste() {
-    setQ(vaelgSpoergsmaal(saved, q, rng.current!, kun));
-    setValgt(null);
-    setLaert(false);
-    window.scrollTo?.(0, 0);
-  }
 
   return (
     <div className="un un-spoerg">
       <Tilbage maal={FORSIDE}>{TU.tilbage()}</Tilbage>
       <header className="un-hoved">
+        <p className="un-overtitel">{TU.spoergsmaalNr(runde.nr + 1, runde.spoergsmaal.length)}</p>
         <h1 className="sidetitel">{TU.spoergMig()}</h1>
       </header>
       <section ref={bord} className="card un-kort-luft un-bordkort" aria-label={svaret ? TU.spilles() : TU.bordet()}>
-        <Bord key={`${s.id}${q.nummer}${svaret}${regnskab.alle}`} h={h} stik={stik} maal={f.maal} skjult={!svaret} auto={svaret} />
+        <Bord key={String(svaret)} h={h} stik={stik} maal={f.maal} skjult={!svaret} auto={svaret} />
       </section>
       <section className="card un-kort-luft un-svar" aria-labelledby="un-q">
         <h2 id="un-q">{TU.spoergsmaal(f.maal)}</h2>
@@ -368,17 +425,14 @@ function SpoergMig({ saved, update, kun }: Props & { kun?: string }) {
           )}
         </div>
         {svaret && (
-          <>
-            <div className="un-videre">
-              <button type="button" className="btn primary" onClick={naeste}>
-                {TU.naesteSpoergsmaal()}
-              </button>
-              <button type="button" className="btn" onClick={() => aabn(adressen(SITUATIONER.indexOf(s)))}>
-                {TU.seGennemgang()}
-              </button>
-            </div>
-            <p className="un-lille">{TU.antalSvar(regnskab.rigtige, regnskab.alle)}</p>
-          </>
+          <div className="un-videre">
+            <button type="button" className="btn primary" onClick={() => setRunde({ ...runde, nr: runde.nr + 1 })}>
+              {runde.nr + 1 < runde.spoergsmaal.length ? TU.naesteSpoergsmaal() : TU.seResultat()}
+            </button>
+            <button type="button" className="btn" onClick={() => aabn(adressen(SITUATIONER.indexOf(s)))}>
+              {TU.seGennemgang()}
+            </button>
+          </div>
         )}
       </section>
     </div>

@@ -7,7 +7,7 @@ import { adresseAf, foraelderAf, navnAf } from '../../../ui/adresse';
 import type { Rank } from '../../model/cards';
 import { FB_STORAGE_KEY, loadFbSaved, saveFbSaved, type FbSaved } from '../../storage';
 import { TEST_BANK } from '../../testBank';
-import { statusFor, svar, vaelgSpoergsmaal } from '../fremgang';
+import { nyRunde, resultatet, RUNDE, rundensLaengde, statusFor, svar } from '../fremgang';
 import { PAKKER, SITUATIONER } from '../situationer';
 import { tekst } from '../tekster';
 import { Haand } from './Bord';
@@ -74,7 +74,7 @@ describe('forsiden', () => {
     expect(screen.getByRole('heading', { name: 'Næste pakke: nr. 11 til 15' })).toBeTruthy();
     expect(raekker[10]).toMatch(/^11/);
     expect(document.body.textContent).toContain('0 af 10 lært');
-    expect(document.body.textContent).toContain('42 spørgsmål.');
+    expect(document.body.textContent).toContain('5 spørgsmål, først om det, du mangler.');
     fireEvent.click(knap('Begynd med nr. 1'));
     expect(window.location.hash).toBe('#farvebehandling/situation-1');
   });
@@ -88,7 +88,7 @@ describe('fremgangen', () => {
     fireEvent.click(knap('Begynd med nr. 11'));
     expect(window.location.hash).toBe('#farvebehandling/situation-11');
     const rng = mulberry32(5);
-    for (let i = 0; i < 60; i++) expect(PAKKER[0]).toContain(vaelgSpoergsmaal(tom(), null, rng).situation);
+    for (let i = 0; i < 30; i++) for (const q of nyRunde(tom(), rng).spoergsmaal) expect(PAKKER[0]).toContain(q.situation);
   });
 });
 
@@ -233,9 +233,63 @@ describe('Spørg mig', () => {
     expect(gemt.univers).toEqual({ [s.id]: { raek: 1 } });
     expect(gemt.xp).toBe(0);
     expect(gemt.streak).toEqual(tom().streak);
+    expect(document.body.textContent).toContain('Spørgsmål 1 af 5');
     fireEvent.click(knap('Næste spørgsmål'));
-    fireEvent.click(document.querySelector('.un-plan')!);
-    expect(document.body.textContent).toMatch(/[12] af 2 rigtige/);
+    expect(document.body.textContent).toContain('Spørgsmål 2 af 5');
+    expect(document.querySelectorAll('.un-plan .un-tal')).toHaveLength(0);
+  });
+
+  it('slutter efter 5 spørgsmål med det, der sidder, og det, der er værd at se igen', () => {
+    render(<Vist under="spoerg-mig" />);
+    let forkert = '';
+    for (let i = 0; i < RUNDE; i++) {
+      const { s, b } = rigtig();
+      if (i === 2) forkert = s.navn.da;
+      fireEvent.click(i === 2 ? [...document.querySelectorAll('.un-plan')].find((x) => x !== b)! : b);
+      fireEvent.click(knap(i < RUNDE - 1 ? 'Næste spørgsmål' : 'Se resultatet'));
+    }
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('4 af 5 rigtige');
+    const igen = within(screen.getByRole('list', { name: 'Værd at se igen' })).getAllByRole('button');
+    expect(igen).toHaveLength(1);
+    expect(igen[0].textContent).toContain(forkert);
+    const sidder = within(screen.getByRole('list', { name: 'Det sidder' })).getAllByRole('button');
+    expect(sidder).toHaveLength(4);
+    sidder.forEach((b) => expect(b.textContent).toContain('Næsten lært'));
+    // Den nye runde begynder med det forkerte.
+    fireEvent.click(knap('Ny runde'));
+    expect(document.body.textContent).toContain('Spørgsmål 1 af 5');
+    expect(rigtig().s.navn.da).toBe(forkert);
+  });
+
+  it('fortsætter runden efter et kig i gennemgangen', () => {
+    const { rerender } = render(<Vist under="spoerg-mig" />);
+    fireEvent.click(rigtig().b);
+    fireEvent.click(knap('Næste spørgsmål'));
+    fireEvent.click(rigtig().b);
+    const plan = document.querySelector('.un-plan.right')!.textContent;
+    rerender(<Vist under="situation-1" />);
+    rerender(<Vist under="hyppigste" />);
+    fireEvent.click(knap('Fortsæt runden'));
+    rerender(<Vist under="spoerg-mig" />);
+    expect(document.body.textContent).toContain('Spørgsmål 2 af 5');
+    expect(document.querySelector('.un-plan.right')!.textContent).toBe(plan);
+  });
+
+  it('spørger kun om situationen, når der spørges fra gennemgangen', () => {
+    const { rerender } = render(<Vist under="situation-4" />);
+    fireEvent.click(knap('Spørg mig om den'));
+    rerender(<Vist under="spoerg-mig" />);
+    const antal = SITUATIONER[3].spoergsmaal.length;
+    for (let i = 0; i < antal; i++) {
+      expect(document.body.textContent).toContain(`Spørgsmål ${i + 1} af ${antal}`);
+      const { s, b } = rigtig();
+      expect(s).toBe(SITUATIONER[3]);
+      fireEvent.click(b);
+      fireEvent.click(knap(i < antal - 1 ? 'Næste spørgsmål' : 'Se resultatet'));
+    }
+    expect(document.body.textContent).toContain('Alle svar var rigtige.');
+    expect(screen.queryByRole('list', { name: 'Værd at se igen' })).toBeNull();
+    expect(screen.getByRole('list', { name: 'Det sidder' }).textContent).toContain('✓ Lært');
   });
 
   it('gør en situation lært efter to rigtige i træk, og en lært situation bliver ved med at være det', () => {
@@ -248,17 +302,40 @@ describe('Spørg mig', () => {
     expect(statusFor(svar(s, id, false), id)).toBe('laert');
   });
 
-  it('spørger kun i sete situationer og aldrig det samme spørgsmål to gange i træk', () => {
-    const s = svar(tom(), SITUATIONER[3].id, false);
+  it('har kun sete situationer, det manglende først og intet spørgsmål to gange', () => {
     const rng = mulberry32(1);
-    let q = vaelgSpoergsmaal(s, null, rng);
-    for (let i = 0; i < 30; i++) {
-      const n = vaelgSpoergsmaal(s, q, rng);
-      expect(n.situation).toBe(SITUATIONER[3]);
-      expect(n.nummer).not.toBe(q.nummer);
-      expect([...n.orden].sort()).toEqual([0, 1, 2]);
-      q = n;
+    const laer = (s: FbSaved, id: string) => svar(svar(s, id, true), id, true);
+    let s = tom();
+    for (const x of SITUATIONER.slice(0, 6)) s = laer(s, x.id);
+    s = svar(s, SITUATIONER[6].id, true);
+    s = svar(s, SITUATIONER[7].id, false);
+    for (let i = 0; i < 50; i++) {
+      const r = nyRunde(s, rng);
+      expect(r.spoergsmaal.map((q) => SITUATIONER.indexOf(q.situation)).slice(0, 2)).toEqual([7, 6]);
+      expect(new Set(r.spoergsmaal.map((q) => q.situation)).size).toBe(RUNDE);
+      expect(r.spoergsmaal.every((q) => SITUATIONER.indexOf(q.situation) < 8)).toBe(true);
+      r.spoergsmaal.forEach((q) => expect([...q.orden].sort()).toEqual([0, 1, 2]));
     }
+    // En lært situation med et forkert svar kommer først i den næste runde med et andet spørgsmål.
+    const foer = nyRunde(s, rng);
+    const efter = nyRunde(s, rng, { foer: { ...foer, svar: foer.spoergsmaal.map((_, i) => ({ plan: i === 4 ? 1 : 0, laert: false })) } });
+    expect(efter.spoergsmaal[0].situation).toBe(foer.spoergsmaal[4].situation);
+    expect(efter.spoergsmaal[0].nummer).not.toBe(foer.spoergsmaal[4].nummer);
+  });
+
+  it('er kortere, når kun få situationer er set, og stiller ikke den samme situation to gange i træk', () => {
+    const rng = mulberry32(2);
+    const en = svar(tom(), SITUATIONER[0].id, false);
+    expect(rundensLaengde(en)).toBe(3);
+    expect(new Set(nyRunde(en, rng).spoergsmaal.map((q) => q.nummer)).size).toBe(3);
+    const to = svar(en, SITUATIONER[1].id, false);
+    for (let i = 0; i < 20; i++) {
+      const r = nyRunde(to, rng).spoergsmaal;
+      expect(r).toHaveLength(rundensLaengde(to));
+      expect(new Set(r.map((q) => `${q.situation.id}${q.nummer}`)).size).toBe(RUNDE);
+      for (let k = 1; k < r.length; k++) expect(r[k].situation).not.toBe(r[k - 1].situation);
+    }
+    expect(resultatet({ spoergsmaal: nyRunde(to, rng).spoergsmaal, svar: [], nr: 0 })).toEqual({ rigtige: 0, igen: [], sidder: [] });
   });
 });
 
@@ -281,7 +358,12 @@ describe('på engelsk', () => {
         fireEvent.click(knap('Whole trick'));
         expect(document.body.textContent!.match(DANSK)?.[0], under).toBeUndefined();
       }
-      if (under === 'spoerg-mig') fireEvent.click(document.querySelector('.un-plan')!);
+      if (under === 'spoerg-mig')
+        while (document.querySelector('.un-plan')) {
+          fireEvent.click(document.querySelector('.un-plan')!);
+          expect(document.body.textContent!.match(DANSK)?.[0], under).toBeUndefined();
+          fireEvent.click(knap(/^(Next question|See the result)$/));
+        }
       if (under.startsWith('situation')) {
         fireEvent.click(knap('Play it yourself'));
         let kort: Element | null;

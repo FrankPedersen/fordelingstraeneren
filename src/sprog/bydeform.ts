@@ -179,6 +179,8 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Fortsæt med nr.',
   'Øv fordelinger →',
   'Se gennemgangen',
+  'Se resultatet',
+  'Fortsæt runden',
   'Vis mig',
   'Spil selv',
   'Spil igen med nye kort',

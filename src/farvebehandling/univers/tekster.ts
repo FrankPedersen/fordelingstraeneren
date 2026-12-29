@@ -60,10 +60,11 @@ export const TU = {
   spoergMig: () => tx('Spørg mig', 'Quiz me'),
   spoergIntro: (antal: number) =>
     tx(
-      `${antal} spørgsmål. Du ser en farve og et mål og vælger mellem tre planer. To rigtige svar i træk, og situationen er lært.`,
-      `${antal} questions. You see a suit and a target and choose between three plans. Two correct answers in a row, and the situation is learned.`,
+      `${antal} spørgsmål, først om det, du mangler. Bagefter ser du, hvad der sidder, og hvad der er værd at se igen.`,
+      `${antal} questions, starting with what you have not learned. Afterwards you see what you know and what is worth another look.`,
     ),
-  blivSpurgt: () => tx('Start', 'Start'),
+  laertNaar: () => tx('En situation er lært efter to rigtige svar i træk.', 'A situation is learned after two correct answers in a row.'),
+  blivSpurgt: (igang: boolean) => (igang ? tx('Fortsæt runden', 'Continue the round') : tx('Start', 'Start')),
   naestePakke: (fra: number, til: number) => tx(`Næste pakke: nr. ${fra} til ${til}`, `Next set: no. ${fra} to ${til}`),
   pakkeIntro: () => tx('De næste på listen. De er lettest, når de 10 første er lært.', 'The next on the list. They are easiest once the first 10 are learned.'),
   numre: (fra: number, til: number) => tx(`Nr. ${fra} til ${til}: `, `No. ${fra} to ${til}: `),
@@ -142,5 +143,18 @@ export const TU = {
   spilles: () => tx('Sådan spilles det', 'How it is played'),
   naesteSpoergsmaal: () => tx('Næste spørgsmål', 'Next question'),
   seGennemgang: () => tx('Se gennemgangen', 'See the walkthrough'),
+  spoergsmaalNr: (nr: number, alle: number) => tx(`Spørgsmål ${nr} af ${alle}`, `Question ${nr} of ${alle}`),
+  seResultat: () => tx('Se resultatet', 'See the result'),
+  resultat: () => tx('Resultatet', 'The result'),
   antalSvar: (rigtige: number, alle: number) => tx(`${rigtige} af ${alle} rigtige`, `${rigtige} of ${alle} correct`),
+  resultatNote: (igen: number) =>
+    igen
+      ? tx('En ny runde begynder med det, der er værd at se igen.', 'A new round starts with what is worth another look.')
+      : tx('Alle svar var rigtige.', 'Every answer was correct.'),
+  igen: () => tx('Værd at se igen', 'Worth another look'),
+  sidderNu: () => tx('Det sidder', 'What you know'),
+  naestenLaert: () => tx('Næsten lært', 'Nearly learned'),
+  tilGennemgang: () => tx('Gennemgangen →', 'Walkthrough →'),
+  nyRunde: () => tx('Ny runde', 'New round'),
+  faerdig: () => tx('Færdig', 'Done'),
 };

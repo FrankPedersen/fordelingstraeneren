@@ -50,24 +50,65 @@ export interface Valgt {
   orden: number[];
 }
 
+/** Så mange spørgsmål er der højst i en runde (Franks valg 29. december 2026: korte runder med en ende). */
+export const RUNDE = 5;
+
+export interface Runde {
+  spoergsmaal: readonly Valgt[];
+  /** Svarene indtil nu: planens nummer (0 er den rigtige), og om situationen blev lært med svaret. */
+  svar: readonly { plan: number; laert: boolean }[];
+  /** Spørgsmålet på skærmen; efter det sidste vises resultatet. */
+  nr: number;
+}
+
+export interface Rundevalg {
+  /** Kun denne situation, når der spørges fra gennemgangen. */
+  kun?: string;
+  /** Runden før: situationerne med et forkert svar kommer først, og de samme spørgsmål undgås, når der er andre. */
+  foer?: Runde;
+}
+
+/** Situationerne, der kan spørges om: dem, der er set, ellers den første pakke. */
+function mulige(saved: FbSaved, kun?: string): readonly Situation[] {
+  if (kun) return SITUATIONER.filter((s) => s.id === kun);
+  const sete = SITUATIONER.filter((s) => statusFor(saved, s.id) !== 'ny');
+  return sete.length ? sete : PAKKER[0];
+}
+
+export const rundensLaengde = (saved: FbSaved) => Math.min(RUNDE, mulige(saved).reduce((n, s) => n + s.spoergsmaal.length, 0));
+
+/** Situationerne i en runde, hver én gang, med mindst ét forkert svar eller med lutter rigtige. */
+export function resultatet(runde: Runde): { rigtige: number; igen: Situation[]; sidder: Situation[] } {
+  const forkerte = new Set(runde.spoergsmaal.filter((_, i) => runde.svar[i] && runde.svar[i].plan !== 0).map((q) => q.situation));
+  const alle = [...new Set(runde.spoergsmaal.slice(0, runde.svar.length).map((q) => q.situation))];
+  return { rigtige: runde.svar.filter((x) => x.plan === 0).length, igen: alle.filter((s) => forkerte.has(s)), sidder: alle.filter((s) => !forkerte.has(s)) };
+}
+
 /**
- * Det næste spørgsmål: blandt de situationer, der er set (ellers den første pakke), helst en, der ikke er lært, og ikke den samme
- * som sidst. Med `kun` spørges der kun i den situation.
+ * En runde: først situationerne med et forkert svar i runden før, så dem, der ikke er lært (færrest rigtige i træk først), og til
+ * sidst de lærte som repetition. Hver situation kommer én gang, før en kommer igen, og intet spørgsmål kommer to gange.
  */
-export function vaelgSpoergsmaal(saved: FbSaved, sidst: Valgt | null, rng: Rng, kun?: string): Valgt {
-  const alle = kun ? SITUATIONER.filter((s) => s.id === kun) : SITUATIONER;
-  const sete = alle.filter((s) => statusFor(saved, s.id) !== 'ny');
-  const mulige = sete.length ? sete : kun ? [...alle] : [...PAKKER[0]];
-  const uden = mulige.filter((s) => s !== sidst?.situation);
-  const andre = uden.length ? uden : mulige;
-  const mangler = andre.filter((s) => statusFor(saved, s.id) !== 'laert');
-  const pulje = mangler.length ? mangler : andre;
-  const situation = pulje[rng.int(pulje.length)];
-  const numre = situation.spoergsmaal.map((_, i) => i).filter((i) => situation !== sidst?.situation || i !== sidst.nummer);
-  const orden = [0, 1, 2];
-  for (let i = 2; i > 0; i--) {
-    const j = rng.int(i + 1);
-    [orden[i], orden[j]] = [orden[j], orden[i]];
-  }
-  return { situation, nummer: numre[rng.int(numre.length)], orden };
+export function nyRunde(saved: FbSaved, rng: Rng, { kun, foer }: Rundevalg = {}): Runde {
+  const bland = <T>(xs: readonly T[]): T[] => {
+    const ud = [...xs];
+    for (let i = ud.length - 1; i > 0; i--) {
+      const j = rng.int(i + 1);
+      [ud[i], ud[j]] = [ud[j], ud[i]];
+    }
+    return ud;
+  };
+  const igen = new Set(foer ? resultatet(foer).igen : []);
+  const plads = (s: Situation) => (igen.has(s) ? -1 : (saved.univers?.[s.id]?.raek ?? 0));
+  const nylige = new Set(foer?.spoergsmaal.slice(0, foer.svar.length).map((q) => q.situation.spoergsmaal[q.nummer]));
+  const koe = bland(mulige(saved, kun))
+    .sort((a, b) => plads(a) - plads(b))
+    .map((situation) => ({
+      situation,
+      numre: bland(situation.spoergsmaal.map((_, i) => i)).sort((a, b) => Number(nylige.has(situation.spoergsmaal[a])) - Number(nylige.has(situation.spoergsmaal[b]))),
+    }));
+  const spoergsmaal: Valgt[] = [];
+  for (let lag = 0; spoergsmaal.length < RUNDE && koe.some((x) => x.numre.length > lag); lag++)
+    for (const { situation, numre } of koe)
+      if (spoergsmaal.length < RUNDE && numre.length > lag) spoergsmaal.push({ situation, nummer: numre[lag], orden: bland([0, 1, 2]) });
+  return { spoergsmaal, svar: [], nr: 0 };
 }
