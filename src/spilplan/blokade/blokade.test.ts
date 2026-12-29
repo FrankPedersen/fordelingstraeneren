@@ -5,10 +5,10 @@ import { kortVaerdier, kravStik, nyttSpil, spilKort, trumfFra } from '../spil/sp
 import { SPIL } from './blokade';
 import { SPILTEKST } from './ui/tekster';
 
-describe('Indgange og blokader: de tolv spil', () => {
-  it('har tre spil af hver type, tre svarmuligheder og en forklaring', () => {
-    expect(SPIL).toHaveLength(12);
-    for (const type of 'koav') expect(SPIL.filter((p) => p.id.startsWith(type))).toHaveLength(3);
+describe('Indgange og blokader: de 18 spil', () => {
+  it('har mindst tre spil af hver type, tre svarmuligheder og en forklaring', () => {
+    expect(SPIL).toHaveLength(18);
+    for (const type of 'koavd') expect(SPIL.filter((p) => p.id.startsWith(type)).length, type).toBeGreaterThanOrEqual(3);
     for (const p of SPIL) {
       expect(SPILTEKST[p.id].valg, p.id).toHaveLength(3);
       expect(p.tal.valg, p.id).toHaveLength(3);

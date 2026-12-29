@@ -10,12 +10,17 @@ export const BT = {
     {
       id: 'hvad',
       title: tx('Hvad øves?', 'What is practised?'),
-      text: tx('Rækkefølgen, så en lang farve kan løbe. Du er Syd og spilfører i 3NT.', 'The order of play that lets a long suit run. You are South, declarer in 3NT.'),
+      text: tx('Rækkefølgen, så en lang farve kan løbe. Du er Syd og spilfører i 3NT, 4♠ eller 4♥.', 'The order of play that lets a long suit run. You are South, declarer in 3NT, 4♠ or 4♥.'),
     },
     {
       id: 'regel',
       title: tx('Huskereglen', 'The rule of thumb'),
       text: tx('De høje kort fra den korte hånd spilles først. Indgangen til den lange farve gemmes, til der er brug for den.', 'The high cards from the short hand go first. The entry to the long suit is kept until it is needed.'),
+    },
+    {
+      id: 'dyk',
+      title: tx('Hvad er et dyk?', 'What is ducking?'),
+      text: tx('Første runde af en lang farve gives væk med et lavt kort fra begge hænder. De høje kort er så stadig indgang til resten af farven.', 'The first round of a long suit is given up with a low card from both hands. The high cards then still provide the entry to the rest of the suit.'),
     },
     {
       id: 'tal',
@@ -132,5 +137,53 @@ export const SPILTEKST: Record<string, SpilTekst> = {
       t('Udspillet vindes med ♦E, så ♠E og derefter ♣D', 'Win with the ♦A, then the ♠A and the ♣Q'),
     ],
     hvorfor: t('Klørene mangler både es og konge, så modspillet får to chancer for at angribe bordets indgange. Både ♠E og ♦E skal gemmes, og derfor vindes udspillet på hånden.', "The clubs are missing the ace and king, so the defenders get two chances to attack dummy's entries. Both the ♠A and ♦A must be kept, so the lead is won in hand."),
+  },
+  d01: {
+    valg: [
+      t('♦E og ♦K med det samme', 'The ♦A and ♦K straight away'),
+      t('Et lavt kort fra begge hænder i første ruderrunde', 'A low card from both hands on the first round of diamonds'),
+      t('♦E først, derefter et lavt kort fra begge hænder', 'The ♦A first, then a low card from both hands'),
+    ],
+    hvorfor: t('Bordet har ingen anden indgang end ruderne selv. Gives første runde væk, er ♦E og ♦K stadig på bordet. Har en modspiller fire ruder, kan der så dykkes en gang til. Tages ♦E først, er der kun ♦K tilbage, og så rækker det kun, når ruderne sidder 3-2.', "Dummy's only entry is the diamonds themselves. If the first round is given up, the ♦A and ♦K are still in dummy. If a defender has four diamonds, there is then room to duck once more. If the ♦A goes first, only the ♦K is left, and that is enough only when the diamonds break 3-2."),
+  },
+  d02: {
+    valg: [
+      t('Et lavt kort fra begge hænder i første ruderrunde', 'A low card from both hands on the first round of diamonds'),
+      t('♦K, derefter ♦E og en tredje runde', 'The ♦K, then the ♦A and a third round'),
+      t('♦E, derefter ♦K og en tredje runde', 'The ♦A, then the ♦K and a third round'),
+    ],
+    hvorfor: t('Der er seks sikre stik, og ruderne skal give de sidste tre. Sidder modpartens fire rudere 3-1, får de et stik i farven. Gives det væk først, er ♦E stadig indgang til de lange rudere. Det er lige så godt at tage ♦K først og give anden runde væk.', 'There are six sure tricks, and the diamonds must provide the last three. If the four missing diamonds break 3-1, the defenders win a trick in the suit. If it is given up first, the ♦A is still the entry to the long diamonds. It is just as good to cash the ♦K first and give up the second round.'),
+  },
+  d03: {
+    valg: [
+      t('♦K, derefter ♦E og en tredje runde', 'The ♦K, then the ♦A and a third round'),
+      t('♦E, derefter ♦K og en tredje runde', 'The ♦A, then the ♦K and a third round'),
+      t('Et lavt kort fra begge hænder i første ruderrunde', 'A low card from both hands on the first round of diamonds'),
+    ],
+    hvorfor: t('Der er seks sikre stik, og ruderne skal give de sidste tre. Sidder modpartens fire rudere 3-1, får de et stik i farven. Gives det væk først, er ♦E stadig indgang til de lange rudere. Det er lige så godt at tage ♦K først og give anden runde væk.', 'There are six sure tricks, and the diamonds must provide the last three. If the four missing diamonds break 3-1, the defenders win a trick in the suit. If it is given up first, the ♦A is still the entry to the long diamonds. It is just as good to cash the ♦K first and give up the second round.'),
+  },
+  d04: {
+    valg: [
+      t('Et lavt kort fra begge hænder i første ruderrunde', 'A low card from both hands on the first round of diamonds'),
+      t('De ni topstik med det samme, klørene først', 'The nine top tricks straight away, clubs first'),
+      t('♦E først, derefter et lavt kort fra begge hænder', 'The ♦A first, then a low card from both hands'),
+    ],
+    hvorfor: t('Der er ni sikre stik: ♠E, tre hjertere, ♦E, ♦K og tre klør. ♠E er det eneste hold i spar, så et dyk giver modparten tid til at tage sparstikkene.', 'There are nine sure tricks: the ♠A, three hearts, the ♦A, the ♦K and three clubs. The ♠A is the only stopper in spades, so a duck gives the defenders time to cash their spades.'),
+  },
+  v04: {
+    valg: [
+      t('Udspillet vindes med ♣E på bordet', 'Win the lead with the ♣A in dummy'),
+      t('Udspillet vindes med ♣K, derefter klør til ♣E', 'Win the lead with the ♣K, then a club to the ♣A'),
+      t('Udspillet vindes med ♣K, derefter ♦K', 'Win the lead with the ♣K, then the ♦K'),
+    ],
+    hvorfor: t('♦K er alene på hånden og skal væk, før bordets indgang bruges. Bagefter giver ♣E adgang til ♦E og ♦D, hvor to tabere kastes.', "The ♦K is alone in hand and must go before dummy's entry is used. The ♣A then reaches the ♦A and ♦Q, which take care of two losers."),
+  },
+  v05: {
+    valg: [
+      t('Udspillet vindes med ♥K på hånden', 'Win the lead with the ♥K in hand'),
+      t('Udspillet vindes med ♥E på bordet', 'Win the lead with the ♥A in dummy'),
+      t('Udspillet vindes med ♥K, derefter ♥E og ♥D før trumf', 'Win the lead with the ♥K, then the ♥A and ♥Q before trumps'),
+    ],
+    hvorfor: t('♥K er høj på den korte hånd og blokerer hjerterne, hvis den bliver siddende. Når trumf er trukket, er bordets trumf indgang til ♥E og ♥D, hvor to tabere kastes. Tages de før trumf, kan modparten trumfe.', "The ♥K is the high card in the short hand and blocks the hearts if it stays there. Once trumps are drawn, dummy's trumps are the entry to the ♥A and ♥Q, which take care of two losers. If they are cashed before trumps are drawn, a defender can ruff."),
   },
 };

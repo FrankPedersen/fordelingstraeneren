@@ -169,3 +169,10 @@ Byggeriet deles i tre pull requests, én pr. øvelse. Fejlen med r1–r6 rettes 
 - Svarknappen hedder "Kast en taber i stedet for at trumfe". "Trumf ikke: kast en taber" gav to koloner i facit.
 - Kontrolplanen er `bind.art = "kontrol"` med `kast` sand eller falsk. Den fristende plan trumfer tredje gang og trækker derefter trumf; den vises som "Træk trumf nu" (`fristelse.svar`).
 - `storage.ts` godkender nu r1–r6 i Hvem har travlt?. Testen læser alle spillenes id'er gennem indlæsningen.
+
+### Indgange og blokader (29. december 2026)
+
+- Endelige tal med nyt seed. Dyk, 120 fordelinger (dyk mod de to andre): d01 114 mod 0 og 80, d02 110 mod 37 og 37, d03 111 mod 40 og 40. Modeksemplet d04: ni topstik 120 mod 56 (dyk) og 88. Forbindelser, 200 fordelinger: v04 174 mod 126 og 114, v05 196 mod 78 og 55.
+- I d02 og d03 er den tredje mulighed "♦E, derefter ♦K". De to forkerte muligheder er lige dårlige.
+- Årsagen er kontrolleret i 40 fordelinger pr. spil: d02 og d03 afgøres af 3-1, og d01 af 4-1, hvor der er brug for at dykke to gange.
+- `blokade_kontrol.py` kender nu farvekontrakter og muligheden `{"dyk": farve}`. Spillene k01 og v01 giver samme tal som før.
