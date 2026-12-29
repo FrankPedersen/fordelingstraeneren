@@ -139,6 +139,25 @@ describe('dommen', () => {
     expect(spilles(smaat, s, [['S', 13, 2], ['S', 5, 3], ['S', 6, 4], ['S', 7, 0]]).d).toMatchObject({ stik: 0, fulgt: false });
   });
 
+  it('bedømmer den løbende dame: kun fra hånden, og esset kun når Vest dækker', () => {
+    const f = SITUATIONER.find((s) => s.id === 'damen-loeber')!.eksempel;
+    const daekket = med(f, 'K9', '875');
+    expect(spilles(f, daekket, [['S', 12, 14], ['S', 11, 2], ['S', 10, 3], ['S', 6, 4]]).d).toEqual({ stik: 4, naaet: true, fulgt: true, planen: 4 });
+    // Esset bliver liggende, når Vest dækker, eller lægges, når Vest ikke gør.
+    expect(spilles(f, daekket, [['S', 12, 2], ['S', 11, 3], ['S', 10, 4], ['N', 14, 6]]).d.fulgt).toBe(false);
+    const oest = med(f, '98', 'K75');
+    expect(spilles(f, oest, [['S', 12, 14], ['S', 11, 2], ['S', 10, 3], ['S', 6, 4]]).d.fulgt).toBe(false);
+    expect(spilles(f, oest, [['N', 2, 12], ['S', 11, 3], ['N', 14, 6], ['S', 10, 4]]).d.fulgt).toBe(false);
+  });
+
+  it('tager knægten med damen, når der spilles til 10’eren', () => {
+    const f = SITUATIONER.find((s) => s.id === 'dame-ti')!.eksempel;
+    // Øst har kun knægten: damen er planens kort, 10'eren og et lille kort er det ikke.
+    const s = med(f, 'AK987', 'J');
+    expect(fulgtePlanen(f.plan, spilles(f, s, [['N', 2, 12]]).s.tricks, begyndelsen(f, s))).toBe(true);
+    expect(fulgtePlanen(f.plan, spilles(f, s, [['N', 2, 5]]).s.tricks, begyndelsen(f, s))).toBe(false);
+  });
+
   it('ved, hvornår en modspiller har vist renonce', () => {
     let s = med(konge, 'KT987', '');
     expect(renonce(s, 'E')).toBe(false);

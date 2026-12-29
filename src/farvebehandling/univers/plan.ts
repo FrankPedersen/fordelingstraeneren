@@ -9,17 +9,19 @@ export interface Trin {
   ud: Rank | 'lille';
   /** 3. håndens kort, når 2. hånd lægger lavt; null er et lille kort. */
   til: Rank | null;
-  /** Lægger 2. hånd en honnør: tages den med det højeste kort? */
+  /** Lægger 2. hånd en honnør (over udspillet): tages den med det højeste kort? Ellers løber udspillet. */
   daek: boolean;
+  /** Tages 2. hånds honnør med det billigste kort, der slår den, og dukkes, når intet kan (damen over knægten)? */
+  billigst?: boolean;
 }
 
 export function planen(plan: string): Trin[] {
   return plan.split(',').map((del) => {
-    const m = /^([NS])(?:=([AKQJT2-9])|>([AKQJT-])(!?))$/.exec(del);
+    const m = /^([NS])(?:=([AKQJT2-9])|>([AKQJT-]))([!*]?)$/.exec(del);
     if (!m) throw new Error(`Ukendt trin: ${del}`);
     const fra = m[1] as Hand;
-    if (m[2]) return { fra, ud: rankFromSymbol(m[2]), til: null, daek: false };
-    return { fra, ud: 'lille', til: m[3] === '-' ? null : rankFromSymbol(m[3]), daek: m[4] === '!' };
+    if (m[2]) return { fra, ud: rankFromSymbol(m[2]), til: null, daek: m[4] === '!' };
+    return { fra, ud: 'lille', til: m[3] === '-' ? null : rankFromSymbol(m[3]), daek: m[4] === '!', billigst: m[4] === '*' };
   });
 }
 
@@ -31,6 +33,6 @@ export function linjen(plan: string): LineStep[] {
   return planen(plan).map((s) => ({
     leadFrom: s.fra,
     card: s.ud === 'lille' ? 'low' : symbol(s.ud),
-    third: { ifSecondPlays: 'low', play: s.til === null ? 'low' : symbol(s.til), else: s.daek ? 'high' : 'low' },
+    third: { ifSecondPlays: 'low', play: s.til === null ? 'low' : symbol(s.til), else: s.daek ? 'high' : s.billigst ? 'cover' : 'low' },
   }));
 }

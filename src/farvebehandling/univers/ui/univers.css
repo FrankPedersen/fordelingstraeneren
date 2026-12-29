@@ -31,6 +31,7 @@
   font-size: 0.875rem;
 }
 
+/* Kun under 600 px, hvor brødkrummen i topbjælken ikke viser forælderen (docs/DESIGN.md). */
 .un-tilbage {
   justify-self: start;
   display: inline-flex;
@@ -159,10 +160,6 @@
   display: grid;
   align-content: start;
   gap: var(--sg-space-lg);
-}
-
-.un-laast {
-  border-style: dashed;
 }
 
 /*
@@ -557,6 +554,29 @@
 }
 
 @media (min-width: 600px) {
+  .un-tilbage {
+    display: none;
+  }
+
+  /* Knapperne til nabosituationerne står på overtitlens linje, til højre. */
+  .un-gennemgang > .un-vej,
+  .un-gennemgang > .un-hoved {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .un-gennemgang > .un-vej {
+    align-self: start;
+    justify-self: end;
+    z-index: 1;
+  }
+
+  .un-gennemgang .un-overtitel {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .un-bord {
     --felt: 200px;
     --plads-b: 40px;

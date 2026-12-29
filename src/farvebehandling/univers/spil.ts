@@ -110,7 +110,8 @@ export function spilPlanen(farve: Farve, vest: string, oest: string): Stik[] {
     const to = uden(anden, (ud >= TEN ? over(h[anden], ud) : null) ?? mindst(h[anden]));
     // En honnør, som planens kort slår, tages af planens kort.
     const honnoer = to !== null && to >= JACK && !(trin.til !== null && trin.til > to);
-    const valg = honnoer ? (trin.daek ? Math.max(...h[tredje]) : mindst(h[tredje])) : (trin.til ?? mindst(h[tredje]));
+    const daekker = trin.daek ? Math.max(...h[tredje]) : trin.billigst ? (over(h[tredje], to ?? 0) ?? mindst(h[tredje])) : mindst(h[tredje]);
+    const valg = honnoer ? daekker : (trin.til ?? mindst(h[tredje]));
     const tre = uden(tredje, valg !== null && h[tredje].includes(valg) ? valg : mindst(h[tredje]));
     const vundet = Math.max(ud, tre ?? 0);
     const fire = uden(fjerde, (to !== null && to > vundet ? null : over(h[fjerde], vundet)) ?? mindst(h[fjerde]));

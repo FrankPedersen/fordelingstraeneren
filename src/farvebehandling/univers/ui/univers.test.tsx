@@ -8,7 +8,7 @@ import type { Rank } from '../../model/cards';
 import { FB_STORAGE_KEY, loadFbSaved, saveFbSaved, type FbSaved } from '../../storage';
 import { TEST_BANK } from '../../testBank';
 import { statusFor, svar, vaelgSpoergsmaal } from '../fremgang';
-import { SITUATIONER } from '../situationer';
+import { PAKKER, SITUATIONER } from '../situationer';
 import { tekst } from '../tekster';
 import { Haand } from './Bord';
 import { iUniverset, Univers } from './Univers';
@@ -52,9 +52,9 @@ describe('boksen på Træning', () => {
 });
 
 describe('adresserne', () => {
-  it('har forsiden, ti gennemgange og Spørg mig', () => {
-    expect(adresseAf('#farvebehandling/situation-10')).toBe('farvebehandling/situation-10');
-    expect(adresseAf('#farvebehandling/situation-11')).toBe('farvebehandling');
+  it('har forsiden, en gennemgang pr. situation og Spørg mig', () => {
+    SITUATIONER.forEach((_, i) => expect(adresseAf(`#farvebehandling/situation-${i + 1}`)).toBe(`farvebehandling/situation-${i + 1}`));
+    expect(adresseAf(`#farvebehandling/situation-${SITUATIONER.length + 1}`)).toBe('farvebehandling');
     expect(foraelderAf('farvebehandling/situation-3')).toBe('farvebehandling/hyppigste');
     expect(foraelderAf('farvebehandling/hyppigste')).toBe('farvebehandling');
     expect(navnAf('farvebehandling/situation-3')).toBe('Nr. 3');
@@ -63,16 +63,32 @@ describe('adresserne', () => {
 });
 
 describe('forsiden', () => {
-  it('viser de 10 situationer med procent i rækkefølge og låser den næste pakke', () => {
+  it('viser de 10 situationer og den næste pakke med procent i rækkefølge', () => {
     render(<Vist under="hyppigste" />);
-    const raekker = within(screen.getByRole('list')).getAllByRole('button').map((b) => b.textContent!);
-    expect(raekker).toHaveLength(10);
+    const lister = screen.getAllByRole('list').map((l) => within(l).getAllByRole('button').map((b) => b.textContent!));
+    expect(lister.map((l) => l.length)).toEqual([10, 5]);
+    const raekker = lister.flat();
     raekker.forEach((r, i) => expect(r).toContain(SITUATIONER[i].navn.da));
-    const tal = raekker.map((r) => Number(/(\d+,\d)\u00a0%/.exec(r)![1].replace(',', '.')));
+    const tal = [...document.querySelectorAll('.un-liste .un-tal > span:first-child')].map((x) => Number(x.textContent!.replace(/\s?%/, '').replace(',', '.')));
     expect(tal).toEqual([...tal].sort((a, b) => b - a));
-    expect(document.body.textContent).toContain('Pakken låses op, når de 10 er lært.');
+    expect(screen.getByRole('heading', { name: 'Næste pakke: nr. 11 til 15' })).toBeTruthy();
+    expect(raekker[10]).toMatch(/^11/);
+    expect(document.body.textContent).toContain('0 af 10 lært');
+    expect(document.body.textContent).toContain('42 spørgsmål.');
     fireEvent.click(knap('Begynd med nr. 1'));
     expect(window.location.hash).toBe('#farvebehandling/situation-1');
+  });
+});
+
+describe('fremgangen', () => {
+  it('går videre til den næste pakke, når de 10 er lært, og spørger ikke i den, før den er set', () => {
+    const laert = PAKKER[0].reduce((s, x) => svar(svar(s, x.id, true), x.id, true), tom());
+    render(<Vist under="hyppigste" saved={laert} />);
+    expect(document.querySelector('.un-fremgangskort')!.textContent).toContain('Nr. 11 til 15: 0 af 5 lært · 0 i gang');
+    fireEvent.click(knap('Begynd med nr. 11'));
+    expect(window.location.hash).toBe('#farvebehandling/situation-11');
+    const rng = mulberry32(5);
+    for (let i = 0; i < 60; i++) expect(PAKKER[0]).toContain(vaelgSpoergsmaal(tom(), null, rng).situation);
   });
 });
 
@@ -129,7 +145,10 @@ describe('vejen øverst', () => {
     expect(window.location.hash).toBe('#farvebehandling/situation-2');
     cleanup();
     render(<Vist under="situation-10" />);
-    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 9']);
+    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 9', 'Nr. 11 →']);
+    cleanup();
+    render(<Vist under="situation-15" />);
+    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 14']);
   });
 });
 
@@ -198,8 +217,9 @@ describe('lange hænder', () => {
 
 describe('Spørg mig', () => {
   const rigtig = () => {
-    const s = SITUATIONER.find((x) => screen.queryByRole('button', { name: x.rigtig.da }))!;
-    return { s, b: knap(s.rigtig.da) };
+    const svarene = SITUATIONER.flatMap((s) => s.spoergsmaal.map((q) => ({ s, tekst: (q.rigtig ?? s.rigtig).da })));
+    const { s, tekst } = svarene.find((x) => screen.queryByRole('button', { name: x.tekst }))!;
+    return { s, b: knap(tekst) };
   };
 
   it('bedømmer svaret, viser chancerne og bordet, og giver hverken XP eller dage i træk', () => {

@@ -69,7 +69,12 @@ export function fulgtePlanen(plan: string, alle: readonly PlayedTrick[], fra: Ha
     const tilbage = new Set([...h.N, ...h.E, ...h.S, ...h.W]);
     const [leder, over] = [x.leader, makker(x.leader)];
     const lavt = (p: Hand, kort: Rank) => kort === 0 || equivalentCards(Math.min(...h[p]), h[p], tilbage).includes(kort);
-    if (trin.ud !== 'lille') {
+    if (trin.ud !== 'lille' && trin.daek) {
+      // Udspillet løber: det kommer fra planens hånd og tages kun, når 2. hånd dækker.
+      if (leder !== trin.fra || !equivalentCards(trin.ud, h[leder], tilbage).includes(x.lead)) return false;
+      if (x.second === 0) return true;
+      if (x.second > x.lead ? !equivalentCards(Math.max(...h[over]), h[over], tilbage).includes(x.third) : !lavt(over, x.third)) return false;
+    } else if (trin.ud !== 'lille') {
       const topkort = equivalentCards(trin.ud, [...h.N, ...h.S], tilbage);
       if (!(topkort.includes(x.lead) && lavt(over, x.third)) && !(topkort.includes(x.third) && lavt(leder, x.lead))) return false;
     } else if (trin.til === null) {
@@ -79,7 +84,8 @@ export function fulgtePlanen(plan: string, alle: readonly PlayedTrick[], fra: Ha
       if (x.second === 0) return true;
       // Som i `spilPlanen`: en honnør, som planens kort ikke slår, tages med det højeste kort eller får lov at vinde.
       const honnoer = x.second >= JACK && trin.til < x.second;
-      const valg = !honnoer ? trin.til : trin.daek ? Math.max(...h[over]) : Math.min(...h[over]);
+      const slaar = h[over].filter((k) => k > x.second);
+      const valg = !honnoer ? trin.til : trin.daek ? Math.max(...h[over]) : trin.billigst && slaar.length ? Math.min(...slaar) : Math.min(...h[over]);
       if (!equivalentCards(valg, h[over], tilbage).includes(x.third)) return false;
     }
     if (x.second === 0 || x.fourth === 0) return true;
