@@ -87,6 +87,10 @@ export interface FbSaved {
    * `split:<antal>:<sidning>`, fx "split:5:3-2". Valgfrit felt; Selvvalgt flytter ingen kort.
    */
   splitCards?: Record<string, Item>;
+  /**
+   * De 10 hyppigste (SPEC-de-10-hyppigste.md): de situationer, der er åbnet, med antal rigtige svar i træk. Valgfrit felt.
+   */
+  univers?: Record<string, { raek: number }>;
   streak: Streak;
   xp: number;
   sessions: FbSessionRecord[];
@@ -165,6 +169,8 @@ const isTechniqueOverride = (v: unknown) =>
 const isStation = (v: unknown) =>
   isObject(v) && isString(v.technique) && isCount(v.order) && (v.scene === undefined || isString(v.scene));
 
+const isUnivers = (v: unknown) => isObject(v) && isCount(v.raek);
+
 // Ved en ny skemaversion: tilføj et trin, der løfter data fra version n til n + 1 og bevarer ukendte felter.
 const MIGRATIONS: Record<number, (data: Raw) => Raw> = {};
 
@@ -209,10 +215,11 @@ export function readFbSaved(input: unknown): { saved: FbSaved; problems: string[
   const settingsIn = check<Raw>('settings', raw.settings, isObject, {});
   const palaceIn = check<Raw>('palace', raw.palace, isObject, {});
   // Valgfrie felter: de kontrolleres kun, når de findes.
-  const { training: trainingIn, lastExport: lastExportIn, splitCards: splitCardsIn, ...rest } = raw;
+  const { training: trainingIn, lastExport: lastExportIn, splitCards: splitCardsIn, univers: universIn, ...rest } = raw;
   const training = trainingIn === undefined ? undefined : list<PracticeEntry>('training', trainingIn, isPractice);
   const lastExport = lastExportIn === undefined ? undefined : check<string | undefined>('lastExport', lastExportIn, isDay, undefined);
   const splitCards = splitCardsIn === undefined ? undefined : record<Item>('splitCards', splitCardsIn, isItem);
+  const univers = universIn === undefined ? undefined : record<{ raek: number }>('univers', universIn, isUnivers);
   const saved: FbSaved = {
     ...rest,
     version: 1,
@@ -235,6 +242,7 @@ export function readFbSaved(input: unknown): { saved: FbSaved; problems: string[
     ...(training ? { training } : {}),
     ...(lastExport ? { lastExport } : {}),
     ...(splitCards ? { splitCards } : {}),
+    ...(univers ? { univers } : {}),
     streak: check('streak', raw.streak, isStreak, fallback.streak),
     xp: check('xp', raw.xp, (v) => isNumber(v) && v >= 0, 0),
     sessions: list('sessions', raw.sessions, isSession),

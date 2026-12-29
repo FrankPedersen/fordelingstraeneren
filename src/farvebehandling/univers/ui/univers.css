@@ -1,0 +1,580 @@
+/*
+ * De 10 hyppigste (SPEC-de-10-hyppigste.md). Al luft, farver og hjørner er fælles variabler (docs/DESIGN.md); layoutet
+ * skifter ved 600 og 1000 px.
+ */
+
+.un {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-lg);
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.un h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.un-kort-luft {
+  gap: var(--sg-space-md);
+}
+
+.un-lille {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.un-overtitel {
+  color: var(--sg-eyebrow);
+  font-size: 0.875rem;
+}
+
+.un-tilbage {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.un-hoved {
+  display: grid;
+  gap: var(--sg-space-sm);
+}
+
+.un-regel {
+  font-size: 1.125rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .un-overtitel {
+    color: var(--sg-primary);
+  }
+}
+
+/* Boksen på Træning og universets top */
+
+.un-boks .btn {
+  margin-top: var(--sg-space-sm);
+}
+
+.un-top {
+  display: grid;
+  justify-items: start;
+  gap: var(--sg-space-sm);
+  padding: var(--sg-space-xl);
+  border-radius: var(--radius);
+  background: var(--table);
+  color: var(--table-text);
+}
+
+.un-top .btn {
+  margin-top: var(--sg-space-sm);
+}
+
+.un-fremgang {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--sg-space-xs);
+  width: 100%;
+}
+
+.un-fremgang > span {
+  height: 8px;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
+}
+
+.un-top .un-fremgang > span {
+  border-color: var(--table-text);
+}
+
+.un-fremgang > [data-status='i-gang'] {
+  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+}
+
+.un-fremgang > [data-status='laert'] {
+  background: var(--accent);
+}
+
+/* Listen */
+
+.un-liste,
+.un-ogsaa {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.un-liste li + li {
+  border-top: 1px solid var(--line);
+}
+
+.un-liste button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sg-space-md);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--sg-space-sm) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.un-nr,
+.un-navnet {
+  font-weight: 600;
+}
+
+.un-tekst,
+.un-liste .un-tal {
+  display: grid;
+  gap: var(--sg-space-xxs);
+}
+
+.un-tal {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.un-liste [data-status='laert'] {
+  color: var(--ok);
+}
+
+.un-side,
+.un-resten {
+  display: grid;
+  align-content: start;
+  gap: var(--sg-space-lg);
+}
+
+.un-laast {
+  border-style: dashed;
+}
+
+/*
+ * Bordet (docs/DESIGN.md, "Hænder og bord"): Nord og Syd deler midterspalten, så navne og kort begynder på samme
+ * linje, og blokken står midt over feltet; Vest og Øst har lige brede pladser ved siden af feltet.
+ */
+
+.un-spil {
+  display: grid;
+  gap: var(--sg-space-md);
+}
+
+.un-bord {
+  --felt: 140px;
+  --plads-b: 32px;
+  --plads-h: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: var(--sg-space-sm) 0;
+  margin: 0;
+}
+
+.un-plads {
+  display: grid;
+  justify-items: start;
+  gap: var(--sg-space-xxs);
+}
+
+.un-plads.un-n {
+  grid-area: 1 / 2;
+  justify-self: stretch;
+}
+
+.un-plads.un-s {
+  grid-area: 3 / 2;
+  justify-self: stretch;
+}
+
+.un-plads.un-s .un-navn {
+  order: 1;
+}
+
+.un-plads.un-v,
+.un-plads.un-oe {
+  grid-area: 2 / 1 / auto / -1;
+  width: calc(50% - var(--felt) / 2);
+  justify-content: center;
+}
+
+.un-plads.un-v {
+  justify-self: start;
+}
+
+.un-plads.un-oe {
+  justify-self: end;
+}
+
+.un-navn {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.un-haand {
+  display: flex;
+  gap: var(--sg-space-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.un-spillet {
+  color: var(--sg-mute);
+}
+
+.un-skjult {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Feltet: bogstaverne yderst og fire pladser til kortene inderst, så et kort aldrig rører et bogstav. */
+.un-felt,
+.un-samles {
+  display: grid;
+  grid-template-columns: 14px var(--plads-b) minmax(0, 1fr) var(--plads-b) 14px;
+  grid-template-rows: 16px var(--plads-h) var(--plads-h) var(--plads-h) 16px;
+  align-items: center;
+  justify-items: center;
+  gap: var(--sg-space-xs);
+}
+
+.un-felt {
+  position: relative;
+  grid-area: 2 / 1 / auto / -1;
+  width: var(--felt);
+  padding: var(--sg-space-sm) var(--sg-space-xs);
+  border-radius: var(--radius-12);
+  background: var(--table);
+  color: var(--table-text);
+}
+
+.un-bogstav {
+  font-size: 0.875rem;
+  line-height: 16px;
+}
+
+.un-bogstav.un-n { grid-area: 1 / 1 / auto / -1; }
+.un-bogstav.un-v { grid-area: 3 / 1; }
+.un-bogstav.un-oe { grid-area: 3 / 5; }
+.un-bogstav.un-s { grid-area: 5 / 1 / auto / -1; }
+
+.un-kort {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--plads-b);
+  height: var(--plads-h);
+  border-radius: var(--sg-radius-sm);
+  background: var(--card-face);
+  color: var(--card-ink);
+  font-weight: 600;
+}
+
+.un-kort.un-n { grid-area: 2 / 1 / auto / -1; }
+.un-kort.un-v { grid-area: 3 / 2; }
+.un-kort.un-oe { grid-area: 3 / 4; }
+.un-kort.un-s { grid-area: 4 / 1 / auto / -1; }
+
+/* Vinderens ramme kommer, når stikkets sidste kort ligger (--un-vent, Bord.tsx). */
+.un-vinder::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+}
+
+/* Det færdige stik samles mod vinderen, mens det næste begynder. Uden tilladelse til bevægelse vises det ikke. */
+.un-samles {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .un-samles {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: var(--sg-space-sm) var(--sg-space-xs);
+    pointer-events: none;
+    animation: kb-saml 0.8s ease-in -0.3s forwards;
+  }
+
+  .un-til-N { transform-origin: 50% 0; }
+  .un-til-S { transform-origin: 50% 100%; }
+  .un-til-W { transform-origin: 0 50%; }
+  .un-til-E { transform-origin: 100% 50%; }
+
+  .un-felt > .un-vinder::after {
+    animation: kb-skjult var(--un-vent);
+  }
+
+  .un-prik-vundet {
+    animation: kb-rigtigt 0.3s ease;
+  }
+}
+
+/* Regnskabet og styringen */
+
+.un-maal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sg-space-sm);
+  font-weight: 600;
+}
+
+.un-stik {
+  display: flex;
+  gap: var(--sg-space-xs);
+}
+
+.un-prik {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--muted);
+  border-radius: var(--radius-pill);
+}
+
+.un-prik-vundet {
+  border-color: var(--accent-line);
+  background: var(--accent);
+}
+
+/* Plads til tre linjer, så knapperne ikke flytter sig, når teksten skifter. */
+.un-linje {
+  min-height: 4.5em;
+  line-height: 1.5;
+}
+
+.un-styring {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sg-space-sm);
+}
+
+.un-styring .btn {
+  padding: var(--sg-space-sm) var(--sg-space-xs);
+  font-size: 1rem;
+}
+
+.un-afspil {
+  grid-column: 1 / -1;
+}
+
+/* Sittene */
+
+.un-valg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-sm);
+}
+
+.un-chip {
+  min-height: 44px;
+  padding: var(--sg-space-xs) var(--sg-space-lg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  text-align: left;
+}
+
+/* Kanten er en skygge, så chippen ikke ændrer størrelse, når den vælges. */
+.un-chip[aria-pressed='true'] {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.un-ja {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.un-nej {
+  font-weight: 600;
+}
+
+.un-stille {
+  display: grid;
+  gap: var(--sg-space-xs);
+  padding: var(--sg-space-md) var(--sg-space-lg);
+  border-radius: var(--radius-12);
+  background: var(--surface-2);
+  font-size: 0.875rem;
+}
+
+.un-stille h3 {
+  font-size: 0.875rem;
+}
+
+.un-stille a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.un-ogsaa {
+  display: grid;
+  gap: var(--sg-space-sm);
+}
+
+.un-ogsaa li {
+  display: grid;
+  gap: var(--sg-space-xxs);
+}
+
+.un-videre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-sm);
+}
+
+.un-videre .btn {
+  flex: 1 1 140px;
+}
+
+/* Spørg mig */
+
+.un-planer {
+  display: grid;
+  gap: var(--sg-space-sm);
+}
+
+.un-plan {
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: start;
+  min-height: 56px;
+  padding: var(--sg-space-md) var(--sg-space-lg);
+  text-align: left;
+}
+
+@media (max-width: 379px) {
+  .un-bord {
+    --felt: 112px;
+    --plads-b: 28px;
+    --plads-h: 40px;
+  }
+
+  .un-v .un-haand,
+  .un-oe .un-haand {
+    font-size: 0.875rem;
+  }
+
+  .un-bordkort.card {
+    padding-left: var(--sg-space-sm);
+    padding-right: var(--sg-space-sm);
+  }
+}
+
+@media (min-width: 600px) {
+  .un-bord {
+    --felt: 200px;
+    --plads-b: 40px;
+    --plads-h: 56px;
+  }
+
+  .un-haand,
+  .un-kort {
+    font-size: 1.25rem;
+  }
+
+  .un .card {
+    padding: var(--sg-space-xl);
+  }
+
+  .un-styring {
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+  }
+
+  .un-afspil {
+    grid-column: auto;
+  }
+
+  .un-linje {
+    min-height: 3em;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* Trænings forside: det nuværende står i venstre spalte og boksen ved siden af. */
+  .un-hjem.fb-narrow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--sg-space-xl);
+    max-width: calc(2 * var(--column) + var(--sg-space-xl));
+  }
+
+  .un-hjem > * {
+    grid-column: 1;
+  }
+
+  .un-hjem > .un-boks {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    padding: var(--sg-space-xl);
+  }
+
+  .un {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sg-space-xl);
+    max-width: var(--wide-width);
+  }
+
+  .un > * {
+    grid-column: 1 / -1;
+  }
+
+  .un-forside {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .un-forside > .un-kort-luft {
+    grid-column: 1;
+  }
+
+  .un-forside > .un-side {
+    grid-column: 2;
+  }
+
+  /* Bordet til venstre og sittene, der ændrer det, lige ved siden af. */
+  .un-gennemgang > .un-bordkort,
+  .un-spoerg > .un-bordkort {
+    grid-column: 1;
+  }
+
+  .un-gennemgang > .un-sits,
+  .un-spoerg > .un-svar {
+    grid-column: 2;
+  }
+
+  .un-gennemgang > .un-resten {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sg-space-xl);
+  }
+
+  .un-gennemgang .un-videre {
+    grid-column: 1 / -1;
+  }
+
+  .un-videre .btn {
+    flex: 0 1 auto;
+  }
+}

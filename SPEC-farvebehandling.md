@@ -354,6 +354,7 @@ Regler for brugerfladen:
 - **Mørk tilstand:** alle farver har både lyse og mørke tokens og følger telefonens indstilling som resten af appen.
 - **Skrift:** systemskrift som resten af appen. Ingen eksterne skrifter, fordi appen er en offline-PWA.
 - **Bredde:** Træning og Selvvalgt ligger i appens 480 px-kolonne. Kun Analyse må gå bredere, op til 1280 px.
+- **De 10 hyppigste** (docs/specs/SPEC-de-10-hyppigste.md): Trænings forside har en boks, der fører ind i et læringsunivers for sig (`#farvebehandling/hyppigste`) uden faner, streak og XP. Fra 1000 px står den til højre for det øvrige, og ellers lige efter I dag. Fremgangen står i det valgfrie felt `univers`.
 - **Fanerne:** Træning, Selvvalgt og Analyse står i én samlet bjælke i `surface-2`; den aktive fane har `accent-soft` og kant i `accent` (SPEC-analysevindue-layout.md).
 - **Navn:** appen hedder Fordelingstræneren.
 - **Input:** kortvælger med tryk på kort i stedet for tekstfelt.
