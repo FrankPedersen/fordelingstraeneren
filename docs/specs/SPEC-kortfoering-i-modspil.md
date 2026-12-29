@@ -236,3 +236,12 @@ Post Mortems funktion må udrulles fra Franks pc i denne opgave, når alle tjek 
 - **Tæl spilføreren ned:** længderne i de fire farver, de viste hp og til sidst nøglekortets plads: hos Syd, hos makker eller kan ikke afgøres. Der spørges om de viste hp i stedet for et interval, fordi intervallet står i meldingerne; svaret viser begge dele. Opgaverne har tre til fem stik.
 - 10 XP gives for det sidste trin i begge former, fordi de første trin viser det rigtige svar, før der spørges videre.
 - Facit i optællingen (`optael`) er skrevet af `tools/modspil/optael.py` gennem kontrolscriptet og regnet efter i `optaelling.test.ts`, som deler de skjulte kort på alle måder. Præcis én fordeling passer i hver opgave.
+
+**Hold 3 (29. december 2026):**
+
+- 14 opgaver: Merrimac-kup (3, skjulte hænder, heraf ét modeksempel), Krokodillekup og Deschapelles (5), Udgangskort (3) og Garder mod skvis (3). I alt 72.
+- **Åbne kort (form 3)** har feltet `aaben` med trumf og den, der begyndte stikket; `nord`, `dig` og `eksempel` er de kort, der er tilbage. Der er intet meldeforløb; skærmen skriver trumf, og hvor mange stik modspillet kan tage.
+- Tallene med åbne kort er regnet på forhånd som i de andre temaer, så skærmen ikke henter DDS i browseren. `--tjek` regner dem med endplay, og testen regner dem med appens egen DDS.
+- Nøglekortet giver mindst ét stik mere end alle andre kort. Kort i følge tæller som samme svar.
+- Temaerne med åbne kort har ikke mærket "Undtagelse fra reglen", fordi det kun gælder form 1.
+- Stillingerne er fundet med `tools/modspil/aaben_soeg.py`, som spiller tilfældige spil til ende og gemmer de valg, hvor kun ét kort holder.

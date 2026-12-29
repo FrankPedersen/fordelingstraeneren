@@ -16,6 +16,8 @@
     {"navn": "Kortføring, facit", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=ap1]", ".sp-svarkort button", {"klik": "button.btn.primary", "tekst": "Svar"}, {"vent": "button.btn", "tekst": "Næste opgave"}]},
     {"navn": "Kortføring, stik 1", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=pl1]", ".ms-tal button", ".ms-tal button"], "vent": ".sp-svarkort button"},
     {"navn": "Kortføring, optælling", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=tc1]"], "vent": ".kf-laengde button"},
+    {"navn": "Kortføring, åbne kort", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=ku5]"], "vent": ".sp-svarkort button"},
+    {"navn": "Kortføring, åbne kort facit", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=ku4]", ".sp-svarkort button", {"klik": "button.btn.primary", "tekst": "Svar"}, {"vent": "button.btn", "tekst": "Næste opgave"}]},
     {"navn": "Spilplan, opgave", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}], "vent": "button.btn"},
     {"navn": "Spilplan, facit", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}, {"klik": "button.btn", "tekst": "Træk trumf nu"}, {"vent": "button.btn", "tekst": "Spil spillet selv"}]},
     {"navn": "Spil spillet selv", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}, {"klik": "button.btn", "tekst": "Træk trumf nu"}, {"klik": "button.btn", "tekst": "Spil spillet selv"}]},

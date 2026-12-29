@@ -306,6 +306,7 @@ Kort på Modspils forside og skærmen `#modspil/kortfoering`, hvor en modspiller
 
 - Opgaverne står i `src/modspil/content/kortfoering.json`. Hænder, spillede kort og forklaringer er skrevet i hånden; `tal`, `eksempel` og `forloeb` skrives af `python tools/modspil/kortfoering_kontrol.py --skriv [--kun id,id]` (endplay og numpy) og rettes aldrig i hånden. `--tjek` regner med et andet seed. Meldeforløbenes krav står i `tools/modspil/forloeb.py`, og `soeg.py` og `skabelon.py` finder nye stillinger.
 - Tæl spilføreren ned har `noegle` og `optael` i stedet for `tal`; `optael.py` udleder facit og finder nye opgaver, og `optaelling.test.ts` regner efter over alle fordelinger. Planlægning i stik 1 regner sine to første trin i `optaelling.ts`.
+- Opgaver med åbne kort har `aaben` (trumf og den, der begyndte stikket) og intet meldeforløb; `aaben_soeg.py` finder nye, og nøglekortet giver mindst ét stik mere end alle andre.
 - Model og tekster ligger i `src/modspil/kortfoering/`, skærmen i `kortfoering/ui/Kortfoering.tsx` (Spilplans bord og felter). DDS hentes ikke i appen.
 - Løste opgaver står i det valgfrie felt `kortfoering` i `modspil:v1`; 10 XP første gang. Dagens session er uændret.
 
