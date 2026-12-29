@@ -11,6 +11,10 @@ afterEach(cleanup);
 
 const loeser: Loeser = async (sp) => solveBoard(await ddsNode(), sp);
 const kort = (navn: string) => screen.getByRole('button', { name: navn });
+const spil = (navn: string) => {
+  fireEvent.click(kort(navn));
+  fireEvent.click(kort(navn));
+};
 const aktive = () => screen.queryAllByRole('button').filter((b) => b.className.includes('sp-spilkort') && !b.hasAttribute('disabled'));
 
 describe('BridgeMentor: skærmen', () => {
@@ -24,9 +28,12 @@ describe('BridgeMentor: skærmen', () => {
     fireEvent.click(screen.getByRole('radio', { name: /tredje runde/ }));
     fireEvent.click(start);
     await waitFor(() => expect(aktive().length).toBeGreaterThan(0), { timeout: 20000 });
+    expect(screen.getByText('Zonen: alle')).toBeTruthy();
+    fireEvent.click(kort('♠2'));
+    expect(kort('♠2').getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(kort('♠2'));
     await waitFor(() => expect((kort('♠E') as HTMLButtonElement).disabled).toBe(false), { timeout: 20000 });
-    fireEvent.click(kort('♠E'));
+    spil('♠E');
     expect(screen.getByRole('alert').textContent).toContain('ødelægger planen');
     expect(screen.queryByText('Alle fire hænder')).toBeNull();
     expect(document.body.textContent).not.toContain('KQJ93');
@@ -35,7 +42,7 @@ describe('BridgeMentor: skærmen', () => {
     expect(screen.queryByText(/Hint 2 af 3: $/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Hint 2 af 3: Fordeling' }));
     expect(screen.getByText('Hint 2 af 3:')).toBeTruthy();
-    fireEvent.click(kort('♠4'));
+    spil('♠4');
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
   }, 90000);
 
@@ -49,7 +56,9 @@ describe('BridgeMentor: skærmen', () => {
     for (let i = 0; i < 40; i++) {
       await waitFor(() => expect(aktive().length > 0 || screen.queryByText('Alle fire hænder')).toBeTruthy(), { timeout: 20000 });
       if (screen.queryByText('Alle fire hænder')) break;
-      fireEvent.click(aktive()[0]);
+      const k = aktive()[0];
+      fireEvent.click(k);
+      fireEvent.click(k);
     }
     await waitFor(() => expect(update).toHaveBeenCalledTimes(1));
     const next = update.mock.calls[0][0] as SpSaved;

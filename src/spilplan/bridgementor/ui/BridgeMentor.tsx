@@ -19,10 +19,11 @@ import { erFaerdig, erNS, kravStik, lovlige, spilKort, tur, type Loeser } from '
 import { kortTekst } from '../../spil/tekster';
 import type { SpSaved } from '../../storage';
 import { Felter } from '../../ui/Felter';
-import { SpilHaand } from '../../ui/Spil';
+import { flyvKort } from '../../../ui/flyvKort';
+import { Vifte } from './Vifte';
 import {
   MAX_STOP, PARNAVNE, SPIL, XP_LOEST, afslut, begynd, forbi, modspillet, somHelt, stopFor, tomtBm,
-  type Spil, type Stop,
+  type Spil, type Stop, type Zone,
 } from '../bridgementor';
 import './bridgementor.css';
 
@@ -61,6 +62,13 @@ export const BM = {
   nr: (n: number) => tx(`BridgeMentor · ${n} af ${SPIL.length}`, `BridgeMentor · ${n} of ${SPIL.length}`),
   kontrakt: (k: string, udspil: string) => tx(`${k} af Syd. Vest spiller ${udspil} ud.`, `${k} by South. West leads the ${udspil}.`),
   meldinger: () => tx('Meldingerne', 'The bidding'),
+  zonen: (z: Zone) => ({
+    ingen: tx('Zonen: ingen', 'Vulnerable: none'),
+    ns: tx('Zonen: Nord–Syd', 'Vulnerable: North–South'),
+    oev: tx('Zonen: Øst–Vest', 'Vulnerable: East–West'),
+    alle: tx('Zonen: alle', 'Vulnerable: all'),
+  })[z],
+  igenTryk: (k: string) => tx(`${k} er løftet. Et tryk mere spiller kortet.`, `The ${k} is lifted. Tap it again to play it.`),
   plan: () => tx('Din spilleplan', 'Your plan'),
   planSpm: () => tx('Hvad gør du?', 'What will you do?'),
   hjaelpValg: () => tx('Med hjælp', 'With help'),
@@ -227,6 +235,7 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
   const [parti, setParti] = useState<Parti>(() => begynd(p));
   const [stops, setStops] = useState<StopNote[]>([]);
   const [aktivStop, setAktivStop] = useState<Stop | null>(null);
+  const [valgt, setValgt] = useState<Kort | null>(null);
   const [hint, setHint] = useState(0);
   const [tabt, setTabt] = useState<(Vendepunkt & { nr: number }) | null>(null);
   const [fejl, setFejl] = useState(false);
@@ -272,7 +281,7 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [faerdig]);
 
-  function vaelg(k: Kort) {
+  function vaelg(k: Kort, fra: HTMLElement) {
     if (faerdig || !erNS(tur(s))) return;
     const st = hjaelp ? stopFor(p, s, k) : null;
     if (st) {
@@ -281,6 +290,7 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
       return;
     }
     setAktivStop(null);
+    flyvKort(fra, kortNavn(k), tur(s) as 'N' | 'S');
     const foer = parti;
     const nrKort = foer.s.historik.length;
     setParti({ ...foer, s: spilKort(foer.s, k) });
@@ -292,6 +302,13 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
         if (levende.current && e.message !== 'afbrudt') setFejl(true);
       },
     );
+  }
+
+  /** Første tryk løfter kortet, andet tryk spiller det (kortene i viften ligger tæt). */
+  function tryk(k: Kort, fra: HTMLElement) {
+    if (valgt !== k) return setValgt(k);
+    setValgt(null);
+    vaelg(k, fra);
   }
 
   const antalStik = Math.floor(s.historik.length / 4);
@@ -308,9 +325,16 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
     </>
   );
 
+  const zone = (
+    <p className="bm-zone" data-i-zonen={p.meld.zone === 'ingen' ? undefined : true}>
+      {BM.zonen(p.meld.zone)}
+    </p>
+  );
+
   const meld = (
     <section className="card sp-sektion" aria-labelledby="bm-meld">
       <h2 id="bm-meld">{BM.meldinger()}</h2>
+      {zone}
       <div className="bm-meld">
         {[0, 1, 2, 3].map((i) => (
           <span key={i} className="sp-navn">
@@ -333,14 +357,15 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
     <div className="cols">
       <div className="wide-left">
         <BoardColumn>
-          <section className="card sp-bordkort sp-spilbord">
+          <section className="card sp-bordkort sp-spilbord sp-kortbord bm-bord">
             <span className="eyebrow">
               <SuitText text={BM.kontrakt(kontrakten(p.kontrakt), kortNavn(p.udspil))} />
             </span>
+            {zone}
             <figure className="sp-bord" aria-label={BM.bordet()}>
               <div className="sp-plads sp-nord">
                 <span className="sp-navn">{tekst(NAVN.N)}</span>
-                <SpilHaand kort={s.haender.N} aktiv={minTur === 'N'} lov={lov} onVaelg={vaelg} />
+                <Vifte kort={s.haender.N} aktiv={minTur === 'N'} lov={lov} valgt={valgt} onVaelg={tryk} />
               </div>
               <div className="sp-plads sp-vest">{skjult('W')}</div>
               <div className="sp-kompas sp-felt" role="group" aria-label={BM.stikket()}>
@@ -354,10 +379,15 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
               </div>
               <div className="sp-plads sp-oest">{skjult('E')}</div>
               <div className="sp-plads sp-syd">
-                <SpilHaand kort={s.haender.S} aktiv={minTur === 'S'} lov={lov} onVaelg={vaelg} />
+                <Vifte kort={s.haender.S} aktiv={minTur === 'S'} lov={lov} valgt={valgt} onVaelg={tryk} />
                 <span className="sp-navn">{tx('Syd · dig', 'South · you')}</span>
               </div>
             </figure>
+            {valgt && (
+              <p className="sp-note" role="status">
+                <SuitText text={BM.igenTryk(kortNavn(valgt))} />
+              </p>
+            )}
             {sidsteStik.length > 0 && !faerdig && (
               <p className="sp-note">
                 <SuitText text={BM.sidste(sidsteStik.map((x) => `${tekst(NAVN[x.spiller])} ${kortNavn(x.kort)}`).join(', '))} />
