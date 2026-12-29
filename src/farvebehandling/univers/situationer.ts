@@ -28,6 +28,8 @@ export interface Farve {
   syd: string;
   maal: number;
   plan: string;
+  /** Planens næste trin, når linjeformatet ikke kan bære dem (den anden knibning med E D B og E B 10). */
+  derefter?: string;
 }
 
 export interface Spoergsmaal extends Farve {
@@ -36,8 +38,6 @@ export interface Spoergsmaal extends Farve {
   /** Sittet, planen vises i efter svaret. */
   vest: string;
   oest: string;
-  /** Planens næste trin i animationen, når linjeformatet ikke kan bære dem (den anden knibning med E B 10). */
-  derefter?: string;
 }
 
 export interface Situation {
@@ -71,7 +71,7 @@ export const SITUATIONER: readonly Situation[] = [
       'Der spilles småt fra bordet til damen. Holder den, spilles der småt til knægten bagefter.',
       'A low card is led from dummy to the queen. If it holds, a low card is led to the jack next.',
     ),
-    eksempel: { nord: '5432', syd: 'AQJ6', maal: 4, plan: 'N>Q!' },
+    eksempel: { nord: '5432', syd: 'AQJ6', maal: 4, plan: 'N>Q!', derefter: 'N>J!' },
     sits: [
       {
         navn: t('Øst har kongen anden', 'East has K x'),
@@ -81,11 +81,18 @@ export const SITUATIONER: readonly Situation[] = [
         forklaring: t('Damen holder, kongen falder under esset, og 6’eren er god til sidst.', 'The queen holds, the king falls under the ace, and the 6 is good at the end.'),
       },
       {
-        navn: t('Vest har kongen', 'West has the king'),
+        navn: t('Vest har kongen anden', 'West has K x'),
         vest: 'KT',
         oest: '987',
         stik: ['N 2 7 Q K', 'S A T 3 8', 'S J - 4 9', 'S 6 - 5 -'],
         forklaring: t('Knibningen mislykkes, og kongen tager et stik. Der er kun 3 stik i farven.', 'The finesse loses, and the king takes a trick. There are only 3 tricks in the suit.'),
+      },
+      {
+        navn: t('Vest har kongen fjerde', 'West has K x x x'),
+        vest: 'KT98',
+        oest: '7',
+        stik: ['N 2 7 Q K', 'S A 8 3 -', 'S J 9 4 -', 'S 6 T 5 -'],
+        forklaring: t('Knibningen mislykkes, og Vest har også 10’eren tilbage til sidst. Der er kun 2 stik i farven.', 'The finesse loses, and West still has the 10 at the end. There are only 2 tricks in the suit.'),
       },
       {
         navn: t('Øst har kongen fjerde', 'East has K x x x'),
@@ -196,11 +203,18 @@ export const SITUATIONER: readonly Situation[] = [
         forklaring: t('Damen taber, men knægten holder i anden runde, og farven sidder 3-2.', 'The queen loses, but the jack holds on the second round, and the suit splits 3-2.'),
       },
       {
-        navn: t('Vest har begge toppe', 'West has both top cards'),
+        navn: t('Vest har begge toppe, 3-2', 'West has both top cards, 3-2'),
         vest: 'AK8',
         oest: 'T9',
         stik: ['N 2 9 Q K', 'N 3 T J A', 'S 7 8 4 -', 'S 6 - 5 -'],
         forklaring: t('Begge honnører taber til Vest, der lægger til bagefter. Der er kun ét stik.', 'Both honours lose to West, who plays after them. There is only one trick.'),
+      },
+      {
+        navn: t('Vest har begge toppe, 4-1', 'West has both top cards, 4-1'),
+        vest: 'AKT9',
+        oest: '8',
+        stik: ['N 2 8 Q K', 'N 3 - J A', 'S 7 9 4 -', 'S 6 T 5 -'],
+        forklaring: t('Begge honnører taber til Vest, der også har de to højeste småkort. Der er intet stik i farven.', 'Both honours lose to West, who also has the two highest low cards. There is no trick in the suit.'),
       },
     ],
     hvorfor: [
@@ -239,11 +253,18 @@ export const SITUATIONER: readonly Situation[] = [
         forklaring: t('Knægten holder, damen falder under esset, og 6’eren er god.', 'The jack holds, the queen falls under the ace, and the 6 is good.'),
       },
       {
-        navn: t('Vest har damen', 'West has the queen'),
+        navn: t('Vest har damen tredje', 'West has Q x x'),
         vest: 'QT8',
         oest: '97',
         stik: ['N K 7 5 8', 'N 2 9 J Q', 'S A T 3 -', 'S 6 - 4 -'],
         forklaring: t('Knibningen mislykkes, og damen tager et stik. Der er 3 stik i farven.', 'The finesse loses, and the queen takes a trick. There are 3 tricks in the suit.'),
+      },
+      {
+        navn: t('Vest har damen fjerde', 'West has Q x x x'),
+        vest: 'QT98',
+        oest: '7',
+        stik: ['N K 7 5 8', 'N 2 - J Q', 'S A 9 3 -', 'S 6 T 4 -'],
+        forklaring: t('Øst bekender ikke i anden runde, så Vest har damen og 10’eren tilbage. Esset og kongen er de eneste stik, også med åbne kort.', 'East shows out on the second round, so West has the queen and the 10 left. The ace and king are the only tricks, even with all cards open.'),
       },
       {
         navn: t('Øst har damen fjerde', 'East has Q x x x'),
@@ -288,6 +309,13 @@ export const SITUATIONER: readonly Situation[] = [
         oest: 'AJT9',
         stik: ['N 2 9 K 7', 'N 3 T Q 8', 'S 4 - - J', 'S 5 - - A', 'S 6 - - -'],
         forklaring: t('Kongen og damen holder begge, fordi Øst lægger til før dem. 6’eren er det tredje stik.', 'The king and queen both hold, because East plays before them. The 6 is the third trick.'),
+      },
+      {
+        navn: t('Øst har esset tredje', 'East has A x x'),
+        vest: 'J98',
+        oest: 'AT7',
+        stik: ['N 2 7 K 8', 'N 3 T Q 9', 'S 4 J - A', 'S 5 - - -', 'S 6 - - -'],
+        forklaring: t('Kongen og damen holder begge, og esset falder på et lille kort. Der er 4 stik, ét mere end målet.', 'The king and queen both hold, and the ace falls on a low card. There are 4 tricks, one more than the goal.'),
       },
       {
         navn: t('Vest har esset, 3-3', 'West has the ace, 3-3'),
@@ -338,6 +366,13 @@ export const SITUATIONER: readonly Situation[] = [
         oest: 'KJT9',
         stik: ['N A 9 5 8', 'N 2 T Q -', 'S 6 - 3 J', 'S 7 - 4 K'],
         forklaring: t('Damen holder, fordi Øst lægger til før den. Der er 2 stik trods 4-1.', 'The queen holds, because East plays before it. There are 2 tricks despite the 4-1 split.'),
+      },
+      {
+        navn: t('Øst har kongen tredje', 'East has K x x'),
+        vest: 'J8',
+        oest: 'KT9',
+        stik: ['N A 9 5 8', 'N 2 T Q J', 'S 6 - 3 K', 'S 7 - 4 -'],
+        forklaring: t('Damen holder, og kongen falder på et lille kort. Der er 3 stik, ét mere end målet.', 'The queen holds, and the king falls on a low card. There are 3 tricks, one more than the goal.'),
       },
       {
         navn: t('Vest har kongen anden', 'West has K x'),
@@ -394,6 +429,13 @@ export const SITUATIONER: readonly Situation[] = [
         oest: 'A98',
         stik: ['N 2 8 J Q', 'N 3 9 K 7', 'N 4 A 6 T', 'N 5 - - -'],
         forklaring: t('Knægten taber til damen, men i anden runde holder kongen, fordi Øst lægger til før den.', 'The jack loses to the queen, but on the second round the king holds, because East plays before it.'),
+      },
+      {
+        navn: t('Honnørerne er delt, 4-2', 'The honours are split, 4-2'),
+        vest: 'AT87',
+        oest: 'Q9',
+        stik: ['N 2 9 J A', 'N 3 Q K 7', 'N 4 - 6 8', 'N 5 - - T'],
+        forklaring: t('Knægten tvinger esset frem, og kongen holder. Farven er skæv, så der kommer ikke flere stik.', 'The jack forces out the ace, and the king holds. The suit splits badly, so there are no more tricks.'),
       },
       {
         navn: t('Vest har begge, 4-2', 'West has both, 4-2'),
@@ -525,7 +567,7 @@ export const SITUATIONER: readonly Situation[] = [
       'Der spilles småt fra bordet til knægten. Taber den, spilles der småt fra bordet til 10’eren næste gang.',
       'A low card is led from dummy to the jack. If it loses, a low card is led from dummy to the 10 next time.',
     ),
-    eksempel: { nord: '5432', syd: 'AJT6', maal: 3, plan: 'N>J!' },
+    eksempel: { nord: '5432', syd: 'AJT6', maal: 3, plan: 'N>J!', derefter: 'N>T!' },
     sits: [
       {
         navn: t('Honnørerne er delt', 'The honours are split'),
@@ -542,11 +584,18 @@ export const SITUATIONER: readonly Situation[] = [
         forklaring: t('Knægten holder, og damen falder under esset. Kun kongen får et stik.', 'The jack holds, and the queen falls under the ace. Only the king takes a trick.'),
       },
       {
-        navn: t('Vest har begge', 'West has both'),
+        navn: t('Vest har begge, 3-2', 'West has both, 3-2'),
         vest: 'KQ8',
         oest: '97',
         stik: ['N 2 7 J Q', 'N 3 9 T K', 'S A 8 4 -', 'S 6 - 5 -'],
         forklaring: t('Begge knibninger mislykkes. Der er 2 stik i farven.', 'Both finesses lose. There are 2 tricks in the suit.'),
+      },
+      {
+        navn: t('Vest har begge, 4-1', 'West has both, 4-1'),
+        vest: 'KQ98',
+        oest: '7',
+        stik: ['N 2 7 J Q', 'N 3 - T K', 'S A 8 4 -', 'S 6 9 5 -'],
+        forklaring: t('Begge knibninger mislykkes, og Vest har også 9’eren tilbage til sidst. Der er kun essets stik.', 'Both finesses lose, and West still has the 9 at the end. There is only the ace’s trick.'),
       },
     ],
     hvorfor: [

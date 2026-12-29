@@ -171,6 +171,9 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Fortsæt med nr.',
   'Øv fordelinger →',
   'Se gennemgangen',
+  'Vis mig',
+  'Spil selv',
+  'Spil igen med nye kort',
 ];
 
 /** Sætninger, der begynder med et af ordene, men ikke er bydeform: meldingen pas, en knap eller opgave som grundled og lister med navne. */

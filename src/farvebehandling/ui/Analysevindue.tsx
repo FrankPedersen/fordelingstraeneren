@@ -45,6 +45,8 @@ interface AnalysevindueProps {
   bank: readonly BankItem[];
   /** Kombinationen, der vises først (fx valgt i klubaftenen); ellers den hyppigste. */
   start?: string;
+  /** Kortene fra De 10 hyppigste: vises fra banken eller regnes med det samme i kortvælgeren. */
+  cards?: { north: Rank[]; south: Rank[] };
   /** Egne linjer gemmes i farvebehandlingens data. */
   saved?: FbSaved;
   update?(next: FbSaved): void;
@@ -80,12 +82,13 @@ function useSeconds(running: boolean): number {
   return now;
 }
 
-export function Analysevindue({ bank, start, saved, update, guideSlot }: AnalysevindueProps) {
-  const [item, setItem] = useState<BankItem>(() => bank.find((b) => b.combination.id === start) ?? bank[0]);
+export function Analysevindue({ bank, start, cards, saved, update, guideSlot }: AnalysevindueProps) {
+  const [fromCards] = useState(() => (cards ? findCombination(bank, cards.north, cards.south) : null));
+  const [item, setItem] = useState<BankItem>(() => fromCards ?? bank.find((b) => b.combination.id === start) ?? bank[0]);
   const [goal, setGoal] = useState<number>(() => item.combination.goals[0]);
   const currentRef = useRef<HTMLButtonElement>(null);
   // Vælg kombination lukkes, når der er valgt, så bordet og linjerne rykker op. Valgt i klubaftenen: lukket fra starten.
-  const [open, setOpen] = useState(!start);
+  const [open, setOpen] = useState(!start && !fromCards);
   const toggled = useRef(false);
   const chooserRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -102,8 +105,8 @@ export function Analysevindue({ bank, start, saved, update, guideSlot }: Analyse
     toggled.current = true;
     setOpen(next);
   }
-  const [mode, setMode] = useState<'bank' | 'picker'>('bank');
-  const [picked, setPicked] = useState<{ north: Rank[]; south: Rank[] }>({ north: [], south: [] });
+  const [mode, setMode] = useState<'bank' | 'picker'>(cards ? 'picker' : 'bank');
+  const [picked, setPicked] = useState<{ north: Rank[]; south: Rank[] }>(cards ?? { north: [], south: [] });
   const [grouping, setGrouping] = useState<Grouping>('fordeling');
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -258,6 +261,14 @@ export function Analysevindue({ bank, start, saved, update, guideSlot }: Analyse
     choose(customItem(result.custom.base, result.custom.goals, result.custom.solved, result.custom.tricks), result.preferred);
     show(false);
   }
+
+  // Kort uden for banken, som skærmen er åbnet med, regnes uden et tryk; beregningen kan stoppes som ellers.
+  useEffect(() => {
+    if (!cards || fromCards) return;
+    const timer = setTimeout(() => void solveCustom(), 0);
+    return () => clearTimeout(timer);
+    // Kun når skærmen åbnes.
+  }, []);
 
   async function chooseGoal(g: number) {
     setGoal(g);

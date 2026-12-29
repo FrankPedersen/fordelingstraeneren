@@ -6,7 +6,8 @@ Franks ønske og valg 29. december 2026 (regel, liste, skitse og "Byg og sæt li
 
 - **Boksen:** fanen Træning får kortet "De 10 hyppigste". Fra 1000 px står det til højre for det nuværende indhold, under 1000 px lige efter "I dag". Selvvalgt, Analyse og resten af Træning er uændret.
 - **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et låst kort med den næste pakke.
-- **Gennemgangen** (`#farvebehandling/situation-1` … `-10`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 2–4 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
+- **Gennemgangen** (`#farvebehandling/situation-1` … `-10`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
+- **Spil selv** står på gennemgangens bord ved siden af Vis mig (Franks valg 29. december 2026; se nedenfor).
 - **Spørg mig** (`#farvebehandling/spoerg-mig`): én farve, ét mål og tre planer. Efter svaret vises chancen for alle tre, og stikket spilles med animation.
 - Senere pakker (+5 eller +10, op til 100) lægges ind som data; skærmene ændres ikke.
 
@@ -39,6 +40,7 @@ Uden for pakken: E K 10 4,6 %, E K B, 9 kort 2,5 %, E 10 2,1 %, D 10 2,1 %, K 10
 
 - Ét typisk eksempel med mål. Planen skal være den bedste til målet efter løseren (højst 0,5 procentpoint under den bedste chance).
 - Sitsene er skrevet i hånden, stik for stik, og testes: lovlige kort, normalt modspil (`model/normalDefense.ts`), spilføreren vælger ens i sits, der ser ens ud indtil da, og ✓/✗ passer med antallet af stik.
+- Sitsene viser hvert antal stik, der kommer mindst hver tiende gang, når planen følges (testet i `selv.test.ts`). Frank savnede "Vest har damen fjerde" i nr. 4; kontrollen af alle ti gav syv nye sits: Vest med honnørerne fjerde i nr. 1, 3, 4 og 10, Øst med esset tredje i nr. 5, Øst med kongen tredje i nr. 6 og delte honnører med 4-2 i nr. 7. Nr. 2, 8 og 9 manglede ingen.
 - "Gælder også" har mål og chance fra løseren.
 - Svarmulighederne i Spørg mig er planer i linjeformatet. Den rigtige er den bedste, og de forkerte er mindst 2,5 procentpoint dårligere.
 - Fordelingen: hvor tit farven fordeler sig som på bordet (samme tal som i Fordelingstræneren), og hvor tit modpartens kort sidder sådan, når I har jeres.
@@ -46,6 +48,18 @@ Uden for pakken: E K 10 4,6 %, E K B, 9 kort 2,5 %, E 10 2,1 %, D 10 2,1 %, K 10
 ## Animationen
 
 Et kort flyver fra hånden til feltet (0,35 s), stikket samles mod vinderen (0,8 s), og feltet med jeres stik fyldes. Det spillede kort bliver stående i hånden i svag farve, så hånden stadig har alle sine kort. Forrige, Næste, Helt stik og Afspil; Afspil stopper ved tryk. Uden tilladelse til bevægelse står kortene der med det samme. Intet kører i ring (docs/DESIGN.md, "Bevægelse").
+
+## Spil selv
+
+- Vest og Øst er skjult ("?"), og kortene gives som ved bordet: 13 af de 26 skjulte kort til hver. Spillede kort vises i svag farve, og hele hænderne vises, når farven er spillet.
+- Kortene hos Nord og Syd er knapper på 44 px. Spilføreren spiller ud fra den hånd, han vil, og vælger 3. håndens kort; reglerne og det normale modspil er `play/play.ts` fra Spil den selv.
+- **Dommen** bedømmer planen og ikke heldet (`univers/selv.ts`): fulgt med eller uden mål, begyndt men ikke fulgt til ende (planen ville nå målet), eller en anden vej. Ligeværdige kort, også esset og kongen på hver sin hånd, og småt fra begge hænder fra begge sider er samme plan. Planens andet trin (`derefter` i nr. 1 og 10) bedømmes kun på resultatet.
+- Der gemmes intet, og Spil selv tæller ikke med i "lært".
+- "Alle linjer i Analyse →" åbner fanen Analyse med kortene. 7 af de 10 eksempler er ikke i banken og regnes med det samme i kortvælgeren (under 1 sekund for nr. 5).
+
+## Toppen (rettet 29. december 2026)
+
+Forsidens grønne top brød designskabelonen: den grønne farve er kun til bridgebordet, og titlen skal stå på sidens baggrund. Titlen og overtitlen står nu som på de andre sider, og fremgangen og knappen er et hvidt kort. I gennemgangen står "Nr. 2 →" øverst til højre på linje med tilbagelinket; "← Nr. 1" vises fra 600 px.
 
 ## Fremgang
 
@@ -60,6 +74,8 @@ Det valgfrie felt `univers` i `farvebehandling:v1`: pr. situation om gennemgange
 5. **Forbindelserne:** eksemplerne regner med, at man kan komme over til den anden hånd i en anden farve. Det står i linjen under bordet, før kortene spilles.
 6. **Optimalt modspil:** chancen er løserens mod det bedste modspil. Sitsene spilles med normalt modspil, og ✓/✗ er ens i begge.
 7. **"Lært" efter 2 rigtige** og låsen på næste pakke er Claudes valg, nævnt for Frank i skitsen.
+
+8. **Rettelserne 29. december:** Spil selv viser planen over bordet, så øvelsen er at føre den igennem med skjulte kort. Spørg mig er stadig prøven uden hjælp.
 
 ## Kilder, der er læst og holdt op mod tallene
 

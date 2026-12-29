@@ -24,7 +24,8 @@ export interface Stik {
 const FRA: Record<Hand, readonly Plads[]> = { N: ['N', 'E', 'S', 'W'], S: ['S', 'W', 'N', 'E'] };
 export const RAEKKEFOELGE = FRA;
 
-function stik(leder: Hand, kort: readonly (Rank | null)[]): Stik {
+/** Et stik af kortene i spillerækkefølge; null er en hånd uden kort i farven. */
+export function stik(leder: Hand, kort: readonly (Rank | null)[]): Stik {
   const lagt = FRA[leder].flatMap((plads, i) => (kort[i] === null ? [] : [{ plads, kort: kort[i] }]));
   const vinder = lagt.reduce((a, b) => (b.kort > a.kort ? b : a)).plads;
   return { leder, kort: lagt, vinder };
@@ -94,7 +95,7 @@ export function stikketsSlut(alle: readonly Stik[], trin: number): number {
  * Hele farven spillet efter planen med normalt modspil (`model/normalDefense.ts`; blandt ligeværdige kort lægges det
  * laveste), til Spørg mig. Når planen er brugt op, spilles jeres højeste kort ud, til hånden med flest kort er tom.
  */
-export function spilPlanen(farve: Farve & { derefter?: string }, vest: string, oest: string): Stik[] {
+export function spilPlanen(farve: Farve, vest: string, oest: string): Stik[] {
   const h = haenderne(farve, vest, oest);
   const uden = (plads: Plads, kort: Rank | null) => {
     if (kort !== null) h[plads] = h[plads].filter((k) => k !== kort);

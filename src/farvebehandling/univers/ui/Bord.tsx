@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { rankText, type Rank } from '../../model/cards';
-import { antalTrin, stikketsSlut, stillingen, type Haender, type Lagt, type Plads, type Stik } from '../spil';
+import { antalTrin, stikketsSlut, stillingen, vores, type Haender, type Lagt, type Plads, type Stik } from '../spil';
 import { stikTekst, TU } from '../tekster';
 
 /** Så længe ligger et kort på bordet, før det næste kommer, og så længe står et færdigt stik (ms). */
@@ -12,8 +12,8 @@ const bevaegelse = () => typeof window !== 'undefined' && !!window.matchMedia?.(
 
 const KLASSE: Record<Plads, string> = { N: 'un-n', E: 'un-oe', S: 'un-s', W: 'un-v' };
 
-/** Hånden på én linje; de spillede kort bliver stående i en svag farve. */
-function Haand({ plads, kort, spillet }: { plads: Plads; kort: readonly Rank[]; spillet: ReadonlySet<Rank> }) {
+/** Hånden på én linje; de spillede kort bliver stående i en svag farve. Med `efter` er resten af hånden skjult. */
+export function Haand({ plads, kort, spillet, efter }: { plads: Plads; kort: readonly Rank[]; spillet: ReadonlySet<Rank>; efter?: string }) {
   return (
     <span className="un-haand" data-haand={plads}>
       <span aria-hidden="true">♠</span>
@@ -23,6 +23,7 @@ function Haand({ plads, kort, spillet }: { plads: Plads; kort: readonly Rank[]; 
           {spillet.has(k) && <span className="un-skjult"> {TU.spillet()}</span>}
         </span>
       ))}
+      {efter && <span>{efter}</span>}
     </span>
   );
 }
@@ -37,6 +38,90 @@ function Felt({ felt, vinder }: { felt: readonly Lagt[]; vinder?: Plads }) {
         </span>
       ))}
     </>
+  );
+}
+
+interface FladeProps {
+  /** Antallet af lagte kort; når det vokser, flyver de nye kort fra hånden til feltet. */
+  trin: number;
+  felt: readonly Lagt[];
+  /** Vinderen af stikket på feltet, når det er færdigt. */
+  vinder?: Plads;
+  /** Det forrige stik, som samles mod vinderen, mens det næste begynder. */
+  forrige: Stik | null;
+  nummer: number;
+  /** Hvor mange kort det seneste tryk lagde: vinderens ramme venter, til det sidste af dem ligger. */
+  nye: number;
+  haand(plads: Plads): ReactNode;
+}
+
+/** Bordet med de fire hænder og feltet; fælles for afspilningen og Spil selv. */
+export function Bordflade({ trin, felt, vinder, forrige, nummer, nye, haand }: FladeProps) {
+  const rod = useRef<HTMLElement>(null);
+  const vist = useRef(0);
+  // De nye kort begynder ved deres plads i hånden og flyver til feltet.
+  useLayoutEffect(() => {
+    const foer = vist.current;
+    vist.current = trin;
+    if (trin <= foer || !bevaegelse()) return;
+    felt.slice(-Math.min(trin - foer, felt.length)).forEach((l, i) => {
+      const fra = rod.current?.querySelector(`[data-kort="${l.kort}"]`);
+      const til = rod.current?.querySelector<HTMLElement>(`.un-felt > [data-felt="${l.plads}"]`);
+      if (!fra || !til || typeof til.animate !== 'function') return;
+      const [a, b] = [fra.getBoundingClientRect(), til.getBoundingClientRect()];
+      const dx = a.left + a.width / 2 - b.left - b.width / 2;
+      const dy = a.top + a.height / 2 - b.top - b.height / 2;
+      til.animate([{ transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: 0.6 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], {
+        duration: FLYV.varighed,
+        delay: i * FLYV.imellem,
+        easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+        fill: 'backwards',
+      });
+    });
+    // Feltet følger af `trin`; et nyt sit eller spil får et nyt bord (key).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trin]);
+
+  const plads = (p: Plads, navn: string) => (
+    <div className={`un-plads ${KLASSE[p]}`}>
+      <span className="un-navn">{navn}</span>
+      {haand(p)}
+    </div>
+  );
+  return (
+    <figure className="un-bord" ref={rod} aria-label={TU.bordet()}>
+      {plads('N', TU.nord())}
+      {plads('W', TU.vest())}
+      <div className="un-felt" style={{ '--un-vent': `${FLYV.varighed + (nye - 1) * FLYV.imellem}ms` } as CSSProperties}>
+        {(['N', 'W', 'E', 'S'] as const).map((p) => (
+          <span key={p} className={`un-bogstav ${KLASSE[p]}`} aria-hidden="true">
+            {TU.bogstav(p)}
+          </span>
+        ))}
+        {forrige && (
+          <div key={nummer} className={`un-samles un-til-${forrige.vinder}`} aria-hidden="true">
+            <Felt felt={forrige.kort} vinder={forrige.vinder} />
+          </div>
+        )}
+        <Felt felt={felt} vinder={vinder} />
+      </div>
+      {plads('E', TU.oest())}
+      {plads('S', TU.syd())}
+    </figure>
+  );
+}
+
+/** Jeres stik som felter, der fyldes, og som tekst. */
+export function JeresStik({ jeres, maal }: { jeres: number; maal: number }) {
+  return (
+    <p className="un-maal">
+      <span className="un-stik" aria-hidden="true">
+        {Array.from({ length: Math.max(maal, jeres) }, (_, i) => (
+          <span key={i} className={i < jeres ? 'un-prik un-prik-vundet' : 'un-prik'} />
+        ))}
+      </span>
+      {TU.jeresStik(jeres, maal)}
+    </p>
   );
 }
 
@@ -56,11 +141,8 @@ interface BordProps {
  */
 export function Bord({ h, stik, maal, skjult = false, auto = false }: BordProps) {
   const [trin, setTrin] = useState(0);
-  /** Kortene, det seneste tryk lagde: vinderens ramme venter, til det sidste af dem ligger. */
   const [nye, setNye] = useState(1);
   const [spiller, setSpiller] = useState(() => auto && bevaegelse());
-  const rod = useRef<HTMLDivElement>(null);
-  const vist = useRef(0);
   const sidste = antalTrin(stik);
   const s = stillingen(stik, trin);
   const nu = s.nummer >= 0 ? stik[s.nummer] : null;
@@ -77,41 +159,11 @@ export function Bord({ h, stik, maal, skjult = false, auto = false }: BordProps)
     return () => clearTimeout(id);
   }, [spiller, trin, slut, s.faerdigt]);
 
-  // De nye kort begynder ved deres plads i hånden og flyver til feltet.
-  useLayoutEffect(() => {
-    const foer = vist.current;
-    vist.current = trin;
-    if (trin <= foer || !bevaegelse()) return;
-    const nye = s.felt.slice(-Math.min(trin - foer, s.felt.length));
-    nye.forEach((l, i) => {
-      const fra = rod.current?.querySelector(`[data-kort="${l.kort}"]`);
-      const til = rod.current?.querySelector<HTMLElement>(`.un-felt > [data-felt="${l.plads}"]`);
-      if (!fra || !til || typeof til.animate !== 'function') return;
-      const [a, b] = [fra.getBoundingClientRect(), til.getBoundingClientRect()];
-      const dx = a.left + a.width / 2 - b.left - b.width / 2;
-      const dy = a.top + a.height / 2 - b.top - b.height / 2;
-      til.animate([{ transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: 0.6 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], {
-        duration: FLYV.varighed,
-        delay: i * FLYV.imellem,
-        easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
-        fill: 'backwards',
-      });
-    });
-    // Stillingen følger af `trin`; et nyt sit får et nyt bord (key).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trin]);
-
   const gaa = (til: number) => {
     setSpiller(false);
     setNye(Math.max(1, til - trin));
     setTrin(til);
   };
-  const plads = (p: Plads, navn: string) => (
-    <div className={`un-plads ${KLASSE[p]}`}>
-      <span className="un-navn">{navn}</span>
-      {skjult && (p === 'W' || p === 'E') ? <span className="un-haand">?</span> : <Haand plads={p} kort={h[p]} spillet={s.spillet} />}
-    </div>
-  );
   const linje = !nu
     ? TU.klar()
     : !s.faerdigt
@@ -119,36 +171,19 @@ export function Bord({ h, stik, maal, skjult = false, auto = false }: BordProps)
       : `${TU.stik(s.nummer + 1, stikTekst(nu))}${slut ? ` ${s.jeres >= maal ? TU.naaet(s.jeres) : TU.ikkeNaaet(s.jeres, maal)}` : ''}`;
 
   return (
-    <div className="un-spil" ref={rod}>
-      <figure className="un-bord" aria-label={TU.bordet()}>
-        {plads('N', TU.nord())}
-        {plads('W', TU.vest())}
-        <div className="un-felt" style={{ '--un-vent': `${FLYV.varighed + (nye - 1) * FLYV.imellem}ms` } as CSSProperties}>
-          {(['N', 'W', 'E', 'S'] as const).map((p) => (
-            <span key={p} className={`un-bogstav ${KLASSE[p]}`} aria-hidden="true">
-              {TU.bogstav(p)}
-            </span>
-          ))}
-          {forrige && (
-            <div key={s.nummer} className={`un-samles un-til-${forrige.vinder}`} aria-hidden="true">
-              <Felt felt={forrige.kort} vinder={forrige.vinder} />
-            </div>
-          )}
-          <Felt felt={s.felt} vinder={s.faerdigt ? nu?.vinder : undefined} />
-        </div>
-        {plads('E', TU.oest())}
-        {plads('S', TU.syd())}
-      </figure>
+    <div className="un-spil">
+      <Bordflade
+        trin={trin}
+        felt={s.felt}
+        vinder={s.faerdigt ? nu?.vinder : undefined}
+        forrige={forrige}
+        nummer={s.nummer}
+        nye={nye}
+        haand={(p) => (skjult && !vores(p) ? <span className="un-haand">?</span> : <Haand plads={p} kort={h[p]} spillet={s.spillet} />)}
+      />
       {!skjult && (
         <>
-          <p className="un-maal">
-            <span className="un-stik" aria-hidden="true">
-              {Array.from({ length: Math.max(maal, s.jeres) }, (_, i) => (
-                <span key={i} className={i < s.jeres ? 'un-prik un-prik-vundet' : 'un-prik'} />
-              ))}
-            </span>
-            {TU.jeresStik(s.jeres, maal)}
-          </p>
+          <JeresStik jeres={s.jeres} maal={maal} />
           <p className="un-linje" role="status">
             {linje}
           </p>
