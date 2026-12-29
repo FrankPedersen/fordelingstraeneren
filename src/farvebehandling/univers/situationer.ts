@@ -65,7 +65,7 @@ const t = (da: string, en: string): Tekst => ({ da, en });
 export const SITUATIONER: readonly Situation[] = [
   {
     id: 'knib-konge',
-    navn: t('Knib for kongen', 'Finesse against the king'),
+    navn: t('Knibning mod kongen', 'Finesse against the king'),
     har: t('E D (B)', 'A Q (J)'),
     regel: t(
       'Der spilles småt fra bordet til damen. Holder den, spilles der småt til knægten bagefter.',
@@ -223,7 +223,7 @@ export const SITUATIONER: readonly Situation[] = [
   },
   {
     id: 'knib-dame',
-    navn: t('Knib for damen', 'Finesse against the queen'),
+    navn: t('Knibning mod damen', 'Finesse against the queen'),
     har: t('E K B, 7-8 kort', 'A K J, 7-8 cards'),
     regel: t(
       'Kongen spilles først fra bordet. Så spilles der småt fra bordet til knægten.',

@@ -20,10 +20,10 @@ Samme mål og samme plan er én situation, også når et kort eller to er anderl
 
 | Nr. | Situation | I har | Pr. spil |
 | --- | --- | --- | --- |
-| 1 | Knib for kongen | E D (B) | 14,7 % |
+| 1 | Knibning mod kongen | E D (B) | 14,7 % |
 | 2 | Læg småt først | K, D eller B alene | 14,1 % |
 | 3 | Spil to gange op mod dem | D og B | 12,1 % |
-| 4 | Knib for damen | E K B, 7-8 kort | 9,1 % |
+| 4 | Knibning mod damen | E K B, 7-8 kort | 9,1 % |
 | 5 | Spil op mod kongen og damen | K D (B) | 8,9 % |
 | 6 | Esset først, så mod damen | E over for D (B) | 5,8 % |
 | 7 | Spil op mod knægten først | K B | 5,6 % |
