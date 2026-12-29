@@ -385,13 +385,13 @@
    "fordeling": "N:QJT9.7.A9653.863 5432.JT.KJT82.J5 AK86.A9542.4.A72 7.KQ863.Q7.KQT94"
   },
   {
-   "id": "o01",
+   "id": "o07",
    "kontrakt": "4S",
-   "nord": "QJT.A432.A32.432",
-   "syd": "AK975.5.654.AK65",
-   "udspil": "DK",
+   "nord": "QJT.A5432.432.K2",
+   "syd": "AK975.6.8765.AQ3",
+   "udspil": "HK",
    "vest": [
-    "DQ"
+    "HQ"
    ],
    "bind": {
     "art": "trumf",
@@ -400,26 +400,27 @@
     "antal": 3
    },
    "fristelse": {
-    "art": "traek"
+    "art": "trumf",
+    "farve": "D",
+    "hand": "N",
+    "antal": 1
    },
-   "seed": 1,
+   "seed": 8,
+   "svar": "omvendt",
    "tal": {
-    "rigtig": 36,
-    "anden": 17,
-    "af": 40
+    "rigtig": 181,
+    "anden": 114,
+    "af": 200
    },
-   "fordeling": "N:QJT.A432.A32.432 83.QT876.J7.QT98 AK975.5.654.AK65 642.KJ9.KQT98.J7",
-   "svar": "omvendt"
+   "fordeling": "N:QJT.A5432.432.K2 6432.T98.KQ.8764 AK975.6.8765.AQ3 8.KQJ7.AJT9.JT95"
   },
   {
-   "id": "o02",
+   "id": "o08",
    "kontrakt": "4S",
-   "nord": "QJT.A32.A432.432",
-   "syd": "AK975.654.5.AK65",
-   "udspil": "HK",
-   "vest": [
-    "HQ"
-   ],
+   "nord": "KQJ.532.A9432.K2",
+   "syd": "AT987.8764.6.AQ3",
+   "udspil": "S2",
+   "vest": [],
    "bind": {
     "art": "trumf",
     "farve": "D",
@@ -429,23 +430,23 @@
    "fristelse": {
     "art": "traek"
    },
-   "seed": 1,
+   "seed": 8,
+   "svar": "omvendt",
    "tal": {
-    "rigtig": 35,
-    "anden": 17,
-    "af": 40
+    "rigtig": 165,
+    "anden": 49,
+    "af": 200
    },
-   "fordeling": "N:QJT.A32.A432.432 83.T8.KQJT6.QT98 AK975.654.5.AK65 642.KQJ97.987.J7",
-   "svar": "omvendt"
+   "fordeling": "N:KQJ.532.A9432.K2 653.T.JT875.9764 AT987.8764.6.AQ3 42.AKQJ9.KQ.JT85"
   },
   {
-   "id": "o03",
+   "id": "o09",
    "kontrakt": "4H",
-   "nord": "A32.QJT.432.A432",
-   "syd": "654.AK975.AK65.5",
-   "udspil": "SK",
+   "nord": "532.AQJ.A2.A9432",
+   "syd": "8764.KT987.KQ3.6",
+   "udspil": "CK",
    "vest": [
-    "SQ"
+    "CQ"
    ],
    "bind": {
     "art": "trumf",
@@ -454,16 +455,19 @@
     "antal": 3
    },
    "fristelse": {
-    "art": "traek"
+    "art": "trumf",
+    "farve": "S",
+    "hand": "N",
+    "antal": 1
    },
-   "seed": 1,
+   "seed": 8,
+   "svar": "omvendt",
    "tal": {
-    "rigtig": 36,
-    "anden": 12,
-    "af": 40
+    "rigtig": 181,
+    "anden": 122,
+    "af": 200
    },
-   "fordeling": "N:A32.QJT.432.A432 J8.63.QJT9.QJ987 654.AK975.AK65.5 KQT97.842.87.KT6",
-   "svar": "omvendt"
+   "fordeling": "N:532.AQJ.A2.A9432 KQJT.654.JT.JT85 8764.KT987.KQ3.6 A9.32.987654.KQ7"
   },
   {
    "id": "t01",
@@ -628,6 +632,178 @@
     "af": 40
    },
    "fordeling": "N:5.AQ97.A8743.963 QJ64.5432.92.752 A8732.KJT8.5.A84 KT9.6.KQJT6.KQJT"
+  },
+  {
+   "id": "o04",
+   "kontrakt": "4H",
+   "nord": "A9743.KQJ.K2.532",
+   "syd": "6.AT987.AQ3.8764",
+   "udspil": "H2",
+   "vest": [],
+   "bind": {
+    "art": "trumf",
+    "farve": "S",
+    "hand": "S",
+    "antal": 3
+   },
+   "fristelse": {
+    "art": "traek"
+   },
+   "seed": 8,
+   "svar": "omvendt",
+   "tal": {
+    "rigtig": 168,
+    "anden": 58,
+    "af": 200
+   },
+   "fordeling": "N:A9743.KQJ.K2.532 KQT.5.T9876.AQJ9 6.AT987.AQ3.8764 J852.6432.J54.KT"
+  },
+  {
+   "id": "o05",
+   "kontrakt": "4S",
+   "nord": "AKQ.532.Q2.A9432",
+   "syd": "JT987.8764.AK3.6",
+   "udspil": "CK",
+   "vest": [
+    "CQ"
+   ],
+   "bind": {
+    "art": "trumf",
+    "farve": "C",
+    "hand": "S",
+    "antal": 3
+   },
+   "fristelse": {
+    "art": "trumf",
+    "farve": "H",
+    "hand": "N",
+    "antal": 1
+   },
+   "seed": 8,
+   "svar": "omvendt",
+   "tal": {
+    "rigtig": 176,
+    "anden": 113,
+    "af": 200
+   },
+   "fordeling": "N:AKQ.532.Q2.A9432 5432.KT.J7654.T5 JT987.8764.AK3.6 6.AQJ9.T98.KQJ87"
+  },
+  {
+   "id": "o06",
+   "kontrakt": "4H",
+   "nord": "T432.KQJ.A543.A2",
+   "syd": "8765.AT987.6.KQ3",
+   "udspil": "DK",
+   "vest": [
+    "DQ"
+   ],
+   "bind": {
+    "art": "trumf",
+    "farve": "D",
+    "hand": "S",
+    "antal": 3
+   },
+   "fristelse": {
+    "art": "traek"
+   },
+   "seed": 8,
+   "svar": "omvendt",
+   "tal": {
+    "rigtig": 189,
+    "anden": 44,
+    "af": 200
+   },
+   "fordeling": "N:T432.KQJ.A543.A2 KQJ9.543.T9.8764 8765.AT987.6.KQ3 A.62.KQJ872.JT95"
+  },
+  {
+   "id": "t05",
+   "kontrakt": "4S",
+   "nord": "963.74.52.AK7643",
+   "syd": "AKQJ85.A83.864.5",
+   "udspil": "DK",
+   "vest": [
+    "DQ",
+    "DA"
+   ],
+   "oest": 2,
+   "gentager": "D",
+   "bind": {
+    "art": "taber",
+    "kast": "H"
+   },
+   "fristelse": {
+    "art": "taber",
+    "kast": null,
+    "svar": "trumf"
+   },
+   "seed": 8,
+   "svar": "kontrol",
+   "tal": {
+    "rigtig": 376,
+    "anden": 186,
+    "af": 400
+   },
+   "fordeling": "N:963.74.52.AK7643 T74.KJ65.73.JT82 AKQJ85.A83.864.5 2.QT92.AKQJT9.Q9"
+  },
+  {
+   "id": "t06",
+   "kontrakt": "4H",
+   "nord": "42.954.A97643.63",
+   "syd": "863.AKQJ87.K5.A7",
+   "udspil": "SK",
+   "vest": [
+    "SQ",
+    "SA"
+   ],
+   "oest": 2,
+   "gentager": "S",
+   "bind": {
+    "art": "taber",
+    "kast": "C"
+   },
+   "fristelse": {
+    "art": "taber",
+    "kast": null,
+    "svar": "trumf"
+   },
+   "seed": 8,
+   "svar": "kontrol",
+   "tal": {
+    "rigtig": 362,
+    "anden": 236,
+    "af": 400
+   },
+   "fordeling": "N:42.954.A97643.63 97.T3.QJT2.KJT94 863.AKQJ87.K5.A7 AKQJT5.62.8.Q852"
+  },
+  {
+   "id": "t07",
+   "kontrakt": "4S",
+   "nord": "QJT.42.63.AQ8743",
+   "syd": "K98765.863.A7.K5",
+   "udspil": "HK",
+   "vest": [
+    "HQ",
+    "HA"
+   ],
+   "oest": 2,
+   "gentager": "H",
+   "bind": {
+    "art": "taber",
+    "kast": null
+   },
+   "fristelse": {
+    "art": "taber",
+    "kast": "D",
+    "svar": "kontrol"
+   },
+   "seed": 8,
+   "svar": "trumf",
+   "tal": {
+    "rigtig": 378,
+    "anden": 0,
+    "af": 400
+   },
+   "fordeling": "N:QJT.42.63.AQ8743 A.J9.KJT98542.T9 K98765.863.A7.K5 432.AKQT75.Q.J62"
   }
  ]
 }

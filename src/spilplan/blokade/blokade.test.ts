@@ -5,10 +5,10 @@ import { kortVaerdier, kravStik, nyttSpil, spilKort, trumfFra } from '../spil/sp
 import { SPIL } from './blokade';
 import { SPILTEKST } from './ui/tekster';
 
-describe('Indgange og blokader: de 18 spil', () => {
+describe('Indgange og blokader: de 21 spil', () => {
   it('har mindst tre spil af hver type, tre svarmuligheder og en forklaring', () => {
-    expect(SPIL).toHaveLength(18);
-    for (const type of 'koavd') expect(SPIL.filter((p) => p.id.startsWith(type)).length, type).toBeGreaterThanOrEqual(3);
+    expect(SPIL).toHaveLength(21);
+    for (const type of 'koavds') expect(SPIL.filter((p) => p.id.startsWith(type)).length, type).toBeGreaterThanOrEqual(3);
     for (const p of SPIL) {
       expect(SPILTEKST[p.id].valg, p.id).toHaveLength(3);
       expect(p.tal.valg, p.id).toHaveLength(3);
@@ -33,7 +33,9 @@ describe('Indgange og blokader: de 18 spil', () => {
       expect(rigtig, p.id).toBeGreaterThanOrEqual(0.75 * p.tal.af);
       p.tal.valg.forEach((n, i) => {
         if (i === p.svar) return;
-        expect(n, p.id).toBeLessThanOrEqual(0.75 * p.tal.af);
+        // Et sikkerhedsspil koster kun noget i skæve sidninger: kravet er mindst 8 procentpoint.
+        if (p.id.startsWith('s')) expect(rigtig - n, p.id).toBeGreaterThanOrEqual(0.08 * p.tal.af);
+        else expect(n, p.id).toBeLessThanOrEqual(0.75 * p.tal.af);
         expect(p.tal.af - n, p.id).toBeGreaterThanOrEqual(2 * (p.tal.af - rigtig));
       });
     }

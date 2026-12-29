@@ -1,7 +1,7 @@
 import data from '../content/trumf.json';
 
 /**
- * Træk trumf eller vent? (docs/specs/SPEC-traek-trumf.md): 24 faste spil, mindst tre pr. svar. `tal` og `fordeling` skrives
+ * Træk trumf eller vent? (docs/specs/SPEC-traek-trumf.md): 30 faste spil, mindst tre pr. svar. `tal` og `fordeling` skrives
  * af `tools/spilplan/trumf_kontrol.py --skriv` og rettes ikke i hånden.
  */
 
@@ -17,8 +17,10 @@ export interface TrumfSpil {
   syd: string;
   /** Vests udspil. */
   udspil: string;
-  /** Farven, Vest fortsætter med i andet og tredje stik (kun trumfkontrol). */
+  /** Farven, Vest fortsætter med i andet og tredje stik (trumfkontrol og taber på taber). */
   gentager?: string;
+  /** Taber på taber: bordet kan trumfe tredje runde, og Øst har kun to kort i farven. */
+  taber: boolean;
   /** Den fristende forkerte plan, tallene sammenligner med. */
   fristelse: Svar;
   svar: Svar;
@@ -28,12 +30,12 @@ export interface TrumfSpil {
   fordeling: string;
 }
 
-type Raa = (typeof data.spil)[number] & { tal?: TrumfSpil['tal']; fordeling?: string; svar?: string; gentager?: string };
+type Raa = (typeof data.spil)[number] & { tal?: TrumfSpil['tal']; fordeling?: string; svar?: string; gentager?: string; oest?: number };
 
 const somSvar = (art: string): Svar => art as Svar;
 
 /** Spillene blandet, så samme svar ikke står tre gange i træk. */
-const RAEKKEFOELGE = ['v01', 'n01', 'a01', 'r01', 'n02', 'v02', 'r02', 'a02', 'v03', 'a03', 'r03', 'n03', 'k01', 'k02', 'k03', 'o01', 'o02', 'o03', 't01', 'k04', 't04', 't02', 'k05', 't03'];
+const RAEKKEFOELGE = ['v01', 'n01', 'a01', 'r01', 'n02', 'v02', 'r02', 'a02', 'v03', 'a03', 'r03', 'n03', 'k01', 'k02', 'k03', 'o07', 't05', 'o08', 't01', 'o09', 'k04', 't04', 't02', 'o04', 't06', 'k05', 'o05', 't03', 't07', 'o06'];
 
 export const SPIL: TrumfSpil[] = RAEKKEFOELGE.map((id) => {
   const p = (data.spil as Raa[]).find((x) => x.id === id)!;
@@ -44,6 +46,7 @@ export const SPIL: TrumfSpil[] = RAEKKEFOELGE.map((id) => {
     syd: p.syd,
     udspil: p.udspil,
     gentager: p.gentager,
+    taber: p.oest === 2,
     svar: somSvar(p.svar ?? p.bind.art),
     fristelse: somSvar((p.fristelse as { art: string; svar?: string }).svar ?? p.fristelse.art),
     tal: p.tal!,

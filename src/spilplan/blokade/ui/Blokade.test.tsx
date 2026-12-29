@@ -23,7 +23,7 @@ describe('Indgange og blokader: skærmen', () => {
   it('kortet viser fremgang og åbner det første uløste spil', () => {
     const aabn = vi.fn();
     render(<BlokadeKort saved={{ ...defaultSpSaved(), blokade: [SPIL[0].id] }} onAabn={aabn} />);
-    expect(screen.getByText('1 af 18 løst')).toBeTruthy();
+    expect(screen.getByText('1 af 21 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med spil 2' }));
     expect(aabn).toHaveBeenCalledWith(1);
   });
@@ -55,6 +55,13 @@ describe('Indgange og blokader: skærmen', () => {
     expect(svarknap(p.svar)).toBeTruthy();
   });
 
+  it('et sikkerhedsspil viser tallene for alle tre planer, også ved rigtigt svar', () => {
+    const start = SPIL.findIndex((p) => p.id === 's01');
+    const { container } = brug(defaultSpSaved(), start);
+    fireEvent.click(svarknap(SPIL[start].svar));
+    expect(container.querySelectorAll('.wide-right .sp-note')).toHaveLength(3);
+  });
+
   it('spillet kan spilles selv', async () => {
     const p = SPIL[0];
     const { container } = brug(defaultSpSaved());
@@ -66,8 +73,8 @@ describe('Indgange og blokader: skærmen', () => {
   }, 30000);
 
   it('løste spil overlever en indlæsning', () => {
-    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), blokade: ['k01', 'x', 'v03', 'd04'] });
-    expect(saved.blokade).toEqual(['k01', 'v03', 'd04']);
+    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), blokade: ['k01', 'x', 'v03', 'd04', 's03'] });
+    expect(saved.blokade).toEqual(['k01', 'v03', 'd04', 's03']);
     expect(problems.length).toBeGreaterThan(0);
   });
 });

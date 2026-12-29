@@ -165,7 +165,7 @@ export function Trumf({ saved, update, start, onTilbage, loeser }: Props) {
                 <>
                   {p.gentager && (
                     <p>
-                      <SuitText text={TT.gentager(farveTegn(p.gentager))} />
+                      <SuitText text={p.taber ? TT.tredje(farveTegn(p.gentager)) : TT.gentager(farveTegn(p.gentager))} />
                     </p>
                   )}
                   <h2 className="sp-spm">{TT.spoergsmaal()}</h2>
@@ -183,7 +183,7 @@ export function Trumf({ saved, update, start, onTilbage, loeser }: Props) {
                     {valgt === p.svar ? TT.rigtigt(xp) : TT.forkert(TT.svar(p.svar))}
                   </h2>
                   {p.svar === 'kryds' && <span className="sp-pille">{TT.kryds()}</span>}
-                  {p.gentager && <span className="sp-pille">{TT.kontrol()}</span>}
+                  {p.gentager && <span className="sp-pille">{p.taber ? TT.taber() : TT.kontrol()}</span>}
                   {p.svar === 'omvendt' && <span className="sp-pille">{TT.omvendt()}</span>}
                   <p>
                     <SuitText text={tekst(f.hvorfor)} />

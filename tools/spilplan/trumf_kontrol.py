@@ -6,7 +6,8 @@ Ren dobbeltdummy duer ikke som facit, fordi spilføreren dér ser alle kort. Der
 plan, spillet spørger om ("bind" og "fristelse"), modpartens kort prøves i mange tilfældige fordelinger, modparten spiller
 dobbeltdummy-bedst, og først når planen er udført, løses resten med åbne kort. Facits plan skal holde kontrakten i mindst
 75 % af fordelingerne og i mindst dobbelt så mange afvigelser færre end fristelsen. --skriv gemmer tallene og en fordeling
-til "Spil spillet selv" i filen. Slutter med kode 1, hvis et spil ikke består."""
+til "Spil spillet selv" i filen. Med "oest" (taber på taber) står valget efter Vests tredje høje kort, og Øst har præcis så
+mange kort i udspilsfarven. Slutter med kode 1, hvis et spil ikke består."""
 import json, random, sys
 from pathlib import Path
 from endplay.types import Deal, Player, Denom, Card
@@ -159,12 +160,26 @@ def kontrol_plan(kast):
     return f
 
 
+def taber(kast):
+    """Taber på taber: bordet er renonce i Vests farve i tredje stik og kaster sit laveste kort i farven kast eller trumfer (kast
+    er None). Resten løses åbent."""
+
+    def f(st):
+        if len(st.hist) > 9:
+            return None
+        return [c for c in st.legal() if c[0] == TRUMF] if kast is None else alle(st, "N", kast)[-1:]
+
+    return f
+
+
 def plan(b):
     """Planen som en begrænsning på spilførerens udspil. Efter planen trækkes der trumf."""
     if b["art"] == "traek":
         return traek
     if b["art"] == "kryds":
         return kryds(b)
+    if b["art"] == "taber":
+        return taber(b["kast"])
     if b["art"] == "kontrol":
         return kontrol_plan(b["kast"])
     farve = b["farve"]
@@ -232,7 +247,8 @@ def fordelinger(spil, antal):
     rest = [s + r for s in S for r in R if r not in N[s] and r not in Sd[s]]
     fast = [spil["udspil"], *spil["vest"]]
     rng = random.Random(spil["seed"])
-    for _ in range(antal):
+    fundet = 0
+    while fundet < antal:
         r = [c for c in rest if c not in fast]
         rng.shuffle(r)
         W = fast + r[: 13 - len(fast)]
@@ -240,7 +256,21 @@ def fordelinger(spil, antal):
         h = {"N": N, "S": Sd}
         for q, cs in (("W", W), ("E", E)):
             h[q] = {s: "".join(sorted((c[1] for c in cs if c[0] == s), key=R.index)) for s in S}
+        if "oest" in spil and len(h["E"][spil["udspil"][0]]) != spil["oest"]:
+            continue
+        fundet += 1
         yield h
+
+
+def begynd(spil, h):
+    """Stillingen, hvor valget står: efter udspillet, eller i taber på taber efter to stik og Vests tredje høje kort."""
+    st = St(h, "W", [], 0, []).play(spil["udspil"])
+    if "oest" in spil:
+        for c in spil["vest"]:
+            for p in "NES":
+                st = st.play(c[0] + st.h[p][c[0]][-1])
+            st = st.play(c)
+    return st
 
 
 def kontrol(spil, antal):
@@ -250,12 +280,13 @@ def kontrol(spil, antal):
     rigtig = anden = 0
     eksempel = None
     for h in fordelinger(spil, antal):
-        st = St(h, "W", [], 0, []).play(spil["udspil"])
+        st = begynd(spil, h)
         a = holder(st, plan(spil["bind"]), {})
         b = holder(st, plan(spil["fristelse"]), {})
         rigtig += a
         anden += b
-        if eksempel is None and a and not b:
+        # "Spil spillet selv" begynder lige efter udspillet, så fordelingen skal også kunne vindes derfra.
+        if eksempel is None and a and not b and aaben(St(h, "W", [], 0, []).play(spil["udspil"])) >= KRAV:
             eksempel = pbn(h)
     ok = rigtig >= 0.75 * antal and (antal - anden) >= 2 * (antal - rigtig) and anden <= 0.75 * antal and eksempel
     return ok, {"rigtig": rigtig, "anden": anden, "af": antal}, eksempel

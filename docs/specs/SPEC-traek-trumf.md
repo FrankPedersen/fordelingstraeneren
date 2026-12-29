@@ -84,3 +84,7 @@ Godkendt af Frank 28. december 2026 ud fra mock-up ("Ja, byg som vist").
 ## Tilføjelse: trumfkontrol og mere krydstrumfning (29. december 2026)
 
 Syvende svar, "Kast en taber i stedet for at trumfe", med spillene t01–t04 (t04 er et modeksempel) og k04–k05, 24 i alt. Se [SPEC-hold-1-og-dyk.md](SPEC-hold-1-og-dyk.md).
+
+## Tilføjelse: taber på taber og nye spil om omvendt trumfning (29. december 2026)
+
+Taber på taber (t05–t07, hvor t07 er et modeksempel) og omvendt trumfning (o04–o09), 30 i alt. o01–o03 er taget ud, fordi trumfning på bordet var næsten lige så god som facit. Se [SPEC-hold-2-spil.md](SPEC-hold-2-spil.md).

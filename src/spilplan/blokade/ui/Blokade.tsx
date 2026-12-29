@@ -118,7 +118,8 @@ export function Blokade({ saved, update, start, onTilbage, loeser }: Props) {
                   <p>
                     <SuitText text={tekst(f.hvorfor)} />
                   </p>
-                  {[p.svar, ...(valgt === p.svar ? [] : [valgt])].map((i) => (
+                  {/* Et sikkerhedsspil viser alle tre planer, for gevinsten er lille og skal kunne ses. */}
+                  {[p.svar, ...(p.id.startsWith('s') ? f.valg.map((_, i) => i).filter((i) => i !== p.svar) : valgt === p.svar ? [] : [valgt])].map((i) => (
                     <p className="sp-note" key={i}>
                       <SuitText text={TT.tal(tekst(f.valg[i]), p.tal.valg[i], p.tal.af)} />
                     </p>
