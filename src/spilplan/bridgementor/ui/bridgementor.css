@@ -1,0 +1,52 @@
+/* BridgeMentor (docs/specs/SPEC-bridgementor.md): kun de få dele, Spilplans stil ikke har. */
+.bm-meld {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+  justify-items: center;
+}
+
+.bm-valg {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.bm-hjaelp {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bm-svar {
+  min-height: var(--touch-min);
+  padding: var(--space-10) var(--space-14);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.bm-svar[aria-checked='true'] {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.bm-liste {
+  display: grid;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bm-liste li {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bm-stop {
+  padding: var(--space-10) var(--space-14);
+  border: 2px solid var(--accent-line);
+  border-radius: var(--radius-12);
+  background: var(--accent-soft);
+}

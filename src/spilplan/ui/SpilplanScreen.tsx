@@ -21,6 +21,7 @@ import { Travlt, TravltKort } from '../travlt/ui/Travlt';
 import { Teknikker, TeknikKort } from '../teknikker/ui/Teknikker';
 import { Blokade, BlokadeKort } from '../blokade/ui/Blokade';
 import { Trumf, TrumfKort } from '../trumf/ui/Trumf';
+import { BridgeMentor } from '../bridgementor/ui/BridgeMentor';
 import { HeleSpil, HeleSpilKort } from '../helespil/ui/HeleSpil';
 import { Optaelling, OptaellingKort } from '../optaelling/ui/Optaelling';
 import { Opgave } from './Opgave';
@@ -67,7 +68,7 @@ export function downloadSpExport(saved: SpSaved, now = Date.now()): string {
   return today;
 }
 
-type View = 'home' | 'session' | 'settings' | 'teknikker' | 'helespil' | 'optaelling' | 'skvis' | 'trumf' | 'blokade' | 'travlt' | 'dagens';
+type View = 'home' | 'session' | 'settings' | 'teknikker' | 'helespil' | 'optaelling' | 'skvis' | 'trumf' | 'blokade' | 'travlt' | 'dagens' | 'bridgementor';
 
 /** Sporets adresse (#spilplan); underskærmene er #spilplan/session og #spilplan/indstillinger. */
 const SPOR = 'spilplan';
@@ -107,7 +108,7 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   const [blokadeStart, setBlokadeStart] = useState(0);
   /** Lektionen, Skvisskolen står på. */
   const [lektion, setLektion] = useState(1);
-  const view: View = under === 'indstillinger' ? 'settings' : under === 'teknikker' ? 'teknikker' : under === 'helespil' ? 'helespil' : under === 'optaelling' ? 'optaelling' : under === 'skvis' ? 'skvis' : under === 'trumf' ? 'trumf' : under === 'blokade' ? 'blokade' : under === 'travlt' ? 'travlt' : under === 'dagens' ? 'dagens' : under === 'session' && (session || venter) ? 'session' : 'home';
+  const view: View = under === 'indstillinger' ? 'settings' : under === 'teknikker' ? 'teknikker' : under === 'helespil' ? 'helespil' : under === 'optaelling' ? 'optaelling' : under === 'skvis' ? 'skvis' : under === 'trumf' ? 'trumf' : under === 'blokade' ? 'blokade' : under === 'travlt' ? 'travlt' : under === 'dagens' ? 'dagens' : under === 'bridgementor' ? 'bridgementor' : under === 'session' && (session || venter) ? 'session' : 'home';
   const savedRef = useRef(saved);
   savedRef.current = saved;
 
@@ -203,6 +204,8 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
     indhold = <Travlt saved={saved} update={update} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'dagens') {
     indhold = <Dagens saved={saved} update={update} onTilbage={() => gaaTil(SPOR)} />;
+  } else if (view === 'bridgementor') {
+    indhold = <BridgeMentor saved={saved} update={update} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'skvis') {
     indhold = (
       <Skvisskolen
@@ -311,7 +314,7 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   return (
     <Ramme
       vis={frame}
-      className={`screen sp-screen${view === 'session' || view === 'teknikker' || view === 'helespil' || view === 'optaelling' || view === 'skvis' || view === 'trumf' || view === 'blokade' || view === 'travlt' || view === 'dagens' ? ' wide-screen' : ''}`}
+      className={`screen sp-screen${view === 'session' || view === 'teknikker' || view === 'helespil' || view === 'optaelling' || view === 'skvis' || view === 'trumf' || view === 'blokade' || view === 'travlt' || view === 'dagens' || view === 'bridgementor' ? ' wide-screen' : ''}`}
       skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
     >
       {failed && (
