@@ -82,6 +82,7 @@ I første udkast af denne spec foreslog jeg, at appen automatisk bremsede alle t
 
 - Nords og Syds hænder står som spillekort (samme kortflader og billedkort som Dagens spil) i én bue pr. hånd, sorteret ♠♥♦♣ og højt til lavt.
 - Kortene ligger tæt (ca. 15-30 px synlig strimmel), så første tryk løfter kortet, og andet tryk spiller det. Det gælder også mus og tastatur.
+- Med finger og pen afgør berøringens eget punkt, hvilket kort der trykkes på, fordi browseren ellers kan flytte trykket til et nabokort.
 - Kort, der ikke må spilles, er kun dæmpet i den hånd, der har turen.
 - Hvert spil har en zonestilling (`meld.zone`: ingen, ns, oev eller alle), vist over bordet og ved meldingerne. Rød kant betyder, at mindst ét par er i zonen. Zonen ændrer ikke spilføringen, og meldeforløbene er uændrede.
 
