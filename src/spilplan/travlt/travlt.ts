@@ -1,6 +1,6 @@
 /**
- * Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): udspil, tempo, hold-up og den farlige hånd i 3NT, og hold-up og
- * den farlige hånd i farvekontrakt (SPEC-hold-1-og-dyk.md). Spillene og planernes tal står i content/travlt.json og
+ * Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): tempo, hold-up, den farlige hånd og rækkefølgen af chancer i 3NT
+ * og i farvekontrakt (SPEC-hold-1-og-dyk.md og SPEC-chancer-og-tempo-i-farve.md). Spillene og planernes tal står i content/travlt.json og
  * content/travlt-farve.json, skrevet af tools/spilplan/travlt.py og travlt_farve.py (rettes aldrig i hånden). Her er kun
  * modellen: stillingen efter de viste stik, runden på fire spil og forklaringerne på dansk og engelsk. Ingen skærm.
  */
@@ -33,7 +33,7 @@ export interface TravltSpil {
   udspil: Kort;
   /** Udspillet er toppen af en sekvens; ellers 4. højeste. */
   sekvens: boolean;
-  /** De viste stik: [Vest, Nord, Øst, Syd]. Syds kort er null, når det er brugerens valg i stik 1. I farvekontrakt vises kun udspillet. */
+  /** De viste stik: [Vest, Nord, Øst, Syd]. Syds kort er null, når det er brugerens valg i stik 1. I farvekontrakt vises kun udspillet, ved rækkefølge af chancer dog Vests tre stik og skiftet til trumf. */
   stik: (Kort | null)[][];
   /** Indeks i `svar`. */
   facit: number;
@@ -88,7 +88,7 @@ export function vaelgRunde(loest: readonly string[], seed: number): TravltSpil[]
   return valgt;
 }
 
-/** Stillingen efter de viste stik (ved hold-up mangler Syds kort i stik 1; i farvekontrakt ligger kun udspillet). */
+/** Stillingen efter de viste stik (ved hold-up mangler Syds kort i stik 1; i farvekontrakt ligger kun Vests kort i det sidste stik). */
 export function begyndStilling(p: TravltSpil): Stilling {
   let s = nyttSpil(p.pbn, trumfFra(p.kontrakt), 'W');
   for (const stik of p.stik) {
@@ -112,6 +112,14 @@ export function forloeb(p: TravltSpil): Tekst {
   const w = foerste[0] as Kort;
   const slags: Tekst = p.sekvens ? { da: 'toppen af en sekvens', en: 'top of a sequence' } : { da: '4. højeste', en: '4th best' };
   const udspil: Tekst = { da: `Vest spiller ud med ${da(w)} (${slags.da}).`, en: `West leads the ${en(w)} (${slags.en}).` };
+  if (erFarvekontrakt(p) && p.stik.length > 1) {
+    const vests = p.stik.map((x) => x[0] as Kort);
+    const skift = vests.pop() as Kort;
+    return {
+      da: `Vest tager ${liste(vests, da, 'og')}, og Øst bekender alle tre gange. Så skifter Vest til ${da(skift)}. Det er din tur.`,
+      en: `West cashes ${liste(vests, en, 'and')}, and East follows all three times. Then West switches to the ${en(skift)}. It is your turn.`,
+    };
+  }
   if (foerste[1] === null) return { da: `${udspil.da} Det er din tur.`, en: `${udspil.en} It is your turn.` };
   const [, n, e, s] = foerste as [Kort, Kort, Kort, Kort | null];
   if (s === null) {
@@ -147,7 +155,7 @@ const laengde = (p: TravltSpil, spiller: Spiller, farve: string) => alleHaender(
 
 /** Hvorfor svaret er rigtigt (et par korte afsnit). */
 export function hvorfor(p: TravltSpil): Tekst[] {
-  if (erFarvekontrakt(p)) return p.type === 'farlig' ? farligIFarve(p) : HOLDUP_I_FARVE[p.id];
+  if (erFarvekontrakt(p)) return p.type === 'farlig' ? farligIFarve(p) : FARVE_HVORFOR[p.id];
   const L = SYMBOL[p.farver.L];
   const B = SYMBOL[p.farver.B];
   const A = SYMBOL[p.farver.A];
@@ -249,8 +257,8 @@ function farligIFarve(p: TravltSpil): Tekst[] {
   ];
 }
 
-/** Hold-up i farvekontrakt: forklaringen skrives pr. spil, fordi taberne er forskellige (kontrolleret mod fordelingerne). */
-const HOLDUP_I_FARVE: Record<string, Tekst[]> = {
+/** Hold-up, tempo og rækkefølge af chancer i farvekontrakt: forklaringen skrives pr. spil, fordi taberne er forskellige (kontrolleret mod fordelingerne). */
+const FARVE_HVORFOR: Record<string, Tekst[]> = {
   h7: [
     {
       da: 'Vest har fem ♣, så Øst har to. Tages ♣E første gang, kan Øst komme ind på ♥E og spille sin sidste ♣ til Vest. Så tabes to ♣, ♥E og en ♦.',
@@ -299,6 +307,66 @@ const HOLDUP_I_FARVE: Record<string, Tekst[]> = {
     {
       da: 'Venter du, er et stik i ♦ tabt, og modparten kan skifte til ♣. Sidder ♣E hos Øst, er bordets ♣K ikke noget værd.',
       en: 'If you hold up, a ♦ trick is lost and the opponents can switch to ♣. If East has the ♣A, dummy’s ♣K is worth nothing.',
+    },
+  ],
+  t7: [
+    {
+      da: 'Du kan tabe ♠E, to ♦ og en ♣. Modparten må få stikket én gang, for ♠E og to ♦ er kun tre stik.',
+      en: 'You can lose the ♠A, two ♦ and a ♣. The opponents may get the lead once, because the ♠A and two ♦ are only three tricks.',
+    },
+    {
+      da: 'Den ene gang bruges til at drive ♠E ud. Så kastes ♣D på en høj ♠, og knibningen er ikke nødvendig. Tages knibningen først, og sidder ♣K hos Vest, skal modparten ind to gange, og så tabes fire stik.',
+      en: 'That one time is used to drive out the ♠A. Then the ♣Q is thrown on a high ♠, and the finesse is not needed. If you finesse first and West has the ♣K, the opponents get in twice, and four tricks are lost.',
+    },
+  ],
+  t8: [
+    {
+      da: 'Du har travlt. Får modparten stikket nu, tager de to ♦, og de har stadig ♠E og ♥E. Det er fire stik.',
+      en: 'You are in a hurry. If the opponents get the lead now, they take two ♦, and they still have the ♠A and ♥A. That is four tricks.',
+    },
+    {
+      da: 'Derfor kan hverken trumfen eller ♥ spilles først. Lykkes knibningen i ♣, kastes en ♦ på ♣E, og så tabes kun tre stik. Det sker i omkring halvdelen af spillene, men de andre planer holder næsten aldrig.',
+      en: 'So neither trumps nor ♥ can be played first. If the ♣ finesse works, a ♦ is thrown on the ♣A, and only three tricks are lost. That happens in about half of the deals, but the other plans almost never make.',
+    },
+  ],
+  t9: [
+    {
+      da: 'Du har god tid. ♣E og ♣K stopper farven to gange, så modparten kan få stikket to gange og kun nå ét stik i ♣. Med ♥E og ♥K er det tre stik.',
+      en: 'You have plenty of time. The ♣A and ♣K stop the suit twice, so the opponents can get the lead twice and take only one ♣ trick. With the ♥A and ♥K that makes three tricks.',
+    },
+    {
+      da: 'Når ♥E og ♥K er ude, giver bordets sidste to ♥ plads til at kaste ♦D. Knibningen er ikke nødvendig, og mislykkes den, har modparten et stik for meget.',
+      en: 'Once the ♥A and ♥K are gone, dummy’s last two ♥ make room to throw the ♦Q. The finesse is not needed, and if it loses, the opponents have one trick too many.',
+    },
+  ],
+  r7: [
+    {
+      da: 'Du har ni sikre stik og må ikke tabe flere. ♣E, ♣K og en trumfet ♣ koster ingen stik. Falder ♣D, kastes ♦D på en høj ♣ fra bordet.',
+      en: 'You have nine sure tricks and cannot lose another. The ♣A, ♣K and a ♣ ruff cost no tricks. If the ♣Q falls, the ♦Q is thrown on a high ♣ from dummy.',
+    },
+    {
+      da: 'Falder ♣D ikke, er ♠B en forbindelse til bordet, og knibningen i ♦ er der stadig. Det giver to chancer. Tages knibningen først, og sidder ♦K hos Vest, er kontrakten tabt med det samme.',
+      en: 'If the ♣Q does not fall, the ♠J is an entry to dummy, and the ♦ finesse is still there. That gives two chances. If you finesse first and West has the ♦K, the contract is lost at once.',
+    },
+  ],
+  r8: [
+    {
+      da: 'Du har ni sikre stik og må ikke tabe flere. ♦E, ♦K og en trumfet ♦ koster ingen stik. Falder ♦D, kastes ♣D på en høj ♦ fra bordet.',
+      en: 'You have nine sure tricks and cannot lose another. The ♦A, ♦K and a ♦ ruff cost no tricks. If the ♦Q falls, the ♣Q is thrown on a high ♦ from dummy.',
+    },
+    {
+      da: 'Falder ♦D ikke, er ♥B en forbindelse til bordet, og knibningen i ♣ er der stadig. Hver af de to knibninger er kun én chance, og mislykkes den, er kontrakten tabt med det samme.',
+      en: 'If the ♦Q does not fall, the ♥J is an entry to dummy, and the ♣ finesse is still there. Each of the two finesses is only one chance, and if it loses, the contract is lost at once.',
+    },
+  ],
+  r9: [
+    {
+      da: 'Du har ni sikre stik og må ikke tabe flere. De små ♣ på bordet kan ikke blive til et stik: selv om farven sidder 3-3, er der ingen forbindelse til bordet, når ♣E og ♣K er brugt.',
+      en: 'You have nine sure tricks and cannot lose another. Dummy’s small ♣ cannot become a trick: even if the suit breaks 3-3, there is no entry to dummy once the ♣A and ♣K are gone.',
+    },
+    {
+      da: 'Knibningen i ♥ er den eneste chance, og den kræver et udspil fra bordet. Derfor tages den, mens ♣E har givet adgang til bordet. Den lykkes i omkring halvdelen af spillene.',
+      en: 'The ♥ finesse is the only chance, and it must be led from dummy. So take it while the ♣A has put you in dummy. It works in about half of the deals.',
     },
   ],
 };
