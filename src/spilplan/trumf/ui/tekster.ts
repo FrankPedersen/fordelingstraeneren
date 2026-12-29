@@ -29,6 +29,11 @@ export const TT = {
       text: tx('Har hånden kun fire trumfer, kan en trumfning koste kontrollen over trumfen. Er der en sikker taber, kastes den i stedet, og bordet trumfer næste gang.', 'With only four trumps in hand, a ruff can cost control of the trump suit. If there is a sure loser, it is discarded instead, and dummy ruffs the next round.'),
     },
     {
+      id: 'taber',
+      title: tx('Hvad er taber på taber?', 'What is loser on loser?'),
+      text: tx('Et kort, der alligevel skal tabes, kastes i modpartens stik i stedet for at trumfe. På bordet hjælper det, når den næste modspiller ellers kan overtrumfe.', 'A card that must be lost anyway goes on a trick the defenders win, instead of a ruff. In dummy it helps when the next defender could otherwise overruff.'),
+    },
+    {
       id: 'tal',
       title: tx('Hvor kommer tallene fra?', 'Where do the numbers come from?'),
       text: tx('Planen er prøvet i tilfældige fordelinger af modpartens kort med bedste modspil. Resten af spillet er regnet med åbne kort, så tallene er lidt i spilførerens favør.', "The plan is tried on random layouts of the defenders' cards against best defence. The rest of the play is computed with open cards, so the numbers favour declarer slightly."),
@@ -37,6 +42,8 @@ export const TT = {
   kryds: () => tx('Krydstrumfning', 'Cross-ruff'),
   kontrol: () => tx('Trumfkontrol', 'Trump control'),
   gentager: (farve: string) => tx(`Vest fortsætter med ${farve} i andet og tredje stik.`, `West continues with ${farve} in tricks two and three.`),
+  taber: () => tx('Taber på taber', 'Loser on loser'),
+  tredje: (farve: string) => tx(`Vest har taget to stik i ${farve} og spiller en tredje runde. Øst har kun to ${farve}.`, `West has won two tricks in ${farve} and plays a third round. East has only two ${farve}.`),
   omvendt: () => tx('Omvendt trumfning', 'Dummy reversal'),
   spoergsmaal: () => tx('Hvad gør du først?', 'What do you do first?'),
   svar: (s: Svar) =>
@@ -135,16 +142,28 @@ export const FORKLARING: Record<string, { hvorfor: Tekst; plan: Tekst }> = {
     hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♥E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, hjerter på bordet og ruder på hånden.', en: 'There are three sure tricks outside trumps: the ♥A, ♦A and ♣A. The trumps have to score separately, hearts in dummy and diamonds in hand.' },
     plan: { da: '♣E, ♥E og ♦E tages, og derefter trumfes der skiftevis. Trumferne trækkes ikke.', en: 'The ♣A, ♥A and ♦A are cashed, then ruffs go back and forth. Trumps are not drawn.' },
   },
-  o01: {
-    hvorfor: { da: 'Med trumftræk er der kun ni stik: fem trumfer og ♥E, ♦E, ♣E og ♣K. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'With trumps drawn there are only nine tricks: five trumps and the ♥A, ♦A, ♣A and ♣K. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
-    plan: { da: '♥E tages, og en hjerter trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♥A is cashed and a heart is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
+  o04: {
+    hvorfor: { da: 'Der er kun ni sikre stik: fem trumfer og ♠E, ♦E, ♦K og ♦D. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'There are only nine sure tricks: five trumps and the ♠A, ♦A, ♦K and ♦Q. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
+    plan: { da: '♠E tages, og en spar trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♠A is cashed and a spade is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
   },
-  o02: {
-    hvorfor: { da: 'Med trumftræk er der kun ni stik: fem trumfer og ♥E, ♦E, ♣E og ♣K. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'With trumps drawn there are only nine tricks: five trumps and the ♥A, ♦A, ♣A and ♣K. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
+  o05: {
+    hvorfor: { da: 'Der er kun ni sikre stik: fem trumfer og ♦E, ♦K, ♦D og ♣E. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik. Bordet kan først trumfe i fjerde hjerter, og modparten kan bruge de tre tabte stik til at trække bordets trumfer.', en: "There are only nine sure tricks: five trumps and the ♦A, ♦K, ♦Q and ♣A. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks. Dummy can only ruff the fourth heart, and the defenders can use the three lost tricks to pull dummy's trumps." },
+    plan: { da: '♣E tages, og en klør trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♣A is cashed and a club is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
+  },
+  o06: {
+    hvorfor: { da: 'Der er kun ni sikre stik: fem trumfer og ♦E, ♣E, ♣K og ♣D. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'There are only nine sure tricks: five trumps and the ♦A, ♣A, ♣K and ♣Q. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
     plan: { da: '♦E tages, og en ruder trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♦A is cashed and a diamond is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
   },
-  o03: {
-    hvorfor: { da: 'Med trumftræk er der kun ni stik: fem trumfer og ♠E, ♦E, ♦K og ♣E. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'With trumps drawn there are only nine tricks: five trumps and the ♠A, ♦A, ♦K and ♣A. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
+  o07: {
+    hvorfor: { da: 'Der er kun ni sikre stik: fem trumfer og ♥E, ♣E, ♣K og ♣D. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik. Bordet kan først trumfe i fjerde ruder, og modparten kan bruge de tre tabte stik til at trække bordets trumfer.', en: "There are only nine sure tricks: five trumps and the ♥A, ♣A, ♣K and ♣Q. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks. Dummy can only ruff the fourth diamond, and the defenders can use the three lost tricks to pull dummy's trumps." },
+    plan: { da: '♥E tages, og en hjerter trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♥A is cashed and a heart is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
+  },
+  o08: {
+    hvorfor: { da: 'Der er kun ni sikre stik: fem trumfer og ♦E, ♣E, ♣K og ♣D. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'There are only nine sure tricks: five trumps and the ♦A, ♣A, ♣K and ♣Q. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
+    plan: { da: '♦E tages, og en ruder trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♦A is cashed and a diamond is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
+  },
+  o09: {
+    hvorfor: { da: 'Der er kun ni sikre stik: fem trumfer og ♦E, ♦K, ♦D og ♣E. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik. Bordet kan først trumfe i fjerde spar, og modparten kan bruge de tre tabte stik til at trække bordets trumfer.', en: "There are only nine sure tricks: five trumps and the ♦A, ♦K, ♦Q and ♣A. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks. Dummy can only ruff the fourth spade, and the defenders can use the three lost tricks to pull dummy's trumps." },
     plan: { da: '♣E tages, og en klør trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♣A is cashed and a club is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
   },
   t01: {
@@ -162,6 +181,18 @@ export const FORKLARING: Record<string, { hvorfor: Tekst; plan: Tekst }> = {
   t04: {
     hvorfor: { da: 'Der er kun tre tabere: to hjertere og ♠E. Ingen af de andre kort på hånden er en taber, så et afkast giver bare et fjerde stik væk. Med seks trumfer på hånden er der råd til at trumfe.', en: 'There are only three losers: two hearts and the ♠A. No other card in hand is a loser, so a discard just gives away a fourth trick. With six trumps in hand, there is room for the ruff.' },
     plan: { da: 'Tredje hjerter trumfes på hånden. Derefter spilles trumf, til ♠E er ude og modparten er tom.', en: 'The third heart is ruffed in hand. Then trumps are played until the ♠A is gone and the defenders have none left.' },
+  },
+  t05: {
+    hvorfor: { da: 'Bordet har kun ♠9 6 3, så Øst kan overtrumfe med ♠10. Så får modparten to ruderstik, ♠10 og en hjerter. ♥4 på bordet kan undværes, og når den er væk, kan bordet trumfe en hjerter i stedet.', en: 'Dummy has only the ♠9 6 3, so East can overruff with the ♠10. The defenders then get two diamonds, the ♠10 and a heart. The ♥4 in dummy can be spared, and once it is gone, dummy can ruff a heart instead.' },
+    plan: { da: '♥4 kastes i tredje ruder. Derefter ♥E og en hjerter trumfet på bordet. Trumf trækkes, og den sidste hjerter kastes på ♣K.', en: 'The ♥4 is discarded on the third diamond. Then the ♥A and a heart ruff in dummy. Trumps are drawn, and the last heart goes on the ♣K.' },
+  },
+  t06: {
+    hvorfor: { da: 'Bordet har kun ♥9 5 4, så Øst kan overtrumfe med ♥10. Så får modparten to sparstik, ♥10 og en klør. ♣3 på bordet kan undværes, og når den er væk, kan bordet trumfe en klør i stedet.', en: 'Dummy has only the ♥9 5 4, so East can overruff with the ♥10. The defenders then get two spades, the ♥10 and a club. The ♣3 in dummy can be spared, and once it is gone, dummy can ruff a club instead.' },
+    plan: { da: '♣3 kastes i tredje spar. Derefter ♣E og ♣7 trumfet på bordet, og så trækkes trumf.', en: 'The ♣3 is discarded on the third spade. Then the ♣A, the ♣7 ruffed in dummy, and trumps are drawn.' },
+  },
+  t07: {
+    hvorfor: { da: 'Bordets trumfer er ♠D B 10, så Øst kan kun overtrumfe med ♠E, og det stik får modparten alligevel. Kastes en ruder i stedet, får modparten tre hjerterstik og ♠E.', en: "Dummy's trumps are the ♠Q J 10, so East can only overruff with the ♠A, and the defenders win that trick anyway. If a diamond is discarded instead, the defenders get three hearts and the ♠A." },
+    plan: { da: 'Den tredje hjerter trumfes på bordet. Derefter spilles trumf, til modparten er tom, og ♦7 kastes på klørene.', en: 'The third heart is ruffed in dummy. Then trumps are played until the defenders have none, and the ♦7 goes on the clubs.' },
   },
   k04: {
     hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♥E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, hjerter på bordet og ruder på hånden.', en: 'There are three sure tricks outside trumps: the ♥A, ♦A and ♣A. The trumps have to score separately, hearts in dummy and diamonds in hand.' },

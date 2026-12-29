@@ -35,3 +35,7 @@ Frank sagde ja den 24. december 2026. Den fulde udgave med prøveregningen står
 ## Tilføjelse: dyk og farvekontrakt (29. december 2026)
 
 Seks spil mere, 18 i alt: dyk (d01–d04, hvor d04 er et modeksempel) og udspillet vundet i den rigtige hånd i farvekontrakt (v04, v05). Se [SPEC-hold-1-og-dyk.md](SPEC-hold-1-og-dyk.md).
+
+## Tilføjelse: sikkerhedsspil (29. december 2026)
+
+Tre spil mere (s01–s03), 21 i alt, med et eget krav til forskellen mellem svarene. Se [SPEC-hold-2-spil.md](SPEC-hold-2-spil.md).

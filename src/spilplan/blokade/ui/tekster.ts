@@ -5,12 +5,12 @@ import type { Tekst } from '../../model/forklaring';
 /** Al tekst til "Indgange og blokader". */
 export const BT = {
   titel: () => tx('Indgange og blokader', 'Entries and blocked suits'),
-  intro: () => tx('Stikkene er der, men farven kan blokere, eller indgangen kan gå tabt. Du vælger, hvordan de første stik spilles.', 'The tricks are there, but the suit can block or the entry can be lost. You choose how to play the first tricks.'),
+  intro: () => tx('Stikkene er der, men farven kan blokere eller sidde skævt, og indgangen kan gå tabt. Du vælger, hvordan de første stik spilles.', 'The tricks are there, but the suit can block or break badly, and the entry can be lost. You choose how to play the first tricks.'),
   hjaelp: (): InfoTopic[] => [
     {
       id: 'hvad',
       title: tx('Hvad øves?', 'What is practised?'),
-      text: tx('Rækkefølgen, så en lang farve kan løbe. Du er Syd og spilfører i 3NT eller en udgang i farve.', 'The order of play that lets a long suit run. You are South, declarer in 3NT or a suit game.'),
+      text: tx('Rækkefølgen, så en lang farve kan løbe, også når den sidder skævt. Du er Syd og spilfører i 3NT, 6NT eller en udgang i farve.', 'The order of play that lets a long suit run, even when it breaks badly. You are South, declarer in 3NT, 6NT or a suit game.'),
     },
     {
       id: 'regel',
@@ -21,6 +21,11 @@ export const BT = {
       id: 'dyk',
       title: tx('Hvad er et dyk?', 'What is ducking?'),
       text: tx('Første runde af en lang farve gives væk med et lavt kort fra begge hænder. De høje kort er så stadig indgang til resten af farven.', 'The first round of a long suit is given up with a low card from both hands. The high cards then still provide the entry to the rest of the suit.'),
+    },
+    {
+      id: 'sikkerhed',
+      title: tx('Hvad er et sikkerhedsspil?', 'What is a safety play?'),
+      text: tx('Farven spilles, så kontrakten også holder, når modpartens kort sidder skævt. Det kan koste et overstik, og i en parturnering er det ikke altid prisen værd.', "The suit is played so that the contract also makes when the defenders' cards break badly. It can cost an overtrick, and at matchpoints that is not always worth the price."),
     },
     {
       id: 'tal',
@@ -169,6 +174,30 @@ export const SPILTEKST: Record<string, SpilTekst> = {
       t('♦E først, derefter et lavt kort fra begge hænder', 'The ♦A first, then a low card from both hands'),
     ],
     hvorfor: t('Der er ni sikre stik: ♠E, tre hjertere, ♦E, ♦K og tre klør. ♠E er det eneste hold i spar, så et dyk giver modparten tid til at tage sparstikkene.', 'There are nine sure tricks: the ♠A, three hearts, the ♦A, the ♦K and three clubs. The ♠A is the only stopper in spades, so a duck gives the defenders time to cash their spades.'),
+  },
+  s01: {
+    valg: [
+      t('♣E og ♣K, derefter en tredje runde', 'The ♣A and ♣K, then a third round'),
+      t('♣E, derefter ♣4 mod ♣B på bordet', 'The ♣A, then the ♣4 towards the ♣J in dummy'),
+      t('♣E, derefter et lavt kort fra begge hænder', 'The ♣A, then a low card from both hands'),
+    ],
+    hvorfor: t('Der er syv sikre stik, og klørene skal give to mere, så der må kun tabes ét klørstik. Har Vest ♣D 10 og to mere, tager ♣B et stik. Har Øst dem, vinder ♣D over ♣B, og bagefter giver en knibning mod ♣10 resten. Kontrakten går kun ned, når alle fem klør sidder på én hånd. ♣E og ♣K går også ned, når en modspiller har fire klør med ♣D og ♣10.', 'There are seven sure tricks, and the clubs must provide two more, so only one club can be lost. If West has the ♣Q 10 and two more, the ♣J wins a trick. If East has them, the ♣Q beats the ♣J, and the ♣10 can be finessed later. The contract fails only when all five clubs are in one hand. The ♣A and ♣K also fail when a defender has four clubs with the ♣Q and ♣10.'),
+  },
+  s02: {
+    valg: [
+      t('♦3 mod ♦B på bordet, og bagefter ♦4 mod ♦D', 'The ♦3 towards the ♦J in dummy, and later the ♦4 towards the ♦Q'),
+      t('♦E, derefter ♦3 mod bordet', 'The ♦A, then the ♦3 towards dummy'),
+      t('♦D fra bordet, derefter ♦9 mod hånden', 'The ♦Q from dummy, then the ♦9 towards hand'),
+    ],
+    hvorfor: t('Der er ni sikre stik, og ruderne skal give tre mere, så der må kun tabes ét ruderstik. Bliver ♦E på hånden, kan ♦10 fanges, også når Øst har ♦K 10 og to mere. Det kan de to andre måder ikke. Har Vest de fire med ♦K og ♦10, går alle tre ned. ♦E først er kun bedre, når Øst har ♦K alene.', 'There are nine sure tricks, and the diamonds must provide three more, so only one diamond can be lost. If the ♦A stays in hand, the ♦10 can be caught even when East has the ♦K 10 and two more. The other two ways cannot do that. If West has the four with the ♦K and ♦10, all three fail. The ♦A first is better only when East has the ♦K alone.'),
+  },
+  s03: {
+    valg: [
+      t('♦E og ♦K, derefter en tredje runde', 'The ♦A and ♦K, then a third round'),
+      t('♦E, derefter et lavt kort fra begge hænder', 'The ♦A, then a low card from both hands'),
+      t('♦E, derefter ♦5 mod ♦B på bordet', 'The ♦A, then the ♦5 towards the ♦J in dummy'),
+    ],
+    hvorfor: t('Der er otte sikre stik, og ruderne skal give ét mere. Har Vest ♦D, bliver ♦B et stik. Har Øst ♦D, vinder den over ♦B, og bagefter giver en knibning mod ♦10 resten. Derfor holder kontrakten, uanset hvordan ruderne sidder. ♦E og ♦K kan gå ned, når Øst har mindst fire ruder med ♦D og ♦10.', 'There are eight sure tricks, and the diamonds must provide one more. If West has the ♦Q, the ♦J becomes a trick. If East has the ♦Q, it beats the ♦J, and the ♦10 can be finessed later. So the contract makes however the diamonds lie. The ♦A and ♦K can fail when East has at least four diamonds with the ♦Q and ♦10.'),
   },
   v04: {
     valg: [
