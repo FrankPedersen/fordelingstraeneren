@@ -27,12 +27,13 @@ const kortNavn = (k: Kort) => kortTekst(k, getLang() !== 'en');
 const FARVER = 'SHDC';
 const farveTegn = (f: string) => '♠♥♦♣'[FARVER.indexOf(f)];
 /** Det, bordet og "Spil spillet selv" skal bruge; deles med "Indgange og blokader". */
-export type BordSpil = Pick<TrumfSpil, 'id' | 'kontrakt' | 'udspil' | 'fordeling'>;
+export type BordSpil = Pick<TrumfSpil, 'id' | 'kontrakt' | 'udspil' | 'fordeling'> & { forspil?: string[] };
 const kontraktNavn = (p: BordSpil) => (p.kontrakt.endsWith('NT') ? p.kontrakt : `${p.kontrakt[0]}${farveTegn(p.kontrakt[1])}`);
 const RAEKKE: readonly Spiller[] = ['N', 'E', 'S', 'W'];
 
-/** Hænderne i spillets ene fordeling; Nord og Syd er ens i alle fordelinger. */
-const fordelingen = (p: BordSpil) => haender(p.fordeling);
+/** Stillingen, hvor valget står: efter udspillet og de viste stik. Nord og Syd er ens i alle fordelinger. */
+const stillingen = (p: BordSpil): Stilling =>
+  [p.udspil, ...(p.forspil ?? [])].reduce((s, k) => spilKort(s, k as Kort), nyttSpil(p.fordeling, trumfFra(p.kontrakt), 'W'));
 
 export const antalLoest = (saved: SpSaved) => (saved.trumf ?? []).filter((id) => SPIL.some((p) => p.id === id)).length;
 const foersteUloeste = (saved: SpSaved) => Math.max(0, SPIL.findIndex((p) => !(saved.trumf ?? []).includes(p.id)));
@@ -83,7 +84,8 @@ function Midte({ p, stik }: { p: BordSpil; stik?: Partial<Record<Spiller, Kort>>
 }
 
 export function Bord({ p }: { p: BordSpil }) {
-  const h = useMemo(() => fordelingen(p), [p]);
+  // Efter viste stik er det kun de kort, der er tilbage.
+  const h = useMemo(() => (p.forspil ? stillingen(p).haender : haender(p.fordeling)), [p]);
   return (
     <section className="card sp-bordkort sp-spilbord">
       <figure className="sp-bord" aria-label={tx('Bordet', 'The table')}>
@@ -93,12 +95,12 @@ export function Bord({ p }: { p: BordSpil }) {
         </div>
         <div className="sp-plads sp-vest">
           <span className="sp-navn">{TT.vest()}</span>
-          <span className="sp-skjult">{TT.kort(13)}</span>
+          <span className="sp-skjult">{TT.kort(h.W.length)}</span>
         </div>
         <Midte p={p} />
         <div className="sp-plads sp-oest">
           <span className="sp-navn">{TT.oest()}</span>
-          <span className="sp-skjult">{TT.kort(13)}</span>
+          <span className="sp-skjult">{TT.kort(h.E.length)}</span>
         </div>
         <div className="sp-plads sp-syd">
           <HaandTekst kort={h.S} />
@@ -242,7 +244,7 @@ export function Selv(props: SelvProps) {
 function Koersel({ p, loeser, onTilbage, onNaeste, onIgen }: SelvProps & { onIgen(): void }) {
   const [koe] = useState(() => lavKoe(loeser ?? ddsSolveBoard));
   useEffect(() => () => koe.afbryd(), [koe]);
-  const start = useMemo(() => spilKort(nyttSpil(p.fordeling, trumfFra(p.kontrakt), 'W'), p.udspil), [p]);
+  const start = useMemo(() => stillingen(p), [p]);
   const [s, setS] = useState<Stilling>(start);
   const [fejl, setFejl] = useState(false);
   const faerdig = erFaerdig(s);
