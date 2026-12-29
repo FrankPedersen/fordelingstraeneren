@@ -119,8 +119,11 @@ describe('runden og gemningen', () => {
   });
 
   it('det valgfrie felt travlt læses, og ugyldige id\'er smides væk', () => {
-    const r = readSpSaved({ ...defaultSpSaved(), travlt: ['f1', 'h6', 'x9', 'f1'] });
-    expect(r.saved.travlt).toEqual(['f1', 'h6']);
+    const r = readSpSaved({ ...defaultSpSaved(), travlt: ['f1', 'h6', 'r1', 'x9', 'f1'] });
+    expect(r.saved.travlt).toEqual(['f1', 'h6', 'r1']);
+    // Alle spillene i øvelsen skal overleve en indlæsning (r1–r6 blev glemt indtil 29. december 2026).
+    const alle = SPIL.map((p) => p.id);
+    expect(readSpSaved({ ...defaultSpSaved(), travlt: alle }).saved.travlt).toEqual(alle);
   });
 });
 

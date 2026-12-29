@@ -24,12 +24,19 @@ export const TT = {
       text: tx('Trumf trækkes, medmindre der er en grund til at vente. Grunden kan være trumfning på bordet, et afkast, en sidefarve, der bruger bordets indkomst, eller krydstrumfning, hvor begge hænder tager trumfstik hver for sig, eller omvendt trumfning, hvor den lange trumfhånd trumfer, og bordet trækker modpartens trumf.', "Trumps are drawn unless there is a reason to wait. The reason may be a ruff in dummy, a discard, a side suit that needs dummy's entry, or a cross-ruff, where both hands score their trumps separately, or a dummy reversal, where the long trump hand ruffs and dummy draws the trumps."),
     },
     {
+      id: 'kontrol',
+      title: tx('Hvornår trumfes der ikke?', 'When not to ruff?'),
+      text: tx('Har hånden kun fire trumfer, kan en trumfning koste kontrollen over trumfen. Er der en sikker taber, kastes den i stedet, og bordet trumfer næste gang.', 'With only four trumps in hand, a ruff can cost control of the trump suit. If there is a sure loser, it is discarded instead, and dummy ruffs the next round.'),
+    },
+    {
       id: 'tal',
       title: tx('Hvor kommer tallene fra?', 'Where do the numbers come from?'),
       text: tx('Planen er prøvet i tilfældige fordelinger af modpartens kort med bedste modspil. Resten af spillet er regnet med åbne kort, så tallene er lidt i spilførerens favør.', "The plan is tried on random layouts of the defenders' cards against best defence. The rest of the play is computed with open cards, so the numbers favour declarer slightly."),
     },
   ],
   kryds: () => tx('Krydstrumfning', 'Cross-ruff'),
+  kontrol: () => tx('Trumfkontrol', 'Trump control'),
+  gentager: (farve: string) => tx(`Vest fortsætter med ${farve} i andet og tredje stik.`, `West continues with ${farve} in tricks two and three.`),
   omvendt: () => tx('Omvendt trumfning', 'Dummy reversal'),
   spoergsmaal: () => tx('Hvad gør du først?', 'What do you do first?'),
   svar: (s: Svar) =>
@@ -40,6 +47,7 @@ export const TT = {
       rejs: tx('Rejs en sidefarve først', 'Set up a side suit first'),
       kryds: tx('Trumf på begge hænder først', 'Ruff in both hands first'),
       omvendt: tx('Trumf på den lange trumfhånd først', 'Ruff in the long trump hand first'),
+      kontrol: tx('Kast en taber i stedet for at trumfe', 'Discard a loser instead of ruffing'),
     })[s],
   udspil: (kort: string) => tx(`Udspil ${kort}`, `Lead ${kort}`),
   midte: (kontrakt: string, udspil: string) => tx(`${kontrakt} · Udspil ${udspil}`, `${kontrakt} · Lead ${udspil}`),
@@ -138,5 +146,29 @@ export const FORKLARING: Record<string, { hvorfor: Tekst; plan: Tekst }> = {
   o03: {
     hvorfor: { da: 'Med trumftræk er der kun ni stik: fem trumfer og ♠E, ♦E, ♦K og ♣E. Trumfes der tre gange på hånden, og tager bordets tre trumfer bagefter modpartens, giver trumfen seks stik.', en: 'With trumps drawn there are only nine tricks: five trumps and the ♠A, ♦A, ♦K and ♣A. Ruffing three times in hand, and then drawing trumps with the three in dummy, makes six trump tricks.' },
     plan: { da: '♣E tages, og en klør trumfes på hånden, tre gange i alt med bordets indkomster imellem. Derefter trækkes de sidste trumfer med bordets.', en: "The ♣A is cashed and a club is ruffed in hand, three times in all, using dummy's entries in between. The last trumps are then drawn with dummy's." },
+  },
+  t01: {
+    hvorfor: { da: 'Der er ti sikre stik, og ♥4 er en sikker taber. Trumfes der i tredje ruder, er der kun tre trumfer tilbage på hånden. Har en modspiller fire trumfer, mister du kontrollen over trumfen.', en: 'There are ten sure tricks, and the ♥4 is a sure loser. Ruffing the third diamond leaves only three trumps in hand. If a defender has four trumps, you lose control of the trump suit.' },
+    plan: { da: '♥4 kastes i tredje ruder. Spiller modparten ruder en fjerde gang, trumfer bordet. Derefter trækkes trumf, og sidefarverne tages.', en: 'The ♥4 is discarded on the third diamond. If the defenders play a fourth diamond, dummy ruffs. Then trumps are drawn and the side suits are cashed.' },
+  },
+  t02: {
+    hvorfor: { da: 'Der er ti sikre stik, og ♣4 er en sikker taber. Trumfes der i tredje hjerter, er der kun tre trumfer tilbage på hånden. Har en modspiller fire trumfer, mister du kontrollen over trumfen.', en: 'There are ten sure tricks, and the ♣4 is a sure loser. Ruffing the third heart leaves only three trumps in hand. If a defender has four trumps, you lose control of the trump suit.' },
+    plan: { da: '♣4 kastes i tredje hjerter. Spiller modparten hjerter en fjerde gang, trumfer bordet. Derefter trækkes trumf, og sidefarverne tages.', en: 'The ♣4 is discarded on the third heart. If the defenders play a fourth heart, dummy ruffs. Then trumps are drawn and the side suits are cashed.' },
+  },
+  t03: {
+    hvorfor: { da: 'Der er ti sikre stik, og ♦4 er en sikker taber. Trumfes der i tredje spar, er der kun tre trumfer tilbage på hånden. Har en modspiller fire trumfer, mister du kontrollen over trumfen.', en: 'There are ten sure tricks, and the ♦4 is a sure loser. Ruffing the third spade leaves only three trumps in hand. If a defender has four trumps, you lose control of the trump suit.' },
+    plan: { da: '♦4 kastes i tredje spar. Spiller modparten spar en fjerde gang, trumfer bordet. Derefter trækkes trumf, og sidefarverne tages.', en: 'The ♦4 is discarded on the third spade. If the defenders play a fourth spade, dummy ruffs. Then trumps are drawn and the side suits are cashed.' },
+  },
+  t04: {
+    hvorfor: { da: 'Der er kun tre tabere: to hjertere og ♠E. Ingen af de andre kort på hånden er en taber, så et afkast giver bare et fjerde stik væk. Med seks trumfer på hånden er der råd til at trumfe.', en: 'There are only three losers: two hearts and the ♠A. No other card in hand is a loser, so a discard just gives away a fourth trick. With six trumps in hand, there is room for the ruff.' },
+    plan: { da: 'Tredje hjerter trumfes på hånden. Derefter spilles trumf, til ♠E er ude og modparten er tom.', en: 'The third heart is ruffed in hand. Then trumps are played until the ♠A is gone and the defenders have none left.' },
+  },
+  k04: {
+    hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♥E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, hjerter på bordet og ruder på hånden.', en: 'There are three sure tricks outside trumps: the ♥A, ♦A and ♣A. The trumps have to score separately, hearts in dummy and diamonds in hand.' },
+    plan: { da: '♣E, ♥E og ♦E tages, og derefter trumfes der skiftevis. Trumferne trækkes ikke.', en: 'The ♣A, ♥A and ♦A are cashed, then ruffs go back and forth. Trumps are not drawn.' },
+  },
+  k05: {
+    hvorfor: { da: 'Uden for trumf er der tre sikre stik: ♠E, ♦E og ♣E. Trumferne skal tage stikkene hver for sig, spar på bordet og ruder på hånden.', en: 'There are three sure tricks outside trumps: the ♠A, ♦A and ♣A. The trumps have to score separately, spades in dummy and diamonds in hand.' },
+    plan: { da: '♣E, ♠E og ♦E tages, og derefter trumfes der skiftevis. Trumferne trækkes ikke.', en: 'The ♣A, ♠A and ♦A are cashed, then ruffs go back and forth. Trumps are not drawn.' },
   },
 };

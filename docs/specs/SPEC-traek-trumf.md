@@ -80,3 +80,7 @@ Godkendt af Frank 28. december 2026 ud fra mock-up ("Ja, byg som vist").
 - Fem stillinger med åbne kort (t18–t22) i Avancerede teknikker, 22 i alt: to taber på taber, to undgåelsesspil, én Morton's Fork. Fundet ved søgning og kontrolleret med begge DDS-løsere; forklaringerne er holdt mod et dobbeltdummy-forløb.
 - Undgåelsesspillene er også en afblokering: nøglekortet holder den farlige hånd ude.
 - Snydespil er ikke bygget: dobbeltdummy ser alle kort og kan ikke snydes. Frank afgør, om det skal udgå.
+
+## Tilføjelse: trumfkontrol og mere krydstrumfning (29. december 2026)
+
+Syvende svar, "Kast en taber i stedet for at trumfe", med spillene t01–t04 (t04 er et modeksempel) og k04–k05, 24 i alt. Se [SPEC-hold-1-og-dyk.md](SPEC-hold-1-og-dyk.md).
