@@ -3,6 +3,10 @@ import { tx } from '../../../i18n';
 /** Al ordlyd i Skvisskolen (docs/specs/SPEC-skvisskolen.md). Beskrivende form; kort skrives med husets bogstaver. */
 export const SK = {
   titel: () => tx('Skvisskolen', 'Squeeze school'),
+  hjaelp: () => [
+    { id: 'lektioner', title: tx('Lektionerne', 'The lessons'), text: tx('Stillingerne vises med åbne kort. Resten af hver stilling spilles mod det bedste modspil.', 'The positions are shown with open cards. The rest of each position is played against best defence.') },
+    { id: 'fremgang', title: tx('Fremgangen', 'Progress'), text: tx('Lektion 5 tæller, når dens stillinger under Avancerede teknikker er løst. Skvisskolen giver ingen XP.', 'Lesson 5 counts when its positions under Advanced techniques are solved. Squeeze school gives no XP.') },
+  ],
   intro: () => tx('Fem lektioner om skvisen, hvor du selv sidder i klemme, før du klemmer andre.', 'Five lessons on the squeeze, where you are squeezed yourself before you squeeze others.'),
   fremgang: (n: number, af: number) => tx(`${n} af ${af} lektioner`, `${n} of ${af} lessons`),
   start: () => tx('Start med lektion 1', 'Start with lesson 1'),

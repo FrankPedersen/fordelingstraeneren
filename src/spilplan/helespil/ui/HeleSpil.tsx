@@ -1,4 +1,6 @@
 import { Felter } from '../../ui/Felter';
+import { Info, InfoList } from '../../../ui/Info';
+import { FireHaender } from '../../ui/FireHaender';
 import { useEffect, useRef, useState } from 'react';
 import { addXp } from '../../../engine/xp';
 import { getLang, tx } from '../../../i18n';
@@ -12,7 +14,7 @@ import { lavKoe, type Koe } from '../../spil/koe';
 import { erFaerdig, erNS, lovlige, spilKort, tur, type Loeser } from '../../spil/spil';
 import { kortTekst } from '../../spil/tekster';
 import type { SpSaved } from '../../storage';
-import { HaandTekst, SpilHaand } from '../../ui/Spil';
+import { SpilHaand } from '../../ui/Spil';
 import { SPIL, TEKNIKNAVNE, XP_VUNDET, begynd, krav, modspil, spilEget, starthaender, type HeltSpil, type Parti, type Vendepunkt } from '../helespil';
 
 /**
@@ -40,6 +42,11 @@ export const HS = {
   titel: () => tx('Hele spil', 'Whole deals'),
   intro: () => tx('Seks spil med 13 stik og skjulte modhænder. Teknikken finder du selv.', 'Six deals of 13 tricks with the defenders’ hands hidden. You find the technique yourself.'),
   spil: (n: number) => tx(`Spil ${n}`, `Deal ${n}`),
+  hjaelp: () => [
+    { id: 'spillet', title: tx('Spillet', 'The play'), text: tx('Hvert spil har 13 stik, og modhænderne er skjulte. Du spiller både Nords og Syds kort.', 'Each deal has 13 tricks, and the defenders’ hands are hidden. You play both North’s and South’s cards.') },
+    { id: 'gaet', title: tx('Gæt', 'Guessing'), text: tx('Kan en honnør sidde hos begge modspillere, vælger appen til sidst, hvor den sad. Et gæt kan derfor ikke redde spillet.', 'If either defender could hold an honour, the app decides last where it was. A guess therefore cannot save the deal.') },
+    { id: 'xp', title: 'XP', text: tx('Et spil giver 10 XP, første gang det vindes.', 'A deal gives 10 XP the first time it is won.') },
+  ],
   men: (navn: string) => tx(`${navn}, men …`, `${navn}, but …`),
   nr: (n: number) => tx(`Hele spil · ${n} af ${SPIL.length}`, `Whole deals · ${n} of ${SPIL.length}`),
   kontrakt: (k: string, udspil: string) => tx(`${k} af Syd. Vest spiller ${udspil} ud.`, `${k} by South. West leads the ${udspil}.`),
@@ -73,7 +80,12 @@ export function HeleSpilKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: 
   const n = SPIL.filter((p) => vundet.includes(p.id)).length;
   return (
     <section className="card sp-helespil" aria-labelledby="sp-helespil">
-      <h2 id="sp-helespil">{HS.titel()}</h2>
+      <div className="with-info">
+        <h2 id="sp-helespil">{HS.titel()}</h2>
+        <Info topic={HS.titel()}>
+          <InfoList topics={HS.hjaelp()} />
+        </Info>
+      </div>
       <p>{HS.intro()}</p>
       <p className="sp-fed">{HS.fremgang(n, SPIL.length)}</p>
       <progress className="sp-fremgang" max={SPIL.length} value={n} aria-label={HS.fremgang(n, SPIL.length)} />
@@ -282,14 +294,7 @@ function Koersel({ p, nr, loeser, foersteGang, onVundet, onIgen, onNaeste }: { p
               ))}
               {p.fordelinger.length > 1 && <p className="sp-note">{HS.flyttet()}</p>}
               <h3>{HS.alle()}</h3>
-              <div className="sp-fire">
-                {RAEKKE.map((h) => (
-                  <div key={h} className="sp-plads">
-                    <span className="sp-navn">{tekst(NAVN[h])}</span>
-                    <HaandTekst kort={starthaender(p, parti.valgt)[h]} />
-                  </div>
-                ))}
-              </div>
+              <FireHaender haender={starthaender(p, parti.valgt)} navn={(h) => tekst(NAVN[h])} />
             </>
           ) : (
             <>

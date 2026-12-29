@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { FireHaender } from '../../ui/FireHaender';
 import { dayOf } from '../../../engine/dates';
 import { isDue } from '../../../engine/leitner';
 import { addXp } from '../../../engine/xp';
@@ -18,7 +19,7 @@ import { erFaerdig, erNS, kravStik, lovlige, spilKort, tur, type Loeser } from '
 import { kortTekst } from '../../spil/tekster';
 import type { SpSaved } from '../../storage';
 import { Felter } from '../../ui/Felter';
-import { HaandTekst, SpilHaand } from '../../ui/Spil';
+import { SpilHaand } from '../../ui/Spil';
 import {
   MAX_STOP, PARNAVNE, SPIL, XP_LOEST, afslut, begynd, forbi, modspillet, somHelt, stopFor, tomtBm,
   type Spil, type Stop,
@@ -519,14 +520,7 @@ function Facit({ p, s, planValg, stops }: { p: Spil; s: Parti['s']; planValg: nu
       </section>
       <section className="card sp-alle">
         <h2>{BM.alle()}</h2>
-        <div className="sp-fire">
-          {RAEKKE.map((h) => (
-            <div key={h} className="sp-plads">
-              <span className="sp-navn">{tekst(NAVN[h])}</span>
-              <HaandTekst kort={alle[h]} />
-            </div>
-          ))}
-        </div>
+        <FireHaender haender={alle} navn={(h) => tekst(NAVN[h])} />
       </section>
     </>
   );

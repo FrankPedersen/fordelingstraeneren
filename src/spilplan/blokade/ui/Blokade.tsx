@@ -29,7 +29,12 @@ export function BlokadeKort({ saved, onAabn }: { saved: SpSaved; onAabn(index: n
   const alle = n === SPIL.length;
   return (
     <section className="card sp-trumf" aria-labelledby="sp-blokade">
-      <h2 id="sp-blokade">{BT.titel()}</h2>
+      <div className="with-info">
+        <h2 id="sp-blokade">{BT.titel()}</h2>
+        <Info topic={BT.titel()}>
+          <InfoList topics={BT.hjaelp()} />
+        </Info>
+      </div>
       <p>{BT.intro()}</p>
       <p className="sp-fed">{TT.loest(n, SPIL.length)}</p>
       <progress className="sp-fremgang" max={SPIL.length} value={n} aria-label={TT.loest(n, SPIL.length)} />
