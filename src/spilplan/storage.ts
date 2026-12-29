@@ -1,5 +1,6 @@
 import { daysBetween } from '../engine/dates';
 import type { Item } from '../engine/leitner';
+import { laesBm, type BmGemt } from './bridgementor/bridgementor';
 import { emptyStreak, type Streak } from '../engine/streak';
 import type { OpgaveNr, OpgaveRef } from './model/opgaver';
 import type { Kontrakt, Kontrakttype } from './model/regnskab';
@@ -101,6 +102,8 @@ export interface SpSaved {
   helespil?: string[];
   /** Løste spil i Tæl modspillerne ud (SPEC-taelmodspillerne.md). */
   optaelling?: string[];
+  /** BridgeMentor: løste spil, værktøjskasse og gentagelser. Valgfrit felt (ingen ny skemaversion). */
+  bridgementor?: BmGemt;
   /** Hvem har travlt?: id'erne på de spil, der er besvaret rigtigt. Valgfrit felt. */
   travlt?: string[];
   /** Dagens spil: datoen og Nord–Syds stik i dagens første forsøg. Valgfrit felt. */
@@ -230,7 +233,8 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
   const bogensSpil = list<number>('bogensSpil', raw.bogensSpil, (v) => BOGENS_SPIL.includes(v as number));
 
   // Valgfrit felt: det kontrolleres kun, når det findes.
-  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, optaelling: optaellingIn, skvis: skvisIn, trumf: trumfIn, blokade: blokadeIn, travlt: travltIn, dagens: dagensIn, ...rest } = raw;
+  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, optaelling: optaellingIn, skvis: skvisIn, trumf: trumfIn, blokade: blokadeIn, travlt: travltIn, dagens: dagensIn, bridgementor: bmIn, ...rest } = raw;
+  const bridgementor = bmIn === undefined ? undefined : laesBm(bmIn);
   const helespil = helespilIn === undefined ? [] : [...new Set(list<string>('helespil', helespilIn, (v) => typeof v === 'string' && /^h\d$/.test(v)))];
   const optaelling = optaellingIn === undefined ? [] : [...new Set(list<string>('optaelling', optaellingIn, (v) => typeof v === 'string' && /^o\d\d$/.test(v)))];
   const teknikker = teknikkerIn === undefined ? [] : [...new Set(list<string>('teknikker', teknikkerIn, (v) => typeof v === 'string' && /^t\d{2}$/.test(v)))];
@@ -260,6 +264,7 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
     ...(blokade.length ? { blokade } : {}),
     ...(travlt.length ? { travlt } : {}),
     ...(dagens ? { dagens } : {}),
+    ...(bridgementor ? { bridgementor } : {}),
   };
   return { saved, problems };
 }

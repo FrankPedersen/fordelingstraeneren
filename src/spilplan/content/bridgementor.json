@@ -1,0 +1,1188 @@
+{
+ "kilde": "docs/specs/SPEC-bridgementor.md",
+ "spil": [
+  {
+   "id": "b01",
+   "par": 1,
+   "niveau": 1,
+   "kontrakt": "4H",
+   "udspil": "DQ",
+   "nord": "7.862.A643.98542",
+   "syd": "A643.AKQJ5.K5.K3",
+   "meld": {
+    "giver": "S",
+    "bud": [
+     "1♥",
+     "Pas",
+     "2♥",
+     "2♠",
+     "4♥",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Øst har meldt 2♠ og har en lang sparfarve.",
+    "en": "East overcalled 2♠ and has a long spade suit."
+   },
+   "krav": {
+    "E": {
+     "min": {
+      "S": 5
+     },
+     "hp": [
+      8,
+      12
+     ]
+    },
+    "W": {
+     "hp": [
+      0,
+      9
+     ]
+    }
+   },
+   "vest": [
+    "DJ"
+   ],
+   "planer": [
+    {
+     "da": "Trumf trækkes straks",
+     "en": "Draw trumps at once"
+    },
+    {
+     "da": "Tabere trumfes på bordet, før resten af trumferne trækkes",
+     "en": "Ruff losers in dummy before drawing the rest of the trumps"
+    },
+    {
+     "da": "En sidefarve etableres",
+     "en": "Set up a side suit"
+    },
+    {
+     "da": "Der knibes i en sidefarve",
+     "en": "Finesse in a side suit"
+    }
+   ],
+   "rigtig": 1,
+   "facit": {
+    "art": "trumf",
+    "farve": "S",
+    "hand": "N",
+    "antal": 2
+   },
+   "fristelse": {
+    "art": "traek"
+   },
+   "stop": [
+    {
+     "kort": {
+      "farve": "H"
+     },
+     "naar": {
+      "udspil": true,
+      "raad": {
+       "farve": "S",
+       "antal": 2
+      }
+     },
+     "tekst": {
+      "da": "Trækkes der trumf nu, har bordet ikke trumf nok til de spar, der skal trumfes.",
+      "en": "Drawing trumps now leaves dummy without enough trumps to ruff the spades."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 24 hp, modparten 16. Kontrakten afhænger ikke af, hvem der har honnørerne.",
+     "en": "North–South have 24 HCP, the defenders 16. The contract does not depend on who holds the honours."
+    },
+    {
+     "da": "Syd har fire spar og bordet kun én. Øst har en lang sparfarve.",
+     "en": "South has four spades and dummy only one. East has a long spade suit."
+    },
+    {
+     "da": "Taberne i hånden tælles, og det afgøres, hvilke bordet kan klare, mens det stadig har trumf.",
+     "en": "Count the losers in your hand and see which ones dummy can take care of while it still has trumps."
+    }
+   ],
+   "laering": [
+    {
+     "id": "tael-tabere",
+     "titel": {
+      "da": "Taberne tælles, før der spilles",
+      "en": "Count the losers before playing"
+     },
+     "tekst": {
+      "da": "Er der flere tabere, end kontrakten tåler, skal nogle af dem væk, før modparten får dem.",
+      "en": "If there are more losers than the contract can stand, some must go before the defenders get them."
+     }
+    },
+    {
+     "id": "trumf-taberne",
+     "titel": {
+      "da": "Taberne trumfes, før resten af trumferne trækkes",
+      "en": "Ruff the losers before drawing the rest of the trumps"
+     },
+     "tekst": {
+      "da": "Bordet beholder en trumf til hver taber, det skal tage.",
+      "en": "Dummy keeps a trump for each loser it has to take."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Trumfningerne på bordet er på plads. Nu kan resten af trumferne trækkes.",
+    "en": "The ruffs in dummy are done. The rest of the trumps can now be drawn."
+   },
+   "tal": {
+    "rigtig": 337,
+    "anden": 1,
+    "af": 400
+   },
+   "fordeling": "N:7.862.A643.98542 KQJT5.3.T987.AJT A643.AKQJ5.K5.K3 982.T974.QJ2.Q76"
+  },
+  {
+   "id": "b02",
+   "par": 1,
+   "niveau": 1,
+   "kontrakt": "4S",
+   "udspil": "HQ",
+   "nord": "954.K62.4.Q86542",
+   "syd": "AKQJ8.A5.A862.73",
+   "meld": {
+    "giver": "S",
+    "bud": [
+     "1♠",
+     "Pas",
+     "2♠",
+     "Pas",
+     "4♠",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Modparten har ikke meldt.",
+    "en": "The defenders did not bid."
+   },
+   "krav": {
+    "E": {
+     "hp": [
+      0,
+      11
+     ]
+    },
+    "W": {
+     "hp": [
+      0,
+      11
+     ]
+    }
+   },
+   "vest": [
+    "HJ"
+   ],
+   "planer": [
+    {
+     "da": "Trumf trækkes straks",
+     "en": "Draw trumps at once"
+    },
+    {
+     "da": "Tabere trumfes på bordet, før resten af trumferne trækkes",
+     "en": "Ruff losers in dummy before drawing the rest of the trumps"
+    },
+    {
+     "da": "En sidefarve etableres",
+     "en": "Set up a side suit"
+    },
+    {
+     "da": "Der knibes i en sidefarve",
+     "en": "Finesse in a side suit"
+    }
+   ],
+   "rigtig": 1,
+   "facit": {
+    "art": "trumf",
+    "farve": "D",
+    "hand": "N",
+    "antal": 2
+   },
+   "fristelse": {
+    "art": "traek"
+   },
+   "stop": [
+    {
+     "kort": {
+      "farve": "S"
+     },
+     "naar": {
+      "udspil": true,
+      "raad": {
+       "farve": "D",
+       "antal": 2
+      }
+     },
+     "tekst": {
+      "da": "Trækkes der trumf nu, har bordet ikke trumf nok til de ruder, der skal trumfes.",
+      "en": "Drawing trumps now leaves dummy without enough trumps to ruff the diamonds."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 23 hp, modparten 17. Honnørernes plads er ikke afgørende.",
+     "en": "North–South have 23 HCP, the defenders 17. Where the honours sit does not decide it."
+    },
+    {
+     "da": "Syd har fire ruder og bordet kun én.",
+     "en": "South has four diamonds and dummy only one."
+    },
+    {
+     "da": "Ruderne i hånden kan ikke alle vinde. Spørgsmålet er, hvor taberne skal hen, mens bordet har trumf.",
+     "en": "Not all of South's diamonds can win. Where can the losers go while dummy still has trumps?"
+    }
+   ],
+   "laering": [
+    {
+     "id": "tael-tabere",
+     "titel": {
+      "da": "Taberne tælles, før der spilles",
+      "en": "Count the losers before playing"
+     },
+     "tekst": {
+      "da": "Er der flere tabere, end kontrakten tåler, skal nogle af dem væk, før modparten får dem.",
+      "en": "If there are more losers than the contract can stand, some must go before the defenders get them."
+     }
+    },
+    {
+     "id": "trumf-taberne",
+     "titel": {
+      "da": "Taberne trumfes, før resten af trumferne trækkes",
+      "en": "Ruff the losers before drawing the rest of the trumps"
+     },
+     "tekst": {
+      "da": "Bordet beholder en trumf til hver taber, det skal tage.",
+      "en": "Dummy keeps a trump for each loser it has to take."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Trumfningerne på bordet er på plads. Nu kan resten af trumferne trækkes.",
+    "en": "The ruffs in dummy are done. The rest of the trumps can now be drawn."
+   },
+   "tal": {
+    "rigtig": 358,
+    "anden": 0,
+    "af": 400
+   },
+   "fordeling": "N:954.K62.4.Q86542 T76.9873.KT9.KJ9 AKQJ8.A5.A862.73 32.QJT4.QJ753.AT"
+  },
+  {
+   "id": "b03",
+   "par": 2,
+   "niveau": 2,
+   "kontrakt": "3NT",
+   "udspil": "SK",
+   "nord": "82.754.AJT98.K62",
+   "syd": "A54.AK3.Q765.A84",
+   "meld": {
+    "giver": "S",
+    "bud": [
+     "1NT",
+     "Pas",
+     "3NT",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Syd har vist 15–17 hp. Vest spiller ♠K ud og har formentlig en lang sparfarve.",
+    "en": "South showed 15–17 HCP. West leads the ♠K and probably has a long spade suit."
+   },
+   "krav": {
+    "E": {
+     "hp": [
+      0,
+      11
+     ]
+    },
+    "W": {
+     "hp": [
+      0,
+      11
+     ],
+     "len": {
+      "S": 5
+     }
+    }
+   },
+   "vest": [
+    "SQ"
+   ],
+   "planer": [
+    {
+     "da": "Esset tages straks, og der etableres",
+     "en": "Win the ace at once and set up tricks"
+    },
+    {
+     "da": "Esset tages først i tredje runde, og derefter etableres",
+     "en": "Win the ace only in the third round, then set up tricks"
+    },
+    {
+     "da": "Der spilles på sikre stik og es i de andre farver",
+     "en": "Cash the sure tricks in the other suits"
+    },
+    {
+     "da": "Modparten sættes ind i en anden farve",
+     "en": "Throw the defenders in with another suit"
+    }
+   ],
+   "rigtig": 1,
+   "facit": {
+    "art": "holdup",
+    "haand": "S",
+    "farve": "S",
+    "runde": 3
+   },
+   "fristelse": {
+    "art": "holdup",
+    "haand": "S",
+    "farve": "S",
+    "runde": 1
+   },
+   "stop": [
+    {
+     "kort": [
+      "SA"
+     ],
+     "naar": {
+      "foerRunde": {
+       "farve": "S",
+       "n": 3
+      }
+     },
+     "tekst": {
+      "da": "Tages ♠E nu, har Øst stadig spar at spille tilbage, når Øst kommer ind.",
+      "en": "If the ♠A is taken now, East still has a spade to return when in."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 25 hp, modparten 15.",
+     "en": "North–South have 25 HCP, the defenders 15."
+    },
+    {
+     "da": "Vest spiller ♠K ud. Med fem spar hos Vest har Øst kun tre.",
+     "en": "West leads the ♠K. If West has five spades, East has only three."
+    },
+    {
+     "da": "Stikkene skal hentes i ruderne. Spørgsmålet er, hvornår ♠E skal tages.",
+     "en": "The tricks must come from diamonds. The question is when to take the ♠A."
+    }
+   ],
+   "laering": [
+    {
+     "id": "hold-up",
+     "titel": {
+      "da": "Esset holdes tilbage",
+      "en": "Hold up the ace"
+     },
+     "tekst": {
+      "da": "Tages esset først i tredje runde, har den ene modspiller ikke flere kort i farven.",
+      "en": "If the ace is taken only in the third round, one defender has no card of the suit left."
+     }
+    },
+    {
+     "id": "farlig-ikke-ind",
+     "titel": {
+      "da": "Den farlige modspiller holdes ude",
+      "en": "Keep the dangerous defender out"
+     },
+     "tekst": {
+      "da": "Knibninger og etablering lægges, så kun den ufarlige modspiller kan komme ind.",
+      "en": "Finesses and set-up play are arranged so only the harmless defender can gain the lead."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Esset er spillet. Nu indkasseres de stik, der er sikre.",
+    "en": "The ace is played. Now cash the tricks that are sure."
+   },
+   "tal": {
+    "rigtig": 400,
+    "anden": 136,
+    "af": 400
+   },
+   "fordeling": "N:82.754.AJT98.K62 T76.T96.K42.QT53 A54.AK3.Q765.A84 KQJ93.QJ82.3.J97"
+  },
+  {
+   "id": "b04",
+   "par": 2,
+   "niveau": 2,
+   "kontrakt": "3NT",
+   "udspil": "HK",
+   "nord": "K43.52.K72.AJT98",
+   "syd": "AJ5.A74.AQ64.Q65",
+   "meld": {
+    "giver": "S",
+    "bud": [
+     "1NT",
+     "Pas",
+     "3NT",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Syd har vist 15–17 hp. Vest spiller ♥K ud.",
+    "en": "South showed 15–17 HCP. West leads the ♥K."
+   },
+   "krav": {
+    "E": {
+     "hp": [
+      0,
+      11
+     ]
+    },
+    "W": {
+     "hp": [
+      0,
+      11
+     ],
+     "len": {
+      "H": 5
+     }
+    }
+   },
+   "vest": [
+    "HQ"
+   ],
+   "planer": [
+    {
+     "da": "Esset tages straks, og der etableres",
+     "en": "Win the ace at once and set up tricks"
+    },
+    {
+     "da": "Esset tages først i tredje runde, og derefter etableres",
+     "en": "Win the ace only in the third round, then set up tricks"
+    },
+    {
+     "da": "Der spilles på sikre stik og es i de andre farver",
+     "en": "Cash the sure tricks in the other suits"
+    },
+    {
+     "da": "Modparten sættes ind i en anden farve",
+     "en": "Throw the defenders in with another suit"
+    }
+   ],
+   "rigtig": 1,
+   "facit": {
+    "art": "holdup",
+    "haand": "S",
+    "farve": "H",
+    "runde": 3
+   },
+   "fristelse": {
+    "art": "holdup",
+    "haand": "S",
+    "farve": "H",
+    "runde": 1
+   },
+   "stop": [
+    {
+     "kort": [
+      "HA"
+     ],
+     "naar": {
+      "foerRunde": {
+       "farve": "H",
+       "n": 3
+      }
+     },
+     "tekst": {
+      "da": "Tages ♥E nu, har Øst stadig hjerter at spille tilbage, når Øst kommer ind.",
+      "en": "If the ♥A is taken now, East still has a heart to return when in."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 28 hp, modparten 12.",
+     "en": "North–South have 28 HCP, the defenders 12."
+    },
+    {
+     "da": "Vest har fem hjerter, når udspillet tages for pålydende. Så har Øst tre.",
+     "en": "If the lead is taken at face value, West has five hearts and East three."
+    },
+    {
+     "da": "Klørene giver stikkene, men først skal hjerterfarven klares.",
+     "en": "The clubs supply the tricks, but the hearts come first."
+    }
+   ],
+   "laering": [
+    {
+     "id": "hold-up",
+     "titel": {
+      "da": "Esset holdes tilbage",
+      "en": "Hold up the ace"
+     },
+     "tekst": {
+      "da": "Tages esset først i tredje runde, har den ene modspiller ikke flere kort i farven.",
+      "en": "If the ace is taken only in the third round, one defender has no card of the suit left."
+     }
+    },
+    {
+     "id": "farlig-ikke-ind",
+     "titel": {
+      "da": "Den farlige modspiller holdes ude",
+      "en": "Keep the dangerous defender out"
+     },
+     "tekst": {
+      "da": "Knibninger og etablering lægges, så kun den ufarlige modspiller kan komme ind.",
+      "en": "Finesses and set-up play are arranged so only the harmless defender can gain the lead."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Esset er spillet. Nu indkasseres de stik, der er sikre.",
+    "en": "The ace is played. Now cash the tricks that are sure."
+   },
+   "tal": {
+    "rigtig": 400,
+    "anden": 231,
+    "af": 400
+   },
+   "fordeling": "N:K43.52.K72.AJT98 T87.T96.JT85.K32 AJ5.A74.AQ64.Q65 Q962.KQJ83.93.74"
+  },
+  {
+   "id": "b05",
+   "par": 3,
+   "niveau": 2,
+   "kontrakt": "3NT",
+   "udspil": "SQ",
+   "nord": "743.QJT92.A52.64",
+   "syd": "AK2.AK.8643.A985",
+   "meld": {
+    "giver": "S",
+    "bud": [
+     "1♦",
+     "Pas",
+     "1♥",
+     "Pas",
+     "2NT",
+     "Pas",
+     "3NT",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Syd har vist 18–19 hp.",
+    "en": "South showed 18–19 HCP."
+   },
+   "krav": {
+    "E": {
+     "hp": [
+      0,
+      11
+     ]
+    },
+    "W": {
+     "hp": [
+      0,
+      11
+     ]
+    }
+   },
+   "vest": [
+    "SJ"
+   ],
+   "planer": [
+    {
+     "da": "Bordets indgang bruges straks",
+     "en": "Use dummy's entry at once"
+    },
+    {
+     "da": "Den lange farve etableres, og indgangen gemmes",
+     "en": "Set up the long suit and keep the entry"
+    },
+    {
+     "da": "Der spilles på knibninger",
+     "en": "Play for finesses"
+    },
+    {
+     "da": "Modparten sættes ind",
+     "en": "Throw the defenders in"
+    }
+   ],
+   "rigtig": 1,
+   "facit": {
+    "art": "koe",
+    "S": [
+     "SK",
+     "HA",
+     "HK",
+     "D3"
+    ],
+    "N": [
+     "S3",
+     "H2",
+     "H9",
+     "DA"
+    ]
+   },
+   "fristelse": {
+    "art": "koe",
+    "S": [
+     "SK",
+     "D3"
+    ],
+    "N": [
+     "S3",
+     "DA"
+    ]
+   },
+   "stop": [
+    {
+     "kort": [
+      "DA"
+     ],
+     "naar": {
+      "mens": [
+       "HA",
+       "HK"
+      ]
+     },
+     "tekst": {
+      "da": "Bruges ♦E nu, mangler bordet en indgang, når hjerterne er klar.",
+      "en": "Using the ♦A now leaves dummy without an entry when the hearts are ready."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 25 hp, modparten 15.",
+     "en": "North–South have 25 HCP, the defenders 15."
+    },
+    {
+     "da": "Bordet har fem hjerter, Syd kun to, og begge er høje.",
+     "en": "Dummy has five hearts, South only two, both high."
+    },
+    {
+     "da": "Hjerterne giver stikkene. Spørgsmålet er, hvilken indgang bordet har bagefter.",
+     "en": "The hearts supply the tricks. What entry does dummy have afterwards?"
+    }
+   ],
+   "laering": [
+    {
+     "id": "indgang-gemmes",
+     "titel": {
+      "da": "Indgangen gemmes",
+      "en": "Keep the entry"
+     },
+     "tekst": {
+      "da": "En sikker indgang bruges ikke, før den lange farve er klar til at blive indkasseret.",
+      "en": "A sure entry is not used until the long suit is ready to run."
+     }
+    },
+    {
+     "id": "blokering",
+     "titel": {
+      "da": "Blokeringer løses først",
+      "en": "Unblock first"
+     },
+     "tekst": {
+      "da": "Høje kort i den korte hånd spilles først, eller der overtages, så farven kan løbe.",
+      "en": "High cards in the short hand go first, or are overtaken, so the suit can run."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Blokeringen er væk. Bordets indgang fører nu til de lange kort.",
+    "en": "The block is gone. Dummy's entry now leads to the long cards."
+   },
+   "tal": {
+    "rigtig": 400,
+    "anden": 3,
+    "af": 400
+   },
+   "fordeling": "N:743.QJT92.A52.64 8.8743.QT97.KQ72 AK2.AK.8643.A985 QJT965.65.KJ.JT3"
+  },
+  {
+   "id": "b06",
+   "par": 3,
+   "niveau": 2,
+   "kontrakt": "3NT",
+   "udspil": "SQ",
+   "nord": "843.742.KQJ92.42",
+   "syd": "AK5.A863.AT.A653",
+   "meld": {
+    "giver": "S",
+    "bud": [
+     "1♣",
+     "Pas",
+     "1♦",
+     "Pas",
+     "2NT",
+     "Pas",
+     "3NT",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Syd har vist 18–19 hp.",
+    "en": "South showed 18–19 HCP."
+   },
+   "krav": {
+    "E": {
+     "hp": [
+      0,
+      11
+     ]
+    },
+    "W": {
+     "hp": [
+      0,
+      11
+     ]
+    }
+   },
+   "vest": [
+    "SJ"
+   ],
+   "planer": [
+    {
+     "da": "Der duges i den lange farve",
+     "en": "Duck in the long suit"
+    },
+    {
+     "da": "Der overtages med en højere honnør, så bordet kommer ind",
+     "en": "Overtake with a higher honour so dummy gets in"
+    },
+    {
+     "da": "Toppen indkasseres i de andre farver først",
+     "en": "Cash the top cards in the other suits first"
+    },
+    {
+     "da": "Der knibes i en anden farve",
+     "en": "Finesse in another suit"
+    }
+   ],
+   "rigtig": 1,
+   "facit": {
+    "art": "koe",
+    "S": [
+     "SK",
+     "DA",
+     "DT"
+    ],
+    "N": [
+     "S3",
+     "D2",
+     "DJ"
+    ]
+   },
+   "fristelse": {
+    "art": "koe",
+    "S": [
+     "SK",
+     "DA",
+     "DT"
+    ],
+    "N": [
+     "S3",
+     "D2",
+     "D9"
+    ]
+   },
+   "stop": [
+    {
+     "kort": {
+      "farve": "D",
+      "under": "T"
+     },
+     "naar": {
+      "iStik": "DT",
+      "spiller": "N"
+     },
+     "tekst": {
+      "da": "Lægges der lavt under ♦10, står Syd inde, og bordets ruder kan ikke nås.",
+      "en": "Playing low under the ♦10 leaves South on lead, and dummy's diamonds cannot be reached."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 25 hp, modparten 15.",
+     "en": "North–South have 25 HCP, the defenders 15."
+    },
+    {
+     "da": "Bordet har fem ruder og ingen anden indgang end ruder.",
+     "en": "Dummy has five diamonds and no entry except in diamonds."
+    },
+    {
+     "da": "Syds to høje ruder kan blokere farven. Spørgsmålet er, hvordan bordet kommer ind.",
+     "en": "South's two high diamonds can block the suit. How does dummy get in?"
+    }
+   ],
+   "laering": [
+    {
+     "id": "indgang-gemmes",
+     "titel": {
+      "da": "Indgangen gemmes",
+      "en": "Keep the entry"
+     },
+     "tekst": {
+      "da": "En sikker indgang bruges ikke, før den lange farve er klar til at blive indkasseret.",
+      "en": "A sure entry is not used until the long suit is ready to run."
+     }
+    },
+    {
+     "id": "blokering",
+     "titel": {
+      "da": "Blokeringer løses først",
+      "en": "Unblock first"
+     },
+     "tekst": {
+      "da": "Høje kort i den korte hånd spilles først, eller der overtages, så farven kan løbe.",
+      "en": "High cards in the short hand go first, or are overtaken, so the suit can run."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Bordet er kommet ind. Ruderne kan nu løbe.",
+    "en": "Dummy is in. The diamonds can now run."
+   },
+   "tal": {
+    "rigtig": 400,
+    "anden": 7,
+    "af": 400
+   },
+   "fordeling": "N:843.742.KQJ92.42 7.KQ95.7543.KQ97 AK5.A863.AT.A653 QJT962.JT.86.JT8"
+  },
+  {
+   "id": "b07",
+   "par": 4,
+   "niveau": 3,
+   "kontrakt": "4H",
+   "udspil": "SQ",
+   "nord": "A6.KQ65.AJ72.853",
+   "syd": "K3.AJT94.KT4.K72",
+   "meld": {
+    "giver": "S",
+    "bud": [
+     "1♥",
+     "2♣",
+     "4♥",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Vest har meldt 2♣ ind og har en lang klørfarve og formentlig ♣A.",
+    "en": "West overcalled 2♣ and has a long club suit, very likely with the ♣A."
+   },
+   "krav": {
+    "E": {
+     "hp": [
+      0,
+      11
+     ]
+    },
+    "W": {
+     "hp": [
+      8,
+      14
+     ],
+     "min": {
+      "C": 5
+     }
+    }
+   },
+   "vest": [
+    "SJ",
+    "CA"
+   ],
+   "planer": [
+    {
+     "da": "Der knibes mod Vest",
+     "en": "Finesse against West"
+    },
+    {
+     "da": "Der knibes mod Øst",
+     "en": "Finesse against East"
+    },
+    {
+     "da": "Farven toppes med es og konge",
+     "en": "Play off the ace and king"
+    },
+    {
+     "da": "Farven gives bort straks",
+     "en": "Give up the suit at once"
+    }
+   ],
+   "rigtig": 0,
+   "facit": {
+    "art": "knib",
+    "farve": "D",
+    "trumf": "H",
+    "fra": "N"
+   },
+   "fristelse": {
+    "art": "knib",
+    "farve": "D",
+    "trumf": "H",
+    "fra": "S"
+   },
+   "stop": [
+    {
+     "kort": [
+      "DT"
+     ],
+     "naar": {
+      "udspil": true,
+      "mens": [
+       "DQ"
+      ]
+     },
+     "tekst": {
+      "da": "Med ♦10 fra hånden kan Øst få stikket, og så går klør gennem ♣K.",
+      "en": "With the ♦10 from hand, East can win the trick and lead clubs through the ♣K."
+     }
+    },
+    {
+     "kort": [
+      "DJ"
+     ],
+     "naar": {
+      "farveUd": "D",
+      "fra": "S",
+      "mens": [
+       "DQ"
+      ]
+     },
+     "tekst": {
+      "da": "Med ♦10 fra hånden kan Øst få stikket, og så går klør gennem ♣K.",
+      "en": "With the ♦10 from hand, East can win the trick and lead clubs through the ♣K."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 28 hp, modparten 12. Vest har meldt ind og har de fleste.",
+     "en": "North–South have 28 HCP, the defenders 12. West overcalled and holds most of them."
+    },
+    {
+     "da": "Vest har en lang klørfarve.",
+     "en": "West has a long club suit."
+    },
+    {
+     "da": "Den modspiller, der må holdes ude, er den, der kan spille klør gennem ♣K.",
+     "en": "The defender to keep out is the one who can lead clubs through the ♣K."
+    }
+   ],
+   "laering": [
+    {
+     "id": "farlig-ikke-ind",
+     "titel": {
+      "da": "Den farlige modspiller holdes ude",
+      "en": "Keep the dangerous defender out"
+     },
+     "tekst": {
+      "da": "Knibninger og etablering lægges, så kun den ufarlige modspiller kan komme ind.",
+      "en": "Finesses and set-up play are arranged so only the harmless defender can gain the lead."
+     }
+    },
+    {
+     "id": "knib-mod-ufarlig",
+     "titel": {
+      "da": "Der knibes, så kun den ufarlige kan få stikket",
+      "en": "Finesse so only the harmless defender can win"
+     },
+     "tekst": {
+      "da": "Ved en tovejsknibning vælges den side, hvor et tabt stik ikke koster.",
+      "en": "With a two-way finesse, choose the side where a lost trick does no harm."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Knibningen er taget. Nu tælles de stik, der er tilbage.",
+    "en": "The finesse has been taken. Now count the tricks that are left."
+   },
+   "tal": {
+    "rigtig": 366,
+    "anden": 216,
+    "af": 400
+   },
+   "fordeling": "N:A6.KQ65.AJ72.853 T52.873.Q8653.T6 K3.AJT94.KT4.K72 QJ9874.2.9.AQJ94"
+  },
+  {
+   "id": "b08",
+   "par": 4,
+   "niveau": 3,
+   "kontrakt": "4S",
+   "udspil": "HQ",
+   "nord": "KQ65.A4.K75.AJ83",
+   "syd": "AJT94.K3.862.KT4",
+   "meld": {
+    "giver": "N",
+    "bud": [
+     "1NT",
+     "2♦",
+     "4♠",
+     "Pas",
+     "Pas",
+     "Pas"
+    ]
+   },
+   "meldtekst": {
+    "da": "Øst har meldt 2♦ ind og har en lang ruderfarve og formentlig ♦A.",
+    "en": "East overcalled 2♦ and has a long diamond suit, very likely with the ♦A."
+   },
+   "krav": {
+    "E": {
+     "hp": [
+      6,
+      14
+     ],
+     "min": {
+      "D": 5
+     },
+     "har": [
+      "DA",
+      "DQ"
+     ]
+    },
+    "W": {
+     "hp": [
+      0,
+      11
+     ]
+    }
+   },
+   "vest": [
+    "HJ"
+   ],
+   "planer": [
+    {
+     "da": "Der knibes mod Vest",
+     "en": "Finesse against West"
+    },
+    {
+     "da": "Der knibes mod Øst",
+     "en": "Finesse against East"
+    },
+    {
+     "da": "Farven toppes med es og konge",
+     "en": "Play off the ace and king"
+    },
+    {
+     "da": "Farven gives bort straks",
+     "en": "Give up the suit at once"
+    }
+   ],
+   "rigtig": 1,
+   "facit": {
+    "art": "knib",
+    "farve": "C",
+    "trumf": "S",
+    "fra": "S"
+   },
+   "fristelse": {
+    "art": "knib",
+    "farve": "C",
+    "trumf": "S",
+    "fra": "N"
+   },
+   "stop": [
+    {
+     "kort": [
+      "CJ"
+     ],
+     "naar": {
+      "udspil": true,
+      "mens": [
+       "CQ"
+      ]
+     },
+     "tekst": {
+      "da": "Med ♣B fra bordet kan Vest få stikket, og så går ruder gennem ♦K.",
+      "en": "With the ♣J from dummy, West can win the trick and lead diamonds through the ♦K."
+     }
+    },
+    {
+     "kort": [
+      "CT"
+     ],
+     "naar": {
+      "farveUd": "C",
+      "fra": "N",
+      "mens": [
+       "CQ"
+      ]
+     },
+     "tekst": {
+      "da": "Med ♣B fra bordet kan Vest få stikket, og så går ruder gennem ♦K.",
+      "en": "With the ♣J from dummy, West can win the trick and lead diamonds through the ♦K."
+     }
+    }
+   ],
+   "hint": [
+    {
+     "da": "Nord–Syd har 28 hp, modparten 12. Øst har meldt ind.",
+     "en": "North–South have 28 HCP, the defenders 12. East overcalled."
+    },
+    {
+     "da": "Øst har en lang ruderfarve.",
+     "en": "East has a long diamond suit."
+    },
+    {
+     "da": "Den modspiller, der må holdes ude, er den, der kan spille ruder gennem ♦K.",
+     "en": "The defender to keep out is the one who can lead diamonds through the ♦K."
+    }
+   ],
+   "laering": [
+    {
+     "id": "farlig-ikke-ind",
+     "titel": {
+      "da": "Den farlige modspiller holdes ude",
+      "en": "Keep the dangerous defender out"
+     },
+     "tekst": {
+      "da": "Knibninger og etablering lægges, så kun den ufarlige modspiller kan komme ind.",
+      "en": "Finesses and set-up play are arranged so only the harmless defender can gain the lead."
+     }
+    },
+    {
+     "id": "knib-mod-ufarlig",
+     "titel": {
+      "da": "Der knibes, så kun den ufarlige kan få stikket",
+      "en": "Finesse so only the harmless defender can win"
+     },
+     "tekst": {
+      "da": "Ved en tovejsknibning vælges den side, hvor et tabt stik ikke koster.",
+      "en": "With a two-way finesse, choose the side where a lost trick does no harm."
+     }
+    }
+   ],
+   "efter": {
+    "da": "Knibningen er taget. Nu tælles de stik, der er tilbage.",
+    "en": "The finesse has been taken. Now count the tricks that are left."
+   },
+   "tal": {
+    "rigtig": 397,
+    "anden": 264,
+    "af": 400
+   },
+   "fordeling": "N:KQ65.A4.K75.AJ83 7.862.AQJT3.7652 AJT94.K3.862.KT4 832.QJT975.94.Q9"
+  }
+ ]
+}
