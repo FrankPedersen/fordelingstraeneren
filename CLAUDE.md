@@ -305,6 +305,7 @@ Et nyt, selvstændigt spor, der lærer modspilleren at aflæse makkers point, re
 Kort på Modspils forside og skærmen `#modspil/kortfoering`, hvor en modspiller vælger ét kort med to skjulte hænder. **[SPEC-kortfoering-i-modspil.md](docs/specs/SPEC-kortfoering-i-modspil.md) beskriver den** i tre hold; valgene står under Afklaret.
 
 - Opgaverne står i `src/modspil/content/kortfoering.json`. Hænder, spillede kort og forklaringer er skrevet i hånden; `tal`, `eksempel` og `forloeb` skrives af `python tools/modspil/kortfoering_kontrol.py --skriv [--kun id,id]` (endplay og numpy) og rettes aldrig i hånden. `--tjek` regner med et andet seed. Meldeforløbenes krav står i `tools/modspil/forloeb.py`, og `soeg.py` og `skabelon.py` finder nye stillinger.
+- Tæl spilføreren ned har `noegle` og `optael` i stedet for `tal`; `optael.py` udleder facit og finder nye opgaver, og `optaelling.test.ts` regner efter over alle fordelinger. Planlægning i stik 1 regner sine to første trin i `optaelling.ts`.
 - Model og tekster ligger i `src/modspil/kortfoering/`, skærmen i `kortfoering/ui/Kortfoering.tsx` (Spilplans bord og felter). DDS hentes ikke i appen.
 - Løste opgaver står i det valgfrie felt `kortfoering` i `modspil:v1`; 10 XP første gang. Dagens session er uændret.
 

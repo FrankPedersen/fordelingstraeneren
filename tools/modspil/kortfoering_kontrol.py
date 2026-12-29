@@ -6,7 +6,7 @@
 Hver opgave regnes over 1.000 fordelinger, som passer med meldinger, udspilsaftaler, spillede kort og renoncer (eller
 over alle, når der findes færre). En
 opgave godkendes, når de rigtige kort er klart bedre end de andre, og når et andet seed og de løse krav (kun point og
-længder) peger på det samme kort. Kræver endplay 0.5.12 og numpy.
+længder) peger på det samme kort. Opgaver med `noegle` (Tæl spilføreren ned) er ren udledning (`optael.py`). Kræver endplay 0.5.12 og numpy.
 """
 import argparse
 import json
@@ -14,7 +14,8 @@ import sys
 from multiprocessing import Pool
 
 from forloeb import FORLOEB
-from kf import FIL, HP, facit, hp, indhold, kort, regn, skriv, spil_igennem, trumf
+from kf import FARVER, FIL, HP, facit, hp, indhold, kort, laengde, passer, regn, skriv, spil_igennem, trumf
+from optael import udled
 
 ANTAL = 1000
 
@@ -26,7 +27,7 @@ def lovlig(o):
     fejl = []
     if len(set(n)) != 13 or len(set(d)) != 13 or set(n) & set(d):
         fejl.append('hænderne har ikke 26 forskellige kort')
-    if tur != o['plads']:
+    if 'noegle' not in o and tur != o['plads']:
         fejl.append(f'{tur} er i tur')
     if any(k not in {'N': n, o['plads']: d}[p] for p, k in hist if p in ('N', o['plads'])):
         fejl.append('et spillet kort er ikke i hånden')
@@ -52,12 +53,33 @@ def eksempel(ud, rigtige, maal, ew_krav, o):
     return dict(syd=skriv(bedst[0]), makker=skriv(bedst[1]), afgoer=bet or delvis, **({'af': len(ud)} if len(ud) < ANTAL else {}))
 
 
+def optaelling(o, fl):
+    """Form 2: præcis én fordeling passer, og nøglekortet følger af udledningen. Ingen dobbeltdummy."""
+    fejl = []
+    former, vist, hos = udled(o['nord'], o['dig'], o['plads'], o['spillet'], fl)
+    s, m = kort(o['eksempel']['syd']), kort(o['eksempel']['makker'])
+    if len(former) != 1:
+        fejl.append(f'{len(former)} fordelinger passer')
+    if len(set(s + m + kort(o['nord']) + kort(o['dig']))) != 52 or tuple(laengde(s, f) for f in FARVER) != former[0]:
+        fejl.append('eksemplet passer ikke')
+    makker = 'W' if o['plads'] == 'E' else 'E'
+    if not passer(s, m, makker, fl, o['spillet'][0], trumf(fl['kontrakt'])):
+        fejl.append('eksemplet passer ikke med meldingerne')
+    facit_ = dict(form=list(former[0]), vist=vist, hos=hos[o['noegle']])
+    if o.get('optael', facit_) != facit_:
+        fejl.append(f'filen har {o["optael"]}, udledningen {facit_}')
+    return fejl, facit_
+
+
 def et(arg):
     o, tjek = arg
     fl = FORLOEB[o['forloeb']]
     fejl = lovlig(o)
     if fejl:
         return o['id'], fejl, None, None
+    if 'noegle' in o:
+        fejl, facit_ = optaelling(o, fl)
+        return o['id'], fejl, None, facit_
     a = (o['nord'], o['dig'], o['plads'], o['spillet'], fl['kontrakt'], fl)
     maal = int(fl['kontrakt'][0]) + 6
     res, ud = regn(*a, antal=ANTAL, seed=3 if tjek else 1)
@@ -108,12 +130,14 @@ if __name__ == '__main__':
         for id, fejl, tal, eks in p.imap(et, [(o, a.tjek) for o in valgt], chunksize=1):
             fejl_i += bool(fejl)
             print(id, 'FEJL: ' + '; '.join(fejl) if fejl else 'ok', flush=True)
+            o = next(o for o in valgt if o['id'] == id)
             if a.skriv and tal:
-                o = next(o for o in valgt if o['id'] == id)
                 o['tal'], o['eksempel'] = tal, eks
+            elif a.skriv and 'noegle' in o and not fejl:
+                o['optael'] = eks
     if a.skriv:
         brugt = {o['forloeb'] for o in d['opgaver'] if 'forloeb' in o}
-        d = {'forloeb': {n: {k: f[k] for k in ('kontrakt', 'meldinger', 'syd')} for n, f in FORLOEB.items() if n in brugt}, 'opgaver': d['opgaver']}
+        d = {'forloeb': {n: {**{k: f[k] for k in ('kontrakt', 'meldinger', 'syd')}, 'hp': f['krav']['S']['hp']} for n, f in FORLOEB.items() if n in brugt}, 'opgaver': d['opgaver']}
         FIL.write_text('{\n "forloeb": ' + json.dumps(d['forloeb'], ensure_ascii=False, indent=1).replace('\n', '\n ') + ',\n "opgaver": [\n  '
                        + ',\n  '.join(json.dumps(o, ensure_ascii=False) for o in d['opgaver']) + '\n ]\n}\n', encoding='utf-8')
     print(f'{len(valgt)} opgaver, {fejl_i} med fejl')

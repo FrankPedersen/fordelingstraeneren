@@ -274,6 +274,10 @@ def e_stik1(b, rigtige, res, tr):
     return mine[0] in rigtige
 
 
+def e_stik1_nej(b, rigtige, res, tr):
+    return False if e_stik1(b, rigtige, res, tr) is False else None
+
+
 # Modeksempler, hvor teknikken ligger lige for, men et andet kort er rigtigt
 
 def t_ruf_nej(b, h, tr, fl):
@@ -342,6 +346,7 @@ TEMAER = {
     'afblok': (list(FORLOEB), 4, t_afblok, e_afblok),
     'merrimac': (SANS, 5, t_merri, e_merri),
     'stik1': (list(FORLOEB), 1, t_stik1, e_stik1),
+    'stik1-nej': (list(FORLOEB), 1, t_stik1, e_stik1_nej),
 }
 
 

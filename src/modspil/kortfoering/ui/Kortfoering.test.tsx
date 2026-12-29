@@ -25,6 +25,27 @@ const kortknap = (o: (typeof OPGAVER)[number], rigtig: boolean) => {
   return within(screen.getByRole('group', { name: 'Dine kort' })).getAllByRole('button')[i];
 };
 const o = OPGAVER.find((x) => x.nej)!;
+/** Går de første trin igennem i stik 1 og optællingen, så kortet eller nøglekortet kan vælges. */
+function forbiTrin(p: (typeof OPGAVER)[number]) {
+  const foerste = () => document.querySelector<HTMLButtonElement>('.ms-svar.ms-tal button')!;
+  if (p.tema === 'stik1') {
+    fireEvent.click(foerste());
+    fireEvent.click(foerste());
+  }
+  if (p.optael) {
+    vaelgLaengder(p.optael.form);
+    fireEvent.click(document.querySelector('.sp-sektion .primary')!);
+    fireEvent.click(foerste());
+  }
+}
+/** De tre første farver; den fjerde udfyldes af sig selv. Et tryk på − fra tomt giver 3. */
+function vaelgLaengder(form: readonly number[]) {
+  form.slice(0, 3).forEach((n, i) => {
+    const [ned, op] = [...document.querySelectorAll('.kf-laengde')[i].querySelectorAll('button')];
+    fireEvent.click(ned);
+    for (let k = 3; k !== n; k += Math.sign(n - 3)) fireEvent.click(n > 3 ? op : ned);
+  });
+}
 
 describe('Kortføring: oversigten', () => {
   it('har ét kort pr. tema, og fremgangen tæller kun kendte opgaver', () => {
@@ -79,8 +100,13 @@ describe('Kortføring: opgaven', () => {
       for (const p of OPGAVER) {
         aabn(p.id);
         tekster.push(document.body.textContent!);
-        fireEvent.click(document.querySelector('.sp-svarkort button')!);
-        fireEvent.click(knap(sprog === 'da' ? 'Svar' : 'Answer'));
+        forbiTrin(p);
+        tekster.push(document.body.textContent!);
+        if (p.optael) fireEvent.click(document.querySelector('[data-hos="S"]')!);
+        else {
+          fireEvent.click(document.querySelector('.sp-svarkort button')!);
+          fireEvent.click(knap(sprog === 'da' ? 'Svar' : 'Answer'));
+        }
         tekster.push(document.body.textContent!);
         fireEvent.click(knap(sprog === 'da' ? 'Tilbage til temaerne' : 'Back to the themes'));
       }
@@ -90,4 +116,57 @@ describe('Kortføring: opgaven', () => {
       cleanup();
     }
   }, 30_000);
+});
+
+describe('Kortføring: Planlægning i stik 1', () => {
+  const p = OPGAVER.find((x) => x.id === 'pl1')!;
+
+  it('regner makkers hp og bordets sikre stik før kortet, og kun kortet giver XP', () => {
+    render(<Ramme start={defaultMsSaved()} />);
+    aabn(p.id);
+    expect(screen.queryByRole('group', { name: 'Dine kort' })).toBeNull();
+    fireEvent.click(within(screen.getByRole('group', { name: 'Hvor mange hp kan makker højst have?' })).getByRole('button', { name: '7' }));
+    expect(screen.getByText('✓ Makker har højst 7 hp: 40 minus dine 8, bordets 8 og Syds mindst 17.')).toBeTruthy();
+    fireEvent.click(knap('3'));
+    expect(screen.getByText('✗ Bordet har ingen sikre stik. Modspillet skal have 4 stik for at sætte kontrakten.')).toBeTruthy();
+    expect(gemt.xp).toBe(0);
+    fireEvent.click(kortknap(p, true));
+    fireEvent.click(knap('Svar'));
+    expect(gemt.xp).toBe(10);
+  });
+});
+
+describe('Kortføring: Tæl spilføreren ned', () => {
+  const p = OPGAVER.find((x) => x.id === 'tc1')!;
+
+  it('udfylder den fjerde farve, afleverer kun 13 kort og giver XP for nøglekortet', () => {
+    render(<Ramme start={defaultMsSaved()} />);
+    aabn(p.id);
+    expect(knap('Svar')).toHaveProperty('disabled', true);
+    vaelgLaengder(p.optael!.form);
+    expect(document.querySelectorAll('.kf-laengde output')[3].textContent).toBe('5');
+    expect(screen.getByText('13 af 13 kort')).toBeTruthy();
+    fireEvent.click(knap('Flere klør'));
+    expect(knap('Svar')).toHaveProperty('disabled', true);
+    fireEvent.click(knap('Færre klør'));
+    fireEvent.click(knap('Svar'));
+    expect(document.querySelector('.kf-trin')!.textContent).toBe('✓ Syd har 3=2=3=5 (♠=♥=♦=♣).');
+    fireEvent.click(knap('7'));
+    expect(screen.getByText('✓ Syd har vist 7 hp og har 15–17 i alt efter meldingerne.')).toBeTruthy();
+    fireEvent.click(knap('Hos Syd'));
+    expect(screen.getByRole('heading', { name: '✓ Rigtigt · +10 XP' })).toBeTruthy();
+    expect(document.querySelectorAll('.sp-skjult')).toHaveLength(0);
+    expect(gemt.kortfoering).toEqual(['tc1']);
+  });
+
+  it('siger, hvor nøglekortet sidder, når svaret er forkert', () => {
+    render(<Ramme start={defaultMsSaved()} />);
+    aabn(p.id);
+    forbiTrin(p);
+    fireEvent.click(knap('Kan ikke afgøres'));
+    expect(screen.getByRole('heading', { name: '✗ ♠E er hos Syd' })).toBeTruthy();
+    expect(gemt).toEqual(defaultMsSaved());
+    fireEvent.click(knap('Prøv igen'));
+    expect(document.querySelectorAll('.kf-laengde')).toHaveLength(4);
+  });
 });

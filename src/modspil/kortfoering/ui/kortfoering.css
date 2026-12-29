@@ -65,3 +65,33 @@
 .kf-tal tr[data-rigtig='true'] > * {
   font-weight: 600;
 }
+
+/* De første trin i stik 1 og optællingen: dommen over et svar står som en linje over det næste spørgsmål. */
+.kf-trin {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-12);
+  background: var(--surface-2);
+}
+
+.kf-laengder {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.kf-laengde {
+  display: grid;
+  grid-template-columns: repeat(4, var(--touch-min));
+  align-items: center;
+  gap: var(--space-8);
+  text-align: center;
+}
+
+.kf-laengde .btn {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+}
+
+.kf-laengde output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { addXp } from '../../../engine/xp';
 import { getLang } from '../../../i18n';
 import type { Kort, Spiller } from '../../../spilplan/dds/dds';
@@ -12,7 +12,8 @@ import { Info, InfoList } from '../../../ui/Info';
 import { SuitText } from '../../../ui/SuitText';
 import { meldingTekst } from '../../model/meldinger';
 import type { MsSaved } from '../../storage';
-import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, opgaverI, raekker, situationen, type Opgave } from '../kortfoering';
+import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, opgaverI, raekker, situationen, type Hos, type Opgave, type Situation } from '../kortfoering';
+import { iAlt, makkersHp, sikreStik, svarTal, udfyldt } from '../optaelling';
 import { TK } from '../tekster';
 import '../../../spilplan/ui/spilplan.css';
 import './kortfoering.css';
@@ -214,24 +215,162 @@ function Bord({ o, aabent }: { o: Opgave; aabent: boolean }) {
   );
 }
 
-function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; update(next: MsSaved): void; onGaaTil(id: string | null): void }) {
+/** Svaret i et af de første trin: spørgsmålet med fire tal, og bagefter dommen med det rigtige tal. */
+function TalTrin({ spm, svar, facit, valgt, tekst: t, onVaelg }: { spm: string; svar: readonly number[]; facit: number; valgt: number | null; tekst: string; onVaelg(n: number): void }) {
+  if (valgt !== null)
+    return (
+      <p className="kf-trin" data-rigtigt={valgt === facit}>
+        <SuitText text={TK.dommen(valgt === facit, t)} />
+      </p>
+    );
+  return (
+    <>
+      <h2 className="sp-spm">{spm}</h2>
+      <div className="ms-svar ms-tal" role="group" aria-label={spm}>
+        {svar.map((n) => (
+          <button key={n} type="button" className="ms-valg" onClick={() => onVaelg(n)}>
+            {n}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Planlægning i stik 1: makkers hp og bordets sikre stik, før kortet vælges. */
+function Stik1({ o, s, children }: { o: Opgave; s: Situation; children: ReactNode }) {
+  const [hp, setHp] = useState<number | null>(null);
+  const [sikre, setSikre] = useState<number | null>(null);
+  const regnskab = makkersHp(o);
+  const n = sikreStik(o);
+  const trin = hp === null ? 1 : sikre === null ? 2 : 3;
+  return (
+    <>
+      <span className="sp-note">{TK.trin(trin, 3)}</span>
+      <TalTrin spm={TK.makkersHp()} svar={svarTal(o, regnskab.makker)} facit={regnskab.makker} valgt={hp} tekst={TK.makkersHpFacit(regnskab)} onVaelg={setHp} />
+      {hp !== null && <TalTrin spm={TK.sikre()} svar={[0, 1, 2, 3]} facit={n} valgt={sikre} tekst={TK.sikreFacit(n, s.krav)} onVaelg={setSikre} />}
+      {sikre !== null && children}
+    </>
+  );
+}
+
+const FARVER = ['S', 'H', 'D', 'C'] as const;
+
+/** Tæl spilføreren ned: Syds længder, de viste hp og til sidst nøglekortets plads. */
+function Optaelling({ o, onSvar }: { o: Opgave; onSvar(hos: Hos): void }) {
+  const [valgt, setValgt] = useState<(number | null)[]>([null, null, null, null]);
+  const [afgivet, setAfgivet] = useState(false);
+  const [vist, setVist] = useState<number | null>(null);
+  const f = o.optael!;
+  const laengder = udfyldt(valgt);
+  const skift = (i: number, d: number) => setValgt(laengder.map((x, j) => (j === i ? (x === null ? 3 : x + d) : valgt[j])));
+  const rigtig = laengder.every((x, i) => x === f.form[i]);
+  return (
+    <>
+      <span className="sp-note">{TK.trin(!afgivet ? 1 : vist === null ? 2 : 3, 3)}</span>
+      {!afgivet ? (
+        <>
+          <h2 className="sp-spm">{TK.laengder()}</h2>
+          <p>{TK.laengderNote()}</p>
+          <div className="kf-laengder">
+            {FARVER.map((x, i) => {
+              const navn = TK.farve(x);
+              const n = laengder[i];
+              return (
+                <div key={x} className="kf-laengde" role="group" aria-label={navn}>
+                  <span className="sp-fed" aria-hidden="true">
+                    <SuitText text={'♠♥♦♣'[i]} />
+                  </span>
+                  <button type="button" className="btn small-btn" aria-label={TK.faerre(navn)} disabled={n === 0} onClick={() => skift(i, -1)}>
+                    −
+                  </button>
+                  <output aria-label={navn}>{n ?? TK.tom()}</output>
+                  <button type="button" className="btn small-btn" aria-label={TK.flere(navn)} disabled={n === 13} onClick={() => skift(i, 1)}>
+                    +
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          <p className="sp-note">{TK.sum(iAlt(laengder))}</p>
+          <button type="button" className="btn primary wide" disabled={laengder.includes(null) || iAlt(laengder) !== 13} onClick={() => setAfgivet(true)}>
+            {TK.svar()}
+          </button>
+        </>
+      ) : (
+        <>
+          <p className="kf-trin" data-rigtigt={rigtig}>
+            <SuitText text={TK.dommen(rigtig, TK.laengderFacit(f.form))} />
+          </p>
+          <TalTrin spm={TK.vist()} svar={svarTal(o, f.vist)} facit={f.vist} valgt={vist} tekst={TK.vistFacit(f.vist, forloebet(o).hp)} onVaelg={setVist} />
+          {vist !== null && (
+            <>
+              <h2 className="sp-spm">
+                <SuitText text={TK.hvor(kortNavn(o.noegle!))} />
+              </h2>
+              <div className="ms-svar">
+                {(['S', 'M', null] as const).map((h) => (
+                  <button key={h ?? 'x'} type="button" className={h ? 'ms-valg' : 'ms-valg ms-kan-ikke'} data-hos={h ?? ''} onClick={() => onSvar(h)}>
+                    {TK.hos(h)}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+/** Spørgsmålet om kortet: ét kort vælges blandt de lovlige og afleveres. */
+function VaelgKort({ o, s, onSvar }: { o: Opgave; s: Situation; onSvar(kort: Kort): void }) {
   const [kort, setKort] = useState<Kort | null>(null);
-  const [svaret, setSvaret] = useState(false);
-  const [xp, setXp] = useState(0);
+  return (
+    <>
+      <h2 className="sp-spm">{TK.spoergsmaal(s.igang.length === 0)}</h2>
+      {o.tema !== 'stik1' && <Status o={o} s={s} />}
+      <div className="sp-svarkort" role="group" aria-label={TK.dineKort()}>
+        {s.lovlige.map((k) => (
+          <button key={k} type="button" className={kort === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={kort === k} aria-label={kortNavn(k)} onClick={() => setKort(k)}>
+            <SuitText text={kortNavn(k)} />
+          </button>
+        ))}
+      </div>
+      <button type="button" className="btn primary wide" disabled={!kort} onClick={() => kort && onSvar(kort)}>
+        {TK.svar()}
+      </button>
+    </>
+  );
+}
+
+const Status = ({ o, s }: { o: Opgave; s: Situation }) => (
+  <p>
+    <SuitText text={TK.status(forloebet(o).kontrakt, s.modspil, s.krav)} />
+  </p>
+);
+
+interface Svaret {
+  rigtigt: boolean;
+  xp: number;
+  /** Mangler i Tæl spilføreren ned. */
+  kort?: Kort;
+}
+
+function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; update(next: MsSaved): void; onGaaTil(id: string | null): void }) {
+  const [svaret, setSvaret] = useState<Svaret | null>(null);
   const s = useMemo(() => situationen(o), [o]);
   const tema = TEMAER.find((t) => t.id === o.tema)!;
   const opgaver = opgaverI(o.tema);
   const nr = opgaver.indexOf(o);
   const naeste = OPGAVER[OPGAVER.indexOf(o) + 1];
-  const rigtigt = kort !== null && erRigtig(o, kort);
 
-  function svar() {
-    if (!kort) return;
+  function svar(rigtigt: boolean, kort?: Kort) {
     const foersteGang = rigtigt && !loeste(saved).includes(o.id);
-    setXp(foersteGang ? XP_FOR_KORTFOERING : 0);
     if (foersteGang) update({ ...saved, xp: addXp(saved.xp, XP_FOR_KORTFOERING), kortfoering: [...loeste(saved), o.id] });
-    setSvaret(true);
+    setSvaret({ rigtigt, xp: foersteGang ? XP_FOR_KORTFOERING : 0, kort });
   }
+  const vaelgKort = <VaelgKort o={o} s={s} onSvar={(k) => svar(erRigtig(o, k), k)} />;
 
   return (
     <>
@@ -239,41 +378,32 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
         <div className="wide-left">
           <BoardColumn>
             <Meldinger o={o} />
-            <Bord o={o} aabent={svaret} />
+            <Bord o={o} aabent={svaret !== null} />
           </BoardColumn>
         </div>
         <div className="wide-right">
           <section className="card sp-sektion" aria-live="polite">
             <span className="eyebrow">{TK.opgaveAf(tekst(tema.navn), nr + 1, opgaver.length)}</span>
-            {!svaret ? (
-              <>
-                <h2 className="sp-spm">{TK.spoergsmaal(s.igang.length === 0)}</h2>
-                <p>
-                  <SuitText text={TK.status(forloebet(o).kontrakt, s.modspil, s.krav)} />
-                </p>
-                <div className="sp-svarkort" role="group" aria-label={TK.dineKort()}>
-                  {s.lovlige.map((k) => (
-                    <button key={k} type="button" className={kort === k ? 'sp-spilkort sp-valgt' : 'sp-spilkort'} aria-pressed={kort === k} aria-label={kortNavn(k)} onClick={() => setKort(k)}>
-                      <SuitText text={kortNavn(k)} />
-                    </button>
-                  ))}
-                </div>
-                <button type="button" className="btn primary wide" disabled={!kort} onClick={svar}>
-                  {TK.svar()}
-                </button>
-              </>
+            {svaret ? (
+              <Facit o={o} {...svaret} />
+            ) : o.optael ? (
+              <Optaelling o={o} onSvar={(h) => svar(h === o.optael!.hos)} />
+            ) : o.tema === 'stik1' ? (
+              <Stik1 o={o} s={s}>
+                {vaelgKort}
+              </Stik1>
             ) : (
-              <Facit o={o} kort={kort!} rigtigt={rigtigt} xp={xp} />
+              vaelgKort
             )}
-            {svaret && (naeste || !rigtigt) && (
+            {svaret && (naeste || !svaret.rigtigt) && (
               <div className="sp-handlinger">
-                {!rigtigt && (
-                  <button type="button" className="btn primary" onClick={() => (setSvaret(false), setKort(null))}>
+                {!svaret.rigtigt && (
+                  <button type="button" className="btn primary" onClick={() => setSvaret(null)}>
                     {TK.proevIgen()}
                   </button>
                 )}
                 {naeste && (
-                  <button type="button" className={rigtigt ? 'btn primary' : 'btn'} onClick={() => onGaaTil(naeste.id)}>
+                  <button type="button" className={svaret.rigtigt ? 'btn primary' : 'btn'} onClick={() => onGaaTil(naeste.id)}>
                     {TK.naeste()}
                   </button>
                 )}
@@ -291,46 +421,58 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
   );
 }
 
-function Facit({ o, kort, rigtigt, xp }: { o: Opgave; kort: Kort; rigtigt: boolean; xp: number }) {
+function Facit({ o, kort, rigtigt, xp }: { o: Opgave } & Svaret) {
   const linjer = useMemo(() => raekker(o), [o]);
   const bedste = linjer.filter((r) => r.rigtig).flatMap((r) => r.kort.map(kortNavn));
+  const forkert = o.optael ? TK.hosFacit(kortNavn(o.noegle!), o.optael.hos) : TK.forkert(TK.ellerListe(bedste));
   return (
     <>
       <h2 className="sp-spm" data-rigtigt={rigtigt}>
-        <SuitText text={rigtigt ? TK.rigtigt(xp) : TK.forkert(TK.ellerListe(bedste))} />
+        <SuitText text={rigtigt ? TK.rigtigt(xp) : forkert} />
       </h2>
       {o.nej && <span className="sp-pille">{TK.modeksempel()}</span>}
       <p>
         <SuitText text={tekst(o.forklaring)} />
       </p>
-      <h3>{TK.tabel()}</h3>
-      <table className="sp-tabel kf-tal">
-        <thead>
-          <tr>
-            {TK.kol().map((k) => (
-              <th key={k} scope="col">
-                {k}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {linjer.map((r) => (
-            <tr key={r.kort[0]} data-rigtig={r.rigtig}>
-              <th scope="row">
-                {r.rigtig && '✓ '}
-                <SuitText text={flereKort(r.kort)} />
-                {r.kort.includes(kort) && <span className="sp-note"> · {TK.dit()}</span>}
-              </th>
-              <td className="sp-tal">{TK.snit(r.stik)}</td>
-              <td className="sp-tal">{TK.procent(r.bet)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="sp-note">
-        {TK.regnet(o.eksempel.af)} {TK.eksempel(o.eksempel.afgoer)}
-      </p>
+      {o.optael ? (
+        <>
+          <p className="sp-fed">
+            <SuitText text={TK.laengderFacit(o.optael.form)} />
+          </p>
+          <p className="sp-note">{TK.passer()}</p>
+        </>
+      ) : (
+        <>
+          <h3>{TK.tabel()}</h3>
+          <table className="sp-tabel kf-tal">
+            <thead>
+              <tr>
+                {TK.kol().map((k) => (
+                  <th key={k} scope="col">
+                    {k}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {linjer.map((r) => (
+                <tr key={r.kort[0]} data-rigtig={r.rigtig}>
+                  <th scope="row">
+                    {r.rigtig && '✓ '}
+                    <SuitText text={flereKort(r.kort)} />
+                    {kort && r.kort.includes(kort) && <span className="sp-note"> · {TK.dit()}</span>}
+                  </th>
+                  <td className="sp-tal">{TK.snit(r.stik)}</td>
+                  <td className="sp-tal">{TK.procent(r.bet)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="sp-note">
+            {TK.regnet(o.eksempel.af)} {TK.eksempel(o.eksempel.afgoer)}
+          </p>
+        </>
+      )}
     </>
   );
 }
