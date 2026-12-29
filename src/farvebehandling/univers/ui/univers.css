@@ -54,23 +54,35 @@
   }
 }
 
-/* Boksen på Træning og universets top */
+/* Vejen: tilbage til venstre og næste situation til højre på samme linje */
+
+.un-vej {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-sm);
+}
+
+.un-vej nav {
+  display: flex;
+  gap: var(--sg-space-sm);
+}
+
+.un-vej .btn {
+  min-height: 44px;
+  padding: var(--sg-space-xs) var(--sg-space-lg);
+}
+
+@media (max-width: 599px) {
+  /* Der er plads til én knap; de tidligere situationer nås fra listen. */
+  .un-vej .un-bagud {
+    display: none;
+  }
+}
+
+/* Boksen på Træning og fremgangen */
 
 .un-boks .btn {
-  margin-top: var(--sg-space-sm);
-}
-
-.un-top {
-  display: grid;
-  justify-items: start;
-  gap: var(--sg-space-sm);
-  padding: var(--sg-space-xl);
-  border-radius: var(--radius);
-  background: var(--table);
-  color: var(--table-text);
-}
-
-.un-top .btn {
   margin-top: var(--sg-space-sm);
 }
 
@@ -85,10 +97,6 @@
   height: 8px;
   border: 1px solid var(--muted);
   border-radius: var(--radius-pill);
-}
-
-.un-top .un-fremgang > span {
-  border-color: var(--table-text);
 }
 
 .un-fremgang > [data-status='i-gang'] {
@@ -238,6 +246,54 @@
   clip-path: inset(50%);
 }
 
+/* Spil selv: kortene hos Nord og Syd er knapper på mindst 44 px. */
+.un-skift {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sg-space-sm);
+}
+
+.un-skift .un-chip {
+  text-align: center;
+}
+
+.un-spilbar {
+  align-items: center;
+}
+
+.un-spilbar button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--sg-radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.un-spilbar button[aria-disabled='true'] {
+  border-color: var(--line);
+  cursor: default;
+}
+
+.un-spilbar button.un-spillet {
+  border-color: transparent;
+  background: none;
+  color: var(--sg-mute);
+}
+
+.un-tekstlink {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
 /* Feltet: bogstaverne yderst og fire pladser til kortene inderst, så et kort aldrig rører et bogstav. */
 .un-felt,
 .un-samles {
@@ -358,6 +414,12 @@
 .un-linje {
   min-height: 4.5em;
   line-height: 1.5;
+}
+
+.un-linje-selv {
+  display: grid;
+  align-content: start;
+  gap: var(--sg-space-xs);
 }
 
 .un-styring {
@@ -502,6 +564,10 @@
     grid-template-columns: 1.4fr repeat(3, 1fr);
   }
 
+  .un-fremgangskort .btn {
+    justify-self: start;
+  }
+
   .un-afspil {
     grid-column: auto;
   }
@@ -549,6 +615,10 @@
     grid-column: 1;
   }
 
+  .un-forside > .un-fremgangskort {
+    grid-column: 1 / -1;
+  }
+
   .un-forside > .un-side {
     grid-column: 2;
   }
@@ -568,10 +638,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
     gap: var(--sg-space-xl);
-  }
-
-  .un-gennemgang .un-videre {
-    grid-column: 1 / -1;
   }
 
   .un-videre .btn {

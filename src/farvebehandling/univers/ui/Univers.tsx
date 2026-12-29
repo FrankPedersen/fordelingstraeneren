@@ -9,6 +9,7 @@ import { fordelingen, haenderne, laesStik, spilPlanen, vundne } from '../spil';
 import tal from '../tal.json';
 import { chance, procent, tekst, TU } from '../tekster';
 import { Bord } from './Bord';
+import { SelvBord } from './SelvBord';
 import './univers.css';
 
 /**
@@ -22,7 +23,8 @@ const adressen = (i: number) => `farvebehandling/situation-${i + 1}`;
 
 const HYPPIGHED = tal.hyppighed as Record<string, number>;
 const FARVER = tal.farver as Record<string, { bedst: number; planer: Record<string, number> }>;
-const chancen = (f: Farve, plan = f.plan) => chance(FARVER[`${f.nord}/${f.syd}:${f.maal}`].planer[plan]);
+const talFor = (f: Farve, plan = f.plan) => FARVER[`${f.nord}/${f.syd}:${f.maal}`].planer[plan];
+const chancen = (f: Farve, plan = f.plan) => chance(talFor(f, plan));
 const kortene = (h: string) => `♠ ${parseCards(h).map(rankText).join(' ')}`;
 
 /** Er underskærmen af Farvebehandling en del af universet? */
@@ -31,6 +33,8 @@ export const iUniverset = (under: string) => under === 'hyppigste' || under === 
 interface Props {
   saved: FbSaved;
   update(next: FbSaved): void;
+  /** Åbner fanen Analyse med farven. */
+  onAnalyse?(farve: Farve): void;
 }
 
 /** Tekstlinket tilbage til forælderen. */
@@ -75,7 +79,7 @@ function Fremgang({ saved }: { saved: FbSaved }) {
   );
 }
 
-export function Univers({ under, saved, update }: Props & { under: string }) {
+export function Univers({ under, saved, update, onAnalyse }: Props & { under: string }) {
   // Situationen, som Spørg mig er begrænset til, når den åbnes fra en gennemgang.
   const [kun, setKun] = useState<string | undefined>();
   useEffect(() => {
@@ -87,7 +91,7 @@ export function Univers({ under, saved, update }: Props & { under: string }) {
     aabn(SPOERG);
   };
   const nr = Number(/^situation-(\d+)$/.exec(under)?.[1] ?? 0);
-  if (nr) return <Gennemgang key={nr} nr={nr} saved={saved} update={update} onSpoerg={spoerg} />;
+  if (nr) return <Gennemgang key={nr} nr={nr} saved={saved} update={update} onSpoerg={spoerg} onAnalyse={onAnalyse} />;
   if (under === 'spoerg-mig') return <SpoergMig saved={saved} update={update} kun={kun} />;
   return <Forside saved={saved} onSpoerg={() => spoerg()} />;
 }
@@ -99,9 +103,11 @@ function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
   return (
     <div className="un un-forside">
       <Tilbage maal="farvebehandling">{TU.tilbageTilTraening()}</Tilbage>
-      <header className="un-top">
-        <p>{TU.overtitel()}</p>
+      <header className="un-hoved">
+        <p className="un-overtitel">{TU.overtitel()}</p>
         <h1 className="sidetitel">{TU.titel()}</h1>
+      </header>
+      <section className="card un-kort-luft un-fremgangskort" aria-label={TU.dinFremgang()}>
         <p>{TU.fremgang(laert, antalMed(saved, 'i-gang'), SITUATIONER.length)}</p>
         <Fremgang saved={saved} />
         {!alle && (
@@ -109,7 +115,7 @@ function Forside({ saved, onSpoerg }: { saved: FbSaved; onSpoerg(): void }) {
             {TU.begynd(naeste + 1, statusFor(saved, SITUATIONER[naeste].id) === 'ny')}
           </button>
         )}
-      </header>
+      </section>
       <section className="card un-kort-luft" aria-labelledby="un-liste">
         <h2 id="un-liste">{TU.situationerne()}</h2>
         <ol className="un-liste">
@@ -167,9 +173,15 @@ function Fordelt({ f, vest, oest }: { f: Farve; vest: string; oest: string }) {
   );
 }
 
-function Gennemgang({ nr, saved, update, onSpoerg }: Props & { nr: number; onSpoerg(id: string): void }) {
+function Gennemgang({ nr, saved, update, onSpoerg, onAnalyse }: Props & { nr: number; onSpoerg(id: string): void }) {
   const s = SITUATIONER[nr - 1];
   const [valgt, setValgt] = useState(0);
+  /** Spil selv i stedet for afspilningen; et tryk på et sit går tilbage til den. */
+  const [selv, setSelv] = useState(false);
+  const vis = (i: number) => {
+    setValgt(i);
+    setSelv(false);
+  };
   const sit = s.sits[valgt];
   const stik = useMemo(() => sit.stik.map(laesStik), [sit]);
   // Gennemgangen er åbnet: situationen er i gang.
@@ -178,7 +190,21 @@ function Gennemgang({ nr, saved, update, onSpoerg }: Props & { nr: number; onSpo
   }, [saved, s.id, update]);
   return (
     <div className="un un-gennemgang">
-      <Tilbage maal={FORSIDE}>{TU.tilbage()}</Tilbage>
+      <div className="un-vej">
+        <Tilbage maal={FORSIDE}>{TU.tilbage()}</Tilbage>
+        <nav aria-label={TU.situationer()}>
+          {nr > 1 && (
+            <button type="button" className="btn un-bagud" onClick={() => aabn(adressen(nr - 2))}>
+              {TU.forrigeSituation(nr - 1)}
+            </button>
+          )}
+          {nr < SITUATIONER.length && (
+            <button type="button" className="btn" onClick={() => aabn(adressen(nr))}>
+              {TU.naesteSituation(nr + 1)}
+            </button>
+          )}
+        </nav>
+      </div>
       <header className="un-hoved">
         <p className="un-overtitel">{TU.nummer(nr, chance(HYPPIGHED[s.id]))}</p>
         <h1 className="sidetitel">{tekst(s.navn)}</h1>
@@ -186,7 +212,18 @@ function Gennemgang({ nr, saved, update, onSpoerg }: Props & { nr: number; onSpo
         <p className="un-lille">{TU.maal(s.eksempel.maal, chancen(s.eksempel))}</p>
       </header>
       <section className="card un-kort-luft un-bordkort" aria-label={TU.bordet()}>
-        <Bord key={valgt} h={haenderne(s.eksempel, sit.vest, sit.oest)} stik={stik} maal={s.eksempel.maal} />
+        <div className="un-skift" role="group" aria-label={TU.maade()}>
+          {[false, true].map((x) => (
+            <button key={String(x)} type="button" className="un-chip" aria-pressed={selv === x} onClick={() => setSelv(x)}>
+              {x ? TU.spilSelv() : TU.visMig()}
+            </button>
+          ))}
+        </div>
+        {selv ? (
+          <SelvBord farve={s.eksempel} lykkes={talFor(s.eksempel)} onAnalyse={onAnalyse && (() => onAnalyse(s.eksempel))} />
+        ) : (
+          <Bord key={valgt} h={haenderne(s.eksempel, sit.vest, sit.oest)} stik={stik} maal={s.eksempel.maal} />
+        )}
       </section>
       <section className="card un-kort-luft un-sits" aria-labelledby="un-sits">
         <h2 id="un-sits">{TU.sits()}</h2>
@@ -194,14 +231,20 @@ function Gennemgang({ nr, saved, update, onSpoerg }: Props & { nr: number; onSpo
           {s.sits.map((x, i) => {
             const naar = vundne(x.stik.map(laesStik)) >= s.eksempel.maal;
             return (
-              <button key={i} type="button" className="un-chip" aria-pressed={i === valgt} onClick={() => setValgt(i)}>
+              <button key={i} type="button" className="un-chip" aria-pressed={!selv && i === valgt} onClick={() => vis(i)}>
                 <span className={naar ? 'un-ja' : 'un-nej'}>{naar ? '✓' : '✗'}</span> {tekst(x.navn)}
               </button>
             );
           })}
         </div>
-        <p>{tekst(sit.forklaring)}</p>
-        <Fordelt f={s.eksempel} vest={sit.vest} oest={sit.oest} />
+        {selv ? (
+          <p>{TU.sitsVises()}</p>
+        ) : (
+          <>
+            <p>{tekst(sit.forklaring)}</p>
+            <Fordelt f={s.eksempel} vest={sit.vest} oest={sit.oest} />
+          </>
+        )}
       </section>
       <div className="un-resten">
         <section className="card un-kort-luft" aria-labelledby="un-hvorfor">
@@ -226,18 +269,6 @@ function Gennemgang({ nr, saved, update, onSpoerg }: Props & { nr: number; onSpo
             {TU.spoergOm()}
           </button>
         </section>
-        <nav className="un-videre" aria-label={TU.situationer()}>
-          {nr > 1 && (
-            <button type="button" className="btn" onClick={() => aabn(adressen(nr - 2))}>
-              {TU.forrigeSituation(nr - 1)}
-            </button>
-          )}
-          {nr < SITUATIONER.length && (
-            <button type="button" className="btn" onClick={() => aabn(adressen(nr))}>
-              {TU.naesteSituation(nr + 1)}
-            </button>
-          )}
-        </nav>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { formatDecimal } from '../../engine/format';
 import { getLang, tx } from '../../i18n';
 import { rankText, TEN, type Rank } from '../model/cards';
+import type { Dom } from './selv';
 import type { Tekst } from './situationer';
 import { vores, type Plads, type Stik } from './spil';
 
@@ -50,6 +51,7 @@ export const TU = {
   gaaInd: () => tx('Gå ind i universet', 'Enter the universe'),
   overtitel: () => tx('Læringsunivers', 'Learning universe'),
   fremgang: (laert: number, igang: number, alle: number) => tx(`${laert} af ${alle} lært · ${igang} i gang`, `${laert} of ${alle} learned · ${igang} in progress`),
+  dinFremgang: () => tx('Din fremgang', 'Your progress'),
   begynd: (nr: number, ny: boolean) => (ny ? tx(`Begynd med nr. ${nr}`, `Begin with no. ${nr}`) : tx(`Fortsæt med nr. ${nr}`, `Continue with no. ${nr}`)),
   situationerne: () => tx('Situationerne', 'The situations'),
   procentNote: () => tx('Procenten er, hvor mange gange I får situationen på 100 spil, når farver med 7-9 kort tilsammen tælles med. Den siger intet om chancen for at lykkes.', 'The percentage is how many times you get the situation in 100 deals, counting suits with 7-9 cards between you. It says nothing about the chance of success.'),
@@ -87,6 +89,29 @@ export const TU = {
   pause: () => tx('Pause', 'Pause'),
   forfra: () => tx('Forfra', 'Restart'),
   styring: () => tx('Afspilning', 'Playback'),
+
+  // Spil selv
+  visMig: () => tx('Vis mig', 'Show me'),
+  spilSelv: () => tx('Spil selv', 'Play it yourself'),
+  maade: () => tx('Måden, farven spilles på', 'How the suit is played'),
+  sitsVises: () => tx('Et tryk på en af dem viser, hvordan den spilles.', 'Pressing one of them shows how it is played.'),
+  kortFra: (p: Plads, kort: string, brugt: boolean) => `${stort(spiller(p))}: ${kort}${brugt ? tx(', spillet', ', played') : ''}`,
+  ditUdspil: () => tx('Vest og Øst er skjult, og kortene er givet tilfældigt. Et tryk på et kort fra bordet eller hånden spiller det ud.', 'West and East are hidden, and the cards are dealt at random. Pressing a card in dummy or hand leads it.'),
+  detNaeste: () => tx('Du spiller ud igen fra den hånd, du vil.', 'You lead again from either hand.'),
+  dinTur: (anden: Plads, kort: Rank | null, haand: Plads) => {
+    const lagt = kort === null ? tx(`${spiller(anden)} bekender ikke.`, `${spiller(anden)} shows out.`) : tx(`${spiller(anden)} lægger ${kortNavn(kort)}.`, `${spiller(anden)} plays ${kortNavn(kort)}.`);
+    return `${lagt} ${tx(`Nu et kort fra ${spiller(haand)}.`, `Now a card from ${spiller(haand)}.`)}`;
+  },
+  dom: (d: Dom, maal: number, p: string) => {
+    const stik = (n: number) => tx(`${n} stik`, `${n} ${n === 1 ? 'trick' : 'tricks'}`);
+    if (d.fulgt && d.naaet) return [tx('✓ Du fulgte planen og nåede målet.', '✓ You followed the plan and reached the goal.'), tx(`I alt ${stik(d.stik)}.`, `${stort(stik(d.stik))} in all.`)];
+    if (d.fulgt && d.planen < maal) return [tx('✓ Du fulgte planen.', '✓ You followed the plan.'), tx(`Den når ikke målet, når kortene sidder sådan. Den lykkes i ${p}.`, `It does not reach the goal with this lie of the cards. It succeeds in ${p}.`)];
+    if (d.fulgt) return [tx('✗ Planen blev ikke fulgt til ende.', '✗ The plan was not followed to the end.'), tx(`Den giver ${stik(d.planen)} her.`, `It gives ${stik(d.planen)} here.`)];
+    if (d.naaet) return [tx('Målet er nået, men ikke efter planen.', 'The goal is reached, but not by the plan.'), d.planen >= maal ? tx('Planen når også målet her.', 'The plan also reaches the goal here.') : tx(`Planen når det ikke her, men den lykkes i ${p}.`, `The plan does not reach it here, but it succeeds in ${p}.`)];
+    return [tx('✗ Planen blev ikke fulgt.', '✗ The plan was not followed.'), d.planen >= maal ? tx(`Den giver ${stik(d.planen)} her.`, `It gives ${stik(d.planen)} here.`) : tx('Den når heller ikke målet, når kortene sidder sådan.', 'It does not reach the goal with this lie of the cards either.')];
+  },
+  spilIgen: () => tx('Spil igen med nye kort', 'Play again with new cards'),
+  iAnalyse: () => tx('Alle linjer i Analyse →', 'All lines in Analysis →'),
 
   fordeling: () => tx('Fordelingen', 'The distribution'),
   fordelt: (s: number, v: number, n: number, oe: number, m: string, p: string) =>

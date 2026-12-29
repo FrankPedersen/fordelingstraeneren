@@ -117,6 +117,74 @@ describe('gennemgangen', () => {
   });
 });
 
+describe('vejen øverst', () => {
+  it('har den næste situation øverst ved siden af tilbagelinket og ikke nederst', () => {
+    render(<Vist under="situation-1" />);
+    const naeste = knap('Nr. 2 →');
+    expect(naeste.closest('.un-vej')?.textContent).toBe('← De 10 hyppigsteNr. 2 →');
+    expect(screen.getAllByRole('button', { name: /^(← )?Nr\. \d+/ })).toEqual([naeste]);
+    fireEvent.click(naeste);
+    expect(window.location.hash).toBe('#farvebehandling/situation-2');
+    cleanup();
+    render(<Vist under="situation-10" />);
+    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 9']);
+  });
+});
+
+describe('Spil selv', () => {
+  const kan = () => [...document.querySelectorAll<HTMLButtonElement>('.un-spilbar button[aria-disabled="false"]')];
+
+  it('skjuler Vest og Øst, til farven er spillet, og siger så, om planen blev fulgt', () => {
+    render(<Vist under="situation-1" />);
+    fireEvent.click(knap('Spil selv'));
+    const modpart = () => ['W', 'E'].map((p) => document.querySelector(`[data-haand="${p}"]`)!);
+    expect(modpart().map((x) => x.textContent)).toEqual(['♠?', '♠?']);
+    expect(screen.queryByRole('button', { name: 'Afspil' })).toBeNull();
+    expect(kan()).toHaveLength(8);
+    fireEvent.click(knap('Bordet: 2'));
+    // Kun hånden kan lægge nu, og et tryk på et andet af bordets kort gør intet.
+    expect(kan().every((b) => b.closest('[data-haand]')!.getAttribute('data-haand') === 'S')).toBe(true);
+    fireEvent.click(knap('Bordet: 3'));
+    expect(knap('Bordet: 3').getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(knap('Hånden: D'));
+    expect(knap('Hånden: D, spillet')).toBeTruthy();
+    let tryk = 0;
+    while (kan().length && tryk++ < 12) fireEvent.click(kan()[0]);
+    expect(screen.getByRole('status').textContent).toMatch(/Du fulgte planen|Planen blev ikke fulgt til ende/);
+    expect(modpart().map((x) => x.querySelectorAll('[data-kort]').length).reduce((a, b) => a + b)).toBe(5);
+    expect(modpart().some((x) => x.textContent!.includes('?'))).toBe(false);
+    fireEvent.click(knap('Spil igen med nye kort'));
+    expect(kan()).toHaveLength(8);
+    expect(gemt.univers).toEqual({ [SITUATIONER[0].id]: { raek: 0 } });
+    expect(gemt.xp).toBe(0);
+  });
+
+  it('kan spilles til ende i alle ti, og et sit viser afspilningen igen', () => {
+    SITUATIONER.forEach((s, i) => {
+      render(<Vist under={`situation-${i + 1}`} />);
+      fireEvent.click(knap('Spil selv'));
+      let tryk = 0;
+      while (kan().length && tryk++ < 20) fireEvent.click(kan().at(-1)!);
+      expect(knap('Spil igen med nye kort')).toBeTruthy();
+      expect(document.querySelectorAll('[data-kort]')).toHaveLength(13);
+      const chip = knap(new RegExp(`^[✓✗] ${tekst(s.sits[1].navn).replace(/[().]/g, '\\$&')}$`));
+      expect(chip.getAttribute('aria-pressed')).toBe('false');
+      fireEvent.click(chip);
+      expect(chip.getAttribute('aria-pressed')).toBe('true');
+      expect(knap('Afspil')).toBeTruthy();
+      cleanup();
+    });
+  });
+
+  it('åbner Analyse med situationens kort', () => {
+    const onAnalyse = vi.fn();
+    render(<Univers under="situation-5" saved={tom()} update={() => {}} onAnalyse={onAnalyse} />);
+    fireEvent.click(knap('Spil selv'));
+    fireEvent.click(knap('Alle linjer i Analyse →'));
+    expect(onAnalyse).toHaveBeenCalledWith(SITUATIONER[4].eksempel);
+  });
+});
+
 describe('Spørg mig', () => {
   const rigtig = () => {
     const s = SITUATIONER.find((x) => screen.queryByRole('button', { name: x.rigtig.da }))!;
@@ -183,6 +251,14 @@ describe('på engelsk', () => {
         expect(document.body.textContent!.match(DANSK)?.[0], under).toBeUndefined();
       }
       if (under === 'spoerg-mig') fireEvent.click(document.querySelector('.un-plan')!);
+      if (under.startsWith('situation')) {
+        fireEvent.click(knap('Play it yourself'));
+        let kort: Element | null;
+        while ((kort = document.querySelector('.un-spilbar button[aria-disabled="false"]'))) {
+          expect(document.body.textContent!.match(DANSK)?.[0], under).toBeUndefined();
+          fireEvent.click(kort);
+        }
+      }
       expect(document.body.textContent!.match(DANSK)?.[0], under).toBeUndefined();
       cleanup();
     }

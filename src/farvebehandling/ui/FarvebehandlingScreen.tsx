@@ -13,6 +13,7 @@ import { getLang } from '../../i18n';
 import { Info, InfoList } from '../../ui/Info';
 import { gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Ramme } from '../../ui/Ramme';
+import { parseCards, type Rank } from '../model/cards';
 import { iUniverset, Univers } from '../univers/ui/Univers';
 
 type Tab = 'training' | 'practice' | 'analysis';
@@ -81,6 +82,8 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
   );
   // Kombinationen, som Analyse åbner med, når den vælges i klubaftenen.
   const [analysisStart, setAnalysisStart] = useState<string | null>(null);
+  // Kortene, som Analyse åbner med fra De 10 hyppigste; de behøver ikke være i banken.
+  const [analysisCards, setAnalysisCards] = useState<{ north: Rank[]; south: Rank[] } | null>(null);
   // Tekniken, som Selvvalgt åbner med, når den vælges i statistikken.
   const [practiceStart, setPracticeStart] = useState<string | null>(null);
   const [bank, setBank] = useState<BankItem[] | null>(null);
@@ -109,6 +112,16 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
   const openAnalysis = useCallback(
     (id: string) => {
       setAnalysisStart(id);
+      setAnalysisCards(null);
+      setTab('analysis');
+      window.scrollTo(0, 0);
+    },
+    [setTab],
+  );
+  const openCards = useCallback(
+    (farve: { nord: string; syd: string }) => {
+      setAnalysisStart(null);
+      setAnalysisCards({ north: parseCards(farve.nord), south: parseCards(farve.syd) });
       setTab('analysis');
       window.scrollTo(0, 0);
     },
@@ -151,7 +164,7 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
             {TEXT.saveFailed}
           </p>
         )}
-        <Univers under={under} saved={saved} update={update} />
+        <Univers under={under} saved={saved} update={update} onAnalyse={openCards} />
       </Ramme>
     );
   }
@@ -203,6 +216,7 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
                   onClick={() => {
                     setTab(t);
                     setAnalysisStart(null);
+                    setAnalysisCards(null);
                     setPracticeStart(null);
                   }}
                 >
@@ -230,7 +244,7 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
           {tab === 'practice' && (
             <Selvvalgt bank={bank} saved={saved} update={update} techniques={techniques} startTechnique={practiceStart ?? undefined} />
           )}
-          {tab === 'analysis' && <Analysevindue bank={bank} start={analysisStart ?? undefined} saved={saved} update={update} guideSlot={guideSlot} />}
+          {tab === 'analysis' && <Analysevindue bank={bank} start={analysisStart ?? undefined} cards={analysisCards ?? undefined} saved={saved} update={update} guideSlot={guideSlot} />}
         </>
       )}
     </Ramme>
