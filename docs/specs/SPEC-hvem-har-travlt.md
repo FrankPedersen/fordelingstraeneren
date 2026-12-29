@@ -4,7 +4,7 @@ Bygget på grenen `hvem-har-travlt` og godkendt af Frank 23. december 2026. Appe
 
 ## Hvad det er
 
-Et kort på Spilplans forside og skærmen `#spilplan/travlt`. Udspillet ligger på bordet i 3NT (farvekontrakter er ikke med), og brugeren svarer på ét spørgsmål pr. spil. Facit viser de fire hænder, forklaringen, hvem der har esset, to (eller tre) navngivne planer og "Spil planen". Dagens session røres ikke.
+Et kort på Spilplans forside og skærmen `#spilplan/travlt`. Udspillet ligger på bordet i 3NT, og brugeren svarer på ét spørgsmål pr. spil. Facit viser de fire hænder, forklaringen, hvem der har esset, to (eller tre) navngivne planer og "Spil planen". Dagens session røres ikke.
 
 | Slags | Spørgsmål | Svar |
 |---|---|---|
@@ -15,10 +15,14 @@ Et kort på Spilplans forside og skærmen `#spilplan/travlt`. Udspillet ligger p
 
 24 spil, 6 af hver slags, mindst 2 modeksempler af hver. En runde er 4 spil, ét af hver slags, de uløste først. Et spil giver 10 XP, første gang det besvares rigtigt; de løste spil står i det valgfrie felt `travlt` i `spilplan:v1`.
 
+## Farvekontrakt (29. december 2026)
+
+Ni spil i 4♥ og 4♠ kommer oveni, så der er 33: fem om hold-up (h7-h11, to modeksempler) og fire om den farlige hånd (f7-f10). De vises uden meldeforløb og kun med udspillet, og esset eller længden er oplyst i spørgsmålet. En runde er stadig ét spil af hver slags. Spillene, tallene og begrundelserne står i SPEC-hold-1-og-dyk.md, afsnit 2.3, 2.4 og 9; `tools/spilplan/travlt_farve.py` skriver `content/travlt-farve.json`.
+
 ## Spillene og tallene
 
 - `tools/spilplan/travlt.py` bygger spillene af skabeloner (farverne byttes med et seed) og skriver `src/spilplan/content/travlt.json`, som aldrig rettes i hånden. `--tjek` genregner og sammenligner.
-- Meldeforløbet er altid Syd 1NT, Nord 3NT, så Syd har 15–17 hp. Udspillet følger reglen, skærmen nævner: 4. højeste, eller toppen af en sekvens.
+- I 3NT er meldeforløbet altid Syd 1NT, Nord 3NT, så Syd har 15–17 hp. Udspillet følger reglen, skærmen nævner: 4. højeste, eller toppen af en sekvens.
 - Hver plan er et fast forløb, som spilføreren følger uden at se modhænderne. Den prøves mod 1.000 fordelinger, der passer til udspillet og de viste stik. Modspillet spiller med dobbeltdummy og fortsætter udspilsfarven blandt lige gode kort, så tallene er forsigtige.
 - Forudsætter et spørgsmål en længde, står den i opgaven.
 - Regel 11 nævnes kun ved lavt udspil og placerer ikke esset alene; det gør Østs højeste kort.

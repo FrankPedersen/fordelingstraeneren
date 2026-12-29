@@ -7,12 +7,12 @@ import { BoardColumn } from '../../../ui/BoardColumn';
 import { Info, InfoList } from '../../../ui/Info';
 import { SuitText } from '../../../ui/SuitText';
 import type { Kort, Spiller } from '../../dds/dds';
-import type { Tekst } from '../../model/forklaring';
+import { kontraktNavn, type Tekst } from '../../model/forklaring';
 import { kortTekst } from '../../spil/tekster';
 import type { Loeser } from '../../spil/spil';
 import type { SpSaved } from '../../storage';
 import { HaandTekst, Spil } from '../../ui/Spil';
-import { SPIL, XP_FOR_SVAR, alleHaender, begyndStilling, essetHos, forloeb, hvorfor, procent, vaelgRunde, type TravltSpil, type TravltType } from '../travlt';
+import { SPIL, XP_FOR_SVAR, alleHaender, begyndStilling, erFarvekontrakt, essetHos, forloeb, hvorfor, procent, vaelgRunde, type TravltSpil, type TravltType } from '../travlt';
 
 /**
  * Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): fire spil i en runde, ét spørgsmål pr. spil, facit med to
@@ -36,20 +36,20 @@ export const TR = {
       id: 'spil',
       title: tx('Spillene', 'The deals'),
       text: tx(
-        'Udspillet ligger på bordet i 3NT, og du svarer på ét spørgsmål om tempo, hold-up, den farlige hånd eller rækkefølgen af chancer. Et spil giver 10 XP, første gang det besvares rigtigt.',
-        'The opening lead is on the table in 3NT, and you answer one question about tempo, hold-up, the danger hand or the order of chances. A deal gives 10 XP the first time it is answered correctly.',
+        'Udspillet ligger på bordet i 3NT eller en udgang i farve, og du svarer på ét spørgsmål om tempo, hold-up, den farlige hånd eller rækkefølgen af chancer. Et spil giver 10 XP, første gang det besvares rigtigt.',
+        'The opening lead is on the table in 3NT or a suit game, and you answer one question about tempo, hold-up, the danger hand or the order of chances. A deal gives 10 XP the first time it is answered correctly.',
       ),
     },
     {
       id: 'tal',
       title: tx('Tallene', 'The numbers'),
       text: tx(
-        'Hver plan følges uden at se modhænderne og prøves mod 1.000 fordelinger, der passer til udspillet og stik 1. Modspillet ser alle kort, så tallene er forsigtige.',
-        'Each plan is followed without seeing the defenders’ hands and tried on 1,000 layouts that fit the lead and trick 1. The defenders see all cards, so the numbers are cautious.',
+        'Hver plan følges uden at se modhænderne og prøves mod 1.000 fordelinger, der passer til udspillet og det, opgaven oplyser. Modspillet ser alle kort, så tallene er forsigtige.',
+        'Each plan is followed without seeing the defenders’ hands and tried on 1,000 layouts that fit the lead and what the task tells you. The defenders see all cards, so the numbers are cautious.',
       ),
     },
   ],
-  intro: () => tx('Udspillet ligger på bordet i 3NT. Ét spørgsmål pr. spil om tempo, hold-up, den farlige hånd og rækkefølgen af chancer.', 'The opening lead is on the table in 3NT. One question per deal about tempo, hold-up, the danger hand and the order of chances.'),
+  intro: () => tx('Udspillet ligger på bordet i 3NT, 4♥ eller 4♠. Ét spørgsmål pr. spil om tempo, hold-up, den farlige hånd og rækkefølgen af chancer.', 'The opening lead is on the table in 3NT, 4♥ or 4♠. One question per deal about tempo, hold-up, the danger hand and the order of chances.'),
   loest: (n: number, alle: number) => tx(`${n} af ${alle} spil er løst`, `${n} of ${alle} deals solved`),
   start: () => tx('Start (4 spil)', 'Start (4 deals)'),
   opgave: (i: number, n: number, t: string) => tx(`Opgave ${i} af ${n} · ${t}`, `Task ${i} of ${n} · ${t}`),
@@ -77,7 +77,10 @@ export const TR = {
   plan: () => tx('Plan', 'Plan'),
   holder: () => tx('Holder kontrakten', 'Contract makes'),
   anbefalet: () => tx('Anbefalet', 'Recommended'),
-  beregnet: (n: number) => tx(`Beregnet over ${formatInt(n)} fordelinger, der passer til udspillet og stik 1. Modspillet ser alle kort, så tallene er forsigtige.`, `Computed over ${formatInt(n)} layouts that fit the lead and trick 1. The defenders see all cards, so the numbers are cautious.`),
+  beregnet: (n: number, farve: boolean) =>
+    farve
+      ? tx(`Beregnet over ${formatInt(n)} fordelinger, der passer til udspillet og det, opgaven oplyser. Modspillet ser alle kort, så tallene er forsigtige.`, `Computed over ${formatInt(n)} layouts that fit the lead and what the task tells you. The defenders see all cards, so the numbers are cautious.`)
+      : tx(`Beregnet over ${formatInt(n)} fordelinger, der passer til udspillet og stik 1. Modspillet ser alle kort, så tallene er forsigtige.`, `Computed over ${formatInt(n)} layouts that fit the lead and trick 1. The defenders see all cards, so the numbers are cautious.`),
   spilPlanen: () => tx('Spil planen', 'Play the plan'),
   naeste: () => tx('Næste spil', 'Next deal'),
   afslut: () => tx('Afslut runden', 'Finish the round'),
@@ -130,7 +133,9 @@ function Bord({ p, aabent }: { p: TravltSpil; aabent: boolean }) {
       </div>
       <div className="sp-plads sp-vest">{side('W')}</div>
       <div className="sp-kompas sp-felt sp-travlt-midt">
-        <span>{p.kontrakt}</span>
+        <span className={erFarvekontrakt(p) ? 'sp-udspil' : undefined}>
+          <SuitText text={kontraktNavn(p.kontrakt)} />
+        </span>
         <span className="sp-udspil">
           <SuitText text={TR.udspil(kortNavn(p.udspil))} />
         </span>
@@ -144,7 +149,7 @@ function Bord({ p, aabent }: { p: TravltSpil; aabent: boolean }) {
   );
 }
 
-/** 1NT af Syd og 3NT af Nord; højst fire meldinger pr. linje med Vest først. */
+/** Kun 3NT: 1NT af Syd og 3NT af Nord; højst fire meldinger pr. linje med Vest først. */
 function Melding() {
   const celler = ['', '', '', '1NT', TR.pas(), '3NT', TR.pas(), TR.pas(), TR.pas()];
   return (
@@ -269,7 +274,7 @@ export function Travlt({ saved, update, onTilbage, loeser, runde: given, fordeli
         <div className="wide-right">
           <section className="card sp-sektion">
             <span className="eyebrow">{TR.opgave(nr + 1, runde.length, TR.typer(p.type))}</span>
-            <Melding />
+            {!erFarvekontrakt(p) && <Melding />}
             <p className="sp-note">
               <SuitText text={tekst(forloeb(p))} />
             </p>
@@ -328,7 +333,7 @@ export function Travlt({ saved, update, onTilbage, loeser, runde: given, fordeli
                     ))}
                   </tbody>
                 </table>
-                <p className="sp-note">{TR.beregnet(p.antal)}</p>
+                <p className="sp-note">{TR.beregnet(p.antal, erFarvekontrakt(p))}</p>
               </section>
               <div className="sp-handlinger sp-spilknapper">
                 <button
