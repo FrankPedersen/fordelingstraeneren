@@ -5,10 +5,10 @@ import { kortVaerdier, kravStik, nyttSpil, spilKort, trumfFra, tur } from '../sp
 import { SPIL, SVAR } from './trumf';
 import { FORKLARING } from './ui/tekster';
 
-describe('Træk trumf eller vent?: de atten spil', () => {
-  it('har tre spil til hvert svar og en forklaring til hvert', () => {
-    expect(SPIL).toHaveLength(18);
-    for (const s of SVAR) expect(SPIL.filter((p) => p.svar === s)).toHaveLength(3);
+describe('Træk trumf eller vent?: de 24 spil', () => {
+  it('har mindst tre spil til hvert svar og en forklaring til hvert', () => {
+    expect(SPIL).toHaveLength(24);
+    for (const s of SVAR) expect(SPIL.filter((p) => p.svar === s).length, s).toBeGreaterThanOrEqual(3);
     for (const p of SPIL) expect(FORKLARING[p.id]).toBeTruthy();
   });
 
@@ -31,6 +31,18 @@ describe('Træk trumf eller vent?: de atten spil', () => {
       expect(p.tal.af - p.tal.anden, p.id).toBeGreaterThanOrEqual(2 * (p.tal.af - p.tal.rigtig));
       expect(p.fristelse, p.id).not.toBe(p.svar);
     }
+  });
+
+  it('trumfkontrol: Syd har to kort i farven, Nord mindst tre, og ét af spillene er et modeksempel', () => {
+    const kontrol = SPIL.filter((p) => p.gentager);
+    expect(kontrol).toHaveLength(4);
+    for (const p of kontrol) {
+      const h = haender(p.fordeling);
+      expect(p.udspil[0], p.id).toBe(p.gentager);
+      expect(h.S.filter((k) => k[0] === p.gentager), p.id).toHaveLength(2);
+      expect(h.N.filter((k) => k[0] === p.gentager).length, p.id).toBeGreaterThanOrEqual(3);
+    }
+    expect(kontrol.filter((p) => p.svar === 'traek').map((p) => p.id)).toEqual(['t04']);
   });
 
   it('kan vindes i fordelingen til eget spil (DDS efter udspillet)', async () => {

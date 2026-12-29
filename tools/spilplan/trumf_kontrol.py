@@ -140,12 +140,33 @@ def kryds(b):
     return f
 
 
+def kontrol_plan(kast):
+    """Trumfkontrol: første gang Syd er renonce i modpartens farve, kastes en taber (kast) eller trumfes. Så trækkes trumf."""
+
+    def f(st):
+        for i in range(0, len(st.hist), 4):
+            stik = st.hist[i : i + 4]
+            q0, c0 = stik[0]
+            if q0 in "EW" and c0[0] != TRUMF and any(q == "S" and c[0] != c0[0] for q, c in stik):
+                return traek(st)
+        p = st.turn()
+        if p == "S" and st.trick and st.trick[0][0] in "EW" and st.trick[0][1][0] != TRUMF and not st.h["S"][st.trick[0][1][0]]:
+            return [c for c in st.legal() if (c[0] == TRUMF) != kast]
+        if p in "NS" and not st.trick:
+            return traek(st) or []
+        return [] if (st.h["E"][TRUMF] or st.h["W"][TRUMF]) else None
+
+    return f
+
+
 def plan(b):
     """Planen som en begrænsning på spilførerens udspil. Efter planen trækkes der trumf."""
     if b["art"] == "traek":
         return traek
     if b["art"] == "kryds":
         return kryds(b)
+    if b["art"] == "kontrol":
+        return kontrol_plan(b["kast"])
     farve = b["farve"]
 
     def f(st):

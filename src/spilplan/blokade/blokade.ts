@@ -1,7 +1,8 @@
 import data from '../content/blokade.json';
 
 /**
- * Indgange og blokader (docs/specs/SPEC-udspil-slem-og-blokader.md): tolv faste 3NT-spil, tre pr. type. Hver svarmulighed
+ * Indgange og blokader (docs/specs/SPEC-udspil-slem-og-blokader.md): 18 faste spil: tolv i
+ * 3NT, to i farvekontrakt (v04, v05) og fire om dyk (docs/specs/SPEC-hold-1-og-dyk.md). Hver svarmulighed
  * er en plan (de kort, Nord og Syd lægger). `tal` og `fordeling` skrives af `tools/spilplan/blokade_kontrol.py --skriv`
  * og rettes ikke i hånden.
  */
@@ -25,7 +26,7 @@ export interface BlokadeSpil {
 type Raa = (typeof data.spil)[number] & { tal?: BlokadeSpil['tal']; fordeling?: string };
 
 /** Spillene blandet, så samme type ikke står to gange i træk. */
-const RAEKKEFOELGE = ['k01', 'o01', 'v01', 'a01', 'k02', 'v02', 'o02', 'a02', 'k03', 'o03', 'a03', 'v03'];
+const RAEKKEFOELGE = ['k01', 'o01', 'v01', 'a01', 'k02', 'v02', 'o02', 'a02', 'k03', 'o03', 'a03', 'v03', 'd01', 'v04', 'd04', 'd02', 'v05', 'd03'];
 
 export const SPIL: BlokadeSpil[] = RAEKKEFOELGE.map((id) => {
   const p = (data.spil as Raa[]).find((x) => x.id === id)!;

@@ -24,7 +24,7 @@ describe('Træk trumf eller vent?: skærmen', () => {
   it('kortet viser fremgang og åbner det første uløste spil', () => {
     const aabn = vi.fn();
     render(<TrumfKort saved={{ ...defaultSpSaved(), trumf: [SPIL[0].id] }} onAabn={aabn} />);
-    expect(screen.getByText('1 af 18 løst')).toBeTruthy();
+    expect(screen.getByText('1 af 24 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med spil 2' }));
     expect(aabn).toHaveBeenCalledWith(1);
   });
@@ -67,9 +67,17 @@ describe('Træk trumf eller vent?: skærmen', () => {
     await waitFor(() => expect(screen.getByText('Syd skal spille et kort')).toBeTruthy(), { timeout: 20000 });
   }, 30000);
 
+  it('trumfkontrol viser, at Vest fortsætter i farven, også ved modeksemplet', () => {
+    for (const [id, linje] of [['t01', 'Vest fortsætter med ♦ i andet og tredje stik.'], ['t04', 'Vest fortsætter med ♥ i andet og tredje stik.']]) {
+      const { container, unmount } = brug(defaultSpSaved(), SPIL.findIndex((p) => p.id === id));
+      expect(container.querySelector('.sp-sektion')!.textContent).toContain(linje);
+      unmount();
+    }
+  });
+
   it('løste spil overlever en indlæsning', () => {
-    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), trumf: ['v01', 'x', 'r03'] });
-    expect(saved.trumf).toEqual(['v01', 'r03']);
+    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), trumf: ['v01', 'x', 'r03', 't04'] });
+    expect(saved.trumf).toEqual(['v01', 'r03', 't04']);
     expect(problems.length).toBeGreaterThan(0);
   });
 });

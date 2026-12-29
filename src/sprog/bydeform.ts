@@ -144,6 +144,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Trumf på begge hænder først',
   'Trumf på den lange trumfhånd først',
   'Hent et afkast først',
+  'Kast en taber i stedet for at trumfe',
   'Rejs en sidefarve først',
   'Start med spil 1',
   'Fortsæt med spil',

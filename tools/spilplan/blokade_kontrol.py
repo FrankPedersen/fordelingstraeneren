@@ -4,7 +4,8 @@
 
 Hver svarmulighed er en plan: de kort, Nord og Syd lægger, i rækkefølge pr. hånd. Planen bindes, modparten spiller
 dobbeltdummy-bedst i mange tilfældige fordelinger, og når begge hænders kort i planen er brugt, løses resten med åbne
-kort (som trumf_kontrol.py). Facits plan skal holde kontrakten i mindst 75 % af fordelingerne; hver af de andre skal
+kort (som trumf_kontrol.py). I stedet for kort kan en mulighed være {"dyk": farve}: første gang spilførerne spiller
+farven, lægges et lavt kort fra begge hænder. Facits plan skal holde kontrakten i mindst 75 % af fordelingerne; hver af de andre skal
 holde i højst 75 % og gå ned mindst dobbelt så ofte. --skriv gemmer tallene og en fordeling til "Spil spillet selv"."""
 import json, sys
 from pathlib import Path
@@ -17,15 +18,32 @@ FIL = Path(__file__).resolve().parents[2] / "src/spilplan/content/blokade.json"
 
 def dds(st):
     d = Deal(st.pbn_fuld())
-    d.trump = Denom.nt
+    d.trump = Denom.nt if t.TRUMF == "-" else Denom.find(t.TRUMF)
     d.first = getattr(Player, t.NAVN[st.leader])
     for _, c in st.trick:
         d.play(Card(c))
     return {t.cn(c): n for c, n in solve_board(d)}
 
 
+def dyk(farve):
+    """Den første runde af farven gives væk: et lavt kort fra begge hænder, uanset hvilken hånd der er inde."""
+    def f(st):
+        if any(i % 4 == 0 and h in "NS" and c[0] == farve and i + 4 <= len(st.hist) for i, (h, c) in enumerate(st.hist)):
+            return None
+        h = st.turn()
+        if h not in "NS" or not st.h[h][farve]:
+            return []
+        if not st.trick or st.trick[0][1][0] == farve:
+            return [farve + max(st.h[h][farve], key=t.R.index)]
+        return []
+    return f
+
+
 def plan(p):
     """Næste kort i håndens kø lægges, når det er lovligt; ellers vælges frit. Tomme køer: resten med åbne kort."""
+    if "dyk" in p:
+        return dyk(p["dyk"])
+
     def f(st):
         tilbage = {h: [c for c in p.get(h, []) if c[1] in st.h[h][c[0]]] for h in "NS"}
         if not (tilbage["N"] or tilbage["S"]):
@@ -38,10 +56,10 @@ def plan(p):
 
 
 t.dds = dds
-t.TRUMF = "-"
 
 
 def kontrol(spil, antal):
+    t.TRUMF = "-" if spil["kontrakt"].endswith("NT") else spil["kontrakt"][1]
     t.KRAV = 6 + int(spil["kontrakt"][0])
     tal = [0] * len(spil["valg"])
     eksempel = None
@@ -71,6 +89,8 @@ if __name__ == "__main__":
         print("ok  " if ok else "FEJL", spil["id"], tal, flush=True)
         fejl += not ok
         if skriv and ok:
-            spil.update(tal=tal, fordeling=eksempel)
+            # Filen læses igen, så flere kørsler med hver deres id kan skrive efter hinanden.
+            data = json.loads(FIL.read_text(encoding="utf8"))
+            next(x for x in data["spil"] if x["id"] == spil["id"]).update(tal=tal, fordeling=eksempel)
             FIL.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     sys.exit(1 if fejl else 0)
