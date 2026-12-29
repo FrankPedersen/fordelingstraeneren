@@ -12,10 +12,13 @@ const bevaegelse = () => typeof window !== 'undefined' && !!window.matchMedia?.(
 
 const KLASSE: Record<Plads, string> = { N: 'un-n', E: 'un-oe', S: 'un-s', W: 'un-v' };
 
-/** Hånden på én linje; de spillede kort bliver stående i en svag farve. Med `efter` er resten af hånden skjult. */
+/**
+ * Hånden på én linje; de spillede kort bliver stående i en svag farve. Med `efter` er resten af hånden skjult.
+ * Fem eller seks kort hos Vest eller Øst står tættere (`data-lang`), så de ikke rører feltet.
+ */
 export function Haand({ plads, kort, spillet, efter }: { plads: Plads; kort: readonly Rank[]; spillet: ReadonlySet<Rank>; efter?: string }) {
   return (
-    <span className="un-haand" data-haand={plads}>
+    <span className="un-haand" data-haand={plads} data-lang={kort.length > 4 ? kort.length : undefined}>
       <span aria-hidden="true">♠</span>
       {kort.map((k) => (
         <span key={k} data-kort={k} className={spillet.has(k) ? 'un-spillet' : undefined}>

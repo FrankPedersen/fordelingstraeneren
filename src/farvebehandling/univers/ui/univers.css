@@ -234,6 +234,13 @@
   white-space: nowrap;
 }
 
+/* Fem eller seks kort hos Vest eller Øst bliver på én linje uden at røre feltet. */
+.un-plads.un-v .un-haand[data-lang],
+.un-plads.un-oe .un-haand[data-lang] {
+  gap: var(--sg-space-xxs);
+  font-size: 0.875rem;
+}
+
 .un-spillet {
   color: var(--sg-mute);
 }
@@ -538,6 +545,11 @@
     font-size: 0.875rem;
   }
 
+  .un-plads.un-v .un-haand[data-lang],
+  .un-plads.un-oe .un-haand[data-lang] {
+    font-size: 0.75rem;
+  }
+
   .un-bordkort.card {
     padding-left: var(--sg-space-sm);
     padding-right: var(--sg-space-sm);
@@ -554,6 +566,11 @@
   .un-haand,
   .un-kort {
     font-size: 1.25rem;
+  }
+
+  .un-plads.un-v .un-haand[data-lang],
+  .un-plads.un-oe .un-haand[data-lang] {
+    font-size: 1rem;
   }
 
   .un .card {

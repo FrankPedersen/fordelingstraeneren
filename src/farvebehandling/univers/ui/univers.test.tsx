@@ -4,11 +4,13 @@ import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLang } from '../../../i18n';
 import { adresseAf, foraelderAf, navnAf } from '../../../ui/adresse';
+import type { Rank } from '../../model/cards';
 import { FB_STORAGE_KEY, loadFbSaved, saveFbSaved, type FbSaved } from '../../storage';
 import { TEST_BANK } from '../../testBank';
 import { statusFor, svar, vaelgSpoergsmaal } from '../fremgang';
 import { SITUATIONER } from '../situationer';
 import { tekst } from '../tekster';
+import { Haand } from './Bord';
 import { iUniverset, Univers } from './Univers';
 import { mulberry32 } from '../../../engine/rng';
 import { Træning } from '../../ui/Træning';
@@ -182,6 +184,15 @@ describe('Spil selv', () => {
     fireEvent.click(knap('Spil selv'));
     fireEvent.click(knap('Alle linjer i Analyse →'));
     expect(onAnalyse).toHaveBeenCalledWith(SITUATIONER[4].eksempel);
+  });
+});
+
+describe('lange hænder', () => {
+  it('har fem og seks kort tættere, så Vest og Øst ikke rører feltet', () => {
+    const lang = (kort: Rank[]) => render(<Haand plads="W" kort={kort} spillet={new Set()} />).container.querySelector('.un-haand')?.getAttribute('data-lang');
+    expect(lang([12, 10, 9, 8])).toBeNull();
+    expect(lang([12, 10, 9, 8, 7])).toBe('5');
+    expect(lang([12, 11, 10, 9, 8, 7])).toBe('6');
   });
 });
 
