@@ -19,6 +19,8 @@ Et kort på Spilplans forside og skærmen `#spilplan/travlt`. Udspillet ligger p
 
 Ni spil i 4♥ og 4♠ kommer oveni, så der er 33: fem om hold-up (h7-h11, to modeksempler) og fire om den farlige hånd (f7-f10). De vises uden meldeforløb og kun med udspillet, og esset eller længden er oplyst i spørgsmålet. En runde er stadig ét spil af hver slags. Spillene, tallene og begrundelserne står i SPEC-hold-1-og-dyk.md, afsnit 2.3, 2.4 og 9; `tools/spilplan/travlt_farve.py` skriver `content/travlt-farve.json`.
 
+Samme dag kom seks mere, så der er 39: tre om tempo (t7-t9, ét modeksempel) og tre om rækkefølgen af chancer (r7-r9, ét modeksempel). Ved rækkefølge af chancer vises Vests tre stik og skiftet til trumf. Se SPEC-chancer-og-tempo-i-farve.md.
+
 ## Spillene og tallene
 
 - `tools/spilplan/travlt.py` bygger spillene af skabeloner (farverne byttes med et seed) og skriver `src/spilplan/content/travlt.json`, som aldrig rettes i hånden. `--tjek` genregner og sammenligner.

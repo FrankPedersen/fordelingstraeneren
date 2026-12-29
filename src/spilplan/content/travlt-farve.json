@@ -598,6 +598,456 @@
     "B": "H",
     "C": "S"
    }
+  },
+  {
+   "id": "r7",
+   "type": "raekkefoelge",
+   "negativ": false,
+   "kontrakt": "4S",
+   "pbn": "N:J53.742.86.AKJ64 74.JT9.J9532.853 AKQ986.853.AQ.72 T2.AKQ6.KT74.QT9",
+   "udspil": "HA",
+   "sekvens": true,
+   "stik": [
+    [
+     "HA",
+     "H2",
+     "H9",
+     "H3"
+    ],
+    [
+     "HK",
+     "H4",
+     "HT",
+     "H5"
+    ],
+    [
+     "HQ",
+     "H7",
+     "HJ",
+     "H8"
+    ],
+    [
+     "S2",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 2,
+   "plan": 2,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♦ med det samme",
+     "en": "The ♦ finesse at once"
+    },
+    {
+     "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+     "en": "The ♣A, ♣K and a club ruff, no finesse"
+    },
+    {
+     "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♦",
+     "en": "The ♣A, ♣K and a club ruff, then the ♦ finesse"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♦ med det samme",
+      "en": "The ♦ finesse at once"
+     },
+     "holdt": 564,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+      "en": "The ♣A, ♣K and a club ruff, no finesse"
+     },
+     "holdt": 549,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♦",
+      "en": "The ♣A, ♣K and a club ruff, then the ♦ finesse"
+     },
+     "holdt": 743,
+     "vist": 10
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "H",
+    "A": "D",
+    "B": "C",
+    "C": "S"
+   }
+  },
+  {
+   "id": "r8",
+   "type": "raekkefoelge",
+   "negativ": false,
+   "kontrakt": "4H",
+   "pbn": "N:853.J72.AKJ64.86 T96.64.Q53.T9543 742.AKQT98.72.AQ AKQJ.53.T98.KJ72",
+   "udspil": "SA",
+   "sekvens": true,
+   "stik": [
+    [
+     "SA",
+     "S3",
+     "S6",
+     "S2"
+    ],
+    [
+     "SK",
+     "S5",
+     "S9",
+     "S4"
+    ],
+    [
+     "SQ",
+     "S8",
+     "ST",
+     "S7"
+    ],
+    [
+     "H3",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 1,
+   "plan": 1,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♣ med det samme",
+     "en": "The ♣ finesse at once"
+    },
+    {
+     "da": "♦E, ♦K og en trumfet ruder, derefter knibningen i ♣",
+     "en": "The ♦A, ♦K and a diamond ruff, then the ♣ finesse"
+    },
+    {
+     "da": "Knibningen i ♦ med det samme",
+     "en": "The ♦ finesse at once"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♣ med det samme",
+      "en": "The ♣ finesse at once"
+     },
+     "holdt": 572,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♦E, ♦K og en trumfet ruder, derefter knibningen i ♣",
+      "en": "The ♦A, ♦K and a diamond ruff, then the ♣ finesse"
+     },
+     "holdt": 752,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "Knibningen i ♦ med det samme",
+      "en": "The ♦ finesse at once"
+     },
+     "holdt": 443,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "S",
+    "A": "C",
+    "B": "D",
+    "C": "H"
+   }
+  },
+  {
+   "id": "r9",
+   "type": "raekkefoelge",
+   "negativ": true,
+   "kontrakt": "4S",
+   "pbn": "N:732.86.742.AK643 65.KT73.JT6.QJ95 AKQJT9.AQ.853.72 84.J9542.AKQ9.T8",
+   "udspil": "DA",
+   "sekvens": true,
+   "stik": [
+    [
+     "DA",
+     "D2",
+     "D6",
+     "D3"
+    ],
+    [
+     "DK",
+     "D4",
+     "DT",
+     "D5"
+    ],
+    [
+     "DQ",
+     "D7",
+     "DJ",
+     "D8"
+    ],
+    [
+     "S4",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 0,
+   "plan": 0,
+   "spm": {
+    "da": "Du mangler ét stik. Hvordan fortsættes der?",
+    "en": "You need one more trick. How do you continue?"
+   },
+   "svar": [
+    {
+     "da": "Knibningen i ♥ med det samme",
+     "en": "The ♥ finesse at once"
+    },
+    {
+     "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♥",
+     "en": "The ♣A, ♣K and a club ruff, then the ♥ finesse"
+    },
+    {
+     "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+     "en": "The ♣A, ♣K and a club ruff, no finesse"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "Knibningen i ♥ med det samme",
+      "en": "The ♥ finesse at once"
+     },
+     "holdt": 519,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♥",
+      "en": "The ♣A, ♣K and a club ruff, then the ♥ finesse"
+     },
+     "holdt": 0,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+      "en": "The ♣A, ♣K and a club ruff, no finesse"
+     },
+     "holdt": 0,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "D",
+    "A": "H",
+    "B": "C",
+    "C": "S"
+   }
+  },
+  {
+   "id": "t7",
+   "type": "tempo",
+   "negativ": false,
+   "kontrakt": "4H",
+   "pbn": "N:KQJ4.K53.874.863 T9753.862.T.T754 62.AQJT97.A53.AQ A8.4.KQJ962.KJ92",
+   "udspil": "DK",
+   "sekvens": true,
+   "stik": [
+    [
+     "DK",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 1,
+   "plan": 0,
+   "spm": {
+    "da": "Hvor mange gange kan modparten få stikket, uden at kontrakten er i fare?",
+    "en": "How many times can the opponents get the lead without endangering the contract?"
+   },
+   "svar": [
+    {
+     "da": "Ingen gange",
+     "en": "Not at all"
+    },
+    {
+     "da": "Én gang",
+     "en": "Once"
+    },
+    {
+     "da": "To gange",
+     "en": "Twice"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♠ etableres (modparten får stikket én gang)",
+      "en": "The ♠ are set up (the opponents get the lead once)"
+     },
+     "holdt": 885,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "Knibningen i ♣ med det samme",
+      "en": "The ♣ finesse at once"
+     },
+     "holdt": 464,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "D",
+    "A": "C",
+    "B": "S",
+    "C": "H"
+   }
+  },
+  {
+   "id": "t8",
+   "type": "tempo",
+   "negativ": true,
+   "kontrakt": "4S",
+   "pbn": "N:532.JT9.874.AQ42 64.876542.T.T865 KQJT987.KQ.A53.7 A.A3.KQJ962.KJ93",
+   "udspil": "DK",
+   "sekvens": true,
+   "stik": [
+    [
+     "DK",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 0,
+   "plan": 1,
+   "spm": {
+    "da": "Hvor mange gange kan modparten få stikket, uden at kontrakten er i fare?",
+    "en": "How many times can the opponents get the lead without endangering the contract?"
+   },
+   "svar": [
+    {
+     "da": "Ingen gange",
+     "en": "Not at all"
+    },
+    {
+     "da": "Én gang",
+     "en": "Once"
+    },
+    {
+     "da": "To gange",
+     "en": "Twice"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♥ etableres (modparten får stikket én gang)",
+      "en": "The ♥ are set up (the opponents get the lead once)"
+     },
+     "holdt": 10,
+     "vist": 9
+    },
+    {
+     "navn": {
+      "da": "Knibningen i ♣ med det samme",
+      "en": "The ♣ finesse at once"
+     },
+     "holdt": 418,
+     "vist": 10
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "D",
+    "A": "C",
+    "B": "H",
+    "C": "S"
+   }
+  },
+  {
+   "id": "t9",
+   "type": "tempo",
+   "negativ": false,
+   "kontrakt": "4S",
+   "pbn": "N:K53.QJT9.863.K74 64.AK8753.J2.986 AQJT97.62.AQ.A53 82.4.KT9754.QJT2",
+   "udspil": "CQ",
+   "sekvens": true,
+   "stik": [
+    [
+     "CQ",
+     null,
+     null,
+     null
+    ]
+   ],
+   "facit": 2,
+   "plan": 0,
+   "spm": {
+    "da": "Hvor mange gange kan modparten få stikket, uden at kontrakten er i fare?",
+    "en": "How many times can the opponents get the lead without endangering the contract?"
+   },
+   "svar": [
+    {
+     "da": "Ingen gange",
+     "en": "Not at all"
+    },
+    {
+     "da": "Én gang",
+     "en": "Once"
+    },
+    {
+     "da": "To gange",
+     "en": "Twice"
+    }
+   ],
+   "planer": [
+    {
+     "navn": {
+      "da": "♥ etableres (modparten får stikket to gange)",
+      "en": "The ♥ are set up (the opponents get the lead twice)"
+     },
+     "holdt": 909,
+     "vist": 10
+    },
+    {
+     "navn": {
+      "da": "Knibningen i ♦ med det samme",
+      "en": "The ♦ finesse at once"
+     },
+     "holdt": 577,
+     "vist": 9
+    }
+   ],
+   "antal": 1000,
+   "farver": {
+    "L": "C",
+    "A": "D",
+    "B": "H",
+    "C": "S"
+   }
   }
  ]
 }

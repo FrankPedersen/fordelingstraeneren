@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it } from 'vitest';
 import { solveBoard } from '../dds/dds';
 import { ddsNode } from '../dds/node';
+import type { Kort } from '../dds/dds';
 import { kortVaerdier, kravStik, lovlige, tur, type Loeser } from '../spil/spil';
 import { defaultSpSaved, readSpSaved, type SpSaved } from '../storage';
 import { SPIL, alleHaender, begyndStilling, erFarvekontrakt, essetHos, forloeb, hvorfor, sikreStik, vaelgRunde, type TravltSpil } from './travlt';
@@ -29,10 +30,10 @@ const SANS = SPIL.filter((p) => !erFarvekontrakt(p));
 const FARVE = SPIL.filter(erFarvekontrakt);
 
 describe('spillene', () => {
-  it('der er 24 spil i 3NT, 6 af hver slags og mindst 2 modeksempler af hver, og 9 i farvekontrakt', () => {
+  it('der er 24 spil i 3NT, 6 af hver slags og mindst 2 modeksempler af hver, og 15 i farvekontrakt', () => {
     expect(SANS).toHaveLength(24);
-    expect(FARVE.map((p) => p.id)).toEqual(['f7', 'f8', 'f9', 'f10', 'h7', 'h8', 'h9', 'h10', 'h11']);
-    expect(new Set(SPIL.map((p) => p.id)).size).toBe(33);
+    expect(FARVE.map((p) => p.id)).toEqual(['f7', 'f8', 'f9', 'f10', 'h7', 'h8', 'h9', 'h10', 'h11', 'r7', 'r8', 'r9', 't7', 't8', 't9']);
+    expect(new Set(SPIL.map((p) => p.id)).size).toBe(39);
     for (const type of ['farlig', 'holdup', 'tempo', 'raekkefoelge'] as const) {
       const af = SANS.filter((p) => p.type === type);
       expect(af).toHaveLength(6);
@@ -67,7 +68,7 @@ describe('spillene', () => {
       const l = farven(h.W, p.udspil[0]);
       expect(p.udspil, p.id).toBe(l[0]);
       expect(r(l[0]) - r(l[1]), p.id).toBe(1);
-      expect(p.stik, p.id).toEqual([[p.udspil, null, null, null]]);
+      if (p.type !== 'raekkefoelge') expect(p.stik, p.id).toEqual([[p.udspil, null, null, null]]);
       expect(p.farver.C, p.id).toBe(p.kontrakt[1]);
       expect([...'SHDC'].sort(), p.id).toEqual(Object.values(p.farver).sort());
       const trumf = farven([...h.N, ...h.S], p.farver.C);
@@ -77,6 +78,30 @@ describe('spillene', () => {
         expect(l, p.id).toHaveLength(5);
         // Forklaringen siger, at Øst har to, og at Øst kan trumfe tredje gang.
         if (p.facit === 1) expect(farven(h.E, p.farver.L), p.id).toHaveLength(2);
+        continue;
+      }
+      if (p.type === 'tempo') {
+        // Farven, der etableres, mangler esset (og kongen, når modparten må få stikket to gange); i knibningsfarven sidder E D samlet.
+        const vore = [...h.N, ...h.S];
+        expect(vore, p.id).not.toContain(`${p.farver.B}A`);
+        expect(vore.includes(`${p.farver.B}K` as Kort), p.id).toBe(p.facit < 2);
+        expect([h.N, h.S].some((x) => ['A', 'Q'].every((k) => x.includes((p.farver.A + k) as Kort))), p.id).toBe(true);
+        expect(vore, p.id).not.toContain(`${p.farver.A}K`);
+        continue;
+      }
+      if (p.type === 'raekkefoelge') {
+        const [a, b, c, d] = p.stik;
+        expect([a[0], b[0], c[0]], p.id).toEqual(['A', 'K', 'Q'].map((k) => p.farver.L + k));
+        // "Øst bekender alle tre gange", og Vest skifter til trumf.
+        for (const stik of [a, b, c]) expect(stik.map((k) => k![0]), p.id).toEqual(Array(4).fill(p.farver.L));
+        expect(d[0]![0], p.id).toBe(p.farver.C);
+        expect(d.slice(1), p.id).toEqual([null, null, null]);
+        for (const k of ['A', 'K']) expect(h.N, p.id).toContain(p.farver.B + k);
+        for (const k of ['A', 'Q']) expect(h.S, p.id).toContain(p.farver.A + k);
+        // Forklaringen siger ni sikre stik: Syds seks trumfer (de fire højeste trækker modpartens fire), E og K i B og esset i A.
+        expect(farven(h.S, p.farver.C), p.id).toHaveLength(6);
+        expect(trumf, p.id).toHaveLength(9);
+        for (const k of ['A', 'K', 'Q', 'J']) expect(trumf, p.id).toContain(p.farver.C + k);
         continue;
       }
       const es = p.facit === 1 ? h.W : h.E;
@@ -114,7 +139,8 @@ describe('spillene', () => {
       const bedst = Math.max(...holdt);
       expect(holdt[p.plan], p.id).toBe(bedst);
       expect(p.planer[p.plan].vist, p.id).toBeGreaterThanOrEqual(kravStik(p.kontrakt));
-      if (erFarvekontrakt(p)) expect(holdt[p.plan], p.id).toBeGreaterThanOrEqual(0.75 * p.antal);
+      // Som i 3NT gælder de 75 % ikke rækkefølge af chancer og modeksempler, hvor en knibning er den eneste chance.
+      if (erFarvekontrakt(p) && p.type !== 'raekkefoelge' && !(p.type === 'tempo' && p.negativ)) expect(holdt[p.plan], p.id).toBeGreaterThanOrEqual(0.75 * p.antal);
       if (p.type === 'farlig' && p.facit === 2) {
         expect(holdt, p.id).toEqual([p.antal, p.antal]);
       } else {
@@ -192,6 +218,15 @@ describe('skærmen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Øst' }));
     expect(screen.getByText(/✓ Rigtigt: Øst må ikke komme ind/)).toBeTruthy();
     expect(screen.getByText(/passer til udspillet og det, opgaven oplyser/)).toBeTruthy();
+  });
+
+  it('viser Vests tre stik og skiftet til trumf ved rækkefølge af chancer i farvekontrakt', () => {
+    const p = SPIL.find((x) => x.id === 'r7')!;
+    render(<Ramme runde={[p]} gemt={[defaultSpSaved()]} />);
+    expect(document.body.textContent).toContain('Vest tager ♥E, ♥K og ♥D, og Øst bekender alle tre gange. Så skifter Vest til ♠2. Det er din tur.');
+    fireEvent.click(within(screen.getByRole('group', { name: 'Svar' })).getAllByRole('button')[p.facit]);
+    expect(screen.getByText(/✓ Rigtigt/)).toBeTruthy();
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(4);
   });
 
   it('giver ingen XP for et forkert svar', async () => {
