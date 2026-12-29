@@ -228,3 +228,11 @@ Post Mortems funktion må udrulles fra Franks pc i denne opgave, når alle tjek 
 - Temaet Aktivt eller passivt har ikke mærket "Undtagelse fra reglen", fordi opgaverne selv går begge veje. De fem andre temaer har mindst ét modeksempel.
 - Eksemplet i facit har højst seks kort i en farve hos Vest og Øst, så hånden kan være ved siden af feltet på en telefon.
 - XP er 10 første gang pr. opgave. Løste opgaver står i det valgfrie felt `kortfoering` i `modspil:v1`; ingen ny skemaversion.
+
+**Hold 2 (29. december 2026):**
+
+- 29 opgaver: Planlægning i stik 1 (6), Tæl spilføreren ned (8), Dæk honnør, og hvornår ikke (6), Anden hånd lavt, tredje hånd højt (6) og Afblokering (3). Temaerne følger efter hold 1's på skærmen.
+- **Planlægning i stik 1:** trin 2 spørger om bordets sikre stik, altså kortene i følge fra esset i hver farve. Spilførers egne sikre stik kan ikke ses, så de tælles ikke med. Svaret nævner, hvor mange stik modspillet skal have. Tommelfingerreglen (tredje hånd højt) er forkert i fem af de seks opgaver. Trin 1 og 2 regnes i koden af hænderne og `hp` i `forloeb`.
+- **Tæl spilføreren ned:** længderne i de fire farver, de viste hp og til sidst nøglekortets plads: hos Syd, hos makker eller kan ikke afgøres. Der spørges om de viste hp i stedet for et interval, fordi intervallet står i meldingerne; svaret viser begge dele. Opgaverne har tre til fem stik.
+- 10 XP gives for det sidste trin i begge former, fordi de første trin viser det rigtige svar, før der spørges videre.
+- Facit i optællingen (`optael`) er skrevet af `tools/modspil/optael.py` gennem kontrolscriptet og regnet efter i `optaelling.test.ts`, som deler de skjulte kort på alle måder. Præcis én fordeling passer i hver opgave.

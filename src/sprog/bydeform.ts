@@ -148,8 +148,9 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Start med spil 1',
   'Fortsæt med spil',
   'Gå igennem spillene igen',
-  // Kortføring i Modspil (SPEC-kortfoering-i-modspil.md): temaets navn og knapperne.
+  // Kortføring i Modspil (SPEC-kortfoering-i-modspil.md): temaernes navne og knapperne.
   'Giv makker en trumfning',
+  'Tæl spilføreren ned',
   'Vælg tema',
   'Start med første opgave',
   'Fortsæt med næste opgave',

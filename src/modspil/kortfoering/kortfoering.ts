@@ -10,7 +10,18 @@ import data from '../content/kortfoering.json';
  */
 
 export type Modspiller = 'E' | 'W';
-export type TemaId = 'aktivt' | 'forbindelse' | 'forfremmelse' | 'trumfpres' | 'trumfning' | 'trumfskift';
+export type TemaId =
+  | 'aktivt'
+  | 'forbindelse'
+  | 'forfremmelse'
+  | 'trumfpres'
+  | 'trumfning'
+  | 'trumfskift'
+  | 'stik1'
+  | 'optaelling'
+  | 'daek'
+  | 'haand'
+  | 'afblokering';
 
 /** Ét lovligt kort: modspillets stik i snit, chancen for bet i procent, og om kortet er et af de rigtige. */
 export interface KortTal {
@@ -19,6 +30,9 @@ export interface KortTal {
   bet: number;
   rigtig: boolean;
 }
+
+/** Hvor et skjult kort sidder: hos Syd, hos makker eller begge dele muligt. */
+export type Hos = 'S' | 'M' | null;
 
 export interface Opgave {
   id: string;
@@ -32,7 +46,11 @@ export interface Opgave {
   dig: string;
   spillet: Kort[];
   forklaring: Tekst;
+  /** Tom i Tæl spilføreren ned. */
   tal: KortTal[];
+  /** Tæl spilføreren ned: kortet, der spørges efter, og facit (Syds længder i ♠ ♥ ♦ ♣, viste hp og kortets plads). */
+  noegle?: Kort;
+  optael?: { form: number[]; vist: number; hos: Hos };
   /** Ét spil, der passer; `afgoer`: dér afgør valget kontrakten. */
   eksempel: { syd: string; makker: string; afgoer: boolean; af?: number };
 }
@@ -42,6 +60,8 @@ export interface Forloeb {
   meldinger: string[];
   /** Det, Syds meldinger viser. */
   syd: Tekst;
+  /** Syds hp efter meldingerne: mindst og højst. */
+  hp: [number, number];
 }
 
 const FORLOEB = data.forloeb as unknown as Record<string, Forloeb>;
@@ -77,6 +97,31 @@ export const TEMAER: { id: TemaId; navn: Tekst; tekst: Tekst }[] = [
     id: 'trumfskift',
     navn: { da: 'Trumfskift', en: 'Trump switch' },
     tekst: { da: 'En trumf koster spilføreren en trumfning på bordet.', en: 'A trump costs declarer a ruff in dummy.' },
+  },
+  {
+    id: 'stik1',
+    navn: { da: 'Planlægning i stik 1', en: 'Planning at trick 1' },
+    tekst: { da: 'Pointene og bordet tælles, før tredje hånd lægger et kort.', en: 'The points and dummy are counted before third hand plays.' },
+  },
+  {
+    id: 'optaelling',
+    navn: { da: 'Tæl spilføreren ned', en: 'Count declarer’s hand' },
+    tekst: { da: 'Meldinger, udspil og stik viser spilførers fordeling og et vigtigt kort.', en: 'Auction, lead and tricks show declarer’s shape and a key card.' },
+  },
+  {
+    id: 'daek',
+    navn: { da: 'Dæk honnør, og hvornår ikke', en: 'Cover an honour, and when not to' },
+    tekst: { da: 'En honnør dækkes, når det kan gøre et kort højt hos modspillet.', en: 'An honour is covered when that can make a card high for the defence.' },
+  },
+  {
+    id: 'haand',
+    navn: { da: 'Anden hånd lavt, tredje hånd højt', en: 'Second hand low, third hand high' },
+    tekst: { da: 'To tommelfingerregler og de spil, hvor de ikke gælder.', en: 'Two rules of thumb and the deals where they do not apply.' },
+  },
+  {
+    id: 'afblokering',
+    navn: { da: 'Afblokering', en: 'Unblocking' },
+    tekst: { da: 'Et højt kort lægges væk, så makkers farve kan løbe.', en: 'A high card is played early, so partner’s suit can run.' },
   },
 ];
 

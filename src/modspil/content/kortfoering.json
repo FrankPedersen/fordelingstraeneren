@@ -1,5 +1,24 @@
 {
  "forloeb": {
+  "NT": {
+   "kontrakt": "3NT",
+   "meldinger": [
+    "1NT",
+    "P",
+    "3NT",
+    "P",
+    "P",
+    "P"
+   ],
+   "syd": {
+    "da": "Syd har 15–17 hp og en jævn hånd.",
+    "en": "South has 15–17 HCP and a balanced hand."
+   },
+   "hp": [
+    15,
+    17
+   ]
+  },
   "NT2": {
    "kontrakt": "3NT",
    "meldinger": [
@@ -15,7 +34,11 @@
    "syd": {
     "da": "Syd har 16–17 hp og en jævn hånd.",
     "en": "South has 16–17 HCP and a balanced hand."
-   }
+   },
+   "hp": [
+    16,
+    17
+   ]
   },
   "2NT": {
    "kontrakt": "3NT",
@@ -30,7 +53,11 @@
    "syd": {
     "da": "Syd har 20–21 hp og en jævn hånd.",
     "en": "South has 20–21 HCP and a balanced hand."
-   }
+   },
+   "hp": [
+    20,
+    21
+   ]
   },
   "S4": {
    "kontrakt": "4S",
@@ -47,7 +74,32 @@
    "syd": {
     "da": "Syd har 17–21 hp og mindst fem spar.",
     "en": "South has 17–21 HCP and at least five spades."
-   }
+   },
+   "hp": [
+    17,
+    21
+   ]
+  },
+  "S34": {
+   "kontrakt": "4S",
+   "meldinger": [
+    "1♠",
+    "P",
+    "3♠",
+    "P",
+    "4♠",
+    "P",
+    "P",
+    "P"
+   ],
+   "syd": {
+    "da": "Syd har 15–19 hp og mindst fem spar.",
+    "en": "South has 15–19 HCP and at least five spades."
+   },
+   "hp": [
+    15,
+    19
+   ]
   },
   "S2": {
    "kontrakt": "2S",
@@ -62,7 +114,11 @@
    "syd": {
     "da": "Syd har 12–16 hp og mindst fem spar.",
     "en": "South has 12–16 HCP and at least five spades."
-   }
+   },
+   "hp": [
+    12,
+    16
+   ]
   },
   "S3": {
    "kontrakt": "3S",
@@ -77,7 +133,11 @@
    "syd": {
     "da": "Syd har 12–14 hp og mindst fem spar.",
     "en": "South has 12–14 HCP and at least five spades."
-   }
+   },
+   "hp": [
+    12,
+    14
+   ]
   },
   "SD": {
    "kontrakt": "4S",
@@ -96,7 +156,11 @@
    "syd": {
     "da": "Syd har 12–15 hp, mindst fem spar og højst tre hjerter.",
     "en": "South has 12–15 HCP, at least five spades and at most three hearts."
-   }
+   },
+   "hp": [
+    12,
+    15
+   ]
   },
   "H4": {
    "kontrakt": "4H",
@@ -113,7 +177,32 @@
    "syd": {
     "da": "Syd har 17–21 hp og mindst fem hjerter.",
     "en": "South has 17–21 HCP and at least five hearts."
-   }
+   },
+   "hp": [
+    17,
+    21
+   ]
+  },
+  "H34": {
+   "kontrakt": "4H",
+   "meldinger": [
+    "1♥",
+    "P",
+    "3♥",
+    "P",
+    "4♥",
+    "P",
+    "P",
+    "P"
+   ],
+   "syd": {
+    "da": "Syd har 15–19 hp og mindst fem hjerter.",
+    "en": "South has 15–19 HCP and at least five hearts."
+   },
+   "hp": [
+    15,
+    19
+   ]
   },
   "H2": {
    "kontrakt": "2H",
@@ -128,7 +217,11 @@
    "syd": {
     "da": "Syd har 12–16 hp og mindst fem hjerter.",
     "en": "South has 12–16 HCP and at least five hearts."
-   }
+   },
+   "hp": [
+    12,
+    16
+   ]
   },
   "HD": {
    "kontrakt": "4H",
@@ -147,7 +240,11 @@
    "syd": {
     "da": "Syd har 12–15 hp, mindst fem hjerter og højst tre spar.",
     "en": "South has 12–15 HCP, at least five hearts and at most three spades."
-   }
+   },
+   "hp": [
+    12,
+    15
+   ]
   }
  },
  "opgaver": [
@@ -179,6 +276,35 @@
   {"id": "tr4", "hold": 1, "tema": "trumfning", "forloeb": "S3", "plads": "E", "nord": "KQT6.J5.K73.KT62", "dig": "5.8643.AQ852.984", "spillet": ["D9", "DK", "DA", "D6", "H3", "H7", "HA", "H5", "D4", "D7", "DQ", "DT"], "forklaring": {"da": "Makker spillede først 9’eren og derefter 4’eren, så makker havde kun to ruder. Du spiller ruder igen, og makker kan trumfe.", "en": "Partner played first the 9 and then the 4, so partner had only two diamonds. You play another diamond, and partner can ruff."}, "tal": [{"kort": "D8", "stik": 4.58, "bet": 58, "rigtig": true}, {"kort": "D5", "stik": 4.58, "bet": 58, "rigtig": true}, {"kort": "D2", "stik": 4.58, "bet": 58, "rigtig": true}, {"kort": "S5", "stik": 3.58, "bet": 0, "rigtig": false}, {"kort": "H8", "stik": 3.58, "bet": 0, "rigtig": false}, {"kort": "H6", "stik": 3.58, "bet": 0, "rigtig": false}, {"kort": "H4", "stik": 3.58, "bet": 0, "rigtig": false}, {"kort": "C9", "stik": 3.58, "bet": 0, "rigtig": false}, {"kort": "C8", "stik": 3.58, "bet": 0, "rigtig": false}, {"kort": "C4", "stik": 3.58, "bet": 0, "rigtig": false}], "eksempel": {"syd": "AJ432.T97.JT6.AQ", "makker": "987.AKQ2.94.J753", "afgoer": true}},
   {"id": "ts1", "hold": 1, "tema": "trumfskift", "forloeb": "S4", "plads": "W", "nord": "QJ5.98.Q752.Q975", "dig": "K732.AT542.84.82", "spillet": ["D8", "DQ", "DA", "D3", "S4", "S6", "SK", "S5"], "forklaring": {"da": "Bordet har kun to hjerter, og spilfører kan have en tredje, der skal trumfes dér. Makker er begyndt på trumf, og du fortsætter, så bordet har færre trumf tilbage. Hjerter fra esset hjælper kun spilfører.", "en": "Dummy has only two hearts, and declarer may have a third one to ruff there. Partner has started on trumps, and you continue, so dummy has fewer trumps left. A heart from the ace only helps declarer."}, "tal": [{"kort": "S7", "stik": 3.52, "bet": 49, "rigtig": true}, {"kort": "S3", "stik": 3.52, "bet": 49, "rigtig": true}, {"kort": "S2", "stik": 3.52, "bet": 49, "rigtig": true}, {"kort": "D4", "stik": 3.38, "bet": 33, "rigtig": false}, {"kort": "C8", "stik": 3.32, "bet": 33, "rigtig": false}, {"kort": "C2", "stik": 3.32, "bet": 33, "rigtig": false}, {"kort": "HA", "stik": 3.18, "bet": 16, "rigtig": false}, {"kort": "HT", "stik": 3.09, "bet": 16, "rigtig": false}, {"kort": "H5", "stik": 3.09, "bet": 16, "rigtig": false}, {"kort": "H4", "stik": 3.09, "bet": 16, "rigtig": false}, {"kort": "H2", "stik": 3.09, "bet": 16, "rigtig": false}], "eksempel": {"syd": "AT986.KQ3.K3.AK6", "makker": "4.J76.AJT96.JT43", "afgoer": true, "af": 138}},
   {"id": "ts2", "hold": 1, "tema": "trumfskift", "nej": true, "forloeb": "S4", "plads": "W", "nord": "T64.AQ32.2.J9764", "dig": "AJ5.J54.T76.AQT8", "spillet": ["H4", "HQ", "HK", "S2", "SK", "SA", "S4", "S3"], "forklaring": {"da": "Bordet har en single ruder, og så er trumf ofte rigtigt. Her er bordets hjerteres højt, og spilfører, der er renonce i hjerter, kan kaste en klør på det. Kløresset tages derfor, før det er for sent.", "en": "Dummy has a singleton diamond, and a trump is then often right. Here dummy’s ace of hearts is high, and declarer, who is void in hearts, can throw a club on it. The ace of clubs is therefore cashed before it is too late."}, "tal": [{"kort": "CA", "stik": 3.65, "bet": 65, "rigtig": true}, {"kort": "HJ", "stik": 3.0, "bet": 8, "rigtig": false}, {"kort": "H5", "stik": 3.0, "bet": 8, "rigtig": false}, {"kort": "DT", "stik": 3.0, "bet": 8, "rigtig": false}, {"kort": "D7", "stik": 3.0, "bet": 8, "rigtig": false}, {"kort": "D6", "stik": 3.0, "bet": 8, "rigtig": false}, {"kort": "CQ", "stik": 2.8, "bet": 8, "rigtig": false}, {"kort": "CT", "stik": 2.8, "bet": 8, "rigtig": false}, {"kort": "C8", "stik": 2.8, "bet": 8, "rigtig": false}, {"kort": "SJ", "stik": 2.64, "bet": 0, "rigtig": false}, {"kort": "S5", "stik": 2.64, "bet": 0, "rigtig": false}], "eksempel": {"syd": "KQ972..AKQJ4.K52", "makker": "83.KT9876.9853.3", "afgoer": true, "af": 237}},
-  {"id": "ts3", "hold": 1, "tema": "trumfskift", "forloeb": "S2", "plads": "E", "nord": "JT5.63.3.AQ75432", "dig": "7.A874.KT64.KT86", "spillet": ["H2", "H3", "HA", "H5"], "forklaring": {"da": "Bordet har en single ruder, så spilfører kan trumfe sine små ruder dér. Din eneste trumf fjerner en af bordets tre trumf og dermed en trumfning. Du sidder selv med ruderkongen bag spilførers farve.", "en": "Dummy has a singleton diamond, so declarer can ruff small diamonds there. Your only trump removes one of dummy’s three trumps and with it a ruff. You hold the king of diamonds yourself."}, "tal": [{"kort": "S7", "stik": 4.43, "bet": 28, "rigtig": true}, {"kort": "H8", "stik": 4.15, "bet": 19, "rigtig": false}, {"kort": "H7", "stik": 4.15, "bet": 19, "rigtig": false}, {"kort": "H4", "stik": 4.15, "bet": 19, "rigtig": false}, {"kort": "D6", "stik": 3.97, "bet": 15, "rigtig": false}, {"kort": "D4", "stik": 3.97, "bet": 15, "rigtig": false}, {"kort": "DT", "stik": 3.96, "bet": 14, "rigtig": false}, {"kort": "DK", "stik": 3.85, "bet": 12, "rigtig": false}, {"kort": "CT", "stik": 3.46, "bet": 7, "rigtig": false}, {"kort": "C8", "stik": 3.46, "bet": 7, "rigtig": false}, {"kort": "C6", "stik": 3.46, "bet": 7, "rigtig": false}, {"kort": "CK", "stik": 3.46, "bet": 7, "rigtig": false}], "eksempel": {"syd": "Q9864.KJ5.AQ97.9", "makker": "AK32.QT92.J852.J", "afgoer": true}}
+  {"id": "ts3", "hold": 1, "tema": "trumfskift", "forloeb": "S2", "plads": "E", "nord": "JT5.63.3.AQ75432", "dig": "7.A874.KT64.KT86", "spillet": ["H2", "H3", "HA", "H5"], "forklaring": {"da": "Bordet har en single ruder, så spilfører kan trumfe sine små ruder dér. Din eneste trumf fjerner en af bordets tre trumf og dermed en trumfning. Du sidder selv med ruderkongen bag spilførers farve.", "en": "Dummy has a singleton diamond, so declarer can ruff small diamonds there. Your only trump removes one of dummy’s three trumps and with it a ruff. You hold the king of diamonds yourself."}, "tal": [{"kort": "S7", "stik": 4.43, "bet": 28, "rigtig": true}, {"kort": "H8", "stik": 4.15, "bet": 19, "rigtig": false}, {"kort": "H7", "stik": 4.15, "bet": 19, "rigtig": false}, {"kort": "H4", "stik": 4.15, "bet": 19, "rigtig": false}, {"kort": "D6", "stik": 3.97, "bet": 15, "rigtig": false}, {"kort": "D4", "stik": 3.97, "bet": 15, "rigtig": false}, {"kort": "DT", "stik": 3.96, "bet": 14, "rigtig": false}, {"kort": "DK", "stik": 3.85, "bet": 12, "rigtig": false}, {"kort": "CT", "stik": 3.46, "bet": 7, "rigtig": false}, {"kort": "C8", "stik": 3.46, "bet": 7, "rigtig": false}, {"kort": "C6", "stik": 3.46, "bet": 7, "rigtig": false}, {"kort": "CK", "stik": 3.46, "bet": 7, "rigtig": false}], "eksempel": {"syd": "Q9864.KJ5.AQ97.9", "makker": "AK32.QT92.J852.J", "afgoer": true}},
+  {"id": "pl1", "hold": 2, "tema": "stik1", "nej": true, "forloeb": "S4", "plads": "E", "nord": "J72.K9.Q9752.Q98", "dig": "T95.AQ64.J4.J542", "spillet": ["H3", "H9"], "forklaring": {"da": "Tredje hånd lægger normalt højt. Her er ♥D nok til at slå bordets ♥9, og esset gemmes til bordets konge. Makker har højst 7 hp, så I har brug for begge hjerterstik.", "en": "Third hand normally plays high. Here the ♥Q is enough to beat dummy’s ♥9, and the ace is kept for dummy’s king. Partner has at most 7 HCP, so you need both heart tricks."}, "tal": [{"kort": "HQ", "stik": 3.26, "bet": 40, "rigtig": true}, {"kort": "HA", "stik": 2.27, "bet": 1, "rigtig": false}, {"kort": "H6", "stik": 1.91, "bet": 0, "rigtig": false}, {"kort": "H4", "stik": 1.91, "bet": 0, "rigtig": false}], "eksempel": {"syd": "KQ863.JT.A.AKT76", "makker": "A4.87532.KT863.3", "afgoer": true}},
+  {"id": "pl2", "hold": 2, "tema": "stik1", "nej": true, "forloeb": "H2", "plads": "E", "nord": "AT3.T32.T963.KT4", "dig": "K76.Q95.K82.AQ52", "spillet": ["DQ", "D3"], "forklaring": {"da": "Tredje hånd lægger normalt højt, men makkers ♦D viser også ♦B, og esset sidder hos Syd. Lægger du kongen, bliver bordets ♦10 snart høj. Med et lille kort har I stadig kongen og knægten mod bordets ♦10 9.", "en": "Third hand normally plays high, but partner’s ♦Q also shows the ♦J, and South has the ace. If you play the king, dummy’s ♦10 soon becomes high. With a small card you still have the king and the jack against dummy’s ♦10 9."}, "tal": [{"kort": "D2", "stik": 4.44, "bet": 12, "rigtig": true}, {"kort": "D8", "stik": 4.44, "bet": 12, "rigtig": true}, {"kort": "DK", "stik": 3.5, "bet": 0, "rigtig": false}], "eksempel": {"syd": "942.AKJ84.A75.97", "makker": "QJ85.76.QJ4.J863", "afgoer": true}},
+  {"id": "pl3", "hold": 2, "tema": "stik1", "forloeb": "S4", "plads": "E", "nord": "753.A932.432.QJ5", "dig": "842.T76.AK97.AT4", "spillet": ["C6", "CJ"], "forklaring": {"da": "Bordet lagde ♣B, og kun esset slår den. Sammen med ♦E og ♦K giver det tre stik, så makkers højst 5 hp skal kun levere ét. Vinder ♣B, kan spilfører senere få kastet en tabende klør.", "en": "Dummy played the ♣J, and only the ace beats it. With the ♦A and ♦K that makes three tricks, so partner’s 5 HCP at most need to supply only one. If the ♣J wins, declarer may later throw a losing club."}, "tal": [{"kort": "CA", "stik": 3.54, "bet": 54, "rigtig": true}, {"kort": "C4", "stik": 2.78, "bet": 16, "rigtig": false}, {"kort": "CT", "stik": 2.78, "bet": 15, "rigtig": false}], "eksempel": {"syd": "AKQJT6.KJ.JT86.K", "makker": "9.Q854.Q5.987632", "afgoer": true}},
+  {"id": "pl4", "hold": 2, "tema": "stik1", "nej": true, "forloeb": "SD", "plads": "E", "nord": "943.98.KQ842.AKT", "dig": "J62.7652.AJ.Q765", "spillet": ["D6", "D8"], "forklaring": {"da": "Tredje hånd lægger normalt højt. Her vinder ♦B stikket med sikkerhed, fordi kongen og damen ligger på bordet, og du selv har esset. Lægger du esset, er bordets to honnører høje, og spilfører kan kaste tabere på dem.", "en": "Third hand normally plays high. Here the ♦J is certain to win the trick, because the king and queen are in dummy and you hold the ace. If you play the ace, dummy’s two honours are high, and declarer can throw losers on them."}, "tal": [{"kort": "DJ", "stik": 3.12, "bet": 36, "rigtig": true}, {"kort": "DA", "stik": 2.23, "bet": 2, "rigtig": false}], "eksempel": {"syd": "AKQT7.KT4.T97.J3", "makker": "85.AQJ3.653.9842", "afgoer": true}},
+  {"id": "pl5", "hold": 2, "tema": "stik1", "nej": true, "forloeb": "NT", "plads": "E", "nord": "AJ4.QT3.Q5.JT975", "dig": "QT6.62.KT7432.83", "spillet": ["S2", "S4"], "forklaring": {"da": "Tredje hånd lægger normalt højt. Her er ♠10 nok, når makker har kongen, og ellers tvinger den kongen frem. Damen gemmes til bordets knægt.", "en": "Third hand normally plays high. Here the ♠10 is enough when partner has the king, and otherwise it drives out the king. The queen is kept for dummy’s jack."}, "tal": [{"kort": "ST", "stik": 4.76, "bet": 59, "rigtig": true}, {"kort": "SQ", "stik": 3.73, "bet": 18, "rigtig": false}, {"kort": "S6", "stik": 3.55, "bet": 17, "rigtig": false}], "eksempel": {"syd": "973.AKJ95.J86.AQ", "makker": "K852.874.A9.K642", "afgoer": true}},
+  {"id": "pl6", "hold": 2, "tema": "stik1", "nej": true, "forloeb": "NT2", "plads": "E", "nord": "J93.Q94.K9852.QT", "dig": "AQ84.KJ62.T6.863", "spillet": ["H3", "H4"], "forklaring": {"da": "Tredje hånd lægger normalt højt. Her vinder ♥B stikket eller tvinger esset frem, og kongen gemmes til bordets dame. Lægger du kongen, og Syd har esset, er bordets dame høj.", "en": "Third hand normally plays high. Here the ♥J wins the trick or drives out the ace, and the king is kept for dummy’s queen. If you play the king and South has the ace, dummy’s queen is high."}, "tal": [{"kort": "HJ", "stik": 3.93, "bet": 32, "rigtig": true}, {"kort": "H6", "stik": 3.32, "bet": 11, "rigtig": false}, {"kort": "HK", "stik": 3.23, "bet": 6, "rigtig": false}, {"kort": "H2", "stik": 3.2, "bet": 6, "rigtig": false}], "eksempel": {"syd": "K5.T85.AQ4.AK972", "makker": "T762.A73.J73.J54", "afgoer": true}},
+  {"id": "tc1", "hold": 2, "tema": "optaelling", "forloeb": "NT", "plads": "E", "nord": "K3.KJ5.864.AJ763", "dig": "J762.QT64.AK7.T4", "spillet": ["H2", "H5", "HT", "HA", "CK", "C5", "C3", "C4", "C2", "D3", "CJ", "CT"], "forklaring": {"da": "Makker har kun én klør, så Syd har fem. Syd har også ♥E, så makkers ♥2 er fra fire små, og Syd har to hjerter. En jævn hånd med fem klør og to hjerter er 3-2-3-5. Syd har 9 hp med ♣D, og uden ♠E kan det højst blive 14. Syd har mindst 15, så ♠E er hos Syd.", "en": "Partner has only one club, so South has five. South also has the ♥A, so partner’s ♥2 is from four small, and South has two hearts. A balanced hand with five clubs and two hearts is 3-2-3-5. South has 9 HCP with the ♣Q, and without the ♠A it can be 14 at most. South has at least 15, so the ♠A is with South."}, "noegle": "SA", "tal": [], "eksempel": {"syd": "A84.A7.QT2.KQ982", "makker": "QT95.9832.J953.5", "afgoer": false}, "optael": {"form": [3, 2, 3, 5], "vist": 7, "hos": "S"}},
+  {"id": "tc2", "hold": 2, "tema": "optaelling", "forloeb": "NT", "plads": "E", "nord": "A8.T73.KQJ754.J5", "dig": "JT96.986.9.AT643", "spillet": ["S4", "S8", "S9", "SK", "DA", "D6", "D4", "D9", "CK", "C7", "C5", "CA", "SJ", "S3", "S2", "SA", "CJ", "C3", "C2", "C8", "DK", "C4", "D2", "H4"], "forklaring": {"da": "Makker har kun én ruder, så Syd har fem. Makker spillede ♠4 ud og lagde senere ♠2, så udspillet var fra mindst fem spar, og Syd har kun to. En jævn hånd med to spar og fem ruder er 2-3-5-3. Syd har brugt begge sine spar, så ♠D er hos makker.", "en": "Partner has only one diamond, so South has five. Partner led the ♠4 and later played the ♠2, so the lead was from at least five spades, and South has only two. A balanced hand with two spades and five diamonds is 2-3-5-3. South has played both spades, so the ♠Q is with partner."}, "noegle": "SQ", "tal": [], "eksempel": {"syd": "K3.KQ2.AT832.KQ2", "makker": "Q7542.AJ54.6.987", "afgoer": false}, "optael": {"form": [2, 3, 5, 3], "vist": 10, "hos": "M"}},
+  {"id": "tc3", "hold": 2, "tema": "optaelling", "forloeb": "NT2", "plads": "W", "nord": "AT4.82.KT543.Q84", "dig": "J986.QJ43.AJ76.T", "spillet": ["S6", "ST", "S5", "S2", "D3", "D8", "DQ", "DA", "HQ", "H2", "H5", "HK", "CA", "CT", "C4", "C3", "SK", "S8", "S4", "D2"], "forklaring": {"da": "Makker har kun én spar, så Syd har fem. Makker har vist to ruder, og der er kun fire uden for bordet og din hånd, så Syd har to. En jævn hånd med fem spar og to ruder er 5-3-2-3. Syd har vist 12 hp og har også ♠D, i alt 14. Med ♥E bliver det 18, og Syd har højst 17, så ♥E er hos makker.", "en": "Partner has only one spade, so South has five. Partner has shown two diamonds, and there are only four outside dummy and your hand, so South has two. A balanced hand with five spades and two diamonds is 5-3-2-3. South has shown 12 HCP and also has the ♠Q, 14 in all. With the ♥A it would be 18, and South has 17 at most, so the ♥A is with partner."}, "noegle": "HA", "tal": [], "eksempel": {"syd": "KQ732.KT7.Q9.AK2", "makker": "5.A965.82.J97653", "afgoer": false}, "optael": {"form": [5, 3, 2, 3], "vist": 12, "hos": "M"}},
+  {"id": "tc4", "hold": 2, "tema": "optaelling", "forloeb": "NT", "plads": "E", "nord": "72.J8.KQT87.KQ75", "dig": "AQT8.9743.652.AJ", "spillet": ["S5", "S7", "S8", "SK", "DA", "H2", "D7", "D2", "D3", "C2", "D8", "D5", "CK", "CA", "C6", "C3", "SQ", "S3", "S4", "S2"], "forklaring": {"da": "Makker har ingen ruder, så Syd har fem. Makker spillede ♠5 ud og lagde senere ♠4, så udspillet var fra mindst fem spar, og Syd har kun to. En jævn hånd med to spar og fem ruder er 2-3-5-3. Syd har 8 hp med ♦B, og uden ♥K kan det højst blive 14. Syd har mindst 15, så ♥K er hos Syd.", "en": "Partner has no diamonds, so South has five. Partner led the ♠5 and later played the ♠4, so the lead was from at least five spades, and South has only two. A balanced hand with two spades and five diamonds is 2-3-5-3. South has 8 HCP with the ♦J, and without the ♥K it can be 14 at most. South has at least 15, so the ♥K is with South."}, "noegle": "HK", "tal": [], "eksempel": {"syd": "K3.AKT.AJ943.T96", "makker": "J9654.Q652..8432", "afgoer": false}, "optael": {"form": [2, 3, 5, 3], "vist": 7, "hos": "S"}},
+  {"id": "tc5", "hold": 2, "tema": "optaelling", "forloeb": "H2", "plads": "E", "nord": "A75.853.K97542.8", "dig": "KJ2.KT42.86.KQ73", "spillet": ["S4", "SA", "S2", "S6", "H3", "H4", "H7", "H6", "DQ", "C2", "DK", "D6", "H5", "HT", "HJ", "S3"], "forklaring": {"da": "Makker har én hjerter og ingen ruder, så Syd har fem af hver. Makker spillede ♠4 ud og lagde senere ♠3, og ♠2 har du selv. Makker har derfor præcis fem spar, Syd har to og dermed én klør. Syd har 14 hp med ♥E D og ♦E D B. Med ♣E bliver det 18, og Syd har højst 16, så ♣E er hos makker.", "en": "Partner has one heart and no diamonds, so South has five of each. Partner led the ♠4 and later played the ♠3, and you hold the ♠2 yourself. Partner therefore has exactly five spades, South has two and so one club. South has 14 HCP with the ♥A Q and ♦A Q J. With the ♣A it would be 18, and South has 16 at most, so the ♣A is with partner."}, "noegle": "CA", "tal": [], "eksempel": {"syd": "86.AQJ97.AQJT3.T", "makker": "QT943.6..AJ96542", "afgoer": false}, "optael": {"form": [2, 5, 5, 1], "vist": 3, "hos": "M"}},
+  {"id": "tc6", "hold": 2, "tema": "optaelling", "nej": true, "forloeb": "NT", "plads": "E", "nord": ".J4.AQJ75.QJT952", "dig": "A4.T96.9843.K873", "spillet": ["S5", "C2", "SA", "S6", "S4", "S8", "ST", "H4", "C4", "C5", "C7", "CA"], "forklaring": {"da": "En jævn hånd har mindst to klør, og makker har vist den tredje, så Syd har præcis to. Der er 11 spar hos Syd og makker, og fjerdehøjeste ♠5 giver makker højst seks. Syd har derfor fem og fordelingen 5-3-3-2. Syd har vist 4 hp og mangler 11–13 af de 18, der er tilbage. Det kan gå op både med og uden ♥K.", "en": "A balanced hand has at least two clubs, and partner has shown the third, so South has exactly two. South and partner hold 11 spades, and the fourth-highest ♠5 gives partner six at most. South therefore has five and the shape 5-3-3-2. South has shown 4 HCP and needs 11–13 of the 18 that are left. That works both with and without the ♥K."}, "noegle": "HK", "tal": [], "eksempel": {"syd": "QJ986.AQ2.KT6.A6", "makker": "KT7532.K8753.2.4", "afgoer": false}, "optael": {"form": [5, 3, 3, 2], "vist": 4, "hos": null}},
+  {"id": "tc7", "hold": 2, "tema": "optaelling", "forloeb": "S34", "plads": "E", "nord": "K876.QT87.K2.K43", "dig": "4.9542.AT83.QJ62", "spillet": ["D4", "D2", "DA", "D5", "H2", "H3", "S2", "H7", "D6", "DK", "D3", "D9"], "forklaring": {"da": "Makker har ingen hjerter, så Syd har fem, og Syd har mindst fem spar. Der er syv ruder hos Syd og makker, og makker har højst fire, fordi ♦4 er den laveste af dem. Syd har derfor tre ruder, fem spar og ingen klør. ♥E K B giver Syd 8 hp, og uden ♠E kan det højst blive 14. Syd har mindst 15, så ♠E er hos Syd.", "en": "Partner has no hearts, so South has five, and South has at least five spades. South and partner hold seven diamonds, and partner has four at most, because the ♦4 is the lowest of them. South therefore has three diamonds, five spades and no clubs. The ♥A K J give South 8 HCP, and without the ♠A it can be 14 at most. South has at least 15, so the ♠A is with South."}, "noegle": "SA", "tal": [], "eksempel": {"syd": "AQJ95.AKJ63.J95.", "makker": "T32..Q764.AT9875", "afgoer": false}, "optael": {"form": [5, 5, 3, 0], "vist": 0, "hos": "S"}},
+  {"id": "tc8", "hold": 2, "tema": "optaelling", "forloeb": "H34", "plads": "W", "nord": "K5.9853.AT7.KQ43", "dig": "J7.T6.KQ432.9862", "spillet": ["DK", "DA", "D5", "S3", "H3", "H4", "HJ", "H6", "HK", "HT", "H5", "HA", "CJ", "CA", "C2", "C3", "C5", "C6", "CQ", "S2"], "forklaring": {"da": "Syd har ingen ruder. Makker har kun én klør, så Syd har fire. Syd har mindst fem hjerter, og makker har lagt to af de syv, så Syd har præcis fem og dermed fire spar. Syd har vist 8 hp og har også ♥D, i alt 10. Uden ♠D kan det højst blive 14, og Syd har mindst 15, så ♠D er hos Syd.", "en": "South has no diamonds. Partner has only one club, so South has four. South has at least five hearts, and partner has played two of the seven, so South has exactly five and therefore four spades. South has shown 8 HCP and also has the ♥Q, 10 in all. Without the ♠Q it can be 14 at most, and South has at least 15, so the ♠Q is with South."}, "noegle": "SQ", "tal": [], "eksempel": {"syd": "AQ83.KQJ72..AT75", "makker": "T9642.A4.J9865.J", "afgoer": false}, "optael": {"form": [4, 5, 0, 4], "vist": 8, "hos": "S"}},
+  {"id": "dh1", "hold": 2, "tema": "daek", "forloeb": "NT", "plads": "W", "nord": "A95.A42.A74.J972", "dig": "KQ3.J873.KJ93.86", "spillet": ["H3", "H4", "H6", "HK", "CA", "C6", "C2", "C3", "CK", "C8", "C7", "C5", "SJ"], "forklaring": {"da": "Spilfører spiller ♠B mod bordets es. Dækker du med en honnør, må esset bruges nu, og din anden honnør er høj bagefter. Lader du ♠B vinde, får spilfører to hurtige sparstik uden at slippe dig ind.", "en": "Declarer plays the ♠J towards dummy’s ace. If you cover with an honour, the ace has to be used now, and your other honour is then high. If you let the ♠J win, declarer has two quick spade tricks without letting you in."}, "tal": [{"kort": "SK", "stik": 3.54, "bet": 21, "rigtig": true}, {"kort": "SQ", "stik": 3.54, "bet": 21, "rigtig": true}, {"kort": "S3", "stik": 2.57, "bet": 0, "rigtig": false}], "eksempel": {"syd": "J8762.KQ.Q62.AK4", "makker": "T4.T965.T85.QT53", "afgoer": true}},
+  {"id": "dh2", "hold": 2, "tema": "daek", "nej": true, "forloeb": "NT2", "plads": "E", "nord": "K8.J8.QJT6.JT976", "dig": "A92.532.K854.K43", "spillet": ["H7", "H8", "H2", "H4", "CJ"], "forklaring": {"da": "Normalt dækkes en honnør med en honnør. Her har bordet ♣B 10 9 7 6, så kongen gør ikke noget kort højt hos makker. Med kun to klør på hånden kan spilfører ikke fange kongen, når du lægger lavt.", "en": "An honour is normally covered with an honour. Here dummy has ♣J 10 9 7 6, so the king does not make any card high in partner’s hand. With only two clubs in hand, declarer cannot catch the king when you play low."}, "tal": [{"kort": "C4", "stik": 3.77, "bet": 29, "rigtig": true}, {"kort": "C3", "stik": 3.77, "bet": 29, "rigtig": true}, {"kort": "CK", "stik": 2.74, "bet": 5, "rigtig": false}], "eksempel": {"syd": "Q7.AQ64.A973.A82", "makker": "JT6543.KT97.2.Q5", "afgoer": true}},
+  {"id": "dh3", "hold": 2, "tema": "daek", "forloeb": "NT2", "plads": "W", "nord": "92.J72.QJT5.A732", "dig": "K76.95.K9742.654", "spillet": ["D4", "D5", "D6", "D8", "CK", "C4", "C2", "C8", "H3", "H5", "H7", "HQ", "D3", "DA", "D2", "DT", "SQ"], "forklaring": {"da": "Spilfører spiller ♠D, og bordet har kun ♠9 2. Dækker du med kongen, må esset bruges på samme stik, og ♠B eller ♠10 kan blive høj hos makker. Lægger du lavt, får spilfører både damen og esset hjem.", "en": "Declarer plays the ♠Q, and dummy has only ♠9 2. If you cover with the king, the ace has to be used on the same trick, and the ♠J or ♠10 may become high in partner’s hand. If you play low, declarer makes both the queen and the ace."}, "tal": [{"kort": "SK", "stik": 5.14, "bet": 86, "rigtig": true}, {"kort": "S7", "stik": 4.77, "bet": 62, "rigtig": false}, {"kort": "S6", "stik": 4.77, "bet": 62, "rigtig": false}], "eksempel": {"syd": "AQ43.T643.A8.KQJ", "makker": "JT85.AKQ8.63.T98", "afgoer": true, "af": 830}},
+  {"id": "dh4", "hold": 2, "tema": "daek", "nej": true, "forloeb": "NT2", "plads": "E", "nord": "96.JT8.A87.QJ873", "dig": "832.A74.9654.K65", "spillet": ["DQ", "DA", "D4", "D2", "CQ"], "forklaring": {"da": "Normalt dækkes en honnør med en honnør. Har bordet to i følge, her ♣D B, ventes der til den sidste. Dækker du damen, er knægten høj bagefter, og resten af bordets lange klør er tæt på at være høje.", "en": "An honour is normally covered with an honour. When dummy has two in a row, here ♣Q J, you wait for the last one. If you cover the queen, the jack is then high, and the rest of dummy’s long clubs are close to being high."}, "tal": [{"kort": "C6", "stik": 4.53, "bet": 53, "rigtig": true}, {"kort": "C5", "stik": 4.53, "bet": 53, "rigtig": true}, {"kort": "CK", "stik": 3.72, "bet": 20, "rigtig": false}], "eksempel": {"syd": "AT75.KQ32.K32.A9", "makker": "KQJ4.965.QJT.T42", "afgoer": true}},
+  {"id": "dh5", "hold": 2, "tema": "daek", "nej": true, "forloeb": "NT2", "plads": "W", "nord": "A7.T63.J754.K753", "dig": "K43.8742.92.Q962", "spillet": ["H2", "H3", "H5", "H9", "DA", "D2", "D4", "D3", "SJ"], "forklaring": {"da": "Normalt dækkes en honnør med en honnør. Her har bordet kun ♠E 7, og dækker du, falder kongen under esset. Lægger du lavt, kan makker vinde med ♠D, og kongen er høj, når bordets es er spillet.", "en": "An honour is normally covered with an honour. Here dummy has only ♠A 7, and if you cover, the king falls under the ace. If you play low, partner may win with the ♠Q, and the king is high once dummy’s ace has been played."}, "tal": [{"kort": "S4", "stik": 4.49, "bet": 48, "rigtig": true}, {"kort": "S3", "stik": 4.49, "bet": 48, "rigtig": true}, {"kort": "SK", "stik": 3.67, "bet": 21, "rigtig": false}], "eksempel": {"syd": "QJT8.AKQ9.AT8.84", "makker": "9652.J5.KQ63.AJT", "afgoer": true}},
+  {"id": "dh6", "hold": 2, "tema": "daek", "forloeb": "2NT", "plads": "W", "nord": "982.54.42.AT9875", "dig": "KJ3.T9632.J53.Q4", "spillet": ["H3", "H4", "H7", "HJ", "ST", "SJ", "S2", "S5", "H2", "H5", "H8", "HQ", "SQ"], "forklaring": {"da": "Du har kun ♠K 3 tilbage, og ♠E er ikke på bordet. Kongen vinder derfor stikket nu. Lægger du ♠3, kan kongen falde under esset i næste runde.", "en": "You have only ♠K 3 left, and the ♠A is not in dummy. The king therefore wins the trick now. If you play the ♠3, the king can fall under the ace in the next round."}, "tal": [{"kort": "SK", "stik": 4.38, "bet": 46, "rigtig": true}, {"kort": "S3", "stik": 3.02, "bet": 20, "rigtig": false}], "eksempel": {"syd": "AQT7.AKQJ.98.KJ3", "makker": "654.87.AKQT76.62", "afgoer": true}},
+  {"id": "ah1", "hold": 2, "tema": "haand", "forloeb": "NT", "plads": "W", "nord": "Q97.A2.T7543.AT2", "dig": "432.JT54.A6.8643", "spillet": ["H4", "HA", "H7", "H3", "S7", "S8", "SJ", "S2", "D2"], "forklaring": {"da": "Anden hånd lægger lavt. Spilfører spiller en lille ruder, og esset ville kun fange små kort. Makker kan vinde stikket, og esset er stadig et sikkert stik.", "en": "Second hand plays low. Declarer plays a small diamond, and the ace would only catch small cards. Partner may win the trick, and the ace is still a certain trick."}, "tal": [{"kort": "D6", "stik": 4.33, "bet": 41, "rigtig": true}, {"kort": "DA", "stik": 3.59, "bet": 16, "rigtig": false}], "eksempel": {"syd": "AKJ6.KQ83.KJ2.97", "makker": "T85.976.Q98.KQJ5", "afgoer": true}},
+  {"id": "ah2", "hold": 2, "tema": "haand", "forloeb": "NT2", "plads": "E", "nord": "AT.532.QJ76.J765", "dig": "K65.K98.A52.T432", "spillet": ["S3", "ST"], "forklaring": {"da": "Tredje hånd lægger højt. Bordets es blev ikke lagt, så kongen vinder stikket med sikkerhed, og spar kan spilles igen. Lægger du lavt, vinder ♠10, og bordet har stadig esset.", "en": "Third hand plays high. Dummy’s ace was not played, so the king is certain to win the trick, and spades can be played again. If you play low, the ♠10 wins, and dummy still has the ace."}, "tal": [{"kort": "SK", "stik": 4.91, "bet": 65, "rigtig": true}, {"kort": "S6", "stik": 3.77, "bet": 22, "rigtig": false}, {"kort": "S5", "stik": 3.77, "bet": 22, "rigtig": false}], "eksempel": {"syd": "J87.AT.KT3.AKQ98", "makker": "Q9432.QJ764.984.", "afgoer": true}},
+  {"id": "ah3", "hold": 2, "tema": "haand", "nej": true, "forloeb": "NT2", "plads": "E", "nord": "K9.753.AQ9742.63", "dig": "AJT.JT86.5.JT852", "spillet": ["S3", "S9"], "forklaring": {"da": "Tredje hånd lægger normalt højt. Her er ♠10 eller ♠B nok til at slå bordets ♠9, og esset gemmes til bordets konge. Lægger du esset, er kongen et sikkert stik.", "en": "Third hand normally plays high. Here the ♠10 or ♠J is enough to beat dummy’s ♠9, and the ace is kept for dummy’s king. If you play the ace, the king is a certain trick."}, "tal": [{"kort": "SJ", "stik": 4.02, "bet": 38, "rigtig": true}, {"kort": "ST", "stik": 4.02, "bet": 38, "rigtig": true}, {"kort": "SA", "stik": 2.99, "bet": 16, "rigtig": false}], "eksempel": {"syd": "865.KQ.KT83.AKQ9", "makker": "Q7432.A942.J6.74", "afgoer": true}},
+  {"id": "ah4", "hold": 2, "tema": "haand", "forloeb": "2NT", "plads": "E", "nord": "93.Q82.J643.Q982", "dig": "QJ754.3.7.AJ6543", "spillet": ["H9", "HQ", "H3", "H4", "D3", "D7", "DQ", "DK", "D5", "D6", "C3", "D2", "C2"], "forklaring": {"da": "Anden hånd lægger lavt. Spilfører må normalt bruge ♣K, og bagefter sidder din ♣E B over bordets dame. Tager du esset nu, kan både kongen og damen give stik.", "en": "Second hand plays low. Declarer normally has to use the ♣K, and your ♣A J then sit over dummy’s queen. If you take the ace now, both the king and the queen can win tricks."}, "tal": [{"kort": "C6", "stik": 3.92, "bet": 22, "rigtig": true}, {"kort": "C5", "stik": 3.92, "bet": 22, "rigtig": true}, {"kort": "C4", "stik": 3.92, "bet": 22, "rigtig": true}, {"kort": "CA", "stik": 3.47, "bet": 10, "rigtig": false}, {"kort": "CJ", "stik": 2.86, "bet": 10, "rigtig": false}], "eksempel": {"syd": "AK62.A54.AQT2.K7", "makker": "T8.KJT976.K985.T", "afgoer": true, "af": 439}},
+  {"id": "ah5", "hold": 2, "tema": "haand", "nej": true, "forloeb": "S2", "plads": "W", "nord": "JT2.Q852.Q7654.K", "dig": "5.T73.KT98.QT983", "spillet": ["C8", "CK", "CA", "C4", "D3", "DA", "D8", "D4", "D2"], "forklaring": {"da": "Anden hånd lægger normalt lavt. Her er ♦E spillet, og bordet har damen, så kongen vinder stikket nu. Lægger du lavt, vinder ♦D, og kongen kan blive trumfet i næste runde.", "en": "Second hand normally plays low. Here the ♦A has gone and dummy has the queen, so the king wins the trick now. If you play low, the ♦Q wins, and the king can be ruffed in the next round."}, "tal": [{"kort": "DK", "stik": 4.8, "bet": 27, "rigtig": true}, {"kort": "DT", "stik": 3.9, "bet": 17, "rigtig": false}, {"kort": "D9", "stik": 3.9, "bet": 17, "rigtig": false}], "eksempel": {"syd": "Q9876.AJ.A2.J764", "makker": "AK43.K964.J3.A52", "afgoer": true}},
+  {"id": "ah6", "hold": 2, "tema": "haand", "forloeb": "2NT", "plads": "E", "nord": "J2.KJ2.9832.8753", "dig": "QT6.8764.QJT6.96", "spillet": ["S4", "SJ"], "forklaring": {"da": "Tredje hånd lægger højt. Kun ♠D slår bordets ♠B. Enten vinder damen, eller også må spilfører bruge esset eller kongen på den.", "en": "Third hand plays high. Only the ♠Q beats dummy’s ♠J. Either the queen wins, or declarer has to use the ace or the king on it."}, "tal": [{"kort": "SQ", "stik": 4.95, "bet": 76, "rigtig": true}, {"kort": "S6", "stik": 3.89, "bet": 25, "rigtig": false}, {"kort": "ST", "stik": 3.76, "bet": 20, "rigtig": false}], "eksempel": {"syd": "A87.AQ5.K7.AQJT2", "makker": "K9543.T93.A54.K4", "afgoer": true}},
+  {"id": "ab1", "hold": 2, "tema": "afblokering", "forloeb": "2NT", "plads": "E", "nord": "86.96.QT8754.K62", "dig": "A3.T8543.963.875", "spillet": ["SK", "S6"], "forklaring": {"da": "Makkers ♠K viser honnører i følge. Med ♠E 3 står esset i vejen: Gemmes det, vinder det anden runde, og du har ingen spar tilbage. Lægges esset på kongen, kan ♠3 spilles til makkers farve med det samme.", "en": "Partner’s ♠K shows touching honours. With ♠A 3 the ace is in the way: if it is kept, it wins the second round, and you have no spade left. When the ace is played on the king, the ♠3 can be led to partner’s suit at once."}, "tal": [{"kort": "SA", "stik": 6.0, "bet": 85, "rigtig": true}, {"kort": "S3", "stik": 3.77, "bet": 31, "rigtig": false}], "eksempel": {"syd": "542.AK72.AKJ2.AQ", "makker": "KQJT97.QJ..JT943", "afgoer": true}},
+  {"id": "ab2", "hold": 2, "tema": "afblokering", "nej": true, "forloeb": "NT2", "plads": "E", "nord": "K65.965.AJ4.T762", "dig": "T987.Q4.QT53.A98", "spillet": ["CK", "C2"], "forklaring": {"da": "Et es, der står i vejen, lægges normalt på makkers konge. Her har du tre klør, så der er tid nok, og bordet har fire klør med tieren. Lægges esset på kongen, kan bordets ♣10 blive høj.", "en": "An ace that is in the way is normally played on partner’s king. Here you have three clubs, so there is time, and dummy has four clubs with the ten. If the ace is played on the king, dummy’s ♣10 can become high."}, "tal": [{"kort": "C9", "stik": 4.68, "bet": 68, "rigtig": true}, {"kort": "C8", "stik": 4.68, "bet": 68, "rigtig": true}, {"kort": "CA", "stik": 3.58, "bet": 9, "rigtig": false}], "eksempel": {"syd": "AQJ.KT82.K2.QJ53", "makker": "432.AJ73.9876.K4", "afgoer": true}},
+  {"id": "ab3", "hold": 2, "tema": "afblokering", "forloeb": "2NT", "plads": "E", "nord": "63.JT.QT9753.J62", "dig": "K8.953.KJ4.QT987", "spillet": ["SQ", "S3"], "forklaring": {"da": "Makkers ♠D viser også ♠B. Med ♠K 8 står kongen i vejen: Gemmes den, kan spilfører lade den vinde anden runde, og så har du ingen spar tilbage. Lægges kongen nu, er ♠8 forbindelsen til makkers farve.", "en": "Partner’s ♠Q also shows the ♠J. With ♠K 8 the king is in the way: if it is kept, declarer can let it win the second round, and you then have no spade left. When the king is played now, the ♠8 is the link to partner’s suit."}, "tal": [{"kort": "SK", "stik": 5.81, "bet": 95, "rigtig": true}, {"kort": "S8", "stik": 4.8, "bet": 62, "rigtig": false}], "eksempel": {"syd": "A54.AKQ7.A862.A4", "makker": "QJT972.8642..K53", "afgoer": true}}
  ]
 }

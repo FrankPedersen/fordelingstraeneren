@@ -35,6 +35,38 @@ export const TK = {
       `${kontrakten(kontrakt)} by South. The defence has ${har} ${har === 1 ? 'trick' : 'tricks'} and needs ${krav} to beat the contract.`,
     ),
   spoergsmaal: (udspil: boolean) => (udspil ? tx('Du er inde. Hvilket kort spiller du?', 'You have the lead. Which card do you play?') : tx('Hvilket kort lægger du?', 'Which card do you play?')),
+  // Planlægning i stik 1
+  trin: (n: number, af: number) => tx(`Trin ${n} af ${af}`, `Step ${n} of ${af}`),
+  makkersHp: () => tx('Hvor mange hp kan makker højst have?', 'How many HCP can partner have at most?'),
+  makkersHpFacit: (r: { dig: number; bordet: number; syd: number; makker: number }) =>
+    tx(
+      `Makker har højst ${r.makker} hp: 40 minus dine ${r.dig}, bordets ${r.bordet} og Syds mindst ${r.syd}.`,
+      `Partner has at most ${r.makker} HCP: 40 minus your ${r.dig}, dummy’s ${r.bordet} and South’s minimum of ${r.syd}.`,
+    ),
+  sikre: () => tx('Hvor mange sikre stik har bordet lige nu?', 'How many certain tricks does dummy have right now?'),
+  sikreFacit: (n: number, krav: number) =>
+    tx(
+      `Bordet har ${n === 0 ? 'ingen sikre stik' : `${n} ${n === 1 ? 'sikkert' : 'sikre'} stik`}. Modspillet skal have ${krav} stik for at sætte kontrakten.`,
+      `Dummy has ${n === 0 ? 'no certain tricks' : `${n} certain ${n === 1 ? 'trick' : 'tricks'}`}. The defence needs ${krav} tricks to beat the contract.`,
+    ),
+  // Tæl spilføreren ned
+  laengder: () => tx('Hvor mange kort fik Syd i hver farve?', 'How many cards was South dealt in each suit?'),
+  laengderNote: () => tx('Tallene gælder hånden fra start. Den fjerde farve udfyldes af sig selv.', 'The numbers are for the hand as dealt. The fourth suit fills in by itself.'),
+  farve: (f: string) => ({ S: tx('spar', 'spades'), H: tx('hjerter', 'hearts'), D: tx('ruder', 'diamonds'), C: tx('klør', 'clubs') })[f]!,
+  faerre: (f: string) => tx(`Færre ${f}`, `Fewer ${f}`),
+  flere: (f: string) => tx(`Flere ${f}`, `More ${f}`),
+  tom: () => '?',
+  sum: (n: number) => tx(`${n} af 13 kort`, `${n} of 13 cards`),
+  laengderFacit: (form: readonly number[]) => tx(`Syd har ${form.join('=')} (♠=♥=♦=♣).`, `South has ${form.join('=')} (♠=♥=♦=♣).`),
+  vist: () => tx('Hvor mange hp har Syd vist i de spillede stik?', 'How many HCP has South shown in the tricks played?'),
+  vistFacit: (vist: number, [lav, hoej]: readonly [number, number]) =>
+    tx(`Syd har vist ${vist} hp og har ${lav}–${hoej} i alt efter meldingerne.`, `South has shown ${vist} HCP and has ${lav}–${hoej} in all from the auction.`),
+  hvor: (kort: string) => tx(`Hvor sidder ${kort}?`, `Where is the ${kort}?`),
+  hos: (h: 'S' | 'M' | null) => (h === 'S' ? tx('Hos Syd', 'With South') : h === 'M' ? tx('Hos makker', 'With partner') : tx('Kan ikke afgøres', 'Cannot be decided')),
+  hosFacit: (kort: string, h: 'S' | 'M' | null) =>
+    h === 'S' ? tx(`✗ ${kort} er hos Syd`, `✗ The ${kort} is with South`) : h === 'M' ? tx(`✗ ${kort} er hos makker`, `✗ The ${kort} is with partner`) : tx(`✗ ${kort} kan sidde begge steder`, `✗ The ${kort} can be in either hand`),
+  dommen: (rigtigt: boolean, tekst: string) => `${rigtigt ? '✓' : '✗'} ${tekst}`,
+  passer: () => tx('Bordet viser nu et spil, der passer med alt, du kunne se.', 'The table now shows a deal that fits everything you could see.'),
   dineKort: () => tx('Dine kort', 'Your cards'),
   svar: () => tx('Svar', 'Answer'),
   rigtigt: (xp: number) => (xp > 0 ? tx(`✓ Rigtigt · +${xp} XP`, `✓ Right · +${xp} XP`) : tx('✓ Rigtigt', '✓ Right')),
@@ -84,11 +116,19 @@ export const TK = {
       ),
     },
     {
+      id: 'sikre',
+      title: tx('Hvad er et sikkert stik?', 'What is a certain trick?'),
+      text: tx(
+        'I Planlægning i stik 1 er det bordets høje kort i følge fra esset, altså E, E K eller E K D i samme farve.',
+        'In Planning at trick 1 it is dummy’s top cards in a row from the ace: A, A K or A K Q in the same suit.',
+      ),
+    },
+    {
       id: 'taeller',
       title: tx('Hvordan tæller det?', 'How does it count?'),
       text: tx(
-        'Et rigtigt kort giver 10 XP første gang pr. opgave. Opgaverne står uden for dagens session og ændrer ikke niveauet.',
-        'A right card gives 10 XP the first time for each problem. The problems are outside the daily session and do not change your level.',
+        'Et rigtigt kort giver 10 XP første gang pr. opgave, og i Tæl spilføreren ned er det kortets plads, der tæller. Opgaverne står uden for dagens session og ændrer ikke niveauet.',
+        'A right card gives 10 XP the first time for each problem, and in Count declarer’s hand it is the location of the card that counts. The problems are outside the daily session and do not change your level.',
       ),
     },
   ],

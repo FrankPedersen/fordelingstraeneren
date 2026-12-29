@@ -13,7 +13,8 @@ from multiprocessing import get_context
 from forloeb import FORLOEB
 from kf import FARVER, RANG, facit, hp, kort, passer, r, regn, skriv, tal, trumf, opfyldt, laengde
 
-FARVE = [k for k in FORLOEB if k not in ('NT', 'NT2', '2NT')]
+SANS = ['NT', 'NT2', '2NT']
+FARVE = [k for k in FORLOEB if k not in SANS]
 # navn: (dig, faste kort pr. hånd, stikkene, hvad der er rigtigt)
 S = {
     # Tredje runde af F, hvor makker og spilfører er renonce: makker trumfer højt
@@ -49,23 +50,37 @@ S = {
                    ['WAF'], lambda R, F, T: all(k[0] == T for k in R)),
     'trumfskift-e': ('E', dict(E=[('F', ['Axxx', 'AKxx', 'AQxx', 'AJxx']), ('T', ['xxx', 'xx', 'x', 'Axx'])], N=[('F', ['x', 'xx']), ('T', ['xxx', 'Qxx', 'Jxx', 'xxxx'])]),
                      ['WxF'], lambda R, F, T: all(k[0] == T for k in R)),
+    # Makkers lange farve: din honnør er i vejen
+    'afblok-es': ('E', dict(W=[('F', ['KQJxx', 'KQTxx', 'KQJTx', 'KQJxxx'])], E=[('F', ['Ax'])], N=[('F', ['xxx', 'xx', 'Txx'])]),
+                  ['WKF*'], lambda R, F, T: all(k == F + 'A' for k in R)),
+    'afblok-k': ('E', dict(W=[('F', ['QJTxx', 'QJ9xx', 'QJTxxx'])], E=[('F', ['Kx'])], N=[('F', ['xxx', 'xx', 'xxxx'])]),
+                 ['WQF*'], lambda R, F, T: all(k == F + 'K' for k in R)),
+    'afblok-nej': ('E', dict(W=[('F', ['KQJxx', 'KQTxx', 'KQJx', 'KQTx'])], E=[('F', ['Ax', 'Axx'])], N=[('F', ['Txxx', 'Jxxx', 'JTx', 'J9xx', 'T9xx'])]),
+                   ['WKF*'], lambda R, F, T: all(k[1] != 'A' for k in R)),
+    # Sans: L er bordets lange farve uden toppen, og G er sidefarven med bordets eneste indkomst
+    'merrimac': ('E', dict(N=[('L', ['KQJxx', 'KQJxxx', 'KQTxxx', 'QJTxxx', 'KQxxxx', 'KQTxx', 'QJTxx']), ('G', ['Ax', 'Axx'])], E=[('L', ['Axx', 'Ax', 'Kxx', 'Axxx']), ('G', ['Kx', 'Kxx', 'KTx', 'Kxxx', 'KTxx', 'Qxx', 'QTx'])], W=[('F', ['xxxx', 'Jxxx', 'Txxx', 'Qxxx', 'QTxx', 'Jxxxx'])]),
+                 ['WxF'], lambda R, F, T: all(k[1] in 'KQ' for k in R)),
+    'merrimac-nej': ('E', None, None, lambda R, F, T: not any(k[1] in 'KQ' for k in R)),
 }
+S['merrimac-nej'] = ('E', S['merrimac'][1], S['merrimac'][2], S['merrimac-nej'][3])
+UDEN_TRUMF = {'afblok-es', 'afblok-k', 'afblok-nej', 'merrimac', 'merrimac-nej'}
 S['overtrumf'] = ('W', S['afslaa'][1], S['afslaa'][2], S['overtrumf'][3])
 
 
 def giv(rng, navn):
     dig, faste, manus, rigtigt = S[navn]
-    n = rng.choice(FARVE)
+    n = rng.choice(SANS if navn in UDEN_TRUMF else FARVE)
     fl = FORLOEB[n]
     T = trumf(fl['kontrakt'])
     F = rng.choice([f for f in FARVER if f != T])
+    G, L = rng.sample([f for f in FARVER if f not in (F, T)], 2)
     h = {p: [] for p in 'NESW'}
     laaste = {p: set() for p in h}
     frie = {f: [f + x for x in RANG] for f in FARVER}
     x_er = []
     for p, l in faste.items():
         for f, m in l:
-            f = F if f == 'F' else T
+            f = {'F': F, 'T': T, 'G': G, 'L': L}[f]
             m = rng.choice(m) if isinstance(m, list) else m
             for c in m:
                 if c == 'x':
@@ -78,7 +93,7 @@ def giv(rng, navn):
             laaste[p].add(f)
     fuld = sum(f == F for _, f in x_er) + sum(k[0] == F for v in h.values() for k in v) == 13
     for p, f in x_er:
-        v = [k for k in frie[f] if r(k) >= (0 if fuld and f == F else 4 + (f == F))]
+        v = [k for k in frie[f] if r(k) >= (0 if fuld and f == F else 4 + (f in (F, L)))]
         if not v:
             return None
         k = rng.choice(v)
@@ -92,7 +107,7 @@ def giv(rng, navn):
         rest = list(rest0)
         rng.shuffle(rest)
         ok = True
-        for k in sorted(rest, key=lambda k: k[0] not in (F, T)):
+        for k in sorted(rest, key=lambda k: k[0] not in (F, T, G, L)):
             v = [p for p in h if len(h[p]) < 13 and k[0] not in laaste[p]]
             if not v:
                 ok = False
@@ -101,8 +116,8 @@ def giv(rng, navn):
         if not ok or any(len(v) != 13 for v in h.values()):
             continue
         if k_['S']['hp'][0] <= hp(h['S']) <= k_['S']['hp'][1] and opfyldt(tal(h['S']), k_['S']) and opfyldt(tal(h['N']), k_['N']) and all(
-                opfyldt(tal(h[p]), {'pas': k_['pas']}) for p in 'EW'):
-            return n, fl, h, F, T, dig, manus, rigtigt
+                not k_.get('pas') or opfyldt(tal(h[p]), {'pas': k_['pas']}) for p in 'EW'):
+            return n, fl, h, F, T, dig, manus, (lambda R, F_, T_: rigtigt(R, F_, T_) and (navn != 'merrimac' or all(k[0] == G for k in R)))
     return None
 
 
