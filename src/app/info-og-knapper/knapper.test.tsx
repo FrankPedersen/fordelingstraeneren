@@ -90,7 +90,7 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: Hurtige svar': null,
       'Hjælp: Lynaflæsning': null,
     },
-    spilplan: { 'Hjælp: Spilplan': null, 'Hjælp: I dag': null, 'Hjælp: Vælg selv': null, 'Hjælp: Hvem har travlt?': ['Spillene', 'Tallene'], 'Hjælp: Avancerede teknikker': ['Hvad er det?', 'Hvordan tæller det?', 'Åbne kort', 'Hele spil'], 'Hjælp: Sådan tælles stikkene': null, 'Hjælp: Træk trumf eller vent?': ['Hvad øves?', 'Huskereglen', 'Hvornår trumfes der ikke?', 'Hvad er taber på taber?', 'Hvor kommer tallene fra?'], 'Hjælp: Indgange og blokader': ['Hvad øves?', 'Huskereglen', 'Hvad er et dyk?', 'Hvad er et sikkerhedsspil?', 'Hvor kommer tallene fra?'], 'Hjælp: Skvisskolen': ['Lektionerne', 'Fremgangen'], 'Hjælp: Hele spil': ['Spillet', 'Gæt', 'XP'], 'Hjælp: Tæl modspillerne ud': ['Spillet', 'Optællingen', 'Procenten'] },
+    spilplan: { 'Hjælp: Spilplan': null, 'Hjælp: I dag': null, 'Hjælp: Vælg selv': null, 'Hjælp: Hvem har travlt?': ['Spillene', 'Tallene'], 'Hjælp: Avancerede teknikker': ['Hvad er det?', 'Hvordan tæller det?', 'Åbne kort', 'Hele spil'], 'Hjælp: Sådan tælles stikkene': null, 'Hjælp: Træk trumf eller vent?': ['Hvad øves?', 'Huskereglen', 'Hvornår trumfes der ikke?', 'Hvad er taber på taber?', 'Hvor kommer tallene fra?'], 'Hjælp: Indgange og blokader': ['Hvad øves?', 'Huskereglen', 'Hvad er et dyk?', 'Hvad er et sikkerhedsspil?', 'Hvad er en trumfkup?', "Hvad er Morton's Fork?", 'Hvor kommer tallene fra?'], 'Hjælp: Skvisskolen': ['Lektionerne', 'Fremgangen'], 'Hjælp: Hele spil': ['Spillet', 'Gæt', 'XP'], 'Hjælp: Tæl modspillerne ud': ['Spillet', 'Optællingen', 'Procenten'] },
   };
   for (const [navn, forventet] of Object.entries(PLACERINGER)) {
     it(navn, async () => {

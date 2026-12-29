@@ -104,7 +104,12 @@ export function Blokade({ saved, update, start, onTilbage, loeser }: Props) {
               <span className="eyebrow">{TT.spilAf(indeks + 1, SPIL.length)}</span>
               {valgt === null ? (
                 <>
-                  <h2 className="sp-spm">{BT.spoergsmaal()}</h2>
+                  {f.foer && (
+                    <p>
+                      <SuitText text={tekst(f.foer)} />
+                    </p>
+                  )}
+                  <h2 className="sp-spm">{p.forspil ? BT.fortsaettes() : BT.spoergsmaal()}</h2>
                   <div className="sp-trumfsvar">
                     {f.valg.map((v, i) => (
                       <button key={i} type="button" className="btn" data-svar={i} onClick={() => svar(i)}>

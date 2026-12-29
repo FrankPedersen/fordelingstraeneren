@@ -8,7 +8,11 @@ kort (som trumf_kontrol.py). I stedet for kort kan en mulighed være {"dyk": far
 farven, lægges et lavt kort fra begge hænder. Facits plan skal holde kontrakten i mindst 75 % af fordelingerne; hver af de andre skal
 holde i højst 75 % og gå ned mindst dobbelt så ofte. Et sikkerhedsspil (type "sikkerhed") koster kun noget i skæve
 sidninger, så dér er kravet i stedet, at de andre holder mindst 8 procentpoint sjældnere (som rækkefølge af chancer i
-travlt.py). Dér betyder "DJ+" mindst knægten. --skriv gemmer tallene og en fordeling til "Spil spillet selv"."""
+travlt.py). Dér betyder "DJ+" mindst knægten.
+
+Trumfkup og Morton's Fork (docs/specs/SPEC-trumfkup-og-mortons-fork.md): "start" er Vests kort, før valget står, og "traek"
+er spilførernes kort i de næste stik, som er ens for alle planerne; de fulde stik gemmes som "forspil". "oest" er kort, Øst
+har, og "oest_antal" Østs længde i trumf. Ved trumfkup er kravet 70 %, fordi det er den eneste chance. --skriv gemmer tallene og en fordeling til "Spil spillet selv"."""
 import json, sys
 from pathlib import Path
 from endplay.types import Deal, Player, Denom, Card
@@ -68,15 +72,69 @@ def sikkerhed(p):
     return f
 
 
+def mod_honnoerer(p):
+    """Morton's Fork: trumfen trækkes, og kortet "mod" spilles fra Syd mod bordets K og D. Stikker Vest med esset, lægges et
+    lavt kort fra bordet, ellers kongen. "foer" er Nords og Syds kort i første stik."""
+    lille = p["mod"]
+    farve = lille[0]
+
+    def f(st):
+        h = st.turn()
+        if len(st.hist) < 4:
+            return [p["foer"][h]] if h in "NS" else []
+        if st.trick and st.trick[0][1] == lille:
+            if h != "N":
+                return []
+            return [farve + (st.h["N"][farve][-1] if any(c == farve + "A" for _, c in st.trick) else "K")]
+        if lille[1] not in st.h["S"][farve]:
+            return None
+        if h not in "NS":
+            return []
+        trumf = [t.TRUMF + c for c in st.h[h][t.TRUMF]]
+        if st.trick:
+            return trumf[:1] if h == "S" else trumf[-1:]
+        if st.h["E"][t.TRUMF] or st.h["W"][t.TRUMF]:
+            return trumf[:1]
+        return [lille] if h == "S" else None
+
+    return f
+
+
+def kast_og_knib(p):
+    """Nords og Syds kort i "foer" (det sidste er afkastet), og derefter knibning med damen fra bordet i farven "knib"."""
+    farve, n = p["knib"], 4 * len(p["foer"]["N"])
+
+    def f(st):
+        h, nr = st.turn(), len(st.hist)
+        if nr >= n + 4:
+            return None
+        if h not in "NS":
+            return []
+        if nr < n:
+            return [p["foer"][h][nr // 4]]
+        if h == "N":
+            return [farve + st.h["N"][farve][-1]]
+        return [farve + ("A" if any(c == farve + "K" for _, c in st.trick) else "Q")]
+
+    return f
+
+
 def plan(p):
     """Næste kort i håndens kø lægges, når det er lovligt; ellers vælges frit. Tomme køer: resten med åbne kort."""
     if "dyk" in p:
         return dyk(p["dyk"])
+    if "mod" in p:
+        return mod_honnoerer(p)
+    if "knib" in p:
+        return kast_og_knib(p)
 
     if any(c.endswith("+") for h in "NS" for c in p.get(h, [])):
         return sikkerhed(p)
 
     def f(st):
+        # Trumfer Øst foran Syd, er det kortene, der bestemmer: Syd trumfer over, og resten løses med åbne kort.
+        if any(h == "E" and c[0] == t.TRUMF and st.trick[0][0] in "NS" and st.trick[0][1][0] != t.TRUMF for h, c in st.trick):
+            return None
         tilbage = {h: [c for c in p.get(h, []) if c[1] in st.h[h][c[0]]] for h in "NS"}
         if not (tilbage["N"] or tilbage["S"]):
             return None
@@ -90,21 +148,60 @@ def plan(p):
 t.dds = dds
 
 
+def verden(spil, antal):
+    """Fordelingerne; ved trumfkup kun dem, der passer til de viste stik."""
+    if "start" not in spil:
+        yield from t.fordelinger(spil, antal)
+        return
+    T, vests = spil["kontrakt"][1], spil["start"]
+    fundet = 0
+    for h in t.fordelinger({**spil, "udspil": vests[0], "vest": vests[1:]}, 10**9):
+        oest = h["E"]
+        if len(oest[T]) == spil["oest_antal"] and all(c[1] in oest[c[0]] for c in spil["oest_har"]) and all(
+            len(oest[f]) >= sum(c[0] == f for c in vests) for f in {c[0] for c in vests}):
+            fundet += 1
+            yield h
+            if fundet == antal:
+                return
+
+
+def begynd(spil, h):
+    """Stillingen, hvor valget står. Efter Vests kort i "start" trækkes trumf som i "traek"; Øst bekender lavest og Vest kaster
+    sit laveste kort i den længste farve."""
+    st = t.St(h, "W", [], 0, []).play(spil["udspil"])
+    if "start" not in spil:
+        return st
+    vests, koe = spil["start"][1:], {q: list(spil["traek"][q]) for q in "NS"}
+    while vests or koe["N"] or koe["S"] or st.trick:
+        q = st.turn()
+        if q in "NS":
+            st = st.play(koe[q].pop(0))
+        elif q == "W" and not st.trick:
+            st = st.play(vests.pop(0))
+        else:
+            f = st.trick[0][1][0]
+            if not st.h[q][f]:
+                f = max((x for x in t.S if x != t.TRUMF), key=lambda x: len(st.h[q][x]))
+            st = st.play(f + st.h[q][f][-1])
+    return st
+
+
 def kontrol(spil, antal):
     t.TRUMF = "-" if spil["kontrakt"].endswith("NT") else spil["kontrakt"][1]
     t.KRAV = 6 + int(spil["kontrakt"][0])
     tal = [0] * len(spil["valg"])
     eksempel = None
-    for h in t.fordelinger(spil, antal):
-        st = t.St(h, "W", [], 0, []).play(spil["udspil"])
+    forspil = None
+    for h in verden(spil, antal):
+        st = begynd(spil, h)
         ud = [t.holder(st, plan(v), {}) for v in spil["valg"]]
         tal = [a + b for a, b in zip(tal, ud)]
         if eksempel is None and ud[spil["svar"]] and sum(ud) == 1:
-            eksempel = t.pbn(h)
+            eksempel, forspil = t.pbn(h), [c for _, c in st.hist[1:]]
     r = tal[spil["svar"]]
-    ok = r >= 0.75 * antal and eksempel is not None and all(
+    ok = r >= (0.7 if spil["type"] == "trumfkup" else 0.75) * antal and eksempel is not None and all(
         (r - n >= 0.08 * antal if spil["type"] == "sikkerhed" else n <= 0.75 * antal) and antal - n >= 2 * (antal - r) for i, n in enumerate(tal) if i != spil["svar"])
-    return ok, {"valg": tal, "af": antal}, eksempel
+    return ok, {"valg": tal, "af": antal}, eksempel, forspil
 
 
 if __name__ == "__main__":
@@ -117,12 +214,12 @@ if __name__ == "__main__":
     for spil in data["spil"]:
         if ids and spil["id"] not in ids:
             continue
-        ok, tal, eksempel = kontrol(spil, antal)
+        ok, tal, eksempel, forspil = kontrol(spil, antal)
         print("ok  " if ok else "FEJL", spil["id"], tal, flush=True)
         fejl += not ok
         if skriv and ok:
             # Filen læses igen, så flere kørsler med hver deres id kan skrive efter hinanden.
             data = json.loads(FIL.read_text(encoding="utf8"))
-            next(x for x in data["spil"] if x["id"] == spil["id"]).update(tal=tal, fordeling=eksempel)
+            next(x for x in data["spil"] if x["id"] == spil["id"]).update(tal=tal, fordeling=eksempel, **({"forspil": forspil} if "start" in spil else {}))
             FIL.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     sys.exit(1 if fejl else 0)

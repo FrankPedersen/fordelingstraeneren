@@ -10,7 +10,7 @@ export const BT = {
     {
       id: 'hvad',
       title: tx('Hvad øves?', 'What is practised?'),
-      text: tx('Rækkefølgen, så en lang farve kan løbe, også når den sidder skævt. Du er Syd og spilfører i 3NT, 6NT eller en udgang i farve.', 'The order of play that lets a long suit run, even when it breaks badly. You are South, declarer in 3NT, 6NT or a suit game.'),
+      text: tx('Rækkefølgen, så en lang farve kan løbe, også når den sidder skævt. Du er Syd og spilfører i en udgang eller en lilleslem.', 'The order of play that lets a long suit run, even when it breaks badly. You are South, declarer in a game or a small slam.'),
     },
     {
       id: 'regel',
@@ -28,11 +28,22 @@ export const BT = {
       text: tx('Farven spilles, så kontrakten også holder, når modpartens kort sidder skævt. Det kan koste et overstik, og i en parturnering er det ikke altid prisen værd.', "The suit is played so that the contract also makes when the defenders' cards break badly. It can cost an overtrick, and at matchpoints that is not always worth the price."),
     },
     {
+      id: 'trumfkup',
+      title: tx('Hvad er en trumfkup?', 'What is a trump coup?'),
+      text: tx('Bordet har ingen trumf til en knibning, så hånden trumfer sig ned på lige så mange trumfer som Øst. Til sidst spilles der ud fra bordet, og Øst må trumfe foran dig.', 'Dummy has no trump for a finesse, so declarer ruffs down to as many trumps as East. At the end the lead comes from dummy, and East has to ruff in front of you.'),
+    },
+    {
+      id: 'fork',
+      title: tx("Hvad er Morton's Fork?", "What is Morton's Fork?"),
+      text: tx('Der spilles et lavt kort mod konge og dame på bordet, mens et afkast er gemt. Vest har esset og kan stikke eller lægge lavt, og begge dele koster et stik.', 'A low card is led towards the king and queen in dummy while a discard is kept in reserve. West has the ace and can win or play low, and either choice costs a trick.'),
+    },
+    {
       id: 'tal',
       title: tx('Hvor kommer tallene fra?', 'Where do the numbers come from?'),
       text: tx('Hver plan er prøvet i tilfældige fordelinger af modpartens kort med bedste modspil. Resten af spillet er regnet med åbne kort, så tallene er lidt i spilførerens favør.', "Each plan is tried on random layouts of the defenders' cards against best defence. The rest of the play is computed with open cards, so the numbers favour declarer slightly."),
     },
   ],
+  fortsaettes: () => tx('Hvordan fortsættes der?', 'How do you continue?'),
   spoergsmaal: () => tx('Hvordan spilles de første stik?', 'How are the first tricks played?'),
   forkert: (s: string) => tx(`✗ Ikke her. Svaret er: ${s}.`, `✗ Not here. The answer is: ${s}.`),
 };
@@ -40,6 +51,8 @@ export const BT = {
 interface SpilTekst {
   /** Svarmulighederne i datafilens rækkefølge. */
   valg: Tekst[];
+  /** Det, der er vist eller spillet, før valget står. */
+  foer?: Tekst;
   hvorfor: Tekst;
 }
 
@@ -198,6 +211,60 @@ export const SPILTEKST: Record<string, SpilTekst> = {
       t('♦E, derefter ♦5 mod ♦B på bordet', 'The ♦A, then the ♦5 towards the ♦J in dummy'),
     ],
     hvorfor: t('Der er otte sikre stik, og ruderne skal give ét mere. Har Vest ♦D, bliver ♦B et stik. Har Øst ♦D, vinder den over ♦B, og bagefter giver en knibning mod ♦10 resten. Derfor holder kontrakten, uanset hvordan ruderne sidder. ♦E og ♦K kan gå ned, når Øst har mindst fire ruder med ♦D og ♦10.', 'There are eight sure tricks, and the diamonds must provide one more. If West has the ♦Q, the ♦J becomes a trick. If East has the ♦Q, it beats the ♦J, and the ♦10 can be finessed later. So the contract makes however the diamonds lie. The ♦A and ♦K can fail when East has at least four diamonds with the ♦Q and ♦10.'),
+  },
+  t01: {
+    foer: t('Vest tager ♦E, ♦K og ♦D og skifter til ♣3, som du vinder med ♣E. Du spiller ♠E og ♠K, og Vest bekender ikke anden gang. Øst har ♠B og én ♠ mere tilbage.', 'West cashes the ♦A, ♦K and ♦Q and switches to the ♣3, which you win with the ♣A. You play the ♠A and ♠K, and West shows out the second time. East has the ♠J and one more ♠ left.'),
+    valg: [
+      t('♥E og ♥K, derefter en ♥ trumfet på hånden', 'The ♥A and ♥K, then a ♥ ruffed in hand'),
+      t('♣K og en ♣ trumfet på hånden, derefter ♥E og endnu en ♣ trumfet', 'The ♣K and a ♣ ruffed in hand, then the ♥A and another ♣ ruffed'),
+      t('♠D, og Øst får stik på ♠B', 'The ♠Q, letting East win the ♠J'),
+    ],
+    hvorfor: t('Der er ikke råd til at tabe til ♠B, og bordet har ingen ♠ til en knibning. Du har fire ♠ mod Østs to og skal ned på to ved at trumfe to ♣. Bagefter skal der spilles ud fra bordet. Det kræver alle tre indgange, ♣K, ♥E og ♥K, så hver af dem skal bruges til noget. Tages ♥E og ♥K i træk, mangler der én. Det hedder en trumfkup, og den går kun ned, når Øst er for kort i ♣ eller ♥.', 'You cannot afford to lose to the ♠J, and dummy has no ♠ for a finesse. You have four ♠ against the two that East holds and must come down to two by ruffing two ♣. After that the lead must come from dummy. This takes all three entries, the ♣K, ♥A and ♥K, so each must do a job. If the ♥A and ♥K are cashed in a row, one is missing. This is a trump coup, and it fails only when East is too short in ♣ or ♥.'),
+  },
+  t02: {
+    foer: t('Vest tager ♦E, ♦K og ♦D og skifter til ♣3, som du vinder med ♣E. Du spiller ♥E og ♥K, og Vest bekender ikke anden gang. Øst har ♥B og én ♥ mere tilbage.', 'West cashes the ♦A, ♦K and ♦Q and switches to the ♣3, which you win with the ♣A. You play the ♥A and ♥K, and West shows out the second time. East has the ♥J and one more ♥ left.'),
+    valg: [
+      t('♣K og ♣D, hvor en ♠ kastes på ♣D', 'The ♣K and ♣Q, throwing a ♠ on the ♣Q'),
+      t('♥D, og Øst får stik på ♥B', 'The ♥Q, letting East win the ♥J'),
+      t('♣K, derefter ♣D trumfet på hånden, ♠E og endnu en ♣ trumfet', 'The ♣K, then the ♣Q ruffed in hand, the ♠A and another ♣ ruffed'),
+    ],
+    hvorfor: t('Der er stik nok, men du har for mange ♥: fire mod Østs to. Derfor trumfes to ♣, også selv om den ene er ♣D. Bordets indgange er ♣K, ♠E og ♠K, og den sidste bruges til at spille ud fra bordet, når I begge kun har to ♥. Kastes en ♠ på ♣D, er der ikke indgange nok til to trumfninger. Når det trumfede kort selv er højt, hedder det en Grand Coup.', 'There are tricks enough, but you have too many ♥: four against the two that East holds. So two ♣ are ruffed, even though one of them is the ♣Q. The entries to dummy are the ♣K, ♠A and ♠K, and the last one is used to lead from dummy when you and East both have just two ♥. If a ♠ is thrown on the ♣Q, there are not enough entries for two ruffs. When the card you ruff is itself a winner, it is called a Grand Coup.'),
+  },
+  t03: {
+    foer: t('Vest tager ♦E, ♦K og ♦D og skifter til ♣3, som du vinder med ♣E. Du spiller ♠E og ♠K, og Vest bekender ikke anden gang. Øst har ♠B og én ♠ mere tilbage.', 'West cashes the ♦A, ♦K and ♦Q and switches to the ♣3, which you win with the ♣A. You play the ♠A and ♠K, and West shows out the second time. East has the ♠J and one more ♠ left.'),
+    valg: [
+      t('♣K og derfra en knibning i ♠', 'The ♣K, then a ♠ finesse from dummy'),
+      t('♣K og en ♣ trumfet på hånden', 'The ♣K and a ♣ ruffed in hand'),
+      t('♠D, og Øst får stik på ♠B', 'The ♠Q, letting East win the ♠J'),
+    ],
+    hvorfor: t('Bordet har stadig en ♠, så ♠B fanges med en almindelig knibning. ♣K er bordets eneste indgang. Trumfes en ♣, er du tilbage på hånden og kan ikke komme til bordet igen. En trumfkup er kun nødvendig, når bordet ikke har flere trumfer.', 'Dummy still has a ♠, so a simple finesse catches the ♠J. The ♣K is the only entry to dummy. If a ♣ is ruffed, you are back in hand and cannot reach dummy again. A trump coup is needed only when dummy has run out of trumps.'),
+  },
+  m01: {
+    foer: t('Meldingerne har vist, at Vest har ♣E.', 'The auction has shown that West has the ♣A.'),
+    valg: [
+      t('♥E med det samme, hvor en ♣ kastes', 'The ♥A at once, throwing a ♣'),
+      t('Udspillet trumfes, trumfen trækkes, og ♣4 spilles mod bordet', 'Ruff the lead, draw trumps and lead the ♣4 towards dummy'),
+      t('♥E med det samme, hvor en ♦ kastes, derefter knibning i ♦', 'The ♥A at once, throwing a ♦, then a ♦ finesse'),
+    ],
+    hvorfor: t("♥E giver ét afkast, og det skal vente, til Vest har valgt. Stikker Vest med ♣E, er ♣K og ♣D begge høje, og du kan kaste to ♦ på ♣D og ♥E. Lægger Vest lavt, vinder ♣K, og din sidste ♣ kastes på ♥E. Så tabes højst en ♦. Det hedder Morton's Fork: begge valg koster Vest et stik. Kastes en ♣ straks, kan bordet ikke nås igen, når Vest har taget ♣E. Kastes en ♦, afhænger kontrakten af ♦K.", "The ♥A gives one discard, and it must wait until West has chosen. If West wins the ♣A, the ♣K and ♣Q are both good, and you can throw two ♦ on the ♣Q and ♥A. If West plays low, the ♣K wins, and your last ♣ goes on the ♥A. Then at most one ♦ is lost. This is Morton's Fork: either choice costs West a trick. If a ♣ is thrown at once, dummy cannot be reached again after West has won the ♣A. If a ♦ is thrown, the contract depends on the ♦K."),
+  },
+  m02: {
+    foer: t('Meldingerne har vist, at Vest har ♣E.', 'The auction has shown that West has the ♣A.'),
+    valg: [
+      t('♠E og ♠K, hvor en ♣ kastes', 'The ♠A and ♠K, throwing a ♣'),
+      t('♠E og ♠K, hvor en ♦ kastes, derefter knibning i ♦', 'The ♠A and ♠K, throwing a ♦, then a ♦ finesse'),
+      t('♠E, trumfen trækkes, og ♣4 spilles mod bordet', 'The ♠A, draw trumps and lead the ♣4 towards dummy'),
+    ],
+    hvorfor: t("Afkastet på ♠K skal vente, til Vest har valgt. Stikker Vest med ♣E, kastes to ♦ på ♣D og ♠K, og ♦K betyder ikke noget. Lægger Vest lavt, vinder ♣K, og din sidste ♣ kastes på ♠K. Så tabes højst en ♦. Det er en Morton's Fork. Kastes en ♣ straks, kan bordet ikke nås igen. Kastes en ♦, afhænger kontrakten af ♦K.", "The discard on the ♠K must wait until West has chosen. If West wins the ♣A, two ♦ go on the ♣Q and ♠K, and the ♦K does not matter. If West plays low, the ♣K wins, and your last ♣ goes on the ♠K. Then at most one ♦ is lost. This is Morton's Fork. If a ♣ is thrown at once, dummy cannot be reached again. If a ♦ is thrown, the contract depends on the ♦K."),
+  },
+  m03: {
+    foer: t('Meldingerne har vist, at Vest har ♣E.', 'The auction has shown that West has the ♣A.'),
+    valg: [
+      t('♥E og ♥K, hvor en ♦ kastes', 'The ♥A and ♥K, throwing a ♦'),
+      t('♥E, trumfen trækkes, og ♣4 spilles mod bordet', 'The ♥A, draw trumps and lead the ♣4 towards dummy'),
+      t('♥E og ♥K, hvor en ♣ kastes', 'The ♥A and ♥K, throwing a ♣'),
+    ],
+    hvorfor: t("Du kan tabe tre ♦ og ♣E, og det er ét stik for meget. Her er der ikke tid til en Morton's Fork: stikker Vest med ♣E, tager modparten de tre ♦ med det samme. Derfor kastes en ♦ nu, og så tabes præcis tre stik. Kastes en ♣, tabes der stadig tre ♦ og ♣E.", "You can lose three ♦ and the ♣A, and that is one trick too many. There is no time for Morton's Fork here: if West wins the ♣A, the opponents cash three ♦ at once. So a ♦ is thrown now, and exactly three tricks are lost. If a ♣ is thrown, three ♦ and the ♣A are still lost."),
   },
   v04: {
     valg: [

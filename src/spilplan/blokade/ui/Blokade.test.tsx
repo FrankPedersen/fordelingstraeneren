@@ -23,7 +23,7 @@ describe('Indgange og blokader: skærmen', () => {
   it('kortet viser fremgang og åbner det første uløste spil', () => {
     const aabn = vi.fn();
     render(<BlokadeKort saved={{ ...defaultSpSaved(), blokade: [SPIL[0].id] }} onAabn={aabn} />);
-    expect(screen.getByText('1 af 21 løst')).toBeTruthy();
+    expect(screen.getByText('1 af 27 løst')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fortsæt med spil 2' }));
     expect(aabn).toHaveBeenCalledWith(1);
   });
@@ -62,6 +62,18 @@ describe('Indgange og blokader: skærmen', () => {
     expect(container.querySelectorAll('.wide-right .sp-note')).toHaveLength(3);
   });
 
+  it('trumfkup viser de stik, der er spillet, og kun de kort, der er tilbage', () => {
+    const start = SPIL.findIndex((p) => p.id === 't01');
+    const { container } = brug(defaultSpSaved(), start);
+    expect(container.textContent).toContain('Øst har ♠B og én ♠ mere tilbage.');
+    expect(screen.getByText('Hvordan fortsættes der?')).toBeTruthy();
+    expect(container.querySelector('.sp-vest')!.textContent).toContain('7 kort');
+    fireEvent.click(svarknap(SPIL[start].svar));
+    fireEvent.click(screen.getByRole('button', { name: 'Spil spillet selv' }));
+    expect(screen.getByText('Syd skal spille et kort')).toBeTruthy();
+    expect(container.querySelectorAll('.sp-syd button')).toHaveLength(7);
+  });
+
   it('spillet kan spilles selv', async () => {
     const p = SPIL[0];
     const { container } = brug(defaultSpSaved());
@@ -73,8 +85,8 @@ describe('Indgange og blokader: skærmen', () => {
   }, 30000);
 
   it('løste spil overlever en indlæsning', () => {
-    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), blokade: ['k01', 'x', 'v03', 'd04', 's03'] });
-    expect(saved.blokade).toEqual(['k01', 'v03', 'd04', 's03']);
+    const { saved, problems } = readSpSaved({ ...defaultSpSaved(), blokade: ['k01', 'x', 'v03', 'd04', 's03', 't01', 'm03'] });
+    expect(saved.blokade).toEqual(['k01', 'v03', 'd04', 's03', 't01', 'm03']);
     expect(problems.length).toBeGreaterThan(0);
   });
 });
