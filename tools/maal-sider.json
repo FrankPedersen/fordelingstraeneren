@@ -27,6 +27,9 @@
     {"navn": "Spil spillet selv", "sti": "#spilplan", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start med spil"}, {"klik": "button.btn", "tekst": "Træk trumf nu"}, {"klik": "button.btn", "tekst": "Spil spillet selv"}]},
     {"navn": "Tæl modspillerne ud, stik", "sti": "#spilplan", "klik": ["button[data-optaelling=o05]"], "vent": "button.btn.primary"},
     {"navn": "Tæl modspillerne ud, stop", "sti": "#spilplan", "klik": ["button[data-optaelling=o05]", {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}, {"klik": "button.btn.primary", "tekst": "Næste stik"}], "vent": "input[type=number]"},
+    {"navn": "BridgeMentor, oversigt", "sti": "#spilplan/bridgementor", "vent": "button.sp-talfelt"},
+    {"navn": "BridgeMentor, plan", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "1"}], "vent": "button.bm-svar"},
+    {"navn": "BridgeMentor, spil med stop", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "3"}, "button.bm-svar", {"klik": "button.btn", "tekst": "Spil kortene"}, {"klik": "button.sp-spilkort[aria-label='♠2']"}, {"klik": "button.sp-spilkort[aria-label='♠E']:not([disabled])"}, {"klik": "button.btn", "tekst": "Hint 1"}], "vent": ".bm-stop"},
     {"navn": "en ⓘ åben", "sti": "#fordeling", "klik": ["button.info-btn"], "vent": "button.info-btn[aria-expanded=true]"}
   ]
 }
