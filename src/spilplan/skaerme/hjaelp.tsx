@@ -146,6 +146,12 @@ export function visOpgave(
   );
 }
 
+/** Facit skjuler Vest og Øst, til de vises (SPEC-udspil-og-skjulte-haender.md). */
+export function visAlleHaender() {
+  const k = screen.queryByRole('button', { name: /^(Vis alle fire hænder|Show all four hands)$/ });
+  if (k) fireEvent.click(k);
+}
+
 export const knap = (name: string | RegExp) => screen.queryByRole('button', { name });
 export const klik = (name: string | RegExp) => fireEvent.click(knapEllerSporkort(name));
 

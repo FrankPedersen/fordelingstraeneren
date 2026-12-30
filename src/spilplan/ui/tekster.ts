@@ -93,6 +93,9 @@ const DA = {
   tempoet: 'Tempoet',
   pointen: 'Pointen',
   alleFireHaender: 'Alle fire hænder',
+  haenderne: 'Hænderne',
+  skjultNote: 'Vest og Øst er skjult, til spillet er spillet til ende.',
+  visAlle: 'Vis alle fire hænder',
   omTallene: 'Om tallene',
   naeste: 'Næste opgave',
 
@@ -159,7 +162,7 @@ const DA = {
 
   hjaelp: {
     skaerm:
-      'Spilplan træner regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Facit viser regnskabet farve for farve, kilderne med chancer fra Farvebehandlings løser og dobbeltdummy med alle fire hænder.',
+      'Spilplan træner regnskabet før første stik: de sikre stik i sans, trumfhåndens tabere i farve og kilden til det manglende stik. Facit viser regnskabet farve for farve, kilderne med chancer fra Farvebehandlings løser og dobbeltdummy; Vest og Øst er skjult, til spillet er spillet til ende, eller de vises.',
     iDag: 'Dagens session har fire opgaver, én af hver type i tilfældig rækkefølge. En hånd, der gik galt, kommer igen til repetition efter 1, 2, 4, 8 og 16 dage. Sessionen tæller i din streak, når status vises.',
     vaelgSelv:
       'Fire opgaver af den type, du trykker på. Første gang Tæl stikkene, Tæl taberne og Find kilden trænes, er første opgave en fast øvehånd. Sessionerne i Vælg selv giver også XP og tæller i streaken.',
@@ -248,6 +251,9 @@ const EN: Tekster = {
   tempoet: 'Tempo',
   pointen: 'The point',
   alleFireHaender: 'All four hands',
+  haenderne: 'The hands',
+  skjultNote: 'West and East are hidden until the deal is played to the end.',
+  visAlle: 'Show all four hands',
   omTallene: 'About the numbers',
   naeste: 'Next task',
 
@@ -310,7 +316,7 @@ const EN: Tekster = {
 
   hjaelp: {
     skaerm:
-      'Game plan trains the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. The solution shows the count suit by suit, the sources with odds from the Suit combinations solver and double dummy with all four hands.',
+      'Game plan trains the count before the first trick: the sure tricks in notrump, the trump hand’s losers in a suit contract and the source of the missing trick. The solution shows the count suit by suit, the sources with odds from the Suit combinations solver and double dummy; West and East are hidden until the deal is played to the end or they are shown.',
     iDag: 'Today’s session has four tasks, one of each type in random order. A hand that went wrong comes back for review after 1, 2, 4, 8 and 16 days. The session counts in your streak when the status is shown.',
     vaelgSelv:
       'Four tasks of the type you tap. The first time Count the tricks, Count the losers and Find the source are trained, the first task is a fixed practice deal. Sessions of one type also give XP and count in the streak.',

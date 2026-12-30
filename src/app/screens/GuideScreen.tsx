@@ -252,8 +252,8 @@ function sections(): Section[] {
               ),
               // Øvelse 8, Find udspillet (SPEC-modspil-v2.md, trin 3).
               tx(
-                'Øvelse 8, Find udspillet, viser din hånd som Vest og meldeforløbet, men ikke bordet, fordi det er udspillet. Svaret er farven på niveau 1–2 og fra niveau 3 kortet efter profilens udspilsregel; der er ingen "Kan ikke afgøres".',
-                `Exercise 8, Find the lead, shows your hand as West and the bidding, but not dummy, because it is the opening lead. The answer is the suit at levels 1–2 and from level 3 the card by your profile's lead rule; there is no "Can't tell".`,
+                'Øvelse 8, Find udspillet, viser din hånd som Vest og meldeforløbet, men ikke bordet, fordi det er udspillet. Svaret er farven på niveau 1–2 og fra niveau 3 kortet efter profilens udspilsregel; der er ingen "Kan ikke afgøres". Kortet Find udspillet på sporets forside giver fire udspil efter hinanden på et valgt niveau.',
+                `Exercise 8, Find the lead, shows your hand as West and the bidding, but not dummy, because it is the opening lead. The answer is the suit at levels 1–2 and from level 3 the card by your profile's lead rule; there is no "Can't tell". The Find the lead card on the track page gives four leads in a row at a chosen level.`,
               ),
               tx(
                 'Facit i Find udspillet er regnet med dobbeltdummy på 100 fordelinger af de tre andre hænder, der passer med meldingerne, efter metoden i Bird og Anthias\' Winning Notrump Leads og Winning Suit Contract Leads. Tabellen viser pr. farve middelstik til modspillet og chancen for at sætte kontrakten, og det bedste udspil giver flest stik i gennemsnit (som i parturnering). Farver under 0,1 stik fra den bedste er lige gode og alle rigtige; fra niveau 3 er det profilens kort i de farver. Et forkert svar viser, hvad det koster i stik i snit.',
@@ -316,8 +316,8 @@ function sections(): Section[] {
                 'A wrong or half-right answer puts the hand in the review deck, and it comes back after 1, 2, 4, 8 and 16 days. Right gives 10 XP and half right 5 XP; Game plan has no levels.',
               ),
               tx(
-                'Facit viser regnskabet farve for farve, kilderne med chancen for ét og to stik mere fra Farvebehandlings løser, alle fire hænder og dobbeltdummy på 50 fordelinger af Øst–Vests kort. Om tallene forklarer, hvad tallene ikke regner med.',
-                'The solution shows the count suit by suit, the sources with the odds of one and two more tricks from the Suit combinations solver, all four hands and double dummy on 50 deals of the East–West cards. About the numbers explains what the numbers do not take into account.',
+                'Facit viser regnskabet farve for farve, kilderne med chancen for ét og to stik mere fra Farvebehandlings løser, hænderne og dobbeltdummy på 50 fordelinger af Øst–Vests kort. Vest og Øst er skjult, til spillet er spillet til ende, eller Vis alle fire hænder er trykket. Om tallene forklarer, hvad tallene ikke regner med.',
+                'The solution shows the count suit by suit, the sources with the odds of one and two more tricks from the Suit combinations solver, the hands and double dummy on 50 deals of the East–West cards. West and East are hidden until the deal is played to the end or Show all four hands is pressed. About the numbers explains what the numbers do not take into account.',
               ),
               tx('Eksport og import ligger under Spilplan → Indstillinger.', 'Export and import are under Game plan → Settings.'),
             ]}

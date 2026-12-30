@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../../i18n';
 import { kildeTekst } from '../model/forklaring';
 import { bogensOpgave, haandFacit, type OpgaveNr, type OpgaveRef } from '../model/opgaver';
-import { BOG_TYPE, bogRef, celler, data, etiket, foer, holder, opgaveFra, opgaveRef, raekker, visOpgave } from './hjaelp';
+import { BOG_TYPE, bogRef, celler, data, etiket, foer, holder, opgaveFra, opgaveRef, raekker, visOpgave, visAlleHaender } from './hjaelp';
 
 /*
  * Accepttest 6 i SPEC-spilplan.md, trin 3: de fire rettelser fra gennemgangen af session 2c (Franks svar 4. december
@@ -60,6 +60,7 @@ function alle(): OpgaveRef[] {
 function visFacit(nr: OpgaveNr, ref: OpgaveRef) {
   const o = ref.liste === 'faste' ? bogensOpgave(nr as 1 | 2 | 3, data()) : opgaveFra(nr, ref);
   visOpgave(o, { svar: nr === 3 ? { farver: [] } : { tal: 0 } });
+  visAlleHaender();
   return o;
 }
 

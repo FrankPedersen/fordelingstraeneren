@@ -1363,6 +1363,8 @@ async function tjekSpilplan() {
     await ingenOverlap(s, navn);
     // Alle fire hænder i venstre spalte i facit for opgave 1–3; etiketten kendes kun på dansk, før 3b har skrevet teksterne.
     if (facit && sprog === 'da' && (await s.kør(`document.querySelector('[data-opgavetype]').dataset.opgavetype !== '0'`))) {
+      // Vest og Øst er skjult, til de vises.
+      await s.kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Vis alle fire hænder')?.click()`);
       const iVenstre = await s.kør(`(() => {
         // HTML'en følger rækkefølgen ved 390 px, så hænderne placeres med CSS; derfor måles kassen mod venstre spalte.
         const e = [...document.querySelectorAll('[data-opgavetype] *')].find((x) => [...x.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() === 'Alle fire hænder'));
