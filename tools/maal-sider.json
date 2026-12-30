@@ -11,6 +11,7 @@
     {"navn": "De 10 hyppigste, forside", "sti": "#farvebehandling/hyppigste", "vent": ".un-liste button"},
     {"navn": "De 10 hyppigste, gennemgang", "sti": "#farvebehandling/situation-2", "klik": [{"klik": ".un-styring .btn", "tekst": "Helt stik"}], "vent": ".un-felt .un-kort"},
     {"navn": "De 10 hyppigste, nr. 11 til 15", "sti": "#farvebehandling/situation-12", "vent": ".un-sits button"},
+    {"navn": "De 10 hyppigste, nr. 16 til 20", "sti": "#farvebehandling/situation-18", "vent": ".un-sits button"},
     {"navn": "De 10 hyppigste, Spil selv", "sti": "#farvebehandling/situation-5", "klik": [{"klik": ".un-skift .un-chip", "tekst": "Spil selv"}, {"klik": ".un-spilbar button"}], "vent": ".un-felt .un-kort"},
     {"navn": "De 10 hyppigste, Spørg mig", "sti": "#farvebehandling/spoerg-mig", "klik": ["button.un-plan"], "vent": ".un-styring"},
     {"navn": "De 10 hyppigste, resultatet", "sti": "#farvebehandling/spoerg-mig", "klik": ["button.un-plan", ".un-svar .btn.primary", "button.un-plan", ".un-svar .btn.primary", "button.un-plan", ".un-svar .btn.primary", "button.un-plan", ".un-svar .btn.primary", "button.un-plan", ".un-svar .btn.primary"], "vent": ".un-resultat"},

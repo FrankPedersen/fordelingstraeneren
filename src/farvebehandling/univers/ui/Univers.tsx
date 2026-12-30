@@ -170,18 +170,25 @@ function Forside({ saved, igang, onSpoerg }: { saved: FbSaved; igang: boolean; o
             {TU.blivSpurgt(igang)}
           </button>
         </section>
-        {PAKKER.slice(1).map((pakke) => {
-          const [fra, til] = numrene(pakke);
-          return (
-            <section key={fra} className="card un-kort-luft" aria-labelledby={`un-pakke-${fra}`}>
-              <h2 id={`un-pakke-${fra}`}>{TU.naestePakke(fra, til)}</h2>
-              <p>{TU.pakkeIntro()}</p>
-              <Liste saved={saved} pakke={pakke} />
-            </section>
-          );
-        })}
+        <Pakkekort saved={saved} pakke={PAKKER[1]} intro />
+      </div>
+      <div className="un-flere">
+        {PAKKER.slice(2).map((pakke) => (
+          <Pakkekort key={pakke[0].id} saved={saved} pakke={pakke} />
+        ))}
       </div>
     </div>
+  );
+}
+
+function Pakkekort({ saved, pakke, intro }: { saved: FbSaved; pakke: (typeof PAKKER)[number]; intro?: boolean }) {
+  const [fra, til] = numrene(pakke);
+  return (
+    <section className="card un-kort-luft" aria-labelledby={`un-pakke-${fra}`}>
+      <h2 id={`un-pakke-${fra}`}>{TU.pakken(fra, til)}</h2>
+      {intro && <p>{TU.pakkeIntro()}</p>}
+      <Liste saved={saved} pakke={pakke} />
+    </section>
   );
 }
 

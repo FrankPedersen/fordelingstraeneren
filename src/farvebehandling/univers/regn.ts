@@ -91,11 +91,13 @@ export const FAMILIER: Record<string, Familie> = {
   'ni-kort': { kort: { 'AKJ/': 0, 'AJ/K': 0, 'KJ/A': 0, 'AK/J': 0 }, antal: [9, 9] },
   'damen-loeber': { kort: { 'QJ/A': 12 }, loeb: true },
   'dame-ti': { kort: { 'Q/': 10 } },
-  // Uden for pakkerne: de næste i rækken.
-  'K 10': { kort: { 'K/': 10 } },
-  'K 10 over for B': { kort: { 'K/J': 10 } },
-  'E over for D 10': { kort: { 'Q/A': 10 }, top: true },
-  'E D 10': { kort: { 'AQ/': 10 } },
+  'konge-ti': { kort: { 'K/': 10 } },
+  'konge-ti-knaegt': { kort: { 'K/J': 10 } },
+  'es-saa-ti': { kort: { 'Q/A': 10 }, top: true },
+  'es-ti-knaegt': { kort: { 'A/J': 10 } },
+  'es-dame-ti': { kort: { 'AQ/': 10 } },
+  // Uden for pakkerne: den næste i rækken.
+  'E K over for B': { kort: { 'J/AK': 11 }, top: true },
 };
 
 const BOGSTAV: Record<number, string> = { 14: 'A', 13: 'K', 12: 'Q', 11: 'J', 10: 'T' };

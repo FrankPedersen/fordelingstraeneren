@@ -36,10 +36,10 @@ function kontrol(h: Haender, alle: readonly Stik[]) {
 }
 
 describe('pakken', () => {
-  it('har 10 og 5 situationer i hyppighedens orden, og ingen anden familie er hyppigere', () => {
+  it('har 10, 5 og 5 situationer i hyppighedens orden, og ingen anden familie er hyppigere', () => {
     const h = tal.hyppighed as Record<string, number>;
-    expect(PAKKER.map((p) => p.length)).toEqual([10, 5]);
-    expect(new Set(SITUATIONER.map((s) => s.id)).size).toBe(15);
+    expect(PAKKER.map((p) => p.length)).toEqual([10, 5, 5]);
+    expect(new Set(SITUATIONER.map((s) => s.id)).size).toBe(20);
     const raekke = SITUATIONER.map((s) => h[s.id]);
     expect(raekke).toEqual([...raekke].sort((a, b) => b - a));
     const andre = Object.keys(h).filter((id) => !SITUATIONER.some((s) => s.id === id));
@@ -144,6 +144,8 @@ describe('tallene', () => {
     ['Q432', 'K765', 2, 'N>-,N>K'],
     ['A432', 'QJT6', 4, 'S=Q!'],
     ['432', 'QT65', 1, 'N>T*'],
+    ['A432', 'QT65', 3, 'N=A,N>T*'],
+    ['32', 'AQT54', 4, 'N>T*'],
   ] as const)('er løserens: %s / %s, %i stik', (nord, syd, maal, plan) => {
     const { bedst, planer } = chancer({ nord, syd, maal }, [plan]);
     const gemt = farver[`${nord}/${syd}:${maal}`];

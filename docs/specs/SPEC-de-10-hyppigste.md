@@ -5,8 +5,8 @@ Franks ønske og valg 29. december 2026 (regel, liste, skitse og "Byg og sæt li
 ## Hvad der bygges
 
 - **Boksen:** fanen Træning får kortet "De 10 hyppigste". Fra 1000 px står det til højre for det nuværende indhold, under 1000 px lige efter "I dag". Selvvalgt, Analyse og resten af Træning er uændret.
-- **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et kort med den næste pakke (nr. 11 til 15).
-- **Gennemgangen** (`#farvebehandling/situation-1` … `-15`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
+- **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et kort for hver af de næste pakker (nr. 11 til 15 og nr. 16 til 20).
+- **Gennemgangen** (`#farvebehandling/situation-1` … `-20`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
 - **Spil selv** står på gennemgangens bord ved siden af Vis mig (Franks valg 29. december 2026; se nedenfor).
 - **Spørg mig** (`#farvebehandling/spoerg-mig`): runder på 5 spørgsmål med et resultat til sidst (se "Korte runder"). Hvert spørgsmål har én farve, ét mål og tre planer. Efter svaret vises chancen for alle tre, og stikket spilles med animation.
 - Senere pakker (+5 eller +10, op til 100) lægges ind som data; skærmene ændres ikke.
@@ -36,8 +36,13 @@ Samme mål og samme plan er én situation, også når et kort eller to er anderl
 | 13 | Top farven med 9 kort | E K B, 9 kort | 3,4 % |
 | 14 | Lad damen løbe | D B 10 over for E | 2,7 % |
 | 15 | 10'eren før damen | D 10 | 2,1 % |
+| 16 | 10'eren før kongen | K 10 | 2,0 % |
+| 17 | Knibning med 10'eren | K 10 over for B | 2,0 % |
+| 18 | Esset først, så mod 10'eren | E over for D 10 | 1,9 % |
+| 19 | 10'eren før esset | E 10 over for B | 1,3 % |
+| 20 | 10'eren først, så damen | E D 10 | 1,2 % |
 
-Uden for pakkerne: K 10 2,0 %, K 10 over for B 2,0 %, E over for D 10 1,9 %, E D 10 1,2 %.
+Uden for pakkerne er den næste E K over for B med 1,0 %.
 
 Ændringer i forhold til udkastet, Frank så 29. december: "E over for D", "E over for B" og "K over for D" er hyppigere end tre af udkastets situationer. 9 kort nævnes i nr. 4 som undtagelsen.
 
@@ -48,6 +53,15 @@ Uden for pakkerne: K 10 2,0 %, K 10 over for B 2,0 %, E over for D 10 1,9 %, E D
 - Pakken er åben fra begyndelsen. Låsen fra første version er fjernet, så indholdet kan ses. Fremgangskortet går først videre til nr. 11, når de 10 er lært, og Spørg mig spørger kun i de situationer, der er set (ellers i de 10 første).
 - Nr. 15 har 4 3 2 over for D 10 7 6 5 med målet 3 stik som eksempel. Med D 10 6 5 og målet 1 stik er det i én sidning (Vest har esset og kongen alene) bedre at lade et stik gå, før der spilles mod damen, så den enkle plan er ikke helt den bedste dér.
 - Planerne har to nye tegn: `N>T*` (en honnør fra Øst tages med det billigste kort, der slår den; ellers småt) og `S=Q!` (damen løber, og dækker Vest, tages den med det højeste kort). `ThirdRule.else` i løseren kan derfor være `cover`; bankens linjer bruger det ikke, og `LINES_VERSION` er uændret.
+
+## Nr. 16 til 20 (Franks "ja tak" 30. december 2026)
+
+- Pakken er fem farver med 10'eren. Alle klasser er grupperet igen efter mål og plan, og rækkefølgen er regnet med samme regel.
+- **Udeladt:** K 10 over for D og D 10 over for K (tilsammen 1,5 %), fordi planen skifter med målet. Med 8 kort og 2 stik som mål er småt til kongen først bedst (78,3 mod 75,4 %), med 3 stik småt til damen (40,1 mod 33,9 %), og flest stik i snit giver småt til 10'eren. Med 8 kort og 2 stik er det desuden nr. 9. E 10 alene og K D B delt er udeladt af samme grund som i pakken før.
+- **Nuancer i samme familie:** K 10 over for B med 7 kort og målet 2 stik er 1 procentpoint bedre med småt mod kongen først (69,0 mod 67,8 %); det står i Hvorfor. E D 10 6 5 over for 4 3 2 med målet 4 stik er lidt bedre med damen først (65,6 mod 62,7 %), altså nr. 1's plan, så eksemplet og Gælder også bruger kun kort, hvor 10'eren først er bedst. E 10 over for B med målet 2 stik og 8 kort er esset først (100 %).
+- En situation vælges derfor ud fra målet og ikke kun ud fra flest stik i snit.
+- **Afspilningen** (`spilPlanen`): har damen eller kongen i planens andet trin taget Østs honnør i stikket før, overtager 10'eren dens plads. Så når planen målet i præcis de samme sits som løserens linje (`selv.test.ts`).
+- Listerne på forsiden hedder "Nr. 11 til 15" og "Nr. 16 til 20". Fra 1000 px står nr. 11–15 i højre spalte og de senere pakker under listen i hele bredden, to ved siden af hinanden, når der er to. Indledningen "De næste på listen" står kun over den første.
 
 ## Hver situation
 
@@ -117,11 +131,14 @@ Det valgfrie felt `univers` i `farvebehandling:v1`: pr. situation om gennemgange
 - Nr. 13: samme kilde: med 9 kort uden damen toppes farven ("nine never").
 - Nr. 14: kwbridge.com, "The Finesse": E 4 3 2 over for D B 10 9: damen spilles ud og løber, og knibningen gentages med knægten.
 - Nr. 15: ingen af de læste kilder har D 10 over for småt. Planen bygger kun på løseren.
+- Nr. 18: Card Combinations (bridge-tips.co.il): E x x x over for D x x x spilles med esset først og så småt mod damen. 10'eren som det første kort bygger på løseren.
+- Nr. 20: Wikipedia, "Finesse": E D 10 over for 7 4 3 spilles først til 10'eren og derefter mod damen.
+- Nr. 16, 17 og 19: ingen af de læste kilder har dem. Planerne bygger kun på løseren.
 
 ## Accepttest
 
 1. `npm test` er grøn med de nye tests i `src/farvebehandling/univers/`.
-2. Situationerne står i faldende hyppighed, og ingen beregnet situation uden for listen er hyppigere end nr. 15.
+2. Situationerne står i faldende hyppighed, og ingen beregnet situation uden for listen er hyppigere end nr. 20.
 3. Hver plan, hvert sit, hver "Gælder også" og hvert svar er kontrolleret af løseren.
 4. Selvvalgt og Analyse er uændret; Trænings eget indhold står i samme rækkefølge.
 5. 320, 390, 768 og 1280 px: ingen vandret rulning, trykflader mindst 44 px, kort rører ikke bogstaverne på feltet.
