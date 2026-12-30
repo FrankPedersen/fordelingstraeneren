@@ -117,7 +117,7 @@ export function TravltKort({ saved, onAabn }: { saved: SpSaved; onAabn(): void }
 }
 
 /** Bordet: hænderne (Vest og Øst skjulte før svaret) og kontrakten med udspillet på et hvidt mærke i midten. */
-function Bord({ p, aabent }: { p: TravltSpil; aabent: boolean }) {
+export function Bord({ p, aabent }: { p: TravltSpil; aabent: boolean }) {
   const h = alleHaender(p);
   const side = (s: 'W' | 'E') => (
     <>
@@ -161,6 +161,60 @@ function Melding() {
         <span key={i}>{c}</span>
       ))}
     </div>
+  );
+}
+
+/** Facits forklaring og, hvor modparten har et es at holde øje med, hvem der har det; deles med "Med hovedet ved bordet". */
+export function Forklaring({ p }: { p: TravltSpil }) {
+  const esset = essetHos(p);
+  return (
+    <>
+      <h2>{TR.hvorfor()}</h2>
+      {hvorfor(p).map((t, i) => (
+        <p key={i}>
+          <SuitText text={tekst(t)} />
+        </p>
+      ))}
+      {esset && (
+        <>
+          <h3>{TR.esset()}</h3>
+          {esset.map((t, i) => (
+            <p key={i}>
+              <SuitText text={tekst(t)} />
+            </p>
+          ))}
+        </>
+      )}
+    </>
+  );
+}
+
+/** Planerne med, hvor tit kontrakten holder. */
+export function Planer({ p }: { p: TravltSpil }) {
+  return (
+    <section className="card sp-sektion" aria-labelledby="sp-travlt-planer">
+      <h2 id="sp-travlt-planer">{TR.planer()}</h2>
+      <table className="sp-tabel sp-travlt-planer">
+        <thead>
+          <tr>
+            <th scope="col">{TR.plan()}</th>
+            <th scope="col">{TR.holder()}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {p.planer.map((plan, i) => (
+            <tr key={i} data-anbefalet={i === p.plan}>
+              <th scope="row">
+                {i === p.plan && <span className="eyebrow">{TR.anbefalet()}</span>}
+                <SuitText text={tekst(plan.navn)} />
+              </th>
+              <td className="sp-tal">{procent(p, plan)} %</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="sp-note">{TR.beregnet(p.antal, erFarvekontrakt(p))}</p>
+    </section>
   );
 }
 
@@ -259,7 +313,6 @@ export function Travlt({ saved, update, onTilbage, loeser, runde: given, fordeli
   }
 
   const korrekt = svar === p.facit;
-  const esset = essetHos(p);
   return (
     <>
       {hoved}
@@ -295,46 +348,9 @@ export function Travlt({ saved, update, onTilbage, loeser, runde: given, fordeli
                 <p className="sp-travlt-dom" data-ok={korrekt}>
                   <SuitText text={korrekt ? TR.rigtigt(TR.svarTekst(p), fikXp ? XP_FOR_SVAR : 0) : TR.forkert(TR.svarTekst(p))} />
                 </p>
-                <h2>{TR.hvorfor()}</h2>
-                {hvorfor(p).map((t, i) => (
-                  <p key={i}>
-                    <SuitText text={tekst(t)} />
-                  </p>
-                ))}
-                {esset && (
-                  <>
-                    <h3>{TR.esset()}</h3>
-                    {esset.map((t, i) => (
-                      <p key={i}>
-                        <SuitText text={tekst(t)} />
-                      </p>
-                    ))}
-                  </>
-                )}
+                <Forklaring p={p} />
               </section>
-              <section className="card sp-sektion" aria-labelledby="sp-travlt-planer">
-                <h2 id="sp-travlt-planer">{TR.planer()}</h2>
-                <table className="sp-tabel sp-travlt-planer">
-                  <thead>
-                    <tr>
-                      <th scope="col">{TR.plan()}</th>
-                      <th scope="col">{TR.holder()}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {p.planer.map((plan, i) => (
-                      <tr key={i} data-anbefalet={i === p.plan}>
-                        <th scope="row">
-                          {i === p.plan && <span className="eyebrow">{TR.anbefalet()}</span>}
-                          <SuitText text={tekst(plan.navn)} />
-                        </th>
-                        <td className="sp-tal">{procent(p, plan)} %</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <p className="sp-note">{TR.beregnet(p.antal, erFarvekontrakt(p))}</p>
-              </section>
+              <Planer p={p} />
               <div className="sp-handlinger sp-spilknapper">
                 <button
                   type="button"

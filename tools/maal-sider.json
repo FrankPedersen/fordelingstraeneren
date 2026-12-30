@@ -37,6 +37,9 @@
     {"navn": "BridgeMentor, analyse", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "1"}], "vent": ".bm-tre"},
     {"navn": "BridgeMentor, plan", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "1"}, {"klik": "button.btn", "tekst": "Spring til planen"}], "vent": "button.bm-svar[role='radio']"},
     {"navn": "BridgeMentor, spil med stop", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "3"}, {"klik": "button.btn", "tekst": "Spring til planen"}, "button.bm-svar[role='radio']", {"klik": "button.btn", "tekst": "Spil kortene"}, {"klik": "button.sp-spilkort[aria-label='♠2']"}, {"klik": "button.sp-spilkort[aria-label='♠2']"}, {"klik": "button.sp-spilkort[aria-label='♠E']:not([disabled])"}, {"klik": "button.sp-spilkort[aria-label='♠E']:not([disabled])"}, {"klik": "button.btn", "tekst": "Hint 1"}], "vent": ".bm-stop"},
+    {"navn": "Med hovedet ved bordet, faren", "sti": "#spilplan/hovedet", "vent": "button[data-fare]"},
+    {"navn": "Med hovedet ved bordet, planen", "sti": "#spilplan/hovedet", "klik": ["button[data-fare=ingen]"], "vent": "button[data-svar]"},
+    {"navn": "Med hovedet ved bordet, facit", "sti": "#spilplan/hovedet", "klik": ["button[data-fare=ingen]", "button[data-svar='0']"], "vent": "[data-ok]"},
     {"navn": "Dine data", "sti": "#dine-data", "vent": "h1"},
     {"navn": "Fordeling, indstillinger", "sti": "#fordeling/indstillinger", "vent": "h1"},
     {"navn": "en ⓘ åben", "sti": "#fordeling", "klik": ["button.info-btn"], "vent": "button.info-btn[aria-expanded=true]"}

@@ -1,0 +1,60 @@
+import { mulberry32 } from '../../engine/rng';
+import type { Tekst } from '../model/forklaring';
+
+/**
+ * Med hovedet ved bordet (docs/specs/SPEC-hovedet-ved-bordet.md): en blandet runde med spil fra "Træk trumf eller vent?",
+ * "Indgange og blokader" og "Hvem har travlt?". Før spillets eget spørgsmål vælges det, hvad der er faren. Faren er sat i
+ * hånden pr. spil ud fra spillets forklaring; spil, hvor mere end én fare kan forsvares, er ikke med.
+ */
+
+/** Svarene på "Hvad er faren her?" i fast rækkefølge; de samme i hvert spil. */
+export const FARER = ['trumf', 'farlig', 'forbindelse', 'foerst', 'ingen'] as const;
+export type Fare = (typeof FARER)[number];
+export type Kilde = 'trumf' | 'blokade' | 'travlt';
+
+export const FARE_TEKST: Record<Fare, Tekst> = {
+  trumf: { da: 'Bordet har ingen trumf tilbage, når taberne skal trumfes', en: 'Dummy has no trump left when the losers must be ruffed' },
+  farlig: { da: 'Den farlige modspiller kommer ind', en: 'The dangerous defender gets in' },
+  forbindelse: { da: 'Forbindelsen mellem hånd og bord går tabt', en: 'The link between hand and dummy is lost' },
+  foerst: { da: 'Modparten får sine stik, før du har dine', en: 'The defenders take their tricks before you have yours' },
+  ingen: { da: 'Ingen: den ligefremme plan holder', en: 'None: the straightforward plan works' },
+};
+
+const spil = (kilde: Kilde, ids: string) => ids.split(' ').map((id) => `${kilde}:${id}`);
+
+export const SPIL_EFTER_FARE: Record<Fare, readonly string[]> = {
+  trumf: spil('trumf', 'v01 v02 v03'),
+  farlig: spil('travlt', 'f1 f2 f3 f4 f7 f8 f9 f10 h1 h2 h3 h4 h7 h8 h9'),
+  forbindelse: spil('blokade', 'k01 k02 k03 o01 o02 o03 a01 a02 a03 v01 v02 v03 v04 v05 d01 d02 d03 t01 t02 t03'),
+  foerst: [...spil('trumf', 'a01 a02 a03'), ...spil('travlt', 't1 t2 t8 h10 h11'), ...spil('blokade', 'd04')],
+  ingen: [...spil('trumf', 'n01 n02 n03'), ...spil('travlt', 'f5 f6 h5 h6')],
+};
+
+export const ALLE_SPIL: readonly string[] = FARER.flatMap((f) => SPIL_EFTER_FARE[f]);
+export const fareFor = (noegle: string): Fare => FARER.find((f) => SPIL_EFTER_FARE[f].includes(noegle))!;
+export const kildeOgId = (noegle: string) => noegle.split(':') as [Kilde, string];
+
+export const RUNDE = 5;
+export const XP_FOR_FARE = 5;
+
+/**
+ * Fem forskellige spil. Hver plads trækker først faren (lige stor chance, så den ikke kan regnes ud af de foregående) og
+ * derefter et spil med den, helst et, hvor faren endnu ikke er fundet.
+ */
+export function vaelgRunde(fundet: readonly string[], seed: number): string[] {
+  const rng = mulberry32(seed >>> 0);
+  const valgt: string[] = [];
+  while (valgt.length < RUNDE) {
+    const mulige = SPIL_EFTER_FARE[FARER[rng.int(FARER.length)]].filter((s) => !valgt.includes(s));
+    const nye = mulige.filter((s) => !fundet.includes(s));
+    const pulje = nye.length ? nye : mulige;
+    if (pulje.length) valgt.push(pulje[rng.int(pulje.length)]);
+  }
+  return valgt;
+}
+
+/** Oplysningerne i et spørgsmål uden selve spørgsmålet ("Vest har ♣E. Hvilken …?" → "Vest har ♣E."). */
+export function oplysning(spm: string): string {
+  const dele = spm.split(/(?<=\.)\s+/);
+  return dele.slice(0, -1).join(' ');
+}
