@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../i18n';
 import { lavOpgave } from './model/generator';
+import { forklarUdspil, hentDatasaet, makkersMelding, udspilFacit } from './model/findUdspil';
 import { aflaesForsinket, kraeverHoejLav, tilspilsart, vaelgAfblokering, vaelgForsinket } from './model/markering';
 import { medMetode, profil } from './model/metoder';
 import { vaerdiAf } from './model/tekst';
-import { honnoerUdspil } from './model/udspil';
+import { honnoerUdspil, udspilIMakkersFarve } from './model/udspil';
 import { defaultMsSaved, readMsSaved } from './storage';
 import { aftale, facitTekst, opslag, spilbareKort, spoergsmaal, svarValg, vaelgerKort, vedBordet } from './ui/opgavetekst';
 
@@ -94,5 +95,54 @@ describe('Udspil i makkers farve', () => {
     const { saved, problems } = readMsSaved(gammel);
     expect(problems).toEqual([]);
     expect(saved.metoder['makkers-farve']).toBe('som-andre-farver');
+  });
+});
+
+describe('Udspil i makkers farve', () => {
+  const MOD_SANS = medMetode(profil('standard'), 'makkers-farve', 'honnoer-mod-sans');
+  const STOETTE = medMetode(profil('standard'), 'makkers-farve', 'efter-stoette');
+  it('lavt med honnør, højt uden, toppen fra doubleton og to honnører i træk', () => {
+    const tabel: [number[], number][] = [[[9, 7, 5], 9], [[9, 7, 5, 2], 9], [[13, 7, 5], 5], [[14, 12, 4, 2], 2], [[12, 11, 5], 12], [[13, 4], 13], [[8, 3], 8], [[6], 6], [[10, 9, 4], 10]];
+    for (const [h, kort] of tabel) {
+      expect(udspilIMakkersFarve(h, 'sans', false, MOD_SANS), h.join()).toBe(kort);
+      expect(udspilIMakkersFarve(h, 'farve', true, STOETTE), h.join()).toBe(kort);
+    }
+  });
+  it('ellers følger udspillet de andre aftaler', () => {
+    expect(udspilIMakkersFarve([9, 7, 5], 'farve', true, MOD_SANS)).toBeNull();
+    expect(udspilIMakkersFarve([9, 7, 5], 'sans', false, STOETTE)).toBeNull();
+    expect(udspilIMakkersFarve([9, 7, 5], 'sans', true, profil('standard'))).toBeNull();
+  });
+  it('makkers melding læses af forløbet', () => {
+    expect(makkersMelding(['E:1H', 'S:1NT', 'W:P', 'N:3NT'])).toEqual({ farve: 1, stoettet: false });
+    expect(makkersMelding(['E:1H', 'S:1S', 'W:2H', 'N:4S'])).toEqual({ farve: 1, stoettet: true });
+    expect(makkersMelding(['S:1NT', 'W:P', 'N:3NT', 'E:P'])).toBeNull();
+  });
+  it('Find udspillet følger aftalen, når makker har åbnet med 1♥, og forklaringen nævner den', async () => {
+    const data = await hentDatasaet();
+    const i = data['S7-makker-aabnet'].opgaver.findIndex((o) => {
+      const h = o.vest.filter((c) => Math.floor(c / 13) === 1).map(vaerdiAf);
+      return h.length === 4 && Math.max(...h) < 11;
+    });
+    const o = data['S7-makker-aabnet'].opgaver[i];
+    const top = Math.max(...o.vest.filter((c) => Math.floor(c / 13) === 1));
+    const f = udspilFacit('S7-makker-aabnet', o, MOD_SANS);
+    expect(f.tabel.find((r) => r.farve === 1)!.kort).toEqual([top]);
+    if (f.farver.includes(1)) expect(forklarUdspil('S7-makker-aabnet', o, MOD_SANS, 'kort').forklaring.da).toContain('honnør vises mod sans');
+  });
+});
+
+describe('Svarmulighederne efter kongen', () => {
+  it('har altid begge pariteter, også når svaret er "Kan ikke afgøres"', () => {
+    for (const p of [KONGE, profil('standard'), profil('kompendiet')]) {
+      for (const niveau of [2, 3] as const) {
+        for (let seed = 0; seed < 300; seed += 3) {
+          const o = lavOpgave('markering', niveau, seed, p);
+if (tilspilsart(o.kontrakt, vaerdiAf(o.spillet[0].kort), p) !== 'laengde') continue;
+          const valg = svarValg(o).filter((v) => v.svar.type === 'laengder');
+          expect(valg.length, `${niveau}/${seed}`).toBeGreaterThanOrEqual(2);
+        }
+      }
+    }
   });
 });

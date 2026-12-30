@@ -88,6 +88,15 @@ function ala(h: readonly number[]): number | null {
   return null;
 }
 
+/** Makkers ♥ i S7 (Vest har ikke støttet): kun "honnør vises mod sans" giver et andet kort end de andre aftaler. */
+function kortIMakkersFarve(holding: readonly number[]): number {
+  const [a, b, ...resten] = faldende(holding);
+  if (resten.length === 0) return a;
+  const honnoer = a >= 11;
+  if (honnoer && b >= 11 && b === a - 1) return a;
+  return honnoer ? resten[resten.length - 1] : a;
+}
+
 /** Profilens kort (valører) fra Vests kort i farven. */
 function profilensKort(holding: readonly number[], art: Art, valg: Readonly<Record<string, string>>): number[] {
   const h = faldende(holding);
@@ -177,7 +186,8 @@ function forventet(s: Situation, o: RaaOpgave, p: Profil): Forventet {
   for (let f = 0; f < 4; f++) {
     const holding = vest.filter((c) => farveAf(c) === f).map(vaerdiAf);
     if (holding.length === 0) continue;
-    const kort = stigende(profilensKort(holding, art, p.valg).map((v) => f * 13 + v - 2));
+    const makkers = f === 1 && s.id === 'S7-makker-aabnet' && p.valg['makkers-farve'] === 'honnoer-mod-sans';
+    const kort = stigende((makkers ? [kortIMakkersFarve(holding)] : profilensKort(holding, art, p.valg)).map((v) => f * 13 + v - 2));
     const j = kort.map((c) => vest.indexOf(c));
     const bedst = Math.max(...j.map((i) => middel[i]));
     tabel.push({ farve: f, kort, middel: bedst, saet: Math.max(...j.filter((i) => middel[i] === bedst).map((i) => saet[i])) });
@@ -250,12 +260,14 @@ describe('Facit mod de rå data (accepttest 3)', () => {
 });
 
 describe.each(SITUATIONER.map((s) => [s.id, s] as const))('Facit mod de rå data (accepttest 3): %s', (id, s) => {
-  it('modellens facit er lig gennemregningen for alle 150 opgaver og alle tre profiler', TUNG, () => {
+  it('modellens facit er lig gennemregningen for alle 150 opgaver, alle tre profiler og Standard med honnør i makkers farve', TUNG, () => {
     const raa = RAA.get(id)!;
     const app = APP.get(id)!;
     expect(app.opgaver.map((o) => o.seed)).toEqual(raa.opgaver.map((o) => o.seed));
     const fejl: string[] = [];
-    for (const p of PROFILER) {
+    const standard = PROFILER.find((p) => p.id === 'standard')!;
+    const honnoer: Profil = { id: 'egen', valg: { ...standard.valg, 'makkers-farve': 'honnoer-mod-sans' } };
+    for (const p of [...PROFILER, honnoer]) {
       raa.opgaver.forEach((o, i) => {
         const a = forventet(s, o, p);
         const b = somForventet(udspilFacit(id as SituationId, app.opgaver[i], p));

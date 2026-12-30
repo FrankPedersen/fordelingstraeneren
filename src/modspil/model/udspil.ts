@@ -43,6 +43,19 @@ export function muligeUdspil(holding: readonly number[], art: Kontraktart, profi
   return [honnoer];
 }
 
+/**
+ * Kortet i makkers meldte farve, når udspillet viser honnør (kategorien "Udspil i makkers farve"): toppen fra to
+ * honnører i træk og fra doubleton, ellers det laveste med honnør (E, K, D eller B) og det højeste uden. Null, når
+ * aftalen følger de andre farver.
+ */
+export function udspilIMakkersFarve(holding: readonly number[], art: Kontraktart, stoettet: boolean, profil: Profil): number | null {
+  const { viserHonnoer } = regel(profil, 'makkers-farve', art);
+  if (!(viserHonnoer === 'efter-stoette' ? stoettet : viserHonnoer === 'mod-sans' && art === 'sans')) return null;
+  const h = faldende(holding);
+  if (h.length <= 2 || h[0] < 11 || (h[1] >= 11 && h[0] - h[1] === 1)) return h[0];
+  return h[h.length - 1];
+}
+
 /** Det entydige udspil, eller null, når udspillet ikke er entydigt ("table feeling"). */
 export function udspil(holding: readonly number[], art: Kontraktart, profil: Profil): number | null {
   const mulige = muligeUdspil(holding, art, profil);
