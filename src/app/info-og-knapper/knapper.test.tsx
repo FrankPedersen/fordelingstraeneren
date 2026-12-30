@@ -138,7 +138,7 @@ describe('Accepttest 3: primærknappen fylder kortet, og intet står ved siden a
 
 describe('Accepttest 4: Eksportér og Importér står i samme række', () => {
   // Eksport og import står ét sted, på siden Dine data.
-  const STEDER: [string, string, string][] = [['dine-data', 'Eksportér alt', 'Importér fil']];
+  const STEDER: [string, string, string][] = [['dine-data', 'Gem som fil', 'Hent fra fil']];
   for (const [navn, eksport, importer] of STEDER) {
     it(navn, async () => {
       await vis(stedet(navn));

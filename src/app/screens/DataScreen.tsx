@@ -107,8 +107,8 @@ export function DataScreen({ saved, onSave }: DataScreenProps) {
         <h1>{tx('Dine data', 'Your data')}</h1>
         <Info topic={tx('Dine data', 'Your data')}>
           {tx(
-            'Eksportér gemmer alle trænernes data i én fil. Importér viser først, hvad filen indeholder, og erstatter først dine data, når du bekræfter; en fil fra én træner erstatter kun den træners data.',
-            'Export saves the data of all the trainers in one file. Import first shows what the file contains and only replaces your data when you confirm; a file from one trainer only replaces that trainer’s data.',
+            '"Gem som fil" gemmer alle trænernes data i én fil. "Hent fra fil" viser først, hvad filen indeholder, og erstatter først dine data, når du bekræfter; en fil fra én træner erstatter kun den træners data.',
+            '"Save to file" saves the data of all the trainers in one file. "Load from file" first shows what the file contains and only replaces your data when you confirm; a file from one trainer only replaces that trainer’s data.',
           )}
         </Info>
       </header>
@@ -123,10 +123,10 @@ export function DataScreen({ saved, onSave }: DataScreenProps) {
         </p>
         <div className="eksport-import">
           <button type="button" className="btn primary" onClick={eksporter} disabled={med.length === 0}>
-            {tx('Eksportér alt', 'Export everything')}
+            {tx('Gem som fil', 'Save to file')}
           </button>
           <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
-            {tx('Importér fil', 'Import file')}
+            {tx('Hent fra fil', 'Load from file')}
           </button>
         </div>
         <input

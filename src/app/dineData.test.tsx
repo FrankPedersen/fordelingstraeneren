@@ -124,8 +124,8 @@ describe('Dine data', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Help: Your data' }));
     const tekst = document.querySelector('main')!.textContent ?? '';
-    expect(tekst).toContain('Export everything');
-    expect(tekst).not.toMatch(/[æøå]|Dine|Eksport|Importér/);
+    expect(tekst).toContain('Save to file');
+    expect(tekst).not.toMatch(/[æøå]|Dine|Eksport|Importér|Gem som|Hent fra/);
   });
 
   it.each(['indstillinger', 'pointregnskab/indstillinger', 'spilplan/indstillinger', 'farvebehandling/data'])('den gamle adresse #%s fører til Dine data', async (adresse) => {

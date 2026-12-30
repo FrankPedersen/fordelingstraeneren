@@ -44,9 +44,8 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Fortsæt sessionen',
   'Gæt',
   'Svar',
-  'Eksportér alt',
-  'Eksportér en kopi',
-  'Importér fil',
+  'Gem som fil',
+  'Hent fra fil',
   'Eksportér data',
   'Importér data',
   'Eksportér nu',
@@ -196,6 +195,8 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
 /** Sætninger, der begynder med et af ordene, men ikke er bydeform: meldingen pas, en knap eller opgave som grundled og lister med navne. */
 export const FALSKE_TRÆF: readonly RegExp[] = [
   /^Eksportér gemmer\b/,
+  /^"?Gem som fil"? gemmer\b/,
+  /^"?Hent fra fil"? viser\b/,
   /^Importér viser\b/,
   /^Start giver\b/,
   /^"Vis alle sidninger" folder\b/,

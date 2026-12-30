@@ -343,7 +343,7 @@ function sections(): Section[] {
         <List
           items={[
             tx('Alt ligger i din browser på denne enhed. Hver træner har sine egne data, og én eksport gemmer dem alle.', 'Everything is stored in your browser on this device. Each trainer has its own data, and one export saves them all.'),
-            tx('En jævnlig eksport sikrer dine data: Dine data → Eksportér alt. Siden åbnes nederst på Trænere.', 'A regular export keeps your data safe: Your data → Export everything. The page opens at the bottom of Trainers.'),
+            tx('En jævnlig eksport sikrer dine data: Dine data → Gem som fil. Siden åbnes nederst på Trænere.', 'A regular export keeps your data safe: Your data → Save to file. The page opens at the bottom of Trainers.'),
             tx('Appen beder browseren om fast lagring og minder dig om at eksportere, når det er over en måned siden.', 'The app asks the browser for persistent storage and reminds you to export when it has been more than a month.'),
             tx('En ny version vises som en knap øverst på siderne; appen genindlæser aldrig midt i en session.', 'A new version shows up as a button at the top of the pages; the app never reloads in the middle of a session.'),
           ]}

@@ -251,9 +251,9 @@ Al tilstand ligger i ét JSON-objekt i localStorage under nøglen `fordelingstra
 ### Indstillinger og Dine data (Franks valg 30. december 2026)
 
 - **Tandhjulet:** Fordeling, Farvebehandling, Modspil og Håndevaluering har et tandhjul (44 × 44 px, navnet "Indstillinger") øverst til højre på deres forside. Det åbner `#<spor>/indstillinger` med sporets egne valg: hurtige svar og Lynaflæsning (Fordeling), nye kombinationer om dagen (Farvebehandling), profil, metoder og niveau (Modspil) og model og niveau (Håndevaluering). Hver side linker til Dine data. Pointregnskab og Spilplan har ingen valg og intet tandhjul; Pointregnskabs niveau står på forsiden.
-- **Dine data** (`#dine-data`, knappen nederst på Trænere): én sikkerhedskopi for alle seks spor. "Eksportér alt" gemmer `kontraktbridge-ÅÅÅÅ-MM-DD.json` med `{type: "kontraktbridge-data", version: 1, dag, spor: {…}}`, hvor kun spor med gemte data er med, og noterer dagen som seneste eksport på hvert spor. Gemte data, der ikke kan læses helt, overskrives ikke.
-- **Import:** "Importér fil" tager den samlede fil og de gamle filer fra ét spor (så erstattes kun det spor). Intet overskrives, før oversigten (XP, sessioner og seneste dag, nu og i filen) er bekræftet. Er ét spors data ugyldige, afvises hele filen.
-- **Fast lagring** vises samme sted. Kan et spor ikke gemme, har beskeden knappen "Eksportér en kopi", som også får de data, skærmen har i hånden.
+- **Dine data** (`#dine-data`, knappen nederst på Trænere): én sikkerhedskopi for alle seks spor. "Gem som fil" gemmer `kontraktbridge-ÅÅÅÅ-MM-DD.json` med `{type: "kontraktbridge-data", version: 1, dag, spor: {…}}`, hvor kun spor med gemte data er med, og noterer dagen som seneste eksport på hvert spor. Gemte data, der ikke kan læses helt, overskrives ikke.
+- **Import:** "Hent fra fil" tager den samlede fil og de gamle filer fra ét spor (så erstattes kun det spor). Intet overskrives, før oversigten (XP, sessioner og seneste dag, nu og i filen) er bekræftet. Er ét spors data ugyldige, afvises hele filen.
+- **Fast lagring** vises samme sted. Kan et spor ikke gemme, har beskeden knappen "Gem som fil", som også får de data, skærmen har i hånden.
 - Lagernøglerne og skemaerne er uændrede. Konventionstræneren og Post Mortem er ikke med.
 
 ```ts

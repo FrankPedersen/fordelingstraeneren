@@ -8,7 +8,7 @@ import { tx } from '../i18n';
 export function NoedEksport({ aktuel }: { aktuel: SporData }) {
   return (
     <button type="button" className="btn small-btn" onClick={() => eksporterAlt(aktuel)}>
-      {tx('Eksportér en kopi', 'Export a copy')}
+      {tx('Gem som fil', 'Save to file')}
     </button>
   );
 }
