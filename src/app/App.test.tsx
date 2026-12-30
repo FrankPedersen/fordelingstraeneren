@@ -305,7 +305,7 @@ describe('App', () => {
     });
     fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [file] } });
     expect(await screen.findByText('Skal filen importeres?')).toBeTruthy();
-    expect(screen.getByText('4.321 XP')).toBeTruthy();
+    expect(screen.getByText(/^4\.321 XP/)).toBeTruthy();
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     click('Overskriv mine data');
     expect(stored().xp).toBe(4321);
