@@ -23,6 +23,10 @@ describe('Guiden til Analyse (SPEC-analyse-modul.md, trin 3)', () => {
     for (const text of [da, en]) expect(text).not.toMatch(/bridgehands/i);
   });
 
+  it('et højt kort indkasseres, det slås ikke (husets sprog)', () => {
+    expect(da.match(/.{0,30}\b(?:[Ee]sset|[Kk]ongen|[Dd]amen|[Kk]nægten) slås\b/)?.[0]).toBeUndefined();
+  });
+
   it('visningen får alle overskrifter, tabeller og lister med', () => {
     for (const text of [da, en]) {
       const blocks = parseGuide(text);
