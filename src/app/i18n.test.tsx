@@ -94,7 +94,7 @@ describe('Engelsk', () => {
     render(<App />);
     for (const [button, title] of [
       ['Read the guide', 'Guide'],
-      ['Settings', 'Settings'],
+      ['Your data', 'Your data'],
     ] as const) {
       click(button);
       expect(screen.getByRole('heading', { name: title, level: 1 })).toBeTruthy();
@@ -130,7 +130,7 @@ describe('Engelsk', () => {
       ['The palace', 'The palace'],
       ['Club evening', 'Club evening'],
       ['Statistics', 'Statistics'],
-      ['Your data', 'Your data'],
+      ['Settings', 'Settings'],
     ] as const) {
       click(button);
       expect(screen.getByRole('heading', { name: title })).toBeTruthy();

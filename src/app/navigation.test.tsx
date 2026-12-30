@@ -54,7 +54,7 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     }
     tilbage('Trænere');
     for (const [button, heading] of [
-      ['Indstillinger', 'Indstillinger'],
+      ['Dine data', 'Dine data'],
       ['Læs vejledningen', 'Vejledning'],
     ] as const) {
       click(button);
@@ -127,12 +127,12 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     }
   });
 
-  it('vejledningskortet og Indstillinger står under grupperne', () => {
+  it('vejledningskortet og Dine data står under grupperne', () => {
     render(<App />);
     const groups = document.querySelectorAll('section.home-group');
     const last = groups[groups.length - 1];
     const guide = screen.getByRole('button', { name: 'Læs vejledningen' });
-    const settings = screen.getByRole('button', { name: 'Indstillinger' });
+    const settings = screen.getByRole('button', { name: 'Dine data' });
     for (const element of [guide, settings]) {
       expect(last.contains(element)).toBe(false);
       expect(before(last, element)).toBe(true);
@@ -166,7 +166,7 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
       help: { da: 'Et nyt spor om vurdering af egen og makkers hånd.', en: "A new track about evaluating your own and partner's hand." },
     };
     const noop = () => {};
-    render(<HomeScreen saved={defaultSaved()} onStart={noop} onClub={noop} onSettings={noop} onOpen={onOpen} cards={[...TRACK_CARDS, card]} />);
+    render(<HomeScreen saved={defaultSaved()} onStart={noop} onClub={noop} onData={noop} onOpen={onOpen} cards={[...TRACK_CARDS, card]} />);
     expect(groupTitles()).toEqual(['Optælling', 'Spilføring', 'Modspil', 'Vurdering']);
     const evaluation = document.querySelector('section[aria-labelledby="group-evaluation"]')!;
     expect(within(evaluation as HTMLElement).getByRole('link', { name: 'Nyt spor' })).toBeTruthy();
@@ -177,7 +177,7 @@ describe('Forsidens grupper (SPEC-navigation.md og SPEC-forside-spor.md)', () =>
     expect(onOpen).toHaveBeenCalledWith('new-track');
     cleanup();
     // Uden onOpen kan sporene ikke åbnes, og grupperne vises ikke.
-    render(<HomeScreen saved={defaultSaved()} onStart={noop} onClub={noop} onSettings={noop} />);
+    render(<HomeScreen saved={defaultSaved()} onStart={noop} onClub={noop} onData={noop} />);
     expect(groupTitles()).toEqual([]);
   });
 });

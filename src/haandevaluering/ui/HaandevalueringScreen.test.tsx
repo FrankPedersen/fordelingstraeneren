@@ -48,7 +48,7 @@ describe('Håndevaluering', () => {
     expect(screen.getByText(/3 kort til opvarmning · lynrunde med honnørpoint · niveau 1/)).toBeTruthy();
     expect(screen.getByText('Stik ≈ P/3')).toBeTruthy();
     click('Indstillinger');
-    expect(screen.getByRole('heading', { name: 'Dine data' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Dine data/ })).toBeTruthy();
     tilbage('Håndevaluering');
     expect(button('Start dagens session')).toBeTruthy();
     expect(localStorage.getItem(HE_STORAGE_KEY)).toBe(withP);

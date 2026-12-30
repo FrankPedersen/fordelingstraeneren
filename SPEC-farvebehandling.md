@@ -256,7 +256,7 @@ Startbank: alle brugbare kombinationer på bridgehands.com's sider 0–9 (se Hyp
 - **Rigtig linje:** den bedste linje eller enhver linje inden for 0,5 procentpoint af den.
 - **Hurtigt:** under 20 s for hele opgaven.
 - **Gætteintervaller:** 0–<25, 25–<50, 50–<75 og 75–100 %. Grænsen hører til intervallet over: 25,0 → 25–50, 50,0 → 50–75, 75,0 → 75–100.
-- **Nye emner:** højst så mange nye kombinationer pr. dag, som indstillingen "Nye kombinationer om dagen" under Dine data siger (1–10, standard 2).
+- **Nye emner:** højst så mange nye kombinationer pr. dag, som indstillingen "Nye kombinationer om dagen" under Farvebehandlings indstillinger (tandhjulet) siger (1–10, standard 2).
 - **Variation i starten** (Franks valg, 28. oktober 2026): er der introduceret færre end 4 kombinationer i alt, introducerer niveauet den næste samme dag, når dagens nye er øvet i alle mål, i stedet for at gentage dem. Den første session får derfor op til 4 kombinationer, og en ny session samme dag fortsætter, til der er 4. Derefter gælder den daglige grænse, og de ekstra tæller ikke med i den næste dags.
 - **Oplåsning:** i hyppighedsorden, så de kombinationer, der opstår oftest ved bordet, kommer først, uanset teknik. En tekniks rum i paladset åbner, når dens første kombination dukker op.
 - **Streak og XP** er adskilt fra fordelingssporet. En dag med kun farvebehandling holder ikke fordelingssporets streak i live. Det er et bevidst valg.
@@ -270,10 +270,10 @@ Al farvebehandlingens tilstand ligger i ét JSON-objekt under nøglen `farvebeha
 
 - **Indhold:** version, indstillinger, emner (kasse, forfaldsdato, støtteniveau og de seneste 20 svar), XP, streak, sessioner, palads (rum, stationer, egne billeder og huskeregler) og egne linjer. Valgfrie felter: Træningens svar til statistikken (de seneste 2000, samme form som Selvvalgts log) og dagen for den seneste eksport.
 - **Skema:** Claude Code skriver det som en TypeScript-type i samme stil som fordelingssporets `Saved`. Typen godkendes, før brugerfladen bygges.
-- **Eksport og import:** farvebehandling har sin egen eksport og import under sine egne indstillinger. Fordelingssporets eksport ændres ikke.
+- **Eksport og import:** eksport og import er fælles for sitets trænere på siden Dine data (SPEC.md, "Indstillinger og Dine data"). Ældre filer med kun farvebehandlings data kan stadig importeres.
 - **Versioner:** ved en ny skemaversion migreres data, og ukendte felter bevares.
 - **Fast lagring** (Franks ønske, 5. oktober 2026): første gang brugeren gemmer noget, beder appen browseren om fast lagring (`navigator.storage.persist()`), så dataene ikke ryddes, fx når telefonen mangler plads. Det gælder hele appen, også fordelingssporets data, men ændrer ikke dem. "Dine data" viser, om lagringen er fast, og hvornår der sidst blev eksporteret.
-- **Nye kombinationer om dagen** (Franks valg, 28. oktober 2026): Dine data har indstillingen med − og + fra 1 til 10, standard 2. Den gemmes i `settings.newPerDay`, som skemaet allerede har; indlæsningen godtager stadig 0–10, så gemte data ikke bliver ugyldige.
+- **Nye kombinationer om dagen** (Franks valg, 28. oktober 2026): Farvebehandlings indstillinger har − og + fra 1 til 10, standard 2. Den gemmes i `settings.newPerDay`, som skemaet allerede har; indlæsningen godtager stadig 0–10, så gemte data ikke bliver ugyldige.
 - **Påmindelse om eksport:** er den seneste eksport, eller den første session eller det første svar i Selvvalgt, mindst 30 dage gammel, viser Trænings forside en påmindelse med en knap, der eksporterer.
 
 ## Huskepalads og huskeregler

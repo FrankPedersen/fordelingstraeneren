@@ -231,7 +231,7 @@ describe('Tekstlinket ender på forælderen uden en ekstra post', () => {
 });
 
 /** Farvebehandlings fire skærme i Træning (svar 3: adresserne står nu i tabellen). */
-const TRAENING = ['farvebehandling/palads', 'farvebehandling/klubaften', 'farvebehandling/statistik', 'farvebehandling/data'];
+const TRAENING = ['farvebehandling/palads', 'farvebehandling/klubaften', 'farvebehandling/statistik', 'farvebehandling/indstillinger'];
 const fanen = (navn: string) => screen.getByRole('button', { name: navn });
 /** Fanen Træning er valgt, og dens forside med knapperne til de fire skærme står. */
 async function paaTraening() {

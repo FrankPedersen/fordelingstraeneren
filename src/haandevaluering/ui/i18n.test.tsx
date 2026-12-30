@@ -117,7 +117,7 @@ describe('Håndevaluering på dansk og engelsk', () => {
 describe('ⓘ ved elementerne (SPEC-haandevaluering.md, Sprog og hjælp)', () => {
   const help = (topic: string) => screen.getByRole('button', { name: `Hjælp: ${topic}` });
 
-  it('forsiden og dens plan, startknappen, husketeknikkerne og indstillinger; niveau og data i indstillinger', () => {
+  it('forsiden og dens plan, startknappen, husketeknikkerne og indstillinger; niveau i indstillinger', () => {
     render(<HaandevalueringScreen />);
     // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ, og
     // Indstillingers hjælp står ved titlen på Indstillinger (rådgiverens svar 1).
@@ -126,7 +126,6 @@ describe('ⓘ ved elementerne (SPEC-haandevaluering.md, Sprog og hjælp)', () =>
     expect(emner.has('Indstillinger')).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: 'Indstillinger' }));
     expect(help('Indstillinger')).toBeTruthy();
-    expect(help('Dine data')).toBeTruthy();
     expect(help('Niveau')).toBeTruthy();
   });
 

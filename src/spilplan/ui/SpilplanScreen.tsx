@@ -6,6 +6,8 @@ import { randomSeed } from '../../engine/rng';
 import { addXp } from '../../engine/xp';
 import { XP_FOR_SPIL } from '../spil/spil';
 import { streakOn } from '../../engine/streak';
+import { eksporterAlt } from '../../app/dineData';
+import { DineDataLink } from '../../ui/DineDataLink';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
 import { aabn, aktuelAdresse, erstat, forladSession, gaaTil, underAf, useAdresse } from '../../ui/adresse';
@@ -13,7 +15,7 @@ import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { hentDatasaet, type Datasaet } from '../model/datasaet';
 import type { Svar } from '../model/dom';
 import { BOGENS_SPIL, type OpgaveNr } from '../model/opgaver';
-import { fraPostNoegle, loadSpSaved, parseSpImport, saveSpSaved, spExportDue, spExportFileName, SP_STORAGE_KEY, type SpSaved } from '../storage';
+import { fraPostNoegle, loadSpSaved, saveSpSaved, spExportDue, SP_STORAGE_KEY, type SpSaved } from '../storage';
 import { ANTAL_OPGAVER, answerSpTask, forfaldne, nextSpStep, startSpSession, type SpSession, type SpValg } from '../training/session';
 import { Skvisskolen, SkvisKort } from '../skvis/ui/Skvisskolen';
 import { Dagens } from '../dagens/ui/Dagens';
@@ -26,6 +28,7 @@ import { HeleSpil, HeleSpilKort } from '../helespil/ui/HeleSpil';
 import { Optaelling, OptaellingKort } from '../optaelling/ui/Optaelling';
 import { Opgave } from './Opgave';
 import { T } from './tekster';
+import { NoedEksport } from '../../ui/NoedEksport';
 import '../../farvebehandling/ui/tokens.css';
 import './spilplan.css';
 
@@ -53,29 +56,14 @@ function hentEngang(): Promise<Datasaet> {
   return datasaetLoefte;
 }
 
-/** Gemmer en kopi af dataene som fil og giver dagen tilbage, så den kan gemmes som `lastExport`. */
-export function downloadSpExport(saved: SpSaved, now = Date.now()): string {
-  const today = dayOf(now, saved.settings.dayStartsAtHour);
-  const blob = new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = spExportFileName(today);
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return today;
-}
+type View = 'home' | 'session' | 'teknikker' | 'helespil' | 'optaelling' | 'skvis' | 'trumf' | 'blokade' | 'travlt' | 'dagens' | 'bridgementor';
 
-type View = 'home' | 'session' | 'settings' | 'teknikker' | 'helespil' | 'optaelling' | 'skvis' | 'trumf' | 'blokade' | 'travlt' | 'dagens' | 'bridgementor';
-
-/** Sporets adresse (#spilplan); underskærmene er #spilplan/session og #spilplan/indstillinger. */
+/** Sporets adresse (#spilplan); underskærmene er bl.a. #spilplan/session. */
 const SPOR = 'spilplan';
 
 /**
  * Spilplan (SPEC-spilplan.md, trin 3): sporets forside med I dag, Vælg selv og Bogens regel, sessionen med fire
- * opgaver og status, og Indstillinger med Dine data. `start`: skærmen begynder i Dagens session (forsidens "Start
+ * opgaver og status. Sikkerhedskopien står på den fælles side Dine data. `start`: skærmen begynder i Dagens session (forsidens "Start
  * dagens session i …", SPEC-forside-spor.md). Intet skrives, før brugeren svarer. Adressen bestemmer skærmen
  * (SPEC-navigation-og-layout.md, del 1): sporets forside afslutter en session, og browserens Tilbage i sessionen gør det
  * samme som ✕.
@@ -108,7 +96,7 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
   const [blokadeStart, setBlokadeStart] = useState(0);
   /** Lektionen, Skvisskolen står på. */
   const [lektion, setLektion] = useState(1);
-  const view: View = under === 'indstillinger' ? 'settings' : under === 'teknikker' ? 'teknikker' : under === 'helespil' ? 'helespil' : under === 'optaelling' ? 'optaelling' : under === 'skvis' ? 'skvis' : under === 'trumf' ? 'trumf' : under === 'blokade' ? 'blokade' : under === 'travlt' ? 'travlt' : under === 'dagens' ? 'dagens' : under === 'bridgementor' ? 'bridgementor' : under === 'session' && (session || venter) ? 'session' : 'home';
+  const view: View = under === 'teknikker' ? 'teknikker' : under === 'helespil' ? 'helespil' : under === 'optaelling' ? 'optaelling' : under === 'skvis' ? 'skvis' : under === 'trumf' ? 'trumf' : under === 'blokade' ? 'blokade' : under === 'travlt' ? 'travlt' : under === 'dagens' ? 'dagens' : under === 'bridgementor' ? 'bridgementor' : under === 'session' && (session || venter) ? 'session' : 'home';
   const savedRef = useRef(saved);
   savedRef.current = saved;
 
@@ -192,9 +180,7 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
 
   const frame = view !== 'session';
   let indhold;
-  if (view === 'settings') {
-    indhold = <Indstillinger saved={saved} update={update} />;
-  } else if (view === 'teknikker') {
+  if (view === 'teknikker') {
     indhold = <Teknikker key={teknikStart} saved={saved} update={update} start={teknikStart} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'blokade') {
     indhold = <Blokade key={blokadeStart} saved={saved} update={update} start={blokadeStart} onTilbage={() => gaaTil(SPOR)} />;
@@ -303,10 +289,6 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
           aabn(`${SPOR}/travlt`);
           window.scrollTo(0, 0);
         }}
-        onSettings={() => {
-          aabn(`${SPOR}/indstillinger`);
-          window.scrollTo(0, 0);
-        }}
       />
     );
   }
@@ -315,12 +297,15 @@ export default function SpilplanScreen({ start = false }: { start?: boolean }) {
     <Ramme
       vis={frame}
       className={`screen sp-screen${view === 'session' || view === 'teknikker' || view === 'helespil' || view === 'optaelling' || view === 'skvis' || view === 'trumf' || view === 'blokade' || view === 'travlt' || view === 'dagens' || view === 'bridgementor' ? ' wide-screen' : ''}`}
-      skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
+      skabelon={view === 'home' ? 'bred' : undefined}
     >
       {failed && (
-        <p role="alert" className="sp-note">
-          {T.gemFejl}
-        </p>
+        <>
+          <p role="alert" className="sp-note">
+            {T.gemFejl}
+          </p>
+          <NoedEksport aktuel={{ spilplan: saved }} />
+        </>
       )}
       {indhold}
     </Ramme>
@@ -346,15 +331,14 @@ interface ForsideProps {
   onTeknikker(index: number): void;
   onHelt(index: number): void;
   onTael(index: number): void;
-  onSettings(): void;
   onSkvis(lektion: number): void;
   onTrumf(index: number): void;
   onBlokade(index: number): void;
   onTravlt(): void;
 }
 
-/** Sporets forside (board 1 og 13): hovedet, streak, XP og repetition, I dag, Vælg selv, Bogens regel og Indstillinger. */
-function Forside({ saved, update, onStart, onTeknikker, onHelt, onTael, onSkvis, onTrumf, onBlokade, onTravlt, onSettings }: ForsideProps) {
+/** Sporets forside (board 1 og 13): hovedet, streak, XP og repetition, I dag, Vælg selv, Bogens regel og linket til Dine data. */
+function Forside({ saved, update, onStart, onTeknikker, onHelt, onTael, onSkvis, onTrumf, onBlokade, onTravlt }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const tilRepetition = forfaldne(saved, today);
@@ -394,7 +378,7 @@ function Forside({ saved, update, onStart, onTeknikker, onHelt, onTael, onSkvis,
       {spExportDue(saved, today) && (
         <section className={`card sp-paamindelse ${SPALTE.venstre}`} aria-label={T.data}>
           <p className="sp-note">{T.eksportPaamindelse}</p>
-          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadSpExport(saved) })}>
+          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: eksporterAlt({ spilplan: saved }) })}>
             {T.eksportNu}
           </button>
         </section>
@@ -440,9 +424,7 @@ function Forside({ saved, update, onStart, onTeknikker, onHelt, onTael, onSkvis,
         ))}
       </section>
       <div className={`sp-indstillinger ${SPALTE.venstre}`}>
-        <button type="button" className="btn wide" onClick={onSettings}>
-          {T.indstillinger}
-        </button>
+        <DineDataLink />
       </div>
     </div>
   );
@@ -472,91 +454,5 @@ function Status({ saved, session, onExit }: { saved: SpSaved; session: SpSession
         {T.tilbageTilSporet}
       </button>
     </section>
-  );
-}
-
-/** Indstillinger (board 2): kun Dine data med eksport og import (resumé før erstatning) som Modspil. Intet niveauvalg. */
-function Indstillinger({ saved, update }: { saved: SpSaved; update(next: SpSaved): void }) {
-  const fil = useRef<HTMLInputElement>(null);
-  const [besked, setBesked] = useState('');
-  const [indkommende, setIndkommende] = useState<SpSaved | null>(null);
-
-  function eksporter() {
-    update({ ...saved, lastExport: downloadSpExport(saved) });
-    setBesked(T.eksporteret);
-  }
-
-  async function laesFil(f: File | undefined) {
-    if (!f) return;
-    const r = parseSpImport(await f.text());
-    if (r.ok) {
-      setIndkommende(r.saved);
-      setBesked('');
-    } else {
-      setIndkommende(null);
-      setBesked(T.importFejl[r.error]);
-    }
-  }
-
-  return (
-    <>
-      <header className="screen-head">
-        <h1>{T.indstillinger}</h1>
-      </header>
-      <section className="card" aria-labelledby="sp-data">
-        <div className="with-info">
-          <h2 id="sp-data">{T.data}</h2>
-          <Info topic={T.data}>{T.hjaelp.data}</Info>
-        </div>
-        <p className="sp-note">{T.dataHjaelp}</p>
-        <div className="eksport-import">
-          <button type="button" className="btn" onClick={eksporter}>
-            {T.eksporter}
-          </button>
-          <button type="button" className="btn" onClick={() => fil.current?.click()}>
-            {T.importer}
-          </button>
-        </div>
-        <input
-          ref={fil}
-          type="file"
-          accept="application/json,.json"
-          aria-label={T.importFil}
-          hidden
-          onChange={(e) => {
-            void laesFil(e.target.files?.[0]);
-            e.target.value = '';
-          }}
-        />
-        {besked && (
-          <p role="status" className="sp-note">
-            {besked}
-          </p>
-        )}
-        <p className="sp-note">{saved.lastExport ? T.senesteEksport(T.datoTekst(saved.lastExport)) : T.aldrigEksporteret}</p>
-      </section>
-      {indkommende && (
-        <section className="card" aria-label={T.importer}>
-          <p>{T.importResume(indkommende.xp, Object.keys(indkommende.items).length, indkommende.sessions.length, indkommende.streak.current)}</p>
-          <div className="sp-handlinger">
-            <button type="button" className="btn small-btn" onClick={() => setIndkommende(null)}>
-              {T.annuller}
-            </button>
-            <button
-              type="button"
-              className="btn small-btn primary"
-              onClick={() => {
-                update(indkommende);
-                setIndkommende(null);
-                setBesked(T.importeret);
-              }}
-            >
-              {T.erstat}
-            </button>
-          </div>
-        </section>
-      )}
-      <p className="sp-note">{T.andreSpor}</p>
-    </>
   );
 }

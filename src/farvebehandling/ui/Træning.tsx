@@ -18,7 +18,8 @@ import {
   type FbSession,
 } from '../training/session';
 import type { FbAnswer } from '../training/tasks';
-import { Data, downloadFbExport } from './Data';
+import { Indstillinger } from './Indstillinger';
+import { eksporterAlt } from '../../app/dineData';
 import { Facit } from './Facit';
 import { Introduktion } from './Introduktion';
 import { Klubaften } from './Klubaften';
@@ -32,9 +33,9 @@ import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from 
 
 /** Sporets adresse (#farvebehandling) og Trænings underskærme som adresser (SPEC-navigation-og-layout.md, del 1). */
 const SPOR = 'farvebehandling';
-type View = 'home' | 'session' | 'palace' | 'club' | 'stats' | 'data';
-const VISNING: Record<string, View> = { session: 'session', palads: 'palace', klubaften: 'club', statistik: 'stats', data: 'data' };
-const ADRESSE: Record<Exclude<View, 'home'>, string> = { session: 'session', palace: 'palads', club: 'klubaften', stats: 'statistik', data: 'data' };
+type View = 'home' | 'session' | 'palace' | 'club' | 'stats' | 'settings';
+const VISNING: Record<string, View> = { session: 'session', palads: 'palace', klubaften: 'club', statistik: 'stats', indstillinger: 'settings' };
+const ADRESSE: Record<Exclude<View, 'home'>, string> = { session: 'session', palace: 'palads', club: 'klubaften', stats: 'statistik', settings: 'indstillinger' };
 
 interface TræningProps {
   bank: readonly BankItem[];
@@ -91,7 +92,7 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
   if (view === 'stats') {
     return <Statistik bank={bank} saved={saved} techniques={techniques} onPractice={(t) => onOpenPractice?.(t)} />;
   }
-  if (view === 'data') return <Data saved={saved} update={update} />;
+  if (view === 'settings') return <Indstillinger saved={saved} update={update} />;
 
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const due = dueItems(saved, today).filter((k) => inBank(bank, k)).length;
@@ -132,7 +133,7 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
       {exportDue(saved, today) && (
         <section className="card" aria-label={TEXT.data}>
           <p className="fb-note">{TEXT.exportReminder}</p>
-          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadFbExport(saved) })}>
+          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: eksporterAlt({ farvebehandling: saved }) })}>
             {TEXT.exportNow}
           </button>
         </section>
@@ -144,7 +145,6 @@ export function Træning({ bank, saved, update, techniques, onOpenAnalysis, onOp
             ['palace', TEXT.palace],
             ['club', TEXT.club],
             ['stats', TEXT.stats],
-            ['data', TEXT.data],
           ] as const
         ).map(([target, label]) => (
           <button key={target} type="button" className="btn" onClick={() => setView(target)}>

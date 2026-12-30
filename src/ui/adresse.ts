@@ -22,6 +22,7 @@ const SITUATIONSNUMRE = Array.from({ length: 20 }, (_, i) => i + 1);
  */
 const FORAELDER: Readonly<Record<string, string>> = {
   indstillinger: '',
+  'dine-data': '',
   vejledning: '',
   klubaften: '',
   analyse: '',
@@ -31,6 +32,7 @@ const FORAELDER: Readonly<Record<string, string>> = {
   'fordeling/album': 'fordeling',
   'fordeling/klubaften': 'fordeling',
   'fordeling/kurver': 'fordeling',
+  'fordeling/indstillinger': 'fordeling',
   pointregnskab: '',
   'pointregnskab/session': 'pointregnskab',
   'pointregnskab/indstillinger': 'pointregnskab',
@@ -41,6 +43,7 @@ const FORAELDER: Readonly<Record<string, string>> = {
   'farvebehandling/klubaften': 'farvebehandling',
   'farvebehandling/statistik': 'farvebehandling',
   'farvebehandling/data': 'farvebehandling',
+  'farvebehandling/indstillinger': 'farvebehandling',
   // De 10 hyppigste (SPEC-de-10-hyppigste.md): universets forside, gennemgangene og Spørg mig.
   'farvebehandling/hyppigste': 'farvebehandling',
   'farvebehandling/spoerg-mig': 'farvebehandling/hyppigste',
@@ -73,6 +76,7 @@ const kendt = (adresse: string) => Object.hasOwn(FORAELDER, adresse);
 const NAVNE: Record<string, { da: string; en: string }> = {
   '': { da: 'Trænere', en: 'Trainers' },
   indstillinger: { da: 'Indstillinger', en: 'Settings' },
+  'dine-data': { da: 'Dine data', en: 'Your data' },
   vejledning: { da: 'Vejledning', en: 'Guide' },
   klubaften: { da: 'Klubaften', en: 'Club evening' },
   analyse: { da: 'Farvebehandling – Analyse', en: 'Suit analysis' },
@@ -81,6 +85,7 @@ const NAVNE: Record<string, { da: string; en: string }> = {
   'fordeling/album': { da: 'Album', en: 'Album' },
   'fordeling/klubaften': { da: 'Klubaften', en: 'Club evening' },
   'fordeling/kurver': { da: 'Kurver', en: 'Charts' },
+  'fordeling/indstillinger': { da: 'Indstillinger', en: 'Settings' },
   pointregnskab: { da: 'Pointregnskab', en: 'Point count' },
   'pointregnskab/indstillinger': { da: 'Indstillinger', en: 'Settings' },
   farvebehandling: { da: 'Farvebehandling', en: 'Suit combinations' },
@@ -88,6 +93,7 @@ const NAVNE: Record<string, { da: string; en: string }> = {
   'farvebehandling/klubaften': { da: 'Klubaften', en: 'Club evening' },
   'farvebehandling/statistik': { da: 'Statistik', en: 'Statistics' },
   'farvebehandling/data': { da: 'Dine data', en: 'Your data' },
+  'farvebehandling/indstillinger': { da: 'Indstillinger', en: 'Settings' },
   'farvebehandling/hyppigste': { da: 'De 10 hyppigste', en: 'The 10 most frequent' },
   'farvebehandling/spoerg-mig': { da: 'Spørg mig', en: 'Quiz me' },
   ...Object.fromEntries(SITUATIONSNUMRE.map((n) => [`farvebehandling/situation-${n}`, { da: `Nr. ${n}`, en: `No. ${n}` }])),

@@ -33,7 +33,7 @@ const DA = {
   title: 'Pointregnskab',
   back: 'Tilbage til forsiden',
   backToHome: 'Tilbage til Pointregnskab',
-  saveFailed: 'Dine data kunne ikke gemmes i browseren. En kopi kan eksporteres under Indstillinger.',
+  saveFailed: 'Dine data kunne ikke gemmes i browseren. En kopi kan eksporteres herunder.',
 
   rank: rankDa,
   card: (card: Card) => `${SUITS[Math.floor(card / 13)]}${rankDa(card % 13)}`,
@@ -281,7 +281,7 @@ const EN: Texts = {
   title: 'Point count',
   back: 'Back to the front page',
   backToHome: 'Back to Point count',
-  saveFailed: 'Your data could not be saved in the browser. A copy can be exported under Settings.',
+  saveFailed: 'Your data could not be saved in the browser. A copy can be exported below.',
 
   rank: rankEn,
   card: (card: Card) => `${SUITS[Math.floor(card / 13)]}${rankEn(card % 13)}`,

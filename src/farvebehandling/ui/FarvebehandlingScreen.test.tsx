@@ -2,7 +2,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../app/App';
-import { dayOf } from '../../engine/dates';
 import { formatDecimal } from '../../engine/format';
 import { STORAGE_KEY } from '../../engine/storage';
 import techniquesFile from '../content/techniques.json';
@@ -376,10 +375,10 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
     expect(screen.getByRole('group', { name: 'Teknik' })).toBeTruthy();
   });
 
-  it('Dine data: Nye kombinationer om dagen fra 1 til 10 gemmes og styrer dagens plan', async () => {
+  it('Indstillinger: Nye kombinationer om dagen fra 1 til 10 gemmes og styrer dagens plan', async () => {
     await openFarvebehandling();
     expect(screen.getByText('0 emner til repetition · 2 nye kombinationer')).toBeTruthy();
-    click('Dine data');
+    click('Indstillinger');
     const group = screen.getByRole('group', { name: 'Nye kombinationer om dagen' });
     const value = () => group.querySelector('output')!.textContent;
     const fewer = () => within(group).getByRole('button', { name: 'Færre nye kombinationer om dagen' }) as HTMLButtonElement;
@@ -402,42 +401,6 @@ describe('Farvebehandling', { timeout: 30_000 }, () => {
     expect(screen.getByText('0 emner til repetition · 1 ny kombination')).toBeTruthy();
   });
 
-  it('eksporterer og importerer sine egne data uden at røre fordelingssporets', async () => {
-    const fordeling = JSON.stringify({ version: 1, urørt: true });
-    localStorage.setItem(STORAGE_KEY, fordeling);
-    const created: Blob[] = [];
-    URL.createObjectURL = vi.fn((blob: Blob) => {
-      created.push(blob);
-      return 'blob:fb';
-    }) as typeof URL.createObjectURL;
-    URL.revokeObjectURL = vi.fn();
-    await openFarvebehandling();
-    click('Dine data');
-    expect(screen.getByText('Du har ikke eksporteret dine data endnu.')).toBeTruthy();
-    // jsdom kan ikke oplyse om fast lagring.
-    expect(await screen.findByText('Browseren oplyser ikke, om dine data gemmes fast. En jævnlig eksport sikrer dem.')).toBeTruthy();
-    click('Eksportér');
-    expect(JSON.parse(await created[0].text())).toEqual(defaultFbSaved());
-    expect(screen.getByText('Filen er gemt.')).toBeTruthy();
-    // Eksporten gemmer dagen til påmindelsen.
-    expect(stored().lastExport).toBe(dayOf(Date.now(), 4));
-    expect(screen.getByText(/^Seneste eksport: \d+\. [a-z]+ \d{4}\.$/)).toBeTruthy();
-    const afterExport = localStorage.getItem(FB_STORAGE_KEY);
-
-    const input = document.querySelector('input[type="file"]')!;
-    // En fil fra fordelingssporet afvises.
-    fireEvent.change(input, { target: { files: [new File([fordeling], 'fordeling.json')] } });
-    expect(await screen.findByText('Filen indeholder ikke data fra farvebehandling.')).toBeTruthy();
-    const file = new File([JSON.stringify({ ...defaultFbSaved(), xp: 321 })], 'farvebehandling.json', { type: 'application/json' });
-    fireEvent.change(input, { target: { files: [file] } });
-    expect(await screen.findByText('Filen har 321 XP, 0 emner, 0 sessioner og en streak på 0.')).toBeTruthy();
-    // Resuméet rører ikke lagringen.
-    expect(localStorage.getItem(FB_STORAGE_KEY)).toBe(afterExport);
-    click('Erstat mine data');
-    expect(stored().xp).toBe(321);
-    expect(screen.getByText('Dine data er importeret.')).toBeTruthy();
-    expect(localStorage.getItem(STORAGE_KEY)).toBe(fordeling);
-  });
 
   it('minder om eksport efter en måned og gemmer dagen, når der eksporteres', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });

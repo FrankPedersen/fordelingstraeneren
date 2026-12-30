@@ -11,10 +11,12 @@ import './tokens.css';
 import './farvebehandling.css';
 import { getLang } from '../../i18n';
 import { Info, InfoList } from '../../ui/Info';
-import { gaaTil, underAf, useAdresse } from '../../ui/adresse';
+import { aabn, gaaTil, underAf, useAdresse } from '../../ui/adresse';
 import { Ramme } from '../../ui/Ramme';
+import { Tandhjul } from '../../ui/Tandhjul';
 import { parseCards, type Rank } from '../model/cards';
 import { iUniverset, Univers } from '../univers/ui/Univers';
+import { NoedEksport } from '../../ui/NoedEksport';
 
 type Tab = 'training' | 'practice' | 'analysis';
 
@@ -160,9 +162,12 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
     return (
       <Ramme className="fb-screen" fbFod>
         {failed && (
-          <p role="alert" className="fb-note">
-            {TEXT.saveFailed}
-          </p>
+          <>
+            <p role="alert" className="fb-note">
+              {TEXT.saveFailed}
+            </p>
+            <NoedEksport aktuel={{ farvebehandling: saved }} />
+          </>
         )}
         <Univers under={under} saved={saved} update={update} onAnalyse={openCards} />
       </Ramme>
@@ -183,28 +188,30 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
             {/* Titlens ⓘ står i titellinjen, ikke efter fanerne, med de tre faner som emner. På Trænings forside har den også
                 menuens fire knapper (../SPEC-navigation-og-layout.md, del 4). I Analyse er Guide hjælpen til skærmen
                 (SPEC-design-som-forsiden.md, Del 3). */}
-            <div className="with-info fb-title">
-              <h1>{TEXT.title}</h1>
-              {tab !== 'analysis' && (
-                <Info topic={TEXT.title}>
-                  <InfoList
-                    topics={[
-                      { id: 'traening', title: TEXT.tabs.training, text: TEXT.help.tabs.training },
-                      { id: 'selvvalgt', title: TEXT.tabs.practice, text: TEXT.help.tabs.practice },
-                      { id: 'analyse', title: TEXT.tabs.analysis, text: TEXT.help.tabs.analysis },
-                      ...(tab === 'training' && under === ''
-                        ? [
-                            { id: 'palads', title: TEXT.palace, text: TEXT.help.palace },
-                            { id: 'klubaften', title: TEXT.club, text: TEXT.help.club },
-                            { id: 'statistik', title: TEXT.stats, text: TEXT.help.stats },
-                            { id: 'data', title: TEXT.data, text: TEXT.help.data },
-                          ]
-                        : []),
-                    ]}
-                  />
-                </Info>
-              )}
-              {tab === 'analysis' && slot}
+            <div className={tab !== 'analysis' && under === '' ? 'med-tandhjul' : undefined}>
+              <div className="with-info fb-title">
+                <h1>{TEXT.title}</h1>
+                {tab !== 'analysis' && (
+                  <Info topic={TEXT.title}>
+                    <InfoList
+                      topics={[
+                        { id: 'traening', title: TEXT.tabs.training, text: TEXT.help.tabs.training },
+                        { id: 'selvvalgt', title: TEXT.tabs.practice, text: TEXT.help.tabs.practice },
+                        { id: 'analyse', title: TEXT.tabs.analysis, text: TEXT.help.tabs.analysis },
+                        ...(tab === 'training' && under === ''
+                          ? [
+                              { id: 'palads', title: TEXT.palace, text: TEXT.help.palace },
+                              { id: 'klubaften', title: TEXT.club, text: TEXT.help.club },
+                              { id: 'statistik', title: TEXT.stats, text: TEXT.help.stats },
+                            ]
+                          : []),
+                      ]}
+                    />
+                  </Info>
+                )}
+                {tab === 'analysis' && slot}
+              </div>
+              {tab !== 'analysis' && under === '' && <Tandhjul onClick={() => aabn('farvebehandling/indstillinger')} />}
             </div>
             <nav className="fb-tabs" aria-label={TEXT.title}>
               {(['training', 'practice', 'analysis'] as const).map((t) => (
@@ -228,9 +235,12 @@ export default function FarvebehandlingScreen({ start = false, analysisOnly = fa
         )}
       </header>
       {failed && (
-        <p role="alert" className="fb-note">
-          {TEXT.saveFailed}
-        </p>
+        <>
+          <p role="alert" className="fb-note">
+            {TEXT.saveFailed}
+          </p>
+          <NoedEksport aktuel={{ farvebehandling: saved }} />
+        </>
       )}
       {!bank ? (
         <p role="status" className="fb-note">

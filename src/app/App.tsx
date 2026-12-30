@@ -10,6 +10,7 @@ import { useLang } from '../ui/useLang';
 import { ensureItems } from './progression';
 import { AlbumScreen } from './screens/AlbumScreen';
 import { CurvesScreen } from './screens/CurvesScreen';
+import { DataScreen } from './screens/DataScreen';
 import type { Grade } from '../domain/patterns';
 import { DistributionScreen } from './screens/DistributionScreen';
 import { GuideScreen } from './screens/GuideScreen';
@@ -35,6 +36,9 @@ const SpilplanScreen = dovent(() => import('../spilplan/ui/SpilplanScreen'));
 const TRACKS = ['fordeling', 'pointregnskab', 'farvebehandling', 'haandevaluering', 'modspil', 'spilplan', 'analyse'] as const;
 type Track = (typeof TRACKS)[number];
 const isTrack = (s: string): s is Track => (TRACKS as readonly string[]).includes(s);
+
+/** Sider, der før kun havde data; de fører nu til Dine data. */
+const FLYTTET_TIL_DINE_DATA = ['indstillinger', 'pointregnskab/indstillinger', 'spilplan/indstillinger', 'farvebehandling/data'];
 
 /**
  * Adressen, når appen indlæses: en sessionsadresse åbner sporets forside, fordi en session ikke kan genoptages, og
@@ -68,6 +72,11 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
   // Vælg niveau: graden, hvis session er i gang (fire opgaver af ét niveau); ellers dagens session.
   const [sessionNr, setSessionNr] = useState(0);
   const [valgtGrad, setValgtGrad] = useState<Grade | undefined>(undefined);
+
+  // Gamle adresser og bogmærker til de sider, der nu er samlet under Dine data.
+  useEffect(() => {
+    if (FLYTTET_TIL_DINE_DATA.includes(adresse)) erstat('dine-data');
+  }, [adresse]);
 
   useEffect(() => {
     // Ingen returværdi: scrollTo giver et promise i nyere browsere, og React ville kalde det som oprydning.
@@ -166,7 +175,9 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
         return <KlubaftenScreen />;
       case 'fordeling/kurver':
         return <CurvesScreen saved={saved} />;
-      case 'indstillinger':
+      case 'dine-data':
+        return <DataScreen saved={saved} onSave={setSaved} />;
+      case 'fordeling/indstillinger':
         return <SettingsScreen saved={saved} onSave={setSaved} />;
       case 'vejledning':
         return <GuideScreen />;
@@ -180,6 +191,7 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
             onAlbum={() => aabn('fordeling/album')}
             onClub={() => aabn('fordeling/klubaften')}
             onCurves={() => aabn('fordeling/kurver')}
+            onSettings={() => aabn('fordeling/indstillinger')}
           />
         );
     }
@@ -215,7 +227,7 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
             saved={saved}
             onStart={() => startSession()}
             onClub={() => aabn('klubaften')}
-            onSettings={() => aabn('indstillinger')}
+            onData={() => aabn('dine-data')}
             onGuide={() => aabn('vejledning')}
             onOpen={(target) => {
               if (isTrack(target)) openTrack(target);

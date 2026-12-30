@@ -164,7 +164,7 @@ Data ligger i ét JSON-objekt under nøglen `pointregnskab:v1`:
 
 - **Indhold:** version, indstillinger, niveau og glidende træfsikkerhed pr. øvelse, visningstiden for løbende tælling, Leitner-emner for blokke og intervalkort, XP, streak med joker og sessioner, og de valgfrie felter `lastExport` og en svarlog som i farvebehandling. Sproget gemmes ikke her; det læses med `getLang()`.
 - **Skema:** Claude Code skriver det som en TypeScript-type i samme stil som de andre spor. Typen godkendes, før brugerfladen bygges.
-- **Eksport og import:** egen eksport og import under Pointregnskabets indstillinger.
+- **Eksport og import:** fælles med de andre trænere på siden Dine data (SPEC.md); ældre filer med kun Pointregnskabs data kan stadig importeres.
 - **Versioner:** ved en ny skemaversion migreres data, og ukendte felter bevares.
 
 ## Sprog og hjælp

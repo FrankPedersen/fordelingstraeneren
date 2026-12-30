@@ -13,7 +13,7 @@ interface HomeScreenProps {
   /** Starter fordelingssporets session (Velkomst, og I dag, når Fordeling er det næste spor). */
   onStart(): void;
   onClub(): void;
-  onSettings(): void;
+  onData(): void;
   /** Den samlede vejledning. */
   onGuide?(): void;
   /** Åbner et spors skærm (kortene). Uden onOpen vises sporene ikke. */
@@ -56,7 +56,7 @@ function dayText(day: string): string {
  * elementer står på Fordeling-skærmen (`DistributionScreen.tsx`). Forsiden læser sporenes data, men skriver intet.
  */
 export function HomeScreen(props: HomeScreenProps) {
-  const { saved, onStart, onClub, onSettings, onGuide, onOpen, onStartTrack } = props;
+  const { saved, onStart, onClub, onData, onGuide, onOpen, onStartTrack } = props;
   const cards = props.cards ?? TRACK_CARDS;
   // Sporene med status; kun de tæller i I dag og Velkomst og kan foreslås til dagens session.
   const tracked = cards.filter((card) => card.status !== false);
@@ -252,8 +252,8 @@ export function HomeScreen(props: HomeScreenProps) {
       )}
 
       <div className="two">
-        <button type="button" className="btn" onClick={onSettings}>
-          {tx('Indstillinger', 'Settings')}
+        <button type="button" className="btn" onClick={onData}>
+          {tx('Dine data', 'Your data')}
         </button>
       </div>
     </Ramme>

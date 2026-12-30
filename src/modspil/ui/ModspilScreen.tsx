@@ -16,10 +16,14 @@ import { udspilIOpgave } from '../training/findUdspil';
 import type { Svar } from '../training/scoring';
 import { ANTAL_OPGAVER, answerMsTask, answerUdspilTask, nextMsStep, profilAf, REPETITIONER, repetitionsKoe, startMsSession, type MsSession } from '../training/session';
 import { FindUdspil } from './FindUdspil';
-import { downloadMsExport, Indstillinger } from './Indstillinger';
+import { Indstillinger } from './Indstillinger';
+import { eksporterAlt } from '../../app/dineData';
+import { DineDataLink } from '../../ui/DineDataLink';
+import { Tandhjul } from '../../ui/Tandhjul';
 import { Opgave } from './Opgave';
 import { T } from './tekster';
 import { Kortfoering, KortfoeringKort } from '../kortfoering/ui/Kortfoering';
+import { NoedEksport } from '../../ui/NoedEksport';
 import '../../farvebehandling/ui/tokens.css';
 import './modspil.css';
 
@@ -189,6 +193,7 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
           <Info topic={T.indstillinger}>{T.hjaelp.indstillinger}</Info>
         </header>
         <Indstillinger saved={saved} update={update} />
+        {!fraSession && <DineDataLink />}
       </>
     );
   } else if (view === 'kortfoering') {
@@ -260,9 +265,12 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
       skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
     >
       {failed && (
-        <p role="alert" className="ms-note">
-          {T.gemFejl}
-        </p>
+        <>
+          <p role="alert" className="ms-note">
+            {T.gemFejl}
+          </p>
+          <NoedEksport aktuel={{ modspil: saved }} />
+        </>
       )}
       {indhold}
     </Ramme>
@@ -286,24 +294,27 @@ function Forside({ saved, update, onStart, onValg, onSettings, onKortfoering }: 
   const navn = profilNavn(saved.profil);
   return (
     <>
-      <header className="screen-head">
-        <h1>{T.titel}</h1>
-        {/* Forsidens eneste ⓘ: kortenes forklaringer står her som emner (Franks ønske 24. december 2026). */}
-        <Info topic={T.titel}>
-          <InfoList
-            topics={[
-              { id: 'modspil', title: T.titel, text: T.hjaelp.skaerm },
-              { id: 'svarene', title: T.hjaelp.svareneTitel, text: T.hjaelp.svarene },
-              { id: 'i-dag', title: T.iDag, text: T.hjaelp.iDag },
-              { id: 'start', title: T.start, text: T.hjaelp.start },
-              { id: 'vaelg-niveau', title: T.vaelgNiveau, text: T.hjaelp.vaelgNiveau },
-              { id: 'niveauerne', title: T.hjaelp.niveauerneTitel, text: T.hjaelp.niveauerne },
-              { id: 'kortfoering', title: T.hjaelp.kortfoeringTitel, text: T.hjaelp.kortfoering },
-              { id: 'metoderne', title: T.metoder, text: T.hjaelp.metoder },
-              { id: 'indstillinger', title: T.indstillinger, text: T.hjaelp.indstillinger },
-            ]}
-          />
-        </Info>
+      <header className="screen-head med-tandhjul">
+        <div className="with-info">
+          <h1>{T.titel}</h1>
+          {/* Forsidens eneste ⓘ: kortenes forklaringer står her som emner (Franks ønske 24. december 2026). */}
+          <Info topic={T.titel}>
+            <InfoList
+              topics={[
+                { id: 'modspil', title: T.titel, text: T.hjaelp.skaerm },
+                { id: 'svarene', title: T.hjaelp.svareneTitel, text: T.hjaelp.svarene },
+                { id: 'i-dag', title: T.iDag, text: T.hjaelp.iDag },
+                { id: 'start', title: T.start, text: T.hjaelp.start },
+                { id: 'vaelg-niveau', title: T.vaelgNiveau, text: T.hjaelp.vaelgNiveau },
+                { id: 'niveauerne', title: T.hjaelp.niveauerneTitel, text: T.hjaelp.niveauerne },
+                { id: 'kortfoering', title: T.hjaelp.kortfoeringTitel, text: T.hjaelp.kortfoering },
+                { id: 'metoderne', title: T.metoder, text: T.hjaelp.metoder },
+                { id: 'indstillinger', title: T.indstillinger, text: T.hjaelp.indstillinger },
+              ]}
+            />
+          </Info>
+        </div>
+        <Tandhjul onClick={onSettings} />
       </header>
       <div className={`stats ${SPALTE.venstre}`}>
         <div className="stat">
@@ -318,6 +329,7 @@ function Forside({ saved, update, onStart, onValg, onSettings, onKortfoering }: 
       <section className={`card ${SPALTE.venstre}`} aria-labelledby="ms-i-dag">
         <h2 id="ms-i-dag">{T.iDag}</h2>
         <p>{T.dagensPlan(repetition, ANTAL_OPGAVER, saved.level)}</p>
+        <p className="ms-note">{T.dinProfil(getLang() === 'en' ? navn.tekstEn : navn.tekst)}</p>
         {saved.streak.lastDay === today && <p className="ms-note">{T.gennemfoertIDag}</p>}
         <button type="button" className="btn primary wide" onClick={onStart}>
           {T.start}
@@ -328,20 +340,13 @@ function Forside({ saved, update, onStart, onValg, onSettings, onKortfoering }: 
       {msExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={T.data}>
           <p className="ms-note">{T.eksportPaamindelse}</p>
-          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadMsExport(saved) })}>
+          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: eksporterAlt({ modspil: saved }) })}>
             {T.eksportNu}
           </button>
         </section>
       )}
       <div className={`${SPALTE.hoejreHele} ${SPALTE.gruppe}`}>
       <KortfoeringKort saved={saved} onAabn={onKortfoering} />
-      <section className="card" aria-labelledby="ms-metoder">
-        <h2 id="ms-metoder">{T.metoder}</h2>
-        <p>{T.dinProfil(getLang() === 'en' ? navn.tekstEn : navn.tekst)}</p>
-        <button type="button" className="btn" onClick={onSettings}>
-          {T.indstillinger}
-        </button>
-      </section>
       </div>
     </>
   );

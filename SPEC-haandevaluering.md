@@ -167,7 +167,7 @@ Sværheden tilpasses efter de seneste 20 svar: over 90 % rigtige rykker et nivea
 - **Session, 5 minutter:** opvarmning med nøgletal og kortfarvepoint pr. mønster (45 s), lynrunde med honnørpoint (45 s), niveauopgaver (150 s), status (30 s).
 - **Scoring:** rigtigt 10 XP, rigtigt over tidsgrænsen 5 XP, forkert 0. Tidsgrænser: 8 s for honnørpoint, 20 s for de øvrige.
 - **Niveaubeslutningen:** valget er rigtigt, når det følger modellens grænse. Ligger P inden for ½ point af en grænse, grænserne medregnet, er begge nabovalg rigtige. Ved udgangsgrænsen er delkontrakt og udgang derfor begge rigtige fra P = 28 til 29.
-- **Data:** ét JSON-objekt under `haandevaluering:v1` med version, niveau og træfsikkerhed pr. øvelse, Leitner-emner, XP, streak, sessioner og de valgfrie felter `lastExport` og svarlog. Egen eksport og import. Skemaet godkendes, før brugerfladen bygges.
+- **Data:** ét JSON-objekt under `haandevaluering:v1` med version, niveau og træfsikkerhed pr. øvelse, Leitner-emner, XP, streak, sessioner og de valgfrie felter `lastExport` og svarlog. Eksport og import er fælles på siden Dine data (SPEC.md). Skemaet godkendes, før brugerfladen bygges.
 
 ## Sprog og hjælp
 

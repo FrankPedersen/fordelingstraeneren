@@ -39,7 +39,7 @@ export const FORSIDE: Skaerm = { adresse: '', foraelder: '', navn: '', overskrif
  * (tekstlinket)", også Farvebehandlings fire underskærme i Træning. Sessionerne står i SESSIONER.
  */
 export const SKAERME: Skaerm[] = [
-  { adresse: 'indstillinger', foraelder: '', navn: 'Trænere', overskrift: 'Indstillinger', knap: 'Indstillinger' },
+  { adresse: 'dine-data', foraelder: '', navn: 'Trænere', overskrift: 'Dine data', knap: 'Dine data' },
   { adresse: 'vejledning', foraelder: '', navn: 'Trænere', overskrift: 'Vejledning', knap: 'Læs vejledningen' },
   { adresse: 'klubaften', foraelder: '', navn: 'Trænere', overskrift: 'Klubaften', knap: 'Se en klubaften: 100 hænder' },
   { adresse: 'fordeling', foraelder: '', navn: 'Trænere', overskrift: 'Fordeling', knap: 'Fordeling' },
@@ -47,16 +47,15 @@ export const SKAERME: Skaerm[] = [
   { adresse: 'fordeling/album', foraelder: 'fordeling', navn: 'Fordeling', overskrift: 'Album', knap: 'Album' },
   { adresse: 'fordeling/klubaften', foraelder: 'fordeling', navn: 'Fordeling', overskrift: 'Klubaften', knap: 'Klubaften' },
   { adresse: 'fordeling/kurver', foraelder: 'fordeling', navn: 'Fordeling', overskrift: 'Kurver', knap: 'Kurver' },
+  { adresse: 'fordeling/indstillinger', foraelder: 'fordeling', navn: 'Fordeling', overskrift: 'Indstillinger', knap: 'Indstillinger' },
   { adresse: 'pointregnskab', foraelder: '', navn: 'Trænere', overskrift: 'Pointregnskab', knap: 'Pointregnskab', tung: true },
-  { adresse: 'pointregnskab/indstillinger', foraelder: 'pointregnskab', navn: 'Pointregnskab', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
   { adresse: 'farvebehandling', foraelder: '', navn: 'Trænere', overskrift: 'Farvebehandling', knap: 'Farvebehandling', tung: true },
   { adresse: 'farvebehandling/palads', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Paladset', knap: 'Paladset', tung: true },
   { adresse: 'farvebehandling/klubaften', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Klubaften', knap: 'Klubaften', tung: true },
   { adresse: 'farvebehandling/statistik', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Statistik', knap: 'Statistik', tung: true },
-  { adresse: 'farvebehandling/data', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Dine data', knap: 'Dine data', tung: true },
+  { adresse: 'farvebehandling/indstillinger', foraelder: 'farvebehandling', navn: 'Farvebehandling', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
   { adresse: 'analyse', foraelder: '', navn: 'Trænere', overskrift: 'Farvebehandling – Analyse', knap: 'Analyse', tung: true },
   { adresse: 'spilplan', foraelder: '', navn: 'Trænere', overskrift: 'Spilplan', knap: 'Spilplan', tung: true },
-  { adresse: 'spilplan/indstillinger', foraelder: 'spilplan', navn: 'Spilplan', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
   { adresse: 'modspil', foraelder: '', navn: 'Trænere', overskrift: 'Modspil', knap: 'Modspil', tung: true },
   { adresse: 'modspil/indstillinger', foraelder: 'modspil', navn: 'Modspil', overskrift: 'Indstillinger', knap: 'Indstillinger', tung: true },
   { adresse: 'haandevaluering', foraelder: '', navn: 'Trænere', overskrift: 'Håndevaluering', knap: 'Håndevaluering', tung: true },

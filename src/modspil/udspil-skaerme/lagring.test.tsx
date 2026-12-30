@@ -4,7 +4,7 @@ import { newItem, review, type Item } from '../../engine/leitner';
 import { profil } from '../model/metoder';
 import { defaultMsSaved, loadMsSaved, MS_BACKUP_KEY, MS_STORAGE_KEY, parseMsImport, readMsSaved, saveMsSaved, type MsSaved } from '../storage';
 import { medUdspilPost, udspilPost } from '../training/findUdspil';
-import { downloadMsExport } from '../ui/Indstillinger';
+import { eksporterAlt, laesFil } from '../../app/dineData';
 
 /*
  * Accepttest 8 i SPEC-modspil-v2.md, trin 3: `modspil:v1` med det nye felt overlever genindlæsning, eksport og import,
@@ -94,14 +94,15 @@ describe('Lagringen med øvelse 8 (accepttest 8, trin 3)', () => {
     });
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-    downloadMsExport(med, Date.UTC(2026, 10, 25, 12));
+    eksporterAlt({ modspil: med }, Date.UTC(2026, 10, 25, 12));
     expect(blob, 'eksporten laver en fil').toBeDefined();
     const tekst = await blob!.text();
-    const importeret = parseMsImport(tekst);
+    const importeret = laesFil(tekst);
     expect(importeret.ok).toBe(true);
     if (!importeret.ok) return;
-    expect(importeret.saved).toEqual(med);
-    expect(udspilPost(importeret.saved)).toEqual(post());
+    const modspil = importeret.data.modspil as MsSaved;
+    expect(modspil).toEqual({ ...med, lastExport: '2026-11-25' });
+    expect(udspilPost(modspil)).toEqual(post());
   });
 
   it('et ugyldigt felt noteres i problems, en kopi gemmes, og posten læses som manglende; resten er uændret', () => {

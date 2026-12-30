@@ -289,6 +289,7 @@ describe('App', () => {
 
   it('gemmer valgene for Lynaflæsning i indstillingerne', () => {
     render(<App />);
+    click('Fordeling');
     click('Indstillinger');
     expect(screen.getByRole('button', { name: 'Til jeg trykker Klar' }).getAttribute('aria-pressed')).toBe('true');
     click(/^Kort tid/);
@@ -298,13 +299,13 @@ describe('App', () => {
 
   it('importerer en fil først, når resuméet er godkendt', async () => {
     render(<App />);
-    click('Indstillinger');
+    click('Dine data');
     const file = new File([JSON.stringify({ ...defaultSaved(), xp: 4321 })], 'data.json', {
       type: 'application/json',
     });
     fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [file] } });
     expect(await screen.findByText('Skal filen importeres?')).toBeTruthy();
-    expect(screen.getByText('4.321')).toBeTruthy();
+    expect(screen.getByText('4.321 XP')).toBeTruthy();
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     click('Overskriv mine data');
     expect(stored().xp).toBe(4321);
@@ -313,7 +314,7 @@ describe('App', () => {
 
   it('afviser en ugyldig fil uden at røre de gemte data', async () => {
     render(<App />);
-    click('Indstillinger');
+    click('Dine data');
     const file = new File(['{ikke json'], 'data.json', { type: 'application/json' });
     fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [file] } });
     expect(await screen.findByText('Filen er ikke gyldig JSON.')).toBeTruthy();

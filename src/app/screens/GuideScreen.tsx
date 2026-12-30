@@ -58,8 +58,8 @@ function sections(): Section[] {
               "The Distribution screen has the distribution track's streak, XP, level, today's plan and start button and the menu items Memory palace, Album, Club evening and Charts. The streak and XP belong to the distribution track; the other tracks have their own inside the track.",
             ),
             tx(
-              'Hvert spor åbnes med ét tryk, og ⓘ ved en gruppe forklarer, hvad den træner. Vejledningen og Indstillinger står under grupperne.',
-              'Each track opens with one tap, and ⓘ next to a group explains what it trains. The guide and Settings are below the groups.',
+              'Hvert spor åbnes med ét tryk, og ⓘ ved en gruppe forklarer, hvad den træner. Vejledningen og Dine data står under grupperne.',
+              'Each track opens with one tap, and ⓘ next to a group explains what it trains. The guide and Your data are below the groups.',
             ),
           ]}
         />
@@ -120,7 +120,7 @@ function sections(): Section[] {
             tx('Mønstertastaturet: du taster de fire længder i vilkårlig rækkefølge; den fjerde udfyldes selv. "10+" er den lange farve.', 'The pattern keypad: you type the four lengths in any order; the fourth fills itself in. "10+" is the long suit.'),
             tx('Højere/lavere: svaret er det hyppigste af to mønstre, eller ≈, når de er lige hyppige (under 2 % forskel).', 'Higher/lower: the answer is the more frequent of two patterns, or ≈ when they are equally frequent (less than 2 % apart).'),
             tx('Fuldfør mønsteret: ud fra 1–2 kendte farvelængder taster du de mulige mønstre, hyppigste først.', 'Complete the pattern: from 1–2 known suit lengths you type the possible patterns, most frequent first.'),
-            tx('Lynaflæsning: en tilfældig hånd vises, og du taster dens mønster. Hånden står, til du trykker Klar (eller i t ms, se Indstillinger).', 'Lightning reading: a random hand is shown, and you type its pattern. The hand stays until you tap Ready (or for t ms, see Settings).'),
+            tx('Lynaflæsning: en tilfældig hånd vises, og du taster dens mønster. Hånden står, til du trykker Klar (eller i t ms, se tandhjulet på Fordeling).', 'Lightning reading: a random hand is shown, and you type its pattern. The hand stays until you tap Ready (or for t ms, see the gear on Distribution).'),
             tx('Paladsvandring: station → mønster (tastes) og mønster → station (vælges på ruten).', 'Palace walk: station → pattern (typed) and pattern → station (chosen on the route).'),
             tx('Klubaften-estimat: hvor mange af aftenens 100 hænder har et givet mønster? Rigtigt inden for ±1 (±2 over 10).', 'Club evening estimate: how many of the evening’s 100 hands have a given pattern? Right within ±1 (±2 above 10).'),
             tx('13-sudoku: du udleder alle fire hænders længder af meldinger og spilhændelser og låser fordelingen, når du er sikker; jo færre ledetråde, jo flere point.', '13-sudoku: you work out the lengths of all four hands from the bidding and play events and lock the distribution when you are sure; the fewer clues, the more points.'),
@@ -175,7 +175,7 @@ function sections(): Section[] {
               tx('Ledige pladser: Vest og Øst har vist, hvor mange kort de har i de tre andre farver, og det, de ikke har vist, er ledige pladser. Et bestemt kort sidder oftest hos den, der har flest, og chancen er ledige pladser delt med alle ledige pladser. Opgaven har fire niveauer: antal pladser, hvem der har kortet, chancen for ét kort og for to kort. Efter fire kombinationer kommer den af og til i en session, og i Selvvalgt kan du under Opgavetyper vælge niveau selv.', 'Vacant places: West and East have shown how many cards they hold in the other three suits, and what they have not shown are vacant places. A given card is most often with the one who has the most, and the chance is the vacant places divided by all vacant places. The task has four levels: the number of places, who has the card, the chance for one card and for two. After four combinations it turns up now and then in a session, and in Free practice you can choose the level yourself under Task types.'),
               tx('Selvvalgt: du vælger frit teknik, antal kort, manglende honnører og mål; svarene logges, men ændrer ikke dagsplanen.', 'Free practice: you choose technique, number of cards, missing honours and goal freely; answers are logged but do not change the daily plan.'),
               tx('Analyse: bankens kombinationer, kortvælgeren (regner også kombinationer uden for banken), linjerne, sandsynlighedsbåndet og dine egne linjer.', 'Analysis: the bank’s combinations, the card picker (also solves combinations outside the bank), the lines, the probability band and your own lines.'),
-              tx('Paladset, Klubaften (de 100 hyppigste kombinationer), Statistik (dine svage punkter) og Dine data findes på Trænings forside.', 'The palace, Club evening (the 100 most frequent combinations), Statistics (your weak spots) and Your data are on the Training front page.'),
+              tx('Paladset, Klubaften (de 100 hyppigste kombinationer) og Statistik (dine svage punkter) findes på Trænings forside, og tandhjulet øverst har indstillingerne.', 'The palace, Club evening (the 100 most frequent combinations) and Statistics (your weak spots) are on the Training front page, and the gear at the top has the settings.'),
             ]}
           />
         </>
@@ -197,7 +197,7 @@ function sections(): Section[] {
               tx('Øvelserne: Regnestykket, Løbende tælling, Kan han have den?, Hvem har den?, Knibningsretning og Fuldt regnskab med længder fra en 13-sudoku.', 'The exercises: The sum, Running count, Can he have it?, Who has it?, Finesse direction and Full count with lengths from a 13-sudoku.'),
               tx('Regnskabspanelet viser interval, vist og rest for Vest og Øst. Rest er interval minus vist; panelet afslører aldrig løserens slutning og er skjult fra niveau 4.', 'The count panel shows range, shown and left for West and East. Left is range minus shown; the panel never reveals what the solver concludes and is hidden from level 4.'),
               tx('"Kan ikke afgøres" og "det er et gæt" er altid gyldige svar. At svare sikkert, når det ikke kan afgøres, er forkert: "Det kunne du ikke vide endnu."', `"Can't tell" and "it's a guess" are always valid answers. Answering as if sure when it can't be told is wrong: "You couldn't know that yet."`),
-              tx('Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %. Data og eksport ligger under Pointregnskab → Indstillinger.', 'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%. Data and export are under Point count → Settings.'),
+              tx('Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %. Sikkerhedskopien findes under Dine data.', 'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%. The backup is found under Your data.'),
             ]}
           />
         </>
@@ -224,7 +224,7 @@ function sections(): Section[] {
               tx('P er din p plus makkers. Udgang ved P ≥ 28½, lilleslem ved 35 og storeslem ved 41; stik ≈ P/3. Lilleslem kræver, at parret højst mangler ét af de fem nøglekort (de fire es og trumfkongen), og storeslem alle fem. I sans tæller hp + ¼ pr. tier og stoppere, ikke længde.', 'P is your p plus partner’s. Game at P ≥ 28½, small slam at 35 and grand slam at 41; tricks ≈ P/3. Small slam needs the pair to miss at most one of the five key cards (the four aces and the trump king), and grand slam all five. In notrump, HCP + ¼ per ten and stoppers count, not length.'),
               tx('Sessionen: opvarmning med nøgletal og kortfarvepoint pr. mønster, en lynrunde med honnørpoint, opgaver på dit niveau og status.', 'The session: a warm-up with key numbers and shortness points per pattern, a lightning round with honour points, tasks at your level and status.'),
               tx('Niveau 4 og 5: Sammenlign metoder, hvor hp og Zar er uenige, og P afgør, hvem der har ret; og Turneringsform, hvor udgang er rigtig fra P ≈ 27½ ved holdturnering i zonen, 28 uden for zonen og 28½ ved parturnering.', 'Levels 4 and 5: Compare methods, where HCP and Zar disagree and P decides which is right; and Form of scoring, where game is right from P ≈ 27½ at teams vulnerable, 28 not vulnerable and 28½ at pairs.'),
-              tx('Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %. Data og eksport ligger under Håndevaluering → Indstillinger.', 'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%. Data and export are under Hand evaluation → Settings.'),
+              tx('Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %. Sikkerhedskopien findes under Dine data.', 'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%. The backup is found under Your data.'),
             ]}
           />
         </>
@@ -280,7 +280,7 @@ function sections(): Section[] {
                 'Double dummy sees all four hands, so a lead that leaves declarer a guess can be better at the table than the figures show.',
               ),
               tx('Sessionen: fire opgaver, først højst to øvelser til repetition og så opgaver på dit niveau. Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.', 'The session: four tasks, first at most two exercises for review and then tasks at your level. Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.'),
-              tx('Profil, metoder og eksport ligger under Modspil → Indstillinger.', 'Profile, methods and export are under Defence → Settings.'),
+              tx('Profil og metoder vælges med tandhjulet på Modspil.', 'Profile and methods are chosen with the gear on Defence.'),
             ]}
           />
         </>
@@ -319,7 +319,7 @@ function sections(): Section[] {
                 'Facit viser regnskabet farve for farve, kilderne med chancen for ét og to stik mere fra Farvebehandlings løser, alle fire hænder og dobbeltdummy på 50 fordelinger af Øst–Vests kort. Om tallene forklarer, hvad tallene ikke regner med.',
                 'The solution shows the count suit by suit, the sources with the odds of one and two more tricks from the Suit combinations solver, all four hands and double dummy on 50 deals of the East–West cards. About the numbers explains what the numbers do not take into account.',
               ),
-              tx('Eksport og import ligger under Spilplan → Indstillinger.', 'Export and import are under Game plan → Settings.'),
+              tx('Sikkerhedskopien findes under Dine data.', 'The backup is found under Your data.'),
             ]}
           />
         </>
@@ -342,8 +342,8 @@ function sections(): Section[] {
       body: (
         <List
           items={[
-            tx('Alt ligger i din browser på denne enhed. Fordelingssporet og farvebehandling har hver deres data og hver deres eksport.', 'Everything is stored in your browser on this device. The distribution track and suit combinations each have their own data and their own export.'),
-            tx('En jævnlig eksport sikrer dine data: Indstillinger → Sikkerhedskopi, og i farvebehandling Træning → Dine data.', 'A regular export keeps your data safe: Settings → Backup, and in suit combinations Training → Your data.'),
+            tx('Alt ligger i din browser på denne enhed. Hver træner har sine egne data, og én eksport gemmer dem alle.', 'Everything is stored in your browser on this device. Each trainer has its own data, and one export saves them all.'),
+            tx('En jævnlig eksport sikrer dine data: Dine data → Eksportér alt. Siden åbnes nederst på Trænere.', 'A regular export keeps your data safe: Your data → Export everything. The page opens at the bottom of Trainers.'),
             tx('Appen beder browseren om fast lagring og minder dig om at eksportere, når det er over en måned siden.', 'The app asks the browser for persistent storage and reminds you to export when it has been more than a month.'),
             tx('En ny version vises som en knap øverst på siderne; appen genindlæser aldrig midt i en session.', 'A new version shows up as a button at the top of the pages; the app never reloads in the middle of a session.'),
           ]}

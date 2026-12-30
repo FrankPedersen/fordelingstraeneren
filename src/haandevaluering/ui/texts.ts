@@ -47,7 +47,7 @@ const DA = {
   title: 'Håndevaluering',
   back: 'Tilbage til forsiden',
   backToHome: 'Tilbage til Håndevaluering',
-  saveFailed: 'Dine data kunne ikke gemmes i browseren. En kopi kan eksporteres under Indstillinger.',
+  saveFailed: 'Dine data kunne ikke gemmes i browseren. En kopi kan eksporteres herunder.',
 
   rank: rankDa,
   card: (card: Card) => `${SUITS[Math.floor(card / 13)]}${rankDa(card % 13)}`,
@@ -465,7 +465,7 @@ const DA = {
     start:
       'En session tager ca. 5 minutter: opvarmning (45 s), lynrunde (45 s), niveauopgaver (150 s) og status. Timeren er blød, så opgaven, du er i gang med, gøres altid færdig, og dagen tæller i streaken, når status vises.',
     techniques: 'Nøgletallene og huskereglerne fra P-modellen. Ankrene, genvejen, korthed, stikforventningen og kortfarvepoint pr. mønster øves i opvarmningen.',
-    settings: 'Modellen, dit niveau og Håndevalueringens egen eksport og import.',
+    settings: 'Modellen, opgaverne regnes med, og dit niveau.',
     model:
       'Modellen, opgaverne regnes med. Hp og støttepoint er standard: hp for begge hænder og støttepoint for bordet. Franks P-model regner med honnørpoint, trumflængde og korthed i begge hænder og giver flere rigtige udgangsbeslutninger. Niveau, XP, streak og træfsikkerhed er fælles for de to modeller.',
     whichModel:
@@ -515,7 +515,7 @@ const EN: Texts = {
   title: 'Hand evaluation',
   back: 'Back to the front page',
   backToHome: 'Back to Hand evaluation',
-  saveFailed: 'Your data could not be saved in the browser. A copy can be exported under Settings.',
+  saveFailed: 'Your data could not be saved in the browser. A copy can be exported below.',
 
   rank: rankEn,
   card: (card: Card) => `${SUITS[Math.floor(card / 13)]}${rankEn(card % 13)}`,
@@ -915,7 +915,7 @@ const EN: Texts = {
     start:
       'A session takes about 5 minutes: warm-up (45 s), lightning round (45 s), level tasks (150 s) and status. The timer is soft, so the task you are working on is always finished, and the day counts in your streak when the status is shown.',
     techniques: 'The key numbers and rules of the P-model. The anchors, the shortcut, shortness, the expected tricks and shortness points per pattern are practised in the warm-up.',
-    settings: 'The model, your level and the separate export and import of your Hand evaluation data.',
+    settings: 'The model the tasks are calculated with, and your level.',
     model:
       "The model the tasks are counted with. HCP and support points is the default: HCP for both hands and support points for dummy. Frank's P model counts honour points, trump length and shortness in both hands and gives more right game decisions. Level, XP, streak and accuracy are shared by the two models.",
     whichModel:

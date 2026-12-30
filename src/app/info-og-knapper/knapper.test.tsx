@@ -61,10 +61,10 @@ describe('Placeringerne fra session 4a', () => {
       'Hjælp: Vælg et bestemt niveau': null,
     },
     pointregnskab: {
-      'Hjælp: Pointregnskab': ['Pointregnskab', 'I dag', 'Start dagens session', 'Vælg niveau', 'Niveauerne', 'Husketeknikker', 'Blokke', 'Intervalkort'],
+      'Hjælp: Pointregnskab': ['Pointregnskab', 'Niveau', 'I dag', 'Start dagens session', 'Vælg niveau', 'Niveauerne', 'Husketeknikker', 'Blokke', 'Intervalkort'],
     },
     farvebehandling: {
-      'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse', 'Paladset', 'Klubaften', 'Statistik', 'Dine data'],
+      'Hjælp: Farvebehandling': ['Træning', 'Selvvalgt', 'Analyse', 'Paladset', 'Klubaften', 'Statistik'],
       'Hjælp: I dag': ['I dag', 'Start dagens session'],
     },
     'farvebehandling (Selvvalgt)': {
@@ -79,17 +79,17 @@ describe('Placeringerne fra session 4a', () => {
     'modspil/indstillinger': {
       'Hjælp: Indstillinger': null,
       'Hjælp: Metoderne': null,
-      'Hjælp: Dine data': ['Dine data', 'Niveau'],
+      'Hjælp: Niveau': null,
     },
     haandevaluering: {
       'Hjælp: Håndevaluering': ['Håndevaluering', 'Niveau', 'I dag', 'Start dagens session', 'Vælg niveau', 'Niveauerne', 'Husketeknikker'],
     },
-    indstillinger: {
+    'fordeling/indstillinger': {
       'Hjælp: Indstillinger': null,
-      'Hjælp: Sikkerhedskopi': null,
       'Hjælp: Hurtige svar': null,
       'Hjælp: Lynaflæsning': null,
     },
+    'dine-data': { 'Hjælp: Dine data': null },
     spilplan: { 'Hjælp: Spilplan': null, 'Hjælp: I dag': null, 'Hjælp: Vælg selv': null, 'Hjælp: Hvem har travlt?': ['Spillene', 'Tallene'], 'Hjælp: Avancerede teknikker': ['Hvad er det?', 'Hvordan tæller det?', 'Åbne kort', 'Hele spil'], 'Hjælp: Sådan tælles stikkene': null, 'Hjælp: Træk trumf eller vent?': ['Hvad øves?', 'Huskereglen', 'Hvornår trumfes der ikke?', 'Hvad er taber på taber?', 'Hvor kommer tallene fra?'], 'Hjælp: Indgange og blokader': ['Hvad øves?', 'Huskereglen', 'Hvad er et dyk?', 'Hvad er et sikkerhedsspil?', 'Hvad er en trumfkup?', "Hvad er Morton's Fork?", 'Hvor kommer tallene fra?'], 'Hjælp: Skvisskolen': ['Lektionerne', 'Fremgangen'], 'Hjælp: Hele spil': ['Spillet', 'Gæt', 'XP'], 'Hjælp: Tæl modspillerne ud': ['Spillet', 'Optællingen', 'Procenten'] },
   };
   for (const [navn, forventet] of Object.entries(PLACERINGER)) {
@@ -102,14 +102,6 @@ describe('Placeringerne fra session 4a', () => {
   it('Trænere ved første besøg: som med I dag, men uden I dag', async () => {
     await vis(stedet('Trænere (første besøg)'));
     expect(Object.keys(infoPaaSkaermen())).toEqual(['Hjælp: Optælling', 'Hjælp: Spilføring', 'Hjælp: Modspil', 'Hjælp: Vurdering']);
-  }, 60_000);
-
-  it('Modspils Indstillinger: niveaulinjen i Dine data er almindelig tekst uden egen ⓘ', async () => {
-    await vis(stedet('modspil/indstillinger'));
-    const linje = [...document.querySelectorAll('main p')].find((p) => /^Niveau \d: /.test(p.textContent ?? ''))!;
-    expect(linje).toBeTruthy();
-    expect(linje.parentElement!.classList.contains('card')).toBe(true);
-    expect(linje.parentElement!.querySelectorAll(':scope > .with-info')).toHaveLength(1);
   }, 60_000);
 
   // Efter rådgiverens svar 1 og 3 har titlen de samme emner på forsiden og i sessionen: Pointregnskab sporets tekst og
@@ -145,14 +137,8 @@ describe('Accepttest 3: primærknappen fylder kortet, og intet står ved siden a
 });
 
 describe('Accepttest 4: Eksportér og Importér står i samme række', () => {
-  const STEDER: [string, string, string][] = [
-    ['indstillinger', 'Eksportér data', 'Importér data'],
-    ['pointregnskab/indstillinger', 'Eksportér data', 'Importér data'],
-    ['haandevaluering/indstillinger', 'Eksportér data', 'Importér data'],
-    ['modspil/indstillinger', 'Eksportér data', 'Importér data'],
-    ['spilplan/indstillinger', 'Eksportér data', 'Importér data'],
-    ['farvebehandling/data', 'Eksportér', 'Importér'],
-  ];
+  // Eksport og import står ét sted, på siden Dine data.
+  const STEDER: [string, string, string][] = [['dine-data', 'Eksportér alt', 'Importér fil']];
   for (const [navn, eksport, importer] of STEDER) {
     it(navn, async () => {
       await vis(stedet(navn));

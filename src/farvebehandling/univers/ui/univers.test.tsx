@@ -45,7 +45,7 @@ describe('boksen på Træning', () => {
     render(<Træning bank={TEST_BANK.slice(0, 5)} saved={tom()} update={() => {}} techniques={[]} />);
     const overskrifter = screen.getAllByRole('heading').map((h) => h.textContent);
     expect(overskrifter).toEqual(['I dag', 'De 10 hyppigste']);
-    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['i', 'Start dagens session', 'Gå ind i universet', 'Paladset', 'Klubaften', 'Statistik', 'Dine data']);
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['i', 'Start dagens session', 'Gå ind i universet', 'Paladset', 'Klubaften', 'Statistik']);
     fireEvent.click(knap('Gå ind i universet'));
     expect(window.location.hash).toBe('#farvebehandling/hyppigste');
   });

@@ -1,17 +1,8 @@
-import { useRef, useState } from 'react';
-import { dayOf } from '../../engine/dates';
-import { formatInt } from '../../engine/format';
-import {
-  exportFileName,
-  parseImport,
-  summarize,
-  type Saved,
-  type Skill,
-  type Summary,
-} from '../../engine/storage';
+import type { Saved, Skill } from '../../engine/storage';
 import { READ_MS } from '../../modes/read/task';
 import { secondsText } from '../../ui/text';
 import { tx } from '../../i18n';
+import { DineDataLink } from '../../ui/DineDataLink';
 import { Info } from '../../ui/Info';
 import { Ramme } from '../../ui/Ramme';
 
@@ -20,56 +11,11 @@ interface SettingsScreenProps {
   onSave(saved: Saved): void;
 }
 
-/** Importens fejlbeskeder fra lagringen på det aktuelle sprog. */
-const IMPORT_ERRORS_EN: Record<string, string> = {
-  'Filen er ikke gyldig JSON.': 'The file is not valid JSON.',
-  'Filen indeholder ikke data fra trænerne.': 'The file does not contain data from the trainers.',
-  'Filen er fra en nyere version af appen.': 'The file is from a newer version of the app.',
-};
-const importError = (message: string) => tx(message, IMPORT_ERRORS_EN[message] ?? message);
-
 const FAST_STEP_MS = 500;
 const FAST_MIN_MS = 1000;
 const FAST_MAX_MS = 30_000;
 
 export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
-  const [incoming, setIncoming] = useState<Saved | null>(null);
-  const [message, setMessage] = useState('');
-  const fileInput = useRef<HTMLInputElement>(null);
-
-  function exportData() {
-    const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
-    const blob = new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = exportFileName(today);
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMessage('');
-  }
-
-  async function readFile(file: File | undefined) {
-    if (!file) return;
-    const result = parseImport(await file.text());
-    if (result.ok) {
-      setIncoming(result.saved);
-      setMessage('');
-    } else {
-      setIncoming(null);
-      setMessage(importError(result.error));
-    }
-  }
-
-  function confirmImport() {
-    if (!incoming) return;
-    onSave(incoming);
-    setIncoming(null);
-    setMessage(tx('Dine data er importeret.', 'Your data has been imported.'));
-  }
-
   function setFast(skill: Skill, ms: number) {
     const value = Math.min(FAST_MAX_MS, Math.max(FAST_MIN_MS, ms));
     onSave({ ...saved, settings: { ...saved.settings, fastMs: { ...saved.settings.fastMs, [skill]: value } } });
@@ -82,61 +28,11 @@ export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
         {/* Hjælpen stod på Trænere, hvor knappen er; den hører til her (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
         <Info topic={tx('Indstillinger', 'Settings')}>
           {tx(
-            'Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.',
-            'Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.',
+            'Tærsklerne for hurtige svar og visningen i Lynaflæsning. Sikkerhedskopien findes under Dine data.',
+            'The thresholds for fast answers and the display in Lightning reading. The backup is found under Your data.',
           )}
         </Info>
       </header>
-
-      <section className="card">
-        <div className="with-info">
-          <h2>{tx('Sikkerhedskopi', 'Backup')}</h2>
-          <Info topic={tx('Sikkerhedskopi', 'Backup')}>
-            {tx(
-              'Eksportér gemmer alle fordelingssporets data i en fil (farvebehandling har sin egen eksport under Træning → Dine data). Importér viser først, hvad filen indeholder, og erstatter først dine data, når du bekræfter.',
-              'Export saves all the distribution track’s data in a file (suit combinations has its own export under Training → Your data). Import first shows what the file contains and only replaces your data when you confirm.',
-            )}
-          </Info>
-        </div>
-        <p className="muted small">
-          {tx(
-            'Dine data ligger kun i denne browser på denne enhed. En jævnlig eksport sikrer dem, og filen kan importeres, hvis du skifter enhed eller browser.',
-            'Your data is stored only in this browser on this device. A regular export keeps it safe, and the file can be imported if you change device or browser.',
-          )}
-        </p>
-        <div className="eksport-import">
-          <button type="button" className="btn" onClick={exportData}>
-            {tx('Eksportér data', 'Export data')}
-          </button>
-          <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
-            {tx('Importér data', 'Import data')}
-          </button>
-        </div>
-        <input
-          ref={fileInput}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          onChange={(e) => {
-            void readFile(e.target.files?.[0]);
-            e.target.value = '';
-          }}
-        />
-        {message && (
-          <p role="status" className="note">
-            {message}
-          </p>
-        )}
-      </section>
-
-      {incoming && (
-        <ImportSummary
-          current={summarize(saved)}
-          incoming={summarize(incoming)}
-          onConfirm={confirmImport}
-          onCancel={() => setIncoming(null)}
-        />
-      )}
 
       <section className="card">
         <div className="with-info">
@@ -201,6 +97,7 @@ export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
           onChange={(v) => onSave({ ...saved, settings: { ...saved.settings, readSorted: v === 'sorted' } })}
         />
       </section>
+      <DineDataLink />
     </Ramme>
   );
 }
@@ -260,52 +157,5 @@ function Stepper({ label, value, onChange }: { label: string; value: number; onC
         +
       </button>
     </div>
-  );
-}
-
-interface ImportSummaryProps {
-  current: Summary;
-  incoming: Summary;
-  onConfirm(): void;
-  onCancel(): void;
-}
-
-function ImportSummary({ current, incoming, onConfirm, onCancel }: ImportSummaryProps) {
-  const rows: [string, (s: Summary) => string][] = [
-    ['XP', (s) => formatInt(s.xp)],
-    ['Streak', (s) => `${s.streak} (${tx('bedste', 'best')} ${s.best})`],
-    [tx('Emner', 'Items'), (s) => String(s.items)],
-    [tx('Sessioner', 'Sessions'), (s) => String(s.sessions)],
-    [tx('Seneste dag', 'Last day'), (s) => s.lastDay || '–'],
-  ];
-  return (
-    <section className="card" aria-labelledby="import-title">
-      <h2 id="import-title">{tx('Skal filen importeres?', 'Should the file be imported?')}</h2>
-      <p className="muted small">{tx('Filen erstatter alle dine nuværende data.', 'The file replaces all your current data.')}</p>
-      <table className="summary">
-        <thead>
-          <tr>
-            <th />
-            <th scope="col">{tx('Nu', 'Now')}</th>
-            <th scope="col">{tx('Filen', 'The file')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([label, value]) => (
-            <tr key={label}>
-              <th scope="row">{label}</th>
-              <td>{value(current)}</td>
-              <td>{value(incoming)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <button type="button" className="btn primary" onClick={onConfirm}>
-        {tx('Overskriv mine data', 'Overwrite my data')}
-      </button>
-      <button type="button" className="btn" onClick={onCancel}>
-        {tx('Annullér', 'Cancel')}
-      </button>
-    </section>
   );
 }

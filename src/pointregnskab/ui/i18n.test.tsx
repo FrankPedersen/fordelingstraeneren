@@ -84,12 +84,10 @@ describe('Pointregnskab på dansk og engelsk', () => {
     expect(english.match(DANISH)?.[0]).toBeUndefined();
   }, 30_000);
 
-  it('forsiden og indstillingerne er på engelsk, også i ⓘ', () => {
+  it('forsiden er på engelsk, også i ⓘ', () => {
     setLang('en');
     render(<PointregnskabScreen />);
     expectEnglish('forsiden');
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    expectEnglish('indstillingerne');
   }, 30_000);
 
   it('opgaverne, facit og opvarmningen er på engelsk, også meldingerne og ⓘ', () => {
@@ -142,19 +140,15 @@ describe('Pointregnskab på dansk og engelsk', () => {
 describe('ⓘ ved elementerne', () => {
   const help = (topic: string) => screen.getByRole('button', { name: `Hjælp: ${topic}` });
 
-  it('forsiden: titlen, dagens plan, startknappen, husketeknikkerne, blokke, intervalkort og indstillinger; data i indstillinger', () => {
+  it('forsiden: titlen, dagens plan, startknappen, husketeknikkerne, blokke, intervalkort og niveauet; ingen indstillinger', () => {
     render(<PointregnskabScreen />);
-    // Fra del 4 af ../SPEC-navigation-og-layout.md er nogle af dem emner i en samlet ⓘ i stedet for en egen ⓘ, og
-    // Indstillingers hjælp står ved titlen på Indstillinger (rådgiverens svar 1).
+    // Sporet har ingen indstillinger længere: niveauet står på forsiden, og sikkerhedskopien findes under Dine data.
     const emner = hjaelpeemnerPaaSkaermen();
-    for (const topic of ['Pointregnskab', 'I dag', 'Start dagens session', 'Husketeknikker', 'Blokke', 'Intervalkort']) {
+    for (const topic of ['Pointregnskab', 'I dag', 'Start dagens session', 'Husketeknikker', 'Blokke', 'Intervalkort', 'Niveau']) {
       expect(emner.has(topic), topic).toBe(true);
     }
-    expect(emner.has('Indstillinger')).toBe(false);
-    fireEvent.click(screen.getByRole('button', { name: 'Indstillinger' }));
-    expect(help('Indstillinger')).toBeTruthy();
-    expect(help('Dine data')).toBeTruthy();
-    expect(help('Niveau')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Indstillinger' })).toBeNull();
+    expect(screen.getByRole('link', { name: /Dine data/ })).toBeTruthy();
   }, 30_000);
 
   it('opgaverne: øvelsen ved spørgsmålet, regnskabspanelet, meldelinjen, ledetrådene, chippene og facit', () => {

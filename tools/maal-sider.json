@@ -33,6 +33,8 @@
     {"navn": "BridgeMentor, oversigt", "sti": "#spilplan/bridgementor", "vent": "button.sp-talfelt"},
     {"navn": "BridgeMentor, plan", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "1"}], "vent": "button.bm-svar"},
     {"navn": "BridgeMentor, spil med stop", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "3"}, "button.bm-svar", {"klik": "button.btn", "tekst": "Spil kortene"}, {"klik": "button.sp-spilkort[aria-label='♠2']"}, {"klik": "button.sp-spilkort[aria-label='♠2']"}, {"klik": "button.sp-spilkort[aria-label='♠E']:not([disabled])"}, {"klik": "button.sp-spilkort[aria-label='♠E']:not([disabled])"}, {"klik": "button.btn", "tekst": "Hint 1"}], "vent": ".bm-stop"},
+    {"navn": "Dine data", "sti": "#dine-data", "vent": "h1"},
+    {"navn": "Fordeling, indstillinger", "sti": "#fordeling/indstillinger", "vent": "h1"},
     {"navn": "en ⓘ åben", "sti": "#fordeling", "klik": ["button.info-btn"], "vent": "button.info-btn[aria-expanded=true]"}
   ]
 }

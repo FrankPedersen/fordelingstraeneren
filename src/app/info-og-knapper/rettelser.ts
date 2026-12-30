@@ -62,11 +62,6 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     { steder: /^fordeling$/, fra: null, til: ['En session med fire opgaver af ét niveau, også et over dit eget. Svarene giver ingen XP og ingen streak og ændrer hverken dit niveau eller emnernes kasser. Dagens træning står til venstre.'] },
     // Svar 1.
     { steder: /^Trænere /, fra: 'Sikkerhedskopi (eksport og import af dine data)', til: [] },
-    {
-      steder: /^indstillinger$/,
-      fra: null,
-      til: ['Sikkerhedskopi (eksport og import af dine data), tærsklerne for hurtige svar og visningen i Lynaflæsning.'],
-    },
     { steder: /^pointregnskab$/, fra: 'Dit niveau, visningstiden i løbende tælling', til: [] },
     { steder: /^haandevaluering$/, fra: 'Modellen, dit niveau og Håndevalueringens egen', til: [] },
     // Svar 3, tekst 1.
@@ -152,6 +147,24 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
         'Niveauet stiger, når over 90 % af de seneste 20 svar er rigtige, og falder under 80 %.',
       ],
     },
+    // Tandhjul på trænerne og den fælles side Dine data (Franks valg 30. dec. 2026).
+    { steder: /^pointregnskab$/, fra: null, til: ["Niveau 1: ét interval og én uset honnør. 2: flere usete honnører. 3: begge modspillere har et interval, så restintervallet skal bruges. 4: honnørerne vises én ad gangen, og regnskabspanelet er skjult. 5: fuldt regnskab med længder."] },
+    { steder: /^farvebehandling$/, fra: "Eksport og import af farvebehandlings data, antallet af nye kombinationer om dagen, fast lagring og hvornår du sidst eksporterede. Fordelingssporet har sin egen eksport under Indstillinger.", til: [] },
+    { steder: /^farvebehandling$/, fra: "Repetition er emner (kombination × mål), som Leitner-systemet har sat til i dag. Nye kombinationer kommer i hyppighedsorden, højst så mange om dagen, som du har valgt under Dine data (standard 2), og øves straks i hvert mål; før du har mødt 4, kommer der flere samme dag.", til: [] },
+    { steder: /^farvebehandling$/, fra: null, til: ["Repetition er emner (kombination × mål), som Leitner-systemet har sat til i dag. Nye kombinationer kommer i hyppighedsorden, højst så mange om dagen, som du har valgt under Indstillinger (standard 2), og øves straks i hvert mål; før du har mødt 4, kommer der flere samme dag."] },
+    { steder: /^modspil$/, fra: "Profil og metoder, niveauet og Modspils egen eksport og import. Andre spors data røres ikke.", til: [] },
+    { steder: /^modspil$/, fra: null, til: ["Profil, metoder og dit niveau."] },
+    { steder: /^modspil\/indstillinger$/, fra: "En eksport gemmer Modspils data som en fil; en import viser først et resumé, før dine data erstattes.", til: [] },
+    { steder: /^modspil\/indstillinger$/, fra: "Profil og metoder, niveauet og Modspils egen eksport og import. Andre spors data røres ikke.", til: [] },
+    { steder: /^modspil\/indstillinger$/, fra: null, til: ["Profil, metoder og dit niveau."] },
+    { steder: /^haandevaluering\/indstillinger$/, fra: "Håndevaluering har sine egne data. En kopi kan eksporteres som fil; en import viser først et resumé og erstatter så dataene her. De andre spors data røres ikke.", til: [] },
+    { steder: /^haandevaluering\/indstillinger$/, fra: "Modellen, dit niveau og Håndevalueringens egen eksport og import.", til: [] },
+    { steder: /^haandevaluering\/indstillinger$/, fra: null, til: ["Modellen, opgaverne regnes med, og dit niveau."] },
+    { steder: /^modspil \(påmindelse om eksport\)$/, fra: "Profil og metoder, niveauet og Modspils egen eksport og import. Andre spors data røres ikke.", til: [] },
+    { steder: /^modspil \(påmindelse om eksport\)$/, fra: null, til: ["Profil, metoder og dit niveau."] },
+    { steder: /^dine-data$/, fra: null, til: ["Eksportér gemmer alle trænernes data i én fil. Importér viser først, hvad filen indeholder, og erstatter først dine data, når du bekræfter; en fil fra én træner erstatter kun den træners data."] },
+    { steder: /^fordeling\/indstillinger$/, fra: null, til: ["\"Til jeg trykker Klar\": hånden står, til du er klar, og svartiden måles derfra. \"Kort tid\": hånden vises kun et øjeblik, og tiden tilpasser sig dig. \"Sorteret efter farve\" er en hjælp i starten.", "Tærsklen er den tid, et svar højst må tage for at tælle som hurtigt. Kun hurtige rigtige svar rykker emnet op i Leitner-systemet; langsomme rigtige svar bliver stående. − og + justerer tærsklen.", "Tærsklerne for hurtige svar og visningen i Lynaflæsning. Sikkerhedskopien findes under Dine data."] },
+    { steder: /^farvebehandling\/indstillinger$/, fra: null, til: ["Din daglige session på ca. 5 minutter med nye kombinationer og repetition.", "Du vælger selv, hvad du vil øve, uden at dagsplanen ændres.", "Enhver kombination kan slås op med linjerne, chancerne og sidningerne.", "Så mange nye kombinationer kommer der højst om dagen (1–10). Før du har mødt 4, kommer der flere samme dag, når dagens nye er øvet i alle mål."] },
   ],
   en: [
     // Smith og længde i første afkast (Franks ja 28. dec. 2026): øvelsernes hjælp nævner begge aftaler.
@@ -190,11 +203,6 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     ] },
     { steder: /^fordeling$/, fra: null, til: ['A session with four tasks of one level, also one above your own. The answers give no XP and no streak and change neither your level nor the boxes of your items. Today’s training is on the left.'] },
     { steder: /^Trænere /, fra: 'Backup (export and import of your data)', til: [] },
-    {
-      steder: /^indstillinger$/,
-      fra: null,
-      til: ['Backup (export and import of your data), the thresholds for fast answers and the display in Lightning reading.'],
-    },
     { steder: /^pointregnskab$/, fra: 'Your level, the display time in the running count', til: [] },
     { steder: /^haandevaluering$/, fra: 'The model, your level and the separate export', til: [] },
     { steder: /^Trænere /, fra: "Trains defence: partner's points", til: [] },
@@ -278,6 +286,24 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
         'Your level rises when more than 90% of your last 20 answers are right, and falls below 80%.',
       ],
     },
+    // Tandhjul på trænerne og den fælles side Dine data (Franks valg 30. dec. 2026).
+    { steder: /^pointregnskab$/, fra: null, til: ["Level 1: one range and one unseen honour. 2: several unseen honours. 3: both defenders have a range, so the range left must be used. 4: the honours are shown one at a time and the count panel is hidden. 5: full count with lengths."] },
+    { steder: /^farvebehandling$/, fra: "Export and import of the suit combinations data, the number of new combinations per day, persistent storage and when you last exported. The distribution track has its own export under Settings.", til: [] },
+    { steder: /^farvebehandling$/, fra: "Review is the items (combination × goal) the Leitner system has scheduled for today. New combinations arrive in order of frequency, at most as many a day as you have chosen under Your data (2 by default), and are practised at once in each goal; until you have met 4, more arrive the same day.", til: [] },
+    { steder: /^farvebehandling$/, fra: null, til: ["Review is the items (combination × goal) the Leitner system has scheduled for today. New combinations arrive in order of frequency, at most as many a day as you have chosen under Settings (2 by default), and are practised at once in each goal; until you have met 4, more arrive the same day."] },
+    { steder: /^modspil$/, fra: "Profile and methods, the level and the Defence export and import. Other tracks’ data are not touched.", til: [] },
+    { steder: /^modspil$/, fra: null, til: ["Profile, methods and your level."] },
+    { steder: /^modspil\/indstillinger$/, fra: "An export saves the Defence data as a file; an import first shows a summary before your data are replaced.", til: [] },
+    { steder: /^modspil\/indstillinger$/, fra: "Profile and methods, the level and the Defence export and import. Other tracks’ data are not touched.", til: [] },
+    { steder: /^modspil\/indstillinger$/, fra: null, til: ["Profile, methods and your level."] },
+    { steder: /^haandevaluering\/indstillinger$/, fra: "Hand evaluation has its own data. A copy can be exported as a file; an import first shows a summary and then replaces the data here. The data of the other tracks is not touched.", til: [] },
+    { steder: /^haandevaluering\/indstillinger$/, fra: "The model, your level and the separate export and import of your Hand evaluation data.", til: [] },
+    { steder: /^haandevaluering\/indstillinger$/, fra: null, til: ["The model the tasks are calculated with, and your level."] },
+    { steder: /^modspil \(påmindelse om eksport\)$/, fra: "Profile and methods, the level and the Defence export and import. Other tracks’ data are not touched.", til: [] },
+    { steder: /^modspil \(påmindelse om eksport\)$/, fra: null, til: ["Profile, methods and your level."] },
+    { steder: /^dine-data$/, fra: null, til: ["Export saves the data of all the trainers in one file. Import first shows what the file contains and only replaces your data when you confirm; a file from one trainer only replaces that trainer’s data."] },
+    { steder: /^fordeling\/indstillinger$/, fra: null, til: ["\"Until I tap Ready\": the hand stays until you are ready, and the answer time is measured from then. \"Short time\": the hand is shown only for a moment, and the time adapts to you. \"Sorted by suit\" is a help at the start.", "The threshold is the longest time an answer may take to count as fast. Only fast right answers move the item up in the Leitner system; slow right answers stay where they are. − and + adjust the threshold.", "The thresholds for fast answers and the display in Lightning reading. The backup is found under Your data."] },
+    { steder: /^farvebehandling\/indstillinger$/, fra: null, til: ["Any combination can be looked up with the lines, the chances and the layouts.", "At most this many new combinations arrive each day (1–10). Until you have met 4, more arrive the same day once the day’s new ones have been practised in every goal.", "You choose for yourself what to practise without changing the daily plan.", "Your daily session of about 5 minutes with new combinations and review."] },
   ],
 };
 

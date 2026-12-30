@@ -10,9 +10,12 @@ import type { Level } from '../model/generator';
 import { heExportDue, HE_STORAGE_KEY, loadHeSaved, modelOf, saveHeSaved, type HeSaved } from '../storage';
 import { warmupQueue } from '../training/deck';
 import { HvilkenModel } from './HvilkenModel';
-import { downloadHeExport, Indstillinger } from './Indstillinger';
+import { Indstillinger } from './Indstillinger';
+import { eksporterAlt } from '../../app/dineData';
+import { Tandhjul } from '../../ui/Tandhjul';
 import { Session } from './Session';
 import { TEXT } from './texts';
+import { NoedEksport } from '../../ui/NoedEksport';
 import '../../farvebehandling/ui/tokens.css';
 import './haandevaluering.css';
 
@@ -112,7 +115,7 @@ export default function HaandevalueringScreen({ start = false }: { start?: boole
     );
   else if (modelOpen) content = null;
   else if (view === 'settings') content = <Indstillinger saved={saved} update={update} onModel={showModel} />;
-  else content = <Forside saved={saved} update={update} onStart={startSession} onChoose={startChosen} onSettings={() => aabn(`${SPOR}/indstillinger`)} />;
+  else content = <Forside saved={saved} update={update} onStart={startSession} onChoose={startChosen} />;
 
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
@@ -125,35 +128,41 @@ export default function HaandevalueringScreen({ start = false }: { start?: boole
     >
       {/* Sporets hoved står på forsiden og i sessionen; Indstillinger og "Hvilken model?" har deres eget med tekstlinket. */}
       {(view === 'session' || (view === 'home' && !modelOpen)) && (
-        <header className="screen-head">
-          <h1>{TEXT.title}</h1>
-          {/* Sporet og niveauet som to emner; Indstillingers hjælp står ved titlen på Indstillinger
-              (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1 og 3). */}
-          <Info topic={TEXT.title}>
-            <InfoList
-              topics={[
-                { id: 'spor', title: TEXT.title, text: t.help.screen },
-                { id: 'niveau', title: TEXT.levelInfo, text: TEXT.help.levelRule },
-                // Forsidens eneste ⓘ har også kortenes forklaringer som emner.
-                ...(view === 'home'
-                  ? [
-                      { id: 'i-dag', title: TEXT.today, text: t.help.today },
-                      { id: 'start', title: TEXT.start, text: TEXT.help.start },
-                      { id: 'vaelg-niveau', title: TEXT.chooseLevel, text: TEXT.help.chooseLevel },
-                      { id: 'niveauerne', title: TEXT.levelsTitle, text: niveauListe(t.levelNames) },
-                      { id: 'husketeknikker', title: TEXT.techniques, text: t.help.techniques },
-                    ]
-                  : []),
-              ]}
-            />
-          </Info>
+        <header className={`screen-head${view === 'home' ? ' med-tandhjul' : ''}`}>
+          <div className="with-info">
+            <h1>{TEXT.title}</h1>
+            {/* Sporet og niveauet som to emner; Indstillingers hjælp står ved titlen på Indstillinger
+                (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1 og 3). */}
+            <Info topic={TEXT.title}>
+              <InfoList
+                topics={[
+                  { id: 'spor', title: TEXT.title, text: t.help.screen },
+                  { id: 'niveau', title: TEXT.levelInfo, text: TEXT.help.levelRule },
+                  // Forsidens eneste ⓘ har også kortenes forklaringer som emner.
+                  ...(view === 'home'
+                    ? [
+                        { id: 'i-dag', title: TEXT.today, text: t.help.today },
+                        { id: 'start', title: TEXT.start, text: TEXT.help.start },
+                        { id: 'vaelg-niveau', title: TEXT.chooseLevel, text: TEXT.help.chooseLevel },
+                        { id: 'niveauerne', title: TEXT.levelsTitle, text: niveauListe(t.levelNames) },
+                        { id: 'husketeknikker', title: TEXT.techniques, text: t.help.techniques },
+                      ]
+                    : []),
+                ]}
+              />
+            </Info>
+          </div>
           {view !== 'home' && <span className="he-level">{TEXT.level(saved.level)}</span>}
+          {view === 'home' && <Tandhjul onClick={() => aabn(`${SPOR}/indstillinger`)} />}
         </header>
       )}
       {failed && (
-        <p role="alert" className="he-note">
-          {TEXT.saveFailed}
-        </p>
+        <>
+          <p role="alert" className="he-note">
+            {TEXT.saveFailed}
+          </p>
+          <NoedEksport aktuel={{ haandevaluering: saved }} />
+        </>
       )}
       {modelOpen && <HvilkenModel saved={saved} update={update} from={view} onBack={() => gaaTil(`${SPOR}/session`)} />}
       {content}
@@ -166,11 +175,10 @@ interface ForsideProps {
   update(next: HeSaved): void;
   onStart(): void;
   onChoose(level: Level): void;
-  onSettings(): void;
 }
 
 /** Forsiden: streak og XP, dagens plan, startknappen, husketeknikkerne og indstillinger. */
-function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onChoose }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   // Med den normale model har dagens plan, husketeknikkerne og deres ⓘ hp og støttepoint (SPEC-modelvalg.md).
@@ -208,7 +216,7 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
       {heExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={TEXT.data}>
           <p className="he-note">{TEXT.exportReminder}</p>
-          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadHeExport(saved) })}>
+          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: eksporterAlt({ haandevaluering: saved }) })}>
             {TEXT.exportNow}
           </button>
         </section>
@@ -224,11 +232,6 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
           ))}
         </dl>
       </section>
-      <div className={SPALTE.venstre}>
-        <button type="button" className="btn wide" onClick={onSettings}>
-          {TEXT.settings}
-        </button>
-      </div>
     </>
   );
 }

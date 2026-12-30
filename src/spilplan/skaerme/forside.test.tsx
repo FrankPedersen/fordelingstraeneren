@@ -118,7 +118,7 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
     expect(await screen.findByRole('heading', { name: 'Spilplan', level: 1 }, { timeout: 10_000 })).toBeTruthy();
     expect(window.location.hash).toBe('#spilplan');
     expect(screen.getByRole('button', { name: 'Start dagens session' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Indstillinger' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Dine data/ })).toBeTruthy();
     fireEvent.click(krummeLink('Trænere'));
     expect(kortIGruppen()).toContain('Spilplan');
     await waitFor(() => expect(window.location.hash).toBe(''));
@@ -164,7 +164,7 @@ describe('Spilplan på appens forside (accepttest 1, trin 3)', () => {
   });
 });
 
-describe('Intet niveau på sporets forside og i Indstillinger (accepttest 3, trin 3)', () => {
+describe('Intet niveau på sporets forside (accepttest 3, trin 3)', () => {
   const ingenNiveau = (hvor: string) => {
     const tekst = document.body.textContent ?? '';
     expect(tekst, hvor).not.toMatch(/niveau|level/i);
@@ -173,7 +173,7 @@ describe('Intet niveau på sporets forside og i Indstillinger (accepttest 3, tri
   };
 
   for (const lang of ['da', 'en'] as const) {
-    it(`${lang === 'da' ? 'dansk' : 'engelsk'}: forsiden med alle ⓘ åbne, og Indstillinger med kun Dine data, eksport og import`, async () => {
+    it(`${lang === 'da' ? 'dansk' : 'engelsk'}: forsiden med alle ⓘ åbne, og linket til Dine data i stedet for Indstillinger`, async () => {
       setLang(lang);
       render(<SpilplanScreen />);
       expect(await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 })).toBeTruthy();
@@ -181,11 +181,9 @@ describe('Intet niveau på sporets forside og i Indstillinger (accepttest 3, tri
       if (lang === 'da') for (const navn of [/^Én farve/, /^Tæl stikkene/, /^Tæl taberne/, /^Find kilden/]) expect(screen.getByRole('button', { name: navn })).toBeTruthy();
       for (const b of screen.queryAllByRole('button', { name: /^(Hjælp|Help): / })) if (b.getAttribute('aria-expanded') !== 'true') fireEvent.click(b);
       ingenNiveau('sporets forside');
-      klik(lang === 'da' ? 'Indstillinger' : 'Settings');
-      expect(screen.getByRole('button', { name: lang === 'da' ? 'Eksportér data' : 'Export data' })).toBeTruthy();
-      expect(screen.getByRole('button', { name: lang === 'da' ? 'Importér data' : 'Import data' })).toBeTruthy();
-      for (const b of screen.queryAllByRole('button', { name: /^(Hjælp|Help): / })) if (b.getAttribute('aria-expanded') !== 'true') fireEvent.click(b);
-      ingenNiveau('Indstillinger');
+      // Sporet har ingen indstillinger: kun linket til Dine data.
+      expect(screen.queryByRole('button', { name: lang === 'da' ? 'Indstillinger' : 'Settings' })).toBeNull();
+      expect(screen.getByRole('link', { name: lang === 'da' ? /Dine data/ : /Your data/ })).toBeTruthy();
     }, 30_000);
   }
 });

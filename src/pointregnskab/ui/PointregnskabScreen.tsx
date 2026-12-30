@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { dayOf } from '../../engine/dates';
-import { formatInt } from '../../engine/format';
+import { formatDecimal, formatInt } from '../../engine/format';
 import { streakOn } from '../../engine/streak';
 import { Info, InfoList } from '../../ui/Info';
+import { DineDataLink } from '../../ui/DineDataLink';
+import { eksporterAlt } from '../../app/dineData';
 import { NiveauKnapper, niveauListe } from '../../ui/NiveauKnapper';
 import type { Level } from '../model/generator';
 import { aabn, aktuelAdresse, erstat, forladSession, underAf, useAdresse } from '../../ui/adresse';
@@ -10,9 +12,9 @@ import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
 import { loadPrSaved, prExportDue, PR_STORAGE_KEY, savePrSaved, type PrSaved } from '../storage';
 import { warmupQueue } from '../training/deck';
 import { isBossSession } from '../training/session';
-import { downloadPrExport, Indstillinger } from './Indstillinger';
 import { Session } from './Session';
 import { TEXT } from './texts';
+import { NoedEksport } from '../../ui/NoedEksport';
 import '../../farvebehandling/ui/tokens.css';
 import './pointregnskab.css';
 
@@ -53,7 +55,7 @@ export default function PointregnskabScreen({ start = false }: { start?: boolean
   const [iSession, setISession] = useState(start);
   // Vælg niveau: det valgte niveau, når sessionen er en valgt-session; nøglen giver en ny session ved "Samme niveau igen".
   const [chosen, setChosen] = useState<{ level: Level; key: number } | null>(null);
-  const view = under === 'indstillinger' ? 'settings' : under === 'session' && iSession ? 'session' : 'home';
+  const view = under === 'session' && iSession ? 'session' : 'home';
   // Sporets forside afslutter sessionen, mens skærmen tegnes (så et nyt tryk på Start ikke kan nå at blive nulstillet
   // bagefter), og en sessionsadresse uden en session viser forsiden.
   const [forrigeUnder, setForrigeUnder] = useState(under);
@@ -99,8 +101,7 @@ export default function PointregnskabScreen({ start = false }: { start?: boolean
         onAgain={chosen ? () => startChosen(chosen.level) : undefined}
       />
     );
-  else if (view === 'settings') content = <Indstillinger saved={saved} update={update} />;
-  else content = <Forside saved={saved} update={update} onStart={startSession} onChoose={startChosen} onSettings={() => aabn(`${SPOR}/indstillinger`)} />;
+  else content = <Forside saved={saved} update={update} onStart={startSession} onChoose={startChosen} />;
 
   // Topbjælken og sidefoden står på sporets skærm, men ikke i en session (SPEC-forside-spor.md).
   const frame = view !== 'session';
@@ -108,19 +109,18 @@ export default function PointregnskabScreen({ start = false }: { start?: boolean
     <Ramme
       vis={frame}
       className={`screen pr-screen${view === 'session' ? ' wide-screen' : view === 'home' ? ` ${SPALTER}` : ''}`}
-      skabelon={view === 'settings' ? 'smal' : view === 'home' ? 'bred' : undefined}
+      skabelon={view === 'home' ? 'bred' : undefined}
     >
-      {/* Sporets hoved står på forsiden og i sessionen; Indstillinger har sit eget med tekstlinket til sporet. */}
-      {view !== 'settings' && (
+      {/* Sporets hoved står på forsiden og i sessionen. */}
         <header className="screen-head">
           <h1>{TEXT.title}</h1>
-          {/* Indstillingers hjælp står ved titlen på Indstillinger (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}
           {/* Forsidens eneste ⓘ har kortenes forklaringer som emner; niveaumærket står kun i sessionen. */}
           <Info topic={TEXT.title}>
             {view === 'home' ? (
               <InfoList
                 topics={[
                   { id: 'spor', title: TEXT.title, text: TEXT.help.screen },
+                  { id: 'niveau', title: TEXT.levelInfo, text: TEXT.help.level },
                   { id: 'i-dag', title: TEXT.today, text: TEXT.help.today },
                   { id: 'start', title: TEXT.start, text: TEXT.help.start },
                   { id: 'vaelg-niveau', title: TEXT.chooseLevel, text: TEXT.help.chooseLevel },
@@ -136,11 +136,13 @@ export default function PointregnskabScreen({ start = false }: { start?: boolean
           </Info>
           {view !== 'home' && <span className="pr-level">{TEXT.level(saved.level)}</span>}
         </header>
-      )}
       {failed && (
-        <p role="alert" className="pr-note">
-          {TEXT.saveFailed}
-        </p>
+        <>
+          <p role="alert" className="pr-note">
+            {TEXT.saveFailed}
+          </p>
+          <NoedEksport aktuel={{ pointregnskab: saved }} />
+        </>
       )}
       {content}
     </Ramme>
@@ -152,11 +154,10 @@ interface ForsideProps {
   update(next: PrSaved): void;
   onStart(): void;
   onChoose(level: Level): void;
-  onSettings(): void;
 }
 
 /** Pointregnskabets forside: streak og XP, dagens plan, startknappen, husketeknikkerne og indstillinger. */
-function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps) {
+function Forside({ saved, update, onStart, onChoose }: ForsideProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today).current;
   const cards = warmupQueue(saved.items, today).length;
@@ -175,6 +176,9 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
       <section className={`card ${SPALTE.venstre}`}>
         <h2>{TEXT.today}</h2>
         <p>{TEXT.todayPlan(cards, saved.level, isBossSession(saved))}</p>
+        <p className="pr-note">
+          {TEXT.levelNow(saved.level, TEXT.levelNames[saved.level])}. {TEXT.runningInfo(formatDecimal(saved.runningMs / 1000, 1))}
+        </p>
         {saved.streak.lastDay === today && <p className="pr-note">{TEXT.doneToday}</p>}
         <button type="button" className="btn primary wide" onClick={onStart}>
           {TEXT.start}
@@ -191,7 +195,7 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
       {prExportDue(saved, today) && (
         <section className={`card ${SPALTE.venstre}`} aria-label={TEXT.data}>
           <p className="pr-note">{TEXT.exportReminder}</p>
-          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: downloadPrExport(saved) })}>
+          <button type="button" className="btn small-btn" onClick={() => update({ ...saved, lastExport: eksporterAlt({ pointregnskab: saved }) })}>
             {TEXT.exportNow}
           </button>
         </section>
@@ -208,9 +212,7 @@ function Forside({ saved, update, onStart, onChoose, onSettings }: ForsideProps)
         </dl>
       </section>
       <div className={SPALTE.venstre}>
-        <button type="button" className="btn wide" onClick={onSettings}>
-          {TEXT.settings}
-        </button>
+        <DineDataLink />
       </div>
     </>
   );

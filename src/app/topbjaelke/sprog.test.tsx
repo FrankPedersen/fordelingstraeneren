@@ -97,11 +97,11 @@ describe('Et skift', () => {
   }, 30_000);
 
   it('et skift fjerner ?lang= fra adressen og beholder skærmen', () => {
-    window.history.replaceState(null, '', `${APP}?lang=en#indstillinger`);
+    window.history.replaceState(null, '', `${APP}?lang=en#fordeling/indstillinger`);
     render(<App />);
     fireEvent.click(sprogknap());
     expect(window.location.search).toBe('');
-    expect(window.location.hash).toBe('#indstillinger');
+    expect(window.location.hash).toBe('#fordeling/indstillinger');
     expect(h1()).toBe('Indstillinger');
   });
 });

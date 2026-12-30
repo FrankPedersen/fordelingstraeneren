@@ -1,25 +1,8 @@
-import { useRef, useState } from 'react';
-import { dayOf } from '../../engine/dates';
 import { getLang } from '../../i18n';
-import { Info, InfoList } from '../../ui/Info';
+import { Info } from '../../ui/Info';
 import { KATEGORI_DATA, medMetode, metode, PROFILER, profil, profilNavn, type KategoriId, type Metode, type ProfilId } from '../model/metoder';
-import { msExportFileName, parseMsImport, type MsSaved } from '../storage';
+import type { MsSaved } from '../storage';
 import { T } from './tekster';
-
-/** Gemmer en kopi af dataene som fil og giver dagen tilbage, så den kan gemmes som `lastExport`. */
-export function downloadMsExport(saved: MsSaved, now = Date.now()): string {
-  const today = dayOf(now, saved.settings.dayStartsAtHour);
-  const blob = new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = msExportFileName(today);
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return today;
-}
 
 const stort = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** Navnets første ord, fx "romersk" af "romersk kald" og "Roman" af "Roman signals". */
@@ -45,13 +28,9 @@ interface IndstillingerProps {
 
 /**
  * Indstillinger (SPEC-modspil.md, trin 2, og mock-up 4): de tre profiler som radioknapper og de syv metoder som
- * rullelister; en ændret metode gør profilen til "Egen". Desuden niveauet og Modspils egen eksport og import som i
- * Pointregnskab. Valget gemmes straks i `modspil:v1`.
+ * rullelister; en ændret metode gør profilen til "Egen". Desuden niveauet; sikkerhedskopien står under Dine data. Valget gemmes straks i `modspil:v1`.
  */
 export function Indstillinger({ saved, update }: IndstillingerProps) {
-  const [indkommende, setIndkommende] = useState<MsSaved | null>(null);
-  const [besked, setBesked] = useState('');
-  const fil = useRef<HTMLInputElement>(null);
   const en = getLang() === 'en';
   const navnPaa = (id: ProfilId | 'egen') => {
     const n = profilNavn(id);
@@ -65,23 +44,6 @@ export function Indstillinger({ saved, update }: IndstillingerProps) {
   function vaelgMetode(kategori: KategoriId, id: string) {
     const ny = medMetode({ id: saved.profil, valg: saved.metoder }, kategori, id);
     update({ ...saved, profil: ny.id as ProfilId | 'egen', metoder: { ...ny.valg } });
-  }
-
-  function eksporter() {
-    update({ ...saved, lastExport: downloadMsExport(saved) });
-    setBesked(T.eksporteret);
-  }
-
-  async function laesFil(f: File | undefined) {
-    if (!f) return;
-    const r = parseMsImport(await f.text());
-    if (r.ok) {
-      setIndkommende(r.saved);
-      setBesked('');
-    } else {
-      setIndkommende(null);
-      setBesked(T.importFejl[r.error]);
-    }
   }
 
   return (
@@ -122,77 +84,12 @@ export function Indstillinger({ saved, update }: IndstillingerProps) {
         <p className="ms-note">{T.egenNote}</p>
       </section>
 
-      <section className="card" aria-labelledby="ms-data">
+      <section className="card">
         <div className="with-info">
-          <h2 id="ms-data">{T.data}</h2>
-          {/* Kortets ene ⓘ har Dine data og niveauet; niveaulinjen er almindelig tekst (../SPEC-navigation-og-layout.md, del 4). */}
-          <Info topic={T.data}>
-            <InfoList
-              topics={[
-                { id: 'data', title: T.data, text: T.hjaelp.data },
-                { id: 'niveau', title: T.niveauEmne, text: T.hjaelp.niveau },
-              ]}
-            />
-          </Info>
+          <h2>{T.niveauNu(saved.level, T.niveauNavne[saved.level])}</h2>
+          <Info topic={T.niveauEmne}>{T.hjaelp.niveau}</Info>
         </div>
-        <p>{T.niveauNu(saved.level, T.niveauNavne[saved.level])}</p>
-        <p className="ms-note">{T.dataHjaelp}</p>
-        <div className="eksport-import">
-          <button type="button" className="btn" onClick={eksporter}>
-            {T.eksporter}
-          </button>
-          <button type="button" className="btn" onClick={() => fil.current?.click()}>
-            {T.importer}
-          </button>
-        </div>
-        <input
-          ref={fil}
-          type="file"
-          accept="application/json,.json"
-          aria-label={T.importFil}
-          hidden
-          onChange={(e) => {
-            void laesFil(e.target.files?.[0]);
-            e.target.value = '';
-          }}
-        />
-        {besked && (
-          <p role="status" className="ms-note">
-            {besked}
-          </p>
-        )}
-        <p className="ms-note">{saved.lastExport ? T.senesteEksport(T.datoTekst(saved.lastExport)) : T.aldrigEksporteret}</p>
       </section>
-
-      {indkommende && (
-        <section className="card" aria-label={T.importer}>
-          <p>
-            {T.importResume(
-              indkommende.xp,
-              // Øvelse 8's post står i sit eget felt (SPEC-modspil-v2.md, trin 3), men hører til bunken.
-              Object.keys(indkommende.items).length + (indkommende.findUdspil ? 1 : 0),
-              indkommende.sessions.length,
-              indkommende.streak.current,
-            )}
-          </p>
-          <div className="ms-handlinger">
-            <button type="button" className="btn small-btn" onClick={() => setIndkommende(null)}>
-              {T.annuller}
-            </button>
-            <button
-              type="button"
-              className="btn small-btn primary"
-              onClick={() => {
-                update(indkommende);
-                setIndkommende(null);
-                setBesked(T.importeret);
-              }}
-            >
-              {T.erstat}
-            </button>
-          </div>
-        </section>
-      )}
     </>
   );
 }

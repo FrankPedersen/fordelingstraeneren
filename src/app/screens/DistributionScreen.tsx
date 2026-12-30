@@ -7,6 +7,7 @@ import { tx } from '../../i18n';
 import { isRoomOpen, palaceOf } from '../../memory/palace';
 import { Info, InfoList } from '../../ui/Info';
 import { Ramme, SPALTE, SPALTER } from '../../ui/Ramme';
+import { Tandhjul } from '../../ui/Tandhjul';
 import { dueItemKeys, gradeProgress, gradeProgressOf, newPatternsToday } from '../progression';
 import { DISTRIBUTION_TRACK, GROUPS, TRACK_ITEMS, type Both, type TrackItem } from '../tracks';
 
@@ -19,6 +20,7 @@ interface DistributionScreenProps {
   onAlbum(): void;
   onClub(): void;
   onCurves(): void;
+  onSettings(): void;
   /** Menupunkterne; standard er fordelingssporets punkter i `tracks.ts`. */
   items?: readonly TrackItem[];
 }
@@ -29,7 +31,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * Fordelingssporets egen skærm (SPEC-forside-spor.md): fordelingssporets elementer med samme indhold og i samme
  * rækkefølge, som de stod på forsiden før: streak og XP, jokeren, niveauet, I dag, Start dagens session og menupunkterne.
  */
-export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onAlbum, onClub, onCurves, items = TRACK_ITEMS }: DistributionScreenProps) {
+export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onAlbum, onClub, onCurves, onSettings, items = TRACK_ITEMS }: DistributionScreenProps) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   const streak = streakOn(saved.streak, today);
   const progress = gradeProgress(saved);
@@ -50,24 +52,27 @@ export function DistributionScreen({ saved, onStart, onStartLevel, onPalace, onA
         <span className="eyebrow">{both(counting.title)}</span>
       </header>
       <div>
-        <div className="with-info">
-          <h1 className="sidetitel">{tx('Fordeling', 'Distribution')}</h1>
-          {/* Titlens ⓘ har sporet og de fire knapper nederst, der ikke står i et kort (../SPEC-navigation-og-layout.md, del 4). */}
-          <Info topic={tx('Fordeling', 'Distribution')}>
-            <InfoList
-              topics={[
-                {
-                  id: 'fordeling',
-                  title: tx('Fordeling', 'Distribution'),
-                  text: tx(
-                    'Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og her finder du også huskepaladset, albummet, klubaftenen og kurverne.',
-                    'The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and here you also find the memory palace, the album, the club evening and the charts.',
-                  ),
-                },
-                ...menu.map((item) => ({ id: item.id, title: both(item.title), text: both(item.help) })),
-              ]}
-            />
-          </Info>
+        <div className="med-tandhjul">
+          <div className="with-info">
+            <h1 className="sidetitel">{tx('Fordeling', 'Distribution')}</h1>
+            {/* Titlens ⓘ har sporet og de fire knapper nederst, der ikke står i et kort (../SPEC-navigation-og-layout.md, del 4). */}
+            <Info topic={tx('Fordeling', 'Distribution')}>
+              <InfoList
+                topics={[
+                  {
+                    id: 'fordeling',
+                    title: tx('Fordeling', 'Distribution'),
+                    text: tx(
+                      'Fordelingssporet: de 39 mønstre og deres hyppighed. Den daglige session tager ca. 5 minutter, og her finder du også huskepaladset, albummet, klubaftenen og kurverne.',
+                      'The distribution track: the 39 patterns and how often they occur. The daily session takes about 5 minutes, and here you also find the memory palace, the album, the club evening and the charts.',
+                    ),
+                  },
+                  ...menu.map((item) => ({ id: item.id, title: both(item.title), text: both(item.help) })),
+                ]}
+              />
+            </Info>
+          </div>
+          <Tandhjul onClick={onSettings} />
         </div>
         <p className="muted">{tx('De 39 mønstre og deres hyppighed – fem minutter om dagen.', 'The 39 patterns and how often they occur – five minutes a day.')}</p>
       </div>

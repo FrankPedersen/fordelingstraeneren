@@ -8,7 +8,7 @@ import { fund } from '../../sprog/fagord';
 import type { Svar } from '../model/dom';
 import { bogensOpgave, type SpilplanOpgave } from '../model/opgaver';
 import SpilplanScreen from '../ui/SpilplanScreen';
-import { BOG_TYPE, data, haandTekst, klik, opgaveFra, opgaveRef, sporNavn, taet, visOpgave } from './hjaelp';
+import { BOG_TYPE, data, haandTekst, opgaveFra, opgaveRef, sporNavn, taet, visOpgave } from './hjaelp';
 
 /*
  * Accepttest 9 i SPEC-spilplan.md, trin 3: ingen dansk tekst på de engelske skærme; fagordstesten, bydeformstesten og
@@ -57,7 +57,7 @@ const aabnHjaelp = () => {
   for (const d of document.querySelectorAll('details')) d.open = true;
 };
 
-/** Spilplans skærme én ad gangen på sproget: sporets forside, Indstillinger og hver eksempelopgave før og efter svaret. */
+/** Spilplans skærme én ad gangen på sproget: sporets forside og hver eksempelopgave før og efter svaret. */
 async function hverSkaerm(sprog: 'da' | 'en', tjek: (hvor: string) => void): Promise<number> {
   let n = 0;
   setLang(sprog);
@@ -65,10 +65,7 @@ async function hverSkaerm(sprog: 'da' | 'en', tjek: (hvor: string) => void): Pro
   await screen.findByRole('heading', { name: sporNavn(), level: 1 }, { timeout: 10_000 });
   aabnHjaelp();
   tjek('sporets forside');
-  klik(sprog === 'da' ? 'Indstillinger' : 'Settings');
-  aabnHjaelp();
-  tjek('Indstillinger');
-  n += 2;
+  n += 1;
   cleanup();
   for (const { navn, o, svar } of eksempler()) {
     visOpgave(o, { art: 'dagens', nummer: 2 });

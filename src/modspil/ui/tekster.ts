@@ -31,7 +31,7 @@ const DA = {
   tilbage: 'Tilbage til forsiden',
   tilbageTilSporet: 'Tilbage til Modspil',
   tilbageTilSessionen: 'Tilbage til sessionen',
-  gemFejl: 'Dine data kunne ikke gemmes i browseren. En kopi kan eksporteres under Indstillinger.',
+  gemFejl: 'Dine data kunne ikke gemmes i browseren. En kopi kan eksporteres herunder.',
 
   // Kort, farver og pladser
   farve: (f: number) => FARVE_DA[f],
@@ -331,7 +331,7 @@ const DA = {
     kortfoeringTitel: 'Kortføring',
     kortfoering: 'Opgaver i selve modspillet: hvornår stikkene tages, hvornår esset holdes tilbage, og hvornår trumf er bedst. To hænder er skjulte, og facit er regnet over 1.000 fordelinger.',
     metoder: 'Profilen vælger én metode i hver af de syv kategorier. Under Indstillinger kan profilen skiftes og enkelte metoder rettes.',
-    indstillinger: 'Profil og metoder, niveauet og Modspils egen eksport og import. Andre spors data røres ikke.',
+    indstillinger: 'Profil, metoder og dit niveau.',
     profil: 'Standard, Omvendt og Kompendiet er de tre færdige profiler. Kompendiet er Kompendium over modspilsaftaler.',
     niveau:
       'Niveauet stiger, når over 90 % af de seneste 20 svar på niveauet er rigtige, og falder, når under 80 % er. Repetitionen tæller ikke med.',
@@ -347,7 +347,7 @@ const EN: Tekster = {
   tilbage: 'Back to the front page',
   tilbageTilSporet: 'Back to Defence',
   tilbageTilSessionen: 'Back to the session',
-  gemFejl: 'Your data could not be saved in the browser. A copy can be exported under Settings.',
+  gemFejl: 'Your data could not be saved in the browser. A copy can be exported below.',
 
   farve: (f: number) => FARVE_EN[f],
   kortLabel: (farve: number, vaerdi: number) => `${HONNOER_EN[vaerdi] ?? vaerdi} of ${KORTFARVE_EN[farve]}`,
@@ -637,7 +637,7 @@ const EN: Tekster = {
     kortfoeringTitel: 'Card play',
     kortfoering: 'Problems in the defence itself: when the tricks are taken, when the ace is held up and when a trump is best. Two hands are hidden, and the answer is computed over 1,000 deals.',
     metoder: 'The profile chooses one method in each of the seven categories. Under Settings the profile can be switched and single methods changed.',
-    indstillinger: 'Profile and methods, the level and the Defence export and import. Other tracks’ data are not touched.',
+    indstillinger: 'Profile, methods and your level.',
     profil: 'Standard, Upside-down and The Compendium are the three ready profiles. The Compendium is the Danish compendium of defensive agreements.',
     niveau: 'The level rises when more than 90% of the last 20 answers at the level are right, and falls when fewer than 80% are. Review does not count.',
     data: 'An export saves the Defence data as a file; an import first shows a summary before your data are replaced.',

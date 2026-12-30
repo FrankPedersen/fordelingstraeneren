@@ -3019,3 +3019,40 @@ h1.sidetitel,
 .niveauvalg-liste { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sg-space-sm); }
 .niveauvalg-liste .btn { min-height: 48px; padding: 0; }
 .niveauvalg-liste .btn[aria-current] { background: var(--accent-soft); border: 2px solid var(--accent-line); }
+
+/* Tandhjulet til sporets indstillinger står til højre i titlens række; en åben ⓘ-forklaring ligger under rækken. */
+.med-tandhjul {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sg-space-md);
+}
+
+/* Titlen og dens ⓘ fylder resten af rækken, så tandhjulet aldrig står ved siden af ⓘ. */
+.med-tandhjul > .with-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tandhjul {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Linket til Dine data: en hel linje, så trykfladen er mindst 44 px. */
+.dine-data-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--text);
+  text-align: center;
+}
