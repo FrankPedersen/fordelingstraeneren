@@ -44,6 +44,33 @@ function Brand() {
 }
 
 /**
+ * Flaget på sprogknappen viser det sprog, der skiftes til: et delt amerikansk og britisk flag ved English og Dannebrog
+ * ved Dansk. Samme tegning som i Forsides assets/topbjaelke.js.
+ */
+function Flag({ id, dansk }: { id: string; dansk: boolean }) {
+  return (
+    <svg className="tb-flag" viewBox="0 0 60 40" width="24" height="16" aria-hidden="true" focusable="false">
+      {dansk ? (
+        <>
+          <rect width="60" height="40" fill="#C8102E"/><path d="M22 0V40M0 20H60" stroke="#fff" strokeWidth="7"/>
+        </>
+      ) : (
+        <>
+          <rect width="60" height="40" fill="#fff"/><path fill="#B22234" d="M0 0.00h60v3.08H0zM0 6.15h60v3.08H0zM0 12.31h60v3.08H0zM0 18.46h60v3.08H0zM0 24.62h60v3.08H0zM0 30.77h60v3.08H0zM0 36.92h60v3.08H0z"/><rect width="30" height="21.54" fill="#3C3B6E"/><path stroke="#fff" strokeWidth="2.6" strokeLinecap="round" d="M3 3h0M9 3h0M15 3h0M21 3h0M27 3h0M6 8.2h0M12 8.2h0M18 8.2h0M24 8.2h0M30 8.2h0M3 13.4h0M9 13.4h0M15 13.4h0M21 13.4h0M27 13.4h0M6 18.6h0M12 18.6h0M18 18.6h0M24 18.6h0M30 18.6h0"/>
+          <clipPath id={`${id}-uk`}>
+            <path d="M60 0V40H0z" />
+          </clipPath>
+          <g clipPath={`url(#${id}-uk)`}>
+            <rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" strokeWidth="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" strokeWidth="3"/><path d="M30 0V40M0 20H60" stroke="#fff" strokeWidth="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" strokeWidth="8"/>
+          </g>
+          <path d="M60 0L0 40" stroke="#fff" strokeWidth="2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/**
  * Den fælles topbjælke på www.kontraktbridge.dk (../SPEC-navigation-og-layout.md, del 2c): samme markup, klasser og
  * opførsel som Forsides assets/topbjaelke.js. Stilen og listerne er kopier af Forsides (`topbjaelke.css` og
  * `topbjaelke.json`) og rettes kun dér. Brødkrummen følger skærmens adresse: logoet, nærmeste forælder som link (til
@@ -195,7 +222,8 @@ export function TopBar() {
   );
   const sprogknap = (id: string) => (
     <button className="tb-lang" id={id} type="button" lang={lang === 'en' ? 'da' : 'en'} onClick={() => skiftSprog(lang === 'en' ? 'da' : 'en')}>
-      {t(DATA.tekster.sprog)}
+      <Flag id={id} dansk={lang === 'en'} />
+      <span>{t(DATA.tekster.sprog)}</span>
     </button>
   );
   const menuGruppe = (id: Gruppe, klasse: string, indhold: ReactNode) => (
