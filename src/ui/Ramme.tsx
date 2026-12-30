@@ -6,7 +6,7 @@ import { TopBar } from './TopBar';
 /**
  * Skabelonerne fra 1000 px (../SPEC-navigation-og-layout.md, Layout fra 1000 px):
  *
- * - **bred** (sporenes forsider): rammen er som på appens forside (`--home-width` med 32 px sidemargen, 1136 px ved
+ * - **bred** (sporenes forsider): rammen er som på appens forside (`--sg-side-bred` med 24 px sidemargen, 1152 px ved
  *   1280 px), så kortenes yderkanter flugter med sidefoden. Indholdet står i et grid (`SPALTER`) med
  *   `minmax(0, 1fr) minmax(0, 1.4fr)` og 24 px mellemrum. Et element står over begge spalter, medmindre det har en af
  *   klasserne i `SPALTE`.
