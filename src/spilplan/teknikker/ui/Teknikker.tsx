@@ -66,7 +66,7 @@ export const TK = {
     },
     {
       id: 'aabne',
-      title: tx('Åbne kort', 'Open cards'),
+      title: tx('Stiktallene', 'The trick counts'),
       text: tx(
         'Stiktallene i facit er regnet med åbne kort. Det rigtige kort kan kun findes, når alle hænderne kan ses.',
         'The trick counts in the answer are computed with open cards. The right card can only be found when all hands can be seen.',
@@ -599,6 +599,12 @@ function Koersel({ start, kraev, koe, modspil, titel, streng, onFoersteKort, onS
     dommen.current?.scrollIntoView?.({ block: 'nearest' });
   }, [afventer]);
 
+  useEffect(() => {
+    if (!stoppet) return;
+    overskrift.current?.focus({ preventScroll: true });
+    dommen.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [stoppet]);
+
   const lov = minTur && erNS(minTur) && !regner ? lovlige(s) : [];
   const antal = Math.max(...RAEKKE.map((x) => start.haender[x].length));
   const stikNr = Math.min(antal, Math.floor(s.historik.length / 4) + 1);
@@ -618,8 +624,9 @@ function Koersel({ start, kraev, koe, modspil, titel, streng, onFoersteKort, onS
       setS(spilKort(s, k));
       if (v.koster > 0) {
         setDyre((d) => d + 1);
-        setVende((f) => f ?? { stik: Math.floor(s.historik.length / 4) + 1, kort: k, bedste: v.bedste });
-        if (!(streng && dyre >= 1)) setAfventer(true);
+        // Stopper forsøget, er vendepunktet det første kort, der er blevet liggende; ellers det, der stopper.
+        if (streng && dyre >= 1) setVende((f) => f ?? { stik: Math.floor(s.historik.length / 4) + 1, kort: k, bedste: v.bedste });
+        else setAfventer(true);
       }
     } catch {
       if (lever.current) setFejl(true);
@@ -637,6 +644,7 @@ function Koersel({ start, kraev, koe, modspil, titel, streng, onFoersteKort, onS
   }
 
   function videre() {
+    if (dom_ && dom_.koster > 0) setVende((f) => f ?? { stik: Math.floor(dom_.foer.historik.length / 4) + 1, kort: dom_.kort, bedste: dom_.bedste });
     if (dom_ && dom_.muligt < kraev) setTabt(true);
     setAfventer(false);
     overskrift.current?.focus({ preventScroll: true });
@@ -678,7 +686,8 @@ function Koersel({ start, kraev, koe, modspil, titel, streng, onFoersteKort, onS
             )}
             {/* Dommen står lige under bordet, så den kan ses på en telefon uden at rulle. */}
             <div className="sp-dommen" role="status" ref={dommen}>
-              {dom_ && !faerdig && !stoppet && (
+              {regner && <p className="sp-note">{TK.henter()}</p>}
+              {!regner && dom_ && !faerdig && (
                 <p className="sp-fed" data-koster={dom_.koster}>
                   <SuitText text={dom_.koster > 0 ? TK.koster(kortNavn(dom_.kort), dom_.koster) : TK.holder(kortNavn(dom_.kort))} />
                 </p>

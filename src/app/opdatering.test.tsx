@@ -36,6 +36,7 @@ const ADRESSER = [
   'spilplan/skvis',
   'spilplan/trumf',
   'spilplan/bridgementor',
+  'spilplan/hovedet',
   'spilplan/blokade',
   'modspil',
   'modspil/indstillinger',

@@ -77,6 +77,31 @@ describe('Åbne kort', () => {
     expect(gemt.teknikker).toEqual([P.id]);
   }, 90000);
 
+  it('et fortrudt kort er ikke vendepunktet', async () => {
+    render(<Skal start={defaultSpSaved()} />);
+    let s = slutstilling(P);
+    const foerste = (await kortVaerdier(s, loeser)).find((x) => x.stik < P.kraev)!.kort;
+    fireEvent.click(knap(foerste));
+    fireEvent.click(await screen.findByRole('button', { name: 'Fortryd' }, { timeout: 20000 }));
+    // Et godt kort, og derefter et dårligt i stik 1 eller senere, som stopper forsøget.
+    for (;;) {
+      if (!erNS(tur(s))) {
+        s = spilKort(s, await fastModspil(s, loeser));
+        continue;
+      }
+      const v = await kortVaerdier(s, loeser);
+      const bedst = Math.max(...v.map((x) => x.stik));
+      const d = v.find((x) => x.stik < bedst && s.historik.length >= 4);
+      const k = d?.kort ?? v.find((x) => x.stik === bedst)!.kort;
+      await waitFor(() => expect((knap(k) as HTMLButtonElement).disabled).toBe(false), { timeout: 20000 });
+      fireEvent.click(knap(k));
+      s = spilKort(s, k);
+      if (d) break;
+      await waitFor(() => expect(screen.getByText(/holder\./)).toBeTruthy(), { timeout: 20000 });
+    }
+    await waitFor(() => expect(screen.getByText(/Vendepunktet var i stik [2-9]/)).toBeTruthy(), { timeout: 20000 });
+  }, 90000);
+
   it('det andet kort, der koster, stopper forsøget og viser vendepunktet', async () => {
     render(<Skal start={defaultSpSaved()} />);
     const daarligt = (s: Stilling, g: Kort[], d: Kort[]) => d[0] ?? gode(s, g);
@@ -101,6 +126,8 @@ describe('Åbne kort', () => {
     }
     await waitFor(() => expect(screen.getByText(/Vendepunktet var i stik 1/)).toBeTruthy(), { timeout: 20000 });
     expect(screen.queryByRole('button', { name: 'Fortryd' })).toBeNull();
+    // Også det kort, der stopper forsøget, får sin dom.
+    expect(screen.getByText(/koster \d stik\./)).toBeTruthy();
     expect(gemt.xp).toBe(0);
     expect(gemt.teknikker).toBeUndefined();
   }, 90000);
