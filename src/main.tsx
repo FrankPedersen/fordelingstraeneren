@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './app/App';
+import { tael } from './tael';
 import './tokens.css';
 import './ui/styles.css';
 import './ui/bevaegelse.css';
@@ -20,5 +21,6 @@ function render(updateReady: boolean) {
 }
 
 render(false);
+tael(true);
 // Ny version: vis en knap i stedet for at genindlæse midt i en session.
 updateSW = registerSW({ onNeedRefresh: () => render(true) });
