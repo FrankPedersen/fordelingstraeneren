@@ -1,3 +1,4 @@
+import { TilbageKnap } from '../../ui/TilbageKnap';
 import { useEffect, useRef, useState } from 'react';
 import { formatInt } from '../../engine/format';
 import type { Saved } from '../../engine/storage';
@@ -103,6 +104,7 @@ export function DataScreen({ saved, onSave }: DataScreenProps) {
 
   return (
     <Ramme className="screen" skabelon="smal">
+      <TilbageKnap />
       <header className="screen-head">
         <h1>{tx('Dine data', 'Your data')}</h1>
         <Info topic={tx('Dine data', 'Your data')}>

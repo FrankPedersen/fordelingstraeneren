@@ -20,6 +20,7 @@ import { Indstillinger } from './Indstillinger';
 import { eksporterAlt } from '../../app/dineData';
 import { DineDataLink } from '../../ui/DineDataLink';
 import { Tandhjul } from '../../ui/Tandhjul';
+import { TilbageKnap } from '../../ui/TilbageKnap';
 import { Opgave } from './Opgave';
 import { T } from './tekster';
 import { Kortfoering, KortfoeringKort } from '../kortfoering/ui/Kortfoering';
@@ -185,6 +186,7 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
   if (view === 'settings') {
     indhold = (
       <>
+        {!fraSession && <TilbageKnap />}
         <header className="screen-head">
           {fraSession && (
             <button type="button" className="round" aria-label={T.tilbageTilSessionen} onClick={() => gaaTil(`${SPOR}/session`)}>

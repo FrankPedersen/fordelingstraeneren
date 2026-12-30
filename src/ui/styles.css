@@ -3046,11 +3046,16 @@ h1.sidetitel,
 }
 
 /* Linket til Dine data: en hel linje, så trykfladen er mindst 44 px. */
+.tilbage-knap {
+  align-self: flex-start;
+  justify-self: start;
+  width: auto;
+}
+
 .dine-data-link {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: 44px;
   color: var(--text);
-  text-align: center;
 }

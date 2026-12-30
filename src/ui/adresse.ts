@@ -244,6 +244,16 @@ export function gaaTil(maal: string): void {
 }
 
 /**
+ * "← Tilbage": til den skærm, man kom fra. Kendes den ikke (siden er åbnet direkte), går den til forælderen.
+ */
+export function tilbage(): void {
+  const fra = aktuelAdresse();
+  const s: unknown = window.history.state;
+  const forrige = egen(s) && s.adresse === fra ? s.forrige : null;
+  gaaTil(forrige !== null && forrige !== fra ? forrige : (foraelderAf(fra) ?? ''));
+}
+
+/**
  * Sessionens ✕ og Afslut: sessionen ender på sporets forside, uanset hvorfra den er startet (rådgiverens svar 6). Er den
  * forrige post sporets forside, går appen et skridt tilbage, så ✕ og browserens Tilbage gør det samme; ellers erstatter
  * sporets forside sessionens post.

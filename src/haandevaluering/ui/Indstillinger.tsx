@@ -1,3 +1,4 @@
+import { TilbageKnap } from '../../ui/TilbageKnap';
 import { Info } from '../../ui/Info';
 import { DineDataLink } from '../../ui/DineDataLink';
 import { modelOf, type HeSaved } from '../storage';
@@ -19,6 +20,7 @@ export function Indstillinger({ saved, update, onModel }: IndstillingerProps) {
   const levelNames = model === 'normal' ? TEXT.normal.levelNames : TEXT.levelNames;
   return (
     <>
+      <TilbageKnap />
       <header className="screen-head">
         <h1>{TEXT.settings}</h1>
         <Info topic={TEXT.settings}>{TEXT.help.settings}</Info>

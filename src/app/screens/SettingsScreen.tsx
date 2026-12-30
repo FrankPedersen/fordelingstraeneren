@@ -1,3 +1,4 @@
+import { TilbageKnap } from '../../ui/TilbageKnap';
 import type { Saved, Skill } from '../../engine/storage';
 import { READ_MS } from '../../modes/read/task';
 import { secondsText } from '../../ui/text';
@@ -23,6 +24,7 @@ export function SettingsScreen({ saved, onSave }: SettingsScreenProps) {
 
   return (
     <Ramme className="screen" skabelon="smal">
+      <TilbageKnap />
       <header className="screen-head">
         <h1>{tx('Indstillinger', 'Settings')}</h1>
         {/* Hjælpen stod på Trænere, hvor knappen er; den hører til her (../SPEC-navigation-og-layout.md, del 4, rådgiverens svar 1). */}

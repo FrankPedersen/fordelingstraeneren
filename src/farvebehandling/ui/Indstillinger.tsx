@@ -1,3 +1,4 @@
+import { TilbageKnap } from '../../ui/TilbageKnap';
 import { DineDataLink } from '../../ui/DineDataLink';
 import { Info } from '../../ui/Info';
 import type { FbSaved } from '../storage';
@@ -21,6 +22,7 @@ export function Indstillinger({ saved, update }: IndstillingerProps) {
 
   return (
     <div className="fb-narrow settings-grid">
+      <TilbageKnap />
       <header className="screen-head">
         <h2>{TEXT.settings}</h2>
       </header>
