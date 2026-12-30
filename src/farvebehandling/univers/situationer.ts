@@ -840,7 +840,7 @@ const PAKKE_2: readonly Situation[] = [
       t('Med damen og 10’eren sammen er Vests knægt fanget: Lægger Vest den, tager damen den, og ellers holder 10’eren.', 'With the queen and 10 together, West’s jack is caught: if West plays it, the queen takes it, and otherwise the 10 holds.'),
       t('Honnøren sammen med 10’eren kan også være kongen eller esset. De to topkort i den anden hånd spilles altid først.', 'The honour together with the 10 can also be the king or the ace. The two top cards in the other hand are always cashed first.'),
     ],
-    faelde: t('Er damen spillet først, er 10’eren alene på bordet. Så lægger Vest knægten på, og den får et stik.', 'If the queen is cashed first, the 10 is alone in dummy. Then West plays the jack, and it takes a trick.'),
+    faelde: t('Er bordets topkort spillet først, har 10’eren ingen honnør ved siden af sig. Så lægger Vest knægten på, og den får et stik.', 'If dummy’s top card is cashed first, the 10 has no honour beside it. Then West plays the jack, and it takes a trick.'),
     ogsaa: [
       { nord: 'KT32', syd: 'AQ54', maal: 4, plan: 'S=A,S=Q' },
       { nord: 'AT432', syd: 'KQ5', maal: 5, plan: 'S=K,S=Q' },
@@ -955,11 +955,11 @@ const PAKKE_3: readonly Situation[] = [
       },
     ],
     hvorfor: [
-      t('Esset, kongen og damen er alle ude, og de skal væk, før knægten får sit stik. 10’eren henter den ene uden at bruge knægten.', 'The ace, king and queen are all out, and they have to go before the jack takes its trick. The 10 fetches one of them without spending the jack.'),
+      t('Tre honnører er ude, og de skal væk, før honnøren på hånden får sit stik. 10’eren henter den ene uden at bruge den.', 'Three honours are out, and they have to go before the honour in hand takes its trick. The 10 fetches one of them without spending it.'),
       t('En lille runde bagefter henter tit en honnør til, især når den sidder med ét lille kort.', 'A low round afterwards often fetches another honour, especially when it is with one low card.'),
       t('Med damen i stedet for knægten er planen den samme.', 'With the queen instead of the jack the plan is the same.'),
     ],
-    faelde: t('Småt mod knægten i første stik bruger knægten, mens esset, kongen og damen alle er ude.', 'Low towards the jack on the first trick spends the jack while the ace, king and queen are all out.'),
+    faelde: t('Småt til håndens honnør i første stik bruger den, mens de tre andre honnører alle er ude.', 'Low to the honour in hand on the first trick spends it while the three other honours are all out.'),
     ogsaa: [
       { nord: 'T32', syd: 'Q654', maal: 1, plan: 'S>T*' },
       { nord: 'T32', syd: 'J7654', maal: 2, plan: 'S>T*' },
@@ -1123,7 +1123,7 @@ const PAKKE_3: readonly Situation[] = [
       t('Uden 10’eren spilles der op mod kongen og knægten hver for sig. Det er nr. 12.', 'Without the 10 you lead towards the king and the jack separately. That is no. 12.'),
       t('Med 7 kort og 2 stik som mål er det lidt bedre at spille småt mod kongen først og bagefter mod 10’eren.', 'With 7 cards and a target of 2 tricks it is slightly better to lead towards the king first and then towards the 10.'),
     ],
-    faelde: t('Knægten ud fra bordet ligner en knibning mod damen, men Øst dækker, og så er en honnør brugt på at hente en.', 'Leading the jack from dummy looks like a finesse against the queen, but East covers, and one honour has been spent to fetch another.'),
+    faelde: t('Er kongen brugt først, er damen højere end både knægten og 10’eren, og knibningen mod den er væk.', 'If the king is spent first, the queen is higher than both the jack and the 10, and the finesse against it is gone.'),
     ogsaa: [
       { nord: 'J32', syd: 'KT654', maal: 4, plan: 'N>T*' },
       { nord: 'J2', syd: 'KT6543', maal: 4, plan: 'N>T*' },
@@ -1181,7 +1181,7 @@ const PAKKE_3: readonly Situation[] = [
       t('Esset først koster intet og fanger en konge eller knægt, der sidder alene.', 'The ace first costs nothing and catches a singleton king or jack.'),
       t('Uden 10’eren spilles der mod damen i stedet. Det er nr. 6.', 'Without the 10 you lead towards the queen instead. That is no. 6.'),
     ],
-    faelde: t('Damen ud fra hånden taber til kongen, og så er knægten højere end 10’eren.', 'Leading the queen from hand loses to the king, and then the jack is higher than the 10.'),
+    faelde: t('Taber damen til kongen hos Vest, er knægten højere end 10’eren og kan også få et stik.', 'If the queen loses to the king with West, the jack is higher than the 10 and can take a trick too.'),
     ogsaa: [
       { nord: 'A32', syd: 'QT654', maal: 4, plan: 'N=A,N>T*' },
       { nord: 'A32', syd: 'QT54', maal: 3, plan: 'N=A,N>T*' },
@@ -1410,11 +1410,11 @@ const PAKKE_4: readonly Situation[] = [
       },
     ],
     hvorfor: [
-      t('Knægten får kun et stik, når Vest lægger til før den. Derfor kommer det lille kort fra hånden.', 'The jack only takes a trick when West plays before it. That is why the low card comes from hand.'),
+      t('Knægten får kun et stik, når Vest lægger til før den. Derfor kommer det lille kort fra hånden, og knægten spilles ikke ud fra bordet, hvor Øst dækker den.', 'The jack only takes a trick when West plays before it. That is why the low card comes from hand, and the jack is not led from dummy, where East covers it.'),
       t('Esset først koster intet og fanger en dame, der sidder alene hos Øst.', 'The ace first costs nothing and catches a singleton queen with East.'),
       t('Har bordet kun to kort, spilles der småt til knægten med det samme. Har bordet fire, og hånden kun tre, toppes både esset og kongen.', 'If dummy has only two cards, a low card is led to the jack at once. If dummy has four and hand only three, the ace and king are both cashed.'),
     ],
-    faelde: t('Knægten ud fra bordet ligner en knibning mod damen, men Øst dækker den, og så er et stik væk.', 'Leading the jack from dummy looks like a finesse against the queen, but East covers it, and a trick is gone.'),
+    faelde: t('Toppes både esset og kongen, får knægten intet stik, når Vest har damen med to eller flere små kort.', 'If the ace and king are both cashed, the jack takes no trick when West has the queen with two or more low cards.'),
     ogsaa: [
       { nord: 'J32', syd: 'AK654', maal: 4, plan: 'S=A,S>J*' },
       { nord: 'J2', syd: 'AK543', maal: 4, plan: 'S>J*' },
@@ -1468,10 +1468,10 @@ const PAKKE_4: readonly Situation[] = [
     ],
     hvorfor: [
       t('Har Vest både kongen og knægten, får 10’eren sit eget stik, eller Vest må bruge en honnør på den.', 'If West has both the king and jack, the 10 takes a trick of its own, or West has to spend an honour on it.'),
-      t('I alle andre fordelinger koster det intet: Bordet har et kort mere, så knibningen med damen er der stadig bagefter.', 'With every other layout it costs nothing: dummy has one more card, so the finesse with the queen is still there afterwards.'),
+      t('Bordet har et kort mere, så knibningen med damen er der stadig bagefter. Det koster kun et stik, når Øst har knægten alene.', 'Dummy has one more card, so the finesse with the queen is still there afterwards. It only costs a trick when East has the singleton jack.'),
       t('Sidder 10’eren sammen med esset og damen, spilles der fra bordet begge gange. Det er nr. 22.', 'If the 10 is in the same hand as the ace and queen, both leads come from dummy. That is no. 22.'),
     ],
-    faelde: t('10’eren ud fra bordet ligner det samme, men har Vest både kongen og knægten, tager knægten den, og kongen sidder stadig bag damen.', 'Leading the 10 from dummy looks the same, but if West has both the king and jack, the jack takes it, and the king still sits behind the queen.'),
+    faelde: t('Er damen brugt først, står 10’eren alene tilbage på bordet og får intet stik, når Vest har både kongen og knægten.', 'If the queen is spent first, the 10 is left alone in dummy and takes no trick when West has both the king and jack.'),
     ogsaa: [
       { nord: 'T2', syd: 'AQ543', maal: 3, plan: 'S>T*' },
       { nord: 'T2', syd: 'AQ543', maal: 2, plan: 'S>T*' },

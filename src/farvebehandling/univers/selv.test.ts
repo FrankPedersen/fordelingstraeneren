@@ -161,6 +161,20 @@ describe('dommen', () => {
     expect(spilles(f, oest, [['N', 2, 12], ['S', 11, 3], ['N', 14, 6], ['S', 10, 4]]).d.fulgt).toBe(false);
   });
 
+  it('kræver topkortet fra planens hånd', () => {
+    const f = SITUATIONER.find((s) => s.id === 'gem-dame-ti')!.eksempel;
+    // Damen fra bordet er ikke planen, heller ikke når farven sidder 3-2 og målet nås.
+    expect(spilles(f, med(f, '98', 'J76'), [['N', 12, 4], ['S', 14, 2], ['S', 13, 3], ['S', 5, 10]]).d).toEqual({ stik: 4, naaet: true, fulgt: false, planen: 4 });
+    expect(spilles(f, med(f, 'J987', '6'), [['N', 12, 4], ['S', 14, 2], ['S', 13, 3], ['S', 5, 10]]).d).toEqual({ stik: 3, naaet: false, fulgt: false, planen: 4 });
+    // Kongen før esset er samme plan, også når der spilles småt fra bordet til dem.
+    expect(spilles(f, med(f, '98', 'J76'), [['S', 13, 2], ['N', 3, 14], ['N', 12, 4], ['N', 10, 5]]).d).toEqual({ stik: 4, naaet: true, fulgt: true, planen: 4 });
+    // Nr. 4: esset først bruger den honnør, der skulle fange Østs dame.
+    const dame = SITUATIONER.find((s) => s.id === 'knib-dame')!.eksempel;
+    const s = med(dame, 'T98', 'Q7');
+    expect(fulgtePlanen(dame.plan, spilles(dame, s, [['S', 14, 2]]).s.tricks, begyndelsen(dame, s))).toBe(false);
+    expect(fulgtePlanen(dame.plan, spilles(dame, s, [['N', 13, 5]]).s.tricks, begyndelsen(dame, s))).toBe(true);
+  });
+
   it('tager knægten med damen, når der spilles til 10’eren', () => {
     const f = SITUATIONER.find((s) => s.id === 'dame-ti')!.eksempel;
     // Øst har kun knægten: damen er planens kort, 10'eren og et lille kort er det ikke.

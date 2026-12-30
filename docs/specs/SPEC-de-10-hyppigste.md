@@ -96,7 +96,7 @@ Et kort flyver fra hånden til feltet (0,35 s), stikket samles mod vinderen (0,8
 
 - Vest og Øst er skjult ("?"), og kortene gives som ved bordet: 13 af de 26 skjulte kort til hver. Spillede kort vises i svag farve, og hele hænderne vises, når farven er spillet.
 - Kortene hos Nord og Syd er knapper på 44 px. Spilføreren spiller ud fra den hånd, han vil, og vælger 3. håndens kort; reglerne og det normale modspil er `play/play.ts` fra Spil den selv.
-- **Dommen** bedømmer planen og ikke heldet (`univers/selv.ts`): fulgt med eller uden mål, begyndt men ikke fulgt til ende (planen ville nå målet), eller en anden vej. Ligeværdige kort, også esset og kongen på hver sin hånd, og småt fra begge hænder fra begge sider er samme plan. Planens andet trin (`derefter` i nr. 1 og 10) bedømmes kun på resultatet.
+- **Dommen** bedømmer planen og ikke heldet (`univers/selv.ts`): fulgt med eller uden mål, begyndt men ikke fulgt til ende (planen ville nå målet), eller en anden vej. Ligeværdige kort på samme hånd og småt fra begge hænder fra begge sider er samme plan. Topkortet skal komme fra planens hånd (esset før kongen i nr. 4 og damen før esset i nr. 14 er en anden vej). Planens andet trin (`derefter` i nr. 1 og 10) bedømmes kun på resultatet.
 - Der gemmes intet, og Spil selv tæller ikke med i "lært".
 - "Alle linjer i Analyse →" åbner fanen Analyse med kortene. 7 af de 10 eksempler er ikke i banken og regnes med det samme i kortvælgeren (under 1 sekund for nr. 5).
 
