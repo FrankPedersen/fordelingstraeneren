@@ -40,6 +40,8 @@ describe('Tabere set fra trumfhånden (accepttest 2)', () => {
     ['E K 6 5 4', '7 3 2', 1],
     ['K D 2', '4 3', 2],
     ['E D 2', '4 3', 2],
+    // Bordets lange farve dækker ikke trumfhåndens to første kort.
+    ['7 3', 'D 8 6 5 4 2', 2],
   ] as const)('%s / %s = %i', (trumfhaand, anden, svar) => {
     // Trumfhånden er Syd og den anden hånd Nord, som i bogens spil 2; tallet er det samme med Nord som trumfhånd.
     expect(tabere(bogValoerer(anden), bogValoerer(trumfhaand), 'S')).toBe(svar);

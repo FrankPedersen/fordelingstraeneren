@@ -4,7 +4,8 @@ Et kort er et tal 0–51 som i src/domain/cards.ts: farven er kort // 13 i orden
 
 Sans (3NT): sikre stik pr. farve (definition 1); underskud = 9 − sikre stik.
 Farve (4♥/4♠): trumfen er den længste major (ved lige ♠), trumfhånden den hånd med flest trumf (ved lige Syd). Tabere pr.
-farve = min(L, 3) − min(min(L, 3), G) med L = trumfhåndens længde og G = farvens garanterede stik (definition 2);
+farve = m − G_m med m = min(L, 3), L = trumfhåndens længde og G_m = de garanterede stik i farvens første m runder
+(definition 2);
 underskud = tabere − 3.
 
 Kilderne regnes kun som filter til opgave 3 (definition 4 gælder facit, som regnes i trin 2 med Farvebehandlings løser):
@@ -72,9 +73,9 @@ def farvekontrakt(nord, syd, t: int) -> dict:
     tabere, garanti = [], []
     for f in range(4):
         m = min(lang[f], 3)
-        g = garanterede_stik(valoerer(nord, f), valoerer(syd, f)) if lang[f] else 0
-        garanti.append(g)
-        tabere.append(m - min(m, g))
+        # G (hele farven) er kildernes; taberne tæller kun de garanterede stik i de første m runder.
+        garanti.append(garanterede_stik(valoerer(nord, f), valoerer(syd, f)) if lang[f] else 0)
+        tabere.append(m - garanterede_stik(valoerer(nord, f), valoerer(syd, f), m) if m else 0)
     i_alt = sum(tabere)
 
     kort_trumf = kort[t]

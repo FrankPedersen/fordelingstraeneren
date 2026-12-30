@@ -237,13 +237,13 @@ interface Stilling {
 
 const garantiMemo = new Map<string, number>();
 
-function vaerdi(st: Stilling): number {
+function vaerdi(st: Stilling, runder: number): number {
   const iN = [...st.haender].filter((h) => h === 'N').length;
   const iS = st.haender.length - iN;
   const ude = st.huller.reduce((a, b) => a + b, 0);
-  if (iN + iS === 0) return 0;
-  if (ude === 0) return Math.max(iN, iS);
-  const noegle = `${st.haender}|${st.huller.join(',')}|${st.vest ? 1 : 0}${st.oest ? 1 : 0}`;
+  if (iN + iS === 0 || runder === 0) return 0;
+  if (ude === 0) return Math.min(Math.max(iN, iS), runder);
+  const noegle = `${st.haender}|${st.huller.join(',')}|${st.vest ? 1 : 0}${st.oest ? 1 : 0}|${runder}`;
   const kendt = garantiMemo.get(noegle);
   if (kendt !== undefined) return kendt;
 
@@ -289,7 +289,7 @@ function vaerdi(st: Stilling): number {
               }
             }
             const tom = nye.every((n) => n === 0);
-            v4 = Math.min(v4, vundet + vaerdi({ haender, huller: nye, vest: d.vest && !tom, oest: d.oest && !tom }));
+            v4 = Math.min(v4, vundet + vaerdi({ haender, huller: nye, vest: d.vest && !tom, oest: d.oest && !tom }, runder - 1));
           }
           v3 = Math.max(v3, v4);
         }
@@ -302,8 +302,8 @@ function vaerdi(st: Stilling): number {
   return bedst;
 }
 
-/** Farvens garanterede stik G med Nords og Syds valører. */
-export function garanti(nord: readonly number[], syd: readonly number[]): number {
+/** Farvens garanterede stik G med Nords og Syds valører; `runder` tæller kun stikkene i farvens første runder. */
+export function garanti(nord: readonly number[], syd: readonly number[], runder = 13): number {
   const n = new Set(nord);
   const s = new Set(syd);
   let haender = '';
@@ -314,7 +314,7 @@ export function garanti(nord: readonly number[], syd: readonly number[]): number
       huller.push(0);
     } else huller[huller.length - 1]++;
   }
-  return vaerdi({ haender, huller, vest: false, oest: false });
+  return vaerdi({ haender, huller, vest: false, oest: false }, runder);
 }
 
 export const garantiMindst = (nord: readonly number[], syd: readonly number[], k: number) => garanti(nord, syd) >= k;
@@ -362,9 +362,7 @@ const ned = (h: readonly number[]) => [...h].sort((a, b) => b - a);
 /** Tabere i farven set fra trumfhånden (definition 2): min(L, 3) − min(min(L, 3), G). */
 export function tabere(trumfhaand: readonly number[], nord: readonly number[], syd: readonly number[]): number {
   const m = Math.min(trumfhaand.length, 3);
-  let g = m;
-  while (g > 0 && !garantiMindst(nord, syd, g)) g--;
-  return m - g;
+  return m - garanti(nord, syd, m);
 }
 
 export interface Sans {
@@ -418,7 +416,14 @@ export function kravFarve(nord: readonly Card[], syd: readonly Card[]): Farvekon
   const t = trumf(nord, syd);
   if (t === null) return 'ingen 8-korts majorfit';
   const r = farvekontrakt(nord, syd, t);
-  return r.iAlt >= 3 && r.iAlt <= 6 ? r : `${r.iAlt} tabere`;
+  // Datasættets hænder blev valgt med den tidligere taberregel (G i hele farven), som regnskabet ikke længere bruger.
+  // Hænderne er beholdt, så bunkens nøgler passer (SPEC-spilplan.md, Rettelse af taberreglen).
+  const lang = r.trumfhaand === 'N' ? nord : syd;
+  const foer = [0, 1, 2, 3].reduce((a, f) => {
+    const m = Math.min(valoerer(lang, f).length, 3);
+    return a + m - Math.min(m, garanti(valoerer(nord, f), valoerer(syd, f)));
+  }, 0);
+  return foer >= 3 && foer <= 6 ? r : `${foer} tabere med den tidligere regel`;
 }
 
 export const KRAV = { '3NT': kravSans, '4M': kravFarve } as const;

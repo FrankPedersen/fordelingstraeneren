@@ -10,7 +10,7 @@ Kørslen laver 300 opgaver i 3NT og 300 i 4M (4♥ og 4♠) og regner dobbeltdum
 tools\udspil\.venv\Scripts\python tools\spilplan\generer.py --alle
 ```
 
-Én kontrakttype ad gangen: `--kontrakt 3NT` eller `--kontrakt 4M`. Prøvekørslen (2 opgaver pr. kontrakttype, 8 s) tog under et minut i alt med kontrollen, og den fulde kørsel ventes at tage 15–30 minutter.
+Én kontrakttype ad gangen: `--kontrakt 3NT` eller `--kontrakt 4M`. Rettes regnskabsreglen, regnes de gemte hænder igen med `--genregn` (ingen nye hænder og ingen DDS), og derefter kører `spilplan-facit.ts`. Prøvekørslen (2 opgaver pr. kontrakttype, 8 s) tog under et minut i alt med kontrollen, og den fulde kørsel ventes at tage 15–30 minutter.
 
 Bagefter kontrollen (DDS-tabellen mod generatorens tal i 5 % af opgaverne og bogens spil, ca. 10 minutter):
 

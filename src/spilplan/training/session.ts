@@ -5,7 +5,7 @@ import { completeDay } from '../../engine/streak';
 import { addXp } from '../../engine/xp';
 import type { Datasaet } from '../model/datasaet';
 import { bedoem, type Dom, type Svar } from '../model/dom';
-import { BOGENS_SPIL, bogensOpgave, lavTypeOpgave, opgavePaaHaand, type Niveau, type OpgaveNr, type SpilplanOpgave } from '../model/opgaver';
+import { BOGENS_SPIL, bogensOpgave, lavTypeOpgave, opgavePaaHaand, haandFacit, type Niveau, type OpgaveNr, type SpilplanOpgave } from '../model/opgaver';
 import { ANSWER_LOG_SIZE, fraPostNoegle, postNoegle, type SpAnswerEntry, type SpSaved } from '../storage';
 
 /**
@@ -109,6 +109,20 @@ function repetition(type: OpgaveNr, s: SpSession, saved: SpSaved, today: string,
   return null;
 }
 
+/**
+ * Bunken uden de poster til Find kilden, hvis hånd ikke (længere) har underskud 1 og en kilde (rettet taberregel). De
+ * kan aldrig stilles, så de må ikke blive ved med at stå som forfaldne.
+ */
+function udenForaeldede(saved: SpSaved, data: Datasaet): SpSaved {
+  const items = Object.entries(saved.items).filter(([key]) => {
+    const p = fraPostNoegle(key);
+    if (p?.nr !== 3 || !data[p.ref.type].opgaver[p.ref.indeks]) return true;
+    const f = haandFacit(p.ref, data);
+    return f.regnskab.underskud === 1 && f.kilder.length > 0;
+  });
+  return items.length === Object.keys(saved.items).length ? saved : { ...saved, items: Object.fromEntries(items) };
+}
+
 /** Registrerer sessionen og streaken, når status vises. */
 function finish(s: SpSession, saved: SpSaved, now: number): SpSaved {
   const day = todayOf(saved, now);
@@ -128,6 +142,7 @@ function finish(s: SpSession, saved: SpSaved, now: number): SpSaved {
 /** Næste opgave, eller status efter den sidste, der registrerer sessionen. */
 export function nextSpStep(session: SpSession, saved: SpSaved, data: Datasaet, now: number): { session: SpSession; saved: SpSaved } {
   if (session.done) return { session, saved };
+  if (session.count === 0) saved = udenForaeldede(saved, data);
   if (session.count >= ANTAL_OPGAVER) {
     return { session: { ...session, opgave: null, done: true, shownAt: now }, saved: finish(session, saved, now) };
   }
