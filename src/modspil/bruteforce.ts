@@ -121,11 +121,12 @@ const fejl = (tekst: string): never => {
   throw new Error(`Opgaven passer ikke med reglerne: ${tekst}`);
 };
 
-/** Romersk kald gælder kun mod farve (mod sans lavt = kald), og ALA gælder kun mod sans (mod farve top af sekvens). */
+/** Romersk kald gælder kun mod farve (mod sans lavt = kald), og ALA og konge for afblokering gælder kun mod sans (mod farve top af sekvens). */
 export function effektivMetode(profil: ProfilData, kategori: string, art: Art): string {
   const id = profil.valg[kategori];
   if (kategori === 'kald' && id === 'romersk-kald' && art === 'sans') return 'lavt-kald';
   if (kategori === 'honnoerudspil' && id === 'ala-mod-sans' && art === 'farve') return 'top-af-sekvens';
+  if (kategori === 'honnoerudspil' && id === 'konge-for-afblokering' && art === 'farve') return 'top-af-sekvens';
   if (kategori === 'honnoerudspil' && id === 'rusinow' && art === 'sans') return 'top-af-sekvens';
   return id;
 }
@@ -191,6 +192,11 @@ function honnoerUdspil(h: readonly number[], art: Art, metode: string, lav: numb
   if (metode === 'ala-mod-sans') {
     const ala = alaTabel(h);
     if (ala) return ala;
+  } else if (metode === 'konge-for-afblokering' && h[0] >= 13 && h[1] === h[0] - 1) {
+    // Kongen: E K D 10, E K B 10, K D B og K D 10. Ellers damen fra K D x og esset fra E K (fem kort: to muligheder).
+    const har = (...v: number[]) => v.every((x) => h.includes(x));
+    if (har(14, 13)) return har(10) && !har(12, 11) && (har(12) || har(11)) ? [13] : har(12) || n < 5 ? [14] : [14, lav];
+    return n === 2 ? null : har(11) || har(10) ? [13] : [12];
   } else if (seq3 || brudt) return [h[0]];
   if (seq2) return n === 2 ? [h[0]] : [h[0], lav];
   return null;
@@ -285,7 +291,7 @@ type TilspilArt = 'kald' | 'romersk' | 'laengde';
 function tilspilArt(kontrakt: string, udspil: number, profil: ProfilData): TilspilArt {
   const art = artAf(kontrakt);
   if (effektivMetode(profil, 'kald', art) === 'romersk-kald') return 'romersk';
-  if (art === 'sans' && effektivMetode(profil, 'honnoerudspil', art) === 'ala-mod-sans' && udspil === 13) return 'laengde';
+  if (art === 'sans' && ['ala-mod-sans', 'konge-for-afblokering'].includes(effektivMetode(profil, 'honnoerudspil', art)) && udspil === 13) return 'laengde';
   return 'kald';
 }
 
@@ -318,7 +324,17 @@ export function aflaesTilspilBF(t: TilspilData, profil: ProfilData): { facit: Br
     const lige = id === 'lavt-hoejt-lige' ? lavt : !lavt;
     const skjulte = 13 - t.udspiller.length - t.bord.length;
     const syd: number[] = [];
-    for (let e = 1; e <= skjulte; e++) if ((e % 2 === 0) === lige) syd.push(skjulte - e);
+    if (profil.valg.honnoerudspil === 'konge-for-afblokering') {
+      // Alle måder, makker kan have kortet og ellers kun kort under B på: en honnør havde han lagt.
+      if (t.tilspil > 10) return fejl('makker lagde en honnør');
+      const andre = u.filter((v) => v !== t.tilspil && v <= 10);
+      const antal = new Set<number>();
+      for (let maske = 0; maske < 1 << andre.length; maske++) {
+        const e = 1 + andre.filter((_, i) => (maske >> i) & 1).length;
+        if ((e % 2 === 0) === lige) antal.add(skjulte - e);
+      }
+      syd.push(...antal);
+    } else for (let e = 1; e <= skjulte; e++) if ((e % 2 === 0) === lige) syd.push(skjulte - e);
     if (!syd.length) return fejl('Øst kan ikke have det antal kort');
     const laengder = stigende(syd);
     return { facit: laengder.length <= 2 ? { type: 'laengder', laengder } : KAN_IKKE, metode: { kategori: 'laengde', id } };
@@ -516,7 +532,7 @@ const makker = (plads: 'W' | 'E'): 'W' | 'E' => (plads === 'W' ? 'E' : 'W');
 interface Spoergsmaal {
   hvilke?: boolean;
   variant?: 'aflaes' | 'vaelg';
-  onske?: Signal | number | 'passiv' | 'aktiv' | 'god' | 'ikke-god';
+  onske?: Signal | number | 'passiv' | 'aktiv' | 'god' | 'ikke-god' | 'kongen';
 }
 
 /** Øvelse 2 og 3: situationen og hp-kravet fra niveau 4. */
@@ -583,7 +599,16 @@ export function bruteFacit(o: ModspilOpgave): BruteSvar {
       return aflaesTilspilBF({ kontrakt: o.kontrakt, udspiller: vest, udspil, bord, tilspil: vaerdiAf(tilspil) }, o.profil);
     }
     case 'vaelg-kort': {
-      const { farve, udspil } = tilspilsopgave(o, 2);
+      const { farve, udspil, bord } = tilspilsopgave(o, 2);
+      if (o.sporgsmaal.onske === 'kongen') {
+        if (art !== 'sans' || udspil !== 13 || o.profil.valg.honnoerudspil !== 'konge-for-afblokering') fejl('kongen beder ikke om afblokering');
+        const mine = stigende(iFarven(o.haender.E, farve));
+        const store = mine.filter((v) => v > 10);
+        if (store.length > 1 || (store.length === 1 && bord.some((v) => v > 10))) fejl('afblokeringen er ikke klar');
+        const lavtKortet = (o.profil.valg.laengde === 'lavt-hoejt-lige') === (mine.length % 2 === 0);
+        const v = store.length ? store[0] : lavtKortet ? mine[0] : mine[mine.length - 1];
+        return { facit: { type: 'kort', kort: [kortAf(farve, v)] }, metode: { kategori: 'honnoerudspil', id: 'konge-for-afblokering' } };
+      }
       const { vaerdi, metode } = vaelgTilspilBF(o.kontrakt, udspil, iFarven(o.haender.E, farve), q.onske as Signal, o.profil);
       return { facit: { type: 'kort', kort: [kortAf(farve, vaerdi)] }, metode };
     }
@@ -617,7 +642,9 @@ export function bruteFacit(o: ModspilOpgave): BruteSvar {
     }
     case 'forsinket': {
       const id = o.profil.valg.forsinket;
-      const smith = id === 'smith' || id === 'omvendt-smith';
+      const smith = id === 'smith' || id === 'omvendt-smith' || id === 'fransk-smith';
+      // Høj-lav er godt i Smith og fra udspillerens makker i fransk Smith.
+      const hoejGod = (fra: 'W' | 'E') => id === 'smith' || (id === 'fransk-smith' && fra === 'E');
       if (id !== 'omvendt-forsinket' && !(smith && art === 'sans')) fejl('profilen har ikke signalet i spilførers første farve');
       const metode = { kategori: 'forsinket', id };
       const farve = o.farve;
@@ -625,14 +652,14 @@ export function bruteFacit(o: ModspilOpgave): BruteSvar {
         const makkers = o.spillet.filter((k) => k.plads === makker(o.plads) && farveAf(k.kort) === farve).map((k) => vaerdiAf(k.kort));
         if (makkers.length < 2) fejl('makker har ikke lagt to kort i farven');
         if (smith) {
-          const god = (makkers[0] > makkers[1]) === (id === 'smith');
+          const god = (makkers[0] > makkers[1]) === hoejGod(makker(o.plads));
           return { facit: { type: 'forsinket', vaerdi: god ? 'god' : 'ikke-god' }, metode };
         }
         return { facit: { type: 'forsinket', vaerdi: aflaesForsinketBF(makkers[0], makkers[1]) }, metode };
       }
       if (o.spillet.some((k) => k.plads === o.plads && farveAf(k.kort) === farve)) fejl('brugeren har allerede lagt et kort i farven');
       // Smith oversættes til samme rækkefølge: høj-lav er "aktiv", lav-høj er "passiv".
-      const onske = smith ? ((q.onske === 'god') === (id === 'smith') ? 'aktiv' : 'passiv') : (q.onske as 'passiv' | 'aktiv');
+      const onske = smith ? ((q.onske === 'god') === hoejGod(o.plads) ? 'aktiv' : 'passiv') : (q.onske as 'passiv' | 'aktiv');
       const v = vaelgForsinketBF(iFarven(o.haender[o.plads], farve), onske);
       return { facit: { type: 'kort', kort: [kortAf(farve, v)] }, metode };
     }

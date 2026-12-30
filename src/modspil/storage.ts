@@ -165,8 +165,8 @@ export function readMsSaved(input: unknown): { saved: MsSaved; problems: string[
     const id = metoderIn[k.id];
     if (isString(id) && k.metoder.some((m) => m.id === id)) metoder[k.id] = id;
     else {
-      // Senere udspil kom til 28. december 2026; data fra før har den ikke.
-      if (isObject(raw.metoder) && !(k.id === 'senere-udspil' && id === undefined)) problems.push(`metoder["${k.id}"] er ugyldig`);
+      // Senere udspil og Udspil i makkers farve kom til 28. og 30. december 2026; data fra før har dem ikke.
+      if (isObject(raw.metoder) && !((k.id === 'senere-udspil' || k.id === 'makkers-farve') && id === undefined)) problems.push(`metoder["${k.id}"] er ugyldig`);
       metoder[k.id] = fallback.metoder[k.id];
     }
   }

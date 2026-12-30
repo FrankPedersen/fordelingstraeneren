@@ -143,6 +143,7 @@ const DA = {
   laengdeSpm: (farve: number) => `Hvor mange ${FARVE_DA[farve]} har makker?`,
   markeringSpm: (kort: string) => `Makker lægger ${kort} til dit udspil. Hvad viser kortet?`,
   markeringLaengdeSpm: (kort: string, farve: number) => `Makker lægger ${kort} til dit udspil. Hvor mange ${FARVE_DA[farve]} har spilfører?`,
+  kongenSpm: (kort: string, farve: number) => `Makker spiller ${kort} ud mod sans. Hvilket kort i ${FARVE_DA[farve]} lægger du?`,
   vaelgKortSpm: (onske: 'kald' | 'afvisning' | 'skift', farve: number, til: number) =>
     `${onske === 'kald' ? `Du vil have makker til at fortsætte i ${FARVE_DA[farve]}.` : onske === 'afvisning' ? `Du vil afvise ${FARVE_DA[farve]}.` : `Du vil have makker til at skifte til ${FARVE_DA[til]}.`} Hvilket kort i ${FARVE_DA[farve]} lægger du?`,
   afkastAflaesSpm: (kort: string) => `Makker kan ikke bekende og kaster ${kort} af. Hvad beder afkastet om?`,
@@ -219,6 +220,7 @@ const DA = {
     skifteUklar: 'Makker vil have et skifte, men retningen er uklar, så meldingerne og bordets kort afgør, hvilken farve du vælger.',
     tvetydig: 'Markeringen er tvetydig, så du vejer den med meldingerne og bordets kort.',
     spilfoerersLaengde: 'Med spilførers længde ved du, hvor mange stik farven kan give ham, og hvornår han er renonce.',
+    kongen: 'Makker ved nu, om du har en honnør i farven, eller hvor mange kort du har, og kan regne ud, om farven løber.',
     vaelgKort: 'Makker læser dit kort efter aftalen og ved så, om farven skal fortsættes, eller hvilken farve han skal skifte til.',
     afkastBeder: (farve: string) => `Makker beder om ${farve}, så det er farven, du spiller, når du kommer ind.`,
     afkastAfviser: (farve: string) => `Makker beder ikke om ${farve}, så du spiller en anden farve, når du kommer ind.`,
@@ -442,6 +444,7 @@ const EN: Tekster = {
   laengdeSpm: (farve: number) => `How many ${FARVE_EN[farve]} does partner hold?`,
   markeringSpm: (kort: string) => `Partner plays the ${kort} to your lead. What does the card show?`,
   markeringLaengdeSpm: (kort: string, farve: number) => `Partner plays the ${kort} to your lead. How many ${FARVE_EN[farve]} does declarer hold?`,
+  kongenSpm: (kort: string, farve: number) => `Partner leads the ${kort} against notrump. Which of your ${FARVE_EN[farve]} do you play?`,
   vaelgKortSpm: (onske: 'kald' | 'afvisning' | 'skift', farve: number, til: number) =>
     `${onske === 'kald' ? `You want partner to continue ${FARVE_EN[farve]}.` : onske === 'afvisning' ? `You want to discourage ${FARVE_EN[farve]}.` : `You want partner to switch to ${FARVE_EN[til]}.`} Which of your ${FARVE_EN[farve]} do you play?`,
   afkastAflaesSpm: (kort: string) => `Partner shows out and discards the ${kort}. What does the discard ask for?`,
@@ -524,6 +527,7 @@ const EN: Tekster = {
     skifteUklar: 'Partner wants a switch, but the direction is unclear, so the bidding and the cards in dummy decide which suit you choose.',
     tvetydig: 'The signal is ambiguous, so you weigh it against the bidding and the cards in dummy.',
     spilfoerersLaengde: "With declarer's length you know how many tricks the suit can give him, and when he is void.",
+    kongen: 'Partner now knows whether you hold an honour in the suit, or how many cards you have, and can work out whether the suit will run.',
     vaelgKort: 'Partner reads your card by the agreement and then knows whether to continue the suit or which suit to switch to.',
     afkastBeder: (farve: string) => `Partner asks for ${farve}, so that is the suit you play when you get in.`,
     afkastAfviser: (farve: string) => `Partner does not ask for ${farve}, so you play another suit when you get in.`,

@@ -92,6 +92,14 @@
           "sans": "top-af-sekvens",
           "aftale": "Mod farve spilles den næsthøjeste ud fra to honnører i træk: K fra E K, D fra K D, B fra D B, 10 fra B 10 og 9 fra 10 9. Fra doubleton spilles den højeste. Mod sans spilles toppen af sekvensen.",
           "aftaleEn": "Against a suit contract the second of two touching honours is led: K from A K, Q from K Q, J from Q J, 10 from J 10 and 9 from 10 9. From a doubleton the higher card is led. Against notrump the top of the sequence is led."
+        },
+        {
+          "id": "konge-for-afblokering",
+          "tekst": "konge for afblokering",
+          "tekstEn": "king for unblock",
+          "farve": "top-af-sekvens",
+          "aftale": "Mod sans beder kongen makker om at lægge sin honnør (E, D eller B) og uden honnør at vise længden. Kongen spilles ud fra E K D 10(x), E K B 10(x), K D B og K D 10. Fra andre farver med E K spilles esset og fra K D x(x) damen, og de beder om kald eller afvisning; E K med fem kort eller flere afgøres af \"table feeling\". Ellers spilles toppen af sekvensen. Mod farve spilles toppen af sekvensen.",
+          "aftaleEn": "Against notrump the king asks partner to play his honour (A, Q or J) and without an honour to give count. The king is led from A K Q 10(x), A K J 10(x), K Q J and K Q 10. From other suits with A K the ace is led and from K Q x(x) the queen, and they ask for attitude; A K with five cards or more is left to table feeling. Otherwise the top of the sequence is led. Against a suit contract the top of the sequence is led."
         }
       ]
     },
@@ -217,6 +225,14 @@
           "farve": "intet-forsinket",
           "aftale": "Mod sans, i den første farve, spilfører spiller, gælder for begge modspillere: lav-høj betyder, at udspilsfarven er god, høj-lav at den ikke er det. Længdemarkering går forud, når makker skal kende antallet.",
           "aftaleEn": "Against notrump, in the first suit declarer plays, for both defenders: low-high means the suit led is good, high-low that it is not. Count takes priority when partner needs to know the length."
+        },
+        {
+          "id": "fransk-smith",
+          "tekst": "fransk Smith",
+          "tekstEn": "French Smith",
+          "farve": "intet-forsinket",
+          "aftale": "Mod sans, i den første farve, spilfører spiller, viser de to modspillere udspilsfarven modsat hinanden: fra udspilleren betyder lav-høj, at farven er god, og høj-lav, at den ikke er det; fra udspillerens makker betyder høj-lav, at farven er god, og lav-høj, at den ikke er det. Længdemarkering går forud, når makker skal kende antallet.",
+          "aftaleEn": "Against notrump, in the first suit declarer plays, the two defenders show the suit led in opposite ways: from the opening leader low-high means the suit is good and high-low that it is not; from the leader's partner high-low means the suit is good and low-high that it is not. Count takes priority when partner needs to know the length."
         }
       ]
     },
@@ -240,6 +256,34 @@
           "aftaleEn": "When a defender switches suit later in the play, a low card is led from a suit with an honour and a high card from a suit without one. From an honour sequence the top card is led."
         }
       ]
+    },
+    {
+      "id": "makkers-farve",
+      "tekst": "Udspil i makkers farve",
+      "tekstEn": "Leads in partner's suit",
+      "metoder": [
+        {
+          "id": "som-andre-farver",
+          "tekst": "som i andre farver",
+          "tekstEn": "as in other suits",
+          "aftale": "Har makker meldt en farve, vælges udspillet i den efter de samme aftaler som i andre farver.",
+          "aftaleEn": "When partner has bid a suit, the lead in it is chosen by the same agreements as in other suits."
+        },
+        {
+          "id": "efter-stoette",
+          "tekst": "honnør vises efter støtte",
+          "tekstEn": "attitude after a raise",
+          "aftale": "Har udspilleren støttet makkers farve, kender makker længden, og udspillet viser honnør: lavt fra tre kort eller flere med honnør, højt fra tre kort eller flere uden. Har udspilleren ikke støttet, følger udspillet de samme aftaler som i andre farver. Fra doubleton spilles det højeste, og fra to honnører i træk toppen.",
+          "aftaleEn": "When the opening leader has raised partner's suit, partner knows the length, and the lead shows an honour: low from three or more cards with an honour, high from three or more without one. Without a raise the lead follows the same agreements as in other suits. From a doubleton the higher card is led, and from two touching honours the top."
+        },
+        {
+          "id": "honnoer-mod-sans",
+          "tekst": "honnør vises mod sans",
+          "tekstEn": "attitude against notrump",
+          "aftale": "Mod sans viser udspillet i makkers farve honnør, også når udspilleren ikke har støttet: lavt fra tre kort eller flere med honnør, højt fra tre kort eller flere uden. Fra doubleton spilles det højeste, og fra to honnører i træk toppen. Mod farve følger udspillet de samme aftaler som i andre farver.",
+          "aftaleEn": "Against notrump the lead in partner's suit shows an honour, also when the opening leader has not raised: low from three or more cards with an honour, high from three or more without one. From a doubleton the higher card is led, and from two touching honours the top. Against a suit contract the lead follows the same agreements as in other suits."
+        }
+      ]
     }
   ],
   "profiler": [
@@ -255,7 +299,8 @@
         "laengde": "hoejt-lavt-lige",
         "afkast": "som-kald-afvisning",
         "forsinket": "intet-forsinket",
-        "senere-udspil": "som-foerste-udspil"
+        "senere-udspil": "som-foerste-udspil",
+        "makkers-farve": "som-andre-farver"
       }
     },
     {
@@ -270,7 +315,8 @@
         "laengde": "lavt-hoejt-lige",
         "afkast": "som-kald-afvisning",
         "forsinket": "intet-forsinket",
-        "senere-udspil": "som-foerste-udspil"
+        "senere-udspil": "som-foerste-udspil",
+        "makkers-farve": "som-andre-farver"
       }
     },
     {
@@ -285,7 +331,8 @@
         "laengde": "lavt-hoejt-lige",
         "afkast": "ulige-lige",
         "forsinket": "omvendt-forsinket",
-        "senere-udspil": "som-foerste-udspil"
+        "senere-udspil": "som-foerste-udspil",
+        "makkers-farve": "som-andre-farver"
       }
     }
   ]

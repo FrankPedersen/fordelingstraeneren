@@ -114,6 +114,14 @@ export function forklarTilspil(m: Metode, honnoer: Metode | undefined, farve: nu
   const f = d.facit;
   if (d.art === 'laengde') {
     const ala = honnoer ?? m;
+    const h = d.sydsHonnoerer;
+    const honnoerer = (sprog: Sprog) => og((h ?? []).map((v) => kortNavn(farve, v, sprog)), sprog);
+    const beder = h
+      ? {
+          da: `beder kongen først om makkers honnør, og ${h.length ? `han lagde ingen, så spilfører har ${honnoerer('da')}. Med` : 'uden honnør om længde. Med'} `,
+          en: `the king first asks for partner's honour, and ${h.length ? `he did not play one, so declarer has ${honnoerer('en')}. With` : 'without one for count. With'} `,
+        }
+      : { da: 'beder kongen om længde, og med ', en: 'the king asks for count, and with ' };
     const lige = d.oestsLaengder && d.oestsLaengder[0] % 2 === 0;
     const syd = f.type === 'laengder' ? f.laengder : (d.oestsLaengder ?? []).map((n) => (d.skjulte ?? 0) - n).sort((a, b) => a - b);
     const slut =
@@ -122,10 +130,10 @@ export function forklarTilspil(m: Metode, honnoer: Metode | undefined, farve: nu
         : { da: `så spilfører kan have ${tal(syd, 'da')}, og længden kan ikke afgøres.`, en: `so declarer can have ${tal(syd, 'en')}, and the length cannot be determined.` };
     return {
       da:
-        `Med ${ala.tekst} beder kongen om længde, og med ${m.tekst} viser makkers ${k.da} et ${lige ? 'lige' : 'ulige'} antal, fordi kortet er ${d.lavt ? 'lavt' : 'højt'}. ` +
+        `Med ${ala.tekst} ${beder.da}${m.tekst} viser makkers ${k.da} et ${lige ? 'lige' : 'ulige'} antal, fordi kortet er ${d.lavt ? 'lavt' : 'højt'}. ` +
         `Makker og spilfører har ${d.skjulte} kort i farven tilsammen. Makker har ${tal(d.oestsLaengder ?? [], 'da')}, ${slut.da}`,
       en:
-        `With ${ala.tekstEn} the king asks for count, and with ${m.tekstEn} partner's ${k.en} shows an ${lige ? 'even' : 'odd'} number because it is ${d.lavt ? 'low' : 'high'}. ` +
+        `With ${ala.tekstEn} ${beder.en}${m.tekstEn} partner's ${k.en} shows an ${lige ? 'even' : 'odd'} number because it is ${d.lavt ? 'low' : 'high'}. ` +
         `Partner and declarer have ${d.skjulte} cards in the suit between them. Partner has ${tal(d.oestsLaengder ?? [], 'en')}, ${slut.en}`,
     };
   }
@@ -204,6 +212,22 @@ export function forklarVaelgTilspil(m: Metode, romersk: boolean, onske: Signal, 
   return {
     da: `Med ${m.tekst} ${kald ? 'kaldes' : 'afvises'} der med ${hoejt ? 'et højt kort, det højeste under B' : 'det laveste kort'}: ${k.da}.`,
     en: `With ${m.tekstEn} you ${kald ? 'encourage' : 'discourage'} with ${hoejt ? 'a high card, the highest below the jack' : 'the lowest card'}: ${k.en}.`,
+  };
+}
+
+/** Forklaringen til Vælg kortet, når makker spiller kongen for afblokering ud. */
+export function forklarAfblokering(m: Metode, laengde: Metode, farve: number, vaerdi: number, antal: number, hoejt: boolean): Tekst {
+  const k = kort(farve, vaerdi);
+  if (vaerdi > 10) {
+    return {
+      da: `Med ${m.tekst} lægger du din honnør på kongen, så farven ikke blokeres, og makker ved, hvor den sidder: ${k.da}.`,
+      en: `With ${m.tekstEn} you play your honour on the king, so that the suit is not blocked and partner knows where it is: ${k.en}.`,
+    };
+  }
+  const lige = antal % 2 === 0;
+  return {
+    da: `Med ${m.tekst} viser du længden, når du hverken har es, dame eller knægt. Du har ${antal} kort, altså et ${lige ? 'lige' : 'ulige'} antal, og med ${laengde.tekst} vises det med ${hoejt ? 'det højeste' : 'det laveste'} kort: ${k.da}.`,
+    en: `With ${m.tekstEn} you give count when you have neither the ace, the queen nor the jack. You have ${antal} cards, an ${lige ? 'even' : 'odd'} number, and with ${laengde.tekstEn} it is shown with the ${hoejt ? 'highest' : 'lowest'} card: ${k.en}.`,
   };
 }
 
@@ -347,15 +371,19 @@ export function forklarVaelgLaengdeAfkast(m: Metode, laengde: Metode, farve: num
 
 // ---------------------------------------------------------------- øvelse 7
 
-export function forklarAflaesForsinket(m: Metode, farve: number, foerste: number, anden: number, smith?: { farve: number; god: boolean }): Tekst {
+/** Fransk Smith: om signalet kommer fra udspilleren eller hans makker; tom i de andre aftaler. */
+const franskFra = (udspiller: boolean | undefined): Tekst =>
+  udspiller === undefined ? { da: '', en: '' } : udspiller ? { da: ' fra udspilleren', en: ' from the opening leader' } : { da: ' fra udspillerens makker', en: " from the leader's partner" };
+
+export function forklarAflaesForsinket(m: Metode, farve: number, foerste: number, anden: number, smith?: { farve: number; god: boolean; udspiller?: boolean }): Tekst {
   const a = kort(farve, foerste);
   const b = kort(farve, anden);
   const lavHoej = foerste < anden;
   if (smith) {
     const u = SYMBOLER[smith.farve];
     return {
-      da: `Med ${m.tekst} siger rækkefølgen noget om udspilsfarven ${u}. Makker lagde ${a.da} og derefter ${b.da}, altså ${lavHoej ? 'lav-høj' : 'høj-lav'}: ${u} er ${smith.god ? 'god' : 'ikke god'}.`,
-      en: `With ${m.tekstEn} the order says something about the suit led, ${u}. Partner played ${a.en} and then ${b.en}, ${lavHoej ? 'low-high' : 'high-low'}: ${u} is ${smith.god ? 'good' : 'not good'}.`,
+      da: `Med ${m.tekst} siger rækkefølgen noget om udspilsfarven ${u}. Makker lagde ${a.da} og derefter ${b.da}, altså ${lavHoej ? 'lav-høj' : 'høj-lav'}${franskFra(smith.udspiller).da}: ${u} er ${smith.god ? 'god' : 'ikke god'}.`,
+      en: `With ${m.tekstEn} the order says something about the suit led, ${u}. Partner played ${a.en} and then ${b.en}, ${lavHoej ? 'low-high' : 'high-low'}${franskFra(smith.udspiller).en}: ${u} is ${smith.god ? 'good' : 'not good'}.`,
     };
   }
   return {
@@ -364,14 +392,14 @@ export function forklarAflaesForsinket(m: Metode, farve: number, foerste: number
   };
 }
 
-export function forklarVaelgForsinket(m: Metode, farve: number, vaerdi: number, onske: Forsinket, udspilsfarve: number | undefined, hoejLav: boolean): Tekst {
+export function forklarVaelgForsinket(m: Metode, farve: number, vaerdi: number, onske: Forsinket, udspilsfarve: number | undefined, hoejLav: boolean, udspiller?: boolean): Tekst {
   const k = kort(farve, vaerdi);
   if (udspilsfarve !== undefined) {
     const u = SYMBOLER[udspilsfarve];
     const god = onske === 'god';
     return {
-      da: `Med ${m.tekst} siges "${u} er ${god ? 'god' : 'ikke god'}" med ${hoejLav ? 'høj-lav, så du begynder med det højeste kort under B' : 'lav-høj, så du begynder med det laveste kort'}: ${k.da}.`,
-      en: `With ${m.tekstEn} "${u} is ${god ? 'good' : 'not good'}" is shown ${hoejLav ? 'high-low, so you start with the highest card below the jack' : 'low-high, so you start with the lowest card'}: ${k.en}.`,
+      da: `Med ${m.tekst} siges "${u} er ${god ? 'god' : 'ikke god'}"${franskFra(udspiller).da} med ${hoejLav ? 'høj-lav, så du begynder med det højeste kort under B' : 'lav-høj, så du begynder med det laveste kort'}: ${k.da}.`,
+      en: `With ${m.tekstEn} "${u} is ${god ? 'good' : 'not good'}" is shown${franskFra(udspiller).en} ${hoejLav ? 'high-low, so you start with the highest card below the jack' : 'low-high, so you start with the lowest card'}: ${k.en}.`,
     };
   }
   const passiv = !hoejLav;

@@ -7,7 +7,7 @@ import fil from '../content/metoder.json';
  * (accepttest 1 (a) og (b)).
  */
 
-export type KategoriId = 'udspil-sans' | 'udspil-farve' | 'honnoerudspil' | 'kald' | 'laengde' | 'afkast' | 'forsinket' | 'senere-udspil';
+export type KategoriId = 'udspil-sans' | 'udspil-farve' | 'honnoerudspil' | 'kald' | 'laengde' | 'afkast' | 'forsinket' | 'senere-udspil' | 'makkers-farve';
 export type ProfilId = 'standard' | 'omvendt' | 'kompendiet';
 
 /** Kontraktens art: mod sans eller mod farve. */
@@ -77,6 +77,8 @@ export interface HonnoerRegel {
   udspil(h: readonly number[], art: Kontraktart): Honnoersvar;
   /** Kongen beder om længdemarkering mod sans (ALA); ellers beder honnøren om kald eller afvisning. */
   kongenBederOmLaengde: boolean;
+  /** Mod sans lægger makker først sin honnør på kongen og viser kun længden uden honnør (konge for afblokering). */
+  foerstHonnoer?: boolean;
 }
 
 export interface KaldRegel {
@@ -101,13 +103,21 @@ export interface AfkastRegel {
 export interface ForsinketRegel {
   /** Rækkefølgen i spilførers første farve betyder passivt eller aktivt (omvendt forsinket kald). */
   findes: boolean;
-  /** Smith: signalet siger, om udspilsfarven er god; høj-lav er god (omvendt: lav-høj). */
-  smith?: { hoejtErGod: boolean };
+  /**
+   * Smith: signalet siger, om udspilsfarven er god; høj-lav er god (omvendt: lav-høj). I fransk Smith signalerer
+   * udspilleren omvendt af sin makker.
+   */
+  smith?: { hoejtErGod: boolean; udspillerOmvendt?: boolean };
 }
 
 export interface SenereUdspilRegel {
   /** Farveskift senere i spillet følger aftalerne for første udspil (ellers lavt fra honnør, højt uden). */
   somFoerste: boolean;
+}
+
+export interface MakkersFarveRegel {
+  /** Hvornår udspillet i makkers farve viser honnør (lavt med, højt uden): aldrig, efter støtte eller altid mod sans. */
+  viserHonnoer: 'aldrig' | 'efter-stoette' | 'mod-sans';
 }
 
 interface RegelTyper {
@@ -119,6 +129,7 @@ interface RegelTyper {
   afkast: AfkastRegel;
   forsinket: ForsinketRegel;
   'senere-udspil': SenereUdspilRegel;
+  'makkers-farve': MakkersFarveRegel;
 }
 
 /** De øverste kort i træk: to honnørkort fra B, tre kort fra 10 og en brudt sekvens (K D 10, D B 9). */
@@ -152,6 +163,22 @@ const ALA_TABEL: readonly { top: readonly number[]; mindst?: number; praecis?: n
   { top: [11, 10, 9], kort: 11 }, // B 10 9 → toppen
   { top: [10, 9, 8], kort: 10 }, // 10 9 8 → toppen
 ];
+
+/** Konge for afblokering mod sans (SPEC-modspil-aftaler-3.md i Konventionstræneren): kongen fra de stærkeste farver. */
+function afblokeringsudspil(h: readonly number[]): Honnoersvar {
+  const [a, b, c, d] = h;
+  if (a === 14 && b === 13) {
+    if ((c === 12 || c === 11) && d === 10) return 13;
+    return c === 12 || h.length <= 4 ? 14 : 'table-feeling';
+  }
+  if (a === 13 && b === 12) {
+    // Fra K D alene er kortet ikke en opfordring; det højeste spilles som fra enhver doubleton.
+    if (h.length === 2) return null;
+    return c >= 10 ? 13 : 12;
+  }
+  const s = sekvens(h);
+  return s.tre || s.brudt ? a : toHonnoerer(h);
+}
 
 function alaKort(h: readonly number[]): number | null {
   const raekke = ALA_TABEL.find(
@@ -212,6 +239,11 @@ export const REGLER: { readonly [K in KategoriId]: Readonly<Record<string, Regel
       udspil: (h) => alaKort(h) ?? toHonnoerer(h),
       kongenBederOmLaengde: true,
     },
+    'konge-for-afblokering': {
+      udspil: (h) => afblokeringsudspil(h),
+      kongenBederOmLaengde: true,
+      foerstHonnoer: true,
+    },
   },
   kald: {
     'hoejt-kald': { romersk: false, hoejtErKald: true },
@@ -233,10 +265,16 @@ export const REGLER: { readonly [K in KategoriId]: Readonly<Record<string, Regel
     'omvendt-forsinket': { findes: true },
     smith: { findes: true, smith: { hoejtErGod: true } },
     'omvendt-smith': { findes: true, smith: { hoejtErGod: false } },
+    'fransk-smith': { findes: true, smith: { hoejtErGod: true, udspillerOmvendt: true } },
   },
   'senere-udspil': {
     'som-foerste-udspil': { somFoerste: true },
     'lavt-fra-honnoer': { somFoerste: false },
+  },
+  'makkers-farve': {
+    'som-andre-farver': { viserHonnoer: 'aldrig' },
+    'efter-stoette': { viserHonnoer: 'efter-stoette' },
+    'honnoer-mod-sans': { viserHonnoer: 'mod-sans' },
   },
 };
 

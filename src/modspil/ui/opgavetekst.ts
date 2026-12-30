@@ -4,7 +4,7 @@ import { getLang } from '../../i18n';
 import type { Allowed } from '../../pointregnskab/model/points';
 import type { ModspilOpgave } from '../model/generator';
 import { analyserRegel11, type Facit, type Forsinket, type Signal } from '../model/loeser';
-import { afkastetsFarve, afkastlaesning, andreFarver, smithRegel, tilspilsart } from '../model/markering';
+import { afkastetsFarve, afkastlaesning, andreFarver, erAfblokering, kongeForAfblokering, smithRegel, tilspilsart } from '../model/markering';
 import { hpKrav, makkersPoint, meldingTekst, tilladt } from '../model/meldinger';
 import { metode, profilId, profilNavn, regel } from '../model/metoder';
 import { farveAf, kontraktTekst, kortTekst, SYMBOLER, vaerdiAf } from '../model/tekst';
@@ -97,6 +97,7 @@ export function spoergsmaal(o: ModspilOpgave): string {
       return T.markeringSpm(kt(tilspil));
     }
     case 'vaelg-kort': {
+      if (o.sporgsmaal.onske === 'kongen') return T.kongenSpm(kt(udspillet(o)), o.farve);
       const onske = o.sporgsmaal.onske as Signal;
       const andre = andreFarver(trumf(o.kontrakt) ?? -1, o.farve);
       const til = onske === 'skift-lav' ? andre.lav : andre.hoej;
@@ -186,10 +187,14 @@ function laengdeValg(o: ModspilOpgave): Valg[] {
 /** Spilførers mulige længder efter ALA-kongen: én mulighed pr. paritet af makkers antal (højst to længder). */
 function spilfoerersLaengder(o: ModspilOpgave, farve = o.farve, laeser: Seat = 'W'): number[][] {
   const skjulte = 13 - vaerdier(o.haender[laeser], farve).length - vaerdier(o.haender.N, farve).length;
+  // Konge for afblokering: spilfører har de honnører, læseren ikke kan se, når makker ikke lagde en.
+  const foerst = o.ovelse === 'markering' && kongeForAfblokering(o.kontrakt, vaerdiAf(udspillet(o)), o.profil);
+  const synlige = new Set([...vaerdier(o.haender[laeser], farve), ...vaerdier(o.haender.N, farve)]);
+  const honnoerer = foerst ? [11, 12, 14].filter((v) => erAfblokering(v) && !synlige.has(v)).length : 0;
   const ud: number[][] = [];
   for (const paritet of [0, 1]) {
     const syd: number[] = [];
-    for (let n = 1; n <= skjulte; n++) if (n % 2 === paritet) syd.push(skjulte - n);
+    for (let n = 1; n <= skjulte - honnoerer; n++) if (n % 2 === paritet) syd.push(skjulte - n);
     if (syd.length && syd.length <= 2) ud.push(syd.sort((a, b) => a - b));
   }
   if (o.facit.type === 'laengder' && !ud.some((l) => l.join() === (o.facit as { laengder: number[] }).laengder.join())) ud.push(o.facit.laengder);
@@ -361,7 +366,7 @@ export function vedBordet(o: ModspilOpgave): string {
       }
       return T.ved.uklar;
     case 'vaelg-kort':
-      return T.ved.vaelgKort;
+      return o.sporgsmaal.onske === 'kongen' ? T.ved.kongen : T.ved.vaelgKort;
     case 'afkast': {
       if (laengdeAfkast(o)) {
         if (o.sporgsmaal.variant !== 'vaelg') return T.ved.spilfoerersLaengde;
@@ -401,6 +406,7 @@ export function opslag(o: ModspilOpgave): { id: string; tekst: string } {
       case 'markering':
       case 'vaelg-kort':
         if (o.metode?.kategori === 'laengde') return 'fordelingssignal';
+        if (o.metode?.kategori === 'honnoerudspil') return 'modspilssignal';
         return tilspilsart(o.kontrakt, vaerdiAf(udspillet(o)), o.profil) === 'romersk' ? 'modspilssignal' : 'kald-afvisning';
       case 'afkast':
         if (laengdeAfkast(o)) return 'fordelingssignal';
