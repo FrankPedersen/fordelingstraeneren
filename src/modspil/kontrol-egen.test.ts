@@ -64,3 +64,18 @@ kontrolSuite(
   ]),
   2_000,
 );
+
+kontrolSuite(
+  'Egen 7 (fransk Smith og konge for afblokering)',
+  egen(profil('standard'), [
+    ['forsinket', 'fransk-smith'],
+    ['honnoerudspil', 'konge-for-afblokering'],
+  ]),
+  2_000,
+);
+
+kontrolSuite(
+  'Egen 8 (konge for afblokering med lavt-højt = lige)',
+  egen(profil('omvendt'), [['honnoerudspil', 'konge-for-afblokering']]),
+  2_000,
+);

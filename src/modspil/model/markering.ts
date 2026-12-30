@@ -10,6 +10,24 @@ import { kontraktart, trumf, type Kontrakt } from './udspil';
  * kort, læseren kan se; et kort er lavt, når det er et af de to laveste, læseren ikke kan se (også i første afkast).
  */
 
+/** Læses kortet som den længde, makker har? Lavt er et af de to laveste kort, læseren ikke kan se. */
+export function kanViseLaengde(kort: number, synlige: readonly number[], antal: number, profil: Profil): boolean {
+  const lavereUsete = Array.from({ length: kort - 2 }, (_, i) => i + 2).filter((v) => !synlige.includes(v)).length;
+  return (lavereUsete < 2) === (regel(profil, 'laengde', 'sans').lavtErLige === erLige(antal));
+}
+
+/**
+ * Kortet, der viser længden med kortene `haand` (alle makkers kort i farven): det laveste eller det højeste under B. Null,
+ * når læseren, der ser `synlige`, ville læse det som den forkerte længde.
+ */
+export function laengdekort(haand: readonly number[], synlige: readonly number[], profil: Profil): number | null {
+  const smaa = haand.filter((v) => v < 11);
+  if (!smaa.length) return null;
+  const lavt = regel(profil, 'laengde', 'sans').lavtErLige === erLige(haand.length);
+  const kort = lavt ? Math.min(...smaa) : Math.max(...smaa);
+  return kanViseLaengde(kort, synlige, haand.length, profil) ? kort : null;
+}
+
 export interface Tilspil {
   kontrakt: Kontrakt;
   /** Vests valører i farven før udspillet. */
@@ -30,6 +48,23 @@ export function tilspilsart(kontrakt: Kontrakt, udspil: number, profil: Profil):
   if (regel(profil, 'kald', art).romersk) return 'romersk';
   if (art === 'sans' && udspil === 13 && regel(profil, 'honnoerudspil', art).kongenBederOmLaengde) return 'laengde';
   return 'kald';
+}
+
+/** Beder kongen mod sans først om makkers honnør (konge for afblokering)? */
+export function kongeForAfblokering(kontrakt: Kontrakt, udspil: number, profil: Profil): boolean {
+  return udspil === 13 && kontraktart(kontrakt) === 'sans' && regel(profil, 'honnoerudspil', 'sans').foerstHonnoer === true;
+}
+
+/** Honnørerne, makker lægger på kongen: es, dame og knægt. */
+export const erAfblokering = (v: number): boolean => v === 14 || v === 12 || v === 11;
+
+/** Makkers kort på kongen for afblokering: den højeste af hans honnører, ellers et højt eller lavt kort for længden. */
+export function vaelgAfblokering(oest: readonly number[], profil: Profil): number {
+  const x = [...oest].sort((a, b) => a - b);
+  const honnoer = x.filter(erAfblokering).pop();
+  if (honnoer !== undefined) return honnoer;
+  const lavt = regel(profil, 'laengde', 'sans').lavtErLige === erLige(x.length);
+  return lavt ? x[0] : x[x.length - 1];
 }
 
 /** Metoden, der afgør tilspillet. */
@@ -57,6 +92,8 @@ export interface TilspilsAflaesning {
   /** Længden: Østs mulige antal kort og antallet af kort hos Øst og Syd tilsammen. */
   oestsLaengder?: number[];
   skjulte?: number;
+  /** Konge for afblokering: honnørerne, spilfører må have, fordi makker ikke lagde en, stigende. */
+  sydsHonnoerer?: number[];
 }
 
 function romersk(c: number, usete: readonly number[], bordLaengde: number): { facit: Facit; grund: RomerskGrund } {
@@ -89,12 +126,16 @@ export function aflaesTilspilDetaljer(t: Tilspil, profil: Profil): TilspilsAflae
   if (art === 'laengde') {
     const lige = regel(profil, 'laengde', kart).lavtErLige === lavt;
     const skjulte = 13 - t.udspiller.length - t.bord.length;
+    // Konge for afblokering: makker lagde ingen honnør, så spilfører har dem, Vest ikke kan se.
+    const foerst = kongeForAfblokering(t.kontrakt, t.udspil, profil);
+    if (foerst && erAfblokering(t.tilspil)) throw new Error('Østs honnør viser ikke længden');
+    const sydsHonnoerer = foerst ? usete.filter(erAfblokering) : undefined;
     const oestsLaengder: number[] = [];
-    for (let n = 1; n <= skjulte; n++) if (erLige(n) === lige) oestsLaengder.push(n);
+    for (let n = 1; n <= skjulte - (sydsHonnoerer?.length ?? 0); n++) if (erLige(n) === lige) oestsLaengder.push(n);
     if (!oestsLaengder.length) throw new Error('Øst kan ikke have det antal kort');
     const syd = oestsLaengder.map((n) => skjulte - n).sort((a, b) => a - b);
     const facit: Facit = syd.length <= 2 ? { type: 'laengder', laengder: syd } : kanIkkeAfgoeres();
-    return { facit, metode, art, usete, lavt, oestsLaengder, skjulte };
+    return { facit, metode, art, usete, lavt, oestsLaengder, skjulte, sydsHonnoerer };
   }
   const kald = regel(profil, 'kald', kart).hoejtErKald !== lavt;
   return { facit: { type: 'signal', signal: kald ? 'kald' : 'afvisning' }, metode, art, usete, lavt };
@@ -383,27 +424,30 @@ function kraevForsinket(profil: Profil): void {
 /** Smith-reglen i profilen, eller undefined ved omvendt forsinket kald. */
 export const smithRegel = (profil: Profil) => regel(profil, 'forsinket', 'sans').smith;
 
-/** Omvendt forsinket kald: lav-høj er passivt, høj-lav aktivt. Smith: rækkefølgen siger, om udspilsfarven er god. */
-export function aflaesForsinket(foerste: number, anden: number, profil: Profil): Facit {
+/** Er høj-lav et ja til udspilsfarven fra pladsen? Udspilleren er altid Vest; i fransk Smith signalerer han omvendt. */
+const smithHoejtErGod = (s: NonNullable<ReturnType<typeof smithRegel>>, fra: 'W' | 'E'): boolean => s.hoejtErGod !== (s.udspillerOmvendt === true && fra === 'W');
+
+/** Omvendt forsinket kald: lav-høj er passivt, høj-lav aktivt. Smith: rækkefølgen siger, om udspilsfarven er god. `fra` er den, der lagde kortene. */
+export function aflaesForsinket(foerste: number, anden: number, profil: Profil, fra: 'W' | 'E' = 'E'): Facit {
   kraevForsinket(profil);
   const hoejLav = foerste > anden;
   const s = smithRegel(profil);
-  if (s) return { type: 'forsinket', vaerdi: hoejLav === s.hoejtErGod ? 'god' : 'ikke-god' };
+  if (s) return { type: 'forsinket', vaerdi: hoejLav === smithHoejtErGod(s, fra) ? 'god' : 'ikke-god' };
   return { type: 'forsinket', vaerdi: hoejLav ? 'aktiv' : 'passiv' };
 }
 
 /** Skal `onske` vises høj-lav? */
-export function kraeverHoejLav(onske: Forsinket, profil: Profil): boolean {
+export function kraeverHoejLav(onske: Forsinket, profil: Profil, fra: 'W' | 'E' = 'E'): boolean {
   const s = smithRegel(profil);
-  return s ? (onske === 'god') === s.hoejtErGod : onske === 'aktiv';
+  return s ? (onske === 'god') === smithHoejtErGod(s, fra) : onske === 'aktiv';
 }
 
 /** Det første kort: det laveste for lav-høj og det højeste kort under B for høj-lav. */
-export function vaelgForsinket(holding: readonly number[], onske: Forsinket, profil: Profil): number {
+export function vaelgForsinket(holding: readonly number[], onske: Forsinket, profil: Profil, fra: 'W' | 'E' = 'E'): number {
   kraevForsinket(profil);
   const x = [...holding].sort((a, b) => a - b);
   if (x.length < 2) throw new Error('Færre end to kort i farven');
-  if (!kraeverHoejLav(onske, profil)) return x[0];
+  if (!kraeverHoejLav(onske, profil, fra)) return x[0];
   const smaa = x.filter((k) => k <= 10);
   if (smaa.length < 2) throw new Error('Intet højt kort under B');
   return smaa[smaa.length - 1];

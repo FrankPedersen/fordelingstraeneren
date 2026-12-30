@@ -25,7 +25,7 @@ import {
 } from './findUdspilTekst';
 import type { Niveau } from './generator';
 import { gaeldende, KATEGORIER, metode, PROFILER, profilId, profilNavn, type Kontraktart, type Profil } from './metoder';
-import { honnoerUdspil, muligeUdspil, udspilKategori } from './udspil';
+import { honnoerUdspil, muligeUdspil, udspilIMakkersFarve, udspilKategori } from './udspil';
 
 /**
  * Øvelse 8, "Find udspillet" (SPEC-modspil-v2.md, trin 2): opgaver, facit, forklaring og niveauer uden brugerflade.
@@ -267,9 +267,27 @@ export function hentDatasaet(): Promise<Datasaet> {
 /** Vests kort i farven som valører. */
 const valoerer = (vest: readonly Card[], farve: number) => vest.filter((c) => farveAf(c) === farve).map(vaerdiAf);
 
+/** Makkers (Østs) meldte farve, og om Vest har støttet den. */
+export interface MakkersMelding {
+  farve: number;
+  stoettet: boolean;
+}
+
+/** Makkers første farvemelding i forløbet (fx "E:1H"), eller null, når Øst ikke har meldt en farve. */
+export function makkersMelding(meldinger: readonly string[]): MakkersMelding | null {
+  const m = meldinger.map((x) => /^E:\d([SHDC])$/.exec(x)).find(Boolean);
+  return m ? { farve: 'SHDC'.indexOf(m[1]), stoettet: meldinger.some((x) => x.startsWith('W:') && x.endsWith(m[1]) && /\d/.test(x)) } : null;
+}
+
+/** Kortet efter aftalen om udspil i makkers farve, eller null, når farven ikke er makkers, eller aftalen følger de andre. */
+const kortIMakkersFarve = (vest: readonly Card[], farve: number, art: Kontraktart, profil: Profil, makker: MakkersMelding | null): number | null =>
+  makker?.farve === farve ? udspilIMakkersFarve(valoerer(vest, farve), art, makker.stoettet, profil) : null;
+
 /** Profilens kort i farven, stigende (to ved "table feeling"). */
-const profilensKort = (vest: readonly Card[], farve: number, art: Kontraktart, profil: Profil): Card[] =>
-  stigende(muligeUdspil(valoerer(vest, farve), art, profil).map((v) => kortAf(farve, v)));
+function profilensKort(vest: readonly Card[], farve: number, art: Kontraktart, profil: Profil, makker: MakkersMelding | null): Card[] {
+  const v = kortIMakkersFarve(vest, farve, art, profil, makker);
+  return stigende((v === null ? muligeUdspil(valoerer(vest, farve), art, profil) : [v]).map((x) => kortAf(farve, x)));
+}
 
 /** Kortet, der giver farvens værdi: det højeste middelstik og, står to kort lige, det højeste antal sætninger (i slem omvendt). */
 function vaerdikort(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, kort: readonly Card[], n?: number): number {
@@ -285,11 +303,11 @@ function vaerdikort(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, 
 }
 
 /** Farvernes værdi og kort med profilens udspilsregel (accepttest 1). */
-export function farvevaerdier(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, art: Kontraktart, profil: Profil, n?: number): FarveRaekke[] {
+export function farvevaerdier(opgave: Pick<UdspilDataOpgave, 'vest' | 'middel' | 'saet'>, art: Kontraktart, profil: Profil, n?: number, makker: MakkersMelding | null = null): FarveRaekke[] {
   const raekker: FarveRaekke[] = [];
   for (let farve = 0; farve < 4; farve++) {
     if (!opgave.vest.some((c) => farveAf(c) === farve)) continue;
-    const kort = profilensKort(opgave.vest, farve, art, profil);
+    const kort = profilensKort(opgave.vest, farve, art, profil, makker);
     const i = vaerdikort(opgave, kort, n);
     raekker.push({ farve, kort, middel: opgave.middel[i], saet: opgave.saet[i] });
   }
@@ -393,7 +411,7 @@ function raadFor(vest: readonly Card[], regler: readonly RaadRegel[]): { farver:
 export function udspilFacit(situation: SituationId, opgave: UdspilDataOpgave, profil: Profil): UdspilFacit {
   const s = situationData(situation);
   const n = slemN(situation);
-  const tabel = farvevaerdier(opgave, artAf(s.kontrakt), profil, n);
+  const tabel = farvevaerdier(opgave, artAf(s.kontrakt), profil, n, makkersMelding(s.meldinger));
   const farver = rigtigeFarver(tabel, n);
   const klar = erKlar(tabel, n);
   const raad = raadFor(opgave.vest, s.kompendieraad.regler).farver;
@@ -526,9 +544,9 @@ export function lavFindUdspil(niveau: Niveau, seed: number, profil: Profil, data
 /** Profilens navn; en ændret profil hedder "Egen". */
 const navnPaa = (p: Profil) => profilNavn(profilId(p.valg));
 
-/** Metoden, der giver kortet: honnørreglen, når den afgør udspillet ("table feeling" med), ellers det lave kort. */
-function metodeFor(holding: readonly number[], art: Kontraktart, profil: Profil): { tekst: string; tekstEn: string } {
-  const kategori = honnoerUdspil(holding, art, profil) !== null ? 'honnoerudspil' : udspilKategori(art);
+/** Metoden, der giver kortet: honnørreglen, når den afgør udspillet ("table feeling" med), ellers det lave kort; i makkers farve aftalen om den. */
+function metodeFor(holding: readonly number[], art: Kontraktart, profil: Profil, iMakkersFarve: boolean): { tekst: string; tekstEn: string } {
+  const kategori = iMakkersFarve ? 'makkers-farve' : honnoerUdspil(holding, art, profil) !== null ? 'honnoerudspil' : udspilKategori(art);
   const g = gaeldende(profil, kategori, art);
   const m = metode(g.kategori, g.id);
   return { tekst: m.tekst, tekstEn: m.tekstEn };
@@ -540,6 +558,7 @@ export function forklarUdspil(situation: SituationId, opgave: UdspilDataOpgave, 
   const art = artAf(s.kontrakt);
   const f = udspilFacit(situation, opgave, profil);
   const n = slemN(situation);
+  const makker = makkersMelding(s.meldinger);
   const raekker: TalRaekke[] = f.tabel.map((r) => ({ ...r, vaerdikort: opgave.vest[vaerdikort(opgave, r.kort, n)] }));
   const tal0 = n === undefined ? talSaetning : slemSaetning;
   const dele: Tekst[] = [INDLEDNING[situation], tal0(raekker, f.farver, f.klar, s.kontrakt, f.fordelinger, svar === 'kort')];
@@ -548,14 +567,14 @@ export function forklarUdspil(situation: SituationId, opgave: UdspilDataOpgave, 
     for (const farve of f.farver) {
       const kort = f.tabel.find((r) => r.farve === farve)!.kort;
       const holding = valoerer(opgave.vest, farve);
-      const andre = PROFILER.map((p) => profilensKort(opgave.vest, farve, art, p).join());
+      const andre = PROFILER.map((p) => profilensKort(opgave.vest, farve, art, p, makker).join());
       const saetning = kortSaetning({
         vest: opgave.vest,
         farve,
         kort,
         profilenSkifter: new Set([...andre, kort.join()]).size > 1,
         profilNavn: navnPaa(profil),
-        metode: metodeFor(holding, art, profil),
+        metode: metodeFor(holding, art, profil, kortIMakkersFarve(opgave.vest, farve, art, profil, makker) !== null),
       });
       if (saetning) dele.push(saetning);
       // "Table feeling" (P9): tallet for toppen mod det lave kort lige efter sætningen om de to kort (SPEC-udspilstal.md).

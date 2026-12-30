@@ -4,6 +4,7 @@ import { mulberry32, type Rng } from '../../engine/rng';
 import { hcpOf } from '../../system/interpreter';
 import {
   forklarAflaesAfkast,
+  forklarAfblokering,
   forklarAflaesForsinket,
   forklarAflaesLaengdeAfkast,
   forklarVaelgLaengdeAfkast,
@@ -26,13 +27,17 @@ import {
   afkastetsFarve,
   afkastlaesning,
   andreFarver,
+  erAfblokering,
   harForsinketKald,
+  laengdekort,
+  kongeForAfblokering,
   kraeverHoejLav,
   smithRegel,
   muligeOensker,
   tilspilsart,
   vaelgAfkastDetaljer,
   vaelgAfkastLaengdeDetaljer,
+  vaelgAfblokering,
   vaelgForsinket,
   vaelgTilspil,
 } from './markering';
@@ -84,9 +89,9 @@ export interface Sporgsmaal {
   variant?: 'aflaes' | 'vaelg';
   /**
    * Øvelse 5: signalet; øvelse 6: farven, brugeren vil have spillet (eller vise længden i); øvelse 7: passivt eller
-   * aktivt, med Smith om udspilsfarven er god.
+   * aktivt, med Smith om udspilsfarven er god. 'kongen': tilspillet til kongen for afblokering.
    */
-  onske?: Signal | number | Forsinket;
+  onske?: Signal | number | Forsinket | 'kongen';
   /** Smith: farven, der blev spillet ud. */
   udspilsfarve?: number;
 }
@@ -314,13 +319,23 @@ function honnoerUdspilI(g: Grundlag, farve: number, art: Kontraktart): number | 
 /** De to andre farver til romersk kald: hverken udspilsfarven eller trumf. */
 const andreTil = (kontrakt: Kontrakt, farve: number) => andreFarver(trumf(kontrakt) ?? -1, farve);
 
+/**
+ * Med konge for afblokering handler hver tredje opgave i øvelse 4 og 5 om kongen. Uden det ville aftalen kun komme i
+ * omkring hver tyvende, fordi de farver, kongen spilles fra, er sjældne.
+ */
+const kunKongen = (g: Grundlag): boolean => g.seed % 3 === 0 && regel(g.profil, 'honnoerudspil', 'sans').foerstHonnoer === true;
+
 function markering(g: Grundlag): ModspilOpgave | null {
   const art = kontraktart(g.kontrakt);
   const t = trumf(g.kontrakt);
   const farver = FARVER.filter((f) => {
     if (f === t) return false;
     const h = honnoerUdspilI(g, f, art);
-    return h !== null && iFarven(g.haender.E, f).some((v) => v < h);
+    if (h === null || (kunKongen(g) && !kongeForAfblokering(g.kontrakt, h, g.profil))) return false;
+    const oest = iFarven(g.haender.E, f);
+    // Konge for afblokering: har makker en honnør, lægger han den, og så er der ingen længde at aflæse.
+    if (kongeForAfblokering(g.kontrakt, h, g.profil) && oest.some(erAfblokering)) return false;
+    return oest.some((v) => v < h);
   });
   if (!farver.length) return null;
   const farve = valg(g.rng, farver);
@@ -332,7 +347,10 @@ function markering(g: Grundlag): ModspilOpgave | null {
     .sort((a, b) => a - b);
   // Niveau 2 har klare kort: Østs laveste eller højeste kort under udspillet.
   const kandidater = g.niveau <= 2 ? [...new Set([under[0], under[under.length - 1]])] : under;
-  const vurderet = kandidater
+  // Beder kongen om længden, lægger makker det kort, der viser hans rigtige længde, så facit passer med hænderne.
+  const laengden = tilspilsart(g.kontrakt, udspil, g.profil) === 'laengde' ? laengdekort(iFarven(g.haender.E, farve), [...vest, ...bord], g.profil) : undefined;
+  if (laengden === null) return null;
+  const vurderet = (laengden === undefined ? kandidater : [laengden])
     .map((v) => ({ v, d: aflaesTilspilDetaljer({ kontrakt: g.kontrakt, udspiller: vest, udspil, bord, tilspil: v }, g.profil) }))
     .filter((x) => passerMaal(x.d.facit, g.maal));
   if (!vurderet.length) return null;
@@ -357,11 +375,17 @@ function markering(g: Grundlag): ModspilOpgave | null {
 function vaelgKort(g: Grundlag): ModspilOpgave | null {
   const art = kontraktart(g.kontrakt);
   const t = trumf(g.kontrakt);
-  const oenskerI = (f: number): Signal[] => {
+  const oenskerI = (f: number): (Signal | 'kongen')[] => {
     if (f === t) return [];
     const h = honnoerUdspilI(g, f, art);
     const oest = iFarven(g.haender.E, f);
     if (h === null || oest.length < 2) return [];
+    if (kongeForAfblokering(g.kontrakt, h, g.profil)) {
+      // Kun klare tilfælde: højst én honnør hos makker, og så ingen honnør på bordet, der gør afblokeringen dyr.
+      const antal = oest.filter(erAfblokering).length;
+      return antal === 0 || (antal === 1 && !iFarven(g.haender.N, f).some(erAfblokering)) ? ['kongen'] : [];
+    }
+    if (kunKongen(g)) return [];
     return muligeOensker(g.kontrakt, h, oest, g.profil);
   };
   const farver = FARVER.filter((f) => oenskerI(f).length > 0);
@@ -371,6 +395,23 @@ function vaelgKort(g: Grundlag): ModspilOpgave | null {
   const udspil = honnoerUdspilI(g, farve, art)!;
   const oest = iFarven(g.haender.E, farve);
   const bord = iFarven(g.haender.N, farve);
+  if (onske === 'kongen') {
+    const vaerdi = vaelgAfblokering(oest, g.profil);
+    const m = gaeldende(g.profil, 'honnoerudspil', art);
+    return opgave(g, {
+      plads: 'E',
+      farve,
+      spillet: [
+        { plads: 'W', kort: kortAf(farve, udspil) },
+        { plads: 'N', kort: kortAf(farve, Math.min(...bord)) },
+      ],
+      brugerHp: false,
+      sporgsmaal: { onske },
+      metode: m,
+      facit: { type: 'kort', kort: [kortAf(farve, vaerdi)] },
+      forklaring: forklarAfblokering(metode(m.kategori, m.id), metode('laengde', gaeldendeId(g.profil, 'laengde', art)), farve, vaerdi, oest.length, vaerdi !== Math.min(...oest)),
+    });
+  }
   const vaerdi = vaelgTilspil({ kontrakt: g.kontrakt, udspil, oest, onske }, g.profil);
   const romersk = tilspilsart(g.kontrakt, udspil, g.profil) === 'romersk';
   const noedloesning = romersk && onske !== 'kald' && !oest.some((v) => v % 2 === 0 && v <= 10);
@@ -441,12 +482,19 @@ function afkast(g: Grundlag): ModspilOpgave | null {
   };
   const faelles = { plads, farve: sf, brugerHp: false, metode: gaeldende(g.profil, 'afkast', art) };
   if (variant === 'aflaes') {
-    const muligt = g.haender[viser].filter((c) => farveAf(c) !== sf && vaerdiAf(c) <= 10);
+    // Brugeren læser afkastet og kan se sin egen hånd, bordet og de kort, der er spillet før afkastet.
+    const synligeI = (f: number) => [...iFarven(g.haender[plads], f), ...iFarven(g.haender.N, f), ...iFarven(spillet.map((k) => k.kort), f)];
+    // Med længdemarkering kaster makker det kort, der viser hans rigtige længde, så facit passer med hænderne.
+    const muligt = laengdeAftale
+      ? FARVER.filter((f) => f !== sf).flatMap((f) => {
+          const v = laengdekort(iFarven(g.haender[viser], f), synligeI(f), g.profil);
+          return v === null ? [] : [kortAf(f, v)];
+        })
+      : g.haender[viser].filter((c) => farveAf(c) !== sf && vaerdiAf(c) <= 10);
     if (!muligt.length) return null;
     const afkastet = valg(g.rng, muligt);
     const f = farveAf(afkastet);
-    // Brugeren læser afkastet og kan se sin egen hånd, bordet og de kort, der er spillet før afkastet.
-    const synlige = [...iFarven(g.haender[plads], f), ...iFarven(g.haender.N, f), ...iFarven(spillet.map((k) => k.kort), f)];
+    const synlige = synligeI(f);
     if (laengdeAftale) {
       const l3 = aflaesAfkastLaengde({ kontrakt: g.kontrakt, kort: vaerdiAf(afkastet), synlige }, g.profil);
       if (!passerMaal(l3.facit, g.maal)) return null;
@@ -548,20 +596,27 @@ function forsinket(g: Grundlag): ModspilOpgave | null {
       for (const p of RUNDE) spillet.push({ plads: p, kort: p === mak ? plan[r] : p === 'S' ? tilbage.S.pop()! : tilbage[p].shift()! });
     }
     const [a, b] = plan.map(vaerdiAf);
+    const facit = aflaesForsinket(a, b, g.profil, mak);
     return opgave(g, {
       ...faelles,
       spillet,
       sporgsmaal: { variant, ...ekstra },
-      facit: aflaesForsinket(a, b, g.profil),
-      forklaring: forklarAflaesForsinket(m, sf, a, b, udspilsfarve === undefined ? undefined : { farve: udspilsfarve, god: (a > b) === smith!.hoejtErGod }),
+      facit,
+      forklaring: forklarAflaesForsinket(
+        m,
+        sf,
+        a,
+        b,
+        udspilsfarve === undefined ? undefined : { farve: udspilsfarve, god: facit.type === 'forsinket' && facit.vaerdi === 'god', udspiller: smith!.udspillerOmvendt ? mak === 'W' : undefined },
+      ),
     });
   }
   const holding = iFarven(g.haender[plads], sf);
   const begge: Forsinket[] = smith ? ['god', 'ikke-god'] : ['passiv', 'aktiv'];
   const to = holding.filter((v) => v <= 10).length >= 2;
-  const oensker = begge.filter((o) => to || !kraeverHoejLav(o, g.profil));
+  const oensker = begge.filter((o) => to || !kraeverHoejLav(o, g.profil, plads));
   const onske = valg(g.rng, oensker);
-  const vaerdi = vaelgForsinket(holding, onske, g.profil);
+  const vaerdi = vaelgForsinket(holding, onske, g.profil, plads);
   const spillet: SpilletKort[] = [];
   for (const p of RUNDE) {
     if (p === plads) break;
@@ -572,7 +627,7 @@ function forsinket(g: Grundlag): ModspilOpgave | null {
     spillet,
     sporgsmaal: { variant, onske, ...ekstra },
     facit: { type: 'kort', kort: [kortAf(sf, vaerdi)] },
-    forklaring: forklarVaelgForsinket(m, sf, vaerdi, onske, udspilsfarve, kraeverHoejLav(onske, g.profil)),
+    forklaring: forklarVaelgForsinket(m, sf, vaerdi, onske, udspilsfarve, kraeverHoejLav(onske, g.profil, plads), smith?.udspillerOmvendt ? plads === 'W' : undefined),
   });
 }
 
