@@ -88,9 +88,10 @@ describe('Avancerede teknikker: skærmene', () => {
     const spil = await screen.findByRole('button', { name: 'Spil stillingen færdig' }, { timeout: 20000 });
     fireEvent.click(spil);
     const aktivt = () => screen.queryAllByRole('button').find((b) => b.className.includes('sp-spilkort') && !b.hasAttribute('disabled'));
-    for (let i = 0; i < 12 && !screen.queryByText(/Kravet på/); i++) {
-      await waitFor(() => expect(aktivt() || screen.queryByText(/Kravet på/)).toBeTruthy(), { timeout: 20000 });
-      const k = aktivt();
+    for (let i = 0; i < 12 && !screen.queryByText(/Nord–Syd tog/); i++) {
+      await waitFor(() => expect(aktivt() || screen.queryByRole('button', { name: 'Spil videre' }) || screen.queryByText(/Nord–Syd tog/)).toBeTruthy(), { timeout: 20000 });
+      const videre = screen.queryByRole('button', { name: 'Spil videre' });
+      const k = videre ?? aktivt();
       if (k) fireEvent.click(k);
     }
     await waitFor(() => expect(screen.getByText(/Nord–Syd tog \d af de 3 stik/)).toBeTruthy(), { timeout: 20000 });

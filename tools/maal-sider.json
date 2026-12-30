@@ -37,6 +37,8 @@
     {"navn": "BridgeMentor, analyse", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "1"}], "vent": ".bm-tre"},
     {"navn": "BridgeMentor, plan", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "1"}, {"klik": "button.btn", "tekst": "Spring til planen"}], "vent": "button.bm-svar[role='radio']"},
     {"navn": "BridgeMentor, spil med stop", "sti": "#spilplan/bridgementor", "klik": [{"klik": "button.sp-talfelt", "tekst": "3"}, {"klik": "button.btn", "tekst": "Spring til planen"}, "button.bm-svar[role='radio']", {"klik": "button.btn", "tekst": "Spil kortene"}, {"klik": "button.sp-spilkort[aria-label='♠2']"}, {"klik": "button.sp-spilkort[aria-label='♠2']"}, {"klik": "button.sp-spilkort[aria-label='♠E']:not([disabled])"}, {"klik": "button.sp-spilkort[aria-label='♠E']:not([disabled])"}, {"klik": "button.btn", "tekst": "Hint 1"}], "vent": ".bm-stop"},
+    {"navn": "Åbne kort", "sti": "#spilplan", "klik": ["button[data-aaben=t23]"], "vent": ".sp-syd button.sp-spilkort"},
+    {"navn": "Åbne kort, kort der koster", "sti": "#spilplan", "klik": ["button[data-aaben=t23]", "button.sp-spilkort[aria-label='♦10']:not([disabled])", {"vent": "button.btn", "tekst": "Spil videre"}]},
     {"navn": "Dine data", "sti": "#dine-data", "vent": "h1"},
     {"navn": "Fordeling, indstillinger", "sti": "#fordeling/indstillinger", "vent": "h1"},
     {"navn": "en ⓘ åben", "sti": "#fordeling", "klik": ["button.info-btn"], "vent": "button.info-btn[aria-expanded=true]"}

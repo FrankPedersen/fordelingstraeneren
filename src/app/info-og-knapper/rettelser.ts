@@ -55,6 +55,8 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
         'Modhænderne er skjulte, og teknikken navngives først efter spillet. I enkelte spil vælger appen til sidst, hvor en honnør sidder, så et gæt ikke redder spillet.',
       ],
     },
+    // Åbne kort under Avancerede teknikker (Franks ja 30. dec. 2026).
+    { steder: /^spilplan$/, fra: null, til: ['I Åbne kort spilles alle Nord–Syds kort, og efter hvert kort står der, om det holder. XP gives kun, når første forsøg går igennem uden et kort, der koster.'] },
     // Hvem har travlt? i Spilplan (23. dec. 2026, farvekontrakt 29. dec. 2026): et nyt kort med sin ⓘ.
     { steder: /^spilplan$/, fra: null, til: [
       'Udspillet ligger på bordet i 3NT eller en udgang i farve, og du svarer på ét spørgsmål om tempo, hold-up, den farlige hånd eller rækkefølgen af chancer. Et spil giver 10 XP, første gang det besvares rigtigt.',
@@ -169,6 +171,8 @@ export const RETTELSER: Record<'da' | 'en', Rettelse[]> = {
     { steder: /^farvebehandling\/indstillinger$/, fra: null, til: ["Din daglige session på ca. 5 minutter med nye kombinationer og repetition.", "Du vælger selv, hvad du vil øve, uden at dagsplanen ændres.", "Enhver kombination kan slås op med linjerne, chancerne og sidningerne.", "Så mange nye kombinationer kommer der højst om dagen (1–10). Før du har mødt 4, kommer der flere samme dag, når dagens nye er øvet i alle mål."] },
   ],
   en: [
+    // Open cards under Advanced techniques (30. dec. 2026).
+    { steder: /^spilplan$/, fra: null, til: ['In Open cards every North–South card is played, and after each card it says whether it holds. XP is only given when the first attempt goes through without a costly card.'] },
     // Find udspillet som egen øvelse (Franks ja 30. dec. 2026).
     { steder: /^modspil( \(|$)/, fra: null, til: ["Here the opening lead is practised on its own: four Find the lead tasks at the level you choose. The answers are not saved, give no XP and do not change your adapted level."] },
     // Smith og længde i første afkast (Franks ja 28. dec. 2026): øvelsernes hjælp nævner begge aftaler.

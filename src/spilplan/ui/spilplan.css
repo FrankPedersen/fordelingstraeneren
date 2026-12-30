@@ -1291,3 +1291,10 @@ tr.sp-trumf > * {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Dommen over kortet under bordet (Åbne kort og Spil stillingen færdig). */
+.sp-dommen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}

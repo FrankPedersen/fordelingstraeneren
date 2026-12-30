@@ -139,6 +139,11 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Gå igennem stillingerne igen',
   'Prøv igen',
   'Spil stillingen færdig',
+  // Åbne kort (docs/specs/SPEC-aabne-kort.md): knapper.
+  'Start med åbne kort',
+  'Fortsæt med åbne kort',
+  'Gå igennem de åbne kort igen',
+  'Spil videre',
   // Skvisskolen (docs/specs/SPEC-skvisskolen.md): knapper og navne på lektionerne.
   'Start med lektion 1',
   // Hvem har travlt? (docs/specs/SPEC-hvem-har-travlt.md): knapper og slagsen Hold-up.
