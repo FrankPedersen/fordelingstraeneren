@@ -631,3 +631,9 @@ Konventionstrænerens `docs/specs/SPEC-modspil-aftaler-3.md`.
   melding fra Øst. Data fra før får "som i andre farver". Facit kontrolleres i `find-udspil/facit-raa.test.ts`.
 - Aflæses længden efter kongen, har opgaven altid mindst to længder at vælge imellem, også når svaret er "Kan ikke afgøres".
 - Facit kontrolleres mod den uafhængige gennemregning i `kontrol-egen.test.ts` (Egen 7 og 8).
+
+**Makkers længde passer med hænderne** (30. dec 2026). Efter ALA-kongen og i første afkast med længdemarkering lagde makker
+et tilfældigt kort, så facit om spilførers længde ofte ikke passede med hans rigtige hånd. Nu lægger makker det kort,
+der viser hans rigtige længde (`laengdekort` i `markering.ts`): det laveste i farven eller det højeste under B. Ville
+brugeren læse kortet som den forkerte længde, laves en anden opgave. Aflæsningen og aftalerne er uændrede.
+`laengden-passer.test.ts` holder det fast.

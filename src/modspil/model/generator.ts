@@ -29,7 +29,7 @@ import {
   andreFarver,
   erAfblokering,
   harForsinketKald,
-  kanViseLaengde,
+  laengdekort,
   kongeForAfblokering,
   kraeverHoejLav,
   smithRegel,
@@ -347,11 +347,10 @@ function markering(g: Grundlag): ModspilOpgave | null {
     .sort((a, b) => a - b);
   // Niveau 2 har klare kort: Østs laveste eller højeste kort under udspillet.
   const kandidater = g.niveau <= 2 ? [...new Set([under[0], under[under.length - 1]])] : under;
-  // Konge for afblokering: makker lægger det kort, aftalen giver, og aflæsningen skal passe med hans længde.
-  const foerst = kongeForAfblokering(g.kontrakt, udspil, g.profil);
-  const spillerHan = foerst ? [vaelgAfblokering(iFarven(g.haender.E, farve), g.profil)] : kandidater;
-  if (foerst && !kanViseLaengde(spillerHan[0], [...vest, ...bord], under.length, g.profil)) return null;
-  const vurderet = spillerHan
+  // Beder kongen om længden, lægger makker det kort, der viser hans rigtige længde, så facit passer med hænderne.
+  const laengden = tilspilsart(g.kontrakt, udspil, g.profil) === 'laengde' ? laengdekort(iFarven(g.haender.E, farve), [...vest, ...bord], g.profil) : undefined;
+  if (laengden === null) return null;
+  const vurderet = (laengden === undefined ? kandidater : [laengden])
     .map((v) => ({ v, d: aflaesTilspilDetaljer({ kontrakt: g.kontrakt, udspiller: vest, udspil, bord, tilspil: v }, g.profil) }))
     .filter((x) => passerMaal(x.d.facit, g.maal));
   if (!vurderet.length) return null;
@@ -483,12 +482,19 @@ function afkast(g: Grundlag): ModspilOpgave | null {
   };
   const faelles = { plads, farve: sf, brugerHp: false, metode: gaeldende(g.profil, 'afkast', art) };
   if (variant === 'aflaes') {
-    const muligt = g.haender[viser].filter((c) => farveAf(c) !== sf && vaerdiAf(c) <= 10);
+    // Brugeren læser afkastet og kan se sin egen hånd, bordet og de kort, der er spillet før afkastet.
+    const synligeI = (f: number) => [...iFarven(g.haender[plads], f), ...iFarven(g.haender.N, f), ...iFarven(spillet.map((k) => k.kort), f)];
+    // Med længdemarkering kaster makker det kort, der viser hans rigtige længde, så facit passer med hænderne.
+    const muligt = laengdeAftale
+      ? FARVER.filter((f) => f !== sf).flatMap((f) => {
+          const v = laengdekort(iFarven(g.haender[viser], f), synligeI(f), g.profil);
+          return v === null ? [] : [kortAf(f, v)];
+        })
+      : g.haender[viser].filter((c) => farveAf(c) !== sf && vaerdiAf(c) <= 10);
     if (!muligt.length) return null;
     const afkastet = valg(g.rng, muligt);
     const f = farveAf(afkastet);
-    // Brugeren læser afkastet og kan se sin egen hånd, bordet og de kort, der er spillet før afkastet.
-    const synlige = [...iFarven(g.haender[plads], f), ...iFarven(g.haender.N, f), ...iFarven(spillet.map((k) => k.kort), f)];
+    const synlige = synligeI(f);
     if (laengdeAftale) {
       const l3 = aflaesAfkastLaengde({ kontrakt: g.kontrakt, kort: vaerdiAf(afkastet), synlige }, g.profil);
       if (!passerMaal(l3.facit, g.maal)) return null;
