@@ -48,8 +48,6 @@
   /* Skriften er selvhostet i public/fonts som på forsiden; symbolskriften giver ♠ ♥ ♦ ♣, som Inter ikke har. */
   --font-sans: Inter, 'Noto Sans Symbols 2', -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: Manrope, Inter, 'Noto Sans Symbols 2', -apple-system, 'Segoe UI', Roboto, sans-serif;
-  /* Forsidens største bredde fra 1000 px (SPEC-forside-bred.md); resten af appen står i kolonnen på 480 px. */
-  --home-width: 1200px;
   /* Spillekortet (tokens.json): hvidt i begge tilstande; bruges af stikket i Spil den selv (SPEC-forside-bred.md, Afklaret 23). */
   --card-face: #ffffff;
   --card-edge: #c9ced6;
@@ -1928,7 +1926,7 @@ button.cell {
 }
 
 /*
- * Forsiden på computer (SPEC-forside-bred.md, tegning B): fra 1000 px er forsiden højst home-width bred med 32 px
+ * Forsiden på computer (SPEC-forside-bred.md, tegning B): fra 1000 px er forsiden højst 1200 px bred med 24 px
  * sidemargen, I dag står over hele bredden med knappen til højre, og grupperne står side om side. Kun forsiden bliver
  * bred; under 1000 px er intet ændret.
  */
@@ -1939,9 +1937,9 @@ button.cell {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: start;
     column-gap: var(--sg-space-xl);
-    max-width: var(--home-width);
-    padding-left: var(--sg-space-2xl);
-    padding-right: var(--sg-space-2xl);
+    max-width: var(--sg-side-bred);
+    padding-left: var(--sg-space-xl);
+    padding-right: var(--sg-space-xl);
   }
 
   .screen.home > * {
@@ -2021,9 +2019,9 @@ button.cell {
 
 @media (min-width: 1000px) {
   .screen.wide-screen {
-    max-width: calc(var(--wide-width) + 64px);
-    padding-left: var(--sg-space-2xl);
-    padding-right: var(--sg-space-2xl);
+    max-width: var(--sg-side-bred);
+    padding-left: var(--sg-space-xl);
+    padding-right: var(--sg-space-xl);
   }
 
   /* Dobbelt klasse, så reglen vinder over containerens egen gap; mellemrummet står som margen under hvert element. */
@@ -2219,9 +2217,9 @@ button.cell {
  */
 @media (min-width: 1000px) {
   .fb-screen.fb-screen {
-    max-width: calc(var(--wide-width) + 64px);
-    padding-left: var(--sg-space-2xl);
-    padding-right: var(--sg-space-2xl);
+    max-width: var(--sg-side-bred);
+    padding-left: var(--sg-space-xl);
+    padding-right: var(--sg-space-xl);
   }
 
   .fb-narrow.fb-session,
@@ -2860,7 +2858,7 @@ button.cell {
  * og sidefoden i en flex-kolonne, der er mindst lige så høj som vinduet, så sidefoden står nederst på en kort side. I en
  * session er rammen usynlig (display: contents), og main står alene som før. Sidefoden står i samme bredde på alle
  * skærme med ramme: under 1000 px i kolonnen på 480 px som før (Farvebehandling og Analyse i skærmens bredde som før)
- * og fra 1000 px som på appens forside, højst home-width med 32 px sidemargen. Under 1000 px står den 16 px over bunden
+ * og fra 1000 px som på appens forside, højst 1200 px med 24 px sidemargen. Under 1000 px står den 16 px over bunden
  * som før (margenen hører til sidefoden, så indholdet er det samme som før), og fra 1000 px står den helt nede.
  */
 .ramme {
@@ -2918,9 +2916,9 @@ button.cell {
 @media (min-width: 1000px) {
   .ramme-opdatering,
   .ramme-fod {
-    max-width: var(--home-width);
-    padding-left: var(--sg-space-2xl);
-    padding-right: var(--sg-space-2xl);
+    max-width: var(--sg-side-bred);
+    padding-left: var(--sg-space-xl);
+    padding-right: var(--sg-space-xl);
   }
 
   .ramme-fod > .site-footer {
@@ -2929,9 +2927,9 @@ button.cell {
 
   /* Den brede skabelon (sporenes forsider): rammen som på appens forside, så kortene flugter med sidefoden. */
   .screen.skabelon-bred {
-    max-width: var(--home-width);
-    padding-left: var(--sg-space-2xl);
-    padding-right: var(--sg-space-2xl);
+    max-width: var(--sg-side-bred);
+    padding-left: var(--sg-space-xl);
+    padding-right: var(--sg-space-xl);
   }
 
   /*

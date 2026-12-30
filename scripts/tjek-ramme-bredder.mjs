@@ -12,7 +12,7 @@
 //                                                          390 px til Frank
 //
 // 1. Bred: ved 1000, 1280 og 1920 px står de fem sporforsider i to spalter i samme ramme som appens forside
-//    (--home-width med 32 px sidemargen, 1136 px ved 1280 px; rådgiverens svar 6 på fordelingen i del 3, før
+//    (--sg-side-bred med 24 px sidemargen, 1152 px ved 1280 px; rådgiverens svar 6 på fordelingen i del 3, før
 //    --wide-width). Spalterne er minmax(0, 1fr) og minmax(0, 1.4fr) med 24 px imellem, og hvert element står i den
 //    spalte, fordelingen i specens Afklaret (Del 3) giver det: et kort fylder sin spalte, andet står i spaltens venstre
 //    kant og inden for den. Sidehovedet står over begge spalter. Hver spalte har mindst ét element, og intet overlapper.
@@ -23,7 +23,7 @@
 //    (±1 px), under hinanden med 16 px mellemrum, og intet andet på siden stikker ud over dem.
 // 3. Sidefoden står nederst: ved 1280 × 900 er dens underkant vinduets underkant på en kort side (Spilplans
 //    Indstillinger og Modspils forside), og siden ruller ikke. Sidefoden har samme bredde på alle skærme med ramme
-//    (topbjælke og sidefod; alle skærme i listerne undtagen sessionerne): ved 1280 px er den 1136 px bred og centreret
+//    (topbjælke og sidefod; alle skærme i listerne undtagen sessionerne): ved 1280 px er den 1152 px bred og centreret
 //    som på appens forside (rådgiverens svar 6 på fordelingen i del 3).
 // 4. Under 1000 px (999 og 390 px) er sporforsiderne, Indstillinger og "Hvilken model?" pixel for pixel som tagget.
 // 5. Uændret: appens forside, Farvebehandling, Analyse, vejledningen, sessionerne, huskepaladset, albummet,
@@ -392,8 +392,8 @@ async function tjekBred(s, spor, bredde, medPåmindelse = false) {
   const def = SPOR[spor];
   const navn = `1 · ${def.titel}${medPåmindelse ? ' med påmindelsen' : ''} ved ${bredde} px`;
   const d = await s.kør(kasser(def, medPåmindelse));
-  // Rammen er appens forsides: højst --home-width (1200 px) med 32 px sidemargen, dvs. 1136 px indhold ved 1280 px.
-  const W = Math.min(1136, d.vw - 64);
+  // Rammen er appens forsides: højst --sg-side-bred (1200 px) med 24 px sidemargen, dvs. 1152 px indhold ved 1280 px.
+  const W = Math.min(1152, d.vw - 48);
   const L0 = (d.vw - W) / 2;
   const v = (W - 24) / 2.4;
   const spalter = { venstre: [L0, L0 + v], højre: [L0 + v + 24, L0 + W] };
@@ -485,14 +485,14 @@ async function tjekSmal(s, navn, bredde) {
   tjek(!forkert.length, `2 · ${navn} ved ${bredde} px: én spalte på 70ch (${r1(E)} px), centreret, kortene med 16 px imellem`, forkert.slice(0, 4).join('; ') + (forkert.length > 4 ? ` … (${forkert.length} i alt)` : ''));
 }
 
-/** Accepttest 3: ved 1280 px er sidefoden 1136 px bred og centreret på en skærm med ramme. */
+/** Accepttest 3: ved 1280 px er sidefoden 1152 px bred og centreret på en skærm med ramme. */
 async function tjekSidefodsbredde(s, navn) {
   const d = await s.kør(`(() => {
     const f = document.querySelector('.site-footer');
     const r = f && f.getClientRects().length ? f.getBoundingClientRect() : null;
     return { vw: document.documentElement.clientWidth, bjælke: !!document.getElementById('topbjaelke'), fod: r && { left: r.left, right: r.right, width: r.width } };
   })()`);
-  const B = Math.min(1136, d.vw - 64);
+  const B = Math.min(1152, d.vw - 48);
   const L = (d.vw - B) / 2;
   tjek(d.bjælke && d.fod && Math.abs(d.fod.width - B) <= 1 && Math.abs(d.fod.left - L) <= 1,
     `3 · ${navn} ved 1280 px: sidefoden er ${B} px bred og centreret (${r1(L)}–${r1(L + B)})`,
@@ -592,7 +592,7 @@ try {
     }
   }
 
-  // 3. Sidefoden nederst på en kort side ved 1280 × 900 og 1136 px bred ved 1280 px på alle skærme med ramme.
+  // 3. Sidefoden nederst på en kort side ved 1280 × 900 og 1152 px bred ved 1280 px på alle skærme med ramme.
   if (KØR(3)) {
     for (const [, navn, skærm] of [['spIndstillinger', 'Spilplans Indstillinger', SMALLE.spIndstillinger], ['modspil', 'Modspils forside', FORSIDER.modspil]].filter(([n]) => MED(n))) {
       const s = await åbn(skærm, 1280, 900, nu.url);
