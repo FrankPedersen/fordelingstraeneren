@@ -65,7 +65,7 @@ export const TU = {
     ),
   laertNaar: () => tx('En situation er lært efter to rigtige svar i træk.', 'A situation is learned after two correct answers in a row.'),
   blivSpurgt: (igang: boolean) => (igang ? tx('Fortsæt runden', 'Continue the round') : tx('Start', 'Start')),
-  naestePakke: (fra: number, til: number) => tx(`Næste pakke: nr. ${fra} til ${til}`, `Next set: no. ${fra} to ${til}`),
+  pakken: (fra: number, til: number) => tx(`Nr. ${fra} til ${til}`, `No. ${fra} to ${til}`),
   pakkeIntro: () => tx('De næste på listen. De er lettest, når de 10 første er lært.', 'The next on the list. They are easiest once the first 10 are learned.'),
   numre: (fra: number, til: number) => tx(`Nr. ${fra} til ${til}: `, `No. ${fra} to ${til}: `),
   tilbageTilTraening: () => tx('← Farvebehandling', '← Suit combinations'),

@@ -14,7 +14,7 @@ import { tx } from '../i18n';
 export const SPOR = ['fordeling', 'pointregnskab', 'farvebehandling', 'spilplan', 'modspil', 'haandevaluering'] as const;
 
 /** Gennemgangene i De 10 hyppigste og de næste pakker er nummereret efter hyppighed; antallet er testet mod `SITUATIONER`. */
-const SITUATIONSNUMRE = Array.from({ length: 15 }, (_, i) => i + 1);
+const SITUATIONSNUMRE = Array.from({ length: 20 }, (_, i) => i + 1);
 
 /**
  * Adressetabellen: hver gyldig adresse og dens forælder (tekstlinkets mål, '' er appens forside). En session har intet

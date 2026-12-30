@@ -156,6 +156,7 @@
 }
 
 .un-side,
+.un-flere,
 .un-resten {
   display: grid;
   align-content: start;
@@ -658,6 +659,12 @@
 
   .un-forside > .un-side {
     grid-column: 2;
+  }
+
+  /* De senere pakker: hele bredden, to ved siden af hinanden, når der er to. */
+  .un-forside > .un-flere {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(40%, 1fr));
   }
 
   /* Bordet til venstre og sittene, der ændrer det, lige ved siden af. */

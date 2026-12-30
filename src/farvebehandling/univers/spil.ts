@@ -108,10 +108,12 @@ export function spilPlanen(farve: Farve, vest: string, oest: string): Stik[] {
     const [, anden, tredje, fjerde] = FRA[trin.fra];
     const ud = uden(trin.fra, trin.ud === 'lille' ? mindst(h[trin.fra]) : trin.ud)!;
     const to = uden(anden, (ud >= TEN ? over(h[anden], ud) : null) ?? mindst(h[anden]));
+    // Er planens kort brugt (damen tog knægten), har 10'eren overtaget dets plads.
+    const til = trin.til !== null && trin.til > TEN && !h[tredje].includes(trin.til) && h[tredje].includes(TEN) ? TEN : trin.til;
     // En honnør, som planens kort slår, tages af planens kort.
-    const honnoer = to !== null && to >= JACK && !(trin.til !== null && trin.til > to);
+    const honnoer = to !== null && to >= JACK && !(til !== null && til > to);
     const daekker = trin.daek ? Math.max(...h[tredje]) : trin.billigst ? (over(h[tredje], to ?? 0) ?? mindst(h[tredje])) : mindst(h[tredje]);
-    const valg = honnoer ? daekker : (trin.til ?? mindst(h[tredje]));
+    const valg = honnoer ? daekker : (til ?? mindst(h[tredje]));
     const tre = uden(tredje, valg !== null && h[tredje].includes(valg) ? valg : mindst(h[tredje]));
     const vundet = Math.max(ud, tre ?? 0);
     const fire = uden(fjerde, (to !== null && to > vundet ? null : over(h[fjerde], vundet)) ?? mindst(h[fjerde]));

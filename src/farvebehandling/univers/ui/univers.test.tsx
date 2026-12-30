@@ -63,15 +63,16 @@ describe('adresserne', () => {
 });
 
 describe('forsiden', () => {
-  it('viser de 10 situationer og den næste pakke med procent i rækkefølge', () => {
+  it('viser de 10 situationer og de næste pakker med procent i rækkefølge', () => {
     render(<Vist under="hyppigste" />);
     const lister = screen.getAllByRole('list').map((l) => within(l).getAllByRole('button').map((b) => b.textContent!));
-    expect(lister.map((l) => l.length)).toEqual([10, 5]);
+    expect(lister.map((l) => l.length)).toEqual([10, 5, 5]);
     const raekker = lister.flat();
     raekker.forEach((r, i) => expect(r).toContain(SITUATIONER[i].navn.da));
     const tal = [...document.querySelectorAll('.un-liste .un-tal > span:first-child')].map((x) => Number(x.textContent!.replace(/\s?%/, '').replace(',', '.')));
     expect(tal).toEqual([...tal].sort((a, b) => b - a));
-    expect(screen.getByRole('heading', { name: 'Næste pakke: nr. 11 til 15' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Nr. 11 til 15' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Nr. 16 til 20' })).toBeTruthy();
     expect(raekker[10]).toMatch(/^11/);
     expect(document.body.textContent).toContain('0 af 10 lært');
     expect(document.body.textContent).toContain('5 spørgsmål, først om det, du mangler.');
@@ -147,8 +148,8 @@ describe('vejen øverst', () => {
     render(<Vist under="situation-10" />);
     expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 9', 'Nr. 11 →']);
     cleanup();
-    render(<Vist under="situation-15" />);
-    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 14']);
+    render(<Vist under="situation-20" />);
+    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 19']);
   });
 });
 
