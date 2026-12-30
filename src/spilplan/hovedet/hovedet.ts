@@ -34,12 +34,28 @@ export const ALLE_SPIL: readonly string[] = FARER.flatMap((f) => SPIL_EFTER_FARE
 export const fareFor = (noegle: string): Fare => FARER.find((f) => SPIL_EFTER_FARE[f].includes(noegle))!;
 export const kildeOgId = (noegle: string) => noegle.split(':') as [Kilde, string];
 
+/**
+ * Spil, hvor et andet svar også kan forsvares og derfor er rigtigt: hold-up stopper både den farlige modspiller og
+ * modpartens lange farve, og i d04 og h5-h6 holder den ligefremme plan, netop fordi der ikke ventes.
+ */
+const OGSAA: Partial<Record<string, Fare>> = Object.fromEntries([
+  ...spil('travlt', 'h1 h2 h3 h4 h7 h8 h9 h5 h6').map((s) => [s, 'foerst']),
+  ['blokade:d04', 'ingen'],
+]);
+export const erFaren = (noegle: string, fare: Fare) => fare === fareFor(noegle) || OGSAA[noegle] === fare;
+
+/** Spillene, der kendes i forvejen: faren fundet her, eller spillet løst i sin egen øvelse. */
+export const kendte = (saved: { hovedet?: string[]; trumf?: string[]; blokade?: string[]; travlt?: string[] }): string[] => [
+  ...(saved.hovedet ?? []),
+  ...(['trumf', 'blokade', 'travlt'] as const).flatMap((k) => (saved[k] ?? []).map((id) => `${k}:${id}`)),
+];
+
 export const RUNDE = 5;
 export const XP_FOR_FARE = 5;
 
 /**
  * Fem forskellige spil. Hver plads trækker først faren (lige stor chance, så den ikke kan regnes ud af de foregående) og
- * derefter et spil med den, helst et, hvor faren endnu ikke er fundet.
+ * derefter et spil med den, helst et, der ikke kendes i forvejen.
  */
 export function vaelgRunde(fundet: readonly string[], seed: number): string[] {
   const rng = mulberry32(seed >>> 0);

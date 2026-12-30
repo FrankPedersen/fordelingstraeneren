@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { randomSeed } from '../../../engine/rng';
 import { addXp } from '../../../engine/xp';
 import { getLang, tx } from '../../../i18n';
@@ -16,7 +16,7 @@ import { SPIL as TRUMF, SVAR } from '../../trumf/trumf';
 import { Bord, Selv, type BordSpil } from '../../trumf/ui/Trumf';
 import { FORKLARING, TT } from '../../trumf/ui/tekster';
 import { Spil } from '../../ui/Spil';
-import { FARER, FARE_TEKST, XP_FOR_FARE, fareFor, kildeOgId, oplysning, vaelgRunde, type Fare } from '../hovedet';
+import { FARER, FARE_TEKST, XP_FOR_FARE, erFaren, fareFor, kendte, kildeOgId, oplysning, vaelgRunde, type Fare } from '../hovedet';
 import { HT } from './tekster';
 
 /**
@@ -111,13 +111,18 @@ interface Props {
 }
 
 export function Hovedet({ saved, update, onTilbage, loeser, runde: given }: Props) {
-  const [runde, setRunde] = useState(() => given ?? vaelgRunde(saved.hovedet ?? [], randomSeed()));
+  const [runde, setRunde] = useState(() => given ?? vaelgRunde(kendte(saved), randomSeed()));
   const [nr, setNr] = useState(0);
   const [fare, setFare] = useState<Fare | null>(null);
   const [valgt, setValgt] = useState<number | null>(null);
   const [xp, setXp] = useState(0);
   const [rigtige, setRigtige] = useState({ farer: 0, planer: 0 });
   const [spiller, setSpiller] = useState(false);
+  const kort = useRef<HTMLElement>(null);
+  // På en telefon står man nede ved svarknapperne; domme og forklaring rulles frem.
+  useEffect(() => {
+    if (valgt !== null && kort.current && kort.current.getBoundingClientRect().top < 0) kort.current.scrollIntoView?.({ block: 'start' });
+  }, [valgt]);
 
   function nulstil() {
     setFare(null);
@@ -134,7 +139,7 @@ export function Hovedet({ saved, update, onTilbage, loeser, runde: given }: Prop
 
   function nyRunde() {
     nulstil();
-    setRunde(vaelgRunde(saved.hovedet ?? [], randomSeed()));
+    setRunde(vaelgRunde(kendte(saved), randomSeed()));
     setNr(0);
     setRigtige({ farer: 0, planer: 0 });
   }
@@ -204,14 +209,15 @@ export function Hovedet({ saved, update, onTilbage, loeser, runde: given }: Prop
     );
   }
 
-  const rigtigFare = fareFor(noegle);
+  const fareRigtig = fare !== null && erFaren(noegle, fare);
+  const visFare = fareRigtig ? fare : fareFor(noegle);
 
   function svar(i: number) {
     if (valgt !== null || fare === null) return;
     setValgt(i);
-    setRigtige((r) => ({ farer: r.farer + (fare === rigtigFare ? 1 : 0), planer: r.planer + (i === o.rigtig ? 1 : 0) }));
+    setRigtige((r) => ({ farer: r.farer + (fareRigtig ? 1 : 0), planer: r.planer + (i === o.rigtig ? 1 : 0) }));
     const fundet = saved.hovedet ?? [];
-    if (fare === rigtigFare && !fundet.includes(noegle)) {
+    if (fareRigtig && !fundet.includes(noegle)) {
       setXp(XP_FOR_FARE);
       update({ ...saved, xp: addXp(saved.xp, XP_FOR_FARE), hovedet: [...fundet, noegle] });
     }
@@ -233,7 +239,7 @@ export function Hovedet({ saved, update, onTilbage, loeser, runde: given }: Prop
           </BoardColumn>
         </div>
         <div className="wide-right">
-          <section className="card sp-sektion" aria-live="polite">
+          <section ref={kort} className="card sp-sektion" aria-live="polite">
             <span className="eyebrow">{HT.spilAf(nr + 1, runde.length)}</span>
             {o.fakta.map((t) => (
               <p key={t}>
@@ -270,8 +276,8 @@ export function Hovedet({ saved, update, onTilbage, loeser, runde: given }: Prop
               </>
             ) : (
               <>
-                <p className="sp-travlt-dom" data-ok={fare === rigtigFare}>
-                  {fare === rigtigFare ? HT.fareRigtig(tekst(FARE_TEKST[rigtigFare]), xp) : HT.fareForkert(tekst(FARE_TEKST[rigtigFare]))}
+                <p className="sp-travlt-dom" data-ok={fareRigtig}>
+                  {fareRigtig ? HT.fareRigtig(tekst(FARE_TEKST[visFare!]), xp) : HT.fareForkert(tekst(FARE_TEKST[visFare!]))}
                 </p>
                 <p className="sp-travlt-dom" data-ok={valgt === o.rigtig}>
                   <SuitText text={valgt === o.rigtig ? TR.rigtigt(o.svar[o.rigtig], 0) : TR.forkert(`${tx('Svaret er', 'The answer is')}: ${o.svar[o.rigtig]}.`)} />
