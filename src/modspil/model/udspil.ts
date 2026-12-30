@@ -50,7 +50,7 @@ export function muligeUdspil(holding: readonly number[], art: Kontraktart, profi
  */
 export function udspilIMakkersFarve(holding: readonly number[], art: Kontraktart, stoettet: boolean, profil: Profil): number | null {
   const { viserHonnoer } = regel(profil, 'makkers-farve', art);
-  if (!(viserHonnoer === 'efter-stoette' ? stoettet : viserHonnoer === 'mod-sans' && art === 'sans')) return null;
+  if (!(viserHonnoer === 'stoettet' ? stoettet : viserHonnoer === 'mod-sans' && art === 'sans')) return null;
   const h = faldende(holding);
   if (h.length <= 2 || h[0] < 11 || (h[1] >= 11 && h[0] - h[1] === 1)) return h[0];
   return h[h.length - 1];

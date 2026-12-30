@@ -117,7 +117,7 @@ export interface SenereUdspilRegel {
 
 export interface MakkersFarveRegel {
   /** Hvornår udspillet i makkers farve viser honnør (lavt med, højt uden): aldrig, efter støtte eller altid mod sans. */
-  viserHonnoer: 'aldrig' | 'efter-stoette' | 'mod-sans';
+  viserHonnoer: 'aldrig' | 'stoettet' | 'mod-sans';
 }
 
 interface RegelTyper {
@@ -273,7 +273,7 @@ export const REGLER: { readonly [K in KategoriId]: Readonly<Record<string, Regel
   },
   'makkers-farve': {
     'som-andre-farver': { viserHonnoer: 'aldrig' },
-    'efter-stoette': { viserHonnoer: 'efter-stoette' },
+    'efter-stoette': { viserHonnoer: 'stoettet' },
     'honnoer-mod-sans': { viserHonnoer: 'mod-sans' },
   },
 };
