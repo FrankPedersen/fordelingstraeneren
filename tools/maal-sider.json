@@ -2,6 +2,7 @@
   "mappe": "dist",
   "moerk": true,
   "tilstande": [
+    {"navn": "Dagens blanding uden plan", "sti": "#blanding", "vent": "button.btn.primary"},
     {"navn": "Fordeling, opgave", "sti": "#fordeling", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.btn.primary.wide", "tekst": "Videre"}], "vent": "button.key"},
     {"navn": "Fordeling, facit", "sti": "#fordeling", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.btn.primary.wide", "tekst": "Videre"}, {"klik": "button.key", "tekst": "3"}, {"klik": "button.key", "tekst": "2"}, {"klik": "button.key", "tekst": "4"}, {"klik": "button.key", "tekst": "1"}, {"klik": "button.key", "tekst": "5"}, {"klik": "button.key", "tekst": "0"}, {"klik": "button.btn.primary", "tekst": "Svar"}, {"vent": "button.btn", "tekst": "Næste"}]},
     {"navn": "Pointregnskab, opgave", "sti": "#pointregnskab", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}], "vent": "button.key.ok"},

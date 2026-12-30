@@ -44,7 +44,8 @@ export interface OpgaveProps {
   svar?: Svar;
   onSvar(svar: Svar): void;
   onNaeste(): void;
-  onIndstillinger(): void;
+  /** Udeladt i Dagens blanding: mærket med profilen er så ikke en knap. */
+  onIndstillinger?(): void;
   /** XP for svaret og rigtige i træk; vises i facit, når sessionen giver dem. */
   xp?: number;
   iTraek?: number;
@@ -305,9 +306,13 @@ export function Opgave({ opgave: o, nummer, antal, svar, onSvar, onNaeste, onInd
       <div className="ms-hoved">
         <div className="ms-hoved-linje">
           <span className="eyebrow">{T.hoved(o.niveau, nummer, antal)}</span>
-          <button type="button" className="ms-maerke" onClick={onIndstillinger}>
-            {maerke(o)}
-          </button>
+          {onIndstillinger ? (
+            <button type="button" className="ms-maerke" onClick={onIndstillinger}>
+              {maerke(o)}
+            </button>
+          ) : (
+            <span className="ms-maerke">{maerke(o)}</span>
+          )}
         </div>
         <div className="ms-status" role="progressbar" aria-label={T.status} aria-valuemin={0} aria-valuemax={antal} aria-valuenow={gjort}>
           <span style={{ width: `${(100 * gjort) / antal}%` }} />

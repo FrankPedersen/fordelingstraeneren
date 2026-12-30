@@ -27,6 +27,8 @@ export type HeStep =
   | { kind: 'status' };
 
 export interface HeSession {
+  /** Dagens blanding: stoppet er så mange opvarmningskort, og intet andet. */
+  blanding?: number;
   seed: number;
   /**
    * Modellen, sessionen bruges med (SPEC-modelvalg.md): `settings.model` ved starten. Skiftes modellen undervejs (fra
@@ -88,6 +90,8 @@ function enter(s: HeSession, phase: HePhase, now: number): HeSession {
 function finish(s: HeSession, saved: HeSaved, now: number): HeSaved {
   if (s.chosen) return saved;
   const day = todayOf(saved, now);
+  // Dagens blanding tæller dagen med i stimen, men er ikke en session.
+  if (s.blanding) return { ...saved, streak: completeDay(saved.streak, day) };
   return {
     ...saved,
     streak: completeDay(saved.streak, day),
@@ -105,7 +109,11 @@ function finish(s: HeSession, saved: HeSaved, now: number): HeSaved {
 export function nextHeStep(session: HeSession, saved: HeSaved, now: number): { session: HeSession; saved: HeSaved } {
   let s = session;
   const elapsed = () => now - s.phaseStarted;
-  if (s.phase === 'warmup' && (elapsed() >= HE_PHASE_MS.warmup || !s.queue.length)) s = enter(s, 'lightning', now);
+  if (s.blanding && !s.queue.length && s.phase !== 'status') {
+    s = enter(s, 'status', now);
+    return { session: { ...s, step: { kind: 'status' }, shownAt: now }, saved: finish(s, saved, now) };
+  }
+  if (s.phase === 'warmup' && !s.blanding && (elapsed() >= HE_PHASE_MS.warmup || !s.queue.length)) s = enter(s, 'lightning', now);
   if (s.phase === 'lightning' && elapsed() >= HE_PHASE_MS.lightning) s = enter(s, 'level', now);
   if (s.phase === 'level' && (s.chosen ? s.total >= CHOSEN_TASKS : elapsed() >= HE_PHASE_MS.level)) {
     s = enter(s, 'status', now);

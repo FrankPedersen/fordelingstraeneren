@@ -31,6 +31,8 @@ const HaandevalueringScreen = dovent(() => import('../haandevaluering/ui/Haandev
 const ModspilScreen = dovent(() => import('../modspil/ui/ModspilScreen'));
 // Spilplan er et selvstændigt spor i gruppen Spilføring (SPEC-spilplan.md, trin 3); det hentes dovent som Modspil.
 const SpilplanScreen = dovent(() => import('../spilplan/ui/SpilplanScreen'));
+// Dagens blanding (docs/specs/SPEC-dagens-blanding.md): stoppene i appen; henter selv de fire spors øvelser.
+const BlandingScreen = dovent(() => import('../blanding/BlandingScreen'));
 
 /** Sporene og modulet Analyse; et sporskærm viser selv sine underskærme (sporets indstillinger, session …). */
 const TRACKS = ['fordeling', 'pointregnskab', 'farvebehandling', 'haandevaluering', 'modspil', 'spilplan', 'analyse'] as const;
@@ -196,6 +198,8 @@ export default function App({ updateReady = false, onUpdate }: AppProps) {
         );
     }
     switch (forste) {
+      case 'blanding':
+        return <BlandingScreen venter={venter} />;
       case 'farvebehandling':
         return (
           <FarvebehandlingScreen key="farvebehandling" start={autoStart === 'farvebehandling'} venter={venter} />

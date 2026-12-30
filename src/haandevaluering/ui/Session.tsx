@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { randomSeed } from '../../engine/rng';
@@ -26,6 +26,8 @@ interface SessionProps {
   chosen?: Level;
   /** Samme niveau igen. */
   onAgain?(): void;
+  /** Dagens blanding: kun disse kort, og status tegnes af blandingen. */
+  blanding?: { koe: string[]; slut(ok: number, total: number): ReactNode };
 }
 
 const SESSION_MS = HE_PHASE_MS.warmup + HE_PHASE_MS.lightning + HE_PHASE_MS.level + HE_PHASE_MS.status;
@@ -33,10 +35,11 @@ const SESSION_MS = HE_PHASE_MS.warmup + HE_PHASE_MS.lightning + HE_PHASE_MS.leve
 type Result = { kind: 'deck'; ok: boolean; xp: number } | { kind: 'task'; answer: HandAnswer; graded: Graded };
 
 /** Den daglige session: opvarmning, lynrunde, niveauopgaver og status. Status registrerer sessionen og streaken. */
-export function Session({ saved, update, onExit, hidden = false, onModel, chosen, onAgain }: SessionProps) {
+export function Session({ saved, update, onExit, hidden = false, onModel, chosen, onAgain, blanding }: SessionProps) {
   const [session, setSession] = useState<HeSession>(() => {
     const now = Date.now();
-    return nextHeStep(startHeSession(saved, now, randomSeed(), chosen), saved, now).session;
+    const s = startHeSession(saved, now, randomSeed(), chosen);
+    return nextHeStep(blanding ? { ...s, queue: blanding.koe, blanding: blanding.koe.length } : s, saved, now).session;
   });
   const [result, setResult] = useState<Result | null>(null);
   const [levelBefore] = useState(saved.level);
@@ -50,6 +53,7 @@ export function Session({ saved, update, onExit, hidden = false, onModel, chosen
     setSession(r.session);
   }
 
+  if (step.kind === 'status' && blanding) return <>{blanding.slut(session.correct, session.total)}</>;
   if (step.kind === 'status' && chosen) {
     return (
       <section className="card" aria-labelledby="he-status" hidden={hidden}>
@@ -134,7 +138,7 @@ export function Session({ saved, update, onExit, hidden = false, onModel, chosen
       />
     );
   }
-  const progress = chosen ? (100 * session.total) / CHOSEN_TASKS : Math.min(100, (100 * (now - session.started)) / SESSION_MS);
+  const progress = blanding ? (100 * session.total) / Math.max(1, blanding.koe.length) : chosen ? (100 * session.total) / CHOSEN_TASKS : Math.min(100, (100 * (now - session.started)) / SESSION_MS);
   return (
     <div className="he-session" hidden={hidden}>
       <div className="session-bar">

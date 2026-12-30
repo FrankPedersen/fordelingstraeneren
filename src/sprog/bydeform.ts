@@ -41,6 +41,9 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Vis ledetråd',
   'Afbryd',
   'Afbryd sessionen',
+  // Knapper i Dagens blanding
+  'Gå til forsiden',
+  'Afbryd blandingen',
   'Fortsæt sessionen',
   'Gæt',
   'Svar',

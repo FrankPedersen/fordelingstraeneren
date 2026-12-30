@@ -23,6 +23,8 @@ const SITUATIONSNUMRE = Array.from({ length: 25 }, (_, i) => i + 1);
 const FORAELDER: Readonly<Record<string, string>> = {
   indstillinger: '',
   'dine-data': '',
+  // Dagens blanding (docs/specs/SPEC-dagens-blanding.md): stoppene i appen. Passet startes på sitets forside.
+  blanding: '',
   vejledning: '',
   klubaften: '',
   analyse: '',
@@ -77,6 +79,7 @@ const NAVNE: Record<string, { da: string; en: string }> = {
   '': { da: 'Trænere', en: 'Trainers' },
   indstillinger: { da: 'Indstillinger', en: 'Settings' },
   'dine-data': { da: 'Dine data', en: 'Your data' },
+  blanding: { da: 'Dagens blanding', en: "Today's mix" },
   vejledning: { da: 'Vejledning', en: 'Guide' },
   klubaften: { da: 'Klubaften', en: 'Club evening' },
   analyse: { da: 'Farvebehandling – Analyse', en: 'Suit analysis' },
