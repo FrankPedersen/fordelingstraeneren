@@ -144,5 +144,5 @@ if (tilspilsart(o.kontrakt, vaerdiAf(o.spillet[0].kort), p) !== 'laengde') conti
         }
       }
     }
-  });
+  }, 30_000);
 });
