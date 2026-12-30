@@ -6,7 +6,7 @@ import { SPIL as BLOKADER } from '../blokade/blokade';
 import { defaultSpSaved, readSpSaved, type SpSaved } from '../storage';
 import { SPIL as TRAVLT } from '../travlt/travlt';
 import { SPIL as TRUMF } from '../trumf/trumf';
-import { ALLE_SPIL, FARER, RUNDE, SPIL_EFTER_FARE, fareFor, oplysning, vaelgRunde } from './hovedet';
+import { ALLE_SPIL, FARER, RUNDE, SPIL_EFTER_FARE, erFaren, fareFor, kendte, oplysning, vaelgRunde } from './hovedet';
 import { Hovedet, opgaveFor } from './ui/Hovedet';
 
 afterEach(() => {
@@ -44,6 +44,13 @@ describe('Med hovedet ved bordet: faren pr. spil', () => {
     }
     expect(oplysning('Vest har ♣E. Hvilken modspiller må ikke komme ind?')).toBe('Vest har ♣E.');
     expect(oplysning('Hvor mange gange?')).toBe('');
+  });
+
+  it('godtager begge svar, hvor begge kan forsvares, og regner øvelsernes løste spil som kendte', () => {
+    expect(erFaren('travlt:h1', 'farlig') && erFaren('travlt:h1', 'foerst')).toBe(true);
+    expect(erFaren('blokade:d04', 'ingen') && erFaren('blokade:d04', 'foerst')).toBe(true);
+    expect(erFaren('trumf:v01', 'foerst')).toBe(false);
+    expect(kendte({ hovedet: ['trumf:v01'], blokade: ['k01'] })).toEqual(['trumf:v01', 'blokade:k01']);
   });
 
   it('vælger fem forskellige spil, helst nye', () => {

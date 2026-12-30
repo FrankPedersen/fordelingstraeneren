@@ -19,6 +19,8 @@ Frank valgte navnet og bad om byggeriet 30. december 2026: en blandet runde oven
 
 5. Meldeforløbet, som "Hvem har travlt?" viser i 3NT, er udeladt, så bordet ikke røber øvelsen. Helt ens er spillene ikke: teksten om første stik står kun i de spil, hvor stikket er spillet.
 
+6. Efter evalueringen (30. december 2026): i hold-up-spillene og h5-h6 er "Modparten får sine stik, før du har dine" også rigtigt, og i d04 er "Ingen" også rigtigt. Udvalget tager helst spil, der hverken er fundet her eller løst i deres egen øvelse.
+
 ## Test
 
 `src/spilplan/hovedet/hovedet.test.tsx`: mappingen mod øvelsernes data, udvalget, skærmens to trin, XP og lagring. Målene tjekkes med tilstandene "Med hovedet ved bordet" i `tools/maal-sider.json`.
