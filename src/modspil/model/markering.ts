@@ -16,6 +16,18 @@ export function kanViseLaengde(kort: number, synlige: readonly number[], antal: 
   return (lavereUsete < 2) === (regel(profil, 'laengde', 'sans').lavtErLige === erLige(antal));
 }
 
+/**
+ * Kortet, der viser længden med kortene `haand` (alle makkers kort i farven): det laveste eller det højeste under B. Null,
+ * når læseren, der ser `synlige`, ville læse det som den forkerte længde.
+ */
+export function laengdekort(haand: readonly number[], synlige: readonly number[], profil: Profil): number | null {
+  const smaa = haand.filter((v) => v < 11);
+  if (!smaa.length) return null;
+  const lavt = regel(profil, 'laengde', 'sans').lavtErLige === erLige(haand.length);
+  const kort = lavt ? Math.min(...smaa) : Math.max(...smaa);
+  return kanViseLaengde(kort, synlige, haand.length, profil) ? kort : null;
+}
+
 export interface Tilspil {
   kontrakt: Kontrakt;
   /** Vests valører i farven før udspillet. */
