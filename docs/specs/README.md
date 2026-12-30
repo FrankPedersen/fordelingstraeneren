@@ -60,3 +60,4 @@ Afsluttede specer til Fordelingstræneren. De levende beskrivelser bliver i rode
 - [SPEC-analysetrin.md](SPEC-analysetrin.md) – analysetrin før planen i BridgeMentor: tre udsagn om modpartens kort, hp og regnskab (30. december 2026).
 - [SPEC-dagens-blanding.md](SPEC-dagens-blanding.md) – Dagens blanding: forsidens korte pas på tværs af trænerne med fejlede opgaver først (30. december 2026).
 - [SPEC-hovedet-ved-bordet.md](SPEC-hovedet-ved-bordet.md) – Med hovedet ved bordet: blandet runde på fem spil med "Hvad er faren her?" før spillets eget spørgsmål, placeret under Viden (30. december 2026).
+- [SPEC-aabne-kort.md](SPEC-aabne-kort.md) – Åbne kort: 12 slutstillinger under Avancerede teknikker, hvor alle Nord–Syds kort spilles og bedømmes (30. december 2026).

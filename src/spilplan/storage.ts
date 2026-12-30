@@ -98,6 +98,8 @@ export interface SpSaved {
   lastExport?: string;
   /** Avancerede teknikker: id'erne på de stillinger, der er løst. Valgfrit felt (ingen ny skemaversion). */
   teknikker?: string[];
+  /** Åbne kort: stillinger, hvor mindst ét kort er spillet (XP gives kun for første forsøg). Valgfrit felt. */
+  forsoegt?: string[];
   /** Hele spil (SPEC-hele-spil.md): id'erne på de vundne spil. Valgfrit felt. */
   helespil?: string[];
   /** Løste spil i Tæl modspillerne ud (SPEC-taelmodspillerne.md). */
@@ -235,11 +237,12 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
   const bogensSpil = list<number>('bogensSpil', raw.bogensSpil, (v) => BOGENS_SPIL.includes(v as number));
 
   // Valgfrit felt: det kontrolleres kun, når det findes.
-  const { lastExport: lastExportIn, teknikker: teknikkerIn, helespil: helespilIn, optaelling: optaellingIn, skvis: skvisIn, trumf: trumfIn, blokade: blokadeIn, travlt: travltIn, hovedet: hovedetIn, dagens: dagensIn, bridgementor: bmIn, ...rest } = raw;
+  const { lastExport: lastExportIn, teknikker: teknikkerIn, forsoegt: forsoegtIn, helespil: helespilIn, optaelling: optaellingIn, skvis: skvisIn, trumf: trumfIn, blokade: blokadeIn, travlt: travltIn, hovedet: hovedetIn, dagens: dagensIn, bridgementor: bmIn, ...rest } = raw;
   const bridgementor = bmIn === undefined ? undefined : laesBm(bmIn);
   const helespil = helespilIn === undefined ? [] : [...new Set(list<string>('helespil', helespilIn, (v) => typeof v === 'string' && /^h\d$/.test(v)))];
   const optaelling = optaellingIn === undefined ? [] : [...new Set(list<string>('optaelling', optaellingIn, (v) => typeof v === 'string' && /^o\d\d$/.test(v)))];
   const teknikker = teknikkerIn === undefined ? [] : [...new Set(list<string>('teknikker', teknikkerIn, (v) => typeof v === 'string' && /^t\d{2}$/.test(v)))];
+  const forsoegt = forsoegtIn === undefined ? [] : [...new Set(list<string>('forsoegt', forsoegtIn, (v) => typeof v === 'string' && /^t\d{2}$/.test(v)))];
   const travlt = travltIn === undefined ? [] : [...new Set(list<string>('travlt', travltIn, (v) => typeof v === 'string' && /^[fhtr]\d{1,2}$/.test(v)))];
   const skvis = skvisIn === undefined ? [] : [...new Set(list<number>('skvis', skvisIn, (v) => [1, 2, 3, 4].includes(v as number)))];
   const trumf = trumfIn === undefined ? [] : [...new Set(list<string>('trumf', trumfIn, (v) => typeof v === 'string' && /^[vnarkot]\d{2}$/.test(v)))];
@@ -260,6 +263,7 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
     bogensSpil: [...new Set(bogensSpil)],
     ...(lastExport ? { lastExport } : {}),
     ...(teknikker.length ? { teknikker } : {}),
+    ...(forsoegt.length ? { forsoegt } : {}),
     ...(helespil.length ? { helespil } : {}),
     ...(optaelling.length ? { optaelling } : {}),
     ...(skvis.length ? { skvis } : {}),
