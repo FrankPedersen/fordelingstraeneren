@@ -5,7 +5,7 @@ import { completeDay } from '../../engine/streak';
 import { addXp } from '../../engine/xp';
 import type { Datasaet } from '../model/datasaet';
 import { bedoem, type Dom, type Svar } from '../model/dom';
-import { BOGENS_SPIL, bogensOpgave, lavTypeOpgave, opgavePaaHaand, type Niveau, type OpgaveNr, type SpilplanOpgave } from '../model/opgaver';
+import { BOGENS_SPIL, bogensOpgave, lavTypeOpgave, opgavePaaHaand, pulje, type Niveau, type OpgaveNr, type SpilplanOpgave } from '../model/opgaver';
 import { ANSWER_LOG_SIZE, fraPostNoegle, postNoegle, type SpAnswerEntry, type SpSaved } from '../storage';
 
 /**
@@ -100,6 +100,8 @@ function repetition(type: OpgaveNr, s: SpSession, saved: SpSaved, today: string,
     const p = fraPostNoegle(key)!;
     // En post, datasættet ikke har (fx fra en anden version), springes over.
     if (!data[p.ref.type].opgaver[p.ref.indeks]) continue;
+    // Find kilden kræver underskud 1 og en kilde; en hånd, der ikke længere har det (rettet regnskab), springes over.
+    if (type === 3 && !pulje(3, p.ref.type, data).some((r) => r.liste === p.ref.liste && r.indeks === p.ref.indeks)) continue;
     try {
       return { key, opgave: opgavePaaHaand(type, p.ref, p.farve, seed, NIVEAU[type], data) };
     } catch {

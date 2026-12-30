@@ -47,7 +47,7 @@ function eksempler(): { navn: string; o: SpilplanOpgave; svar: Svar[] }[] {
     { navn: 'opgave 2, 4M-opgave 1', o: opgaveFra(2, opgaveRef('4M', 1)) },
     { navn: 'opgave 2, 4M-opgave 2', o: opgaveFra(2, opgaveRef('4M', 2)) },
     { navn: 'opgave 3, 3NT-opgave 10', o: opgaveFra(3, opgaveRef('3NT', 10)) },
-    { navn: 'opgave 3, 4M-opgave 3', o: opgaveFra(3, opgaveRef('4M', 3)) },
+    { navn: 'opgave 3, 4M-opgave 7', o: opgaveFra(3, opgaveRef('4M', 7)) },
   ];
   return ud.map((x) => ({ ...x, svar: x.o.nr === 3 ? farver(x.o) : tal(x.o) }));
 }

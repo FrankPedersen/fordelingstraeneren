@@ -88,13 +88,13 @@ interface ModValg {
   oestRenonce: boolean;
 }
 
-function garantiVaerdi(st: Stilling): number {
+function garantiVaerdi(st: Stilling, runder: number): number {
   const iNord = [...st.kort].filter((h) => h === 'N').length;
   const iSyd = st.kort.length - iNord;
   const ude = st.huller.reduce((a, b) => a + b, 0);
-  if (iNord + iSyd === 0) return 0;
-  if (ude === 0) return Math.max(iNord, iSyd);
-  const noegle = `${st.kort}|${st.huller.join(',')}|${st.vestRenonce ? 1 : 0}${st.oestRenonce ? 1 : 0}`;
+  if (iNord + iSyd === 0 || runder === 0) return 0;
+  if (ude === 0) return Math.min(Math.max(iNord, iSyd), runder);
+  const noegle = `${st.kort}|${st.huller.join(',')}|${st.vestRenonce ? 1 : 0}${st.oestRenonce ? 1 : 0}|${runder}`;
   const kendt = garantiMemo.get(noegle);
   if (kendt !== undefined) return kendt;
 
@@ -144,7 +144,7 @@ function garantiVaerdi(st: Stilling): number {
               }
             }
             const tom = nye.every((n) => n === 0);
-            const v = vundet + garantiVaerdi({ kort, huller: nye, vestRenonce: d.vestRenonce && !tom, oestRenonce: d.oestRenonce && !tom });
+            const v = vundet + garantiVaerdi({ kort, huller: nye, vestRenonce: d.vestRenonce && !tom, oestRenonce: d.oestRenonce && !tom }, runder - 1);
             if (v < v4) v4 = v;
           }
           if (v4 > v3) v3 = v4;
@@ -162,7 +162,7 @@ function garantiVaerdi(st: Stilling): number {
  * G i definition 2: det højeste antal stik, en linje giver i alle sidninger (100 %-målet i Farvebehandlings løser, med
  * den anden hånds kort som dækning). Uden loft: kilderne bruger hele G (et mål ≤ G har chancen 100 %).
  */
-export function garanteredeStik(nord: Valoerer, syd: Valoerer): number {
+export function garanteredeStik(nord: Valoerer, syd: Valoerer, runder = 13): number {
   const n = new Set(nord);
   const s = new Set(syd);
   let kort = '';
@@ -173,13 +173,16 @@ export function garanteredeStik(nord: Valoerer, syd: Valoerer): number {
       huller.push(0);
     } else huller[huller.length - 1]++;
   }
-  return garantiVaerdi({ kort, huller, vestRenonce: false, oestRenonce: false });
+  return garantiVaerdi({ kort, huller, vestRenonce: false, oestRenonce: false }, runder);
 }
 
-/** Definition 2: tabere i farven set fra trumfhånden, min(L, 3) − min(min(L, 3), G), hvor L er trumfhåndens længde. */
+/**
+ * Definition 2: tabere i farven set fra trumfhånden, m − G_m, hvor m = min(L, 3), L er trumfhåndens længde og G_m er de
+ * garanterede stik i farvens første m runder. Stik senere i farven (den anden hånds længde) dækker ikke en taber.
+ */
 export function tabere(nord: Valoerer, syd: Valoerer, trumfhaand: Haand): number {
   const m = Math.min((trumfhaand === 'N' ? nord : syd).length, 3);
-  return m === 0 ? 0 : m - Math.min(m, garanteredeStik(nord, syd));
+  return m === 0 ? 0 : m - garanteredeStik(nord, syd, m);
 }
 
 /** Antal modpartskort i hvert hul fra toppen (over det højeste kort, mellem kortene og under det laveste). */

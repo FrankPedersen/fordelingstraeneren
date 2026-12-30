@@ -119,18 +119,18 @@ def _uden(haand: tuple, kort) -> tuple:
 
 # ---------------------------------------------------------------- garanterede stik (farve, G i definition 2)
 
-def garanterede_stik(nord, syd) -> int:
-    """Flest stik, parret kan sikre sig i farven mod alle sidninger og alt modspil (G i definition 2)."""
-    return _garanti(streng(nord, syd), False, False)
+def garanterede_stik(nord, syd, runder: int = 13) -> int:
+    """Flest stik, parret kan sikre sig mod alle sidninger og alt modspil i farvens første `runder` runder (definition 2)."""
+    return _garanti(streng(nord, syd), False, False, runder)
 
 
 @lru_cache(maxsize=None)
-def _garanti(s: str, vest_renonce: bool, oest_renonce: bool) -> int:
+def _garanti(s: str, vest_renonce: bool, oest_renonce: bool, runder: int) -> int:
     """Spillets værdi i stik. Modparten vælger, hvem af dem der lægger hvert af sine kort, og hvornår en af dem ikke kan bekende."""
-    if "N" not in s and "S" not in s:
+    if runder == 0 or ("N" not in s and "S" not in s):
         return 0
     if "O" not in s:
-        return max(s.count("N"), s.count("S"))
+        return min(max(s.count("N"), s.count("S")), runder)
     renonce = {"V": vest_renonce, "Ø": oest_renonce}
     bedst = 0
     for leder, makker, anden, fjerde in RAEKKEFOELGE:
@@ -148,7 +148,7 @@ def _garanti(s: str, vest_renonce: bool, oest_renonce: bool) -> int:
                         sp4 = sp3 if d is None else sp3 + (d,)
                         rest = _efter_stik(s, sp4)
                         tom = "O" not in rest
-                        v = _vundet(s, sp4) + _garanti(rest, r4["V"] and not tom, r4["Ø"] and not tom)
+                        v = _vundet(s, sp4) + _garanti(rest, r4["V"] and not tom, r4["Ø"] and not tom, runder - 1)
                         v4 = min(v4, v)
                     v3 = max(v3, v4)
                 v2 = min(v2, v3)

@@ -124,7 +124,8 @@ describe.each(TYPER.map((t) => [t] as const))('%s', (type) => {
         expect(o.regnskab.kilder?.length ?? 0, `opgave ${o.seed}: opgave 3 kræver mindst én kilde (generatorens filter)`).toBeGreaterThan(0);
       }
     }
-    expect(tre, 'opgaver til opgave 3').toBeGreaterThanOrEqual(kvote(fil));
+    // 4♥/4♠: rettelsen af taberreglen flyttede hænder væk fra underskud 1 (fra 150 til 104).
+    expect(tre, 'opgaver til opgave 3').toBeGreaterThanOrEqual(type === '4M' ? 100 : kvote(fil));
     if (type === '4M') expect(4 * nordTrumf, 'Nord er trumfhånd i mindst en fjerdedel').toBeGreaterThanOrEqual(raa.opgaver.length);
   });
 });

@@ -311,9 +311,14 @@ export function farveForklaring(r: Regnskab, farve: number, nord: readonly Card[
   const nordTrumf = r.trumfhaand === 'N';
   const lang = nordTrumf ? n : s;
   const anden = nordTrumf ? s : n;
-  const g = r.garanti[farve];
   const t = r.tabere[farve];
   const m = Math.min(lang.length, 3);
+  // Taberne tæller kun de garanterede stik i de første m runder; har hele farven flere, nævnes runderne.
+  const g = m - t;
+  const runder =
+    r.garanti[farve] > g
+      ? { da: m === 1 ? ' i første runde' : ` i de første ${m} runder`, en: m === 1 ? ' in the first round' : ` in the first ${m} rounds` }
+      : { da: '', en: '' };
   const haand = nordTrumf ? { da: 'Nord', genitiv: 'Nords', en: 'North', genitivEn: 'North’s' } : { da: 'Syd', genitiv: 'Syds', en: 'South', genitivEn: 'South’s' };
   const daekning =
     anden.length > 0
@@ -327,8 +332,8 @@ export function farveForklaring(r: Regnskab, farve: number, nord: readonly Card[
           en: `Of ${haand.genitivEn} first ${m} cards, ${t} ${t === 1 ? 'is a loser' : 'are losers'}.`,
         };
   return {
-    da: `${haand.da} har ${lang.length} kort i ${f}, og farven giver ${g} ${g === 1 ? 'garanteret stik' : 'garanterede stik'} ${daekning.da}. ${tabere.da}`,
-    en: `${haand.en} has ${lang.length} ${lang.length === 1 ? 'card' : 'cards'} in ${f}, and the suit gives ${g} guaranteed ${g === 1 ? 'trick' : 'tricks'} ${daekning.en}. ${tabere.en}`,
+    da: `${haand.da} har ${lang.length} kort i ${f}, og farven giver ${g} ${g === 1 ? 'garanteret stik' : 'garanterede stik'}${runder.da} ${daekning.da}. ${tabere.da}`,
+    en: `${haand.en} has ${lang.length} ${lang.length === 1 ? 'card' : 'cards'} in ${f}, and the suit gives ${g} guaranteed ${g === 1 ? 'trick' : 'tricks'}${runder.en} ${daekning.en}. ${tabere.en}`,
   };
 }
 

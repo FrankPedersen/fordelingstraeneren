@@ -83,8 +83,8 @@ interface Tilstand {
   sidninger: number[];
 }
 
-/** Mindst k stik i farven i alle sidninger? */
-export function sikrerAlle(nord: Valoerer, syd: Valoerer, k: number): boolean {
+/** Mindst k stik i farvens første `runder` runder i alle sidninger? */
+export function sikrerAlle(nord: Valoerer, syd: Valoerer, k: number, runder = 13): boolean {
   const n0 = maske(nord);
   const s0 = maske(syd);
   if (k <= 0) return true;
@@ -123,12 +123,13 @@ export function sikrerAlle(nord: Valoerer, syd: Valoerer, k: number): boolean {
   }
 
   const memo = new Map<string, boolean>();
-  function kan(t: Tilstand, mangler: number): boolean {
+  function kan(t: Tilstand, mangler: number, rest: number): boolean {
     if (mangler <= 0) return true;
+    if (mangler > rest) return false;
     if (mangler > Math.max(antal(t.n), antal(t.s))) return false;
     // Sidningerne er bestemt af de spillede kort og af, hvem der har vist renonce. Efter en renonce er der én sidning
     // tilbage, ellers alle med de spillede kort, så antallet og den første sidning skiller dem ad.
-    const noegle = `${t.n},${t.s},${t.vSp},${t.oSp},${t.sidninger.length},${t.sidninger[0]},${mangler}`;
+    const noegle = `${t.n},${t.s},${t.vSp},${t.oSp},${t.sidninger.length},${t.sidninger[0]},${mangler},${rest}`;
     const kendt = memo.get(noegle);
     if (kendt !== undefined) return kendt;
     const parret = t.n | t.s;
@@ -155,7 +156,7 @@ export function sikrerAlle(nord: Valoerer, syd: Valoerer, k: number): boolean {
                 oSp: t.oSp | (oest ? 1 << oest : 0),
                 sidninger: d.sidninger,
               };
-              return kan(ny, mangler - vundet);
+              return kan(ny, mangler - vundet, rest - 1);
             }),
           ),
         );
@@ -169,18 +170,18 @@ export function sikrerAlle(nord: Valoerer, syd: Valoerer, k: number): boolean {
     memo.set(noegle, ok);
     return ok;
   }
-  return kan({ n: n0, s: s0, vSp: 0, oSp: 0, sidninger: alle }, k);
+  return kan({ n: n0, s: s0, vSp: 0, oSp: 0, sidninger: alle }, k, runder);
 }
 
-/** G med alle sidninger, højst `loft` (taberreglen bruger kun min(G, 3)). */
-export function garantiAlle(nord: Valoerer, syd: Valoerer, loft = 13): number {
+/** G med alle sidninger, højst `loft` og kun i farvens første `runder` runder. */
+export function garantiAlle(nord: Valoerer, syd: Valoerer, loft = 13, runder = 13): number {
   let g = 0;
-  while (g < loft && sikrerAlle(nord, syd, g + 1)) g++;
+  while (g < loft && sikrerAlle(nord, syd, g + 1, runder)) g++;
   return g;
 }
 
 /** Tabere set fra trumfhånden (definition 2) med alle sidninger. */
 export function tabereAlle(nord: Valoerer, syd: Valoerer, trumfhaand: Haand): number {
   const m = Math.min((trumfhaand === 'N' ? nord : syd).length, 3);
-  return m - Math.min(m, garantiAlle(nord, syd, m));
+  return m - garantiAlle(nord, syd, m, m);
 }

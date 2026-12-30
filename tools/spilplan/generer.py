@@ -132,6 +132,19 @@ def app_data(raa: dict) -> dict:
     }
 
 
+def genregn(type_: str, raa_sti: Path) -> None:
+    """Regner regnskabet, kilderne og `opgave3` igen for de gemte hænder, når reglen er rettet. Hænderne, seeds og
+    dobbeltdummy-tallene er uændrede, så opgavernes pladser (bunkens nøgler) og appens datafil er de samme."""
+    with open(raa_sti, encoding="utf-8") as f:
+        raa = json.load(f)
+    for o in raa["faste"] + raa["opgaver"]:
+        h = fra_pbn_linje(o["pbn"])
+        o["regnskab"] = regnskab(type_, h["N"], h["S"])
+        o["opgave3"] = opgave3(o["regnskab"])
+    skriv(raa_sti, raa)
+    print(f"{type_}: {len(raa['opgaver'])} opgaver genregnet; til opgave 3: {sum(o['opgave3'] for o in raa['opgaver'])}")
+
+
 def kandidater(type_: str, seed: int, start: int = 0):
     """(nr, seed, hænder, regnskab) for hvert seed i rækken, der opfylder kravene; nr er seedets plads (1, 2, …).
 
@@ -231,6 +244,7 @@ def main() -> None:
     g.add_argument("--alle", action="store_true", help="begge kontrakttyper efter hinanden")
     p.add_argument("--antal", type=int, help="antal opgaver pr. kontrakttype (standard: tallet i opsaetning.json)")
     p.add_argument("--ud", type=Path, help="anden mappe til rådata og appens data (prøvekørsel)")
+    p.add_argument("--genregn", action="store_true", help="kun regnskabet igen for de gemte hænder (ingen nye hænder)")
     a = p.parse_args()
 
     fil = laes_opsaetning()
@@ -239,6 +253,9 @@ def main() -> None:
     raa_mappe = a.ud / "raa" if a.ud else RAA
     app_mappe = a.ud / "app" if a.ud else APP
     for t in typer:
+        if a.genregn:
+            genregn(t, raa_mappe / f"{t}.json")
+            continue
         koer(t, fil, antal, raa_mappe / f"{t}.json", app_mappe / f"{t}.json")
 
 
