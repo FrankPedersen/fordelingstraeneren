@@ -412,7 +412,7 @@ const Boks = ({ titel, children }: { titel: string; children: ReactNode }) => (
 );
 
 /** Facit for opgave 1–3 i højre spalte (board 11C): dommen, farvernes tilstand, Regnskabet, Kilderne og boksene. */
-function FacitHaand({ o, svar }: { o: SpilplanOpgave; svar: Svar }) {
+function FacitHaand({ o, svar, vist }: { o: SpilplanOpgave; svar: Svar; vist: boolean }) {
   const b = bedoem(o, svar);
   const r = o.facit.regnskab;
   const valgt = 'farver' in svar ? [...new Set(svar.farver)].sort((a, b) => a - b) : null;
@@ -430,7 +430,7 @@ function FacitHaand({ o, svar }: { o: SpilplanOpgave; svar: Svar }) {
           <Linje t={TEMPO_LINJE} />
         </Boks>
       )}
-      {spil !== null && BOG_NOTER[spil] && (
+      {vist && spil !== null && BOG_NOTER[spil] && (
         <Boks titel={T.pointen}>
           <Linje t={BOG_NOTER[spil]} />
         </Boks>
@@ -454,6 +454,8 @@ function FacitFarve({ o, svar }: { o: SpilplanOpgave; svar: Svar }) {
 
 export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste, spilXpGivet = false, onSpilFaerdig, spilLoeser, spilFordelinger }: OpgaveProps) {
   const [spiller, setSpiller] = useState(false);
+  // Vest og Øst er skjult i facit, til spillet er spillet til ende eller brugeren beder om dem (SPEC-udspil-og-skjulte-haender.md).
+  const [vist, setVist] = useState(false);
   const facit = svar !== undefined;
   const haand = o.nr !== 0;
   const r = o.facit.regnskab;
@@ -474,7 +476,10 @@ export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste, 
         <Spil
           opgave={o}
           xpGivet={spilXpGivet}
-          onFaerdig={() => onSpilFaerdig?.()}
+          onFaerdig={() => {
+            setVist(true);
+            onSpilFaerdig?.();
+          }}
           onTilbage={() => setSpiller(false)}
           onNaeste={onNaeste}
           loeser={spilLoeser}
@@ -486,18 +491,25 @@ export function Opgave({ opgave: o, art, nummer, antal, svar, onSvar, onNaeste, 
           <BordKort o={o} />
         </BoardColumn>
       )}
-      {!spiller && <div className="wide-right">{!facit ? <Spoergsmaal o={o} onSvar={onSvar} /> : haand ? <FacitHaand o={o} svar={svar} /> : <FacitFarve o={o} svar={svar} />}</div>}
+      {!spiller && <div className="wide-right">{!facit ? <Spoergsmaal o={o} onSvar={onSvar} /> : haand ? <FacitHaand o={o} svar={svar} vist={vist} /> : <FacitFarve o={o} svar={svar} />}</div>}
       {!spiller && facit && haand && (
         <BoardColumn>
           <section className="card sp-alle">
-            <h2>{T.alleFireHaender}</h2>
+            <h2>{vist ? T.alleFireHaender : T.haenderne}</h2>
             <span className="sp-kontrakt">
               <SuitText text={T.kontraktLinje(kontraktNavn(o.kontrakt))} />
             </span>
-            <Bord o={o} alle midte={kontraktNavn(o.kontrakt)} />
-            {dobbeltdummyLinjer(r, o.facit.dd).map((t) => (
-              <Linje key={t.da} t={t} className="sp-note" />
-            ))}
+            <Bord o={o} alle={vist} midte={kontraktNavn(o.kontrakt)} />
+            {vist ? (
+              dobbeltdummyLinjer(r, o.facit.dd).map((t) => <Linje key={t.da} t={t} className="sp-note" />)
+            ) : (
+              <>
+                <p className="sp-note">{T.skjultNote}</p>
+                <button type="button" className="btn wide" onClick={() => setVist(true)}>
+                  {T.visAlle}
+                </button>
+              </>
+            )}
           </section>
         </BoardColumn>
       )}

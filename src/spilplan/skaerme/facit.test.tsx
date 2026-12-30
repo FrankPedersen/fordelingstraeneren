@@ -22,8 +22,7 @@ import {
   opgaveRef,
   raekker,
   taet,
-  visOpgave,
-} from './hjaelp';
+  visOpgave, visAlleHaender } from './hjaelp';
 
 /*
  * Accepttest 5 i SPEC-spilplan.md, trin 3: facit for bogens spil 1, 2 og 5 viser regnskabet farve for farve, kilderne i
@@ -68,6 +67,7 @@ function facit(spil: number): { o: SpilplanOpgave; svar: Svar } {
   const o = bogensOpgave(BOG_TYPE[spil], data());
   const svar = SVAR[spil];
   visOpgave(o, { svar, art: 'dagens', nummer: 2 });
+  visAlleHaender();
   return { o, svar };
 }
 

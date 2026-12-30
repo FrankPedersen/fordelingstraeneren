@@ -59,6 +59,9 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   /^Flyt .* op$/,
   'Skriv til mig',
   'Spil den selv ▶',
+  // Find udspillet som egen øvelse (knappernes navne) og knappen i Spilplans facit.
+  /^Find udspillet, niveau\b/,
+  'Vis alle fire hænder',
   // BridgeMentor: sloganet (Franks) og knappen på planskærmen.
   'Spil.',
   'Tænk.',

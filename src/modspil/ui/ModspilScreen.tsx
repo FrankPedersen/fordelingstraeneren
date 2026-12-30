@@ -43,9 +43,9 @@ type View = 'home' | 'session' | 'settings' | 'kortfoering';
 const SPOR = 'modspil';
 
 /** En ny session med den første opgave; intet gemmes, før brugeren svarer. */
-function nySession(saved: MsSaved, valgt?: Niveau): MsSession {
+function nySession(saved: MsSaved, valgt?: Niveau, kunUdspil?: boolean): MsSession {
   const now = Date.now();
-  return nextMsStep(startMsSession(saved, now, randomSeed(), valgt), saved, now).session;
+  return nextMsStep(startMsSession(saved, now, randomSeed(), valgt, kunUdspil), saved, now).session;
 }
 
 /**
@@ -132,8 +132,9 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
   /** ✕ og "Tilbage til Modspil": sessionen ender på sporets forside, som med browserens Tilbage. */
   const hjem = () => forladSession(SPOR);
   /** Vælg niveau: fire opgaver af det valgte niveau (SPEC-vaelg-niveau.md). */
-  const startValgt = (niveau: Niveau) => {
-    setSession(nySession(saved, niveau));
+  const startValgt = (niveau: Niveau, kunUdspil?: boolean) => {
+    setSession(nySession(saved, niveau, kunUdspil));
+    setUdspilFejl(false);
     setResultat(null);
     setUdspilResultat(null);
     if (underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
@@ -141,6 +142,7 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
   };
   const startSession = () => {
     setSession(nySession(saved));
+    setUdspilFejl(false);
     setResultat(null);
     setUdspilResultat(null);
     aabn(`${SPOR}/session`);
@@ -195,7 +197,7 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
     indhold = <Kortfoering saved={saved} update={update} onTilbage={() => gaaTil(SPOR)} />;
   } else if (view === 'session' && session) {
     indhold = session.done ? (
-      <Status saved={saved} session={session} onExit={hjem} onIgen={session.valgt ? () => startValgt(session.valgt!) : undefined} />
+      <Status saved={saved} session={session} onExit={hjem} onIgen={session.valgt ? () => startValgt(session.valgt!, session.kunUdspil) : undefined} />
     ) : (
       <>
         <div className="session-bar">
@@ -273,7 +275,7 @@ interface ForsideProps {
   saved: MsSaved;
   update(next: MsSaved): void;
   onStart(): void;
-  onValg(niveau: Niveau): void;
+  onValg(niveau: Niveau, kunUdspil?: boolean): void;
   onSettings(): void;
   onKortfoering(): void;
 }
@@ -297,6 +299,7 @@ function Forside({ saved, update, onStart, onValg, onSettings, onKortfoering }: 
               { id: 'i-dag', title: T.iDag, text: T.hjaelp.iDag },
               { id: 'start', title: T.start, text: T.hjaelp.start },
               { id: 'vaelg-niveau', title: T.vaelgNiveau, text: T.hjaelp.vaelgNiveau },
+              { id: 'find-udspil', title: T.udspil.navn, text: T.hjaelp.findUdspil },
               { id: 'niveauerne', title: T.hjaelp.niveauerneTitel, text: T.hjaelp.niveauerne },
               { id: 'kortfoering', title: T.hjaelp.kortfoeringTitel, text: T.hjaelp.kortfoering },
               { id: 'metoderne', title: T.metoder, text: T.hjaelp.metoder },
@@ -334,6 +337,10 @@ function Forside({ saved, update, onStart, onValg, onSettings, onKortfoering }: 
         </section>
       )}
       <div className={`${SPALTE.hoejreHele} ${SPALTE.gruppe}`}>
+      <section className="card" aria-labelledby="ms-find-udspil">
+        <h2 id="ms-find-udspil">{T.udspil.navn}</h2>
+        <NiveauKnapper text={T.kunUdspilTekst} label={T.kunUdspilKnap} current={saved.level} currentTag={T.ditNiveau} onStart={(n) => onValg(n, true)} />
+      </section>
       <KortfoeringKort saved={saved} onAabn={onKortfoering} />
       <section className="card" aria-labelledby="ms-metoder">
         <h2 id="ms-metoder">{T.metoder}</h2>
@@ -351,14 +358,15 @@ function Forside({ saved, update, onStart, onValg, onSettings, onKortfoering }: 
 function Status({ saved, session, onExit, onIgen }: { saved: MsSaved; session: MsSession; onExit(): void; onIgen?(): void }) {
   const today = dayOf(Date.now(), saved.settings.dayStartsAtHour);
   if (session.valgt) {
+    const titel = session.kunUdspil ? T.kunUdspilGennemfoert(session.valgt) : T.valgtGennemfoert(session.valgt);
     return (
       <section className="card" aria-labelledby="ms-status">
         <div className="with-info">
-          <h1 id="ms-status">{T.valgtGennemfoert(session.valgt)}</h1>
-          <Info topic={T.valgtGennemfoert(session.valgt)}>{T.hjaelp.status}</Info>
+          <h1 id="ms-status">{titel}</h1>
+          <Info topic={titel}>{T.hjaelp.status}</Info>
         </div>
         <p>{T.sessionScore(session.correct, session.total)}</p>
-        <p className="ms-note">{T.valgtNote(saved.level)}</p>
+        <p className="ms-note">{session.kunUdspil ? T.kunUdspilNote(saved.level) : T.valgtNote(saved.level)}</p>
         {onIgen && (
           <button type="button" className="btn primary wide" onClick={onIgen}>
             {T.sammeNiveauIgen}

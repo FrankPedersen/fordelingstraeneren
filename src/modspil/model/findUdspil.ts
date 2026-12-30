@@ -258,6 +258,11 @@ let hentet: Promise<Datasaet> | null = null;
 export function hentDatasaet(): Promise<Datasaet> {
   hentet ??= Promise.all(SITUATIONER.map(async (id) => [id, (await HENT[id]()).default as UdspilData] as const)).then(
     (par) => Object.fromEntries(par) as unknown as Datasaet,
+    (fejl: unknown) => {
+      // Et mislykket forsøg huskes ikke, så næste session prøver igen.
+      hentet = null;
+      throw fejl;
+    },
   );
   return hentet;
 }
