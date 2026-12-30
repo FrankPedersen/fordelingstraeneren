@@ -61,13 +61,24 @@ describe.each(SITUATIONER.map((s) => [s.id, s] as const))('sitsene i %s', (_, s)
     for (const [n, p] of chance) if (p >= 0.1) expect([...vist], `${n} stik, ${(100 * p).toFixed(1)} %`).toContain(n);
   });
 
+  // Nr. 16: med fem kort hos Øst når løserens linje målet, når Vests enlige kort er en honnør, og planen, når det er
+  // småt. Begge har tre sådanne sits, så chancen er præcis den samme.
+  const byttet = s.id === 'smaat-mod-ti' ? { planen: ['7/AKQ98', '8/AKQ97', '9/AKQ87'], linjen: ['A/KQ987', 'K/AQ987', 'Q/AK987'] } : { planen: [], linjen: [] };
+
   it('har en plan til Spil selv, der når målet i de samme sits som løserens linje', () => {
     const game = buildGame(parseCards(f.nord), parseCards(f.syd), { objective: { kind: 'goal', goal: f.maal } });
     const linje = solveLine(game, { id: s.id, text: '', steps: linjen(f.plan) });
+    const kun = { planen: [] as string[], linjen: [] as string[] };
+    let forskel = 0;
     for (const x of alle) {
       const h = haenderne(f, x.vest, x.oest);
-      expect(vundne(spilPlanen(f, x.vest, x.oest)) >= f.maal, `${x.vest}/${x.oest}`).toBe(linje.layoutValues[layoutOf(game, h.W)] === 1);
+      const [planen, linjen] = [vundne(spilPlanen(f, x.vest, x.oest)) >= f.maal, linje.layoutValues[layoutOf(game, h.W)] === 1];
+      if (planen === linjen) continue;
+      kun[planen ? 'planen' : 'linjen'].push(`${x.vest}/${x.oest}`);
+      forskel += planen ? x.chance : -x.chance;
     }
+    expect({ planen: kun.planen.sort(), linjen: kun.linjen.sort() }).toEqual(byttet);
+    expect(forskel).toBeCloseTo(0, 9);
   }, 60_000);
 
   it('godkender planen, når den spilles, og siger det også, når målet ikke kunne nås', () => {

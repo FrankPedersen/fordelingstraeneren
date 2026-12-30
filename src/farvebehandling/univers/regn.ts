@@ -71,6 +71,8 @@ interface Familie {
   top?: boolean;
   /** Kortet løber selv fra hånden med de to honnører; dækkes det, tages det med det højeste. */
   loeb?: boolean;
+  /** Hånden har også 10'eren, og topkortene i den anden hånd spilles først. */
+  gem?: boolean;
   antal?: readonly [number, number];
 }
 
@@ -96,8 +98,11 @@ export const FAMILIER: Record<string, Familie> = {
   'es-saa-ti': { kort: { 'Q/A': 10 }, top: true },
   'es-ti-knaegt': { kort: { 'A/J': 10 } },
   'es-dame-ti': { kort: { 'AQ/': 10 } },
-  // Uden for pakkerne: den næste i rækken.
-  'E K over for B': { kort: { 'J/AK': 11 }, top: true },
+  'gem-dame-ti': { kort: { 'Q/AK': 12, 'K/AQ': 13, 'A/KQ': 14 }, gem: true },
+  'smaat-mod-ti': { kort: { '/Q': 10, '/J': 10 } },
+  'es-knaegt-over-ti': { kort: { '/AJ': 10 }, top: true },
+  'es-konge-over-knaegt': { kort: { 'J/AK': 11 }, top: true },
+  'es-dame-over-ti': { kort: { '/AQ': 10 } },
 };
 
 const BOGSTAV: Record<number, string> = { 14: 'A', 13: 'K', 12: 'Q', 11: 'J', 10: 'T' };
@@ -141,6 +146,7 @@ export function familierFor({ n, s }: Pick<Klasse, 'n' | 's'>): string[] {
         const godt = (steps: LineStep[]) => loest.value - vaerdi(steps) <= TILLADT;
         const toppe = hænder.flatMap((x) => ([14, 13] as Rank[]).filter((c) => x.mod.includes(c)).map((c) => ({ leadFrom: x.h, card: BOGSTAV[c], third: lav })));
         const loeb = { leadFrom: h, card: BOGSTAV[kort], third: { ifSecondPlays: 'low', play: 'low', else: 'high' } };
+        if (f.gem) return mod.includes(10) && fra.length > 2 && mod.length > 2 && godt([{ leadFrom: o, card: BOGSTAV[Math.max(...fra)], third: lav }]);
         if (f.loeb) return godt([loeb]) || toppe.some((x) => godt([x, loeb]));
         if (kort === 0) return toppe.some((x) => godt([x]));
         if (foersteKnibning === NAVN[kort]) return true;

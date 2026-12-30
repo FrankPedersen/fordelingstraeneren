@@ -5,8 +5,8 @@ Franks ønske og valg 29. december 2026 (regel, liste, skitse og "Byg og sæt li
 ## Hvad der bygges
 
 - **Boksen:** fanen Træning får kortet "De 10 hyppigste". Fra 1000 px står det til højre for det nuværende indhold, under 1000 px lige efter "I dag". Selvvalgt, Analyse og resten af Træning er uændret.
-- **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et kort for hver af de næste pakker (nr. 11 til 15 og nr. 16 til 20).
-- **Gennemgangen** (`#farvebehandling/situation-1` … `-20`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
+- **Universet** (`#farvebehandling/hyppigste`) har sin egen forside uden faner, dage i træk og XP: fremgang, listen med de 10 situationer og hyppigheden, Spørg mig og et kort for hver af de næste pakker (nr. 11 til 15, 16 til 20 og 21 til 25).
+- **Gennemgangen** (`#farvebehandling/situation-1` … `-25`) er hovedsagen: planen i én sætning, målet og chancen, bordet med animation, 3–5 sits, en diskret henvisning til fordelingen, Hvorfor, Gælder også og Spørg mig.
 - **Spil selv** står på gennemgangens bord ved siden af Vis mig (Franks valg 29. december 2026; se nedenfor).
 - **Spørg mig** (`#farvebehandling/spoerg-mig`): runder på 5 spørgsmål med et resultat til sidst (se "Korte runder"). Hvert spørgsmål har én farve, ét mål og tre planer. Efter svaret vises chancen for alle tre, og stikket spilles med animation.
 - Senere pakker (+5 eller +10, op til 100) lægges ind som data; skærmene ændres ikke.
@@ -34,15 +34,20 @@ Samme mål og samme plan er én situation, også når et kort eller to er anderl
 | 11 | Knibning mod knægten | E K 10 | 4,6 % |
 | 12 | Spil op mod dem hver for sig | K over for B | 4,2 % |
 | 13 | Top farven med 9 kort | E K B, 9 kort | 3,4 % |
-| 14 | Lad damen løbe | D B 10 over for E | 2,7 % |
-| 15 | 10'eren før damen | D 10 | 2,1 % |
-| 16 | 10'eren før kongen | K 10 | 2,0 % |
-| 17 | Knibning med 10'eren | K 10 over for B | 2,0 % |
-| 18 | Esset først, så mod 10'eren | E over for D 10 | 1,9 % |
-| 19 | 10'eren før esset | E 10 over for B | 1,3 % |
-| 20 | 10'eren først, så damen | E D 10 | 1,2 % |
+| 14 | Damen og 10'eren bliver sammen | E K D 10, to i hver hånd | 3,2 % |
+| 15 | Lad damen løbe | D B 10 over for E | 2,7 % |
+| 16 | Småt mod 10'eren først | 10 over for D eller B | 2,5 % |
+| 17 | 10'eren før damen | D 10 | 2,1 % |
+| 18 | 10'eren før kongen | K 10 | 2,0 % |
+| 19 | Knibning med 10'eren | K 10 over for B | 2,0 % |
+| 20 | Esset først, så mod 10'eren | E over for D 10 | 1,9 % |
+| 21 | 10'eren før esset | E 10 over for B | 1,3 % |
+| 22 | 10'eren først, så damen | E D 10 | 1,2 % |
+| 23 | Småt til 10'eren, så esset | E B over for 10 | 1,0 % |
+| 24 | Esset, så småt til knægten | E K over for B | 1,0 % |
+| 25 | Småt til 10'eren før knibningen | E D over for 10 | 0,7 % |
 
-Uden for pakkerne er den næste E K over for B med 1,0 %.
+Numrene i afsnittene om de tidligere pakker nedenfor er fra dengang; nr. 14 og 16 kom ind den 30. december 2026 og flyttede de næste.
 
 Ændringer i forhold til udkastet, Frank så 29. december: "E over for D", "E over for B" og "K over for D" er hyppigere end tre af udkastets situationer. 9 kort nævnes i nr. 4 som undtagelsen.
 
@@ -62,6 +67,17 @@ Uden for pakkerne er den næste E K over for B med 1,0 %.
 - En situation vælges derfor ud fra målet og ikke kun ud fra flest stik i snit.
 - **Afspilningen** (`spilPlanen`): har damen eller kongen i planens andet trin taget Østs honnør i stikket før, overtager 10'eren dens plads. Så når planen målet i præcis de samme sits som løserens linje (`selv.test.ts`).
 - Listerne på forsiden hedder "Nr. 11 til 15" og "Nr. 16 til 20". Fra 1000 px står nr. 11–15 i højre spalte og de senere pakker under listen i hele bredden, to ved siden af hinanden, når der er to. Indledningen "De næste på listen" står kun over den første.
+
+## Nr. 21 til 25 og de to, der var overset (Franks "ja tak og det skal på en eller anden måde være tydeligt at de kommer sjældent" 30. december 2026)
+
+- **To af de fem nye er ikke sjældne.** Gennemgangen af alle klasser til denne pakke viste to situationer, som de tidligere pakker havde overset. Listen er i præcis rækkefølge, så de står på deres rette plads og flytter de næste:
+  - **E K D 10, to i hver hånd (3,2 %, nr. 14).** De tidligere pakker lagde den under "kun høje kort, der tages ovenfra". Rækkefølgen er et reelt valg: 86,7 mod 73,5 % for fire stik med 8 kort. Med tre af honnørerne i samme hånd og med E K D B er rækkefølgen ligegyldig, så de er ikke med, og heller ikke en hånd med kun to kort.
+  - **10 over for D eller B (2,5 %, nr. 16).** Småt til 10'eren først giver 68,5 mod 54,4 % for ét stik med B x x x over for 10 x x. Med fire kort til 10'eren og tre til honnøren er det omvendt: småt mod honnøren er bedst.
+- **De sjældne er nr. 21 til 25.** En situation under 1,5 % af spillene har mærket "Sjælden" (`erSjaelden`). På forsiden står "Sjældne" ved pakkens titel med sætningen "Hver af dem kommer kun i omkring 1 ud af 100 spil". I gennemgangen står "Sjælden · 1 ud af 140 spil" ved nummeret. Tallene regnes af `tal.json` og afrundes til nærmeste ti. Mærket står ved hyppigheden og ikke ved chancen.
+- **Udeladt:** E K over for 10 (0,7 %, næsten altid toppe), E 10 over for D (0,5 %, mest nr. 6) og E 10 over for K og E K 10 over for B (samme plan som nr. 11 og nr. 4).
+- **Nuancer:** E K over for B med to kort på bordet spilles småt til knægten med det samme (59,8 mod 35,5 % for fire stik), og med fire kort på bordet og tre i hånden toppes begge (77,0 mod 69,0 %). E D over for 10 med tre kort på bordet og fire stik som mål er knibningen med det samme (50,3 mod 33,9 %). Eksemplerne bruger kun kort, hvor situationens plan er bedst.
+- Planerne har tegnet `S>T?`: trinet spilles kun, når modspilleren efter 3. hånd har vist renonce (nr. 14).
+- Nr. 16's plan og løserens linje når målet i hver sine tre sits med fem kort hos Øst. Chancen er den samme (testet i `selv.test.ts`).
 
 ## Hver situation
 
@@ -129,16 +145,16 @@ Det valgfrie felt `univers` i `farvebehandling:v1`: pr. situation om gennemgange
 - Nr. 11: Wikipedia, "Finesse": E K 10 over for 7 4 3 spilles småt til 10'eren og lykkes, når Vest har både dame og knægt.
 - Nr. 12: Card Combinations (bridge-tips.co.il), SS: K x x x over for B x x spilles først mod den ene honnør og så mod den anden.
 - Nr. 13: samme kilde: med 9 kort uden damen toppes farven ("nine never").
-- Nr. 14: kwbridge.com, "The Finesse": E 4 3 2 over for D B 10 9: damen spilles ud og løber, og knibningen gentages med knægten.
-- Nr. 15: ingen af de læste kilder har D 10 over for småt. Planen bygger kun på løseren.
-- Nr. 18: Card Combinations (bridge-tips.co.il): E x x x over for D x x x spilles med esset først og så småt mod damen. 10'eren som det første kort bygger på løseren.
-- Nr. 20: Wikipedia, "Finesse": E D 10 over for 7 4 3 spilles først til 10'eren og derefter mod damen.
-- Nr. 16, 17 og 19: ingen af de læste kilder har dem. Planerne bygger kun på løseren.
+- Nr. 15: kwbridge.com, "The Finesse": E 4 3 2 over for D B 10 9: damen spilles ud og løber, og knibningen gentages med knægten.
+- Nr. 17: ingen af de læste kilder har D 10 over for småt. Planen bygger kun på løseren.
+- Nr. 20: Card Combinations (bridge-tips.co.il): E x x x over for D x x x spilles med esset først og så småt mod damen. 10'eren som det første kort bygger på løseren.
+- Nr. 22: Wikipedia, "Finesse": E D 10 over for 7 4 3 spilles først til 10'eren og derefter mod damen.
+- Nr. 14, 16, 18, 19, 21, 23, 24 og 25: ingen af de læste kilder har dem. Planerne bygger kun på løseren. Card Combinations (bridge-tips.co.il), EE, har E D x x x x over for 10 x med esset først og så småt mod damen; til målet 4 stik er småt til 10'eren bedre efter løseren (93,3 mod 87,6 %).
 
 ## Accepttest
 
 1. `npm test` er grøn med de nye tests i `src/farvebehandling/univers/`.
-2. Situationerne står i faldende hyppighed, og ingen beregnet situation uden for listen er hyppigere end nr. 20.
+2. Situationerne står i faldende hyppighed, og ingen beregnet situation uden for listen er hyppigere end nr. 25.
 3. Hver plan, hvert sit, hver "Gælder også" og hvert svar er kontrolleret af løseren.
 4. Selvvalgt og Analyse er uændret; Trænings eget indhold står i samme rækkefølge.
 5. 320, 390, 768 og 1280 px: ingen vandret rulning, trykflader mindst 44 px, kort rører ikke bogstaverne på feltet.

@@ -6,6 +6,7 @@
  *   `N>Q`  småt fra Nord til damen hos Syd; lægger 2. hånd en honnør, lægges der småt
  *   `N>Q!` det samme, men en honnør fra 2. hånd tages med det højeste kort
  *   `N>T*` det samme, men en honnør fra 2. hånd tages med det billigste kort, der slår den; ellers lægges der småt
+ *   `N>T?` som `N>T*`, men kun når modspilleren efter 3. hånd har vist renonce (kun i `derefter`)
  *   `N>-`  småt fra begge hænder
  *   `N=K`  et bestemt kort fra Nord
  *   `S=Q!` damen løber fra Syd; dækker 2. hånd, tages den med det højeste kort
@@ -627,7 +628,7 @@ const PAKKE_1: readonly Situation[] = [
 
 /**
  * Den anden pakke, nr. 11 til 15. Nye pakker lægges til som en liste mere; rækkefølgen er hyppigheden på tværs af
- * pakkerne (testet).
+ * pakkerne (testet), så en ny situation kan komme ind foran en gammel. Teksterne nævner numre ("Det er nr. 10").
  */
 const PAKKE_2: readonly Situation[] = [
   {
@@ -803,6 +804,57 @@ const PAKKE_2: readonly Situation[] = [
     ],
   },
   {
+    id: 'gem-dame-ti',
+    navn: t('Damen og 10’eren bliver sammen', 'Keep the queen and 10 together'),
+    har: t('E K D 10, to i hver hånd', 'A K Q 10, two in each hand'),
+    regel: t(
+      'Esset og kongen spilles først fra hånden, så damen og 10’eren bliver sammen på bordet. Viser Øst renonce, spilles der småt til 10’eren.',
+      'The ace and king are cashed first from hand, so that the queen and 10 stay together in dummy. If East shows out, a low card is led to the 10.',
+    ),
+    eksempel: { nord: 'QT32', syd: 'AK54', maal: 4, plan: 'S=A,S=K', derefter: 'S>T?' },
+    sits: [
+      {
+        navn: t('Vest har knægten fjerde', 'West has J x x x'),
+        vest: 'J987',
+        oest: '6',
+        stik: ['S A 7 2 6', 'S K 8 3 -', 'S 4 9 T -', 'N Q - 5 J'],
+        forklaring: t('Øst bekender ikke i andet stik, så Vest har knægten. 10’eren holder, og damen tager knægten til sidst.', 'East shows out on the second trick, so West has the jack. The 10 holds, and the queen takes the jack at the end.'),
+      },
+      {
+        navn: t('Farven sidder 3-2', 'The suit splits 3-2'),
+        vest: '98',
+        oest: 'J76',
+        stik: ['S A 8 2 6', 'S K 9 3 7', 'N Q J 4 -', 'N T - 5 -'],
+        forklaring: t('Knægten falder i tredje stik, og alle fire stik er jeres.', 'The jack falls on the third trick, and all four tricks are yours.'),
+      },
+      {
+        navn: t('Øst har knægten fjerde', 'East has J x x x'),
+        vest: '9',
+        oest: 'J876',
+        stik: ['S A 9 2 6', 'S K - 3 7', 'N Q 8 4 -', 'N T J 5 -'],
+        forklaring: t('Vest bekender ikke. Knægten sidder bag damen og 10’eren og får et stik. Der er 3 stik i farven.', 'West shows out. The jack sits behind the queen and 10 and takes a trick. There are 3 tricks in the suit.'),
+      },
+    ],
+    hvorfor: [
+      t('Kun knægten mangler. Sidder farven 3-2, falder den af sig selv. Planen er til de skæve fordelinger.', 'Only the jack is missing. If the suit splits 3-2, it falls by itself. The plan is for the bad splits.'),
+      t('Med damen og 10’eren sammen er Vests knægt fanget: Lægger Vest den, tager damen den, og ellers holder 10’eren.', 'With the queen and 10 together, West’s jack is caught: if West plays it, the queen takes it, and otherwise the 10 holds.'),
+      t('Honnøren sammen med 10’eren kan også være kongen eller esset. De to topkort i den anden hånd spilles altid først.', 'The honour together with the 10 can also be the king or the ace. The two top cards in the other hand are always cashed first.'),
+    ],
+    faelde: t('Er damen spillet først, er 10’eren alene på bordet. Så lægger Vest knægten på, og den får et stik.', 'If the queen is cashed first, the 10 is alone in dummy. Then West plays the jack, and it takes a trick.'),
+    ogsaa: [
+      { nord: 'KT32', syd: 'AQ54', maal: 4, plan: 'S=A,S=Q' },
+      { nord: 'AT432', syd: 'KQ5', maal: 5, plan: 'S=K,S=Q' },
+      { nord: 'QT32', syd: 'AK5', maal: 4, plan: 'S=A,S=K' },
+    ],
+    rigtig: t('De to topkort fra hånden først', 'The two top cards from hand first'),
+    forkerte: [t('Topkortet fra bordet først', 'The top card from dummy first'), t('Småt fra hånden til 10’eren', 'Low from hand to the 10')],
+    spoergsmaal: [
+      { nord: 'QT32', syd: 'AK54', maal: 4, plan: 'S=A,S=K', derefter: 'S>T?', forkerte: ['N=Q', 'S>T*'], vest: 'J987', oest: '6' },
+      { nord: 'KT32', syd: 'AQ54', maal: 4, plan: 'S=A,S=Q', derefter: 'S>T?', forkerte: ['N=K', 'S>T*'], vest: 'J986', oest: '7' },
+      { nord: 'AT432', syd: 'KQ5', maal: 5, plan: 'S=K,S=Q', derefter: 'S>T?', forkerte: ['N=A', 'S>T*'], vest: 'J976', oest: '8' },
+    ],
+  },
+  {
     id: 'damen-loeber',
     navn: t('Lad damen løbe', 'Run the queen'),
     har: t('D B 10 over for E', 'Q J 10 opposite A'),
@@ -859,6 +911,67 @@ const PAKKE_2: readonly Situation[] = [
       { nord: 'A32', syd: 'QJT65', maal: 5, plan: 'S=Q!', derefter: 'S=J!', forkerte: ['N=A', 'N>Q'], vest: 'K9', oest: '874' },
     ],
   },
+];
+
+/** Den tredje pakke, nr. 16 til 20: farver, hvor 10'eren betyder noget. */
+const PAKKE_3: readonly Situation[] = [
+  {
+    id: 'smaat-mod-ti',
+    navn: t('Småt mod 10’eren først', 'Low towards the 10 first'),
+    har: t('10 over for D eller B', '10 opposite Q or J'),
+    regel: t(
+      'Der spilles småt fra hånden til 10’eren. Så lægges der småt fra begge hænder, og til sidst spilles der småt fra bordet mod knægten.',
+      'A low card is led from hand to the 10. Then both hands play low, and finally a low card is led from dummy towards the jack.',
+    ),
+    eksempel: { nord: 'T32', syd: 'J654', maal: 1, plan: 'S>T*', derefter: 'N>-,N>J*' },
+    sits: [
+      {
+        navn: t('Vest har esset anden', 'West has A x'),
+        vest: 'A9',
+        oest: 'KQ87',
+        stik: ['S 4 9 T Q', 'N 2 7 5 A', 'N 3 8 J -', 'S 6 - - K'],
+        forklaring: t('10’eren henter damen, og esset falder i en lille runde. Kongen sidder foran knægten, så knægten holder.', 'The 10 fetches the queen, and the ace falls on a low round. The king sits in front of the jack, so the jack holds.'),
+      },
+      {
+        navn: t('Vest har alle tre honnører', 'West has all three honours'),
+        vest: 'AKQ9',
+        oest: '87',
+        stik: ['S 4 9 T 7', 'N 2 8 5 Q', 'N 3 - J K', 'S 6 A - -'],
+        forklaring: t('10’eren holder med det samme, fordi alle tre honnører sidder foran den.', 'The 10 holds at once, because all three honours sit in front of it.'),
+      },
+      {
+        navn: t('Farven sidder 3-3', 'The suit splits 3-3'),
+        vest: 'AK9',
+        oest: 'Q87',
+        stik: ['S 4 9 T Q', 'N 2 7 5 K', 'N 3 8 J A', 'S 6 - - -'],
+        forklaring: t('De tre honnører tager hver et stik, og så er håndens sidste kort godt.', 'The three honours take a trick each, and then the last card in hand is good.'),
+      },
+      {
+        navn: t('Vest har esset og kongen fjerde', 'West has A K x x'),
+        vest: 'AK98',
+        oest: 'Q7',
+        stik: ['S 4 8 T Q', 'N 2 7 5 9', 'N 3 - J K', 'S 6 A - -'],
+        forklaring: t('Esset og kongen sidder bag knægten, og farven er skæv. Der er intet stik i farven.', 'The ace and king sit behind the jack, and the suit splits badly. There is no trick in the suit.'),
+      },
+    ],
+    hvorfor: [
+      t('Esset, kongen og damen er alle ude, og de skal væk, før knægten får sit stik. 10’eren henter den ene uden at bruge knægten.', 'The ace, king and queen are all out, and they have to go before the jack takes its trick. The 10 fetches one of them without spending the jack.'),
+      t('En lille runde bagefter henter tit en honnør til, især når den sidder med ét lille kort.', 'A low round afterwards often fetches another honour, especially when it is with one low card.'),
+      t('Med damen i stedet for knægten er planen den samme.', 'With the queen instead of the jack the plan is the same.'),
+    ],
+    faelde: t('Småt mod knægten i første stik bruger knægten, mens esset, kongen og damen alle er ude.', 'Low towards the jack on the first trick spends the jack while the ace, king and queen are all out.'),
+    ogsaa: [
+      { nord: 'T32', syd: 'Q654', maal: 1, plan: 'S>T*' },
+      { nord: 'T32', syd: 'J7654', maal: 2, plan: 'S>T*' },
+    ],
+    rigtig: t('Småt fra hånden til 10’eren', 'Low from hand to the 10'),
+    forkerte: [t('Småt fra bordet til håndens honnør', 'Low from dummy to the honour in hand'), t('10’eren ud fra bordet', 'The 10 from dummy')],
+    spoergsmaal: [
+      { nord: 'T32', syd: 'J654', maal: 1, plan: 'S>T*', derefter: 'N>-,N>J*', forkerte: ['N>J*', 'N=T'], vest: 'K9', oest: 'AQ87' },
+      { nord: 'T32', syd: 'Q654', maal: 1, plan: 'S>T*', derefter: 'N>-,N>Q*', forkerte: ['N>Q*', 'N=T'], vest: 'A9', oest: 'KJ87' },
+      { nord: 'T32', syd: 'J7654', maal: 2, plan: 'S>T*', derefter: 'N>J*', forkerte: ['N>J*', 'N=T'], vest: 'AK9', oest: 'Q8' },
+    ],
+  },
   {
     id: 'dame-ti',
     navn: t('10’eren før damen', 'The 10 before the queen'),
@@ -909,10 +1022,6 @@ const PAKKE_2: readonly Situation[] = [
       { nord: '432', syd: 'QT765', maal: 3, plan: 'N>T*', derefter: 'N>Q*', forkerte: ['S=Q', 'S=T'], vest: 'K9', oest: 'AJ8' },
     ],
   },
-];
-
-/** Den tredje pakke, nr. 16 til 20: fem farver med 10'eren (30. december 2026). */
-const PAKKE_3: readonly Situation[] = [
   {
     id: 'konge-ti',
     navn: t('10’eren før kongen', 'The 10 before the king'),
@@ -954,7 +1063,7 @@ const PAKKE_3: readonly Situation[] = [
     ],
     hvorfor: [
       t('10’eren tvinger esset, damen eller knægten frem fra Vest. Så er kun to af dem ude, når kongen skal have sit stik.', 'The 10 forces out the ace, queen or jack from West. Then only two of them are out when the king has to take its trick.'),
-      t('Begge udspil kommer fra bordet, så Øst skal lægge til først. Det er samme idé som med damen og 10’eren i nr. 15.', 'Both leads come from dummy, so East has to play first. It is the same idea as with the queen and 10 in no. 15.'),
+      t('Begge udspil kommer fra bordet, så Øst skal lægge til først. Det er samme idé som med damen og 10’eren i nr. 17.', 'Both leads come from dummy, so East has to play first. It is the same idea as with the queen and 10 in no. 17.'),
     ],
     faelde: t('Taber kongen til esset i første stik, er damen og knægten begge højere end 10’eren.', 'If the king loses to the ace on the first trick, the queen and jack are both higher than the 10.'),
     ogsaa: [
@@ -1086,6 +1195,10 @@ const PAKKE_3: readonly Situation[] = [
       { nord: 'A32', syd: 'QT654', maal: 4, plan: 'N=A,N>T*', derefter: 'N>Q*', forkerte: ['N=A,N>Q*', 'S=Q'], vest: 'K98', oest: 'J7' },
     ],
   },
+];
+
+/** Den fjerde pakke, nr. 21 til 25: de sjældne (`erSjaelden` i `tekster.ts` giver dem mærket). */
+const PAKKE_4: readonly Situation[] = [
   {
     id: 'es-ti-knaegt',
     navn: t('10’eren før esset', 'The 10 before the ace'),
@@ -1200,9 +1313,180 @@ const PAKKE_3: readonly Situation[] = [
       { nord: '32', syd: 'AQT654', maal: 5, plan: 'N>T*', derefter: 'N>Q*', forkerte: ['N>Q*', 'S=A'], vest: 'K98', oest: 'J7' },
     ],
   },
+  {
+    id: 'es-knaegt-over-ti',
+    navn: t('Småt til 10’eren, så esset', 'Low to the 10, then the ace'),
+    har: t('E B over for 10', 'A J opposite 10'),
+    regel: t(
+      'Der spilles småt fra hånden til 10’eren. Bagefter toppes esset, og så spilles knægten.',
+      'A low card is led from hand to the 10. Next the ace is cashed, and then the jack is led.',
+    ),
+    eksempel: { nord: 'T2', syd: 'AJ543', maal: 3, plan: 'S>T*', derefter: 'S=A' },
+    sits: [
+      {
+        navn: t('Vest har kongen anden', 'West has K x'),
+        vest: 'K9',
+        oest: 'Q876',
+        stik: ['S 3 9 T Q', 'S A K 2 6', 'S J - - 7', 'S 5 - - 8', 'S 4 - - -'],
+        forklaring: t('10’eren henter damen, og kongen falder under esset. Kun ét lille kort tabes bagefter.', 'The 10 fetches the queen, and the king falls under the ace. Only one low card is lost afterwards.'),
+      },
+      {
+        navn: t('Vest har kongen og damen fjerde', 'West has K Q x x'),
+        vest: 'KQ98',
+        oest: '76',
+        stik: ['S 3 8 T 6', 'S A 9 2 7', 'S J Q - -', 'S 5 K - -', 'S 4 - - -'],
+        forklaring: t('10’eren holder, fordi både kongen og damen sidder foran den. Vest får kun to stik.', 'The 10 holds, because both the king and queen sit in front of it. West gets only two tricks.'),
+      },
+      {
+        navn: t('Vest har kongen og damen tredje', 'West has K Q x'),
+        vest: 'KQ9',
+        oest: '876',
+        stik: ['S 3 9 T 6', 'S A Q 2 7', 'S J K - 8', 'S 5 - - -', 'S 4 - - -'],
+        forklaring: t('10’eren holder, og farven sidder 3-3. Der er 4 stik.', 'The 10 holds, and the suit splits 3-3. There are 4 tricks.'),
+      },
+      {
+        navn: t('Vest har kongen fjerde', 'West has K x x x'),
+        vest: 'K987',
+        oest: 'Q6',
+        stik: ['S 3 7 T Q', 'S A 8 2 6', 'S J K - -', 'S 5 9 - -', 'S 4 - - -'],
+        forklaring: t('10’eren henter damen, men kongen falder ikke, og Vest har også 9’eren. Der er 2 stik.', 'The 10 fetches the queen, but the king does not fall, and West also has the 9. There are 2 tricks.'),
+      },
+    ],
+    hvorfor: [
+      t('Kongen og damen mangler. 10’eren henter den ene, og esset fanger den anden, når den kun har ét lille kort med hos Vest.', 'The king and queen are missing. The 10 fetches one of them, and the ace catches the other when it has only one low card with it in West.'),
+      t('Har Vest dem begge, holder 10’eren.', 'If West has both, the 10 holds.'),
+      t('Sidder 10’eren sammen med esset og knægten, er der to knibninger i stedet. Det er nr. 10.', 'If the 10 is in the same hand as the ace and jack, there are two finesses instead. That is no. 10.'),
+    ],
+    faelde: t('Knibning med knægten hjælper kun, når Øst har både kongen og damen. Ellers taber knægten, og 10’eren står alene tilbage.', 'The finesse with the jack only helps when East has both the king and queen. Otherwise the jack loses, and the 10 is left on its own.'),
+    ogsaa: [
+      { nord: 'T2', syd: 'AJ6543', maal: 4, plan: 'S>T*' },
+      { nord: 'T2', syd: 'AJ543', maal: 2, plan: 'S>T*' },
+    ],
+    rigtig: t('Småt fra hånden til 10’eren', 'Low from hand to the 10'),
+    forkerte: [t('Småt fra bordet til knægten', 'Low from dummy to the jack'), t('Esset først, og så småt til 10’eren', 'The ace first, and then low to the 10')],
+    spoergsmaal: [
+      { nord: 'T2', syd: 'AJ543', maal: 3, plan: 'S>T*', derefter: 'S=A', forkerte: ['N>J*', 'S=A,S>T*'], vest: 'K9', oest: 'Q876' },
+      { nord: 'T2', syd: 'AJ6543', maal: 4, plan: 'S>T*', derefter: 'N>J*', forkerte: ['N>J*', 'S=A,S>T*'], vest: 'KQ98', oest: '7' },
+      { nord: 'T3', syd: 'AJ542', maal: 3, plan: 'S>T*', derefter: 'S=A', forkerte: ['N>J*', 'S=A,S>T*'], vest: 'KQ97', oest: '86' },
+    ],
+  },
+  {
+    id: 'es-konge-over-knaegt',
+    navn: t('Esset, så småt til knægten', 'Ace, then low to the jack'),
+    har: t('E K over for B', 'A K opposite J'),
+    regel: t(
+      'Esset spilles først fra hånden. Så spilles der småt fra hånden til knægten, og kongen gemmes.',
+      'The ace is cashed in hand first. Then a low card is led from hand to the jack, and the king is kept.',
+    ),
+    eksempel: { nord: 'J32', syd: 'AK54', maal: 3, plan: 'S=A,S>J*' },
+    sits: [
+      {
+        navn: t('Vest har damen fjerde', 'West has Q x x x'),
+        vest: 'Q987',
+        oest: 'T6',
+        stik: ['S A 7 2 6', 'S 4 8 J T', 'S K 9 3 -', 'S 5 Q - -'],
+        forklaring: t('Damen sidder foran knægten, så knægten holder. Med begge topkort først havde damen fået stikket.', 'The queen sits in front of the jack, so the jack holds. With both top cards cashed first, the queen would have taken that trick.'),
+      },
+      {
+        navn: t('Vest har damen anden', 'West has Q x'),
+        vest: 'Q9',
+        oest: 'T876',
+        stik: ['S A 9 2 6', 'S 4 Q 3 7', 'S 5 - J 8', 'S K - - T'],
+        forklaring: t('Vest må lægge damen, og så er knægten og kongen begge høje.', 'West has to play the queen, and then the jack and king are both high.'),
+      },
+      {
+        navn: t('Vest har damen tredje, 3-3', 'West has Q x x, 3-3'),
+        vest: 'Q98',
+        oest: 'T76',
+        stik: ['S A 8 2 6', 'S 4 9 J 7', 'S K Q 3 T', 'S 5 - - -'],
+        forklaring: t('Knægten holder, og farven sidder 3-3. Alle fire stik er jeres.', 'The jack holds, and the suit splits 3-3. All four tricks are yours.'),
+      },
+      {
+        navn: t('Øst har damen fjerde', 'East has Q x x x'),
+        vest: 'T9',
+        oest: 'Q876',
+        stik: ['S A 9 2 6', 'S 4 T J Q', 'S K - 3 7', 'S 5 - - 8'],
+        forklaring: t('Damen sidder bag knægten, og farven er skæv. Der er kun esset og kongen.', 'The queen sits behind the jack, and the suit splits badly. There are only the ace and king.'),
+      },
+    ],
+    hvorfor: [
+      t('Knægten får kun et stik, når Vest lægger til før den. Derfor kommer det lille kort fra hånden.', 'The jack only takes a trick when West plays before it. That is why the low card comes from hand.'),
+      t('Esset først koster intet og fanger en dame, der sidder alene hos Øst.', 'The ace first costs nothing and catches a singleton queen with East.'),
+      t('Har bordet kun to kort, spilles der småt til knægten med det samme. Har bordet fire, og hånden kun tre, toppes både esset og kongen.', 'If dummy has only two cards, a low card is led to the jack at once. If dummy has four and hand only three, the ace and king are both cashed.'),
+    ],
+    faelde: t('Knægten ud fra bordet ligner en knibning mod damen, men Øst dækker den, og så er et stik væk.', 'Leading the jack from dummy looks like a finesse against the queen, but East covers it, and a trick is gone.'),
+    ogsaa: [
+      { nord: 'J32', syd: 'AK654', maal: 4, plan: 'S=A,S>J*' },
+      { nord: 'J2', syd: 'AK543', maal: 4, plan: 'S>J*' },
+    ],
+    rigtig: t('Esset toppes først, og så småt fra hånden til knægten', 'The ace is cashed first, and then low from hand to the jack'),
+    forkerte: [t('Esset og kongen toppes', 'The ace and king are cashed'), t('Knægten ud fra bordet', 'The jack from dummy')],
+    spoergsmaal: [
+      { nord: 'J32', syd: 'AK54', maal: 3, plan: 'S=A,S>J*', forkerte: ['S=A,S=K', 'N=J'], vest: 'Q987', oest: 'T6' },
+      { nord: 'J32', syd: 'AK654', maal: 4, plan: 'S=A,S>J*', derefter: 'S=K', forkerte: ['S=A,S=K', 'N=J'], vest: 'QT98', oest: '7' },
+      { nord: 'J2', syd: 'AK543', maal: 4, plan: 'S>J*', forkerte: ['S=A,S=K', 'N=J'], vest: 'Q98', oest: 'T76', rigtig: t('Småt fra hånden til knægten med det samme', 'Low from hand to the jack at once') },
+    ],
+  },
+  {
+    id: 'es-dame-over-ti',
+    navn: t('Småt til 10’eren før knibningen', 'Low to the 10 before the finesse'),
+    har: t('E D over for 10', 'A Q opposite 10'),
+    regel: t(
+      'Der spilles småt fra hånden til 10’eren. Næste gang spilles der småt fra bordet til damen.',
+      'A low card is led from hand to the 10. Next time a low card is led from dummy to the queen.',
+    ),
+    eksempel: { nord: 'T2', syd: 'AQ6543', maal: 4, plan: 'S>T*', derefter: 'N>Q*' },
+    sits: [
+      {
+        navn: t('Vest har kongen og knægten fjerde', 'West has K J x x'),
+        vest: 'KJ98',
+        oest: '7',
+        stik: ['S 3 8 T 7', 'N 2 - Q K', 'S A 9 - -', 'S 6 J - -', 'S 5 - - -', 'S 4 - - -'],
+        forklaring: t('10’eren holder, fordi både kongen og knægten sidder foran den. Knibningen taber bagefter, men der er 4 stik.', 'The 10 holds, because both the king and jack sit in front of it. The finesse loses afterwards, but there are 4 tricks.'),
+      },
+      {
+        navn: t('Øst har kongen og knægten tredje', 'East has K J x'),
+        vest: '98',
+        oest: 'KJ7',
+        stik: ['S 3 8 T J', 'N 2 7 Q 9', 'S A - - K', 'S 6 - - -', 'S 5 - - -', 'S 4 - - -'],
+        forklaring: t('10’eren taber til knægten, men knibningen med damen lykkes bagefter, og kongen falder. Der er 5 stik.', 'The 10 loses to the jack, but the finesse with the queen wins afterwards, and the king falls. There are 5 tricks.'),
+      },
+      {
+        navn: t('Vest har kongen tredje', 'West has K x x'),
+        vest: 'K98',
+        oest: 'J7',
+        stik: ['S 3 8 T J', 'N 2 7 Q K', 'S A 9 - -', 'S 6 - - -', 'S 5 - - -', 'S 4 - - -'],
+        forklaring: t('Både 10’eren og damen taber, men farven sidder 3-2, og resten er jeres.', 'Both the 10 and the queen lose, but the suit splits 3-2, and the rest is yours.'),
+      },
+      {
+        navn: t('Vest har kongen fjerde', 'West has K x x x'),
+        vest: 'K987',
+        oest: 'J',
+        stik: ['S 3 7 T J', 'N 2 - Q K', 'S A 8 - -', 'S 6 9 - -', 'S 5 - - -', 'S 4 - - -'],
+        forklaring: t('10’eren taber til den enlige knægt, og Vest får både kongen og 9’eren. Der er 3 stik.', 'The 10 loses to the singleton jack, and West gets both the king and the 9. There are 3 tricks.'),
+      },
+    ],
+    hvorfor: [
+      t('Har Vest både kongen og knægten, får 10’eren sit eget stik, eller Vest må bruge en honnør på den.', 'If West has both the king and jack, the 10 takes a trick of its own, or West has to spend an honour on it.'),
+      t('I alle andre fordelinger koster det intet: Bordet har et kort mere, så knibningen med damen er der stadig bagefter.', 'With every other layout it costs nothing: dummy has one more card, so the finesse with the queen is still there afterwards.'),
+      t('Sidder 10’eren sammen med esset og damen, spilles der fra bordet begge gange. Det er nr. 22.', 'If the 10 is in the same hand as the ace and queen, both leads come from dummy. That is no. 22.'),
+    ],
+    faelde: t('10’eren ud fra bordet ligner det samme, men har Vest både kongen og knægten, tager knægten den, og kongen sidder stadig bag damen.', 'Leading the 10 from dummy looks the same, but if West has both the king and jack, the jack takes it, and the king still sits behind the queen.'),
+    ogsaa: [
+      { nord: 'T2', syd: 'AQ543', maal: 3, plan: 'S>T*' },
+      { nord: 'T2', syd: 'AQ543', maal: 2, plan: 'S>T*' },
+    ],
+    rigtig: t('Småt fra hånden til 10’eren, næste gang fra bordet til damen', 'Low from hand to the 10, next time from dummy to the queen'),
+    forkerte: [t('Småt fra bordet til damen', 'Low from dummy to the queen'), t('Esset først', 'The ace first')],
+    spoergsmaal: [
+      { nord: 'T2', syd: 'AQ543', maal: 3, plan: 'S>T*', derefter: 'N>Q*', forkerte: ['N>Q*', 'S=A'], vest: 'KJ98', oest: '76' },
+      { nord: 'T2', syd: 'AQ6543', maal: 4, plan: 'S>T*', derefter: 'N>Q*', forkerte: ['N>Q*', 'S=A'], vest: 'KJ87', oest: '9' },
+      { nord: 'T3', syd: 'AQ542', maal: 3, plan: 'S>T*', derefter: 'N>Q*', forkerte: ['N>Q*', 'S=A'], vest: 'J97', oest: 'K86' },
+    ],
+  },
 ];
 
 /** Pakkerne i rækkefølge: de 10 hyppigste og de næste. */
-export const PAKKER: readonly (readonly Situation[])[] = [PAKKE_1, PAKKE_2, PAKKE_3];
+export const PAKKER: readonly (readonly Situation[])[] = [PAKKE_1, PAKKE_2, PAKKE_3, PAKKE_4];
 /** Alle situationer; nummeret på skærmen og i adressen er pladsen her (fra 1). */
 export const SITUATIONER: readonly Situation[] = PAKKER.flat();

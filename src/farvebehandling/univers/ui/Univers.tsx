@@ -7,7 +7,7 @@ import { aktuelPakke, antalMed, naesteSituation, nyRunde, resultatet, rundensLae
 import { PAKKER, SITUATIONER, type Farve, type Situation, type Spoergsmaal } from '../situationer';
 import { fordelingen, haenderne, laesStik, spilPlanen, vundne } from '../spil';
 import tal from '../tal.json';
-import { chance, procent, tekst, TU } from '../tekster';
+import { chance, erSjaelden, procent, tekst, TU } from '../tekster';
 import { Bord } from './Bord';
 import { SelvBord } from './SelvBord';
 import './univers.css';
@@ -183,10 +183,15 @@ function Forside({ saved, igang, onSpoerg }: { saved: FbSaved; igang: boolean; o
 
 function Pakkekort({ saved, pakke, intro }: { saved: FbSaved; pakke: (typeof PAKKER)[number]; intro?: boolean }) {
   const [fra, til] = numrene(pakke);
+  const sjaeldne = pakke.every((s) => erSjaelden(HYPPIGHED[s.id]));
   return (
     <section className="card un-kort-luft" aria-labelledby={`un-pakke-${fra}`}>
-      <h2 id={`un-pakke-${fra}`}>{TU.pakken(fra, til)}</h2>
+      <div className="un-maerket">
+        <h2 id={`un-pakke-${fra}`}>{TU.pakken(fra, til)}</h2>
+        {sjaeldne && <span className="un-sjaelden">{TU.sjaeldne()}</span>}
+      </div>
       {intro && <p>{TU.pakkeIntro()}</p>}
+      {sjaeldne && <p>{TU.sjaeldneIntro(pakke.reduce((sum, s) => sum + HYPPIGHED[s.id], 0) / pakke.length)}</p>}
       <Liste saved={saved} pakke={pakke} />
     </section>
   );
@@ -208,6 +213,7 @@ function Fordelt({ f, vest, oest }: { f: Farve; vest: string; oest: string }) {
 
 function Gennemgang({ nr, saved, update, onSpoerg, onAnalyse }: Props & { nr: number; onSpoerg(id: string): void }) {
   const s = SITUATIONER[nr - 1];
+  const sjaelden = erSjaelden(HYPPIGHED[s.id]);
   const [valgt, setValgt] = useState(0);
   /** Spil selv i stedet for afspilningen; et tryk på et sit går tilbage til den. */
   const [selv, setSelv] = useState(false);
@@ -239,7 +245,10 @@ function Gennemgang({ nr, saved, update, onSpoerg, onAnalyse }: Props & { nr: nu
         </nav>
       </div>
       <header className="un-hoved">
-        <p className="un-overtitel">{TU.nummer(nr, chance(HYPPIGHED[s.id]))}</p>
+        <p className="un-overtitel un-maerket">
+          <span>{TU.nummer(nr, chance(HYPPIGHED[s.id]))}</span>
+          {sjaelden && <span className="un-sjaelden">{TU.sjaelden(HYPPIGHED[s.id])}</span>}
+        </p>
         <h1 className="sidetitel">{tekst(s.navn)}</h1>
         <p className="un-regel">{tekst(s.regel)}</p>
         <p className="un-lille">{TU.maal(s.eksempel.maal, chancen(s.eksempel))}</p>

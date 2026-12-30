@@ -14,6 +14,12 @@ export const procent = (x: number) => tx(`${formatDecimal(x, 1)}\u00a0%`, `${for
 /** En chance mellem 0 og 1. */
 export const chance = (x: number) => procent(100 * x);
 
+/** Under denne hyppighed får en situation mærket "Sjælden": højst 1 ud af 67 spil. */
+const SJAELDEN = 0.015;
+export const erSjaelden = (hyppighed: number) => hyppighed < SJAELDEN;
+/** "1 ud af 80 spil", afrundet til nærmeste ti. */
+const udAf = (hyppighed: number) => Math.round(1 / hyppighed / 10) * 10;
+
 const KORT: Record<number, Tekst> = {
   14: { da: 'esset', en: 'the ace' },
   13: { da: 'kongen', en: 'the king' },
@@ -67,6 +73,11 @@ export const TU = {
   blivSpurgt: (igang: boolean) => (igang ? tx('Fortsæt runden', 'Continue the round') : tx('Start', 'Start')),
   pakken: (fra: number, til: number) => tx(`Nr. ${fra} til ${til}`, `No. ${fra} to ${til}`),
   pakkeIntro: () => tx('De næste på listen. De er lettest, når de 10 første er lært.', 'The next on the list. They are easiest once the first 10 are learned.'),
+  sjaelden: (hyppighed: number) => tx(`Sjælden · 1 ud af ${udAf(hyppighed)} spil`, `Rare · 1 deal in ${udAf(hyppighed)}`),
+  sjaeldne: () => tx('Sjældne', 'Rare'),
+  /** Over de sjældne på listen; tallet er gennemsnittet af pakkens hyppigheder. */
+  sjaeldneIntro: (gennemsnit: number) =>
+    tx(`Hver af dem kommer kun i omkring 1 ud af ${udAf(gennemsnit)} spil. De kan vente, til resten er lært.`, `Each of them comes up in only about 1 deal in ${udAf(gennemsnit)}. They can wait until the rest is learned.`),
   numre: (fra: number, til: number) => tx(`Nr. ${fra} til ${til}: `, `No. ${fra} to ${til}: `),
   tilbageTilTraening: () => tx('← Farvebehandling', '← Suit combinations'),
   tilbage: () => tx('← De 10 hyppigste', '← The 10 most frequent'),
