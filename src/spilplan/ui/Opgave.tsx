@@ -170,7 +170,7 @@ function BordKort({ o }: { o: SpilplanOpgave }) {
 }
 
 /** Talpanelet: display, 1–9, ⌫, 0 og Svar (som Håndevalueringens, uden ½ og ¼). Højst to cifre. */
-function Talpanel({ onSvar }: { onSvar(tal: number): void }) {
+export function Talpanel({ onSvar }: { onSvar(tal: number): void }) {
   const [tal, setTal] = useState('');
   const tast = (c: string) => setTal((t) => (t.length >= 2 ? t : t === '0' ? c : t + c));
   const slet = () => setTal((t) => t.slice(0, -1));
@@ -182,7 +182,7 @@ function Talpanel({ onSvar }: { onSvar(tal: number): void }) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
       if (/^[0-9]$/.test(e.key)) tast(e.key);
       else if (e.key === 'Backspace') slet();
-      else if (e.key === 'Enter' && e.target === document.body) svar();
+      else if (e.key === 'Enter' && (e.target === document.body || (e.target as HTMLElement).tabIndex === -1)) svar();
       else return;
       e.preventDefault();
     };
