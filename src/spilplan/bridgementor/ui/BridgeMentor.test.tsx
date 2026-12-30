@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defaultSpSaved, type SpSaved } from '../../storage';
 import { solveBoard } from '../../dds/dds';
@@ -17,12 +17,58 @@ const spil = (navn: string) => {
 };
 const aktive = () => screen.queryAllByRole('button').filter((b) => b.className.includes('sp-spilkort') && !b.hasAttribute('disabled'));
 
+describe('BridgeMentor: analysen', () => {
+  const aabn = (n: number) => fireEvent.click(screen.getByRole('button', { name: `Spil ${n}` }));
+  const udsagn = (tekst: string, svar: string) =>
+    fireEvent.click(within(screen.getByRole('group', { name: tekst })).getByRole('button', { name: svar }));
+  const tast = (tal: string) => {
+    for (const c of tal) fireEvent.click(screen.getByRole('button', { name: c }));
+    fireEvent.click(screen.getByRole('button', { name: 'Svar' }));
+  };
+
+  it('tre trin i rækkefølge, fejl spærrer ikke, og planen kommer efter trin 3', () => {
+    render(<BridgeMentor saved={defaultSpSaved()} update={vi.fn()} onTilbage={() => undefined} loeser={loeser} />);
+    aabn(1);
+    expect(screen.getByText('Øst har meldt 2', { exact: false }).textContent).not.toContain('lang');
+    expect(screen.queryByText('2. Point')).toBeNull();
+    udsagn('Modparten har seks trumfer.', 'Nej');
+    udsagn('Vest har ♣E.', 'Ja');
+    udsagn('Øst har mindst fem spar.', 'Ja');
+    expect(screen.getByText('2. Point')).toBeTruthy();
+    expect(screen.queryByText('3. Regnskab')).toBeNull();
+    expect((document.activeElement as HTMLElement).textContent).toBe('Hvor mange hp har modparten?');
+    tast('14');
+    expect(document.body.textContent).toContain('Dit svar: 14. Nord–Syd har 24 hp, så modparten har 16.');
+    expect(screen.queryByRole('radio', { name: /straks/ })).toBeNull();
+    tast('5');
+    expect(screen.getByRole('radio', { name: /straks/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Spring til planen' })).toBeNull();
+    expect(screen.getAllByRole('img', { name: 'Rigtigt' })).toHaveLength(3);
+    expect(screen.getAllByRole('img', { name: 'Forkert' })).toHaveLength(2);
+    expect(document.body.textContent).toContain('lang sparfarve');
+    expect(document.body.textContent).not.toContain('KQJT5');
+  });
+
+  it('der kan springes over midt i analysen, og besvarede udsagn bliver stående', () => {
+    render(<BridgeMentor saved={defaultSpSaved()} update={vi.fn()} onTilbage={() => undefined} loeser={loeser} />);
+    aabn(5);
+    udsagn('Modparten har seks hjerter.', 'Ja');
+    fireEvent.click(screen.getByRole('button', { name: 'Spring til planen' }));
+    expect(screen.getByRole('button', { name: 'Spil kortene' })).toBeTruthy();
+    expect(screen.queryByRole('group', { name: 'Hjerterne sidder 3-3.' })).toBeNull();
+    expect(screen.queryByText('2. Point')).toBeNull();
+    expect(screen.getAllByRole('img')).toHaveLength(1);
+  });
+});
+
 describe('BridgeMentor: skærmen', () => {
   it('plan før kort, stop med forklaring, hint i rækkefølge og ingen skjulte hænder', async () => {
     render(<BridgeMentor saved={defaultSpSaved()} update={vi.fn()} onTilbage={() => undefined} loeser={loeser} />);
     expect(screen.getByText('Min værktøjskasse')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Spil 3' }));
     expect(aktive()).toHaveLength(0);
+    expect(screen.queryByRole('button', { name: 'Spil kortene' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Spring til planen' }));
     const start = screen.getByRole('button', { name: 'Spil kortene' }) as HTMLButtonElement;
     expect(start.disabled).toBe(true);
     fireEvent.click(screen.getByRole('radio', { name: /tredje runde/ }));
@@ -50,6 +96,7 @@ describe('BridgeMentor: skærmen', () => {
     const update = vi.fn();
     render(<BridgeMentor saved={defaultSpSaved()} update={update} onTilbage={() => undefined} loeser={loeser} />);
     fireEvent.click(screen.getByRole('button', { name: 'Spil 3' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Spring til planen' }));
     fireEvent.click(screen.getByRole('radio', { name: /straks/ }));
     fireEvent.click(screen.getByRole('radio', { name: 'Uden hjælp' }));
     fireEvent.click(screen.getByRole('button', { name: 'Spil kortene' }));

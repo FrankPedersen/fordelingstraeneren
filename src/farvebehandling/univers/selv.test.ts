@@ -61,13 +61,24 @@ describe.each(SITUATIONER.map((s) => [s.id, s] as const))('sitsene i %s', (_, s)
     for (const [n, p] of chance) if (p >= 0.1) expect([...vist], `${n} stik, ${(100 * p).toFixed(1)} %`).toContain(n);
   });
 
+  // Nr. 16: med fem kort hos Øst når løserens linje målet, når Vests enlige kort er en honnør, og planen, når det er
+  // småt. Begge har tre sådanne sits, så chancen er præcis den samme.
+  const byttet = s.id === 'smaat-mod-ti' ? { planen: ['7/AKQ98', '8/AKQ97', '9/AKQ87'], linjen: ['A/KQ987', 'K/AQ987', 'Q/AK987'] } : { planen: [], linjen: [] };
+
   it('har en plan til Spil selv, der når målet i de samme sits som løserens linje', () => {
     const game = buildGame(parseCards(f.nord), parseCards(f.syd), { objective: { kind: 'goal', goal: f.maal } });
     const linje = solveLine(game, { id: s.id, text: '', steps: linjen(f.plan) });
+    const kun = { planen: [] as string[], linjen: [] as string[] };
+    let forskel = 0;
     for (const x of alle) {
       const h = haenderne(f, x.vest, x.oest);
-      expect(vundne(spilPlanen(f, x.vest, x.oest)) >= f.maal, `${x.vest}/${x.oest}`).toBe(linje.layoutValues[layoutOf(game, h.W)] === 1);
+      const [planen, linjen] = [vundne(spilPlanen(f, x.vest, x.oest)) >= f.maal, linje.layoutValues[layoutOf(game, h.W)] === 1];
+      if (planen === linjen) continue;
+      kun[planen ? 'planen' : 'linjen'].push(`${x.vest}/${x.oest}`);
+      forskel += planen ? x.chance : -x.chance;
     }
+    expect({ planen: kun.planen.sort(), linjen: kun.linjen.sort() }).toEqual(byttet);
+    expect(forskel).toBeCloseTo(0, 9);
   }, 60_000);
 
   it('godkender planen, når den spilles, og siger det også, når målet ikke kunne nås', () => {
@@ -148,6 +159,20 @@ describe('dommen', () => {
     const oest = med(f, '98', 'K75');
     expect(spilles(f, oest, [['S', 12, 14], ['S', 11, 2], ['S', 10, 3], ['S', 6, 4]]).d.fulgt).toBe(false);
     expect(spilles(f, oest, [['N', 2, 12], ['S', 11, 3], ['N', 14, 6], ['S', 10, 4]]).d.fulgt).toBe(false);
+  });
+
+  it('kræver topkortet fra planens hånd', () => {
+    const f = SITUATIONER.find((s) => s.id === 'gem-dame-ti')!.eksempel;
+    // Damen fra bordet er ikke planen, heller ikke når farven sidder 3-2 og målet nås.
+    expect(spilles(f, med(f, '98', 'J76'), [['N', 12, 4], ['S', 14, 2], ['S', 13, 3], ['S', 5, 10]]).d).toEqual({ stik: 4, naaet: true, fulgt: false, planen: 4 });
+    expect(spilles(f, med(f, 'J987', '6'), [['N', 12, 4], ['S', 14, 2], ['S', 13, 3], ['S', 5, 10]]).d).toEqual({ stik: 3, naaet: false, fulgt: false, planen: 4 });
+    // Kongen før esset er samme plan, også når der spilles småt fra bordet til dem.
+    expect(spilles(f, med(f, '98', 'J76'), [['S', 13, 2], ['N', 3, 14], ['N', 12, 4], ['N', 10, 5]]).d).toEqual({ stik: 4, naaet: true, fulgt: true, planen: 4 });
+    // Nr. 4: esset først bruger den honnør, der skulle fange Østs dame.
+    const dame = SITUATIONER.find((s) => s.id === 'knib-dame')!.eksempel;
+    const s = med(dame, 'T98', 'Q7');
+    expect(fulgtePlanen(dame.plan, spilles(dame, s, [['S', 14, 2]]).s.tricks, begyndelsen(dame, s))).toBe(false);
+    expect(fulgtePlanen(dame.plan, spilles(dame, s, [['N', 13, 5]]).s.tricks, begyndelsen(dame, s))).toBe(true);
   });
 
   it('tager knægten med damen, når der spilles til 10’eren', () => {

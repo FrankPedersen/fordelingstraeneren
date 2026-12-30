@@ -26,6 +26,32 @@
   text-align: left;
 }
 
+/* Analysen: de tre svar side om side og dommen som en linje. */
+.bm-udsagn {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.bm-udsagn p,
+.bm-dom {
+  margin: 0;
+}
+
+.bm-tre {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.bm-tre .bm-svar {
+  padding-inline: var(--space-4);
+  text-align: center;
+}
+
+.bm-dom[data-rigtigt='true'] > span:first-child {
+  color: var(--ok);
+}
+
 .bm-svar[aria-checked='true'] {
   border-color: var(--accent-line);
   background: var(--accent-soft);

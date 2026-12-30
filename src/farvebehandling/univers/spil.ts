@@ -106,6 +106,7 @@ export function spilPlanen(farve: Farve, vest: string, oest: string): Stik[] {
   const alle: Stik[] = [];
   const spil = (trin: Trin) => {
     const [, anden, tredje, fjerde] = FRA[trin.fra];
+    if (trin.vedRenonce && !alle.some((x) => x.kort.every((l) => l.plads !== fjerde))) return;
     const ud = uden(trin.fra, trin.ud === 'lille' ? mindst(h[trin.fra]) : trin.ud)!;
     const to = uden(anden, (ud >= TEN ? over(h[anden], ud) : null) ?? mindst(h[anden]));
     // Er planens kort brugt (damen tog knægten), har 10'eren overtaget dets plads.

@@ -56,3 +56,4 @@ Afsluttede specer til Fordelingstræneren. De levende beskrivelser bliver i rode
 - [SPEC-chancer-og-tempo-i-farve.md](SPEC-chancer-og-tempo-i-farve.md) – tempo og rækkefølge af chancer i farvekontrakt: seks spil i Hvem har travlt? (29. december 2026).
 - [SPEC-de-10-hyppigste.md](SPEC-de-10-hyppigste.md) – De 10 hyppigste i Farvebehandling: et læringsunivers med gennemgange, animation og Spørg mig om de situationer, man oftest får i en farve (29. december 2026).
 - [SPEC-taelmodspillerne.md](SPEC-taelmodspillerne.md) – Tæl modspillerne ud i Spilplan: 12 spil, der følges stik for stik, hvor Vests kort tælles, og farven med damen spilles (29. december 2026).
+- [SPEC-analysetrin.md](SPEC-analysetrin.md) – analysetrin før planen i BridgeMentor: tre udsagn om modpartens kort, hp og regnskab (30. december 2026).

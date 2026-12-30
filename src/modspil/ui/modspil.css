@@ -851,9 +851,9 @@
 /* Fra 1000 px: bordet til venstre, spørgsmålet og facit til højre (mock-up 5). Kun CSS skifter. */
 @media (min-width: 1000px) {
   .screen.ms-screen:has(.ms-opgave) {
-    max-width: calc(var(--wide-width) + 64px);
-    padding-left: var(--sg-space-2xl);
-    padding-right: var(--sg-space-2xl);
+    max-width: var(--sg-side-bred);
+    padding-left: var(--sg-space-xl);
+    padding-right: var(--sg-space-xl);
   }
 
   .ms-opgave {

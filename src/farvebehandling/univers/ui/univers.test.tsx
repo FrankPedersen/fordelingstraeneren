@@ -66,18 +66,39 @@ describe('forsiden', () => {
   it('viser de 10 situationer og de næste pakker med procent i rækkefølge', () => {
     render(<Vist under="hyppigste" />);
     const lister = screen.getAllByRole('list').map((l) => within(l).getAllByRole('button').map((b) => b.textContent!));
-    expect(lister.map((l) => l.length)).toEqual([10, 5, 5]);
+    expect(lister.map((l) => l.length)).toEqual([10, 5, 5, 5]);
     const raekker = lister.flat();
     raekker.forEach((r, i) => expect(r).toContain(SITUATIONER[i].navn.da));
     const tal = [...document.querySelectorAll('.un-liste .un-tal > span:first-child')].map((x) => Number(x.textContent!.replace(/\s?%/, '').replace(',', '.')));
     expect(tal).toEqual([...tal].sort((a, b) => b - a));
     expect(screen.getByRole('heading', { name: 'Nr. 11 til 15' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Nr. 16 til 20' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Nr. 21 til 25' })).toBeTruthy();
     expect(raekker[10]).toMatch(/^11/);
     expect(document.body.textContent).toContain('0 af 10 lært');
     expect(document.body.textContent).toContain('5 spørgsmål, først om det, du mangler.');
     fireEvent.click(knap('Begynd med nr. 1'));
     expect(window.location.hash).toBe('#farvebehandling/situation-1');
+  });
+});
+
+describe('mærket på de sjældne', () => {
+  const maerker = () => [...document.querySelectorAll('.un-sjaelden')].map((x) => x.textContent);
+
+  it('står kun ved nr. 21 til 25 på listen, og teksten siger, hvor tit de kommer', () => {
+    render(<Vist under="hyppigste" />);
+    expect(maerker()).toEqual(['Sjældne']);
+    const kort = screen.getByRole('heading', { name: 'Nr. 21 til 25' }).closest('section')!;
+    expect(kort.querySelector('.un-sjaelden')).toBeTruthy();
+    expect(kort.textContent).toContain('Hver af dem kommer kun i omkring 1 ud af 100 spil.');
+  });
+
+  it('står i gennemgangen, når situationen kommer i under 1,5 % af spillene', () => {
+    SITUATIONER.forEach((_, i) => {
+      render(<Vist under={`situation-${i + 1}`} />);
+      expect(maerker(), `nr. ${i + 1}`).toEqual(i >= 20 ? [`Sjælden · 1 ud af ${[80, 80, 100, 100, 140][i - 20]} spil`] : []);
+      cleanup();
+    });
   });
 });
 
@@ -148,8 +169,8 @@ describe('vejen øverst', () => {
     render(<Vist under="situation-10" />);
     expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 9', 'Nr. 11 →']);
     cleanup();
-    render(<Vist under="situation-20" />);
-    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 19']);
+    render(<Vist under="situation-25" />);
+    expect(screen.getAllByRole('button', { name: /Nr\. \d+/ }).map((b) => b.textContent)).toEqual(['← Nr. 24']);
   });
 });
 

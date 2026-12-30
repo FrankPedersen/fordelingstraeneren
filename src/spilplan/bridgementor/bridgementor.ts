@@ -2,6 +2,7 @@ import data from '../content/bridgementor.json';
 import { addDays } from '../../engine/dates';
 import { isDue, newItem, review, type Item } from '../../engine/leitner';
 import type { Kort, Spiller } from '../dds/dds';
+import type { Analyse } from './analyse';
 import { modspil, begynd as begyndHelt, type HeltSpil, type Parti } from '../helespil/helespil';
 import type { Tekst } from '../model/forklaring';
 import { erNS, kortRang, lovlige, tur, type Loeser, type Stilling } from '../spil/spil';
@@ -61,6 +62,7 @@ export interface Spil {
   hint: Tekst[];
   efter: Tekst;
   laering: Laering[];
+  analyse: Analyse;
 }
 
 export const SPIL = data.spil as unknown as Spil[];

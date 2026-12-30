@@ -36,10 +36,10 @@ function kontrol(h: Haender, alle: readonly Stik[]) {
 }
 
 describe('pakken', () => {
-  it('har 10, 5 og 5 situationer i hyppighedens orden, og ingen anden familie er hyppigere', () => {
+  it('har 10, 5, 5 og 5 situationer i hyppighedens orden, og ingen anden familie er hyppigere', () => {
     const h = tal.hyppighed as Record<string, number>;
-    expect(PAKKER.map((p) => p.length)).toEqual([10, 5, 5]);
-    expect(new Set(SITUATIONER.map((s) => s.id)).size).toBe(20);
+    expect(PAKKER.map((p) => p.length)).toEqual([10, 5, 5, 5]);
+    expect(new Set(SITUATIONER.map((s) => s.id)).size).toBe(25);
     const raekke = SITUATIONER.map((s) => h[s.id]);
     expect(raekke).toEqual([...raekke].sort((a, b) => b - a));
     const andre = Object.keys(h).filter((id) => !SITUATIONER.some((s) => s.id === id));
@@ -52,6 +52,27 @@ describe('pakken', () => {
     // Det gennemsnitlige antal farver pr. spil med 7-9 kort og mindst 2 på hver hånd.
     expect(sum).toBeGreaterThan(1.5);
     expect(sum).toBeLessThan(2.2);
+  });
+
+  it('nævner det rigtige nummer, når en tekst henviser til en anden situation', () => {
+    const nr = (id: string) => SITUATIONER.findIndex((s) => s.id === id) + 1;
+    const henviser: Record<string, string> = {
+      'knib-dame': 'ni-kort',
+      'ni-kort': 'knib-dame',
+      'damen-loeber': 'es-saa-dame',
+      'konge-ti': 'dame-ti',
+      'konge-ti-knaegt': 'op-mod-hver-sin',
+      'es-saa-ti': 'es-saa-dame',
+      'es-dame-ti': 'knib-konge',
+      'es-knaegt-over-ti': 'to-knibninger',
+      'es-dame-over-ti': 'es-dame-ti',
+    };
+    for (const s of SITUATIONER) {
+      const tekst = JSON.stringify([s.regel, s.sits, s.hvorfor, s.faelde]);
+      const maal = henviser[s.id];
+      expect([...tekst.matchAll(/\bnr\. (\d+)/g)].map((m) => Number(m[1])), s.id).toEqual(maal ? [nr(maal)] : []);
+      expect([...tekst.matchAll(/\bno\. (\d+)/g)].map((m) => Number(m[1])), s.id).toEqual(maal ? [nr(maal)] : []);
+    }
   });
 
   it('har al tekst på begge sprog', () => {
@@ -146,6 +167,10 @@ describe('tallene', () => {
     ['432', 'QT65', 1, 'N>T*'],
     ['A432', 'QT65', 3, 'N=A,N>T*'],
     ['32', 'AQT54', 4, 'N>T*'],
+    ['QT32', 'AK54', 4, 'S=A,S=K'],
+    ['T32', 'J654', 1, 'S>T*'],
+    ['J32', 'AK54', 3, 'S=A,S>J*'],
+    ['T2', 'AJ543', 3, 'S>T*'],
   ] as const)('er løserens: %s / %s, %i stik', (nord, syd, maal, plan) => {
     const { bedst, planer } = chancer({ nord, syd, maal }, [plan]);
     const gemt = farver[`${nord}/${syd}:${maal}`];
