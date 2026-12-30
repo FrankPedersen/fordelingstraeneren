@@ -76,9 +76,9 @@ Gren `spilplan-data`, tag `v53-foer-spilplan-data`.
 - Bruger `tools/udspil/rng.py`, `dealer.py` og `dds.py` (importeres; filerne ændres ikke) og samme venv (`tools/udspil/.venv`, endplay 0.5.12).
 - **Opgaverne** er Nord–Syd-hænder fra `deal` med seeds, valgt efter krav:
   - **3NT:** ingen 8-korts majorfit, 24–28 hp tilsammen, ingen hånd med singleton eller renonce, sikre stik 6–9.
-  - **4M:** 8+ korts fit i ♥ eller ♠ (den længste major er trumf; ved lige ♠), 22–28 hp, trumfhånden har 3–6 tabere. Trumfhånden kan være Nord eller Syd; mindst en fjerdedel af opgaverne har Nord som trumfhånd.
+  - **4M:** 8+ korts fit i ♥ eller ♠ (den længste major er trumf; ved lige ♠), 22–28 hp, trumfhånden har 3–6 tabere (se Rettelse af taberreglen nederst). Trumfhånden kan være Nord eller Syd; mindst en fjerdedel af opgaverne har Nord som trumfhånd.
   - Til opgave 3 kun hænder med underskud 1 (3NT: 8 sikre stik; 4M: 4 tabere; underskud 2 kommer senere) og mindst én kilde efter Generatorens egen regning (kun filter; facit regnes i trin 2).
-  - **Antal:** 300 opgaver i 3NT og 300 i 4M (4♥ og 4♠ tilsammen), heraf mindst 150 af hver til opgave 3.
+  - **Antal:** 300 opgaver i 3NT og 300 i 4M (4♥ og 4♠ tilsammen), heraf mindst 150 af hver til opgave 3 (4M: 104 efter rettelsen af taberreglen).
 - **Dobbeltdummy:** for hver opgave (a) den faktiske fordeling: Syds stik i kontrakten; (b) 50 fordelinger af Øst–Vests 26 kort (seedet): Syds stik i hver. Tallene bruges kun i facit ("kontrakten holder i ca. 7 af 10 fordelinger (dobbeltdummy)", rundet til hele tiendedele), ikke til at vælge opgaverne.
 - **Kørslen** følger `tools/udspil/README.md`: Frank kører den i PowerShell, den kan afbrydes og fortsætter, og den skriver fremdrift og forventet tid. Rådata i `tools/spilplan/raa/`, appens data i `src/spilplan/content/<kontrakt>.json` (hænder som PBN, seeds og dobbeltdummy-tallene; ingen facit).
 - **Undtagelsen fra "intet tal tastes ind"** gælder datasættet som `src/modspil/content/udspil/`: det skrives af generatoren, står i git og rettes aldrig i hånden. `CLAUDE.md` får linjen.
@@ -1203,5 +1203,6 @@ Indtil 30. december 2026 talte reglen min(min(L, 3), G) med G i hele farven, så
 - Opgavernes hænder, seeds, dobbeltdummy-tal og pladser er uændrede, så `spilplan:v1` gælder stadig. Hænderne blev valgt med den tidligere regel, så en del har nu 7 tabere (kravet ved udvælgelsen var 3–6).
 - `tools/spilplan/raa/4M.json` er regnet igen med `generer.py --genregn`, og `farver.json` har fået de nye mål fra `spilplan-facit.ts`.
 - Færre opgaver i 4♥/4♠ har underskud 1: 104 kan bruges til Find kilden mod før 150.
-- En post i bunken til Find kilden, hvis hånd ikke længere har underskud 1 og en kilde, springes over.
+- En post i bunken til Find kilden, hvis hånd ikke længere har underskud 1 og en kilde, fjernes, når næste session starter.
+- Generatorens version er 2. De gemte rådata er lavet med version 1 og kan ikke fortsættes; en kørsel fra bunden vælger andre hænder og kræver `spilplan:v2`.
 

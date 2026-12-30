@@ -41,7 +41,9 @@ from dobbeltdummy import syds_stik  # noqa: E402
 from regnskab import krav_farve, krav_sans, opgave3, regnskab  # noqa: E402
 from rng import Mulberry32, shuffle  # noqa: E402
 
-GENERATOR_VERSION = 1
+# 2: taberreglen blev rettet (SPEC-spilplan.md). De gemte rådata er fra version 1 og kan ikke fortsættes; en ny kørsel
+# fra bunden vælger andre hænder, så bunkens nøgler kræver et nyt skema (spilplan:v2).
+GENERATOR_VERSION = 2
 ROD = HER.parents[1]
 OPSAETNING = HER / "opsaetning.json"
 RAA = HER / "raa"
