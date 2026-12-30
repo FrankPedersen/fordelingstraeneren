@@ -58,6 +58,8 @@ export interface MsSession {
    * giver ingen XP og ingen streak; den flytter hverken niveau eller Leitner-bunke og skriver ikke i svarloggen.
    */
   valgt?: Niveau;
+  /** Kun sammen med `valgt`: alle fire opgaver er "Find udspillet" (knapperne på sporets forside). */
+  kunUdspil?: boolean;
 }
 
 const todayOf = (saved: MsSaved, now: number) => dayOf(now, saved.settings.dayStartsAtHour);
@@ -87,9 +89,9 @@ export function trakUdspil(niveau: Niveau, seed: number, profil: Profil): boolea
   return mulberry32((seed ^ 0x6d2b79f5) >>> 0).int(k + 1) === k;
 }
 
-export function startMsSession(saved: MsSaved, now: number, seed: number, valgt?: Niveau): MsSession {
+export function startMsSession(saved: MsSaved, now: number, seed: number, valgt?: Niveau, kunUdspil = false): MsSession {
   return {
-    ...(valgt ? { valgt } : {}),
+    ...(valgt ? { valgt, ...(kunUdspil ? { kunUdspil } : {}) } : {}),
     seed,
     started: now,
     queue: valgt ? [] : repetitionsKoe(saved, todayOf(saved, now)).slice(0, REPETITIONER),
@@ -144,7 +146,7 @@ export function nextMsStep(session: MsSession, saved: MsSaved, now: number): { s
     queue = queue.slice(1);
   } else {
     const niveau = session.valgt ?? saved.level;
-    if (trakUdspil(niveau, seed, profil)) udspil = { niveau, seed };
+    if (session.kunUdspil || trakUdspil(niveau, seed, profil)) udspil = { niveau, seed };
     else opgave = lavNiveauOpgave(niveau, seed, profil);
     fase = 'niveau';
   }

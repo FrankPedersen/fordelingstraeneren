@@ -8,7 +8,7 @@ import { fund } from '../../sprog/fagord';
 import type { Svar } from '../model/dom';
 import { bogensOpgave, type SpilplanOpgave } from '../model/opgaver';
 import SpilplanScreen from '../ui/SpilplanScreen';
-import { BOG_TYPE, data, haandTekst, opgaveFra, opgaveRef, sporNavn, taet, visOpgave } from './hjaelp';
+import { BOG_TYPE, data, haandTekst, opgaveFra, opgaveRef, sporNavn, taet, visOpgave, visAlleHaender } from './hjaelp';
 
 /*
  * Accepttest 9 i SPEC-spilplan.md, trin 3: ingen dansk tekst på de engelske skærme; fagordstesten, bydeformstesten og
@@ -133,6 +133,7 @@ describe('Sproget på Spilplans skærme (accepttest 9, trin 3)', () => {
     setLang('en');
     const o = bogensOpgave(3, data());
     visOpgave(o, { svar: { farver: [3] } });
+    visAlleHaender();
     const tekst = taet(document.body.textContent);
     for (const h of [o.haender.nord, o.haender.syd, o.haender.vest, o.haender.oest]) {
       expect(tekst).toContain(haandTekst(h, 'en'));

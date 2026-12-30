@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLang } from '../../i18n';
 import ModspilScreen from './ModspilScreen';
@@ -25,6 +25,14 @@ describe('Vælg niveau på Modspils forside', () => {
     expect(screen.getByText('Niveau 1 valgt')).toBeTruthy();
     expect(localStorage.getItem('modspil:v1')).toBeNull();
   });
+
+  it('Find udspillet kan vælges alene: opgaven er øvelse 8, og intet skrives', async () => {
+    render(<ModspilScreen />);
+    fireEvent.click(screen.getByRole('button', { name: 'Find udspillet, niveau 2' }));
+    expect(screen.getByText('Niveau 2 valgt')).toBeTruthy();
+    await waitFor(() => expect(document.querySelector('[data-ovelse="find-udspil"]')).toBeTruthy(), { timeout: 20_000 });
+    expect(localStorage.getItem('modspil:v1')).toBeNull();
+  }, 30_000);
 
   it('findes på engelsk', () => {
     setLang('en');

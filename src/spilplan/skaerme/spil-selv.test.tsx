@@ -62,6 +62,15 @@ describe('Spil spillet selv', () => {
     expect(screen.getByText('Giver 5 XP, når spillet er spillet til ende. Intet andet gemmes.')).toBeTruthy();
   });
 
+  it('Vest og Øst er skjult i facit, til de vises', () => {
+    vis();
+    const bord = () => document.querySelector('.sp-alle')!;
+    expect(bord().querySelectorAll('.sp-skjult').length).toBe(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Vis alle fire hænder' }));
+    expect(bord().querySelectorAll('.sp-skjult').length).toBe(0);
+    expect(screen.getByRole('heading', { name: 'Alle fire hænder' })).toBeTruthy();
+  });
+
   it('spiller et helt spil, bedømmer kortene, giver XP én gang og kan spilles igen', async () => {
     const l = await loeser();
     const o = bogensOpgave(1, data());
