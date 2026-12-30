@@ -113,9 +113,9 @@ describe('Forsiden fra 1000 px (SPEC-forside-bred.md, del 2)', () => {
     }
   });
 
-  it('home-width er 1200px i :root og i tokens.json', () => {
-    expect(css).toMatch(/:root\s*\{[^}]*--home-width:\s*1200px;/);
-    expect(tokens.size.tokens.find((t) => t.name === 'home-width')?.value).toBe('1200px');
+  it('siden har sitets brede mål, og indholdet er 1152px (docs/DESIGN.md, Sidebredder)', () => {
+    expect(fs.readFileSync(`${cwd}/src/tokens.css`, 'utf8')).toMatch(/--sg-side-bred:\s*1200px;/);
+    expect(tokens.size.tokens.find((t) => t.name === 'wide-width')?.value).toBe('1152px');
   });
 
   it('under 1000 px er forsiden som i dag: uden for @media (min-width: 1000px) er home-groups kun display: contents', () => {
@@ -128,10 +128,10 @@ describe('Forsiden fra 1000 px (SPEC-forside-bred.md, del 2)', () => {
     }
   });
 
-  it('fra 1000 px: højst home-width med 32 px sidemargen, to lige brede kolonner med 24 px imellem (de fire grupper 2 × 2), og knappen i I dag mindst 280 px', () => {
-    expect(wideDecl('.screen.home')).toMatch(/max-width:\s*var\(--home-width\)/);
-    expect(wideDecl('.screen.home')).toMatch(/padding-left:\s*32px/);
-    expect(wideDecl('.screen.home')).toMatch(/padding-right:\s*32px/);
+  it('fra 1000 px: højst 1200 px med 24 px sidemargen, to lige brede kolonner med 24 px imellem (de fire grupper 2 × 2), og knappen i I dag mindst 280 px', () => {
+    expect(wideDecl('.screen.home')).toMatch(/max-width:\s*var\(--sg-side-bred\)/);
+    expect(wideDecl('.screen.home')).toMatch(/padding-left:\s*24px/);
+    expect(wideDecl('.screen.home')).toMatch(/padding-right:\s*24px/);
     expect(wideDecl('.home-groups')).toMatch(/display:\s*flex/);
     expect(wideDecl('.home-groups')).toMatch(/flex-wrap:\s*wrap/);
     expect(wideDecl('.home-groups')).toMatch(/gap:\s*24px/);
