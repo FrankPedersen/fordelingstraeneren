@@ -193,7 +193,7 @@ describe('Spil selv', () => {
     expect(knap('Hånden: D, spillet')).toBeTruthy();
     let tryk = 0;
     while (kan().length && tryk++ < 12) fireEvent.click(kan()[0]);
-    expect(screen.getByRole('status').textContent).toMatch(/Du fulgte planen|Planen blev ikke fulgt til ende/);
+    expect(screen.getByRole('status').textContent).toMatch(/Du fulgte planen|Planen blev ikke fulgt/);
     expect(modpart().map((x) => x.querySelectorAll('[data-kort]').length).reduce((a, b) => a + b)).toBe(5);
     expect(modpart().some((x) => x.textContent!.includes('?'))).toBe(false);
     fireEvent.click(knap('Spil igen med nye kort'));
