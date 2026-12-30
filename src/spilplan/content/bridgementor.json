@@ -801,8 +801,8 @@
       },
       "svar": "nej",
       "hvorfor": {
-       "da": "Modparten har 12 hp i alt, og Vests udspil viser ♥K, så Øst har højst 9.",
-       "en": "The defenders have 12 HCP in total, and West’s lead shows the ♥K, so East has at most 9."
+       "da": "Nord–Syds honnører og Vests ♥K fylder for meget til, at Øst kan have 13 hp.",
+       "en": "North–South’s honours and West’s ♥K take too much for East to have 13 HCP."
       },
       "betingelse": {
        "hvem": "E",
@@ -1046,8 +1046,8 @@
       },
       "svar": "nej",
       "hvorfor": {
-       "da": "Modparten har 15 hp, og Vests udspil viser ♠D, så Øst har højst 13.",
-       "en": "The defenders have 15 HCP, and West’s lead shows the ♠Q, so East has at most 13."
+       "da": "Nord–Syds honnører og Vests ♠D fylder for meget til, at Øst kan have 14 hp.",
+       "en": "North–South’s honours and West’s ♠Q take too much for East to have 14 HCP."
       },
       "betingelse": {
        "hvem": "E",
@@ -1503,8 +1503,8 @@
       },
       "svar": "nej",
       "hvorfor": {
-       "da": "Modparten har 12 hp, og Vests udspil viser ♠D, så Øst har højst 10.",
-       "en": "The defenders have 12 HCP, and West’s lead shows the ♠Q, so East has at most 10."
+       "da": "Nord–Syds honnører og Vests ♠D fylder for meget til, at Øst kan have 11 hp.",
+       "en": "North–South’s honours and West’s ♠Q take too much for East to have 11 HCP."
       },
       "betingelse": {
        "hvem": "E",

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { getLang, tx } from '../../../i18n';
 import { Info, InfoList } from '../../../ui/Info';
 import { SuitText } from '../../../ui/SuitText';
@@ -67,7 +68,7 @@ interface Props {
 
 function Dom({ rigtigt, children }: { rigtigt: boolean; children: string }) {
   return (
-    <p className="bm-dom" data-rigtigt={rigtigt}>
+    <p className="bm-dom" data-rigtigt={rigtigt} tabIndex={-1}>
       <span role="img" aria-label={rigtigt ? tx('Rigtigt', 'Right') : tx('Forkert', 'Wrong')}>
         {rigtigt ? '✓' : '✗'}
       </span>{' '}
@@ -81,8 +82,17 @@ export function Analysen({ analyse, svar, onSvar }: Props) {
   const udsagnSvaret = svar.udsagn.every((s) => s !== null);
   const facit = regnskabIAlt(analyse.regnskab);
   const art = analyse.regnskab.art;
+  const kort = useRef<HTMLElement>(null);
+  // Forsvinder den knap, der har fokus, går fokus til næste spørgsmål (ellers til den sidste dom).
+  useEffect(() => {
+    if (document.activeElement !== document.body || svar === null) return;
+    if (svar.udsagn.every((x) => x === null) && !svar.sprunget) return;
+    const domme = kort.current?.querySelectorAll<HTMLElement>('.bm-dom');
+    const naeste = kort.current?.querySelector<HTMLElement>('[data-naeste]') ?? domme?.[domme.length - 1];
+    naeste?.focus({ preventScroll: true });
+  }, [svar]);
   return (
-    <section className="card sp-sektion bm-analyse" aria-labelledby="bm-analyse" aria-live="polite">
+    <section ref={kort} className="card sp-sektion bm-analyse" aria-labelledby="bm-analyse" aria-live="polite">
       <div className="with-info">
         <h2 id="bm-analyse">{AT.titel()}</h2>
         <Info topic={AT.titel()}>
@@ -101,7 +111,7 @@ export function Analysen({ analyse, svar, onSvar }: Props) {
             }
             if (slut) return null;
             return (
-              <div key={i} className="bm-udsagn" role="group" aria-label={tekst(u.tekst)}>
+              <div key={i} className="bm-udsagn" data-naeste tabIndex={-1} role="group" aria-label={tekst(u.tekst)}>
                 <p>
                   <SuitText text={tekst(u.tekst)} />
                 </p>
@@ -122,7 +132,9 @@ export function Analysen({ analyse, svar, onSvar }: Props) {
           <h3>{AT.point()}</h3>
           {svar.hp === null ? (
             <>
-              <p>{AT.pointSpm()}</p>
+              <p data-naeste tabIndex={-1}>
+                {AT.pointSpm()}
+              </p>
               <Talpanel key="hp" onSvar={(hp) => onSvar({ ...svar, hp })} />
             </>
           ) : (
@@ -137,7 +149,9 @@ export function Analysen({ analyse, svar, onSvar }: Props) {
           <h3>{AT.regnskab()}</h3>
           {svar.regnskab === null ? (
             <>
-              <p>{art === 'sikre' ? AT.sikreSpm() : AT.taberSpm()}</p>
+              <p data-naeste tabIndex={-1}>
+                {art === 'sikre' ? AT.sikreSpm() : AT.taberSpm()}
+              </p>
               <Talpanel key="regnskab" onSvar={(regnskab) => onSvar({ ...svar, regnskab })} />
             </>
           ) : (

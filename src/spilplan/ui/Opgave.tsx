@@ -182,7 +182,7 @@ export function Talpanel({ onSvar }: { onSvar(tal: number): void }) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
       if (/^[0-9]$/.test(e.key)) tast(e.key);
       else if (e.key === 'Backspace') slet();
-      else if (e.key === 'Enter' && e.target === document.body) svar();
+      else if (e.key === 'Enter' && (e.target === document.body || (e.target as HTMLElement).tabIndex === -1)) svar();
       else return;
       e.preventDefault();
     };

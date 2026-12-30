@@ -36,6 +36,7 @@ describe('BridgeMentor: analysen', () => {
     udsagn('Øst har mindst fem spar.', 'Ja');
     expect(screen.getByText('2. Point')).toBeTruthy();
     expect(screen.queryByText('3. Regnskab')).toBeNull();
+    expect((document.activeElement as HTMLElement).textContent).toBe('Hvor mange hp har modparten?');
     tast('14');
     expect(document.body.textContent).toContain('Dit svar: 14. Nord–Syd har 24 hp, så modparten har 16.');
     expect(screen.queryByRole('radio', { name: /straks/ })).toBeNull();
