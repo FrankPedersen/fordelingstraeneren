@@ -13,15 +13,17 @@ export interface Trin {
   daek: boolean;
   /** Tages 2. hånds honnør med det billigste kort, der slår den, og dukkes, når intet kan (damen over knægten)? */
   billigst?: boolean;
+  /** Kun, når modspilleren efter 3. hånd har vist renonce; ellers springes trinet over. */
+  vedRenonce?: boolean;
 }
 
 export function planen(plan: string): Trin[] {
   return plan.split(',').map((del) => {
-    const m = /^([NS])(?:=([AKQJT2-9])|>([AKQJT-]))([!*]?)$/.exec(del);
+    const m = /^([NS])(?:=([AKQJT2-9])|>([AKQJT-]))([!*?]?)$/.exec(del);
     if (!m) throw new Error(`Ukendt trin: ${del}`);
     const fra = m[1] as Hand;
     if (m[2]) return { fra, ud: rankFromSymbol(m[2]), til: null, daek: m[4] === '!' };
-    return { fra, ud: 'lille', til: m[3] === '-' ? null : rankFromSymbol(m[3]), daek: m[4] === '!', billigst: m[4] === '*' };
+    return { fra, ud: 'lille', til: m[3] === '-' ? null : rankFromSymbol(m[3]), daek: m[4] === '!', billigst: m[4] === '*' || m[4] === '?', vedRenonce: m[4] === '?' };
   });
 }
 

@@ -55,8 +55,9 @@ export function renonce(s: PlayState, plads: 'W' | 'E'): boolean {
 }
 
 /**
- * Fulgte stikkene planens trin? Ligeværdige kort er lige gode, også esset og kongen på hver sin hånd, og småt fra begge
- * hænder og et topkort kan begynde i begge hænder. Når en modspiller ikke bekender, eller når kortet, der spilles mod,
+ * Fulgte stikkene planens trin? Ligeværdige kort på samme hånd er lige gode, og småt fra begge hænder og et topkort kan
+ * begynde i begge hænder. Topkortet skal komme fra planens hånd: esset før kongen i nr. 4 og damen før esset i nr. 14
+ * ødelægger resten af planen. Når en modspiller ikke bekender, eller når kortet, der spilles mod,
  * er blevet det højeste, er sittet kendt, og resten bedømmes kun på resultatet.
  */
 export function fulgtePlanen(plan: string, alle: readonly PlayedTrick[], fra: Haender): boolean {
@@ -75,8 +76,9 @@ export function fulgtePlanen(plan: string, alle: readonly PlayedTrick[], fra: Ha
       if (x.second === 0) return true;
       if (x.second > x.lead ? !equivalentCards(Math.max(...h[over]), h[over], tilbage).includes(x.third) : !lavt(over, x.third)) return false;
     } else if (trin.ud !== 'lille') {
-      const topkort = equivalentCards(trin.ud, [...h.N, ...h.S], tilbage);
-      if (!(topkort.includes(x.lead) && lavt(over, x.third)) && !(topkort.includes(x.third) && lavt(leder, x.lead))) return false;
+      const topkort = equivalentCards(trin.ud, h[trin.fra], tilbage);
+      const [toppet, andet] = leder === trin.fra ? [x.lead, x.third] : [x.third, x.lead];
+      if (!topkort.includes(toppet) || !lavt(makker(trin.fra), andet)) return false;
     } else if (trin.til === null) {
       if (!lavt(leder, x.lead) || !lavt(over, x.third)) return false;
     } else {

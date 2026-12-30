@@ -31,6 +31,24 @@
   font-size: 0.875rem;
 }
 
+/* Mærket ved de situationer, der kommer sjældent. */
+.un-sjaelden {
+  display: inline-block;
+  padding: var(--sg-space-xxs) var(--sg-space-md);
+  border-radius: var(--radius-pill);
+  background: var(--sg-primary-active);
+  color: var(--sg-on-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.un-maerket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-xs) var(--sg-space-md);
+}
+
 /* Kun under 600 px, hvor brødkrummen i topbjælken ikke viser forælderen (docs/DESIGN.md). */
 .un-tilbage {
   justify-self: start;
@@ -264,6 +282,8 @@
 
 .un-spilbar {
   align-items: center;
+  /* Seks kort på 44 px kan ikke være på én linje ved 320 px. */
+  flex-wrap: wrap;
 }
 
 .un-spilbar button {
@@ -659,6 +679,11 @@
 
   .un-forside > .un-side {
     grid-column: 2;
+  }
+
+  /* Kortene er lige høje; indholdet står øverst, også når det ene kort har en indledning. */
+  .un-flere > .card {
+    align-content: start;
   }
 
   /* De senere pakker: hele bredden, to ved siden af hinanden, når der er to. */
