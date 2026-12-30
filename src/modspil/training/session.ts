@@ -1,3 +1,4 @@
+import { fejlet } from '../../blanding/plan';
 import { dayOf } from '../../engine/dates';
 import { isDue, newItem, review } from '../../engine/leitner';
 import { mulberry32 } from '../../engine/rng';
@@ -30,6 +31,8 @@ export const NIVEAU_VINDUE = 20;
 export type MsFase = 'repetition' | 'niveau';
 
 export interface MsSession {
+  /** Dagens blanding: stoppets antal opgaver; ingen sessionspost og intet niveauflyt. */
+  antal?: number;
   seed: number;
   started: number;
   /** De forfaldne øvelser, der ikke er stillet endnu. */
@@ -89,6 +92,13 @@ export function trakUdspil(niveau: Niveau, seed: number, profil: Profil): boolea
   return mulberry32((seed ^ 0x6d2b79f5) >>> 0).int(k + 1) === k;
 }
 
+/** Dagens blanding: forfaldne øvelser, fejlede først, og ellers nye på niveauet. Øvelse 8 er ikke med (dens data hentes). */
+export function startMsBlanding(saved: MsSaved, now: number, seed: number, antal: number): MsSession {
+  const koe = repetitionsKoe(saved, todayOf(saved, now)).filter((key) => key !== UDSPIL_KEY);
+  const fejl = (key: string) => (saved.items[key] && fejlet(saved.items[key]) ? 0 : 1);
+  return { ...startMsSession(saved, now, seed), antal, queue: [...koe].sort((a, b) => fejl(a) - fejl(b)).slice(0, antal) };
+}
+
 export function startMsSession(saved: MsSaved, now: number, seed: number, valgt?: Niveau, kunUdspil = false): MsSession {
   return {
     ...(valgt ? { valgt, ...(kunUdspil ? { kunUdspil } : {}) } : {}),
@@ -115,6 +125,8 @@ function seedFor(s: MsSession): number {
 function finish(s: MsSession, saved: MsSaved, now: number): MsSaved {
   if (s.valgt) return saved;
   const day = todayOf(saved, now);
+  // Dagens blanding tæller dagen med i stimen, men er ikke en session.
+  if (s.antal) return { ...saved, streak: completeDay(saved.streak, day) };
   return {
     ...saved,
     streak: completeDay(saved.streak, day),
@@ -125,7 +137,7 @@ function finish(s: MsSession, saved: MsSaved, now: number): MsSaved {
 /** Næste opgave, eller status efter den sidste, der registrerer sessionen. */
 export function nextMsStep(session: MsSession, saved: MsSaved, now: number): { session: MsSession; saved: MsSaved } {
   if (session.done) return { session, saved };
-  if (session.count >= ANTAL_OPGAVER) {
+  if (session.count >= (session.antal ?? ANTAL_OPGAVER)) {
     return { session: { ...session, opgave: null, udspil: null, done: true, shownAt: now }, saved: finish(session, saved, now) };
   }
   const profil = profilAf(saved);
@@ -146,7 +158,7 @@ export function nextMsStep(session: MsSession, saved: MsSaved, now: number): { s
     queue = queue.slice(1);
   } else {
     const niveau = session.valgt ?? saved.level;
-    if (session.kunUdspil || trakUdspil(niveau, seed, profil)) udspil = { niveau, seed };
+    if (session.kunUdspil || (!session.antal && trakUdspil(niveau, seed, profil))) udspil = { niveau, seed };
     else opgave = lavNiveauOpgave(niveau, seed, profil);
     fase = 'niveau';
   }
@@ -187,7 +199,8 @@ export function answerMsTask(s: MsSession, saved: MsSaved, svar: Svar, now: numb
     items: reviewOvelse(saved.items, o.ovelse, rigtigt, ms, today, now),
     answers: [...(saved.answers ?? []), entry].slice(-ANSWER_LOG_SIZE),
   };
-  if (s.fase === 'niveau') {
+  // Dagens blanding flytter ikke niveauet.
+  if (s.fase === 'niveau' && !s.antal) {
     const { level, log } = nextLevel({ level: saved.level, log: saved.levelLog }, rigtigt ? 1 : 0);
     next = { ...next, level, levelLog: log };
   }

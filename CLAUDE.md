@@ -113,6 +113,8 @@ Valg, hvor SPEC.md er åben. Spørg, før du ændrer dem.
 
 **Tandhjul og Dine data** (Franks valg 30. december 2026; grenen `claude/tandhjul-dine-data`): indstillinger ligger bag tandhjulet (`src/ui/Tandhjul.tsx`) på fire trænere, og sikkerhedskopien er én side, `#dine-data` (`src/app/dineData.ts`, `screens/DataScreen.tsx`); se SPEC.md, "Indstillinger og Dine data". De gamle Chrome-scripts i `scripts/tjek-*.mjs` bruger stadig de gamle adresser og knapper de steder, de rører Indstillinger.
 
+- **Dagens blanding** (docs/specs/SPEC-dagens-blanding.md, 30. december 2026): `src/blanding/` (`plan.ts` deler formatet `blanding:v1` med Forsidens `assets/blanding.js` og Konventionstrænerens `traener.html`; ændres det, rettes alle tre). Sporenes sessioner har feltet `antal`/`blanding` til et kort stop, som ikke tæller som session.
+
 ## Farvebehandling
 
 Et nyt, selvstændigt spor på grenen `farvebehandling` (den nuværende app er tagget `v1-fordeling`). **[SPEC-farvebehandling.md](SPEC-farvebehandling.md) beskriver sporet.** Fordelingssporets adfærd, data og udseende må ikke ændres, SPEC.md røres ikke, og eksisterende kode må kun berøres de steder, specens tabel nævner. Kræver noget alligevel en ændring i eksisterende kode, så spørg først. Undtagelse: sprog (engelsk) og ⓘ-hjælp i hele appen, som Frank valgte for begge spor (5. oktober 2026).

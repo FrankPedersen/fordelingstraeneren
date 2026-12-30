@@ -34,6 +34,8 @@ export type PrStep =
   | { kind: 'status' };
 
 export interface PrSession {
+  /** Dagens blanding: stoppet er så mange opvarmningskort, og intet andet. */
+  blanding?: number;
   seed: number;
   started: number;
   phase: PrPhase;
@@ -97,6 +99,8 @@ function enter(s: PrSession, phase: PrPhase, now: number): PrSession {
 function finish(s: PrSession, saved: PrSaved, now: number): PrSaved {
   if (s.chosen) return saved;
   const day = todayOf(saved, now);
+  // Dagens blanding tæller dagen med i stimen, men er ikke en session.
+  if (s.blanding) return { ...saved, streak: completeDay(saved.streak, day) };
   return {
     ...saved,
     streak: completeDay(saved.streak, day),
@@ -114,7 +118,11 @@ function finish(s: PrSession, saved: PrSaved, now: number): PrSaved {
 export function nextPrStep(session: PrSession, saved: PrSaved, now: number): { session: PrSession; saved: PrSaved } {
   let s = session;
   const elapsed = () => now - s.phaseStarted;
-  if (s.phase === 'warmup' && (elapsed() >= PR_PHASE_MS.warmup || !s.queue.length)) s = enter(s, 'sum', now);
+  if (s.blanding && !s.queue.length && s.phase !== 'status') {
+    s = enter(s, 'status', now);
+    return { session: { ...s, step: { kind: 'status' }, shownAt: now }, saved: finish(s, saved, now) };
+  }
+  if (s.phase === 'warmup' && !s.blanding && (elapsed() >= PR_PHASE_MS.warmup || !s.queue.length)) s = enter(s, 'sum', now);
   if (s.phase === 'sum' && elapsed() >= PR_PHASE_MS.sum) s = enter(s, 'level', now);
   if (
     s.phase === 'level' &&

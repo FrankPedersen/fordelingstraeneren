@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatDecimal, formatInt } from '../../engine/format';
 import { randomSeed } from '../../engine/rng';
@@ -23,6 +23,8 @@ interface SessionProps {
   chosen?: Level;
   /** Samme niveau igen. */
   onAgain?(): void;
+  /** Dagens blanding: kun disse kort, og status tegnes af blandingen. */
+  blanding?: { koe: string[]; slut(ok: number, total: number): ReactNode };
 }
 
 const SESSION_MS = PR_PHASE_MS.warmup + PR_PHASE_MS.sum + PR_PHASE_MS.level + PR_PHASE_MS.status;
@@ -30,10 +32,11 @@ const SESSION_MS = PR_PHASE_MS.warmup + PR_PHASE_MS.sum + PR_PHASE_MS.level + PR
 type Result = { kind: 'deck'; ok: boolean; xp: number } | { kind: 'task'; answer: PointAnswer; graded: Graded };
 
 /** Den daglige session: opvarmning, regnestykket, niveau og status. Status registrerer sessionen og streaken. */
-export function Session({ saved, update, onExit, chosen, onAgain }: SessionProps) {
+export function Session({ saved, update, onExit, chosen, onAgain, blanding }: SessionProps) {
   const [session, setSession] = useState<PrSession>(() => {
     const now = Date.now();
-    return nextPrStep(startPrSession(saved, now, randomSeed(), chosen), saved, now).session;
+    const s = startPrSession(saved, now, randomSeed(), chosen);
+    return nextPrStep(blanding ? { ...s, queue: blanding.koe, blanding: blanding.koe.length, boss: false } : s, saved, now).session;
   });
   const [result, setResult] = useState<Result | null>(null);
   const [levelBefore] = useState(saved.level);
@@ -48,6 +51,7 @@ export function Session({ saved, update, onExit, chosen, onAgain }: SessionProps
     setSession(r.session);
   }
 
+  if (step.kind === 'status' && blanding) return <>{blanding.slut(session.correct, session.total)}</>;
   if (step.kind === 'status' && chosen) {
     return (
       <section className="card" aria-labelledby="pr-status">
@@ -133,7 +137,7 @@ export function Session({ saved, update, onExit, chosen, onAgain }: SessionProps
       />
     );
   }
-  const progress = chosen ? (100 * session.levelTasks) / CHOSEN_TASKS : Math.min(100, (100 * (now - session.started)) / SESSION_MS);
+  const progress = blanding ? (100 * session.total) / Math.max(1, blanding.koe.length) : chosen ? (100 * session.levelTasks) / CHOSEN_TASKS : Math.min(100, (100 * (now - session.started)) / SESSION_MS);
   return (
     <div className="pr-session">
       <div className="session-bar">

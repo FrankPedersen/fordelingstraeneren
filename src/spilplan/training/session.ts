@@ -40,6 +40,8 @@ export function sessionensTyper(valg: SpValg, seed: number): OpgaveNr[] {
 }
 
 export interface SpSession {
+  /** Dagens blanding: stoppets antal opgaver; kun gentagelser og ingen sessionspost. */
+  antal?: number;
   valg: SpValg;
   seed: number;
   started: number;
@@ -64,6 +66,17 @@ const todayOf = (saved: SpSaved, now: number) => dayOf(now, saved.settings.daySt
 /** Antallet af forfaldne poster i bunken i dag (forsidens "N til repetition" og appens forside). */
 export function forfaldne(saved: SpSaved, today: string): number {
   return Object.values(saved.items).filter((item) => isDue(item, today)).length;
+}
+
+/** Dagens blanding: de ældste forfaldne poster, højst `antal`. */
+export function startSpBlanding(saved: SpSaved, now: number, seed: number, antal: number): SpSession {
+  const today = todayOf(saved, now);
+  const typer = Object.entries(saved.items)
+    .filter(([key, item]) => fraPostNoegle(key) && isDue(item, today))
+    .sort(([a, x], [b, y]) => x.due.localeCompare(y.due) || a.localeCompare(b))
+    .slice(0, antal)
+    .map(([key]) => fraPostNoegle(key)!.nr);
+  return { ...startSpSession('dagens', now, seed), typer, antal: typer.length };
 }
 
 export function startSpSession(valg: SpValg, now: number, seed: number): SpSession {
@@ -126,6 +139,8 @@ function udenForaeldede(saved: SpSaved, data: Datasaet): SpSaved {
 /** Registrerer sessionen og streaken, når status vises. */
 function finish(s: SpSession, saved: SpSaved, now: number): SpSaved {
   const day = todayOf(saved, now);
+  // Dagens blanding tæller dagen med i stimen, men er ikke en session.
+  if (s.antal !== undefined) return { ...saved, streak: completeDay(saved.streak, day) };
   const record = {
     day,
     ms: Math.max(0, now - s.started),
@@ -143,7 +158,7 @@ function finish(s: SpSession, saved: SpSaved, now: number): SpSaved {
 export function nextSpStep(session: SpSession, saved: SpSaved, data: Datasaet, now: number): { session: SpSession; saved: SpSaved } {
   if (session.done) return { session, saved };
   if (session.count === 0) saved = udenForaeldede(saved, data);
-  if (session.count >= ANTAL_OPGAVER) {
+  if (session.count >= (session.antal ?? ANTAL_OPGAVER)) {
     return { session: { ...session, opgave: null, done: true, shownAt: now }, saved: finish(session, saved, now) };
   }
   const type = session.typer[session.count];
@@ -151,7 +166,7 @@ export function nextSpStep(session: SpSession, saved: SpSaved, data: Datasaet, n
   let opgave: SpilplanOpgave;
   let key: string | null = null;
   const spil = type === 0 ? null : BOGENS_SPIL[type];
-  if (spil !== null && !saved.bogensSpil.includes(spil) && !session.vist.includes(bogNoegle(spil))) {
+  if (session.antal === undefined && spil !== null && !saved.bogensSpil.includes(spil) && !session.vist.includes(bogNoegle(spil))) {
     opgave = bogensOpgave(type as 1 | 2 | 3, data);
     key = bogNoegle(spil);
   } else {

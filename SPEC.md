@@ -229,6 +229,10 @@ En session varer 5 minutter og sammensættes automatisk af motoren. Timeren er b
 - **Interleaving:** højst 2 opgaver af samme type i træk uden for lynrunden.
 - **Hyperkorrektion:** et svar markeret "sikker", som var forkert, gentages sidst i samme session.
 
+## Dagens blanding
+
+Sitets forside kan starte et kort pas på tværs af trænerne. Stoppene i appen står på `#blanding` og læser dagens plan i `blanding:v1`; se docs/specs/SPEC-dagens-blanding.md.
+
 ## Gamification
 
 Spilmekanikken er selve stoffet: albummets grader er hyppighederne, og niveauerne er graderne.
