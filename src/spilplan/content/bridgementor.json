@@ -140,7 +140,77 @@
     "anden": 1,
     "af": 400
    },
-   "fordeling": "N:7.862.A643.98542 KQJT5.3.T987.AJT A643.AKQJ5.K5.K3 982.T974.QJ2.Q76"
+   "fordeling": "N:7.862.A643.98542 KQJT5.3.T987.AJT A643.AKQJ5.K5.K3 982.T974.QJ2.Q76",
+   "analyse": {
+    "meldtekst": {
+     "da": "Øst har meldt 2♠ ind.",
+     "en": "East overcalled 2♠."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Modparten har seks trumfer.",
+       "en": "The defenders have six trumps."
+      },
+      "svar": "nej",
+      "hvorfor": {
+       "da": "Nord–Syd har otte hjerter, så modparten har fem.",
+       "en": "North–South have eight hearts, so the defenders have five."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "H",
+       "min": 6,
+       "max": 6
+      }
+     },
+     {
+      "tekst": {
+       "da": "Vest har ♣E.",
+       "en": "West has the ♣A."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "♣E kan sidde hos begge. Lidt oftere hos Vest, fordi Øst har mange spar.",
+       "en": "Either defender can have the ♣A. West is a little more likely, because East has many spades."
+      },
+      "betingelse": {
+       "hvem": "W",
+       "kort": "CA"
+      }
+     },
+     {
+      "tekst": {
+       "da": "Øst har mindst fem spar.",
+       "en": "East has at least five spades."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "En indmelding lover mindst fem kort i farven.",
+       "en": "An overcall promises at least five cards in the suit."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "farve": "S",
+       "min": 5
+      }
+     }
+    ],
+    "hp": 16,
+    "regnskab": {
+     "art": "tabere",
+     "farver": {
+      "S": 3,
+      "H": 0,
+      "D": 0,
+      "C": 2
+     },
+     "hvorfor": {
+      "da": "Spar: esset vinder, de tre andre taber. Klør: begge taber. 4♥ tåler tre tabere, så to skal væk.",
+      "en": "Spades: the ace wins, the other three lose. Clubs: both lose. 4♥ can afford three losers, so two must go."
+     }
+    }
+   }
   },
   {
    "id": "b02",
@@ -278,7 +348,78 @@
     "anden": 0,
     "af": 400
    },
-   "fordeling": "N:954.K62.4.Q86542 T76.9873.KT9.KJ9 AKQJ8.A5.A862.73 32.QJT4.QJ753.AT"
+   "fordeling": "N:954.K62.4.Q86542 T76.9873.KT9.KJ9 AKQJ8.A5.A862.73 32.QJT4.QJ753.AT",
+   "analyse": {
+    "meldtekst": {
+     "da": "Modparten har ikke meldt.",
+     "en": "The defenders did not bid."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Modparten har fem trumfer.",
+       "en": "The defenders have five trumps."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "Nord–Syd har otte spar, så modparten har fem.",
+       "en": "North–South have eight spades, so the defenders have five."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "S",
+       "min": 5,
+       "max": 5
+      }
+     },
+     {
+      "tekst": {
+       "da": "Trumferne sidder 3-2.",
+       "en": "The trumps break 3-2."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "3-2 er det mest sandsynlige, omkring to ud af tre. 4-1 og 5-0 findes også.",
+       "en": "3-2 is the most likely, about two times in three. 4-1 and 5-0 also happen."
+      },
+      "betingelse": {
+       "hvem": "W",
+       "farve": "S",
+       "min": 2,
+       "max": 3
+      }
+     },
+     {
+      "tekst": {
+       "da": "Øst har ♣E.",
+       "en": "East has the ♣A."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "Ingen har meldt, så ♣E kan sidde hos begge, cirka lige ofte.",
+       "en": "Nobody has bid, so either defender can have the ♣A, about equally often."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "kort": "CA"
+      }
+     }
+    ],
+    "hp": 17,
+    "regnskab": {
+     "art": "tabere",
+     "farver": {
+      "S": 0,
+      "H": 0,
+      "D": 3,
+      "C": 2
+     },
+     "hvorfor": {
+      "da": "Ruder: esset vinder, de tre andre taber. Klør: begge taber. 4♠ tåler tre tabere, så to skal væk.",
+      "en": "Diamonds: the ace wins, the other three lose. Clubs: both lose. 4♠ can afford three losers, so two must go."
+     }
+    }
+   }
   },
   {
    "id": "b03",
@@ -419,7 +560,78 @@
     "anden": 136,
     "af": 400
    },
-   "fordeling": "N:82.754.AJT98.K62 T76.T96.K42.QT53 A54.AK3.Q765.A84 KQJ93.QJ82.3.J97"
+   "fordeling": "N:82.754.AJT98.K62 T76.T96.K42.QT53 A54.AK3.Q765.A84 KQJ93.QJ82.3.J97",
+   "analyse": {
+    "meldtekst": {
+     "da": "Syd har vist 15–17 hp.",
+     "en": "South showed 15–17 HCP."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Vest har fem spar.",
+       "en": "West has five spades."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "Vests ♠K tyder på længde, men 4-4 og 5-3 er begge mulige.",
+       "en": "West’s ♠K suggests length, but 4-4 and 5-3 are both possible."
+      },
+      "betingelse": {
+       "hvem": "W",
+       "farve": "S",
+       "min": 5,
+       "max": 5
+      }
+     },
+     {
+      "tekst": {
+       "da": "Modparten har otte spar.",
+       "en": "The defenders have eight spades."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "Nord–Syd har fem spar, så modparten har otte.",
+       "en": "North–South have five spades, so the defenders have eight."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "S",
+       "min": 8,
+       "max": 8
+      }
+     },
+     {
+      "tekst": {
+       "da": "Øst har ♦K.",
+       "en": "East has the ♦K."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "♦K kan sidde hos begge. Udspillet i spar siger intet sikkert om ruderne.",
+       "en": "Either defender can have the ♦K. The spade lead says nothing certain about diamonds."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "kort": "DK"
+      }
+     }
+    ],
+    "hp": 15,
+    "regnskab": {
+     "art": "sikre",
+     "farver": {
+      "S": 1,
+      "H": 2,
+      "D": 1,
+      "C": 2
+     },
+     "hvorfor": {
+      "da": "Spar 1, hjerter 2, ruder 1 og klør 2. Der mangler tre stik til 3NT.",
+      "en": "Spades 1, hearts 2, diamonds 1 and clubs 2. Three more tricks are needed for 3NT."
+     }
+    }
+   }
   },
   {
    "id": "b04",
@@ -560,7 +772,77 @@
     "anden": 231,
     "af": 400
    },
-   "fordeling": "N:K43.52.K72.AJT98 T87.T96.JT85.K32 AJ5.A74.AQ64.Q65 Q962.KQJ83.93.74"
+   "fordeling": "N:K43.52.K72.AJT98 T87.T96.JT85.K32 AJ5.A74.AQ64.Q65 Q962.KQJ83.93.74",
+   "analyse": {
+    "meldtekst": {
+     "da": "Syd har vist 15–17 hp.",
+     "en": "South showed 15–17 HCP."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Øst har ♣K.",
+       "en": "East has the ♣K."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "♣K sidder hos en af dem, og det kan ikke ses hvem.",
+       "en": "One of the defenders has the ♣K, and there is no telling which."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "kort": "CK"
+      }
+     },
+     {
+      "tekst": {
+       "da": "Øst har mindst 13 hp.",
+       "en": "East has at least 13 HCP."
+      },
+      "svar": "nej",
+      "hvorfor": {
+       "da": "Modparten har 12 hp i alt, og Vests udspil viser ♥K, så Øst har højst 9.",
+       "en": "The defenders have 12 HCP in total, and West’s lead shows the ♥K, so East has at most 9."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "hp": true,
+       "min": 13
+      }
+     },
+     {
+      "tekst": {
+       "da": "Modparten har ni hjerter.",
+       "en": "The defenders have nine hearts."
+      },
+      "svar": "nej",
+      "hvorfor": {
+       "da": "Nord–Syd har fem hjerter, så modparten har otte.",
+       "en": "North–South have five hearts, so the defenders have eight."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "H",
+       "min": 9,
+       "max": 9
+      }
+     }
+    ],
+    "hp": 12,
+    "regnskab": {
+     "art": "sikre",
+     "farver": {
+      "S": 2,
+      "H": 1,
+      "D": 3,
+      "C": 1
+     },
+     "hvorfor": {
+      "da": "Spar 2, hjerter 1, ruder 3 og klør 1. Der mangler to stik til 3NT.",
+      "en": "Spades 2, hearts 1, diamonds 3 and clubs 1. Two more tricks are needed for 3NT."
+     }
+    }
+   }
   },
   {
    "id": "b05",
@@ -716,7 +998,79 @@
     "anden": 3,
     "af": 400
    },
-   "fordeling": "N:743.QJT92.A52.64 8.8743.QT97.KQ72 AK2.AK.8643.A985 QJT965.65.KJ.JT3"
+   "fordeling": "N:743.QJT92.A52.64 8.8743.QT97.KQ72 AK2.AK.8643.A985 QJT965.65.KJ.JT3",
+   "analyse": {
+    "meldtekst": {
+     "da": "Syd har vist 18–19 hp.",
+     "en": "South showed 18–19 HCP."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Modparten har seks hjerter.",
+       "en": "The defenders have six hearts."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "Nord–Syd har syv hjerter, så modparten har seks.",
+       "en": "North–South have seven hearts, so the defenders have six."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "H",
+       "min": 6,
+       "max": 6
+      }
+     },
+     {
+      "tekst": {
+       "da": "Hjerterne sidder 3-3.",
+       "en": "The hearts break 3-3."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "3-3 sker i cirka en tredjedel af tilfældene, og 4-2 er mere sandsynligt.",
+       "en": "3-3 happens about one time in three, and 4-2 is more likely."
+      },
+      "betingelse": {
+       "hvem": "W",
+       "farve": "H",
+       "min": 3,
+       "max": 3
+      }
+     },
+     {
+      "tekst": {
+       "da": "Øst har mindst 14 hp.",
+       "en": "East has at least 14 HCP."
+      },
+      "svar": "nej",
+      "hvorfor": {
+       "da": "Modparten har 15 hp, og Vests udspil viser ♠D, så Øst har højst 13.",
+       "en": "The defenders have 15 HCP, and West’s lead shows the ♠Q, so East has at most 13."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "hp": true,
+       "min": 14
+      }
+     }
+    ],
+    "hp": 15,
+    "regnskab": {
+     "art": "sikre",
+     "farver": {
+      "S": 2,
+      "H": 5,
+      "D": 1,
+      "C": 1
+     },
+     "hvorfor": {
+      "da": "Der er ni stik, men hjerterne skal nås: forbindelserne er problemet.",
+      "en": "There are nine tricks, but the hearts must be reached: entries are the problem."
+     }
+    }
+   }
   },
   {
    "id": "b06",
@@ -871,7 +1225,80 @@
     "anden": 7,
     "af": 400
    },
-   "fordeling": "N:843.742.KQJ92.42 7.KQ95.7543.KQ97 AK5.A863.AT.A653 QJT962.JT.86.JT8"
+   "fordeling": "N:843.742.KQJ92.42 7.KQ95.7543.KQ97 AK5.A863.AT.A653 QJT962.JT.86.JT8",
+   "analyse": {
+    "meldtekst": {
+     "da": "Syd har vist 18–19 hp.",
+     "en": "South showed 18–19 HCP."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Ruderne sidder 3-3.",
+       "en": "The diamonds break 3-3."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "3-3 sker i cirka en tredjedel af tilfældene, og 4-2 er mere sandsynligt.",
+       "en": "3-3 happens about one time in three, and 4-2 is more likely."
+      },
+      "betingelse": {
+       "hvem": "W",
+       "farve": "D",
+       "min": 3,
+       "max": 3
+      }
+     },
+     {
+      "tekst": {
+       "da": "Modparten har seks ruder.",
+       "en": "The defenders have six diamonds."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "Nord–Syd har syv ruder, så modparten har seks.",
+       "en": "North–South have seven diamonds, so the defenders have six."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "D",
+       "min": 6,
+       "max": 6
+      }
+     },
+     {
+      "tekst": {
+       "da": "Modparten har syv spar.",
+       "en": "The defenders have seven spades."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "Nord–Syd har seks spar, så modparten har syv.",
+       "en": "North–South have six spades, so the defenders have seven."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "S",
+       "min": 7,
+       "max": 7
+      }
+     }
+    ],
+    "hp": 15,
+    "regnskab": {
+     "art": "sikre",
+     "farver": {
+      "S": 2,
+      "H": 1,
+      "D": 5,
+      "C": 1
+     },
+     "hvorfor": {
+      "da": "Der er ni stik, men ruderne skal nås: forbindelserne er problemet.",
+      "en": "There are nine tricks, but the diamonds must be reached: entries are the problem."
+     }
+    }
+   }
   },
   {
    "id": "b07",
@@ -1029,7 +1456,78 @@
     "anden": 216,
     "af": 400
    },
-   "fordeling": "N:A6.KQ65.AJ72.853 T52.873.Q8653.T6 K3.AJT94.KT4.K72 QJ9874.2.9.AQJ94"
+   "fordeling": "N:A6.KQ65.AJ72.853 T52.873.Q8653.T6 K3.AJT94.KT4.K72 QJ9874.2.9.AQJ94",
+   "analyse": {
+    "meldtekst": {
+     "da": "Vest har meldt 2♣ ind.",
+     "en": "West overcalled 2♣."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Modparten har fem trumfer.",
+       "en": "The defenders have five trumps."
+      },
+      "svar": "nej",
+      "hvorfor": {
+       "da": "Nord–Syd har ni hjerter, så modparten har fire.",
+       "en": "North–South have nine hearts, so the defenders have four."
+      },
+      "betingelse": {
+       "hvem": "modpart",
+       "farve": "H",
+       "min": 5,
+       "max": 5
+      }
+     },
+     {
+      "tekst": {
+       "da": "Vest har mindst fem klør.",
+       "en": "West has at least five clubs."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "En indmelding lover mindst fem kort i farven.",
+       "en": "An overcall promises at least five cards in the suit."
+      },
+      "betingelse": {
+       "hvem": "W",
+       "farve": "C",
+       "min": 5
+      }
+     },
+     {
+      "tekst": {
+       "da": "Øst har mindst 11 hp.",
+       "en": "East has at least 11 HCP."
+      },
+      "svar": "nej",
+      "hvorfor": {
+       "da": "Modparten har 12 hp, og Vests udspil viser ♠D, så Øst har højst 10.",
+       "en": "The defenders have 12 HCP, and West’s lead shows the ♠Q, so East has at most 10."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "hp": true,
+       "min": 11
+      }
+     }
+    ],
+    "hp": 12,
+    "regnskab": {
+     "art": "tabere",
+     "farver": {
+      "S": 0,
+      "H": 0,
+      "D": 1,
+      "C": 3
+     },
+     "hvorfor": {
+      "da": "Ruder: damen er en taber. Klør: alle tre taber, hvis honnørerne sidder værst. 4♥ tåler tre tabere, så en skal væk.",
+      "en": "Diamonds: the queen is a loser. Clubs: all three lose if the honours lie badly. 4♥ can afford three losers, so one must go."
+     }
+    }
+   }
   },
   {
    "id": "b08",
@@ -1190,7 +1688,75 @@
     "anden": 264,
     "af": 400
    },
-   "fordeling": "N:KQ65.A4.K75.AJ83 7.862.AQJT3.7652 AJT94.K3.862.KT4 832.QJT975.94.Q9"
+   "fordeling": "N:KQ65.A4.K75.AJ83 7.862.AQJT3.7652 AJT94.K3.862.KT4 832.QJT975.94.Q9",
+   "analyse": {
+    "meldtekst": {
+     "da": "Øst har meldt 2♦ ind (naturligt).",
+     "en": "East overcalled 2♦ (natural)."
+    },
+    "udsagn": [
+     {
+      "tekst": {
+       "da": "Øst har ♦E.",
+       "en": "East has the ♦A."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "Det er sandsynligt, fordi Øst har meldt ruder, men Vest kan også have ♦E.",
+       "en": "It is likely, since East bid diamonds, but West can have the ♦A too."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "kort": "DA"
+      }
+     },
+     {
+      "tekst": {
+       "da": "Vest har ♣D.",
+       "en": "West has the ♣Q."
+      },
+      "svar": "ukendt",
+      "hvorfor": {
+       "da": "♣D kan sidde hos begge. Lidt oftere hos Vest, fordi Øst har mange ruder.",
+       "en": "Either defender can have the ♣Q. West is a little more likely, because East has many diamonds."
+      },
+      "betingelse": {
+       "hvem": "W",
+       "kort": "CQ"
+      }
+     },
+     {
+      "tekst": {
+       "da": "Øst har mindst fem ruder.",
+       "en": "East has at least five diamonds."
+      },
+      "svar": "ja",
+      "hvorfor": {
+       "da": "En indmelding lover mindst fem kort i farven.",
+       "en": "An overcall promises at least five cards in the suit."
+      },
+      "betingelse": {
+       "hvem": "E",
+       "farve": "D",
+       "min": 5
+      }
+     }
+    ],
+    "hp": 12,
+    "regnskab": {
+     "art": "tabere",
+     "farver": {
+      "S": 0,
+      "H": 0,
+      "D": 3,
+      "C": 1
+     },
+     "hvorfor": {
+      "da": "Ruder: alle tre taber, hvis honnørerne sidder værst. Klør: damen er en taber. 4♠ tåler tre tabere, så en skal væk.",
+      "en": "Diamonds: all three lose if the honours lie badly. Clubs: the queen is a loser. 4♠ can afford three losers, so one must go."
+     }
+    }
+   }
   }
  ]
 }

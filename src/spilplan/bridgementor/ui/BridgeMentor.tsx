@@ -20,6 +20,7 @@ import { kortTekst } from '../../spil/tekster';
 import type { SpSaved } from '../../storage';
 import { Felter } from '../../ui/Felter';
 import { flyvKort } from '../../../ui/flyvKort';
+import { AT, Analysen, analyseSlut, rigtige, tomtSvar, type AnalyseSvar } from './Analysen';
 import { Vifte } from './Vifte';
 import {
   MAX_STOP, PARNAVNE, SPIL, XP_LOEST, afslut, begynd, forbi, modspillet, somHelt, stopFor, tomtBm,
@@ -231,6 +232,7 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
   const [koe] = useState<Koe>(() => lavKoe(loeser));
   const [fase, setFase] = useState<'plan' | 'spil'>('plan');
   const [planValg, setPlanValg] = useState<number | null>(null);
+  const [analyse, setAnalyse] = useState<AnalyseSvar>(() => tomtSvar(p.analyse));
   const [hjaelp, setHjaelp] = useState(true);
   const [parti, setParti] = useState<Parti>(() => begynd(p));
   const [stops, setStops] = useState<StopNote[]>([]);
@@ -348,7 +350,7 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
         ))}
       </div>
       <p>
-        <SuitText text={tekst(p.meldtekst)} />
+        <SuitText text={tekst(analyseSlut(analyse) ? p.meldtekst : p.analyse.meldtekst)} />
       </p>
     </section>
   );
@@ -400,27 +402,30 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
         {fase === 'plan' ? (
           <>
             {meld}
-            <section className="card sp-sektion" aria-labelledby="bm-plan">
-              <span className="eyebrow">{`${BM.nr(nr)} · ${niveauNavn(p.niveau)}`}</span>
-              <h2 id="bm-plan">{BM.planSpm()}</h2>
-              <div className="bm-valg" role="radiogroup" aria-label={BM.plan()}>
-                {p.planer.map((t, i) => (
-                  <button key={i} type="button" role="radio" aria-checked={planValg === i} className="bm-svar" onClick={() => setPlanValg(i)}>
-                    <SuitText text={tekst(t)} />
-                  </button>
-                ))}
-              </div>
-              <div className="bm-valg bm-hjaelp" role="radiogroup" aria-label={tx('Hjælp', 'Help')}>
-                {[true, false].map((h) => (
-                  <button key={String(h)} type="button" role="radio" aria-checked={hjaelp === h} className="bm-svar" onClick={() => setHjaelp(h)}>
-                    {h ? BM.hjaelpValg() : BM.udenValg()}
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="btn primary wide" disabled={planValg === null} onClick={() => setFase('spil')}>
-                {BM.start()}
-              </button>
-            </section>
+            <Analysen analyse={p.analyse} svar={analyse} onSvar={setAnalyse} />
+            {analyseSlut(analyse) && (
+              <section className="card sp-sektion" aria-labelledby="bm-plan">
+                <span className="eyebrow">{`${BM.nr(nr)} · ${niveauNavn(p.niveau)}`}</span>
+                <h2 id="bm-plan">{BM.planSpm()}</h2>
+                <div className="bm-valg" role="radiogroup" aria-label={BM.plan()}>
+                  {p.planer.map((t, i) => (
+                    <button key={i} type="button" role="radio" aria-checked={planValg === i} className="bm-svar" onClick={() => setPlanValg(i)}>
+                      <SuitText text={tekst(t)} />
+                    </button>
+                  ))}
+                </div>
+                <div className="bm-valg bm-hjaelp" role="radiogroup" aria-label={tx('Hjælp', 'Help')}>
+                  {[true, false].map((h) => (
+                    <button key={String(h)} type="button" role="radio" aria-checked={hjaelp === h} className="bm-svar" onClick={() => setHjaelp(h)}>
+                      {h ? BM.hjaelpValg() : BM.udenValg()}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" className="btn primary wide" disabled={planValg === null} onClick={() => setFase('spil')}>
+                  {BM.start()}
+                </button>
+              </section>
+            )}
           </>
         ) : (
           <>
@@ -474,7 +479,7 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
                 )}
               </section>
             )}
-            {faerdig && <Facit p={p} s={s} planValg={planValg!} stops={stops} />}
+            {faerdig && <Facit p={p} s={s} planValg={planValg!} stops={stops} analyse={analyse} />}
             {(faerdig || fejl) && (
               <div className="sp-handlinger">
                 {faerdig && !fejl && (
@@ -494,7 +499,7 @@ function Forsoeg({ p, nr, loeser, onSlut, onIgen, onNaeste }: ForsoegProps) {
   );
 }
 
-function Facit({ p, s, planValg, stops }: { p: Spil; s: Parti['s']; planValg: number; stops: StopNote[] }) {
+function Facit({ p, s, planValg, stops, analyse }: { p: Spil; s: Parti['s']; planValg: number; stops: StopNote[]; analyse: AnalyseSvar }) {
   const trumf = s.trumf;
   const udspil: { spiller: Spiller; kort: Kort }[] = [];
   let ruffs = 0;
@@ -508,6 +513,10 @@ function Facit({ p, s, planValg, stops }: { p: Spil; s: Parti['s']; planValg: nu
   return (
     <>
       <section className="card sp-sektion">
+        {!analyse.sprunget && <p>{AT.resultat(rigtige(p.analyse, analyse), p.analyse.udsagn.length + 2)}</p>}
+        <p>
+          <SuitText text={tekst(p.meldtekst)} />
+        </p>
         <p>
           <strong>{BM.valgt()}: </strong>
           <SuitText text={tekst(p.planer[planValg])} /> {planValg === p.rigtig ? '✓' : '✗'}

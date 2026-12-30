@@ -170,7 +170,7 @@ function BordKort({ o }: { o: SpilplanOpgave }) {
 }
 
 /** Talpanelet: display, 1–9, ⌫, 0 og Svar (som Håndevalueringens, uden ½ og ¼). Højst to cifre. */
-function Talpanel({ onSvar }: { onSvar(tal: number): void }) {
+export function Talpanel({ onSvar }: { onSvar(tal: number): void }) {
   const [tal, setTal] = useState('');
   const tast = (c: string) => setTal((t) => (t.length >= 2 ? t : t === '0' ? c : t + c));
   const slet = () => setTal((t) => t.slice(0, -1));
