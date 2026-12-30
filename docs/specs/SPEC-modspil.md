@@ -615,3 +615,19 @@ aftaler bruger de øvelser, der findes til kategorien.
   afgøres"), eller vælg det kort i en given farve, der viser egen længde. Et kort er lavt, når det er et af de to laveste,
   læseren ikke kan se, som i de andre markeringer. Er intet kort sikkert, er facit de bedste, og opgaven er tvetydig.
 - Facit kontrolleres mod den uafhængige gennemregning i `kontrol-egen.test.ts` (Egen 5 og 6).
+
+**Fransk Smith, konge for afblokering og udspil i makkers farve** (30. dec 2026, Franks ja). Kilder og valg står i
+Konventionstrænerens `docs/specs/SPEC-modspil-aftaler-3.md`.
+
+- **Fransk Smith** (Signal i spilførers første farve, kun mod sans): udspillerens makker viser en god udspilsfarve med
+  høj-lav som i Smith, udspilleren med lav-høj. Øvelsen er den samme som for Smith.
+- **Konge for afblokering** (Honnørudspil, kun mod sans): makker lægger sin honnør (E, D eller B) på kongen og viser ellers
+  længden. Vælg kortet spørger kun, når makker har højst én honnør, og bordet ingen, hvis han har en. I aflæsningen har
+  spilfører de honnører, brugeren ikke kan se, og makkers kort passer altid med hans længde. Hver tredje opgave i øvelse
+  4 og 5 (efter seed) handler om kongen, når aftalen er valgt.
+- **Udspil i makkers farve** er en ny kategori. Den bruges i Find udspillet, når makker har åbnet med 1♥ (S7): med "honnør
+  vises mod sans" er kortet i ♥ det laveste med E, K, D eller B, det højeste uden, og toppen fra doubleton og to honnører i
+  træk. Vest har ikke støttet i S7, så "honnør vises efter støtte" følger de andre aftaler dér. De andre øvelser har ingen
+  melding fra Øst. Data fra før får "som i andre farver". Facit kontrolleres i `find-udspil/facit-raa.test.ts`.
+- Aflæses længden efter kongen, har opgaven altid mindst to længder at vælge imellem, også når svaret er "Kan ikke afgøres".
+- Facit kontrolleres mod den uafhængige gennemregning i `kontrol-egen.test.ts` (Egen 7 og 8).
