@@ -196,3 +196,10 @@ describe('skærmen', () => {
     expect(gemt().optaelling).toBeUndefined();
   });
 });
+
+describe('facit siger, hvordan farven spilles', () => {
+  it.each(SPIL.map((p) => [p.id, p] as const))('%s: honnøren passer til retningen', (_, p) => {
+    const foerste = p.svar === 'oest' ? 'E tages først' : p.svar === 'vest' ? 'K tages først' : 'E og ';
+    expect(OT.hvordan(p)).toContain(foerste);
+  });
+});
