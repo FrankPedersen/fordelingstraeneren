@@ -46,9 +46,11 @@ describe('BridgeMentor: analysens facit', () => {
     const rest = pak.filter((k) => !kendt.has(k));
     // En indmelding lover mindst fem kort; andre modelantagelser (krav, vest) bruges ikke.
     const giver = 'NESW'.indexOf(p.meld.giver);
+    const aaben = p.meld.bud.findIndex((b) => b !== 'Pas');
+    const viAaber = 'NS'.includes('NESW'[(giver + aaben) % 4]);
     const indmeldt = p.meld.bud.flatMap((b, i) => {
       const hvem = 'NESW'[(giver + i) % 4];
-      return (hvem === 'E' || hvem === 'W') && /^\d[♠♥♦♣]$/.test(b) ? [{ hvem, farve: FARVER['♠♥♦♣'.indexOf(b[1])] }] : [];
+      return viAaber && (hvem === 'E' || hvem === 'W') && /^\d[♠♥♦♣]$/.test(b) ? [{ hvem, farve: FARVER['♠♥♦♣'.indexOf(b[1])] }] : [];
     });
     const rng = mulberry32(Number(p.id.slice(1)));
     const set = p.analyse.udsagn.map(() => new Set<boolean>());

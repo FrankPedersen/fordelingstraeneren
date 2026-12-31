@@ -48,12 +48,12 @@ const bud = (b: string) => (b === 'Pas' ? tx('Pas', 'Pass') : b === 'X' ? tx('D'
 export const BM = {
   titel: () => tx('BridgeMentor', 'BridgeMentor'),
   slogan: () => tx('Spil. Tænk. Lær.', 'Play. Think. Learn.'),
-  intro: () => tx('Otte spil, hvor planen lægges før første kort, og kun de kritiske øjeblikke stopper spillet.', 'Eight deals where you make the plan before the first card, and only the critical moments stop the play.'),
+  intro: () => tx('Seksten spil, hvor planen lægges før første kort, og kun de kritiske øjeblikke stopper spillet.', 'Sixteen deals where you make the plan before the first card, and only the critical moments stop the play.'),
   hjaelp: () => tx(
     'Spillet er en moderne udgave af Autobridge. Med hjælp stoppes et kort, der ødelægger planen, og forklaringen vises. Uden hjælp spilles der til ende, og gennemgangen kommer bagefter.',
     'A modern take on Autobridge. With help, a card that ruins the plan is stopped and explained. Without help you play to the end and get the review afterwards.',
   ),
-  underOpbygning: () => tx('Under opbygning: de første otte spil.', 'Under construction: the first eight deals.'),
+  underOpbygning: () => tx('Under opbygning: seksten spil.', 'Under construction: sixteen deals.'),
   spil: (n: number) => tx(`Spil ${n}`, `Deal ${n}`),
   fremgang: (n: number, af: number) => tx(`${n} af ${af} løst`, `${n} of ${af} solved`),
   vaerktoej: () => tx('Min værktøjskasse', 'My toolbox'),

@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { addXp } from '../../../engine/xp';
 import { getLang } from '../../../i18n';
 import type { Kort, Spiller } from '../../../spilplan/dds/dds';
@@ -12,7 +12,7 @@ import { Info, InfoList } from '../../../ui/Info';
 import { SuitText } from '../../../ui/SuitText';
 import { meldingTekst } from '../../model/meldinger';
 import type { MsSaved } from '../../storage';
-import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, kortene, opgaverI, raekker, situationen, type Hos, type Opgave, type Situation } from '../kortfoering';
+import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, kortene, medValgte, opgaverI, raekker, situationen, valgene, type Hos, type Opgave, type Situation } from '../kortfoering';
 import { iAlt, makkersHp, sikreStik, svarTal, udfyldt } from '../optaelling';
 import { TK } from '../tekster';
 import '../../../spilplan/ui/spilplan.css';
@@ -155,7 +155,7 @@ function Meldinger({ o }: { o: Opgave }) {
 }
 
 /** Bordet (docs/DESIGN.md, "Hænder og bord"): under opgaven to åbne hænder, i facit alle fire hænder i ét spil. */
-function Bord({ o, aabent }: { o: Opgave; aabent: boolean }) {
+function Bord({ o, aabent, hele }: { o: Opgave; aabent: boolean; hele?: boolean }) {
   const s = useMemo(() => situationen(o), [o]);
   const alle = useMemo(() => eksemplet(o), [o]);
   const rolle = (p: Spiller) => (p === o.plads ? TK.dig() : TK.makker());
@@ -202,7 +202,7 @@ function Bord({ o, aabent }: { o: Opgave; aabent: boolean }) {
       </figure>
       {s.stik.length > 0 && (
         <div className="kf-stikkene">
-          <h3>{TK.stikkene()}</h3>
+          <h3>{hele ? TK.heleLinjen() : TK.stikkene()}</h3>
           <ol>
             {s.stik.map((t, i) => (
               <li key={i}>
@@ -360,18 +360,51 @@ interface Svaret {
 
 function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; update(next: MsSaved): void; onGaaTil(id: string | null): void }) {
   const [svaret, setSvaret] = useState<Svaret | null>(null);
-  const s = useMemo(() => situationen(o), [o]);
+  /** Flere valg i samme spil: de kort, der er valgt indtil nu. */
+  const [valgte, setValgte] = useState<Kort[]>([]);
+  /** Sand, når forsøget på denne skærm er det første. */
+  const [frisk, setFrisk] = useState(false);
+  const alleValg = useMemo(() => valgene(o), [o]);
+  const flere = alleValg.length > 1;
+  const nuValg = alleValg[Math.min(valgte.length, alleValg.length - 1)];
+  const s = useMemo(() => situationen(nuValg), [nuValg]);
   const tema = TEMAER.find((t) => t.id === o.tema)!;
   const opgaver = opgaverI(o.tema);
   const nr = opgaver.indexOf(o);
   const naeste = OPGAVER[OPGAVER.indexOf(o) + 1];
+  const facitBord = useMemo(() => (o.slut ? { ...o, spillet: medValgte(o.slut, alleValg, valgte) } : null), [o, alleValg, valgte]);
 
   function svar(rigtigt: boolean, kort?: Kort) {
     const foersteGang = rigtigt && !loeste(saved).includes(o.id);
     if (foersteGang) update({ ...saved, xp: addXp(saved.xp, XP_FOR_KORTFOERING), kortfoering: [...loeste(saved), o.id] });
     setSvaret({ rigtigt, xp: foersteGang ? XP_FOR_KORTFOERING : 0, kort });
   }
-  const vaelgKort = <VaelgKort o={o} s={s} onSvar={(k) => svar(erRigtig(o, k), k)} />;
+
+  /** Ét af flere valg. XP gives kun, når alle valg er rigtige i det allerførste forsøg, også efter en genindlæsning. */
+  function svarFlere(kort: Kort) {
+    const nye = [...valgte, kort];
+    const forsoegt = saved.kortfoeringForsoegt ?? [];
+    const erFrisk = valgte.length === 0 ? !forsoegt.includes(o.id) && !loeste(saved).includes(o.id) : frisk;
+    let next = forsoegt.includes(o.id) ? saved : { ...saved, kortfoeringForsoegt: [...forsoegt, o.id] };
+    if (nye.length === alleValg.length) {
+      const rigtigt = nye.every((k, i) => erRigtig(alleValg[i], k));
+      const giver = rigtigt && erFrisk;
+      if (rigtigt && !loeste(saved).includes(o.id)) next = { ...next, kortfoering: [...loeste(saved), o.id] };
+      if (giver) next = { ...next, xp: addXp(next.xp, XP_FOR_KORTFOERING) };
+      setSvaret({ rigtigt, xp: giver ? XP_FOR_KORTFOERING : 0, kort });
+      window.scrollTo?.(0, 0);
+    }
+    setFrisk(erFrisk);
+    setValgte(nye);
+    if (next !== saved) update(next);
+  }
+
+  function forfra() {
+    setSvaret(null);
+    setValgte([]);
+  }
+  const vaelgKort = <VaelgKort key={valgte.length} o={nuValg} s={s} onSvar={(k) => (flere ? svarFlere(k) : svar(erRigtig(o, k), k))} />;
+  const forrige = flere && !svaret && valgte.length > 0 ? alleValg[valgte.length - 1] : null;
 
   return (
     <>
@@ -379,13 +412,17 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
         <div className="wide-left">
           <BoardColumn>
             {!o.aaben && <Meldinger o={o} />}
-            <Bord o={o} aabent={svaret !== null} />
+            {svaret && facitBord ? <Bord o={facitBord} aabent hele /> : <Bord o={nuValg} aabent={svaret !== null} />}
           </BoardColumn>
         </div>
         <div className="wide-right">
           <section className="card sp-sektion" aria-live="polite">
             <span className="eyebrow">{TK.opgaveAf(tekst(tema.navn), nr + 1, opgaver.length)}</span>
-            {svaret ? (
+            {flere && !svaret && <span className="sp-note">{TK.valgAf(valgte.length + 1, alleValg.length)}</span>}
+            {forrige && <Forrige key={valgte.length} o={forrige} naeste={nuValg} kort={valgte[valgte.length - 1]} />}
+            {svaret && flere ? (
+              <FlereFacit valg={alleValg} valgte={valgte} {...svaret} />
+            ) : svaret ? (
               <Facit o={o} {...svaret} />
             ) : o.optael ? (
               <Optaelling o={o} onSvar={(h) => svar(h === o.optael!.hos)} />
@@ -399,7 +436,7 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
             {svaret && (naeste || !svaret.rigtigt) && (
               <div className="sp-handlinger">
                 {!svaret.rigtigt && (
-                  <button type="button" className="btn primary" onClick={() => setSvaret(null)}>
+                  <button type="button" className="btn primary" onClick={forfra}>
                     {TK.proevIgen()}
                   </button>
                 )}
@@ -422,9 +459,84 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
   );
 }
 
-function Facit({ o, kort, rigtigt, xp }: { o: Opgave } & Svaret) {
+/** Dommen over det forrige valg, uden tal, så makkers hånd ikke røbes før facit. */
+function Forrige({ o, naeste, kort }: { o: Opgave; naeste: Opgave; kort: Kort }) {
+  const rigtig = erRigtig(o, kort);
+  const rigtige = o.tal.filter((t) => t.rigtig).map((t) => kortNavn(t.kort));
+  // Kortene siden det forrige valg, så de kan ses, uden at der rulles op til bordet
+  const s = situationen(naeste);
+  const siden = [...s.stik.flat(), ...s.igang].slice(o.spillet.length).map((x) => `${TK.bogstav(x.spiller)} ${kortNavn(x.kort)}`);
+  // Knappen "Svar" forsvinder med det forrige valg, så fokus flyttes til dommen
+  const dom = useRef<HTMLDivElement>(null);
+  useEffect(() => dom.current?.focus({ preventScroll: true }), []);
+  return (
+    <div ref={dom} tabIndex={-1} className="kf-trin" data-rigtigt={rigtig}>
+      <p>
+        <SuitText text={rigtig ? TK.videreRigtigt(kortNavn(kort)) : TK.videreForkert(TK.ellerListe(rigtige))} />
+      </p>
+      <p className="sp-note">
+        <SuitText text={TK.sidenSidst(siden.join(', '))} />
+      </p>
+    </div>
+  );
+}
+
+/** Tabellen med kortene i tal. */
+function Tal({ o, kort }: { o: Opgave; kort?: Kort }) {
   const linjer = useMemo(() => raekker(o), [o]);
-  const bedste = linjer.filter((r) => r.rigtig).flatMap((r) => r.kort.map(kortNavn));
+  return (
+    <table className="sp-tabel kf-tal">
+      <thead>
+        <tr>
+          {(o.aaben ? TK.kolAaben() : TK.kol()).map((k) => (
+            <th key={k} scope="col">
+              {k}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {linjer.map((r) => (
+          <tr key={r.kort[0]} data-rigtig={r.rigtig}>
+            <th scope="row">
+              {r.rigtig && '✓ '}
+              <SuitText text={flereKort(r.kort)} />
+              {kort && r.kort.includes(kort) && <span className="sp-note"> · {TK.dit()}</span>}
+            </th>
+            <td className="sp-tal">{o.aaben ? r.stik : TK.snit(r.stik)}</td>
+            {!o.aaben && <td className="sp-tal">{TK.procent(r.bet)}</td>}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** Facit for flere valg: hvert valg med forklaring og tal. */
+function FlereFacit({ valg, valgte, rigtigt, xp }: { valg: Opgave[]; valgte: Kort[] } & Svaret) {
+  const antal = valg.filter((v, i) => erRigtig(v, valgte[i])).length;
+  return (
+    <>
+      <h2 className="sp-spm" data-rigtigt={rigtigt}>
+        <SuitText text={rigtigt ? TK.alleRigtige(xp) : TK.nogleRigtige(antal, valg.length)} />
+      </h2>
+      <p className="sp-note">{TK.saet()}</p>
+      {valg.map((v, i) => (
+        <section key={i} className="kf-valg">
+          <h3>{TK.valgAf(i + 1, valg.length)}</h3>
+          <p>
+            <SuitText text={tekst(v.forklaring)} />
+          </p>
+          <Tal o={v} kort={valgte[i]} />
+          <p className="sp-note">{TK.regnet(i === 0 ? v.eksempel.af : v.videre![i - 1].af)}</p>
+        </section>
+      ))}
+    </>
+  );
+}
+
+function Facit({ o, kort, rigtigt, xp }: { o: Opgave } & Svaret) {
+  const bedste = raekker(o).filter((r) => r.rigtig).flatMap((r) => r.kort.map(kortNavn));
   const forkert = o.optael ? TK.hosFacit(kortNavn(o.noegle!), o.optael.hos) : TK.forkert(TK.ellerListe(bedste));
   return (
     <>
@@ -445,30 +557,7 @@ function Facit({ o, kort, rigtigt, xp }: { o: Opgave } & Svaret) {
       ) : (
         <>
           <h3>{TK.tabel()}</h3>
-          <table className="sp-tabel kf-tal">
-            <thead>
-              <tr>
-                {(o.aaben ? TK.kolAaben() : TK.kol()).map((k) => (
-                  <th key={k} scope="col">
-                    {k}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {linjer.map((r) => (
-                <tr key={r.kort[0]} data-rigtig={r.rigtig}>
-                  <th scope="row">
-                    {r.rigtig && '✓ '}
-                    <SuitText text={flereKort(r.kort)} />
-                    {kort && r.kort.includes(kort) && <span className="sp-note"> · {TK.dit()}</span>}
-                  </th>
-                  <td className="sp-tal">{o.aaben ? r.stik : TK.snit(r.stik)}</td>
-                  {!o.aaben && <td className="sp-tal">{TK.procent(r.bet)}</td>}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Tal o={o} kort={kort} />
           <p className="sp-note">
             {o.aaben ? TK.regnetAaben() : `${TK.regnet(o.eksempel.af)} ${TK.eksempel(o.eksempel.afgoer)}`}
           </p>

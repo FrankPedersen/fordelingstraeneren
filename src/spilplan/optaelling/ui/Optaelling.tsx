@@ -105,6 +105,13 @@ export const OT = {
     const hos = navn(p.svar === 'vest' ? 'W' : 'E');
     return tx(`${dame} sidder hos ${hos} i ${c.gode} ud af ${c.alle} tilfælde (${c.procent} %). Den anden vej holder kun i ${100 - c.procent} %.`, `${hos} holds the ${dame} in ${c.gode} of ${c.alle} cases (${c.procent}%). The other way works only ${100 - c.procent}% of the time.`);
   },
+  hvordan: (p: TaelSpil) => {
+    const f = TEGN[p.krit];
+    if (p.svar === 'top') return tx(`Sådan spilles farven: ${f}E og ${f}K tages, og damen falder.`, `How to play the suit: cash the ${f}A and ${f}K, and the queen drops.`);
+    if (p.svar === 'oest')
+      return tx(`Sådan spilles farven: ${f}E tages først. Derefter spilles lille fra bordet, og 10'eren lægges fra hånden, medmindre damen kommer.`, `How to play the suit: the ${f}A is cashed first. Then a low card is led from dummy, and the ten is played from hand unless the queen appears.`);
+    return tx(`Sådan spilles farven: ${f}K tages først. Derefter spilles lille fra hånden, og knægten lægges fra bordet, medmindre damen kommer.`, `How to play the suit: the ${f}K is cashed first. Then a low card is led from hand, and the jack is played from dummy unless the queen appears.`);
+  },
   spaerrede: (f: Farve, krit: Farve) => tx(`Vest spærrede i ${TEGN[f]} og har alligevel flest ${TEGN[krit]}. Meldingen alene afgør derfor ikke, hvor damen sidder.`, `West pre-empted in ${TEGN[f]} and still has more ${TEGN[krit]}. The bidding alone does not decide where the queen is.`),
   alle: () => tx('Alle fire hænder', 'All four hands'),
   forloeb: () => tx('Stikkene', 'The tricks'),
@@ -553,6 +560,9 @@ function FacitDel({ p, facit, valgForkert }: { p: TaelSpil; facit: Facit; valgFo
       {valgForkert && <p>{OT.valget(knibStraks(p))}</p>}
       <p>
         <SuitText text={OT.chanceTekst(p)} />
+      </p>
+      <p className="sp-fed">
+        <SuitText text={OT.hvordan(p)} />
       </p>
       {spaerring && (
         <p>

@@ -24,6 +24,8 @@
     {"navn": "Modspil, facit", "sti": "#modspil", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, "button.ms-valg", {"vent": "button.btn", "tekst": "Næste opgave"}]},
     {"navn": "Kortføring, temaer", "sti": "#modspil/kortfoering", "vent": "button[data-opgave]"},
     {"navn": "Kortføring, facit", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=ap1]", ".sp-svarkort button", {"klik": "button.btn.primary", "tekst": "Svar"}, {"vent": "button.btn", "tekst": "Næste opgave"}]},
+    {"navn": "Kortføring, flere valg", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=fv1]", ".sp-svarkort button", {"klik": "button.btn.primary", "tekst": "Svar"}], "vent": ".kf-trin"},
+    {"navn": "Kortføring, flere valg facit", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=fv1]", ".sp-svarkort button", {"klik": "button.btn.primary", "tekst": "Svar"}, ".sp-svarkort button", {"klik": "button.btn.primary", "tekst": "Svar"}], "vent": ".kf-valg"},
     {"navn": "Kortføring, stik 1", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=pl1]", ".ms-tal button", ".ms-tal button"], "vent": ".sp-svarkort button"},
     {"navn": "Kortføring, optælling", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=tc1]"], "vent": ".kf-laengde button"},
     {"navn": "Kortføring, åbne kort", "sti": "#modspil/kortfoering", "klik": ["button[data-opgave=ku5]"], "vent": ".sp-svarkort button"},
