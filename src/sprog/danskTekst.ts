@@ -25,6 +25,7 @@ const DATA = [
   /^src\/haandevaluering\/content\/p-model\.json$/,
   /^src\/modspil\/content\/kortfoering\.json$/,
   /^src\/pointregnskab\/content\/pas-regler\.json$/,
+  /^src\/spilplan\/content\/hovedet\.json$/,
   /^src\/system\/dk-2over1\.json$/,
   /^src\/ui\/topbjaelke\.json$/,
 ];

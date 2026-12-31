@@ -247,7 +247,7 @@ export function readSpSaved(input: unknown): { saved: SpSaved; problems: string[
   const skvis = skvisIn === undefined ? [] : [...new Set(list<number>('skvis', skvisIn, (v) => [1, 2, 3, 4].includes(v as number)))];
   const trumf = trumfIn === undefined ? [] : [...new Set(list<string>('trumf', trumfIn, (v) => typeof v === 'string' && /^[vnarkot]\d{2}$/.test(v)))];
   const blokade = blokadeIn === undefined ? [] : [...new Set(list<string>('blokade', blokadeIn, (v) => typeof v === 'string' && /^[koavdstm]\d{2}$/.test(v)))];
-  const hovedet = hovedetIn === undefined ? [] : [...new Set(list<string>('hovedet', hovedetIn, (v) => typeof v === 'string' && /^(trumf|blokade|travlt):[a-z]\d{1,2}$/.test(v)))];
+  const hovedet = hovedetIn === undefined ? [] : [...new Set(list<string>('hovedet', hovedetIn, (v) => typeof v === 'string' && /^(trumf|blokade|travlt|ny):[a-z]\d{1,4}$/.test(v)))];
   const isDagens = (v: unknown) => isObject(v) && isDay((v as Raw).dato) && isNumber((v as Raw).stik);
   const dagens = dagensIn === undefined ? undefined : check<SpSaved['dagens']>('dagens', dagensIn, isDagens, undefined);
   const lastExport = lastExportIn === undefined ? undefined : check<string | undefined>('lastExport', lastExportIn, isDay, undefined);

@@ -16,7 +16,7 @@ import { SPIL as TRUMF, SVAR } from '../../trumf/trumf';
 import { Bord, Selv, type BordSpil } from '../../trumf/ui/Trumf';
 import { FORKLARING, TT } from '../../trumf/ui/tekster';
 import { Spil } from '../../ui/Spil';
-import { FARER, FARE_TEKST, XP_FOR_FARE, erFaren, fareFor, kendte, kildeOgId, oplysning, vaelgRunde, type Fare } from '../hovedet';
+import { FARER, FARE_TEKST, NYE, XP_FOR_FARE, erFaren, fareFor, kendte, kildeOgId, oplysning, vaelgRunde, type Fare } from '../hovedet';
 import { HT } from './tekster';
 
 /**
@@ -33,7 +33,7 @@ type Opgave = {
   spoergsmaal: string;
   svar: string[];
   rigtig: number;
-} & ({ kilde: 'trumf' | 'blokade'; bord: BordSpil } | { kilde: 'travlt'; spil: TravltSpil });
+} & ({ kilde: 'trumf' | 'blokade' | 'ny'; bord: BordSpil } | { kilde: 'travlt'; spil: TravltSpil });
 
 export function opgaveFor(noegle: string): Opgave {
   const [kilde, id] = kildeOgId(noegle);
@@ -47,6 +47,10 @@ export function opgaveFor(noegle: string): Opgave {
       svar: SVAR.map((s) => TT.svar(s)),
       rigtig: SVAR.indexOf(p.svar),
     };
+  }
+  if (kilde === 'ny') {
+    const p = NYE.find((x) => x.id === id)!;
+    return { kilde, bord: p, fakta: [], spoergsmaal: TT.spoergsmaal(), svar: SVAR.map((s) => TT.svar(s)), rigtig: SVAR.indexOf(p.svar) };
   }
   if (kilde === 'blokade') {
     const p = BLOKADER.find((x) => x.id === id)!;
@@ -68,9 +72,9 @@ export function opgaveFor(noegle: string): Opgave {
 function Facit({ noegle, o, valgt }: { noegle: string; o: Opgave; valgt: number }) {
   const [, id] = kildeOgId(noegle);
   if (o.kilde === 'travlt') return <Forklaring p={o.spil} />;
-  if (o.kilde === 'trumf') {
-    const p = TRUMF.find((x) => x.id === id)!;
-    const f = FORKLARING[id];
+  if (o.kilde === 'trumf' || o.kilde === 'ny') {
+    const p = (o.kilde === 'ny' ? NYE : TRUMF).find((x) => x.id === id)!;
+    const f = o.kilde === 'ny' ? NYE.find((x) => x.id === id)! : FORKLARING[id];
     return (
       <>
         <p>

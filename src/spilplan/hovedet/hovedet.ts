@@ -1,5 +1,7 @@
 import { mulberry32 } from '../../engine/rng';
+import data from '../content/hovedet.json';
 import type { Tekst } from '../model/forklaring';
+import type { TrumfSpil } from '../trumf/trumf';
 
 /**
  * Med hovedet ved bordet (docs/specs/SPEC-hovedet-ved-bordet.md): en blandet runde med spil fra "Træk trumf eller vent?",
@@ -10,7 +12,19 @@ import type { Tekst } from '../model/forklaring';
 /** Svarene på "Hvad er faren her?" i fast rækkefølge; de samme i hvert spil. */
 export const FARER = ['trumf', 'farlig', 'forbindelse', 'foerst', 'ingen'] as const;
 export type Fare = (typeof FARER)[number];
-export type Kilde = 'trumf' | 'blokade' | 'travlt';
+export type Kilde = 'trumf' | 'blokade' | 'travlt' | 'ny';
+
+/** De ekstra spil, skrevet af `tools/spilplan/hovedet_gen.py` (rettes aldrig i hånden). */
+export type NytSpil = Pick<TrumfSpil, 'id' | 'kontrakt' | 'nord' | 'syd' | 'udspil' | 'svar' | 'fristelse' | 'tal' | 'fordeling'> & {
+  fare: Fare;
+  hvorfor: Tekst;
+  plan: Tekst;
+};
+export const NYE: NytSpil[] = data.spil.map((p) => ({
+  ...(p as unknown as NytSpil),
+  // Som i trumf.ts: fristelsen er en plan i filen og et svar i appen.
+  fristelse: p.fristelse.art as NytSpil['fristelse'],
+}));
 
 export const FARE_TEKST: Record<Fare, Tekst> = {
   trumf: { da: 'Bordet har ingen trumf tilbage, når taberne skal trumfes', en: 'Dummy has no trump left when the losers must be ruffed' },
@@ -21,13 +35,14 @@ export const FARE_TEKST: Record<Fare, Tekst> = {
 };
 
 const spil = (kilde: Kilde, ids: string) => ids.split(' ').map((id) => `${kilde}:${id}`);
+const nye = (fare: Fare) => NYE.filter((p) => p.fare === fare).map((p) => `ny:${p.id}`);
 
 export const SPIL_EFTER_FARE: Record<Fare, readonly string[]> = {
-  trumf: spil('trumf', 'v01 v02 v03'),
+  trumf: [...spil('trumf', 'v01 v02 v03'), ...nye('trumf')],
   farlig: spil('travlt', 'f1 f2 f3 f4 f7 f8 f9 f10 h1 h2 h3 h4 h7 h8 h9'),
   forbindelse: spil('blokade', 'k01 k02 k03 o01 o02 o03 a01 a02 a03 v01 v02 v03 v04 v05 d01 d02 d03 t01 t02 t03'),
-  foerst: [...spil('trumf', 'a01 a02 a03'), ...spil('travlt', 't1 t2 t8 h10 h11'), ...spil('blokade', 'd04')],
-  ingen: [...spil('trumf', 'n01 n02 n03'), ...spil('travlt', 'f5 f6 h5 h6')],
+  foerst: [...spil('trumf', 'a01 a02 a03'), ...spil('travlt', 't1 t2 t8 h10 h11'), ...spil('blokade', 'd04'), ...nye('foerst')],
+  ingen: [...spil('trumf', 'n01 n02 n03'), ...spil('travlt', 'f5 f6 h5 h6'), ...nye('ingen')],
 };
 
 export const ALLE_SPIL: readonly string[] = FARER.flatMap((f) => SPIL_EFTER_FARE[f]);

@@ -1,0 +1,5800 @@
+{
+"spil": [
+{
+"id": "g7",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "875.5.8653.98653",
+"syd": "AKQJ2.A42.A9.A74",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 7,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to hjertere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two hearts in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes to hjertere på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then two hearts are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 90,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:875.5.8653.98653 T9643.T9876.74.Q AKQJ2.A42.A9.A74 .KQJ3.KQJT2.KJT2"
+},
+{
+"id": "g24",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A97.732.53.98632",
+"syd": "843.AKQJ6.AK6.A4",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 24,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 81,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A97.732.53.98632 J52.4.QT942.JT75 843.AKQJ6.AK6.A4 KQT6.T985.J87.KQ"
+},
+{
+"id": "g38",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A8542.654.5.8652",
+"syd": "93.AKQJ9.A76.A97",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 38,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A8542.654.5.8652 T76..KQJ982.KQJ4 93.AKQJ9.A76.A97 KQJ.T8732.T43.T3"
+},
+{
+"id": "g52",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "986.753.85.87632",
+"syd": "AKQJ4.A94.AK6.A9",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 52,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:986.753.85.87632 752.JT6.JT943.J5 AKQJ4.A94.AK6.A9 T3.KQ82.Q72.KQT4"
+},
+{
+"id": "g70",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "963.83.852.A9873",
+"syd": "AKQJ8.AK4.A6.654",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 70,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en hjerter på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one heart in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes en hjerter på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then one heart is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 76,
+"anden": 46,
+"af": 100
+},
+"fordeling": "N:963.83.852.A9873 T742.T9752.T9.J2 AKQJ8.AK4.A6.654 5.QJ6.KQJ743.KQT"
+},
+{
+"id": "g116",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "653.A743.3.97542",
+"syd": "AKQJ8.986.A72.A6",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 116,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 91,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:653.A743.3.97542 T42.Q5.98654.JT3 AKQJ8.986.A72.A6 97.KJT2.KQJT.KQ8"
+},
+{
+"id": "g120",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "942.76542.6.8764",
+"syd": "AKQJ3.A3.A32.A32",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 120,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 90,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:942.76542.6.8764 765.T9.QJ985.KJT AKQJ3.A3.A32.A32 T8.KQJ8.KT74.Q95"
+},
+{
+"id": "g123",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A7532.653.94.932",
+"syd": "64.AKQJ7.AK6.A86",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 123,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 84,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A7532.653.94.932 KQJT.2.JT87.JT74 64.AKQJ7.AK6.A86 98.T984.Q532.KQ5"
+},
+{
+"id": "g129",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "9.985.97643.8653",
+"syd": "A82.AKQJ2.A82.A9",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 129,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:9.985.97643.8653 QJT43.764.5.QJ72 A82.AKQJ2.A82.A9 K765.T3.KQJT.KT4"
+},
+{
+"id": "g132",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "765.A62.53.A9432",
+"syd": "AKQJ4.953.AK8.75",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 132,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 87,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:765.A62.53.A9432 T932.KJ8.JT7.J86 AKQJ4.953.AK8.75 8.QT74.Q9642.KQT"
+},
+{
+"id": "g140",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "952.A652.A765.97",
+"syd": "AKQJ3.83.432.AK4",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 140,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one club in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes en klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then one club is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 83,
+"anden": 34,
+"af": 100
+},
+"fordeling": "N:952.A652.A765.97 T86.QJT74.T8.J63 AKQJ3.83.432.AK4 74.K9.KQJ9.QT852"
+},
+{
+"id": "g146",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "952.9532.76532.3",
+"syd": "AKQJ8.A87.A4.A98",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 146,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 96,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:952.9532.76532.3 T643.J.KQJT.7652 AKQJ8.A87.A4.A98 7.KQT64.98.KQJT4"
+},
+{
+"id": "g150",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "742.A62.A8642.75",
+"syd": "AKQJ3.974.75.AK9",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 150,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one club in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes en klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then one club is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 86,
+"anden": 2,
+"af": 100
+},
+"fordeling": "N:742.A62.A8642.75 T965.83.J3.Q8432 AKQJ3.974.75.AK9 8.KQJT5.KQT9.JT6"
+},
+{
+"id": "g154",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "982.2.A653.A9765",
+"syd": "AKQJ5.A85.74.432",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 154,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to hjertere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two hearts in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes to hjertere på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then two hearts are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 86,
+"anden": 27,
+"af": 100
+},
+"fordeling": "N:982.2.A653.A9765 76.KJT976.KT82.T AKQJ5.A85.74.432 T43.Q43.QJ9.KQJ8"
+},
+{
+"id": "g170",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "943.A6543.3.9863",
+"syd": "AKQJ7.872.A54.A7",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 170,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 10,
+"af": 100
+},
+"fordeling": "N:943.A6543.3.9863 T65.9.KJT986.QT5 AKQJ7.872.A54.A7 82.KQJT.Q72.KJ42"
+},
+{
+"id": "g180",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "962.A64.A8542.64",
+"syd": "AKQJ3.75.763.AK5",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 180,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one club in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes en klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then one club is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 80,
+"anden": 55,
+"af": 100
+},
+"fordeling": "N:962.A64.A8542.64 T754.T9.T.QJ9873 AKQJ3.75.763.AK5 8.KQJ832.KQJ9.T2"
+},
+{
+"id": "g191",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "2.984.98542.A873",
+"syd": "A65.AKQJ7.A7.942",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 191,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 89,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:2.984.98542.A873 KQT974.3.KQJT.T5 A65.AKQJ7.A7.942 J83.T652.63.KQJ6"
+},
+{
+"id": "g198",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A642.432.9.96542",
+"syd": "87.AKQJ9.A52.A73",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 198,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A642.432.9.96542 T95.85.T8763.QJ8 87.AKQJ9.A52.A73 KQJ3.T76.KQJ4.KT"
+},
+{
+"id": "g209",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "3.832.6432.98643",
+"syd": "A65.AKQJ4.A7.A72",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 209,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 86,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:3.832.6432.98643 KJT8.T7.T985.QJ5 A65.AKQJ4.A7.A72 Q9742.965.KQJ.KT"
+},
+{
+"id": "g237",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "75432.532.8.A975",
+"syd": "A8.AKQJ4.A62.864",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 237,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 87,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:75432.532.8.A975 KQ6.98.KJT973.T2 A8.AKQJ4.A62.864 JT9.T76.Q54.KQJ3"
+},
+{
+"id": "g239",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "93.974.A432.9742",
+"syd": "AK2.AKQJ8.985.A5",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 239,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one spade in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes en spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then one spade is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 92,
+"anden": 29,
+"af": 100
+},
+"fordeling": "N:93.974.A432.9742 QJ875.3.KJT6.T83 AK2.AKQJ8.985.A5 T64.T652.Q7.KQJ6"
+},
+{
+"id": "g245",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "4.653.A875.96543",
+"syd": "A93.AKQJ9.932.A8",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 245,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 86,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:4.653.A875.96543 QJ865.T82.JT.QJ2 A93.AKQJ9.932.A8 KT72.74.KQ64.KT7"
+},
+{
+"id": "g258",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "5.865.A9873.A932",
+"syd": "A93.AKQJ2.654.64",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 258,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 86,
+"anden": 27,
+"af": 100
+},
+"fordeling": "N:5.865.A9873.A932 T842.T93.2.KQJ85 A93.AKQJ2.654.64 KQJ76.74.KQJT.T7"
+},
+{
+"id": "g264",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "643.A8542.A964.6",
+"syd": "AKQJ2.963.75.A97",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 264,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:643.A8542.A964.6 T.KQJ7.JT82.QJ84 AKQJ2.963.75.A97 9875.T.KQ3.KT532"
+},
+{
+"id": "g272",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "987.8643.96532.4",
+"syd": "AKQJ4.A2.A87.A32",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 272,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 91,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:987.8643.96532.4 52.KQ5.JT4.KQ976 AKQJ4.A2.A87.A32 T63.JT97.KQ.JT85"
+},
+{
+"id": "g281",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "864.72.963.A8542",
+"syd": "AKQJ9.AK3.A7.976",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 281,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en hjerter på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one heart in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes en hjerter på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then one heart is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 48,
+"af": 100
+},
+"fordeling": "N:864.72.963.A8542 T732.T984.T52.KJ AKQJ9.AK3.A7.976 5.QJ65.KQJ84.QT3"
+},
+{
+"id": "g293",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "975.A9542.A654.6",
+"syd": "AKQJ6.76.732.A75",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 293,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 83,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:975.A9542.A654.6 3.KJ8.JT98.KQ942 AKQJ6.76.732.A75 T842.QT3.KQ.JT83"
+},
+{
+"id": "g308",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "87643.986.A954.2",
+"syd": "A2.AKQJ7.732.A76",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 308,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:87643.986.A954.2 95.T4.JT8.KQ9843 A2.AKQJ7.732.A76 KQJT.532.KQ6.JT5"
+},
+{
+"id": "g312",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "765.87654.764.42",
+"syd": "AKQJ9.A9.A82.AK8",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 312,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one club in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes en klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then one club is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 87,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:765.87654.764.42 82.T3.QT5.QJ9765 AKQJ9.A9.A82.AK8 T43.KQJ2.KJ93.T3"
+},
+{
+"id": "g328",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A743.862.A9632.2",
+"syd": "82.AKQJ3.874.A85",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 328,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 82,
+"anden": 26,
+"af": 100
+},
+"fordeling": "N:A743.862.A9632.2 KT65.54.J5.QJ973 82.AKQJ3.874.A85 QJ9.T97.KQT.KT64"
+},
+{
+"id": "g329",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A9642.953.72.982",
+"syd": "83.AKQJ8.AK8.A75",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 329,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A9642.953.72.982 KJ.T7642.J6543.J 83.AKQJ8.AK8.A75 QT75..QT9.KQT643"
+},
+{
+"id": "g346",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "952.94.8732.7654",
+"syd": "AKQJ6.AK3.A94.A8",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 346,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en hjerter på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one heart in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes en hjerter på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then one heart is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 83,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:952.94.8732.7654 874.JT76.T5.KJT2 AKQJ6.AK3.A94.A8 T3.Q852.KQJ6.Q93"
+},
+{
+"id": "g350",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "4.543.A652.A9743",
+"syd": "A98.AKQJ6.74.652",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 350,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 89,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:4.543.A652.A9743 T7632.987.JT.JT8 A98.AKQJ6.74.652 KQJ5.T2.KQ983.KQ"
+},
+{
+"id": "g359",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A8762.986.94.874",
+"syd": "53.AKQJ3.AK2.A53",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 359,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 80,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A8762.986.94.874 JT9.2.QJ8753.QT6 53.AKQJ3.AK2.A53 KQ4.T754.T6.KJ92"
+},
+{
+"id": "g361",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "2.932.A652.A8754",
+"syd": "A54.AKQJ7.98.962",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 361,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 92,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:2.932.A652.A8754 K987.T54.JT.KJT3 A54.AKQJ7.98.962 QJT63.86.KQ743.Q"
+},
+{
+"id": "g363",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "965.97632.953.52",
+"syd": "AKQJ3.A54.A7.AK6",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 363,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one club in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes en klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then one club is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 84,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:965.97632.953.52 T2.QJ.JT6.QJT973 AKQJ3.A54.A7.AK6 874.KT8.KQ842.84"
+},
+{
+"id": "g384",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "843.A863.A9863.3",
+"syd": "AKQJ9.42.754.A72",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 384,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 90,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:843.A863.A9863.3 T75.97.QJ2.JT864 AKQJ9.42.754.A72 62.KQJT5.KT.KQ95"
+},
+{
+"id": "g391",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "543.A82.A8762.87",
+"syd": "AKQJ2.54.543.AK6",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 391,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one club in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes en klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then one club is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 86,
+"anden": 51,
+"af": 100
+},
+"fordeling": "N:543.A82.A8762.87 96.J96.KJT9.J532 AKQJ2.54.543.AK6 T87.KQT73.Q.QT94"
+},
+{
+"id": "g398",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "762.8743.7.A7642",
+"syd": "AKQJ4.A92.A32.95",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 398,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 87,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:762.8743.7.A7642 T8.J65.JT985.QJT AKQJ4.A92.A32.95 953.KQT.KQ64.K83"
+},
+{
+"id": "g399",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A963.753.87543.6",
+"syd": "854.AKQJ8.A2.A98",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 399,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:A963.753.87543.6 KQJT2.96.9.J7543 854.AKQJ8.A2.A98 7.T42.KQJT6.KQT2"
+},
+{
+"id": "g404",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "A8653.874.5.8653",
+"syd": "972.AKQJ5.A32.A9",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 404,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 30,
+"af": 100
+},
+"fordeling": "N:A8653.874.5.8653 T.9.KQJ874.KJT72 972.AKQJ5.A32.A9 KQJ4.T632.T96.Q4"
+},
+{
+"id": "g409",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "752.532.97.98754",
+"syd": "AKQJ9.A64.AK5.A3",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 409,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:752.532.97.98754 843.T8.86432.KT6 AKQJ9.A64.AK5.A3 T6.KQJ97.QJT.QJ2"
+},
+{
+"id": "g411",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "9632.742.7.A8753",
+"syd": "A85.AKQJ3.A83.94",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 411,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:9632.742.7.A8753 J4.86.QJT95.QJ62 A85.AKQJ3.A83.94 KQT7.T95.K642.KT"
+},
+{
+"id": "g412",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "932.A8743.3.A652",
+"syd": "AKQJ4.965.A64.97",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 412,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 28,
+"af": 100
+},
+"fordeling": "N:932.A8743.3.A652 T86.T2.Q72.JT843 AKQJ4.965.A64.97 75.KQJ.KJT985.KQ"
+},
+{
+"id": "g415",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "7.972.A972.97654",
+"syd": "A82.AKQJ6.654.A8",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 415,
+"bind": {
+"art": "trumf",
+"farve": "S",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to spar på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two spades in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♠ spilles, indtil bordet er tomt i farven, og så trumfes to spar på bordet. Derefter trækkes trumf.",
+"en": "♠ are played until dummy is out of them, and then two spades are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 90,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:7.972.A972.97654 QT953.8543.KJ3.J A82.AKQJ6.654.A8 KJ64.T.QT8.KQT32"
+},
+{
+"id": "g423",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "963.A864.8.A7532",
+"syd": "AKQJ2.72.A63.986",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 423,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to rudere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two diamonds in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes to rudere på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then two diamonds are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:963.A864.8.A7532 5.JT953.KT542.Q4 AKQJ2.72.A63.986 T874.KQ.QJ97.KJT"
+},
+{
+"id": "g440",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "754.A6542.52.A87",
+"syd": "AKQJ6.73.AK9.943",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 440,
+"bind": {
+"art": "trumf",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en ruder på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one diamond in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♦ spilles, indtil bordet er tomt i farven, og så trumfes en ruder på bordet. Derefter trækkes trumf.",
+"en": "♦ are played until dummy is out of them, and then one diamond is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 2,
+"af": 100
+},
+"fordeling": "N:754.A6542.52.A87 983.T98.QJ4.QT62 AKQJ6.73.AK9.943 T2.KQJ.T8763.KJ5"
+},
+{
+"id": "g446",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "543.87652.9532.9",
+"syd": "AKQJ2.A93.A6.A63",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 446,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:543.87652.9532.9 T76.KQ4.7.KJT875 AKQJ2.A93.A6.A63 98.JT.KQJT84.Q42"
+},
+{
+"id": "g462",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "932.A432.98742.2",
+"syd": "AKQJ5.865.A5.A98",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 462,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:932.A432.98742.2 T76.J7.JT63.T653 AKQJ5.865.A5.A98 84.KQT9.KQ.KQJ74"
+},
+{
+"id": "g466",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "952.62.9763.8642",
+"syd": "AKQJ6.AK9.A84.A7",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 466,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en hjerter på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one heart in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes en hjerter på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then one heart is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 89,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:952.62.9763.8642 843.JT84.QJT2.95 AKQJ6.AK9.A84.A7 T7.Q753.K5.KQJT3"
+},
+{
+"id": "g475",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "954.54.A854.A863",
+"syd": "AKQJ7.AK6.962.95",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 475,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er ni sikre stik, og der skal bruges ti. Det tiende kommer ved at trumfe en hjerter på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are nine sure tricks and ten are needed. The tenth comes from ruffing one heart in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes en hjerter på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then one heart is ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 89,
+"anden": 41,
+"af": 100
+},
+"fordeling": "N:954.54.A854.A863 T863.QT73.T.KT72 AKQJ7.AK6.962.95 2.J982.KQJ73.QJ4"
+},
+{
+"id": "g480",
+"fare": "trumf",
+"kontrakt": "4H",
+"nord": "98765.985.9653.8",
+"syd": "A32.AKQJ4.A2.A54",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 480,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:98765.985.9653.8 QJT.72.874.QT763 A32.AKQJ4.A2.A54 K4.T63.KQJT.KJ92"
+},
+{
+"id": "g492",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "853.A9862.8432.6",
+"syd": "AKQJ2.743.A9.A92",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 492,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 91,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:853.A9862.8432.6 T9764.KQJ5.T.T83 AKQJ2.743.A9.A92 .T.KQJ765.KQJ754"
+},
+{
+"id": "g512",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "987.7.7643.A9874",
+"syd": "AKQJ2.A92.A5.632",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 512,
+"bind": {
+"art": "trumf",
+"farve": "H",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to hjertere på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two hearts in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♥ spilles, indtil bordet er tomt i farven, og så trumfes to hjertere på bordet. Derefter trækkes trumf.",
+"en": "♥ are played until dummy is out of them, and then two hearts are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 19,
+"af": 100
+},
+"fordeling": "N:987.7.7643.A9874 T43.KJ6543.K9.T5 AKQJ2.A92.A5.632 65.QT8.QJT82.KQJ"
+},
+{
+"id": "g533",
+"fare": "trumf",
+"kontrakt": "4S",
+"nord": "962.A7643.9754.8",
+"syd": "AKQJ5.982.A2.A42",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 533,
+"bind": {
+"art": "trumf",
+"farve": "C",
+"hand": "N",
+"antal": 2
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "trumf",
+"hvorfor": {
+"da": "Der er otte sikre stik, og der skal bruges ti. De to sidste kommer ved at trumfe to klør på bordet. Trækkes trumf først, er bordets trumfer væk.",
+"en": "There are eight sure tricks and ten are needed. The last two come from ruffing two clubs in dummy. If trumps are drawn first, dummy's trumps are gone."
+},
+"plan": {
+"da": "♣ spilles, indtil bordet er tomt i farven, og så trumfes to klør på bordet. Derefter trækkes trumf.",
+"en": "♣ are played until dummy is out of them, and then two clubs are ruffed in dummy. Then trumps are drawn."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:962.A7643.9754.8 87.KQT5.T863.K96 AKQJ5.982.A2.A42 T43.J.KQJ.QJT753"
+},
+{
+"id": "p1",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "865.873.9542.AKQ",
+"syd": "KQJT943.42.A3.62",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 1,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i hjerter. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in hearts. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 78,
+"anden": 2,
+"af": 100
+},
+"fordeling": "N:865.873.9542.AKQ 72.AKT9.T76.J984 KQJT943.42.A3.62 A.QJ65.KQJ8.T753"
+},
+{
+"id": "p9",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "AKQ.975.432.8432",
+"syd": "73.KQJT843.5.A76",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 9,
+"bind": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i klør og en i ruder. Det tredje kort i spar kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in clubs and one in diamonds. The third spade can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♠ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♠ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:AKQ.975.432.8432 JT65.A62.AJT76.5 73.KQJT843.5.A76 9842..KQ98.KQJT9"
+},
+{
+"id": "p10",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "653.532.AKQ.9754",
+"syd": "KQJT742.96.98.A3",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 10,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i hjerter. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in hearts. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 81,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:653.532.AKQ.9754 A98.KJ4.7652.T82 KQJT742.96.98.A3 .AQT87.JT43.KQJ6"
+},
+{
+"id": "p13",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "32.98732.943.AKQ",
+"syd": "KQJT974.65.A6.87",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 13,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i hjerter. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in hearts. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:32.98732.943.AKQ 85.AKJT4.T.96542 KQJT974.65.A6.87 A6.Q.KQJ8752.JT3"
+},
+{
+"id": "p14",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "9532.532.974.AKQ",
+"syd": "76.KQJ9876.A3.75",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 14,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i spar. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in spades. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 78,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:9532.532.974.AKQ QJT.AT4.J6.J9863 76.KQJ9876.A3.75 AK84..KQT852.T42"
+},
+{
+"id": "p19",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "AKQ.763.942.9763",
+"syd": "93.KQJ9852.3.A84",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 19,
+"bind": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i klør og en i ruder. Det tredje kort i spar kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in clubs and one in diamonds. The third spade can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♠ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♠ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 75,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:AKQ.763.942.9763 T8764.T.AKJT8.T2 93.KQJ9852.3.A84 J52.A4.Q765.KQJ5"
+},
+{
+"id": "p24",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "987.7542.AKQ.963",
+"syd": "KQJT532.9.85.A72",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 24,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i klør og en i hjerter. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in clubs and one in hearts. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 84,
+"anden": 3,
+"af": 100
+},
+"fordeling": "N:987.7542.AKQ.963 4.QJ.JT762.JT854 KQJT532.9.85.A72 A6.AKT863.943.KQ"
+},
+{
+"id": "p31",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "AKQ.43.873.98542",
+"syd": "82.KQJT965.A4.63",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 31,
+"bind": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i klør. Det tredje kort i spar kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in clubs. The third spade can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♠ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♠ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 84,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:AKQ.43.873.98542 J74.872.JT6.KQJ7 82.KQJT965.A4.63 T9653.A.KQ952.AT"
+},
+{
+"id": "p34",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "764.AKQ.97643.94",
+"syd": "KQJT985.53.A2.86",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 34,
+"bind": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i klør. Det tredje kort i hjerter kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in clubs. The third heart can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♥ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♥ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 84,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:764.AKQ.97643.94 A32.T987.JT.KJ73 KQJT985.53.A2.86 .J642.KQ85.AQT52"
+},
+{
+"id": "p51",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "852.9864.AKQ.963",
+"syd": "KQJT964.A7.64.72",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 51,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i hjerter og to i klør. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in hearts and two in clubs. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:852.9864.AKQ.963 .52.J872.AKQJ854 KQJT964.A7.64.72 A73.KQJT3.T953.T"
+},
+{
+"id": "p52",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "753.87.AKQ.98743",
+"syd": "KQJ9842.95.32.A6",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 52,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i hjerter. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in hearts. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 76,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:753.87.AKQ.98743 T6.KQJ62.JT87.J5 KQJ9842.95.32.A6 A.AT43.9654.KQT2"
+},
+{
+"id": "p56",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "974.AKQ.87532.97",
+"syd": "KQJT862.74.A4.62",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 56,
+"bind": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i klør. Det tredje kort i hjerter kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in clubs. The third heart can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♥ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♥ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:974.AKQ.87532.97 A5.963.96.AKQJ83 KQJT862.74.A4.62 3.JT852.KQJT.T54"
+},
+{
+"id": "p57",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "762.764.AKQ.9732",
+"syd": "KQJ9853.92.95.A4",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 57,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i hjerter. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in hearts. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 75,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:762.764.AKQ.9732 4.K85.T832.JT865 KQJ9853.92.95.A4 AT.AQJT3.J764.KQ"
+},
+{
+"id": "p59",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "962.932.8762.AKQ",
+"syd": "KQJT854.A65.3.83",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 59,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i hjerter og en i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in hearts and one in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 88,
+"anden": 2,
+"af": 100
+},
+"fordeling": "N:962.932.8762.AKQ A3.T74.K95.J7652 KQJT854.A65.3.83 7.KQJ8.AQJT4.T94"
+},
+{
+"id": "p62",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "8643.862.543.AKQ",
+"syd": "95.KQJ9743.A7.64",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 62,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i spar. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in spades. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 78,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:8643.862.543.AKQ AQT7.A5.JT6.J953 95.KQJ9743.A7.64 KJ2.T.KQ982.T872"
+},
+{
+"id": "p68",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "532.87652.92.AKQ",
+"syd": "KQJ8764.A94.4.82",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 68,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i hjerter og en i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in hearts and one in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 76,
+"anden": 4,
+"af": 100
+},
+"fordeling": "N:532.87652.92.AKQ .JT3.KT8653.J973 KQJ8764.A94.4.82 AT9.KQ.AQJ7.T654"
+},
+{
+"id": "p70",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "AKQ.543.8762.984",
+"syd": "96.KQJ8762.93.A5",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 70,
+"bind": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i ruder. Det tredje kort i spar kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in diamonds. The third spade can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♠ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♠ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:AKQ.543.8762.984 753.T9.AKJT.JT62 96.KQJ8762.93.A5 JT842.A.Q54.KQ73"
+},
+{
+"id": "p76",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "43.9762.9832.AKQ",
+"syd": "KQJT987.A3.75.63",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 76,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i hjerter og to i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in hearts and two in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 84,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:43.9762.9832.AKQ 6.J85.AQJT6.JT85 KQJT987.A3.75.63 A52.KQT4.K4.9742"
+},
+{
+"id": "p85",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "953.9873.AKQ.543",
+"syd": "KQJT762.A6.85.82",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 85,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i hjerter og to i klør. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in hearts and two in clubs. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 87,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:953.9873.AKQ.543 .J42.T973.QJT976 KQJT762.A6.85.82 A84.KQT5.J642.AK"
+},
+{
+"id": "p89",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "AKQ.975.952.9875",
+"syd": "92.KQJ8432.3.A42",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 89,
+"bind": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i klør og en i ruder. Det tredje kort i spar kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in clubs and one in diamonds. The third spade can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♠ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♠ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 81,
+"anden": 2,
+"af": 100
+},
+"fordeling": "N:AKQ.975.952.9875 876.A6.AQJ74.J63 92.KQJ8432.3.A42 JT543.T.KT86.KQT"
+},
+{
+"id": "p100",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "832.AKQ.964.9852",
+"syd": "KQJ9764.54.73.A3",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 100,
+"bind": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i ruder. Det tredje kort i hjerter kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in diamonds. The third heart can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♥ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♥ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 76,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:832.AKQ.964.9852 T.JT96.AKQJ852.6 KQJ9764.54.73.A3 A5.8732.T.KQJT74"
+},
+{
+"id": "p111",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "953.743.9742.AKQ",
+"syd": "82.KQJT982.A3.42",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 111,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i spar. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in spades. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 80,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:953.743.9742.AKQ QJ76.A5.T85.9753 82.KQJT982.A3.42 AKT4.6.KQJ6.JT86"
+},
+{
+"id": "p113",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "96.874.AKQ.97432",
+"syd": "85.KQJT532.94.A8",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 113,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i spar. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in spades. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:96.874.AKQ.97432 AKT32.6.T875.J65 85.KQJT532.94.A8 QJ74.A9.J632.KQT"
+},
+{
+"id": "p116",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "5432.643.973.AKQ",
+"syd": "86.KQJ9875.A5.54",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 116,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i spar. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in spades. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 79,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:5432.643.973.AKQ KJT9.AT.T864.JT2 86.KQJ9875.A5.54 AQ7.2.KQJ2.98763"
+},
+{
+"id": "p122",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "952.9763.965.AKQ",
+"syd": "KQJT876.2.A42.85",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 122,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i ruder og en i hjerter. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in diamonds and one in hearts. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 81,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:952.9763.965.AKQ 43.KQJT5.J7.JT97 KQJT876.2.A42.85 A.A84.KQT83.6432"
+},
+{
+"id": "p125",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "983.96432.82.AKQ",
+"syd": "KQJT652.A85.3.96",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 125,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i hjerter og en i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in hearts and one in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 81,
+"anden": 2,
+"af": 100
+},
+"fordeling": "N:983.96432.82.AKQ A7.T7.KJT94.8752 KQJT652.A85.3.96 4.KQJ.AQ765.JT43"
+},
+{
+"id": "p131",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "862.542.9763.AKQ",
+"syd": "54.KQJT973.A4.65",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 131,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i spar. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in spades. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 80,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:862.542.9763.AKQ AKQJ9.86.JT8.J98 54.KQJT973.A4.65 T73.A.KQ52.T7432"
+},
+{
+"id": "p141",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "7643.754.987.AKQ",
+"syd": "5.KQJ9862.A52.42",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 141,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i ruder og en i spar. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in diamonds and one in spades. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 81,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:7643.754.987.AKQ T982.A.J43.JT985 5.KQJ9862.A52.42 AKQJ.T3.KQT6.763"
+},
+{
+"id": "p143",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "62.AKQ.7543.9643",
+"syd": "KQJT843.97.96.A8",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 143,
+"bind": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i ruder. Det tredje kort i hjerter kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in diamonds. The third heart can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♥ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♥ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 80,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:62.AKQ.7543.9643 A97.JT64.KQJ8.T5 KQJT843.97.96.A8 5.8532.AT2.KQJ72"
+},
+{
+"id": "p149",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "932.964.9765.AKQ",
+"syd": "KQJT854.83.A8.64",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 149,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i hjerter. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in hearts. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:932.964.9765.AKQ A76.K72.T432.J97 KQJT854.83.A8.64 .AQJT5.KQJ.T8532"
+},
+{
+"id": "p150",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "432.9753.985.AKQ",
+"syd": "KQJ9865.A42.7.62",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 150,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i hjerter og en i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in hearts and one in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 83,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:432.9753.985.AKQ AT.JT.QT62.J8543 KQJ9865.A42.7.62 7.KQ86.AKJ43.T97"
+},
+{
+"id": "p154",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "632.632.AKQ.9754",
+"syd": "A98.KQJT984.98.6",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 154,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i spar og en i klør. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in spades and one in clubs. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 86,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:632.632.AKQ.9754 T7.A5.JT763.KJT3 A98.KQJT984.98.6 KQJ54.7.542.AQ82"
+},
+{
+"id": "p158",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "AKQ.852.7543.984",
+"syd": "74.KQJT943.A2.75",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 158,
+"bind": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i klør. Det tredje kort i spar kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in clubs. The third spade can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♠ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♠ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 83,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:AKQ.852.7543.984 JT82.6.986.AQJT6 74.KQJT943.A2.75 9653.A7.KQJT.K32"
+},
+{
+"id": "p169",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "76.872.76543.AKQ",
+"syd": "KQJT942.A63.9.32",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 169,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i hjerter og en i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in hearts and one in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 83,
+"anden": 3,
+"af": 100
+},
+"fordeling": "N:76.872.76543.AKQ 853.J95.AK8.J987 KQJT942.A63.9.32 A.KQT4.QJT2.T654"
+},
+{
+"id": "p180",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "98743.52.AKQ.754",
+"syd": "5.KQJT984.98.A93",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 180,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i klør og en i spar. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in clubs and one in spades. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 3,
+"af": 100
+},
+"fordeling": "N:98743.52.AKQ.754 AQJT.76.643.JT86 5.KQJT984.98.A93 K62.A3.JT752.KQ2"
+},
+{
+"id": "p181",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "653.973.9654.AKQ",
+"syd": "KQJ8742.A52.3.93",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 181,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i hjerter og en i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in hearts and one in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:653.973.9654.AKQ T.J64.KQJ8.87542 KQJ8742.A52.3.93 A9.KQT8.AT72.JT6"
+},
+{
+"id": "p185",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "974.542.AKQ.6542",
+"syd": "KQJT532.A93.94.8",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 185,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i hjerter og en i klør. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in hearts and one in clubs. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 87,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:974.542.AKQ.6542 A.JT8.T62.AQJT73 KQJT532.A93.94.8 86.KQ76.J8753.K9"
+},
+{
+"id": "p186",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "98763.874.42.AKQ",
+"syd": "A2.KQJ9652.75.74",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 186,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i spar og to i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in spades and two in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 79,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:98763.874.42.AKQ J4.T.KJ9863.JT95 A2.KQJ9652.75.74 KQT5.A3.AQT.8632"
+},
+{
+"id": "p189",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "632.9542.AKQ.843",
+"syd": "KQJ9754.7.93.A75",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 189,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, to i klør og en i hjerter. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, two in clubs and one in hearts. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 82,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:632.9542.AKQ.843 A8.AK863.T6542.2 KQJ9754.7.93.A75 T.QJT.J87.KQJT96"
+},
+{
+"id": "p192",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "42.964.98753.AKQ",
+"syd": "95.KQJT752.A4.86",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 192,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i spar. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in spades. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 82,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:42.964.98753.AKQ QJ83.A83.T6.T943 95.KQJT752.A4.86 AKT76..KQJ2.J752"
+},
+{
+"id": "p197",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "87652.865.72.AKQ",
+"syd": "A9.KQJT432.63.62",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 197,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i spar og to i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in spades and two in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 79,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:87652.865.72.AKQ JT3.A97.AQ4.JT43 A9.KQJT432.63.62 KQ4..KJT985.9875"
+},
+{
+"id": "p201",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "86.985.AKQ.75432",
+"syd": "KQJT753.63.92.A8",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 201,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i hjerter. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in hearts. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 78,
+"anden": 3,
+"af": 100
+},
+"fordeling": "N:86.985.AKQ.75432 A4.JT74.T8764.T9 KQJT753.63.92.A8 92.AKQ2.J53.KQJ6"
+},
+{
+"id": "p202",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "9863.876.AKQ.875",
+"syd": "42.KQJT952.42.A2",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 202,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i spar. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in spades. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 79,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:9863.876.AKQ.875 AK5.A.9876.T9643 42.KQJT952.42.A2 QJT7.43.JT53.KQJ"
+},
+{
+"id": "p204",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "732.AKQ.87652.65",
+"syd": "KQJT984.54.A3.32",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 204,
+"bind": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i klør. Det tredje kort i hjerter kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in clubs. The third heart can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♥ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♥ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 80,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:732.AKQ.87652.65 .T9873.JT4.KT974 KQJT984.54.A3.32 A65.J62.KQ9.AQJ8"
+},
+{
+"id": "p207",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "954.AKQ.965.8742",
+"syd": "KQJT632.76.72.A9",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 207,
+"bind": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i ruder. Det tredje kort i hjerter kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in diamonds. The third heart can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♥ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♥ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 85,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:954.AKQ.965.8742 A8.T95.A84.JT653 KQJT632.76.72.A9 7.J8432.KQJT3.KQ"
+},
+{
+"id": "p211",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "954.74.98642.AKQ",
+"syd": "KQJT762.95.A3.96",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 211,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i ruder og to i hjerter. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in diamonds and two in hearts. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 84,
+"anden": 3,
+"af": 100
+},
+"fordeling": "N:954.74.98642.AKQ A.KJT632.T.T8732 KQJT762.95.A3.96 83.AQ8.KQJ75.J54"
+},
+{
+"id": "p224",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "987.832.9875.AKQ",
+"syd": "A3.KQJ7654.32.97",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 224,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i spar og to i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in spades and two in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 77,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:987.832.9875.AKQ JT52..AKQJT.JT32 A3.KQJ7654.32.97 KQ64.AT9.64.8654"
+},
+{
+"id": "p231",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "843.9732.AKQ.962",
+"syd": "KQJT752.84.83.A3",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 231,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i hjerter. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in hearts. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 80,
+"anden": 4,
+"af": 100
+},
+"fordeling": "N:843.9732.AKQ.962 A.KQJT5.JT97.JT7 KQJT752.84.83.A3 96.A6.6542.KQ854"
+},
+{
+"id": "p233",
+"fare": "foerst",
+"kontrakt": "4S",
+"nord": "854.98764.96.AKQ",
+"syd": "KQJ9763.A3.54.53",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 233,
+"bind": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i hjerter og to i ruder. Det tredje kort i klør kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in hearts and two in diamonds. The third club can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♣ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♣ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 81,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:854.98764.96.AKQ T2.JT52.A72.JT76 KQJ9763.A3.54.53 A.KQ.KQJT83.9842"
+},
+{
+"id": "p246",
+"fare": "foerst",
+"kontrakt": "4H",
+"nord": "9753.95.AKQ.9532",
+"syd": "42.KQJT762.53.A6",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 246,
+"bind": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"fristelse": {
+"art": "traek"
+},
+"svar": "afkast",
+"hvorfor": {
+"da": "Der er fire mulige tabere: trumfesset, en i klør og to i spar. Det tredje kort i ruder kan tage en af dem, men kun før modparten kommer ind på trumfesset.",
+"en": "There are four possible losers: the trump ace, one in clubs and two in spades. The third diamond can take care of one, but only before the defenders get in with the trump ace."
+},
+"plan": {
+"da": "Udspillet vindes, ♦ spilles fra toppen med en taber kastet af, og derefter trækkes trumf.",
+"en": "The lead is won, the top ♦ are played, discarding a loser, and then trumps are drawn."
+},
+"tal": {
+"rigtig": 83,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:9753.95.AKQ.9532 AKJ86.A.98764.J7 42.KQJT762.53.A6 QT.843.JT2.KQT84"
+},
+{
+"id": "i4",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "752.7653.A4.AKQJ",
+"syd": "AKQJ9.82.8653.52",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 4,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:752.7653.A4.AKQJ T643.JT94.J7.T98 AKQJ9.82.8653.52 8.AKQ.KQT92.7643"
+},
+{
+"id": "i9",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "A92.976.AKQJ.984",
+"syd": "85.AKQJ3.752.762",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 9,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 92,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A92.976.AKQJ.984 KQ76.T854.983.A3 85.AKQJ3.752.762 JT43.2.T64.KQJT5"
+},
+{
+"id": "i10",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "874.A943.97.AKQJ",
+"syd": "AKQJ2.72.853.986",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 10,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:874.A943.97.AKQJ T963.Q6.JT6.T542 AKQJ2.72.853.986 5.KJT85.AKQ42.73"
+},
+{
+"id": "i11",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "943.AKQJ.9543.95",
+"syd": "AKQJ8.864.62.A87",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 11,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:943.AKQJ.9543.95 6.T932.J87.KQJ42 AKQJ8.864.62.A87 T752.75.AKQT.T63"
+},
+{
+"id": "i16",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "8732.643.AKQJ.A5",
+"syd": "964.AKQJ5.872.43",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 16,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:8732.643.AKQJ.A5 A.T7.T9643.K9762 964.AKQJ5.872.43 KQJT5.982.5.QJT8"
+},
+{
+"id": "i23",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.972.A765.62",
+"syd": "63.AKQJ5.9832.43",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 23,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 95,
+"anden": 18,
+"af": 100
+},
+"fordeling": "N:AKQJ.972.A765.62 T875.63.KQT4.J75 63.AKQJ5.9832.43 942.T84.J.AKQT98"
+},
+{
+"id": "i33",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "64.972.853.A9762",
+"syd": "95.AKQJ4.AKQJ.85",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 33,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 97,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:64.972.853.A9762 3.T865.642.KQJ43 95.AKQJ4.AKQJ.85 AKQJT872.3.T97.T"
+},
+{
+"id": "i34",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "862.AKQJ.82.9632",
+"syd": "AKQJ5.95.9654.A5",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 34,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 5,
+"af": 100
+},
+"fordeling": "N:862.AKQJ.82.9632 T973.T872.A3.QT7 AKQJ5.95.9654.A5 4.643.KQJT7.KJ84"
+},
+{
+"id": "i35",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "642.764.932.AKQJ",
+"syd": "AKQJ9.A982.74.65",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 35,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 95,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:642.764.932.AKQJ 83.T53.AJT5.T843 AKQJ9.A982.74.65 T75.KQJ.KQ86.972"
+},
+{
+"id": "i37",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "A95.753.842.8742",
+"syd": "32.AKQJ2.AKQJ.95",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 37,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A95.753.842.8742 QJT84.986.96.AT6 32.AKQJ2.AKQJ.95 K76.T4.T753.KQJ3"
+},
+{
+"id": "i48",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "9863.643.AKQJ.72",
+"syd": "A7.AKQJ5.764.843",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 48,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 98,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:9863.643.AKQJ.72 J52.87.T9832.T65 A7.AKQJ5.764.843 KQT4.T92.5.AKQJ9"
+},
+{
+"id": "i49",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "43.864.6532.AKQJ",
+"syd": "765.AKQJ7.A94.32",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 49,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 97,
+"anden": 2,
+"af": 100
+},
+"fordeling": "N:43.864.6532.AKQJ JT98.2.KQJ7.T954 765.AKQJ7.A94.32 AKQ2.T953.T8.876"
+},
+{
+"id": "i52",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "874.8762.AKQJ.85",
+"syd": "AKQJ9.A954.84.92",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 52,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:874.8762.AKQJ.85 652.KQT.97632.74 AKQJ9.A954.84.92 T3.J3.T5.AKQJT63"
+},
+{
+"id": "i55",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "762.6532.72.AKQJ",
+"syd": "AKQJ3.A4.8543.95",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 55,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:762.6532.72.AKQJ 84.KQJ987.T9.762 AKQJ3.A4.8543.95 T95.T.AKQJ6.T843"
+},
+{
+"id": "i64",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "A742.953.743.764",
+"syd": "85.AKQJ4.95.AKQJ",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 64,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A742.953.743.764 KT3.862.A82.9853 85.AKQJ4.95.AKQJ QJ96.T7.KQJT6.T2"
+},
+{
+"id": "i75",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "854.A963.74.AKQJ",
+"syd": "AKQJ3.8542.63.64",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 75,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 91,
+"anden": 5,
+"af": 100
+},
+"fordeling": "N:854.A963.74.AKQJ 96.K.J9852.98732 AKQJ3.8542.63.64 T72.QJT7.AKQT.T5"
+},
+{
+"id": "i87",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "983.A92.8732.987",
+"syd": "AKQJ7.85.95.AKQJ",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 87,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 92,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:983.A92.8732.987 T42.KQT6.J4.T542 AKQJ7.85.95.AKQJ 65.J743.AKQT6.63"
+},
+{
+"id": "i88",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.652.A9.9632",
+"syd": "862.AKQJ7.543.85",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 88,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:AKQJ.652.A9.9632 T9753.T3.KQT7.AT 862.AKQJ7.543.85 4.984.J862.KQJ74"
+},
+{
+"id": "i90",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "653.AKQJ.9753.93",
+"syd": "AKQJ8.52.A86.875",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 90,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:653.AKQJ.9753.93 72.963.KQJT2.AJ4 AKQJ8.52.A86.875 T94.T874.4.KQT62"
+},
+{
+"id": "i99",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "964.762.973.AKQJ",
+"syd": "A7.AKQJ4.852.863",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 99,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 77,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:964.762.973.AKQJ J8532.T53.6.T952 A7.AKQJ4.852.863 KQT.98.AKQJT4.74"
+},
+{
+"id": "i101",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "983.985.762.AKQJ",
+"syd": "764.AKQJ4.A5.632",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 101,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:983.985.762.AKQJ J2.76.Q9843.T985 764.AKQJ4.A5.632 AKQT5.T32.KJT.74"
+},
+{
+"id": "i113",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "73.853.AKQJ.A873",
+"syd": "9642.AKQJ6.92.65",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 113,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 4,
+"af": 100
+},
+"fordeling": "N:73.853.AKQJ.A873 J.T742.T87653.J2 9642.AKQJ6.92.65 AKQT85.9.4.KQT94"
+},
+{
+"id": "i118",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "842.A87.6532.873",
+"syd": "AKQJ3.65.84.AKQJ",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 118,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:842.A87.6532.873 T6.KJ93.T97.6542 AKQJ3.65.84.AKQJ 975.QT42.AKQJ.T9"
+},
+{
+"id": "i119",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.852.842.432",
+"syd": "94.AKQJ7.A653.96",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 119,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 3,
+"af": 100
+},
+"fordeling": "N:AKQJ.852.842.432 7653.T6.KQ97.JT8 94.AKQJ7.A653.96 T82.943.JT.AKQ75"
+},
+{
+"id": "i120",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "965.A86.952.8753",
+"syd": "AKQJ8.53.AKQJ.62",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 120,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:965.A86.952.8753 432.QJ74.T863.JT AKQJ8.53.AKQJ.62 T7.KT92.74.AKQ94"
+},
+{
+"id": "i129",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "853.987.652.A964",
+"syd": "AKQJ6.AKQJ.98.83",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 129,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:853.987.652.A964 974.542.AJ3.QJ72 AKQJ6.AKQJ.98.83 T2.T63.KQT74.KT5"
+},
+{
+"id": "i134",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "643.765.A8653.83",
+"syd": "AKQJ2.AKQJ.97.64",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 134,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 91,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:643.765.A8653.83 T75.983.QT42.A52 AKQJ2.AKQJ.97.64 98.T42.KJ.KQJT97"
+},
+{
+"id": "i137",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "954.A6.7643.AKQJ",
+"syd": "AKQJ7.873.95.743",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 137,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:954.A6.7643.AKQJ T6.KQJT54.AT.965 AKQJ7.873.95.743 832.92.KQJ82.T82"
+},
+{
+"id": "i142",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "654.AKQJ.A64.863",
+"syd": "AKQJ8.82.973.954",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 142,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:654.AKQJ.A64.863 T732.43.T852.T72 AKQJ8.82.973.954 9.T9765.KQJ.AKQJ"
+},
+{
+"id": "i156",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "954.876.8532.A74",
+"syd": "AKQJ7.AKQJ.96.92",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 156,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 92,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:954.876.8532.A74 862.T95.AT74.QT6 AKQJ7.AKQJ.96.92 T3.432.KQJ.KJ853"
+},
+{
+"id": "i157",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "865.A9865.762.64",
+"syd": "AKQJ7.73.AKQJ.83",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 157,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 92,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:865.A9865.762.64 T94.KJ.T84.AT972 AKQJ7.73.AKQJ.83 32.QT42.953.KQJ5"
+},
+{
+"id": "i159",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "964.632.982.AKQJ",
+"syd": "AKQJ7.87.A54.654",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 159,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:964.632.982.AKQJ T.AJT.KQT63.T972 AKQJ7.87.A54.654 8532.KQ954.J7.83"
+},
+{
+"id": "i160",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "765.84.AKQJ.A752",
+"syd": "AKQJ4.963.963.98",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 160,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:765.84.AKQJ.A752 3.A72.T8742.KQ43 AKQJ4.963.963.98 T982.KQJT5.5.JT6"
+},
+{
+"id": "i164",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "843.AKQJ.A853.82",
+"syd": "AKQJ7.982.762.76",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 164,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:843.AKQJ.A853.82 T65.754.QJT9.A43 AKQJ7.982.762.76 92.T63.K4.KQJT95"
+},
+{
+"id": "i170",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "752.84.A986.9754",
+"syd": "AKQJ3.AKQJ.74.82",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 170,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 92,
+"anden": 61,
+"af": 100
+},
+"fordeling": "N:752.84.A986.9754 T96.72.JT52.AJT6 AKQJ3.AKQJ.74.82 84.T9653.KQ3.KQ3"
+},
+{
+"id": "i179",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "543.642.AKQJ.A87",
+"syd": "AKQ92.93.54.6542",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 179,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 79,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:543.642.AKQJ.A87 T87.J87.8732.KJ9 AKQ92.93.54.6542 J6.AKQT5.T96.QT3"
+},
+{
+"id": "i181",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "65.972.9653.AKQJ",
+"syd": "A32.AKQJ6.82.876",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 181,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 99,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:65.972.9653.AKQJ QT74.854.A.T9432 A32.AKQJ6.82.876 KJ98.T3.KQJT74.5"
+},
+{
+"id": "i187",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.752.9542.63",
+"syd": "53.AKQJ9.A87.852",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 187,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 95,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:AKQJ.752.9542.63 T86.T3.JT63.A974 53.AKQJ9.A87.852 9742.864.KQ.KQJT"
+},
+{
+"id": "i191",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "432.75.7653.8532",
+"syd": "AKQJ5.AKQ.A9.A94",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 191,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 75,
+"af": 100
+},
+"fordeling": "N:432.75.7653.8532 T.J98643.84.QJT6 AKQJ5.AKQ.A9.A94 9876.T2.KQJT2.K7"
+},
+{
+"id": "i193",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "9543.765.972.863",
+"syd": "A6.AKQJ8.AKQJ.74",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 193,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 97,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:9543.765.972.863 KJ87.T94.643.AJ2 A6.AKQJ8.AKQJ.74 QT2.32.T85.KQT95"
+},
+{
+"id": "i200",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "954.AKQJ.86.A975",
+"syd": "AKQJ8.95.974.632",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 200,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 99,
+"anden": 14,
+"af": 100
+},
+"fordeling": "N:954.AKQJ.86.A975 T72.T8762.T2.QJT AKQJ8.95.974.632 63.43.AKQJ53.K84"
+},
+{
+"id": "i209",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "642.843.9743.985",
+"syd": "AKQJ5.AKQJ.A8.76",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 209,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "H",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♥ før trumfen, kan en modspiller, der løber tør for hjertere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♥ are cashed before the trumps, a defender who runs out of hearts can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♥.",
+"en": "Trumps are drawn until the defenders have none, and then the ♥ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:642.843.9743.985 T87.T5.K652.AT42 AKQJ5.AKQJ.A8.76 93.9762.QJT.KQJ3"
+},
+{
+"id": "i212",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "984.52.AKQJ.8742",
+"syd": "AKQJ2.A9.962.965",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 212,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 90,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:984.52.AKQJ.8742 73.KQJT87.T74.AT AKQJ2.A9.962.965 T65.643.853.KQJ3"
+},
+{
+"id": "i232",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "A92.984.653.AKQJ",
+"syd": "854.AKQJ7.97.942",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 232,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 95,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A92.984.653.AKQJ QJT6.T6.J42.T873 854.AKQJ7.97.942 K73.532.AKQT8.65"
+},
+{
+"id": "i233",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.953.6532.A7",
+"syd": "987.AKQJ7.87.652",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 233,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 97,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:AKQJ.953.6532.A7 65432.T8.T4.KQ98 987.AKQJ7.87.652 T.642.AKQJ9.JT43"
+},
+{
+"id": "i235",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "52.643.9865.AKQJ",
+"syd": "963.AKQJ2.A42.84",
+"udspil": "SK",
+"vest": [
+"SQ"
+],
+"seed": 235,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 98,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:52.643.9865.AKQJ AJT4.98.KT3.T765 963.AKQJ2.A42.84 KQ87.T75.QJ7.932"
+},
+{
+"id": "i238",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.542.63.7543",
+"syd": "62.AKQJ3.94.A862",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 238,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:AKQJ.542.63.7543 8754.986.AJT.KQT 62.AKQJ3.94.A862 T93.T7.KQ8752.J9"
+},
+{
+"id": "i244",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "A842.542.64.AKQJ",
+"syd": "96.AKQJ8.8752.83",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 244,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 100,
+"anden": 1,
+"af": 100
+},
+"fordeling": "N:A842.542.64.AKQJ JT75.3.AJT9.9542 96.AKQJ8.8752.83 KQ3.T976.KQ3.T76"
+},
+{
+"id": "i245",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "963.96.9864.AKQJ",
+"syd": "AKQJ7.A854.72.84",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 245,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 94,
+"anden": 23,
+"af": 100
+},
+"fordeling": "N:963.96.9864.AKQJ 82.Q73.T5.T97532 AKQJ7.A854.72.84 T54.KJT2.AKQJ3.6"
+},
+{
+"id": "i250",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "A62.642.542.AKQJ",
+"syd": "53.AKQJ3.763.964",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 250,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 78,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A62.642.542.AKQJ QJ9874.5.JT8.752 53.AKQJ3.763.964 KT.T987.AKQ9.T83"
+},
+{
+"id": "i254",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.873.53.9654",
+"syd": "87.AKQJ4.9864.A2",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 254,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 92,
+"anden": 5,
+"af": 100
+},
+"fordeling": "N:AKQJ.873.53.9654 T9532.92.A72.KJT 87.AKQJ4.9864.A2 64.T65.KQJT.Q873"
+},
+{
+"id": "i262",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "A976.763.976.432",
+"syd": "85.AKQJ5.84.AKQJ",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 262,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 93,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:A976.763.976.432 KT.T842.JT2.T975 85.AKQJ5.84.AKQJ QJ432.9.AKQ53.86"
+},
+{
+"id": "i263",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "986.A64.5432.865",
+"syd": "AKQJ4.85.86.AKQJ",
+"udspil": "DK",
+"vest": [
+"DQ"
+],
+"seed": 263,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 96,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:986.A64.5432.865 T2.T732.AJT9.972 AKQJ4.85.86.AKQJ 753.KQJ9.KQ7.T43"
+},
+{
+"id": "i268",
+"fare": "ingen",
+"kontrakt": "4H",
+"nord": "AKQJ.852.972.987",
+"syd": "853.AKQJ6.A4.432",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 268,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "S",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♠ før trumfen, kan en modspiller, der løber tør for spar, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♠ are cashed before the trumps, a defender who runs out of spades can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♠.",
+"en": "Trumps are drawn until the defenders have none, and then the ♠ are cashed."
+},
+"tal": {
+"rigtig": 88,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:AKQJ.852.972.987 T962.973.KQJT5.5 853.AKQJ6.A4.432 74.T4.863.AKQJT6"
+},
+{
+"id": "i282",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "876.98432.94.732",
+"syd": "AKQJ2.65.A8.AKQJ",
+"udspil": "HK",
+"vest": [
+"HQ"
+],
+"seed": 282,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "C",
+"hand": "N",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♣ før trumfen, kan en modspiller, der løber tør for klør, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♣ are cashed before the trumps, a defender who runs out of clubs can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♣.",
+"en": "Trumps are drawn until the defenders have none, and then the ♣ are cashed."
+},
+"tal": {
+"rigtig": 97,
+"anden": 0,
+"af": 100
+},
+"fordeling": "N:876.98432.94.732 943.A7.KQT53.654 AKQJ2.65.A8.AKQJ T5.KQJT.J762.T98"
+},
+{
+"id": "i292",
+"fare": "ingen",
+"kontrakt": "4S",
+"nord": "862.984.AKQJ.832",
+"syd": "AKQJ3.A652.83.74",
+"udspil": "CK",
+"vest": [
+"CQ"
+],
+"seed": 292,
+"bind": {
+"art": "traek"
+},
+"fristelse": {
+"art": "afkast",
+"farve": "D",
+"hand": "S",
+"antal": 1
+},
+"svar": "traek",
+"hvorfor": {
+"da": "Der er ti sikre stik fra toppen. Tages ♦ før trumfen, kan en modspiller, der løber tør for rudere, trumfe et af dem.",
+"en": "There are ten top tricks. If the ♦ are cashed before the trumps, a defender who runs out of diamonds can ruff one."
+},
+"plan": {
+"da": "Der trækkes trumf, til modparten ikke har flere, og derefter tages ♦.",
+"en": "Trumps are drawn until the defenders have none, and then the ♦ are cashed."
+},
+"tal": {
+"rigtig": 91,
+"anden": 3,
+"af": 100
+},
+"fordeling": "N:862.984.AKQJ.832 4.Q73.T652.AJT65 AKQJ3.A652.83.74 T975.KJT.974.KQ9"
+}
+]
+}
