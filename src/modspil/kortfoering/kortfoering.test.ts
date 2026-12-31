@@ -3,7 +3,7 @@ import { defaultMsSaved, readMsSaved } from '../storage';
 import { ddsNode } from '../../spilplan/dds/node';
 import { solveBoard } from '../../spilplan/dds/dds';
 import { kortVaerdier, nyttSpil, spilKort, trumfFra, tur } from '../../spilplan/spil/spil';
-import { eksemplet, erRigtig, forloebet, kortene, makkerAf, OPGAVER, opgaverI, raekker, situationen, TEMAER, valgene, type Opgave } from './kortfoering';
+import { eksemplet, erRigtig, forloebet, kortene, makkerAf, medValgte, OPGAVER, opgaverI, raekker, situationen, TEMAER, valgene, type Opgave } from './kortfoering';
 
 const HP: Record<string, number> = { A: 4, K: 3, Q: 2, J: 1 };
 const hp = (h: string) => [...h].reduce((n, c) => n + (HP[c] ?? 0), 0);
@@ -142,6 +142,23 @@ describe('Kortføring: flere valg i samme spil', () => {
       expect(efter.modspil, o.id).toBeGreaterThanOrEqual(efter.krav);
     }
   }, 60_000);
+
+  it('har en lovlig linje, der sætter kontrakten, uanset hvilket rigtigt kort der vælges', () => {
+    for (const o of FLERE) {
+      const valg = valgene(o);
+      for (const [i, v] of valg.entries())
+        for (const x of v.tal.filter((y) => y.rigtig)) {
+          const valgte = valg.slice(0, i + 1).map((w, j) => (j === i ? x.kort : o.slut![w.spillet.length]));
+          const linje = medValgte(o.slut!, valg, valgte);
+          expect(linje[v.spillet.length], o.id).toBe(x.kort);
+          let s = nyttSpil(pbn(o), trumfFra(forloebet(o).kontrakt), 'W');
+          // spilKort afviser et kort, der ikke må spilles
+          for (const k of linje) s = spilKort(s, k);
+          const efter = situationen({ ...o, spillet: linje });
+          expect(efter.modspil, `${o.id} ${x.kort}`).toBeGreaterThanOrEqual(efter.krav);
+        }
+    }
+  });
 
   it('gemmer påbegyndte forsøg i et valgfrit felt', () => {
     const gammel = JSON.parse(JSON.stringify(defaultMsSaved()));

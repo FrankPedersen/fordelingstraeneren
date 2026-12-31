@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { addXp } from '../../../engine/xp';
 import { getLang } from '../../../i18n';
 import type { Kort, Spiller } from '../../../spilplan/dds/dds';
@@ -12,7 +12,7 @@ import { Info, InfoList } from '../../../ui/Info';
 import { SuitText } from '../../../ui/SuitText';
 import { meldingTekst } from '../../model/meldinger';
 import type { MsSaved } from '../../storage';
-import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, kortene, opgaverI, raekker, situationen, valgene, type Hos, type Opgave, type Situation } from '../kortfoering';
+import { TEMAER, OPGAVER, XP_FOR_KORTFOERING, eksemplet, erRigtig, forloebet, kortene, medValgte, opgaverI, raekker, situationen, valgene, type Hos, type Opgave, type Situation } from '../kortfoering';
 import { iAlt, makkersHp, sikreStik, svarTal, udfyldt } from '../optaelling';
 import { TK } from '../tekster';
 import '../../../spilplan/ui/spilplan.css';
@@ -419,7 +419,7 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
           <section className="card sp-sektion" aria-live="polite">
             <span className="eyebrow">{TK.opgaveAf(tekst(tema.navn), nr + 1, opgaver.length)}</span>
             {flere && !svaret && <span className="sp-note">{TK.valgAf(valgte.length + 1, alleValg.length)}</span>}
-            {forrige && <Forrige o={forrige} naeste={nuValg} kort={valgte[valgte.length - 1]} />}
+            {forrige && <Forrige key={valgte.length} o={forrige} naeste={nuValg} kort={valgte[valgte.length - 1]} />}
             {svaret && flere ? (
               <FlereFacit valg={alleValg} valgte={valgte} {...svaret} />
             ) : svaret ? (
@@ -459,17 +459,6 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
   );
 }
 
-/** Forløbet med det valgte kort, når et andet rigtigt kort blev valgt end det, forløbet bruger. */
-function medValgte(slut: readonly Kort[], valg: readonly Opgave[], valgte: readonly Kort[]): Kort[] {
-  return valgte.reduce<Kort[]>(
-    (linje, k, i) => {
-      const brugt = linje[valg[i].spillet.length];
-      return erRigtig(valg[i], k) && k !== brugt ? linje.map((x) => (x === brugt ? k : x === k ? brugt : x)) : linje;
-    },
-    [...slut],
-  );
-}
-
 /** Dommen over det forrige valg, uden tal, så makkers hånd ikke røbes før facit. */
 function Forrige({ o, naeste, kort }: { o: Opgave; naeste: Opgave; kort: Kort }) {
   const rigtig = erRigtig(o, kort);
@@ -477,8 +466,11 @@ function Forrige({ o, naeste, kort }: { o: Opgave; naeste: Opgave; kort: Kort })
   // Kortene siden det forrige valg, så de kan ses, uden at der rulles op til bordet
   const s = situationen(naeste);
   const siden = [...s.stik.flat(), ...s.igang].slice(o.spillet.length).map((x) => `${TK.bogstav(x.spiller)} ${kortNavn(x.kort)}`);
+  // Knappen "Svar" forsvinder med det forrige valg, så fokus flyttes til dommen
+  const dom = useRef<HTMLDivElement>(null);
+  useEffect(() => dom.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="kf-trin" data-rigtigt={rigtig}>
+    <div ref={dom} tabIndex={-1} className="kf-trin" data-rigtigt={rigtig}>
       <p>
         <SuitText text={rigtig ? TK.videreRigtigt(kortNavn(kort)) : TK.videreForkert(TK.ellerListe(rigtige))} />
       </p>

@@ -176,6 +176,17 @@ export const XP_FOR_KORTFOERING = 10;
 /** Valgene i en opgave med flere valg, hver som sin egen opgave, så bord og facit virker som i de andre temaer. */
 export const valgene = (o: Opgave): Opgave[] => [o, ...(o.videre ?? []).map((t) => ({ ...o, ...t }))];
 
+/** Forløbet med det valgte kort, når et andet rigtigt kort blev valgt end det, forløbet bruger. */
+export function medValgte(slut: readonly Kort[], valg: readonly Opgave[], valgte: readonly Kort[]): Kort[] {
+  return valgte.reduce<Kort[]>(
+    (linje, k, i) => {
+      const brugt = linje[valg[i].spillet.length];
+      return erRigtig(valg[i], k) && k !== brugt ? linje.map((x) => (x === brugt ? k : x === k ? brugt : x)) : linje;
+    },
+    [...slut],
+  );
+}
+
 export const opgaverI = (tema: TemaId) => OPGAVER.filter((o) => o.tema === tema);
 export const forloebet = (o: Opgave) => FORLOEB[o.forloeb];
 

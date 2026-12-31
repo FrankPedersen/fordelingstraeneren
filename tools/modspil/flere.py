@@ -5,7 +5,7 @@ valgt af scriptet), og `slut` er hele forløbet til og med det stik, der sætter
 som i de andre opgaver, og scriptet afviser spillet, hvis et krav ikke holder.
 """
 from forloeb import FORLOEB
-from kf import aftalt
+from kf import aftalt, passer
 from kf import FARVER, PLADSER, bord, facit, kort, navn, r, regn, slaar, spil_igennem, trumf, vinder
 from endplay.dds import solve_board
 
@@ -139,8 +139,18 @@ def kontrol(o, tjek=False):
             fejl.append(f'valg {i + 1}: flere rigtige kort før sidste valg')
         if tjek and {x['kort'] for x in t['tal'] if x['rigtig']} != set(rigtige):
             fejl.append(f'valg {i + 1}: filen og et andet seed er uenige')
+        if tjek:
+            nu = {x['kort']: x for x in tal or []}
+            fejl += [f"valg {i + 1}: {x['kort']} har {x['stik']}/{x['bet']} i filen" for x in t['tal']
+                     if x['kort'] not in nu or abs(nu[x['kort']]['stik'] - x['stik']) > .25 or abs(nu[x['kort']]['bet'] - x['bet']) > 8]
+            gemt = o['eksempel'].get('af') if i == 0 else t.get('af')
+            if gemt != af:
+                fejl.append(f'valg {i + 1}: filen har {gemt} fordelinger, der er {af}')
+    mk = 'W' if p == 'E' else 'E'
+    if not passer(h['S'], h[mk], mk, fl, o['spillet'][0], tr):
+        fejl.append('det faste spil passer ikke med meldingerne og makkers udspil')
     # Makker spiller ud efter de samme aftaler, som brugeren får at vide
-    fejl += makkers_udspil(h, slut, 'W' if p == 'E' else 'E', tr)
+    fejl += makkers_udspil(h, slut, mk, tr)
     # De kort, appen lægger fra brugerens egen hånd efter det første valg
     valg = {len(t['spillet']) for t in trin}
     for i, (q, k) in enumerate(hist):
