@@ -3,7 +3,7 @@ import { defaultMsSaved, readMsSaved } from '../storage';
 import { ddsNode } from '../../spilplan/dds/node';
 import { solveBoard } from '../../spilplan/dds/dds';
 import { kortVaerdier, nyttSpil, spilKort, trumfFra, tur } from '../../spilplan/spil/spil';
-import { eksemplet, erRigtig, forloebet, kortene, makkerAf, OPGAVER, opgaverI, raekker, situationen, TEMAER, type Opgave } from './kortfoering';
+import { eksemplet, erRigtig, forloebet, kortene, makkerAf, medValgte, OPGAVER, opgaverI, raekker, situationen, TEMAER, valgene, type Opgave } from './kortfoering';
 
 const HP: Record<string, number> = { A: 4, K: 3, Q: 2, J: 1 };
 const hp = (h: string) => [...h].reduce((n, c) => n + (HP[c] ?? 0), 0);
@@ -20,14 +20,14 @@ const SKJULTE = OPGAVER.filter((o) => !o.aaben);
 
 describe('Kortføring: opgaverne', () => {
   it('har alle temaer med mindst tre opgaver, og alle med skjulte kort undtagen Aktivt eller passivt har et modeksempel', () => {
-    expect(OPGAVER).toHaveLength(72);
+    expect(OPGAVER).toHaveLength(75);
     expect(new Set(OPGAVER.map((o) => o.id)).size).toBe(OPGAVER.length);
     // "Næste opgave" følger temaernes rækkefølge på skærmen
     expect(TEMAER.flatMap((t) => opgaverI(t.id))).toEqual(OPGAVER);
     // Planlægning i stik 1: i mindst fire opgaver er tommelfingerreglen forkert
     expect(opgaverI('stik1').filter((o) => o.nej).length).toBeGreaterThanOrEqual(4);
     for (const t of TEMAER) expect(opgaverI(t.id).length, t.id).toBeGreaterThanOrEqual(3);
-    for (const t of TEMAER.filter((x) => x.id !== 'aktivt' && !opgaverI(x.id)[0].aaben)) expect(opgaverI(t.id).some((o) => o.nej), t.id).toBe(true);
+    for (const t of TEMAER.filter((x) => x.id !== 'aktivt' && x.id !== 'flere' && !opgaverI(x.id)[0].aaben)) expect(opgaverI(t.id).some((o) => o.nej), t.id).toBe(true);
   });
 
   it('har lovlige forløb: 26 forskellige kort, brugeren er i tur, og kortene følger farven', () => {
@@ -104,6 +104,66 @@ describe('Kortføring: opgaverne', () => {
       expect(sidste, o.id).toBe(f.kontrakt.endsWith('NT') ? f.kontrakt : `${f.kontrakt[0]}${'♠♥♦♣'['SHDC'.indexOf(f.kontrakt[1])]}`);
       expect(makkerAf(o.plads)).not.toBe(o.plads);
     }
+  });
+});
+
+describe('Kortføring: flere valg i samme spil', () => {
+  const FLERE = opgaverI('flere');
+
+  it('har tre spil, hvor forløbet rummer valgene, det rigtige kort lægges, og kontrakten sættes i det faste spil (DDS)', async () => {
+    const instans = await ddsNode();
+    expect(FLERE).toHaveLength(3);
+    for (const o of FLERE) {
+      const slut = o.slut!;
+      const e = eksemplet(o);
+      const valg = valgene(o);
+      expect(valg.length, o.id).toBeGreaterThanOrEqual(2);
+      let s = nyttSpil(pbn(o), trumfFra(forloebet(o).kontrakt), 'W');
+      for (const [n, k] of slut.entries()) {
+        const i = valg.findIndex((v) => v.spillet.length === n);
+        if (i >= 0) {
+          const v = valg[i];
+          expect(slut.slice(0, n), o.id).toEqual(v.spillet);
+          expect(tur(s), o.id).toBe(o.plads);
+          expect(situationen(v).tur, o.id).toBe(o.plads);
+          expect(v.tal.map((t) => t.kort).sort(), o.id).toEqual([...situationen(v).lovlige].sort());
+          expect(erRigtig(v, k), `${o.id} valg ${i + 1}`).toBe(true);
+          const vaerdier = await kortVaerdier(s, async (sp) => solveBoard(instans, sp));
+          const bedst = Math.max(...vaerdier.map((x) => x.stik));
+          expect(vaerdier.some((x) => x.stik === bedst && erRigtig(v, x.kort)), `${o.id} valg ${i + 1}`).toBe(true);
+          if (i < valg.length - 1) expect(v.tal.filter((t) => t.rigtig), o.id).toHaveLength(1);
+          expect(v.forklaring.da && v.forklaring.en, o.id).toBeTruthy();
+        }
+        s = spilKort(s, k);
+      }
+      expect(new Set(Object.values(e).flat()).size).toBe(52);
+      const efter = situationen({ ...o, spillet: slut });
+      expect(efter.igang, o.id).toHaveLength(0);
+      expect(efter.modspil, o.id).toBeGreaterThanOrEqual(efter.krav);
+    }
+  }, 60_000);
+
+  it('har en lovlig linje, der sætter kontrakten, uanset hvilket rigtigt kort der vælges', () => {
+    for (const o of FLERE) {
+      const valg = valgene(o);
+      for (const [i, v] of valg.entries())
+        for (const x of v.tal.filter((y) => y.rigtig)) {
+          const valgte = valg.slice(0, i + 1).map((w, j) => (j === i ? x.kort : o.slut![w.spillet.length]));
+          const linje = medValgte(o.slut!, valg, valgte);
+          expect(linje[v.spillet.length], o.id).toBe(x.kort);
+          let s = nyttSpil(pbn(o), trumfFra(forloebet(o).kontrakt), 'W');
+          // spilKort afviser et kort, der ikke må spilles
+          for (const k of linje) s = spilKort(s, k);
+          const efter = situationen({ ...o, spillet: linje });
+          expect(efter.modspil, `${o.id} ${x.kort}`).toBeGreaterThanOrEqual(efter.krav);
+        }
+    }
+  });
+
+  it('gemmer påbegyndte forsøg i et valgfrit felt', () => {
+    const gammel = JSON.parse(JSON.stringify(defaultMsSaved()));
+    expect('kortfoeringForsoegt' in readMsSaved(gammel).saved).toBe(false);
+    expect(readMsSaved({ ...gammel, kortfoeringForsoegt: ['fv1'] })).toEqual({ saved: { ...gammel, kortfoeringForsoegt: ['fv1'] }, problems: [] });
   });
 });
 

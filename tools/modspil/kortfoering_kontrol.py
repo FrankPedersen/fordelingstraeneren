@@ -7,7 +7,8 @@ Hver opgave regnes over 1.000 fordelinger, som passer med meldinger, udspilsafta
 over alle, når der findes færre). En
 opgave godkendes, når de rigtige kort er klart bedre end de andre, og når et andet seed og de løse krav (kun point og
 længder) peger på det samme kort. Opgaver med `noegle` (Tæl spilføreren ned) er ren udledning (`optael.py`),
-og opgaver med `aaben` (alle fire hænder er åbne) er dobbeltdummy på det ene spil. Kræver endplay 0.5.12 og numpy.
+og opgaver med `aaben` (alle fire hænder er åbne) er dobbeltdummy på det ene spil, og opgaver med `videre` (flere valg i samme
+spil) kontrolleres af `flere.py`. Kræver endplay 0.5.12 og numpy.
 """
 import argparse
 import json
@@ -16,6 +17,7 @@ from multiprocessing import Pool
 
 from endplay.dds import solve_board
 
+import flere
 from aaben_soeg import i_foelge
 from forloeb import FORLOEB
 from kf import FARVER, FIL, HP, PLADSER, bord, facit, hp, indhold, kort, laengde, navn, passer, regn, skriv, spil_igennem, trumf
@@ -109,6 +111,9 @@ def et(arg):
     fejl = lovlig(o)
     if fejl:
         return o['id'], fejl, None, None
+    if 'videre' in o:
+        fejl, alle, af = flere.kontrol(o, tjek)
+        return o['id'], fejl, alle, af
     if 'noegle' in o:
         fejl, facit_ = optaelling(o, fl)
         return o['id'], fejl, None, facit_
@@ -163,7 +168,15 @@ if __name__ == '__main__':
             fejl_i += bool(fejl)
             print(id, 'FEJL: ' + '; '.join(fejl) if fejl else 'ok', flush=True)
             o = next(o for o in valgt if o['id'] == id)
-            if a.skriv and tal:
+            if a.skriv and tal and 'videre' in o:
+                if not fejl:
+                    for i, (t, ny, af) in enumerate(zip([o] + o['videre'], tal, eks)):
+                        t['tal'] = ny
+                        maal_ = o['eksempel'] if i == 0 else t
+                        maal_.pop('af', None)
+                        if af:
+                            maal_['af'] = af
+            elif a.skriv and tal:
                 o['tal'], o['eksempel'] = tal, eks
             elif a.skriv and 'noegle' in o and not fejl:
                 o['optael'] = eks

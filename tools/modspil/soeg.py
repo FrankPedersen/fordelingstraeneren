@@ -76,7 +76,7 @@ def vaelg(rng, p, holder, h, igang, tr):
     return i[0] if r(i[0]) <= 3 and len(i) > 1 and r(i[1]) == r(i[0]) + 1 else i[-1]
 
 
-def beslutninger(rng, h, tr, hoejst):
+def beslutninger(rng, h, tr, hoejst, vaelger=vaelg):
     """Giver (spillede kort, plads, stikkene indtil nu, stikket i gang, hænderne) for hver gang, en modspiller skal vælge."""
     h = {p: list(k) for p, k in h.items()}
     foerst = {p: list(k) for p, k in h.items()}
@@ -92,7 +92,7 @@ def beslutninger(rng, h, tr, hoejst):
             if not spillet:
                 k = udspil(rng, h['W'], tr)
             else:
-                k = vaelg(rng, p, [k for k in v if v[k] == maks], h, igang, tr)
+                k = vaelger(rng, p, [k for k in v if v[k] == maks], h, igang, tr)
             igang.append((p, k))
             spillet.append(k)
             h[p].remove(k)

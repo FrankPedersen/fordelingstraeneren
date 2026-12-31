@@ -247,8 +247,8 @@ function sections(): Section[] {
               tx('Facit nævner metoden og har regnestykket, forklaringen, hvad du gør ved bordet, og et link til ordbogen.', 'The solution names the method and has the sum, the explanation, what you do at the table and a link to the dictionary.'),
               // Kortføring (SPEC-kortfoering-i-modspil.md).
               tx(
-                'Kortføring er opgaver i selve modspillet, ordnet efter tema: bordet og din egen hånd er åbne, og svaret er ét kort. Facit er regnet med dobbeltdummy på 1.000 fordelinger, der passer med meldinger, udspil og spillede kort. Et kort er rigtigt, når det ligger under 0,1 stik fra det bedste og giver næsten samme chance for bet.',
-                'Card play has problems in the defence itself, sorted by theme: dummy and your own hand are open, and the answer is one card. The solution is computed double dummy on 1,000 deals that fit the bidding, the lead and the cards played. A card is right when it is less than 0.1 tricks from the best and gives almost the same chance of beating the contract.',
+                'Kortføring er opgaver i selve modspillet, ordnet efter tema: bordet og din egen hånd er åbne, og svaret er ét kort. I temaet Flere valg i samme spil følger to valg efter hinanden, ét kort ad gangen. Facit er regnet med dobbeltdummy på op til 1.000 fordelinger, der passer med meldinger, udspil og spillede kort. Et kort er rigtigt, når det ligger under 0,1 stik fra det bedste og giver næsten samme chance for bet.',
+                'Card play has problems in the defence itself, sorted by theme: dummy and your own hand are open, and the answer is one card. The Several choices in one deal theme has two choices in a row, one card at a time. The solution is computed double dummy on up to 1,000 deals that fit the bidding, the lead and the cards played. A card is right when it is less than 0.1 tricks from the best and gives almost the same chance of beating the contract.',
               ),
               // Øvelse 8, Find udspillet (SPEC-modspil-v2.md, trin 3).
               tx(

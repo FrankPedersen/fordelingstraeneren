@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../../../i18n';
 import { defaultMsSaved, type MsSaved } from '../../storage';
-import { erRigtig, OPGAVER, situationen, TEMAER } from '../kortfoering';
+import { erRigtig, OPGAVER, opgaverI, situationen, TEMAER, valgene } from '../kortfoering';
 import { Kortfoering } from './Kortfoering';
 
 afterEach(() => {
@@ -103,7 +103,7 @@ describe('Kortføring: opgaven', () => {
         forbiTrin(p);
         tekster.push(document.body.textContent!);
         if (p.optael) fireEvent.click(document.querySelector('[data-hos="S"]')!);
-        else {
+        else for (let i = 0; i < valgene(p).length; i++) {
           fireEvent.click(document.querySelector('.sp-svarkort button')!);
           fireEvent.click(knap(sprog === 'da' ? 'Svar' : 'Answer'));
         }
@@ -186,5 +186,55 @@ describe('Kortføring: åbne kort', () => {
     expect(screen.getAllByRole('columnheader').map((x) => x.textContent)).toEqual(['Kort', 'Modspillets stik']);
     expect(screen.getByText('Regnet med bedste spil fra alle fire hænder.')).toBeTruthy();
     expect(gemt.kortfoering).toEqual(['ku2']);
+  });
+});
+
+describe('Kortføring: flere valg i samme spil', () => {
+  const p = opgaverI('flere')[0];
+  const valg = valgene(p);
+  const vaelg = (i: number, rigtigt: boolean) => {
+    fireEvent.click(kortknap(valg[i], rigtigt));
+    fireEvent.click(knap('Svar'));
+  };
+
+  it('spiller videre efter hvert valg uden tal, og XP gives for alle rigtige i første forsøg', () => {
+    render(<Ramme start={defaultMsSaved()} />);
+    aabn(p.id);
+    expect(screen.getByText(`Valg 1 af ${valg.length}`)).toBeTruthy();
+    vaelg(0, true);
+    expect(screen.getByText(`Valg 2 af ${valg.length}`)).toBeTruthy();
+    expect(document.querySelector('.kf-trin')!.textContent).toMatch(/^✓ .+ var rigtigt\./);
+    expect(document.querySelectorAll('.sp-skjult')).toHaveLength(2);
+    expect(document.querySelector('.kf-tal')).toBeNull();
+    expect(gemt.xp).toBe(0);
+    expect(gemt.kortfoeringForsoegt).toEqual([p.id]);
+    for (let i = 1; i < valg.length; i++) vaelg(i, true);
+    expect(screen.getByRole('heading', { name: '✓ Alle valg var rigtige · +10 XP' })).toBeTruthy();
+    expect(document.querySelectorAll('.sp-skjult')).toHaveLength(0);
+    expect(document.querySelectorAll('.kf-tal')).toHaveLength(valg.length);
+    expect(screen.getByRole('heading', { name: 'Hele linjen' })).toBeTruthy();
+    expect(gemt.xp).toBe(10);
+    expect(gemt.kortfoering).toEqual([p.id]);
+  });
+
+  it('lægger det rigtige kort efter et forkert valg og giver ingen XP, heller ikke ved et nyt forsøg', () => {
+    render(<Ramme start={defaultMsSaved()} />);
+    aabn(p.id);
+    vaelg(0, false);
+    expect(document.querySelector('.kf-trin')!.textContent).toMatch(/^✗ .+ var bedre\./);
+    for (let i = 1; i < valg.length; i++) vaelg(i, true);
+    expect(screen.getByRole('heading', { name: `✗ ${valg.length - 1} af ${valg.length} valg var rigtige` })).toBeTruthy();
+    fireEvent.click(knap('Prøv igen'));
+    for (let i = 0; i < valg.length; i++) vaelg(i, true);
+    expect(screen.getByRole('heading', { name: '✓ Alle valg var rigtige' })).toBeTruthy();
+    expect(gemt.xp).toBe(0);
+    expect(gemt.kortfoering).toEqual([p.id]);
+  });
+
+  it('giver ingen XP, når forsøget blev afbrudt og begyndt forfra', () => {
+    render(<Ramme start={{ ...defaultMsSaved(), kortfoeringForsoegt: [p.id] }} />);
+    aabn(p.id);
+    for (let i = 0; i < valg.length; i++) vaelg(i, true);
+    expect(gemt.xp).toBe(0);
   });
 });
