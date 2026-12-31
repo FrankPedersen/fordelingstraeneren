@@ -9,7 +9,7 @@ import json, os, sys, time
 from motor import *
 from meldinger import melding
 from skabeloner import SKABELONER, byg, byt, nyt
-from loeser import bedste
+from loeser import Loeser, bedste, mulige_lag
 
 UD = os.path.join(os.path.dirname(__file__), '../../src/spilplan/content/optaelling.json')
 SAEDE = 'NESW'
@@ -266,6 +266,50 @@ def tekst():
     return '{"spil":[\n' + ',\n'.join(linjer) + '\n]}\n'
 
 
+class LinjeLoeser(Loeser):
+    """Spilføreren holdes til facits spillemåde: en honnør først og derefter lille mod saksen (eller esset og kongen)."""
+
+    def __init__(self, sp, behov, krit, svar):
+        super().__init__(sp.trumf, behov)
+        self.k, self.svar = krit, svar
+        self.n0 = sum(c[0] == krit for c in sp.h[N])
+
+    def tilladt(self, nsh, k, trick, kort):
+        if trick and trick[0][1][0] != self.k:
+            return [c for c in kort if c[0] != self.k] or kort      # intet afkast i den afgørende farve
+        egne = [c for c in kort if c[0] == self.k]
+        runde = self.n0 - sum(c[0] == self.k for c in nsh[0]) - (1 if any(p == N for p, _ in trick) else 0)
+        if not egne or runde >= 2:
+            return kort
+        andre = [c for c in kort if c[0] != self.k]
+        lagt = [c[1] for _, c in trick]
+        lille = [c for c in egne if c[1] not in 'AKQJT']
+
+        def kun(rangene):       # er kortet spillet eller slået sammen med et lige så godt, er alle tilladt
+            return [c for c in egne if c[1] in rangene] or egne
+
+        if self.svar == 'top':
+            if not trick:
+                return lille + [c for c in egne if c[1] in 'AK'] + andre
+            return lille if 'A' in lagt or 'K' in lagt else kun('AK')
+        foerst, fra, saks = ('A', N, 'T') if self.svar == 'oest' else ('K', S, 'J')
+        if runde == 0:
+            if not trick:
+                return lille + [c for c in egne if c[1] == foerst] + andre
+            return lille if foerst in lagt else kun(foerst)
+        if not trick:
+            return lille + andre if (N if k == 0 else S) == fra else andre
+        return kun('AK') if 'Q' in lagt else kun(saks)
+
+
+def linje_holder_facit(sp, behov, krit, svar):
+    """Antal fordelinger, facits spillemåde vinder fra stoppet."""
+    lag = mulige_lag(sp)
+    l = LinjeLoeser(sp, behov, krit, svar)
+    r = l.front((frozenset(sp.h[N]), frozenset(sp.h[S])), tuple(lag), (1 << len(lag)) - 1, (), sp.turn, sp.vundne)
+    return max(bin(v).count('1') for v in r)
+
+
 def eksakt():
     for navn, niveau, t, ws, mark, delay in VALG:
         sk = SKABELONER[t]
@@ -274,7 +318,8 @@ def eksakt():
         t0 = time.time()
         bedst, n = bedste(sp, sk['behov'])
         forv = max(a, b) / (a + b) if a != b else 1
-        ok = abs(bedst / n - forv) < 1e-9
+        linje = linje_holder_facit(sp, sk['behov'], sk['krit'], 'top' if a == b else 'vest' if a > b else 'oest')
+        ok = abs(bedst / n - forv) < 1e-9 and linje == bedst
         print(navn, f'bedste {bedst}/{n} = {bedst / n:.0%}, facit {forv:.0%}', 'OK' if ok else 'FEJL', f'{time.time() - t0:.0f} s', flush=True)
         assert ok, navn
 

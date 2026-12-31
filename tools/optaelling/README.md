@@ -9,7 +9,7 @@
 
 Kontrol (hver gang filen ændres):
 
-- `python3 byg.py --eksakt` (ca. 7 minutter): fra stoppet findes der ingen bedre linje end facits.
+- `python3 byg.py --eksakt` (ca. 7 minutter): fra stoppet findes der ingen bedre linje end facits, og facits spillemåde (honnøren først, derefter lille mod saksen) når samme antal.
 - `python3 byg.py --dds`: kort for kort med åbne kort forærer modspillet intet, og spilfører spilder intet.
 
 Før stoppet er der ikke søgt efter en linje, der altid vinder. Alle 12 kontrakter kræver alle de resterende stik, så indspil og tabte stik kan ikke hjælpe.
