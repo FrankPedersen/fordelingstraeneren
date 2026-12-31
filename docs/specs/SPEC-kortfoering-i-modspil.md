@@ -248,7 +248,7 @@ Post Mortems funktion må udrulles fra Franks pc i denne opgave, når alle tjek 
 
 ## 13. Flere valg i samme spil (31. december 2026)
 
-Tre prøvespil i temaet Flere valg i samme spil (`fv1`–`fv3`), bestilt af Frank. To i 3NT (brugeren som Øst og Vest) og ét i 4♥ (Øst), hver med to valg. Der er ingen markeringer og ingen gentagelse.
+Tre prøvespil i temaet Flere valg i samme spil (`fv1`–`fv3`), bestilt af Frank: 4♠ (brugeren er Vest), 3NT (Vest) og 4♥ (Øst), hver med to valg. Der er ingen markeringer og ingen gentagelse.
 
 **Forløb:** efter det første kort spiller appen de øvrige kort frem til næste valg. Et forkert valg meldes, det rigtige kort lægges, og spillet fortsætter. Stiktal og chance for bet vises først i facit, som viser alle fire hænder, hele linjen til kontrakten er sat og tallene for hvert valg.
 
@@ -256,10 +256,12 @@ Tre prøvespil i temaet Flere valg i samme spil (`fv1`–`fv3`), bestilt af Fran
 
 **Data:** `videre` er de opfølgende valg (`spillet`, `tal`, `forklaring`), `slut` hele forløbet, og `eksempel` er det faste spil, som scriptet ikke selv vælger. `kortfoering_kontrol.py` (`tools/modspil/flere.py`) afviser spillet, hvis et krav ikke holder:
 
-- Hvert valg er klart over 1.000 fordelinger (0,2 stik eller 5 procentpoint og ikke ringere på det andet mål), med to seeds og løsere krav.
+- Hvert valg er klart over 1.000 fordelinger, eller alle, når der findes færre (mindst 200, og antallet står i facit) (0,2 stik eller 5 procentpoint og ikke ringere på det andet mål), med to seeds og løsere krav.
 - Et opfølgende valg har højst hver tredje gruppe ligeværdige kort rigtig, og svaret er ikke at indkassere et højeste kort eller det, tommelfingerreglen giver (lavt, billigste stik, højeste).
 - Før sidste valg er kun ét kort rigtigt.
 - I det faste spil lægges et rigtigt kort, og forløbet sætter kontrakten.
 - De kort, appen lægger fra brugerens egen hånd mellem valgene, er selv rigtige.
+- Makker spiller ud efter udspilsaftalen, og det første valg er ikke at indkassere et højeste kort eller tommelfingerreglen.
+- Bordet har ingen single eller seksfarve mod sans.
 
-Kandidater findes med `tools/modspil/soeg_flere.py`. Senere stik regnes, som om alle så alle kort, så kun klare valg bruges, og ⓘ siger det.
+Kandidater findes med `tools/modspil/soeg_flere.py` og læses igennem i hånden. En uafhængig evaluering (31. dec.) af første udgave fandt to spil for lette og flere forklaringer, der ikke holdt; de er skiftet ud. Senere stik regnes, som om alle så alle kort, så kun klare valg bruges, og ⓘ siger det.

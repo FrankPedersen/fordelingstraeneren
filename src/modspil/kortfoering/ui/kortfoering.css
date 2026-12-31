@@ -73,6 +73,10 @@
   background: var(--surface-2);
 }
 
+.kf-trin p {
+  margin: 0;
+}
+
 .kf-valg {
   display: grid;
   gap: var(--space-8);

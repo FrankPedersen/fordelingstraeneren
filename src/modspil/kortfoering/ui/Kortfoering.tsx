@@ -372,7 +372,7 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
   const opgaver = opgaverI(o.tema);
   const nr = opgaver.indexOf(o);
   const naeste = OPGAVER[OPGAVER.indexOf(o) + 1];
-  const facitBord = useMemo(() => (o.slut ? { ...o, spillet: o.slut } : null), [o]);
+  const facitBord = useMemo(() => (o.slut ? { ...o, spillet: medValgte(o.slut, alleValg, valgte) } : null), [o, alleValg, valgte]);
 
   function svar(rigtigt: boolean, kort?: Kort) {
     const foersteGang = rigtigt && !loeste(saved).includes(o.id);
@@ -419,7 +419,7 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
           <section className="card sp-sektion" aria-live="polite">
             <span className="eyebrow">{TK.opgaveAf(tekst(tema.navn), nr + 1, opgaver.length)}</span>
             {flere && !svaret && <span className="sp-note">{TK.valgAf(valgte.length + 1, alleValg.length)}</span>}
-            {forrige && <Forrige o={forrige} kort={valgte[valgte.length - 1]} />}
+            {forrige && <Forrige o={forrige} naeste={nuValg} kort={valgte[valgte.length - 1]} />}
             {svaret && flere ? (
               <FlereFacit valg={alleValg} valgte={valgte} {...svaret} />
             ) : svaret ? (
@@ -459,14 +459,33 @@ function Opgaven({ o, saved, update, onGaaTil }: { o: Opgave; saved: MsSaved; up
   );
 }
 
+/** Forløbet med det valgte kort, når et andet rigtigt kort blev valgt end det, forløbet bruger. */
+function medValgte(slut: readonly Kort[], valg: readonly Opgave[], valgte: readonly Kort[]): Kort[] {
+  return valgte.reduce<Kort[]>(
+    (linje, k, i) => {
+      const brugt = linje[valg[i].spillet.length];
+      return erRigtig(valg[i], k) && k !== brugt ? linje.map((x) => (x === brugt ? k : x === k ? brugt : x)) : linje;
+    },
+    [...slut],
+  );
+}
+
 /** Dommen over det forrige valg, uden tal, så makkers hånd ikke røbes før facit. */
-function Forrige({ o, kort }: { o: Opgave; kort: Kort }) {
+function Forrige({ o, naeste, kort }: { o: Opgave; naeste: Opgave; kort: Kort }) {
   const rigtig = erRigtig(o, kort);
   const rigtige = o.tal.filter((t) => t.rigtig).map((t) => kortNavn(t.kort));
+  // Kortene siden det forrige valg, så de kan ses, uden at der rulles op til bordet
+  const s = situationen(naeste);
+  const siden = [...s.stik.flat(), ...s.igang].slice(o.spillet.length).map((x) => `${TK.bogstav(x.spiller)} ${kortNavn(x.kort)}`);
   return (
-    <p className="kf-trin" data-rigtigt={rigtig}>
-      <SuitText text={rigtig ? TK.videreRigtigt(kortNavn(kort)) : TK.videreForkert(TK.ellerListe(rigtige))} />
-    </p>
+    <div className="kf-trin" data-rigtigt={rigtig}>
+      <p>
+        <SuitText text={rigtig ? TK.videreRigtigt(kortNavn(kort)) : TK.videreForkert(TK.ellerListe(rigtige))} />
+      </p>
+      <p className="sp-note">
+        <SuitText text={TK.sidenSidst(siden.join(', '))} />
+      </p>
+    </div>
   );
 }
 
@@ -517,9 +536,9 @@ function FlereFacit({ valg, valgte, rigtigt, xp }: { valg: Opgave[]; valgte: Kor
             <SuitText text={tekst(v.forklaring)} />
           </p>
           <Tal o={v} kort={valgte[i]} />
+          <p className="sp-note">{TK.regnet(i === 0 ? v.eksempel.af : v.videre![i - 1].af)}</p>
         </section>
       ))}
-      <p className="sp-note">{TK.regnet(valg[0].eksempel.af)}</p>
     </>
   );
 }

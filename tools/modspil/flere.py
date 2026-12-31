@@ -5,6 +5,7 @@ valgt af scriptet), og `slut` er hele forløbet til og med det stik, der sætter
 som i de andre opgaver, og scriptet afviser spillet, hvis et krav ikke holder.
 """
 from forloeb import FORLOEB
+from kf import aftalt
 from kf import FARVER, PLADSER, bord, facit, kort, navn, r, regn, slaar, spil_igennem, trumf, vinder
 from endplay.dds import solve_board
 
@@ -81,8 +82,9 @@ def regn3(o, spillet, tjek=False):
     fl = FORLOEB[o['forloeb']]
     a = (o['nord'], o['dig'], o['plads'], spillet, fl['kontrakt'], fl)
     res, ud = regn(*a, antal=ANTAL, seed=4 if tjek else 1)
-    if len(ud) < 200:
-        return None, [], [f'kun {len(ud)} fordelinger']
+    # Er der færre end 1.000, skal alle mulige være fundet (to træk giver samme antal), og facit skriver antallet
+    if len(ud) < ANTAL and (len(ud) < 200 or len(ud) != len(regn(*a, antal=ANTAL, seed=5)[1])):
+        return None, [], [f'kun {len(ud)} fordelinger'], None
     rigtige, klar = facit(res)
     fejl = [] if klar else ['ikke klar']
     for seed, loes in ((2, False), (3, True)):
@@ -92,31 +94,41 @@ def regn3(o, spillet, tjek=False):
             fejl.append(f'{"løse krav" if loes else "andet seed"}: {sorted(facit(r2)[0])} mod {sorted(rigtige)}')
     tal = [dict(kort=k, stik=round(v[0], 2), bet=round(v[1] * 100), rigtig=k in rigtige)
            for k, v in sorted(res.items(), key=lambda x: (-x[1][0], 'SHDC'.index(x[0][0]), 'AKQJT98765432'.index(x[0][1])))]
-    return tal, rigtige, fejl
+    return tal, rigtige, fejl, len(ud) if len(ud) < ANTAL else None
+
+
+def makkers_udspil(h, slut, mk, tr):
+    fejl = []
+    for i, k in enumerate(slut):
+        igang, tur, hh = tilbage(h, slut[:i], tr)
+        if tur == mk and not igang and aftalt(hh[mk], k[0], tr) not in (None, k):
+            fejl.append(f'makker spiller {k} ud, aftalen giver {aftalt(hh[mk], k[0], tr)}')
+    return fejl
 
 
 def kontrol(o, tjek=False):
-    """(fejl, tal pr. valg). Med `tjek` regnes med et andet seed, og tallene i filen sammenlignes."""
+    """(fejl, tal pr. valg, antal fordelinger pr. valg, når der er under 1.000). Med `tjek` regnes med et andet seed, og tallene i filen sammenlignes."""
     fl = FORLOEB[o['forloeb']]
     tr, maal, p = trumf(fl['kontrakt']), int(fl['kontrakt'][0]) + 6, o['plads']
     h, slut = haenderne(o), o['slut']
     fejl = []
     if len(set(sum(h.values(), []))) != 52:
-        return ['hænderne har ikke 52 forskellige kort'], None
+        return ['hænderne har ikke 52 forskellige kort'], None, None
     for i, k in enumerate(slut):
         igang, tur, hh = tilbage(h, slut[:i], tr)
         if k not in hh[tur] or (igang and k[0] != igang[0][1][0] and any(x[0] == igang[0][1][0] for x in hh[tur])):
-            return [f'kort nr. {i + 1} ({k}) kan ikke spilles af {tur}'], None
+            return [f'kort nr. {i + 1} ({k}) kan ikke spilles af {tur}'], None, None
     hist, igang, _, ns, _ = spil_igennem(slut, tr)
     if igang or len(hist) // 4 - ns < 14 - maal:
         fejl.append('forløbet sætter ikke kontrakten')
     trin = [dict(spillet=o['spillet'], tal=o['tal'])] + o['videre']
-    alle_tal = []
+    alle_tal, alle_af = [], []
     for i, t in enumerate(trin):
         s = t['spillet']
         if slut[:len(s)] != s or tilbage(h, s, tr)[1] != p:
-            return fejl + [f'valg {i + 1} passer ikke med forløbet'], None
-        tal, rigtige, f = regn3(o, s, tjek)
+            return fejl + [f'valg {i + 1} passer ikke med forløbet'], None, None
+        tal, rigtige, f, af = regn3(o, s, tjek)
+        alle_af.append(af)
         fejl += [f'valg {i + 1}: {x}' for x in f]
         alle_tal.append(tal)
         if slut[len(s)] not in rigtige:
@@ -127,6 +139,8 @@ def kontrol(o, tjek=False):
             fejl.append(f'valg {i + 1}: flere rigtige kort før sidste valg')
         if tjek and {x['kort'] for x in t['tal'] if x['rigtig']} != set(rigtige):
             fejl.append(f'valg {i + 1}: filen og et andet seed er uenige')
+    # Makker spiller ud efter de samme aftaler, som brugeren får at vide
+    fejl += makkers_udspil(h, slut, 'W' if p == 'E' else 'E', tr)
     # De kort, appen lægger fra brugerens egen hånd efter det første valg
     valg = {len(t['spillet']) for t in trin}
     for i, (q, k) in enumerate(hist):
@@ -135,4 +149,4 @@ def kontrol(o, tjek=False):
         res, _ = regn(o['nord'], o['dig'], p, slut[:i], fl['kontrakt'], fl, antal=ANTAL, seed=1)
         if k not in facit(res)[0]:
             fejl.append(f'appen lægger {k} som kort nr. {i + 1}, rigtigt er {facit(res)[0]}')
-    return fejl, alle_tal
+    return fejl, alle_tal, alle_af

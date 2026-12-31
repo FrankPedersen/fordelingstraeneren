@@ -112,8 +112,8 @@ def et(arg):
     if fejl:
         return o['id'], fejl, None, None
     if 'videre' in o:
-        fejl, alle = flere.kontrol(o, tjek)
-        return o['id'], fejl, alle, o['eksempel']
+        fejl, alle, af = flere.kontrol(o, tjek)
+        return o['id'], fejl, alle, af
     if 'noegle' in o:
         fejl, facit_ = optaelling(o, fl)
         return o['id'], fejl, None, facit_
@@ -170,8 +170,12 @@ if __name__ == '__main__':
             o = next(o for o in valgt if o['id'] == id)
             if a.skriv and tal and 'videre' in o:
                 if not fejl:
-                    for t, ny in zip([o] + o['videre'], tal):
+                    for i, (t, ny, af) in enumerate(zip([o] + o['videre'], tal, eks)):
                         t['tal'] = ny
+                        maal_ = o['eksempel'] if i == 0 else t
+                        maal_.pop('af', None)
+                        if af:
+                            maal_['af'] = af
             elif a.skriv and tal:
                 o['tal'], o['eksempel'] = tal, eks
             elif a.skriv and 'noegle' in o and not fejl:

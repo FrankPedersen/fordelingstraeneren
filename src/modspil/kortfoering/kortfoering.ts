@@ -44,6 +44,8 @@ export interface Trin {
   spillet: Kort[];
   tal: KortTal[];
   forklaring: Tekst;
+  /** Antal fordelinger bag tallene, når der findes færre end 1.000 (første valg har det i `eksempel.af`). */
+  af?: number;
 }
 
 export interface Opgave {
@@ -165,7 +167,7 @@ export const TEMAER: { id: TemaId; navn: Tekst; tekst: Tekst }[] = [
   {
     id: 'flere',
     navn: { da: 'Flere valg i samme spil', en: 'Several choices in one deal' },
-    tekst: { da: 'Efter det første kort følger et valg mere, og appen spiller kortene imellem.', en: 'After the first card comes one more choice, and the app plays the cards in between.' },
+    tekst: { da: 'Efter det første kort følger et valg mere, og appen spiller kortene imellem. XP kræver, at alle valg er rigtige første gang.', en: 'After the first card comes one more choice, and the app plays the cards in between. XP needs every choice to be right the first time.' },
   },
 ];
 

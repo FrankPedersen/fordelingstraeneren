@@ -8,14 +8,30 @@ Linjerne i `ud.jsonl` er kandidater, regnet over 80 fordelinger. En kandidat skr
 import json, random, sys, time
 from multiprocessing import get_context
 
-from flere import streng
+from flere import makkers_udspil, oplagt, streng
 from forloeb import FORLOEB
-from kf import facit, passer, regn, skriv, trumf, vinder
-from soeg import giv, beslutninger
+from kf import aftalt, facit, kort, laengde, passer, regn, skriv, trumf, vinder
+from soeg import giv, beslutninger, vaelg
 
 def er_streng(b, p, tr, rigtige):
     h = {q: list(b['h'][q]) + [k for x, k in b['igang'] if x == q] for q in b['h']}
     return streng(h, b['spillet'], p, tr, rigtige)
+
+
+def vaelger(rng, p, holder, h, igang, tr, bruger):
+    """Makkers udspil følger aftalen, når dobbeltdummy tillader det."""
+    if p in 'EW' and p != bruger and not igang:
+        ok = [k for k in holder if aftalt(h[p], k[0], tr) == k]
+        if ok:
+            holder = ok
+    return vaelg(rng, p, holder, h, igang, tr)
+
+
+def naturlig_nord(n, nord):
+    """Bordets hånd må ikke være en, der aldrig ville melde sådan: ingen single eller seksfarve mod sans."""
+    if n not in ('NT', 'NT2', '2NT'):
+        return True
+    return all(2 <= laengde(nord, f) <= 5 for f in 'SHDC')
 
 
 def klar_facit(res):
@@ -27,12 +43,13 @@ def et(seed):
     n, fl, h = giv(rng, list(FORLOEB))
     tr = trumf(fl['kontrakt'])
     maal = int(fl['kontrakt'][0]) + 6
-    alle = list(beslutninger(rng, h, tr, 9))
-    if not alle:
+    if not naturlig_nord(n, h['N']):
         return None
-    # hele forløbet (fra de sidste beslutning) og brugerens kort
     ud = []
+    tilstand = rng.getstate()
     for p in 'EW':
+        rng.setstate(tilstand)
+        alle = list(beslutninger(rng, h, tr, 9, lambda *a, p=p: vaelger(*a, bruger=p)))
         mine = [b for b in alle if b['p'] == p]
         kand = [b for b in mine if b['nr'] <= 7 and er_streng(b, p, tr, [k for k in b['v'] if b['v'][k] == max(b['v'].values())])]
         if len(kand) < 2:
@@ -51,6 +68,9 @@ def et(seed):
             rg = klar_facit(res)
             if rg and er_streng(b, p, tr, rg):
                 fund.append((b, rg))
+        # Det første valg må heller ikke være oplagt
+        if fund and oplagt({q: list(fund[0][0]['h'][q]) + [k for x, k in fund[0][0]['igang'] if x == q] for q in 'NESW'}, fund[0][0]['spillet'], p, tr, fund[0][1]):
+            continue
         if len(fund) >= 2:
             ud.append(dict(seed=seed, forloeb=n, plads=p, N=skriv(h['N']), dig=skriv(h[p]), S=skriv(h['S']), mk=skriv(h[mk]),
                            valg=[dict(nr=b['nr'], spillet=b['spillet'], rigtige=rg, igang=len(b['igang'])) for b, rg in fund],

@@ -9,7 +9,7 @@ const kontrakten = (k: string) => (k.endsWith('NT') ? k : `${k[0]}${'♠♥♦�
 /** Al ordlyd på Kortføring-skærmen, på dansk og engelsk. */
 export const TK = {
   titel: () => tx('Kortføring', 'Card play'),
-  intro: () => tx('Du er modspiller og vælger ét kort. To hænder er skjulte som ved bordet, og i tre temaer er alle fire åbne.', 'You are a defender and choose one card. Two hands are hidden, as at the table, and in three themes all four are open.'),
+  intro: () => tx('Du er modspiller og vælger ét kort ad gangen. To hænder er skjulte som ved bordet, og i tre temaer er alle fire åbne.', 'You are a defender and choose one card at a time. Two hands are hidden, as at the table, and in three themes all four are open.'),
   loest: (n: number, af: number) => tx(`${n} af ${af} løst`, `${n} of ${af} solved`),
   aabn: () => tx('Vælg tema', 'Choose a theme'),
   naesteUloeste: (n: number) => (n === 0 ? tx('Start med første opgave', 'Start with the first problem') : tx('Fortsæt med næste opgave', 'Continue with the next problem')),
@@ -80,6 +80,7 @@ export const TK = {
   videreRigtigt: (kort: string) => tx(`✓ ${kort} var rigtigt. Appen har spillet videre til næste valg.`, `✓ The ${kort} was right. The app has played on to the next choice.`),
   videreForkert: (kort: string) => tx(`✗ ${kort} var bedre. Appen lægger det og spiller videre til næste valg.`, `✗ The ${kort} was better. The app plays it and goes on to the next choice.`),
   valgAf: (n: number, af: number) => tx(`Valg ${n} af ${af}`, `Choice ${n} of ${af}`),
+  sidenSidst: (t: string) => tx(`Siden sidst: ${t}.`, `Since your choice: ${t}.`),
   alleRigtige: (xp: number) => (xp > 0 ? tx(`✓ Alle valg var rigtige · +${xp} XP`, `✓ Every choice was right · +${xp} XP`) : tx('✓ Alle valg var rigtige', '✓ Every choice was right')),
   nogleRigtige: (n: number, af: number) => tx(`✗ ${n} af ${af} valg var rigtige`, `✗ ${n} of ${af} choices were right`),
   heleLinjen: () => tx('Hele linjen', 'The whole line'),
