@@ -2,11 +2,13 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLang } from '../../i18n';
+import { haender } from '../dds/dds';
+import { SVAR } from '../trumf/trumf';
 import { SPIL as BLOKADER } from '../blokade/blokade';
 import { defaultSpSaved, readSpSaved, type SpSaved } from '../storage';
 import { SPIL as TRAVLT } from '../travlt/travlt';
 import { SPIL as TRUMF } from '../trumf/trumf';
-import { ALLE_SPIL, FARER, RUNDE, SPIL_EFTER_FARE, erFaren, fareFor, kendte, oplysning, vaelgRunde } from './hovedet';
+import { ALLE_SPIL, FARER, RUNDE, NYE, SPIL_EFTER_FARE, erFaren, fareFor, kendte, oplysning, vaelgRunde } from './hovedet';
 import { Hovedet, opgaveFor } from './ui/Hovedet';
 
 afterEach(() => {
@@ -16,7 +18,7 @@ afterEach(() => {
 
 describe('Med hovedet ved bordet: faren pr. spil', () => {
   it('peger på spil, der findes, og intet spil har to farer', () => {
-    const findes = [...TRUMF.map((p) => `trumf:${p.id}`), ...BLOKADER.map((p) => `blokade:${p.id}`), ...TRAVLT.map((p) => `travlt:${p.id}`)];
+    const findes = [...TRUMF.map((p) => `trumf:${p.id}`), ...BLOKADER.map((p) => `blokade:${p.id}`), ...TRAVLT.map((p) => `travlt:${p.id}`), ...NYE.map((p) => `ny:${p.id}`)];
     for (const s of ALLE_SPIL) expect(findes, s).toContain(s);
     expect(new Set(ALLE_SPIL).size).toBe(ALLE_SPIL.length);
     for (const f of FARER) expect(SPIL_EFTER_FARE[f].length, f).toBeGreaterThanOrEqual(3);
@@ -60,6 +62,45 @@ describe('Med hovedet ved bordet: faren pr. spil', () => {
     let set = false;
     for (let seed = 1; seed < 200 && !set; seed++) set = vaelgRunde(fundet, seed).includes(sidste);
     expect(set).toBe(true);
+  });
+});
+
+describe('Med hovedet ved bordet: de ekstra spil', () => {
+  const rang = '23456789TJQKA';
+
+  it('har 52 kort, udspillet hos Vest og tal, hvor planen holder mindst tre ud af fire og tydeligt oftere end fristelsen', () => {
+    expect(new Set(NYE.map((p) => p.id)).size).toBe(NYE.length);
+    expect(new Set(NYE.map((p) => `${p.nord}|${p.syd}`)).size).toBe(NYE.length);
+    for (const p of NYE) {
+      const h = haender(p.fordeling);
+      expect(new Set([...h.N, ...h.E, ...h.S, ...h.W]).size, p.id).toBe(52);
+      expect(h.W, p.id).toContain(p.udspil);
+      const [, oest, , vest] = p.fordeling.split(' ');
+      const ens = haender(`N:${p.nord} ${oest} ${p.syd} ${vest}`);
+      expect([...h.N].sort(), p.id).toEqual([...ens.N].sort());
+      expect([...h.S].sort(), p.id).toEqual([...ens.S].sort());
+      expect(SVAR, p.id).toContain(p.svar);
+      expect(SVAR, p.id).toContain(p.fristelse);
+      expect(p.fristelse, p.id).not.toBe(p.svar);
+      expect(p.tal.af, p.id).toBe(100);
+      expect(p.tal.rigtig, p.id).toBeGreaterThanOrEqual(75);
+      expect(100 - p.tal.anden, p.id).toBeGreaterThanOrEqual(2 * (100 - p.tal.rigtig));
+    }
+  });
+
+  it('siger "ti topstik", hvor faren er ingen, kun når der er ti', () => {
+    for (const p of NYE.filter((x) => x.fare === 'ingen')) {
+      const [n, s] = [p.nord.split('.'), p.syd.split('.')];
+      let stik = 0;
+      n.forEach((farve, i) => {
+        const faelles = farve + s[i];
+        let top = 0;
+        while (top < 13 && faelles.includes(rang[12 - top])) top++;
+        const lang = Math.max(farve.length, s[i].length);
+        stik += 'SHDC'[i] === p.kontrakt[1] && top >= 3 ? lang : Math.min(top, lang);
+      });
+      expect(stik, p.id).toBe(10);
+    }
   });
 });
 

@@ -9,8 +9,8 @@ export const HT = {
       id: 'runden',
       title: tx('Runden', 'The round'),
       text: tx(
-        'Fem spil blandet fra "Træk trumf eller vent?", "Indgange og blokader" og "Hvem har travlt?". Øvelsen, et spil kommer fra, vises ikke, og der er intet ur.',
-        'Five deals mixed from "Draw trumps or wait?", "Entries and blocked suits" and "Who is in a hurry?". The exercise a deal comes from is not shown, and there is no clock.',
+        'Fem spil blandet fra "Træk trumf eller vent?", "Indgange og blokader", "Hvem har travlt?" og ekstra spil i 4♠ og 4♥. Hvor et spil kommer fra, vises ikke, og der er intet ur.',
+        'Five deals mixed from "Draw trumps or wait?", "Entries and blocked suits", "Who is in a hurry?" and extra deals in 4♠ and 4♥. Where a deal comes from is not shown, and there is no clock.',
       ),
     },
     {
