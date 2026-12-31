@@ -67,6 +67,8 @@ export interface MsSaved {
   findUdspil?: Item;
   /** Løste opgaver i Kortføring (id'er). Valgfrit felt (docs/specs/SPEC-kortfoering-i-modspil.md). */
   kortfoering?: string[];
+  /** Opgaver med flere valg, hvor der er svaret mindst én gang: XP gives kun i første forsøg. Valgfrit felt. */
+  kortfoeringForsoegt?: string[];
 }
 
 /** Standardprofilen er valgt for nye brugere (SPEC-modspil.md, Metoderne og profilerne). */
@@ -179,12 +181,13 @@ export function readMsSaved(input: unknown): { saved: MsSaved; problems: string[
   }
 
   // Valgfrie felter: de kontrolleres kun, når de findes.
-  const { answers: answersIn, lastExport: lastExportIn, findUdspil: findUdspilIn, kortfoering: kortfoeringIn, ...rest } = raw;
+  const { answers: answersIn, lastExport: lastExportIn, findUdspil: findUdspilIn, kortfoering: kortfoeringIn, kortfoeringForsoegt: forsoegtIn, ...rest } = raw;
   const answers = answersIn === undefined ? undefined : list<MsAnswerEntry>('answers', answersIn, isAnswer);
   const lastExport = lastExportIn === undefined ? undefined : check<string | undefined>('lastExport', lastExportIn, isDay, undefined);
   // Øvelse 8's post (Modspil v2): en ugyldig post læses som manglende og noteres.
   const findUdspil = findUdspilIn === undefined ? undefined : check<Item | undefined>('findUdspil', findUdspilIn, isItem, undefined);
   const kortfoering = kortfoeringIn === undefined ? undefined : list<string>('kortfoering', kortfoeringIn, isString);
+  const kortfoeringForsoegt = forsoegtIn === undefined ? undefined : list<string>('kortfoeringForsoegt', forsoegtIn, isString);
   const saved: MsSaved = {
     ...rest,
     version: 1,
@@ -201,6 +204,7 @@ export function readMsSaved(input: unknown): { saved: MsSaved; problems: string[
     ...(lastExport ? { lastExport } : {}),
     ...(findUdspil ? { findUdspil } : {}),
     ...(kortfoering ? { kortfoering } : {}),
+    ...(kortfoeringForsoegt ? { kortfoeringForsoegt } : {}),
   };
   return { saved, problems };
 }

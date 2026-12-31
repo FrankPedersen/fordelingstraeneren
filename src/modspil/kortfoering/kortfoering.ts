@@ -25,7 +25,8 @@ export type TemaId =
   | 'merrimac'
   | 'kup'
   | 'udgang'
-  | 'garder';
+  | 'garder'
+  | 'flere';
 
 /** Ét lovligt kort: modspillets stik i snit, chancen for bet i procent (0 med åbne kort), og om kortet er et af de rigtige. */
 export interface KortTal {
@@ -37,6 +38,13 @@ export interface KortTal {
 
 /** Hvor et skjult kort sidder: hos Syd, hos makker eller begge dele muligt. */
 export type Hos = 'S' | 'M' | null;
+
+/** Et opfølgende valg i samme spil: forløbet frem til valget, tallene og forklaringen. */
+export interface Trin {
+  spillet: Kort[];
+  tal: KortTal[];
+  forklaring: Tekst;
+}
 
 export interface Opgave {
   id: string;
@@ -58,6 +66,10 @@ export interface Opgave {
   /** Tæl spilføreren ned: kortet, der spørges efter, og facit (Syds længder i ♠ ♥ ♦ ♣, viste hp og kortets plads). */
   noegle?: Kort;
   optael?: { form: number[]; vist: number; hos: Hos };
+  /** Flere valg i samme spil: de opfølgende valg. Appen spiller kortene imellem, og `eksempel` er det faste spil. */
+  videre?: Trin[];
+  /** Flere valg: hele forløbet til og med det stik, der sætter kontrakten. */
+  slut?: Kort[];
   /** Ét spil, der passer; `afgoer`: dér afgør valget kontrakten. */
   eksempel: { syd: string; makker: string; afgoer: boolean; af?: number };
 }
@@ -150,9 +162,17 @@ export const TEMAER: { id: TemaId; navn: Tekst; tekst: Tekst }[] = [
     navn: { da: 'Garder mod skvis', en: 'Guards against a squeeze' },
     tekst: { da: 'Åbne kort: du beholder den farve, som makker ikke kan passe på.', en: 'Open cards: you keep the suit that partner cannot guard.' },
   },
+  {
+    id: 'flere',
+    navn: { da: 'Flere valg i samme spil', en: 'Several choices in one deal' },
+    tekst: { da: 'Efter det første kort følger et valg mere, og appen spiller kortene imellem.', en: 'After the first card comes one more choice, and the app plays the cards in between.' },
+  },
 ];
 
 export const XP_FOR_KORTFOERING = 10;
+
+/** Valgene i en opgave med flere valg, hver som sin egen opgave, så bord og facit virker som i de andre temaer. */
+export const valgene = (o: Opgave): Opgave[] => [o, ...(o.videre ?? []).map((t) => ({ ...o, ...t }))];
 
 export const opgaverI = (tema: TemaId) => OPGAVER.filter((o) => o.tema === tema);
 export const forloebet = (o: Opgave) => FORLOEB[o.forloeb];

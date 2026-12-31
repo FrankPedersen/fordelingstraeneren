@@ -73,6 +73,15 @@
   background: var(--surface-2);
 }
 
+.kf-valg {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.kf-valg h3 {
+  font-size: var(--type-small);
+}
+
 .kf-laengder {
   display: grid;
   gap: var(--space-8);

@@ -77,6 +77,13 @@ export const TK = {
   rigtigt: (xp: number) => (xp > 0 ? tx(`✓ Rigtigt · +${xp} XP`, `✓ Right · +${xp} XP`) : tx('✓ Rigtigt', '✓ Right')),
   forkert: (kort: string) => tx(`✗ ${kort} er bedre`, `✗ ${kort} is better`),
   ellerListe: (kort: readonly string[]) => (kort.length === 1 ? kort[0] : `${kort.slice(0, -1).join(', ')} ${tx('eller', 'or')} ${kort[kort.length - 1]}`),
+  videreRigtigt: (kort: string) => tx(`✓ ${kort} var rigtigt. Appen har spillet videre til næste valg.`, `✓ The ${kort} was right. The app has played on to the next choice.`),
+  videreForkert: (kort: string) => tx(`✗ ${kort} var bedre. Appen lægger det og spiller videre til næste valg.`, `✗ The ${kort} was better. The app plays it and goes on to the next choice.`),
+  valgAf: (n: number, af: number) => tx(`Valg ${n} af ${af}`, `Choice ${n} of ${af}`),
+  alleRigtige: (xp: number) => (xp > 0 ? tx(`✓ Alle valg var rigtige · +${xp} XP`, `✓ Every choice was right · +${xp} XP`) : tx('✓ Alle valg var rigtige', '✓ Every choice was right')),
+  nogleRigtige: (n: number, af: number) => tx(`✗ ${n} af ${af} valg var rigtige`, `✗ ${n} of ${af} choices were right`),
+  heleLinjen: () => tx('Hele linjen', 'The whole line'),
+  saet: () => tx('Bordet viser alle fire hænder, og under det står stikkene til kontrakten er sat.', 'The table shows all four hands, and below it are the tricks until the contract is beaten.'),
   modeksempel: () => tx('Undtagelse fra reglen', 'Exception to the rule'),
   tabel: () => tx('Dine kort i tal', 'Your cards in numbers'),
   kol: () => [tx('Kort', 'Card'), tx('Stik i snit', 'Tricks on average'), tx('Bet', 'Contract beaten')] as const,
@@ -120,6 +127,14 @@ export const TK = {
       text: tx(
         'Krokodillekup, Deschapelles, udgangskort og garder afgøres i slutspillet, hvor kortene ofte er talt op. Dér ses alle fire hænder, og ét kort giver mindst ét stik mere end de andre.',
         'Crocodile and Deschapelles coups, exit cards and guards are decided in the ending, where the cards have often been counted. There you see all four hands, and one card gives at least one trick more than the others.',
+      ),
+    },
+    {
+      id: 'flere',
+      title: tx('Flere valg i samme spil', 'Several choices in one deal'),
+      text: tx(
+        'Appen spiller kortene mellem valgene, og XP kræver, at alle valg er rigtige første gang. Senere stik regnes, som om alle så alle kort, så kun klare valg er med.',
+        'The app plays the cards between the choices, and XP needs every choice to be right the first time. Later tricks are computed as if everyone saw all the cards, so only clear choices are used.',
       ),
     },
     {
