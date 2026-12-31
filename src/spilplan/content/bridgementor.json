@@ -1881,7 +1881,7 @@
      "en": "North–South have 24 HCP, the defenders 16."
     },
     {
-     "da": "Bordet har fem klør, Syd fire. Modparten mangler kun ♣E til, at farven løber.",
+     "da": "Bordet har fem klør, Syd fire. Nord–Syd mangler kun ♣E til, at farven løber.",
      "en": "Dummy has five clubs, South four. Only the ♣A stands between you and the suit."
     },
     {
@@ -1901,7 +1901,7 @@
       "en": "Set up the long suit first"
      },
      "tekst": {
-      "da": "Mangler modparten kun et højt kort i farven, giver det stik at drive det ud, før de andre stikkort bruges.",
+      "da": "Har modparten kun ét højt kort i farven, giver det stik at drive det ud, før de andre stikkort bruges.",
       "en": "When the defenders hold only one high card in the suit, driving it out pays off before the other winners are used."
      }
     },
@@ -2115,7 +2115,7 @@
      "en": "North–South have 27 HCP, the defenders 13."
     },
     {
-     "da": "Bordet har fem hjerter. Modparten mangler kun ♥E til, at farven løber.",
+     "da": "Bordet har fem hjerter. Nord–Syd mangler kun ♥E til, at farven løber.",
      "en": "Dummy has five hearts. Only the ♥A stands between you and the suit."
     },
     {
@@ -2135,7 +2135,7 @@
       "en": "Set up the long suit first"
      },
      "tekst": {
-      "da": "Mangler modparten kun et højt kort i farven, giver det stik at drive det ud, før de andre stikkort bruges.",
+      "da": "Har modparten kun ét højt kort i farven, giver det stik at drive det ud, før de andre stikkort bruges.",
       "en": "When the defenders hold only one high card in the suit, driving it out pays off before the other winners are used."
      }
     },
@@ -2327,8 +2327,8 @@
       ]
      },
      "tekst": {
-      "da": "Spilles ♦10 fra hånden, knibes der gennem Vest, som ikke kan have damen.",
-      "en": "Leading the ♦10 from hand finesses through West, who cannot hold the queen."
+      "da": "Lægges ♦B på fra bordet, når ruderen spilles fra hånden, knibes der gennem Vest, som ikke kan have damen.",
+      "en": "Playing the ♦J from dummy on a diamond from hand finesses through West, who cannot hold the queen."
      }
     }
    ],
@@ -2369,8 +2369,8 @@
       "en": "Finesse against the player with the queen"
      },
      "tekst": {
-      "da": "Spilles bonden mod kongen eller 10'eren, skal den, der har damen, sidde foran esset.",
-      "en": "Lead toward the card that wins only if the queen sits in front of your ace."
+      "da": "Knibningen går rigtigt, når den, der har damen, skal spille til stikket før det kort, der skal vinde over den.",
+      "en": "The finesse works when the player with the queen has to play to the trick before the card that is to beat it."
      }
     }
    ],
@@ -2553,8 +2553,8 @@
       ]
      },
      "tekst": {
-      "da": "Spilles ♣B fra bordet, knibes der gennem Øst, som ikke kan have damen.",
-      "en": "Leading the ♣J from dummy finesses through East, who cannot hold the queen."
+      "da": "Lægges ♣10 på fra hånden, når klør spilles fra bordet, knibes der gennem Øst, som ikke kan have damen.",
+      "en": "Playing the ♣10 from hand on a club from dummy finesses through East, who cannot hold the queen."
      }
     }
    ],
@@ -2595,8 +2595,8 @@
       "en": "Finesse against the player with the queen"
      },
      "tekst": {
-      "da": "Spilles bonden mod kongen eller 10'eren, skal den, der har damen, sidde foran esset.",
-      "en": "Lead toward the card that wins only if the queen sits in front of your ace."
+      "da": "Knibningen går rigtigt, når den, der har damen, skal spille til stikket før det kort, der skal vinde over den.",
+      "en": "The finesse works when the player with the queen has to play to the trick before the card that is to beat it."
      }
     }
    ],
@@ -2690,11 +2690,11 @@
     "zone": "ns",
     "giver": "S",
     "bud": [
-     "2NT",
+     "1♦",
      "Pas",
-     "3♣",
+     "1NT",
      "Pas",
-     "3♠",
+     "2♠",
      "Pas",
      "4♠",
      "Pas",
@@ -2760,7 +2760,8 @@
      },
      "naar": {
       "spiller": "S",
-      "farveUd": "H"
+      "farveUd": "H",
+      "modTrumf": true
      },
      "tekst": {
       "da": "Trumfes hjerteren i hånden, kan modparten få flere trumfer end hånden. En taber kastes i stedet.",
@@ -2900,11 +2901,11 @@
     "zone": "ingen",
     "giver": "S",
     "bud": [
-     "2NT",
+     "1♦",
      "Pas",
-     "3♣",
+     "1NT",
      "Pas",
-     "3♥",
+     "2♥",
      "Pas",
      "4♥",
      "Pas",
@@ -2970,7 +2971,8 @@
      },
      "naar": {
       "spiller": "S",
-      "farveUd": "S"
+      "farveUd": "S",
+      "modTrumf": true
      },
      "tekst": {
       "da": "Trumfes sparen i hånden, kan modparten få flere trumfer end hånden. En taber kastes i stedet.",
@@ -3045,13 +3047,13 @@
      },
      {
       "tekst": {
-       "da": "Trumferne sidder 4-2 eller værre.",
-       "en": "The trumps break 4-2 or worse."
+       "da": "Vest har mindst fire trumfer.",
+       "en": "West has at least four trumps."
       },
       "svar": "ukendt",
       "hvorfor": {
-       "da": "4-2 er mere sandsynligt end 3-3, men begge findes.",
-       "en": "4-2 is more likely than 3-3, but both happen."
+       "da": "Modparten har seks trumfer, og de kan sidde på mange måder. Vest kan have fire, men har oftest færre.",
+       "en": "The defenders have six trumps, and they can lie in many ways. West can have four, but usually has fewer."
       },
       "betingelse": {
        "hvem": "W",
@@ -3213,7 +3215,7 @@
       ]
      },
      "tekst": {
-      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Sæt modparten ind først.",
+      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Modparten skal først sættes ind.",
       "en": "Lead clubs now and you must guess the honours yourself. Throw them in first."
      }
     }
@@ -3453,7 +3455,7 @@
       ]
      },
      "tekst": {
-      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Sæt modparten ind først.",
+      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Modparten skal først sættes ind.",
       "en": "Lead clubs now and you must guess the honours yourself. Throw them in first."
      }
     }

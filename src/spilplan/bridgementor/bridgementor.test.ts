@@ -3,7 +3,7 @@ import { solveBoard } from '../dds/dds';
 import { ddsNode } from '../dds/node';
 import { mulberry32 } from '../../engine/rng';
 import { kortVaerdier, erFaerdig, erNS, kravStik, lovlige, spilKort, tur, type Loeser } from '../spil/spil';
-import { SPIL, afslut, begynd, laesBm, modspillet, stopFor, tomtBm, tvilling } from './bridgementor';
+import { SPIL, afslut, begynd, forbi, laesBm, modspillet, stopFor, tomtBm, tvilling } from './bridgementor';
 
 const loeser: Loeser = async (sp) => solveBoard(await ddsNode(), sp);
 
@@ -48,6 +48,15 @@ describe('BridgeMentor: spillene', () => {
     }
     expect(stoppet).toBeGreaterThan(0);
   }, 60000);
+
+  it('b13: en harmløs trumfning stoppes ikke, når modparten er uden trumf, og kritikken er forbi', () => {
+    const p = SPIL[12];
+    const s = begynd(p).s;
+    const stilling = { ...s, haender: { N: [], E: ['H9'], W: ['H8'], S: ['S2', 'D2'] }, stik: ['HQ', 'H9'], udspiller: 'N' as const };
+    expect(stopFor(p, { ...stilling, haender: { ...stilling.haender, E: ['S9'] } }, 'S2')).toBeTruthy();
+    expect(stopFor(p, stilling, 'S2')).toBeNull();
+    expect(forbi(p, stilling)).toBe(true);
+  });
 
   it('XP kun første gang uden stop, tvillingen kommer igen efter et stop, og gemte data renses', () => {
     const p = SPIL[0];

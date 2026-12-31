@@ -28,6 +28,8 @@ export interface Betingelse {
   foerRunde?: { farve: string; n: number };
   /** Bordet har kun lige trumf nok til de trumfninger i farven, der mangler. */
   raad?: { farve: string; antal: number };
+  /** Modparten har stadig trumfer. */
+  modTrumf?: boolean;
 }
 
 export interface Stop {
@@ -103,6 +105,8 @@ function trumfninger(s: Stilling, farve: string, hand: Spiller): number {
   return n;
 }
 
+const modpartHarTrumf = (s: Stilling) => [...s.haender.E, ...s.haender.W].some((k) => k[0] === s.trumf);
+
 function gaelder(s: Stilling, b: Betingelse): boolean {
   if (b.udspil && s.stik.length > 0) return false;
   if (b.spiller && tur(s) !== b.spiller) return false;
@@ -111,6 +115,7 @@ function gaelder(s: Stilling, b: Betingelse): boolean {
   if (b.iStik && !s.stik.includes(b.iStik)) return false;
   if (b.mens && b.mens.every((k) => spillet(s, k))) return false;
   if (b.foerRunde && runder(s, b.foerRunde.farve) >= b.foerRunde.n) return false;
+  if (b.modTrumf && !modpartHarTrumf(s)) return false;
   if (b.raad) {
     const mangler = b.raad.antal - trumfninger(s, b.raad.farve, 'N');
     const bordet = s.haender.N.filter((k) => k[0] === s.trumf).length;
@@ -138,6 +143,7 @@ export function forbi(p: Spil, s: Stilling): boolean {
     if (b.raad) return trumfninger(s, b.raad.farve, 'N') >= b.raad.antal;
     if (b.foerRunde) return runder(s, b.foerRunde.farve) >= b.foerRunde.n || (Array.isArray(st.kort) && st.kort.every((k) => spillet(s, k)));
     if (b.mens) return b.mens.every((k) => spillet(s, k));
+    if (b.modTrumf) return !modpartHarTrumf(s);
     return Array.isArray(st.kort) ? st.kort.every((k) => spillet(s, k)) : b.iStik ? spillet(s, b.iStik) && !s.stik.includes(b.iStik) : false;
   });
 }
