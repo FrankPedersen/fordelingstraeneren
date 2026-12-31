@@ -8,8 +8,8 @@ import { SPIL, afslut, begynd, laesBm, modspillet, stopFor, tomtBm, tvilling } f
 const loeser: Loeser = async (sp) => solveBoard(await ddsNode(), sp);
 
 describe('BridgeMentor: spillene', () => {
-  it('er otte spil i fire par med hver sin tvilling', () => {
-    expect(SPIL.map((p) => p.id)).toEqual(['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08']);
+  it('er seksten spil i otte par med hver sin tvilling', () => {
+    expect(SPIL.map((p) => p.id)).toEqual(Array.from({ length: 16 }, (_, i) => `b${String(i + 1).padStart(2, '0')}`));
     for (const p of SPIL) {
       expect(tvilling(p)?.par).toBe(p.par);
       expect(p.planer[p.rigtig]).toBeTruthy();

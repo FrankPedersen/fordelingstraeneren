@@ -75,6 +75,10 @@ export const PARNAVNE: Tekst[] = [
   { da: 'Hold-up', en: 'Hold-up' },
   { da: 'Indgange og forbindelser', en: 'Entries' },
   { da: 'Den farlige modspiller holdes ude', en: 'Keeping the dangerous defender out' },
+  { da: 'Etablering af en sidefarve', en: 'Setting up a side suit' },
+  { da: 'Knibning, og hvilken vej', en: 'Finesse, and which way' },
+  { da: 'Trumfkontrol', en: 'Trump control' },
+  { da: 'Eliminering og indspil', en: 'Elimination and throw-in' },
 ];
 
 export const somHelt = (p: Spil): HeltSpil =>

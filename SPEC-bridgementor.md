@@ -1,6 +1,6 @@
 # Spec: BridgeMentor. Spil. Tænk. Lær.
 
-29. december 2026. Version 4 (8 teknikker, valgt af Frank), rettet efter uafhængig evaluering. Hold 1 (4 par, 8 spil) er bygget efter Franks "byg" samme dag; hold 2 er ikke bygget.
+29. december 2026. Version 4 (8 teknikker, valgt af Frank), rettet efter uafhængig evaluering. Hold 1 (4 par, 8 spil) er bygget efter Franks "byg" samme dag; hold 2 (4 par, 8 spil) er bygget 31. december 2026 efter Franks "godkendt".
 
 ## 1. Ligger det for tæt op ad Spilplan?
 
@@ -124,3 +124,11 @@ I første udkast af denne spec foreslog jeg, at appen automatisk bremsede alle t
 - Zonen står som `meld.zone` (afsnit 6a). Ingen forklaring bruger den.
 - Lagringen er det valgfrie felt `bridgementor` i `spilplan:v1` (ingen ny skemaversion).
 - Spillet har intet kort på Spilplans forside; det nås fra feltet under Viden på `#spilplan/bridgementor`.
+
+## Afklaret (hold 2, 31. december 2026, Claude Codes valg)
+
+- Par 5 (etablering) er to sanskontrakter, hvor farven drives ud, før topstikkene bruges. Etablering ved trumfning gav for få sikre fordelinger til at bestå kontrol 1.
+- Par 6 (knibning) afgøres af point og meldinger: modparten har 12 hp, og den ene har meldt, så damens plads er givet. Udsagnene bygger kun på de synlige kort og meldinger; slutningen om damen står i hint og læringspunkter.
+- Par 7 (trumfkontrol) kaster en taber i stedet for at trumfe; par 8 (eliminering og indspil) tømmer to farver og sætter modparten ind.
+- I `analyse.test.ts` gælder "mindst fem kort" kun meldinger efter, at Nord–Syd har åbnet, så en åbningsmelding hos modparten tæller ikke som indmelding.
+- Alle 16 spil: oversigten viser seksten felter, og værktøjskassen og gentagelsen virker uændret.
