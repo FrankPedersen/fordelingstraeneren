@@ -44,6 +44,10 @@ class Loeser:
             return (), w, vundne + (w in NS)
         return t, (tur + 1) % 4, vundne
 
+    def tilladt(self, nsh, k, trick, kort):
+        """Kortene, Nord-Syd må vælge imellem. Kontrollen af facits spillemåde indsnævrer dem."""
+        return kort
+
     @staticmethod
     def beskaer(front):
         res = []
@@ -77,6 +81,9 @@ class Loeser:
                     klasser[-1] = c
                 else:
                     klasser.append(c)
+            klasser = self.tilladt(nsh, k, trick, klasser)
+            if not klasser:
+                return [0]
             r = []
             for c in klasser:
                 n2 = list(nsh)
