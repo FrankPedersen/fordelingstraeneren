@@ -16,8 +16,8 @@
       "id": "t01", "teknik": "simpel-skvis", "svaerhed": 1, "negativ": false,
       "pbn": "N:AJ.K.. ..987. 4.2..A KQ.A..", "trumf": "NT", "kraev": 3, "noegle": ["CA"],
       "forklaring": [
-        { "da": "Vest vogter både spar og hjerter, og han skal kaste før bordet.", "en": "West guards both spades and hearts, and has to discard before the dummy." },
-        { "da": "Når ♣E spilles, må han give slip på den ene vogtning, og bordet gør resten.", "en": "When the ♣A is played, he has to give up one of the guards, and the dummy does the rest." }
+        { "da": "Vest holder både spar og hjerter, og han skal kaste før bordet.", "en": "West guards both spades and hearts, and has to discard before the dummy." },
+        { "da": "Når ♣E spilles, må han give slip på den ene farve, og bordet gør resten.", "en": "When the ♣A is played, he has to give up one of the guards, and the dummy does the rest." }
       ]
     },
     {
@@ -57,7 +57,7 @@
       "pbn": "N:7.43..52 ..QJT98. 8.AQ..43 .KJ.65.A", "trumf": "S", "kraev": 4, "noegle": ["C3", "C4"],
       "forklaring": [
         { "da": "Syd spiller en klør, og Vest tager ♣E.", "en": "South plays a club, and West takes the ♣A." },
-        { "da": "Vest har kun hjerter og ruder tilbage og må spille op i ♥E D eller give en dobbeltrenonce, så trumfen på bordet og i hånden gør resten.", "en": "West has only hearts and diamonds left and has to lead up to the ♥A Q or give a ruff and discard, so the trumps in the dummy and the hand do the rest." }
+        { "da": "Vest har kun hjerter og ruder tilbage og må spille op i ♥E D eller give trumfning og afkast, så trumfen på bordet og i hånden gør resten.", "en": "West has only hearts and diamonds left and has to lead up to the ♥A Q or give a ruff and discard, so the trumps in the dummy and the hand do the rest." }
       ]
     },
     {
@@ -120,7 +120,7 @@
       "id": "t14", "teknik": "kast-ind-skvis", "svaerhed": 3, "negativ": true,
       "pbn": "N:43.54.. .A7.98. AQ.3..A KJ.K6..", "trumf": "NT", "kraev": 2, "noegle": ["SA", "CA"],
       "forklaring": [
-        { "da": "Ligner kast-ind-skvisen, men ♥E sidder hos Øst, så Vest har ingen hjertervinder, der kan klemmes ud.", "en": "Similar to the throw-in squeeze, but the ♥A is with East, so West has no heart winner that can be squeezed out." },
+        { "da": "Ligner skvisen med indspil, men ♥E sidder hos Øst, så Vest har ingen hjertervinder, der kan klemmes ud.", "en": "Similar to the throw-in squeeze, but the ♥A is with East, so West has no heart winner that can be squeezed out." },
         { "da": "Vest kan kaste ♥K og beholde ♥6 til at komme over til makker, så indspillet virker ikke, og der er kun to stik at hente.", "en": "West can discard the ♥K and keep the ♥6 to reach partner, so the throw-in does not work, and only two tricks are available." }
       ]
     },
@@ -128,7 +128,7 @@
       "id": "t15", "teknik": "vienna-coup", "svaerhed": 3, "negativ": true,
       "pbn": "N:KJ.A3..2 AQ.K5.9. 4.Q2..AK .76.876.", "trumf": "NT", "kraev": 4, "noegle": ["CA", "CK"],
       "forklaring": [
-        { "da": "Ligner den foregående Vienna Coup, men ♠E sidder hos Øst efter bordet, så bordet har ingen sikker trussel i spar.", "en": "Similar to the earlier Vienna Coup, but the ♠A is with East, after the dummy, so the dummy has no sure threat in spades." },
+        { "da": "Ligner den foregående Vienna Coup, men ♠E og ♠D sidder hos Øst efter bordet, så bordet har ingen sikker trussel i spar.", "en": "Similar to the earlier Vienna Coup, but the ♠A and ♠Q are with East, after the dummy, so the dummy has no sure threat in spades." },
         { "da": "Hvis ♥E indkasseres først, bliver Østs ♥K en vinder. Klørtopperne tages i stedet, og der er fire stik at hente.", "en": "If the ♥A is cashed first, East's ♥K becomes a winner. The top clubs are cashed instead, and four tricks are available." }
       ]
     },
@@ -136,7 +136,7 @@
       "id": "t16", "teknik": "trumfkup", "svaerhed": 3, "negativ": false,
       "pbn": "N:..A.KQ KJ..3. AQ..2. ...432", "trumf": "S", "kraev": 3, "noegle": ["D2"],
       "forklaring": [
-        { "da": "Øst har ♠K og ♠B bag Syds ♠E og ♠D. Bordet har ingen spar at spille ud, så en knibning er ikke mulig.", "en": "East has the ♠K and ♠J behind South's ♠A and ♠Q. Dummy has no spade to lead, so a finesse is not possible." },
+        { "da": "Øst har ♠K og ♠B foran Syds ♠E og ♠D. Bordet har ingen spar at spille ud, så en knibning er ikke mulig.", "en": "East has the ♠K and ♠J, and plays before South's ♠A and ♠Q. Dummy has no spade to lead, so a finesse is not possible." },
         { "da": "Syd spiller ♦2 til ♦E. Når bordet derefter spiller klør, har Øst kun trumf tilbage og må trumfe foran Syd, som stikker over.", "en": "South leads the ♦2 to the ♦A. When dummy then leads a club, East has only trumps left and must ruff before South, who overruffs." }
       ]
     },
