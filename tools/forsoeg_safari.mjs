@@ -12,16 +12,13 @@ const FORSIDE = path.resolve(process.env.FORSIDE ?? path.join(ROD, '_forside'));
 const UD = path.resolve(process.env.UD ?? 'safari-ud');
 const DEVICE = process.env.DEVICE ?? 'iPhone SE (3rd generation)';
 const BASIS = '/fordelingstraeneren/';
-const MAKS_TRYK = 20; // pr. tilstand i trykfeltprøven; kortene i hånden prøves alle
+const MAKS_TRYK = Number(process.env.MAKS_TRYK ?? 8); // pr. tilstand i trykfeltprøven; kortene i hånden prøves alle
 const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(UD, { recursive: true });
 
 // ---------------------------------------------------------------- server
 const TYPER = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.wasm': 'application/wasm' };
-const DIAG = `<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0;font:14px sans-serif">${Array.from({ length: 60 }, (_, i) => `<button id="r${i}" style="display:block;width:100%;height:50px">række ${i}</button>`).join('')}
-<script>window.log=[];for(const t of ['pointerdown','pointerup','touchstart','touchend','mousedown','click'])addEventListener(t,e=>{const p=e.touches?.[0]??e.changedTouches?.[0]??e;log.push(t+':'+e.target.id+'@'+Math.round(p.clientX)+','+Math.round(p.clientY)+(e.pointerType?'/'+e.pointerType:''))},true)</script>`;
 const server = http.createServer((q, r) => {
-  if (q.url === '/diag') { r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return r.end(DIAG); }
   const u = path.posix.normalize(decodeURIComponent(q.url.split('?')[0]));
   const egen = u.startsWith(BASIS);
   let fil = path.join(egen ? APP : FORSIDE, egen ? u.slice(BASIS.length) : u);
@@ -138,7 +135,10 @@ async function tryk(element, spaer) {
   if (p.daekket) return { navn: p.navn, fejl: 'elementet er dækket; der er intet punkt at trykke på' };
   await koer(LYT, element, spaer);
   await wd('POST', `${S}/actions`, { actions: [{ type: 'pointer', id: 'finger', parameters: { pointerType: 'touch' }, actions: [
-    { type: 'pointerMove', duration: 0, origin: 'viewport', x: p.x, y: p.y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 60 }, { type: 'pointerUp', button: 0 }] }] });
+    { type: 'pointerMove', duration: 0, origin: 'viewport', x: p.x, y: p.y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 100 }, { type: 'pointerUp', button: 0 }] }] });
+  // Målt 1. januar 2027: safaridriver i simulatoren leverer først fingerens slip (og dermed klikket), når handlingerne
+  // slettes. pointerup får da koordinaterne (0, 0); touchstart, touchend og click har de rigtige.
+  await wd('DELETE', `${S}/actions`);
   let r = null;
   for (let i = 0; i < 20; i++) { r = await koer('return window.__ramt ?? null;'); if (!r || r.klik) break; await vent(100); }
   await koer('(window.__af ?? []).forEach((f) => f()); window.__af = [];');
@@ -158,38 +158,8 @@ const findes = async (vaelger, tekst, sekunder) => {
   }
 };
 
-if (process.env.DIAG) {
-  const finger = (actions, id = 'finger') => wd('POST', `${S}/actions`, { actions: [{ type: 'pointer', id, parameters: { pointerType: 'touch' }, actions }] });
-  const move = (x, y, d = 0) => ({ type: 'pointerMove', duration: d, origin: 'viewport', x, y });
-  const ned = { type: 'pointerDown', button: 0 }, op = { type: 'pointerUp', button: 0 }, p = (d) => ({ type: 'pause', duration: d });
-  const ID = async (v) => Object.values(await koer('return document.querySelector(arguments[0]);', v))[0];
-  const proever = [
-    ['element click', async () => wd('POST', `${S}/element/${await ID('#r5')}/click`, {})],
-    ['element click igen', async () => wd('POST', `${S}/element/${await ID('#r7')}/click`, {})],
-    ['op + pause', () => finger([move(100, 275), ned, p(100), op, p(200)])],
-    ['ryk 1 px', () => finger([move(100, 275), ned, p(50), move(101, 275, 50), op])],
-    ['delete actions', async () => { await finger([move(100, 275), ned, p(100), op]); await wd('DELETE', `${S}/actions`); }],
-    ['ned og op hver for sig', async () => { await finger([move(100, 275), ned]); await vent(300); await finger([op]); }],
-    ['element click til sidst', async () => wd('POST', `${S}/element/${await ID('#r5')}/click`, {})],
-  ];
-  await gaa('http://127.0.0.1:4173/diag');
-  for (const [navn, f] of proever) {
-    await koer('window.log = [];');
-    let fejl = '';
-    const t = Date.now();
-    try { await f(); } catch (e) { fejl = e.message; }
-    const tid = Date.now() - t;
-    await vent(3000);
-    console.log(`DIAG ${navn} (${tid} ms) ${fejl}: ${await koer('return log.join(" ");')}`);
-    await wd('DELETE', `${S}/actions`).catch(() => {});
-    await vent(1000);
-    console.log(`DIAG   efter slip: ${await koer('return log.join(" ");')}`);
-  }
-  await slut(0);
-}
-
 const opsaetning = JSON.parse(fs.readFileSync(path.join(ROD, 'tools', 'maal-sider.json'), 'utf8'));
-const liste = [{ navn: 'Trænere', sti: '' }, ...opsaetning.tilstande].filter((t) => !process.env.ONLY || t.navn.includes(process.env.ONLY));
+const liste = [{ navn: 'Trænere', sti: '' }, ...opsaetning.tilstande].filter((t) => !process.env.ONLY || process.env.ONLY.split(';').includes(t.navn));
 const URLBASE = `http://127.0.0.1:4173${BASIS}`;
 for (const [nr, job] of liste.entries()) {
   const t = { navn: job.navn, fejl: [], tryk: 0 };

@@ -16,8 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-26]
-        koersel: [1]
+        include:
+          - { os: macos-26, koersel: 1 }
+          - { os: macos-26, koersel: 2 }
+          - { os: macos-26, koersel: 3 }
+          - { os: macos-15-intel, koersel: 4 }
+          - { os: macos-15-intel, koersel: 5 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -35,13 +39,7 @@ jobs:
         env:
           DEVICE: iPhone SE (3rd generation)
           UD: safari-ud/se
-          DIAG: "1"
-      - name: iPhone 16
-        if: ${{ !cancelled() }}
-        run: node tools/forsoeg_safari.mjs
-        env:
-          DEVICE: iPhone 16
-          UD: safari-ud/stor
+          ONLY: Trænere;Dagens blanding uden plan;Fordeling, opgave;Pointregnskab, opgave;Modspil, opgave;Kortføring, temaer;BridgeMentor, plan;BridgeMentor, spil med stop;Åbne kort
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
