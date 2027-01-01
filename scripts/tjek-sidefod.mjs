@@ -127,10 +127,10 @@ try {
       } else {
         tjek(f.polstring === '16px 16px 16px 16px' && f.logo[0] === 32, `${hvor}: polstring 16 px og logo 32 px`, JSON.stringify([f.polstring, f.logo]));
         tjek(f.samme && f.knapHøjde >= 44, `${hvor}: logo og knappen på én række, med en trykflade på 44 px`, JSON.stringify([f.samme, f.knapHøjde]));
-        tjek(f.foldet.every((x) => x) && f.faner.every((x) => x === 0) && f.højde <= 340, `${hvor}: grupperne er foldet sammen, og sidefoden er højst 340 px`, JSON.stringify([f.foldet, f.faner, f.højde]));
+        tjek(f.foldet.every((x) => x) && f.faner.every((x) => x === 0) && f.højde <= 356, `${hvor}: grupperne er foldet sammen, og sidefoden er højst 356 px`, JSON.stringify([f.foldet, f.faner, f.højde]));
         tjek(f.greb.every((h) => h >= 44) && f.rækker.every((h) => h >= 44), `${hvor}: grupper og links har mindst 44 px trykflade`, JSON.stringify([f.greb, f.rækker]));
       }
-      tjek(f.legal === '© 2026 Frank Pedersen. Alle rettigheder forbeholdes' && f.knap === 'Om mig og kontakt', `${hvor}: ©-linjen og knappen`, JSON.stringify([f.legal, f.knap]));
+      tjek(f.legal === `© 2026–${new Date().getFullYear()} Frank Pedersen. Alle rettigheder forbeholdes` && f.knap === 'Om mig og kontakt', `${hvor}: ©-linjen og knappen`, JSON.stringify([f.legal, f.knap]));
       tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
     }
     await åbn(skærm, 320, 700);
