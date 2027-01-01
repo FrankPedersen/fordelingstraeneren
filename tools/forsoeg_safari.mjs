@@ -51,21 +51,41 @@ try { simctl('boot', udid); } catch { /* allerede startet */ }
 simctl('bootstatus', udid, '-b');
 const bootSek = Math.round((Date.now() - t0) / 1000);
 
-const driver = spawn('/usr/bin/safaridriver', ['--port', '4444'], { stdio: 'inherit' });
-await vent(1500);
-let session = null;
+// Safari startes først inde i simulatoren: en kold simulator er ofte for langsom til safaridrivers egen tidsgrænse.
+const safari = () => { try { simctl('launch', udid, 'com.apple.mobilesafari'); } catch (e) { console.log(`launch: ${e.message}`); } };
+let driver = null, session = null;
 const wd = async (metode, sti, krop) => {
-  const r = await fetch(`http://127.0.0.1:4444${sti}`, { method: metode, headers: { 'content-type': 'application/json' }, body: krop ? JSON.stringify(krop) : undefined, signal: AbortSignal.timeout(120000) });
+  const r = await fetch(`http://localhost:4444${sti}`, { method: metode, headers: { 'content-type': 'application/json' }, body: krop ? JSON.stringify(krop) : undefined, signal: AbortSignal.timeout(180000) });
   const j = await r.json();
   if (!r.ok) throw new Error(`${metode} ${sti}: ${j.value?.error}: ${j.value?.message}`);
   return j.value;
 };
+const startDriver = async () => {
+  driver = spawn('/usr/bin/safaridriver', ['--port', '4444'], { stdio: 'inherit' });
+  driver.on('exit', (kode, signal) => console.log(`safaridriver stoppede: ${kode ?? signal}`));
+  for (let i = 0; i < 120; i++) {
+    try { await wd('GET', '/status'); console.log(`safaridriver svarer efter ${i} s`); return; } catch { await vent(1000); }
+  }
+  throw new Error('safaridriver svarer ikke efter 120 s');
+};
 const sessionsfejl = [];
-for (let i = 0; i < 4 && !session; i++) {
+safari();
+await vent(20000);
+for (let i = 0; i < 5 && !session; i++) {
   try {
+    await startDriver();
     const v = await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': udid } } });
     session = v.sessionId;
-  } catch (e) { sessionsfejl.push(e.message); console.log(`Session mislykkedes: ${e.message}`); await vent(5000); }
+  } catch (e) {
+    const grund = `${e.message}${e.cause ? ` (${e.cause.code ?? e.cause.message})` : ''}`;
+    sessionsfejl.push(grund);
+    console.log(`Forsøg ${i + 1} mislykkedes: ${grund}`);
+    driver.kill();
+    try { simctl('terminate', udid, 'com.apple.mobilesafari'); } catch { /* kører ikke */ }
+    await vent(5000);
+    safari();
+    await vent(15000);
+  }
 }
 const resultat = { enhed: DEVICE, ios, bootSek, sessionsfejl, tilstande: [] };
 const slut = async (kode) => {
@@ -76,7 +96,10 @@ const slut = async (kode) => {
   server.close();
   process.exit(kode);
 };
-if (!session) await slut(2);
+if (!session) {
+  console.log(`::notice title=${DEVICE}::Ingen session: ${sessionsfejl.join(' / ').slice(0, 1500).replace(/%/g, '%25').replace(/\n/g, ' ')}`);
+  await slut(2);
+}
 
 const S = `/session/${session}`;
 const koer = (script, ...args) => wd('POST', `${S}/execute/sync`, { script, args });
