@@ -84,6 +84,20 @@ export function Indstillinger({ saved, update }: IndstillingerProps) {
         <p className="ms-note">{T.egenNote}</p>
       </section>
 
+      <section className="card" aria-labelledby="ms-analyse-titel">
+        <h2 id="ms-analyse-titel">{T.udspil.analyse.titel}</h2>
+        <p className="ms-note">{T.udspil.analyse.note}</p>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={saved.analysetrin !== false}
+          className="btn small-btn ms-analyse-kontakt"
+          onClick={() => update({ ...saved, analysetrin: saved.analysetrin === false })}
+        >
+          {T.udspil.analyse.kontakt(saved.analysetrin !== false)}
+        </button>
+      </section>
+
       <section className="card">
         <div className="with-info">
           <h2>{T.niveauNu(saved.level, T.niveauNavne[saved.level])}</h2>

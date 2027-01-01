@@ -87,6 +87,9 @@ async function session(niveau: Niveau): Promise<{ foerste: string | undefined; u
     for (const l of haandlinjer(o.vest)) expect(haand, `${hvor}: Vests hånd ${l}`).toContain(l);
     const { rigtigt, forkert } = rigtigtOgForkert(o);
     const svar: UdspilSvar = udspil.length % 2 === 0 && forkert ? forkert : rigtigt;
+    // Analysetrinene før udspillet springes over (SPEC-analysetrin-og-taet-paa.md).
+    const spring = screen.queryByRole('button', { name: 'Spring til udspillet' });
+    if (spring) fireEvent.click(spring);
     fireEvent.click(within(svarGruppe()).getByRole('button', { name: svarLabel(o, svar) }));
     const d = bedoemUdspil(o, svar);
     expect(document.querySelector<HTMLElement>('[data-dom]')?.dataset.dom, `${hvor}: dommen`).toBe(d.rigtig ? 'rigtigt' : 'forkert');

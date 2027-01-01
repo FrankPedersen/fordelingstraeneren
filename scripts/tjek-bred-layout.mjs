@@ -658,6 +658,9 @@ async function venteTil(s, vælger, hvad) {
  * 1–2) den første farve i gruppen "Svar", og venter på facit.
  */
 async function svarModspil(s) {
+  // Analysetrinene før udspillet springes over (SPEC-analysetrin-og-taet-paa.md).
+  await s.kør(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Spring til udspillet' || b.textContent.trim() === 'Skip to the lead')?.click()`);
+  await vent(100);
   const ok = await s.kør(`(() => {
     const knapper = [...document.querySelectorAll('button')].filter((b) => b.offsetParent !== null && !b.disabled);
     const k = knapper.find((b) => b.textContent.trim() === 'Kan ikke afgøres') ?? knapper.find((b) => ${KORT_I_SIDEN}.test(b.getAttribute('aria-label') || '')) ?? knapper.find((b) => ${FARVE_I_SIDEN}.test(b.getAttribute('aria-label') || ''));

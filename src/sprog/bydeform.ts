@@ -72,6 +72,7 @@ export const UNDTAGELSER: readonly (string | RegExp)[] = [
   'Tænk.',
   'Spil kortene',
   'Spring til planen',
+  'Spring til udspillet',
   'Prøv den',
   'Vælg kombination',
   'Regn den ud',

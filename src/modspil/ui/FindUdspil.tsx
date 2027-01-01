@@ -1,9 +1,11 @@
 import type { Card } from '../../domain/cards';
 import type { Seat } from '../../domain/dealer';
+import { useEffect, useRef } from 'react';
 import { getLang } from '../../i18n';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
 import situationsfil from '../content/udspil/situationer.json';
+import { lavAnalyse, type Analyse } from '../model/analyse';
 import { bedoemUdspil, type FindUdspilOpgave, type SituationId, type UdspilSvar } from '../model/findUdspil';
 import { procent, tiendedele } from '../model/findUdspilTekst';
 import { meldingTekst } from '../model/meldinger';
@@ -12,6 +14,7 @@ import { farveAf, kontraktTekst, kortTekst, SYMBOLER, vaerdiAf, valoer } from '.
 import { udspilKategori } from '../model/udspil';
 import { bedsteSvar, erTaetPaa, prisTekst, udspilPris, UNDER_TIENDEDEL, type PrisRaekke } from '../model/udspilPris';
 import { FIND_UDSPIL } from '../training/findUdspil';
+import { AnalyseBesvaret, Analysetrin, erRigtigtTrin, type AnalyseProps } from './Analysetrin';
 import { hpI } from './opgavetekst';
 import { kortLabelAf, T } from './tekster';
 import '../../farvebehandling/ui/tokens.css';
@@ -41,6 +44,8 @@ export interface FindUdspilProps {
   /** XP for svaret og rigtige i træk; vises i facit, når sessionen giver dem. */
   xp?: number;
   iTraek?: number;
+  /** Analysetrinene før udspillet; uden dem vises spørgsmålet om udspillet med det samme. */
+  analyse?: AnalyseProps;
 }
 
 const ORDEN: readonly Seat[] = ['W', 'N', 'E', 'S'];
@@ -174,10 +179,12 @@ interface FacitProps {
   xp?: number;
   iTraek?: number;
   onNaeste(): void;
+  /** "Analysen: N af M rigtige", når alle trin er besvaret. */
+  analyseLinje?: string;
 }
 
 /** Facit: mærket, "Dit svar" med prisen, domsteksten, tabellen, forklaringen, "Ved bordet", ordbogen og Næste opgave. */
-function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
+function Facit({ o, svar, xp, iTraek, onNaeste, analyseLinje }: FacitProps) {
   const sprog = getLang();
   const dom = bedoemUdspil(o, svar);
   const { pris, raekker } = udspilPris(o, svar);
@@ -209,6 +216,7 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
         )}
         {meta && ` · ${meta}`}
       </p>
+      {analyseLinje && <p className="ms-note ms-analyse-resultat">{analyseLinje}</p>}
       {dom.tekst && (
         <p className="ms-domtekst">
           <SuitText text={dom.tekst[sprog]} />
@@ -266,16 +274,35 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
  * Øvelse 8's skærm: opgaven og, med `svar`, facit. Et klik på en farve- eller kortknap svarer med det samme; der er
  * ingen "Kan ikke afgøres" i øvelse 8.
  */
-export function FindUdspil({ opgave: o, nummer, antal, svar, onSvar, onNaeste, onIndstillinger, xp, iTraek }: FindUdspilProps) {
+export function FindUdspil({ opgave: o, nummer, antal, svar, onSvar, onNaeste, onIndstillinger, xp, iTraek, analyse }: FindUdspilProps) {
   const facit = svar !== undefined;
   const gjort = Math.min(antal, nummer - 1 + (facit ? 1 : 0));
   const navn = T.udspil.navn;
   const antalI = (f: number) => o.vest.filter((c) => farveAf(c) === f).length;
   const rigtig = (s: UdspilSvar) => facit && ('farve' in s ? o.facit.farver.includes(s.farve) : o.facit.kort.includes(s.kort));
   const farver = [0, 1, 2, 3].filter((f) => antalI(f) > 0);
+  const trin: Analyse | null = analyse?.til ? lavAnalyse(o) : null;
+  // Analysen kører, indtil alle trin er besvaret, eller den er sprunget over.
+  const kører = !facit && trin !== null && !analyse!.sprunget && analyse!.svar.length < trin.trin.length;
+  const analyseLinje =
+    trin && !analyse!.sprunget && analyse!.svar.length === trin.trin.length
+      ? `${T.udspil.analyse.resultat(trin.trin.filter((t, i) => erRigtigtTrin(t, analyse!.svar[i])).length, trin.trin.length)}${trin.udeladt ? ` · ${T.udspil.analyse.udeladt[trin.udeladt]}` : ''}`
+      : undefined;
+
+  // Efter sidste trin eller "Spring til udspillet" flyttes fokus til spørgsmålet, fordi knappen med fokus forsvinder.
+  const udspilSpm = useRef<HTMLHeadingElement>(null);
+  const koerte = useRef(kører);
+  useEffect(() => {
+    if (koerte.current && !kører) {
+      // tabindex sættes kun her: spørgsmålet skal ikke være med i tab-rækkefølgen.
+      udspilSpm.current?.setAttribute('tabindex', '-1');
+      udspilSpm.current?.focus();
+    }
+    koerte.current = kører;
+  }, [kører]);
 
   return (
-    <article className="ms-opgave ms-udspil" data-ovelse={FIND_UDSPIL} data-niveau={o.niveau} data-seed={o.seed} data-svar={o.svar} data-facit={facit ? '' : undefined}>
+    <article className="ms-opgave ms-udspil" data-ovelse={FIND_UDSPIL} data-niveau={o.niveau} data-seed={o.seed} data-svar={o.svar} data-facit={facit ? '' : undefined} data-analyse={kører ? '' : undefined}>
       <div className="ms-hoved">
         <div className="ms-hoved-linje">
           <span className="eyebrow">{T.hoved(o.niveau, nummer, antal)}</span>
@@ -311,8 +338,10 @@ export function FindUdspil({ opgave: o, nummer, antal, svar, onSvar, onNaeste, o
             <span className="eyebrow">{navn}</span>
             <Info topic={navn}>{o.facit.slem ? `${T.udspil.hjaelp} ${T.udspil.hjaelpSlem}` : T.udspil.hjaelp}</Info>
           </div>
-          <h1 className="ms-spm">{o.svar === 'farve' ? T.udspil.spmFarve : T.udspil.spmKort}</h1>
-          {o.svar === 'farve' ? (
+          {trin && !analyse!.sprunget && <AnalyseBesvaret analyse={trin} svar={analyse!.svar} />}
+          {kører && <Analysetrin analyse={trin} props={analyse!} />}
+          {!kører && <h1 className="ms-spm" ref={udspilSpm}>{o.svar === 'farve' ? T.udspil.spmFarve : T.udspil.spmKort}</h1>}
+          {kører ? null : o.svar === 'farve' ? (
             <div className="ms-farveknapper" role="group" aria-label={T.svar}>
               {[0, 1, 2, 3].map((f) => {
                 const n = antalI(f);
@@ -360,8 +389,13 @@ export function FindUdspil({ opgave: o, nummer, antal, svar, onSvar, onNaeste, o
               ))}
             </div>
           )}
+          {analyse && !facit && (
+            <button type="button" role="switch" aria-checked={analyse.til} className="btn small-btn ms-analyse-kontakt" onClick={() => analyse.onTil(!analyse.til)}>
+              {T.udspil.analyse.kontakt(analyse.til)}
+            </button>
+          )}
         </section>
-        {facit && <Facit o={o} svar={svar} xp={xp} iTraek={iTraek} onNaeste={onNaeste} />}
+        {facit && <Facit o={o} svar={svar} xp={xp} iTraek={iTraek} onNaeste={onNaeste} analyseLinje={analyseLinje} />}
       </div>
     </article>
   );
