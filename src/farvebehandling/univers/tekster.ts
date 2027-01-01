@@ -66,7 +66,7 @@ export const TU = {
   spoergMig: () => tx('Spørg mig', 'Quiz me'),
   spoergIntro: (antal: number) =>
     tx(
-      `${antal} spørgsmål, først om det, du mangler. Bagefter ser du, hvad der sidder, og hvad der er værd at se igen.`,
+      `${antal} spørgsmål, først om det, du mangler. Bagefter ser du, hvad du har lært, og hvad der er værd at se igen.`,
       `${antal} questions, starting with what you have not learned. Afterwards you see what you know and what is worth another look.`,
     ),
   laertNaar: () => tx('En situation er lært efter to rigtige svar i træk.', 'A situation is learned after two correct answers in a row.'),
