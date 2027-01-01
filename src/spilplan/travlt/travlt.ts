@@ -31,7 +31,7 @@ export interface TravltSpil {
   kontrakt: Kontrakt;
   pbn: string;
   udspil: Kort;
-  /** Udspillet er toppen af en sekvens; ellers 4. højeste. */
+  /** Udspillet er toppen af honnører i træk (sekvens, eller kun to som D B x x); ellers 4. højeste. */
   sekvens: boolean;
   /** De viste stik: [Vest, Nord, Øst, Syd]. Syds kort er null, når det er brugerens valg i stik 1. I farvekontrakt vises kun udspillet, ved rækkefølge af chancer dog Vests tre stik og skiftet til trumf. */
   stik: (Kort | null)[][];
@@ -106,11 +106,25 @@ export const alleHaender = (p: TravltSpil): Record<Spiller, Kort[]> => haender(p
 /** Holder kontrakten i hele procent. */
 export const procent = (p: TravltSpil, plan: TravltPlan) => Math.round((100 * plan.holdt) / p.antal);
 
+/** En rigtig sekvens har et tredje kort lige under eller med højst ét hul (D B 10 eller D B 9); ellers er det kun to honnører. */
+function treITraek(p: TravltSpil): boolean {
+  const [kulor] = p.udspil;
+  const lavere = alleHaender(p)
+    .W.filter((k) => k[0] === kulor && rang(k) <= rang(p.udspil))
+    .map(rang)
+    .sort((a, b) => b - a);
+  return lavere.length >= 3 && rang(p.udspil) - lavere[2] <= 3;
+}
+
 /** Hvad der er sket, før spørgsmålet: udspillet og de viste stik. */
 export function forloeb(p: TravltSpil): Tekst {
   const foerste = p.stik[0];
   const w = foerste[0] as Kort;
-  const slags: Tekst = p.sekvens ? { da: 'toppen af en sekvens', en: 'top of a sequence' } : { da: '4. højeste', en: '4th best' };
+  const slags: Tekst = !p.sekvens
+    ? { da: '4. højeste', en: '4th best' }
+    : treITraek(p)
+      ? { da: 'toppen af en sekvens', en: 'top of a sequence' }
+      : { da: 'toppen af to honnører i træk', en: 'top of two touching honours' };
   const udspil: Tekst = { da: `Vest spiller ud med ${da(w)} (${slags.da}).`, en: `West leads the ${en(w)} (${slags.en}).` };
   if (erFarvekontrakt(p) && p.stik.length > 1) {
     const vests = p.stik.map((x) => x[0] as Kort);
@@ -315,8 +329,8 @@ const FARVE_HVORFOR: Record<string, Tekst[]> = {
       en: 'You can lose the ♠A, two ♦ and a ♣. The opponents may get the lead once, because the ♠A and two ♦ are only three tricks.',
     },
     {
-      da: 'Den ene gang bruges til at drive ♠E ud. Så kastes ♣D på en høj ♠, og knibningen er ikke nødvendig. Tages knibningen først, og sidder ♣K hos Vest, skal modparten ind to gange, og så tabes fire stik.',
-      en: 'That one time is used to drive out the ♠A. Then the ♣Q is thrown on a high ♠, and the finesse is not needed. If you finesse first and West has the ♣K, the opponents get in twice, and four tricks are lost.',
+      da: 'Den ene gang bruges til at drive ♠E ud. Så kastes ♣D på en høj ♠, og knibningen er ikke nødvendig. Tages knibningen først, og sidder ♣K hos Vest, skal modparten ind to gange, og så tabes fire stik. Efter planen er der ti stik: seks ♥, to ♠, ♦E og ♣E.',
+      en: 'That one time is used to drive out the ♠A. Then the ♣Q is thrown on a high ♠, and the finesse is not needed. If you finesse first and West has the ♣K, the opponents get in twice, and four tricks are lost. Following the plan there are ten tricks: six ♥, two ♠, the ♦A and the ♣A.',
     },
   ],
   t8: [
