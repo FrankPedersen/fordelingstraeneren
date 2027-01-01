@@ -475,7 +475,7 @@
      "en": "Win the ace only in the third round, then set up tricks"
     },
     {
-     "da": "Der spilles på sikre stik og es i de andre farver",
+     "da": "De sikre stik i de andre farver indkasseres først",
      "en": "Cash the sure tricks in the other suits"
     },
     {
@@ -687,7 +687,7 @@
      "en": "Win the ace only in the third round, then set up tricks"
     },
     {
-     "da": "Der spilles på sikre stik og es i de andre farver",
+     "da": "De sikre stik i de andre farver indkasseres først",
      "en": "Cash the sure tricks in the other suits"
     },
     {
@@ -1119,7 +1119,7 @@
    ],
    "planer": [
     {
-     "da": "Der duges i den lange farve",
+     "da": "Der dykkes i den lange farve",
      "en": "Duck in the long suit"
     },
     {
@@ -1321,7 +1321,7 @@
     ]
    },
    "meldtekst": {
-    "da": "Vest har meldt 2♣ ind og har en lang klørfarve og formentlig ♣A.",
+    "da": "Vest har meldt 2♣ ind og har en lang klørfarve og formentlig ♣E.",
     "en": "West overcalled 2♣ and has a long club suit, very likely with the ♣A."
    },
    "krav": {
@@ -1550,7 +1550,7 @@
     ]
    },
    "meldtekst": {
-    "da": "Øst har meldt 2♦ ind og har en lang ruderfarve og formentlig ♦A.",
+    "da": "Øst har meldt 2♦ ind og har en lang ruderfarve og formentlig ♦E.",
     "en": "East overcalled 2♦ and has a long diamond suit, very likely with the ♦A."
    },
    "krav": {
@@ -2775,7 +2775,7 @@
      "en": "North–South have 28 HCP, the defenders 12."
     },
     {
-     "da": "Syd har fire trumfer. Vest har meldt ingenting, men hjerter kommer igen og igen.",
+     "da": "Syd har fire trumfer. Modparten har ikke meldt, men hjerter kommer igen og igen.",
      "en": "South has four trumps. Nobody bid, but hearts keep coming."
     },
     {
@@ -3211,12 +3211,13 @@
      "naar": {
       "udspil": true,
       "mens": [
+       "H5",
        "D4"
       ]
      },
      "tekst": {
-      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Modparten skal først sættes ind.",
-      "en": "Lead clubs now and you must guess the honours yourself. Throw them in first."
+      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Først tømmes de andre farver, og modparten sættes ind.",
+      "en": "Lead clubs now and you must guess the honours yourself. Strip the other suits and throw them in first."
      }
     }
    ],
@@ -3242,7 +3243,7 @@
     {
      "id": "tom-foerst",
      "titel": {
-      "da": "Farverne tømmes, før der spilles fra ♣",
+      "da": "Farverne tømmes, før klør spilles",
       "en": "Empty the side suits before clubs"
      },
      "tekst": {
@@ -3451,12 +3452,13 @@
      "naar": {
       "udspil": true,
       "mens": [
+       "D5",
        "S4"
       ]
      },
      "tekst": {
-      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Modparten skal først sættes ind.",
-      "en": "Lead clubs now and you must guess the honours yourself. Throw them in first."
+      "da": "Spilles klør nu, gætter I selv, hvor honnørerne sidder. Først tømmes de andre farver, og modparten sættes ind.",
+      "en": "Lead clubs now and you must guess the honours yourself. Strip the other suits and throw them in first."
      }
     }
    ],
@@ -3482,7 +3484,7 @@
     {
      "id": "tom-foerst",
      "titel": {
-      "da": "Farverne tømmes, før der spilles fra ♣",
+      "da": "Farverne tømmes, før klør spilles",
       "en": "Empty the side suits before clubs"
      },
      "tekst": {
