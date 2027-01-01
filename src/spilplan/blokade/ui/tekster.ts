@@ -170,7 +170,7 @@ export const SPILTEKST: Record<string, SpilTekst> = {
       t('♦K, derefter ♦E og en tredje runde', 'The ♦K, then the ♦A and a third round'),
       t('♦E, derefter ♦K og en tredje runde', 'The ♦A, then the ♦K and a third round'),
     ],
-    hvorfor: t('Der er seks sikre stik, og ruderne skal give de sidste tre. Sidder modpartens fire rudere 3-1, får de et stik i farven. Gives det væk først, er ♦E stadig indgang til de lange rudere. Det er lige så godt at tage ♦K først og give anden runde væk.', 'There are six sure tricks, and the diamonds must provide the last three. If the four missing diamonds break 3-1, the defenders win a trick in the suit. If it is given up first, the ♦A is still the entry to the long diamonds. It is just as good to cash the ♦K first and give up the second round.'),
+    hvorfor: t('Der er seks sikre stik, og ruderne skal give de sidste tre. Sidder modpartens fire rudere 3-1, får de et stik i farven. Gives det væk først, er ♦E stadig indgang til de lange rudere. Det gælder også, hvis ♦K tages først, og anden runde gives væk. Fejlen er at tage begge de høje rudere, før der er givet et stik væk, for så er der ingen indgang tilbage.', 'There are six sure tricks, and the diamonds must provide the last three. If the four missing diamonds break 3-1, the defenders win a trick in the suit. If it is given up first, the ♦A is still the entry to the long diamonds. It also works to cash the ♦K first and give up the second round. The mistake is to take both high diamonds before a trick has been given up, because then no entry is left.'),
   },
   d03: {
     valg: [
@@ -178,7 +178,7 @@ export const SPILTEKST: Record<string, SpilTekst> = {
       t('♦E, derefter ♦K og en tredje runde', 'The ♦A, then the ♦K and a third round'),
       t('Et lavt kort fra begge hænder i første ruderrunde', 'A low card from both hands on the first round of diamonds'),
     ],
-    hvorfor: t('Der er seks sikre stik, og ruderne skal give de sidste tre. Sidder modpartens fire rudere 3-1, får de et stik i farven. Gives det væk først, er ♦E stadig indgang til de lange rudere. Det er lige så godt at tage ♦K først og give anden runde væk.', 'There are six sure tricks, and the diamonds must provide the last three. If the four missing diamonds break 3-1, the defenders win a trick in the suit. If it is given up first, the ♦A is still the entry to the long diamonds. It is just as good to cash the ♦K first and give up the second round.'),
+    hvorfor: t('Der er seks sikre stik, og ruderne skal give de sidste tre. Sidder modpartens fire rudere 3-1, får de et stik i farven. Gives det væk først, er ♦E stadig indgang til de lange rudere. Det gælder også, hvis ♦K tages først, og anden runde gives væk. Fejlen er at tage begge de høje rudere, før der er givet et stik væk, for så er der ingen indgang tilbage.', 'There are six sure tricks, and the diamonds must provide the last three. If the four missing diamonds break 3-1, the defenders win a trick in the suit. If it is given up first, the ♦A is still the entry to the long diamonds. It also works to cash the ♦K first and give up the second round. The mistake is to take both high diamonds before a trick has been given up, because then no entry is left.'),
   },
   d04: {
     valg: [
