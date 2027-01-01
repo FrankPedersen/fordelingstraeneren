@@ -126,6 +126,24 @@ export function udspilPris(opgave: FindUdspilOpgave, svar: UdspilSvar): UdspilPr
   return { pris: rigtigt ? null : top - vaerdi(opgave, valgt), raekker };
 }
 
+/** "Tæt på": prisen er under så mange hundrededele stik (samme grænse som en klar opgave). */
+export const TAET_STIK = 20;
+/** "Tæt på": kontrakten sættes højst så mange procentpoint sjældnere end med det bedste udspil. */
+export const TAET_SAET = 5;
+
+/**
+ * Et forkert svar er "tæt på" (docs/specs/SPEC-analysetrin-og-taet-paa.md), når det koster under 0,2 stik mod det bedste
+ * og sætter kontrakten højst 5 procentpoint sjældnere. Dommen er uændret: svaret tæller ikke som rigtigt. Slem er ikke
+ * med, før reglen er efterprøvet på nye fordelinger.
+ */
+export function erTaetPaa(opgave: FindUdspilOpgave, svar: UdspilSvar): boolean {
+  if (opgave.facit.slem || bedoemUdspil(opgave, svar).rigtig) return false;
+  const valgt = 'farve' in svar ? opgave.facit.tabel.find((r) => r.farve === svar.farve) : kortRaekke(opgave, svar.kort);
+  if (!valgt) return false;
+  const bedst = opgave.facit.tabel.reduce((a, b) => (h(b.middel) > h(a.middel) || (h(b.middel) === h(a.middel) && b.saet > a.saet) ? b : a));
+  return h(bedst.middel) - h(valgt.middel) < TAET_STIK && (bedst.saet - valgt.saet) * 100 <= TAET_SAET * opgave.facit.fordelinger;
+}
+
 /** Prisen med én decimal, rundet halvt op fra hundrededele som `tiendedele`: 45 → "0,5", 44 → "0,4"; på engelsk "0.5". */
 export function prisTekst(hundrededele: number, sprog: 'da' | 'en'): string {
   const t10 = Math.floor((Math.round(hundrededele) + 5) / 10);

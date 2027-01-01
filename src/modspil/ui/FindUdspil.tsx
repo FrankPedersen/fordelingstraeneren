@@ -10,7 +10,7 @@ import { meldingTekst } from '../model/meldinger';
 import { gaeldende, metode, profilId, profilNavn } from '../model/metoder';
 import { farveAf, kontraktTekst, kortTekst, SYMBOLER, vaerdiAf, valoer } from '../model/tekst';
 import { udspilKategori } from '../model/udspil';
-import { bedsteSvar, prisTekst, udspilPris, UNDER_TIENDEDEL, type PrisRaekke } from '../model/udspilPris';
+import { bedsteSvar, erTaetPaa, prisTekst, udspilPris, UNDER_TIENDEDEL, type PrisRaekke } from '../model/udspilPris';
 import { FIND_UDSPIL } from '../training/findUdspil';
 import { hpI } from './opgavetekst';
 import { kortLabelAf, T } from './tekster';
@@ -151,13 +151,19 @@ function kosterTekst(koster: number | null): string {
 }
 
 /** Første celle: farven eller kortet og mærket "✓ bedst", "table feeling" eller "dit svar". */
-function UdspilCelle({ r }: { r: PrisRaekke }) {
+function UdspilCelle({ r, taet }: { r: PrisRaekke; taet: boolean }) {
   return (
     <>
       <SuitText text={r.kort === undefined ? SYMBOLER[r.farve] : kortTekst(r.kort, getLang())} />
       {r.rigtig && <span className="ms-raekke-maerke ms-raekke-bedst"> ✓ {T.udspil.bedst}</span>}
       {r.tableFeeling && <span className="ms-raekke-maerke"> {T.udspil.tableFeeling}</span>}
-      {r.ditSvar && <span className="ms-raekke-maerke"> {T.udspil.ditSvarRaekke}</span>}
+      {r.ditSvar && (
+        <span className="ms-raekke-maerke">
+          {' '}
+          {T.udspil.ditSvarRaekke}
+          {taet && ` · ${T.udspil.taetRaekke}`}
+        </span>
+      )}
     </>
   );
 }
@@ -175,18 +181,20 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
   const sprog = getLang();
   const dom = bedoemUdspil(o, svar);
   const { pris, raekker } = udspilPris(o, svar);
+  const taet = erTaetPaa(o, svar);
   const meta = [xp !== undefined ? T.xpVundet(xp) : null, iTraek && iTraek > 1 ? T.iTraek(iTraek) : null].filter(Boolean).join(' · ');
   const bedste = bedsteSvar(o).map(svarTekst);
   return (
     <section className="card ms-facit" aria-labelledby="ms-dom">
-      <div className="ms-dom" data-dom={dom.rigtig ? 'rigtigt' : 'forkert'}>
+      <div className="ms-dom" data-dom={dom.rigtig ? 'rigtigt' : 'forkert'} data-taet={taet ? '' : undefined}>
         <span className="ms-dom-ikon" aria-hidden="true">
-          {dom.rigtig ? '✓' : '✗'}
+          {dom.rigtig ? '✓' : taet ? '≈' : '✗'}
         </span>
         <h2 id="ms-dom">
-          <SuitText text={T.dom(dom.rigtig, o.facit.slem ? T.udspil.saetterOftest(bedste) : T.udspil.flestStik(bedste))} />
+          <SuitText text={taet ? T.udspil.domTaet(T.udspil.flestStik(bedste)) : T.dom(dom.rigtig, o.facit.slem ? T.udspil.saetterOftest(bedste) : T.udspil.flestStik(bedste))} />
         </h2>
       </div>
+      {taet && <p className="ms-note ms-taet-note">{T.udspil.taetTaellerIkke}</p>}
       <p className="ms-note ms-dit-svar">
         {T.ditSvar}: <SuitText text={svarTekst(svar)} />
         {pris !== null && (
@@ -220,7 +228,7 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
           {raekker.map((r) => (
             <tr key={`${r.farve}-${r.kort ?? ''}-${r.ditSvar}`} className={r.rigtig ? 'ms-raekke-rigtig' : r.ditSvar && !r.tableFeeling ? 'ms-raekke-dit' : undefined}>
               <th scope="row">
-                <UdspilCelle r={r} />
+                <UdspilCelle r={r} taet={taet} />
               </th>
               <td>{tiendedele(r.middel, sprog)}</td>
               <td>{T.udspil.procent(procent(r.saet, o.facit.fordelinger))}</td>
@@ -231,6 +239,7 @@ function Facit({ o, svar, xp, iTraek, onNaeste }: FacitProps) {
       </table>
       <p className="ms-note ms-tabel-note">
         <SuitText text={(o.facit.slem ? T.udspil.tabelNoteSlem : T.udspil.tabelNote)(kontraktTekst(o.kontrakt), o.facit.fordelinger)} />
+        {taet && ` ${T.udspil.taetNote}`}
       </p>
       <p className="ms-forklaring">
         <SuitText text={o.forklaring[sprog]} />

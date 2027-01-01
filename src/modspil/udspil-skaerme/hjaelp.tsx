@@ -201,12 +201,12 @@ export function tekstknuder(rod: Node): Text[] {
 
 /** Dommen i facit: overskriften begynder med "Rigtigt" eller "Forkert" (som v1). */
 export function dom(): 'rigtigt' | 'forkert' | null {
-  const h = screen.queryAllByRole('heading').find((e) => /^(Rigtigt|Forkert)\b/.test(e.textContent ?? ''));
+  const h = screen.queryAllByRole('heading').find((e) => /^(Rigtigt|Forkert|Tæt på:)/.test(e.textContent ?? ''));
   return h ? (h.textContent!.startsWith('Rigtigt') ? 'rigtigt' : 'forkert') : null;
 }
 
 /** Overskriften med dommen. */
-export const domOverskrift = (): HTMLElement | undefined => screen.queryAllByRole('heading').find((e) => /^(Rigtigt|Forkert)\b/.test(e.textContent ?? ''));
+export const domOverskrift = (): HTMLElement | undefined => screen.queryAllByRole('heading').find((e) => /^(Rigtigt|Forkert|Tæt på:)/.test(e.textContent ?? ''));
 
 /** a står før b i dokumentet. */
 export const foer = (a: Node, b: Node): boolean => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);

@@ -61,3 +61,4 @@ Afsluttede specer til Fordelingstræneren. De levende beskrivelser bliver i rode
 - [SPEC-dagens-blanding.md](SPEC-dagens-blanding.md) – Dagens blanding: forsidens korte pas på tværs af trænerne med fejlede opgaver først (30. december 2026).
 - [SPEC-hovedet-ved-bordet.md](SPEC-hovedet-ved-bordet.md) – Med hovedet ved bordet: blandet runde på fem spil med "Hvad er faren her?" før spillets eget spørgsmål, placeret under Viden (30. december 2026).
 - [SPEC-aabne-kort.md](SPEC-aabne-kort.md) – Åbne kort: 12 slutstillinger under Avancerede teknikker, hvor alle Nord–Syds kort spilles og bedømmes (30. december 2026).
+- [SPEC-analysetrin-og-taet-paa.md](SPEC-analysetrin-og-taet-paa.md): "Tæt på" og analysetrin før udspillet i Find udspillet (januar 2027).
