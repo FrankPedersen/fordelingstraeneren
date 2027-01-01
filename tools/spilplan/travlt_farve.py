@@ -300,7 +300,7 @@ def proev(kontrakt, vests, verden, planer):
 def chance_navn(art, b, c):
     B, C = SYMBOL[b], SYMBOL[c]
     da, en = FARVENAVN[b]
-    top = (f"{B}E, {B}K og en trumfet {da}", f"The {B}A, {B}K and a {en} ruff")
+    top = (f"{B}E, {B}K og en {da}trumfning", f"The {B}A, {B}K and a {en} ruff")
     return {
         "knib": {"da": f"Knibningen i {C} med det samme", "en": f"The {C} finesse at once"},
         "bonde": {"da": f"Knibningen i {B} med det samme", "en": f"The {B} finesse at once"},

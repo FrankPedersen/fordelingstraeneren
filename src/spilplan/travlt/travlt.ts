@@ -275,8 +275,8 @@ const FARVE_HVORFOR: Record<string, Tekst[]> = {
       en: 'West has five ♠, so East has two. If the ♠A is taken the first time and East wins the ♦K, East leads the last ♠ to West. Then two ♠, the ♦K and a ♣ are lost.',
     },
     {
-      da: 'Tages esset anden gang, har Øst ingen ♠ tilbage. Så kan bordets sidste ♠ kastes på den tredje ♦. Tredje gang er for sent, for så kan Øst trumfe.',
-      en: 'If the ace is taken the second time, East has no ♠ left. Then dummy’s last ♠ can be thrown on the third ♦. The third time is too late, because East can ruff.',
+      da: 'Tages esset anden gang, har Øst ingen ♠ tilbage. Kommer Øst ind på ♦K, kan Øst ikke spille ♠, og bordets sidste ♠ kastes på den tredje ♦. Tredje gang er for sent, for så kan Øst trumfe.',
+      en: 'If the ace is taken the second time, East has no ♠ left. If East gets in with the ♦K, East cannot lead a ♠, and dummy’s last ♠ is thrown on the third ♦. The third time is too late, because East can ruff.',
     },
   ],
   h9: [
@@ -305,8 +305,8 @@ const FARVE_HVORFOR: Record<string, Tekst[]> = {
       en: 'You are in a hurry. The ♦A is taken at once, and the ♥Q is overtaken in dummy. The next high ♥ let you throw both losing ♦, and then you finesse in trumps.',
     },
     {
-      da: 'Venter du, er et stik i ♦ tabt, og modparten kan skifte til ♣. Sidder ♣E hos Øst, er bordets ♣K ikke noget værd.',
-      en: 'If you hold up, a ♦ trick is lost and the opponents can switch to ♣. If East has the ♣A, dummy’s ♣K is worth nothing.',
+      da: 'Venter du, er et stik i ♦ tabt, og modparten kan skifte til ♣. Sidder ♣E hos Øst, er bordets ♣K ikke noget værd. Så tabes en ♦ og to ♣, og mislykkes knibningen i trumf, går kontrakten ned.',
+      en: 'If you hold up, a ♦ trick is lost and the opponents can switch to ♣. If East has the ♣A, dummy’s ♣K is worth nothing. Then a ♦ and two ♣ are lost, and if the trump finesse fails, so does the contract.',
     },
   ],
   t7: [
@@ -341,7 +341,7 @@ const FARVE_HVORFOR: Record<string, Tekst[]> = {
   ],
   r7: [
     {
-      da: 'Du har ni sikre stik og må ikke tabe flere. ♣E, ♣K og en trumfet ♣ koster ingen stik. Falder ♣D, kastes ♦D på en høj ♣ fra bordet.',
+      da: 'Du har ni sikre stik og må ikke tabe flere. ♣E, ♣K og en trumfet ♣ koster ingen stik. Falder ♣D, kastes ♦D på en af bordets høje ♣.',
       en: 'You have nine sure tricks and cannot lose another. The ♣A, ♣K and a ♣ ruff cost no tricks. If the ♣Q falls, the ♦Q is thrown on a high ♣ from dummy.',
     },
     {
@@ -351,7 +351,7 @@ const FARVE_HVORFOR: Record<string, Tekst[]> = {
   ],
   r8: [
     {
-      da: 'Du har ni sikre stik og må ikke tabe flere. ♦E, ♦K og en trumfet ♦ koster ingen stik. Falder ♦D, kastes ♣D på en høj ♦ fra bordet.',
+      da: 'Du har ni sikre stik og må ikke tabe flere. ♦E, ♦K og en trumfet ♦ koster ingen stik. Falder ♦D, kastes ♣D på en af bordets høje ♦.',
       en: 'You have nine sure tricks and cannot lose another. The ♦A, ♦K and a ♦ ruff cost no tricks. If the ♦Q falls, the ♣Q is thrown on a high ♦ from dummy.',
     },
     {

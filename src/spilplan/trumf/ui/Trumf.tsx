@@ -179,7 +179,7 @@ export function Trumf({ saved, update, start, onTilbage, loeser }: Props) {
                   <div className="sp-trumfsvar">
                     {SVAR.map((s) => (
                       <button key={s} type="button" className="btn" data-svar={s} onClick={() => svar(s)}>
-                        {TT.svar(s)}
+                        {TT.svarI(s, p)}
                       </button>
                     ))}
                   </div>
@@ -187,7 +187,7 @@ export function Trumf({ saved, update, start, onTilbage, loeser }: Props) {
               ) : (
                 <>
                   <h2 className="sp-spm" data-rigtigt={valgt === p.svar}>
-                    {valgt === p.svar ? TT.rigtigt(xp) : TT.forkert(TT.svar(p.svar))}
+                    {valgt === p.svar ? TT.rigtigt(xp) : TT.forkert(TT.svarI(p.svar, p))}
                   </h2>
                   {p.svar === 'kryds' && <span className="sp-pille">{TT.kryds()}</span>}
                   {p.gentager && <span className="sp-pille">{p.taber ? TT.taber() : TT.kontrol()}</span>}
@@ -198,8 +198,8 @@ export function Trumf({ saved, update, start, onTilbage, loeser }: Props) {
                   <p>
                     <strong>{tx('Planen:', 'The plan:')}</strong> <SuitText text={tekst(f.plan)} />
                   </p>
-                  <p className="sp-note">{TT.tal(TT.svar(p.svar), p.tal.rigtig, p.tal.af)}</p>
-                  <p className="sp-note">{TT.tal(TT.svar(p.fristelse), p.tal.anden, p.tal.af)}</p>
+                  <p className="sp-note">{TT.tal(TT.svarI(p.svar, p), p.tal.rigtig, p.tal.af)}</p>
+                  <p className="sp-note">{TT.tal(TT.svarI(p.fristelse, p), p.tal.anden, p.tal.af)}</p>
                   <div className="sp-handlinger">
                     {valgt !== p.svar && (
                       <button type="button" className="btn primary" onClick={() => setValgt(null)}>

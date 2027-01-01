@@ -645,11 +645,11 @@
      "en": "The ♦ finesse at once"
     },
     {
-     "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+     "da": "♣E, ♣K og en klørtrumfning, ingen knibning",
      "en": "The ♣A, ♣K and a club ruff, no finesse"
     },
     {
-     "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♦",
+     "da": "♣E, ♣K og en klørtrumfning, derefter knibningen i ♦",
      "en": "The ♣A, ♣K and a club ruff, then the ♦ finesse"
     }
    ],
@@ -664,7 +664,7 @@
     },
     {
      "navn": {
-      "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+      "da": "♣E, ♣K og en klørtrumfning, ingen knibning",
       "en": "The ♣A, ♣K and a club ruff, no finesse"
      },
      "holdt": 549,
@@ -672,7 +672,7 @@
     },
     {
      "navn": {
-      "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♦",
+      "da": "♣E, ♣K og en klørtrumfning, derefter knibningen i ♦",
       "en": "The ♣A, ♣K and a club ruff, then the ♦ finesse"
      },
      "holdt": 743,
@@ -733,7 +733,7 @@
      "en": "The ♣ finesse at once"
     },
     {
-     "da": "♦E, ♦K og en trumfet ruder, derefter knibningen i ♣",
+     "da": "♦E, ♦K og en rudertrumfning, derefter knibningen i ♣",
      "en": "The ♦A, ♦K and a diamond ruff, then the ♣ finesse"
     },
     {
@@ -752,7 +752,7 @@
     },
     {
      "navn": {
-      "da": "♦E, ♦K og en trumfet ruder, derefter knibningen i ♣",
+      "da": "♦E, ♦K og en rudertrumfning, derefter knibningen i ♣",
       "en": "The ♦A, ♦K and a diamond ruff, then the ♣ finesse"
      },
      "holdt": 752,
@@ -821,11 +821,11 @@
      "en": "The ♥ finesse at once"
     },
     {
-     "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♥",
+     "da": "♣E, ♣K og en klørtrumfning, derefter knibningen i ♥",
      "en": "The ♣A, ♣K and a club ruff, then the ♥ finesse"
     },
     {
-     "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+     "da": "♣E, ♣K og en klørtrumfning, ingen knibning",
      "en": "The ♣A, ♣K and a club ruff, no finesse"
     }
    ],
@@ -840,7 +840,7 @@
     },
     {
      "navn": {
-      "da": "♣E, ♣K og en trumfet klør, derefter knibningen i ♥",
+      "da": "♣E, ♣K og en klørtrumfning, derefter knibningen i ♥",
       "en": "The ♣A, ♣K and a club ruff, then the ♥ finesse"
      },
      "holdt": 0,
@@ -848,7 +848,7 @@
     },
     {
      "navn": {
-      "da": "♣E, ♣K og en trumfet klør, ingen knibning",
+      "da": "♣E, ♣K og en klørtrumfning, ingen knibning",
       "en": "The ♣A, ♣K and a club ruff, no finesse"
      },
      "holdt": 0,
