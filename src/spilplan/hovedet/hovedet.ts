@@ -69,16 +69,19 @@ export const RUNDE = 5;
 export const XP_FOR_FARE = 5;
 
 /**
- * Fem forskellige spil. Hver plads trækker først faren (lige stor chance, så den ikke kan regnes ud af de foregående) og
- * derefter et spil med den, helst et, der ikke kendes i forvejen.
+ * Fem forskellige spil. Hver plads trækker først faren (lige stor chance, så den ikke kan regnes ud af de foregående).
+ * Har faren både spil fra øvelserne og ekstra spil, vælges der lige tit mellem de to grupper, så de mange ekstra spil ikke
+ * fylder det meste. I gruppen vælges helst et spil, der ikke kendes i forvejen.
  */
 export function vaelgRunde(fundet: readonly string[], seed: number): string[] {
   const rng = mulberry32(seed >>> 0);
   const valgt: string[] = [];
   while (valgt.length < RUNDE) {
     const mulige = SPIL_EFTER_FARE[FARER[rng.int(FARER.length)]].filter((s) => !valgt.includes(s));
-    const nye = mulige.filter((s) => !fundet.includes(s));
-    const pulje = nye.length ? nye : mulige;
+    const grupper = [mulige.filter((s) => !s.startsWith('ny:')), mulige.filter((s) => s.startsWith('ny:'))].filter((g) => g.length);
+    const gruppe = grupper.length > 1 ? grupper[rng.int(grupper.length)] : (grupper[0] ?? []);
+    const nye = gruppe.filter((s) => !fundet.includes(s));
+    const pulje = nye.length ? nye : gruppe;
     if (pulje.length) valgt.push(pulje[rng.int(pulje.length)]);
   }
   return valgt;
