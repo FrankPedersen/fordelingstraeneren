@@ -637,6 +637,54 @@
   font-size: var(--type-note);
 }
 
+/* Analysetrinene før udspillet. */
+.ms-analyse-trin {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.ms-analyse-trin p {
+  margin: 0;
+}
+
+.ms-analyse-valg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.ms-analyse-udsagn {
+  grid-template-columns: 1fr 1fr 1.8fr;
+}
+
+.ms-analyse-liste {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-note);
+}
+
+.ms-analyse-liste li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.ms-analyse-ikon {
+  color: var(--fb-miss-text);
+  font-weight: 800;
+}
+
+.ms-analyse-liste li[data-rigtig] .ms-analyse-ikon {
+  color: var(--ok);
+}
+
+.ms-analyse-kontakt {
+  justify-self: start;
+}
+
 /* Farveknapperne: fire i en række med symbolet og antallet af kort (mock-up 1). */
 .ms-farveknapper {
   display: grid;
@@ -840,7 +888,7 @@
   }
 
   /* Øvelse 8 på niveau 3–5: kortknapperne er hånden, så hånden er skjult, før der er svaret (mock-up 3). */
-  .ms-udspil[data-svar='kort']:not([data-facit]) .ms-udspil-haand {
+  .ms-udspil[data-svar='kort']:not([data-facit]):not([data-analyse]) .ms-udspil-haand {
     display: none;
   }
 

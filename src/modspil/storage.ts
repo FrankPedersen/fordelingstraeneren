@@ -69,6 +69,8 @@ export interface MsSaved {
   kortfoering?: string[];
   /** Opgaver med flere valg, hvor der er svaret mindst én gang: XP gives kun i første forsøg. Valgfrit felt. */
   kortfoeringForsoegt?: string[];
+  /** Analysetrinene før udspillet i Find udspillet; false slår dem fra. Valgfrit felt, standard til. */
+  analysetrin?: boolean;
 }
 
 /** Standardprofilen er valgt for nye brugere (SPEC-modspil.md, Metoderne og profilerne). */
@@ -181,13 +183,14 @@ export function readMsSaved(input: unknown): { saved: MsSaved; problems: string[
   }
 
   // Valgfrie felter: de kontrolleres kun, når de findes.
-  const { answers: answersIn, lastExport: lastExportIn, findUdspil: findUdspilIn, kortfoering: kortfoeringIn, kortfoeringForsoegt: forsoegtIn, ...rest } = raw;
+  const { answers: answersIn, lastExport: lastExportIn, findUdspil: findUdspilIn, kortfoering: kortfoeringIn, kortfoeringForsoegt: forsoegtIn, analysetrin: analysetrinIn, ...rest } = raw;
   const answers = answersIn === undefined ? undefined : list<MsAnswerEntry>('answers', answersIn, isAnswer);
   const lastExport = lastExportIn === undefined ? undefined : check<string | undefined>('lastExport', lastExportIn, isDay, undefined);
   // Øvelse 8's post (Modspil v2): en ugyldig post læses som manglende og noteres.
   const findUdspil = findUdspilIn === undefined ? undefined : check<Item | undefined>('findUdspil', findUdspilIn, isItem, undefined);
   const kortfoering = kortfoeringIn === undefined ? undefined : list<string>('kortfoering', kortfoeringIn, isString);
   const kortfoeringForsoegt = forsoegtIn === undefined ? undefined : list<string>('kortfoeringForsoegt', forsoegtIn, isString);
+  const analysetrin = analysetrinIn === undefined ? undefined : check<boolean | undefined>('analysetrin', analysetrinIn, (v) => typeof v === 'boolean', undefined);
   const saved: MsSaved = {
     ...rest,
     version: 1,
@@ -205,6 +208,7 @@ export function readMsSaved(input: unknown): { saved: MsSaved; problems: string[
     ...(findUdspil ? { findUdspil } : {}),
     ...(kortfoering ? { kortfoering } : {}),
     ...(kortfoeringForsoegt ? { kortfoeringForsoegt } : {}),
+    ...(analysetrin === undefined ? {} : { analysetrin }),
   };
   return { saved, problems };
 }

@@ -16,6 +16,8 @@ import { udspilIOpgave } from '../training/findUdspil';
 import type { Svar } from '../training/scoring';
 import { ANTAL_OPGAVER, answerMsTask, answerUdspilTask, nextMsStep, profilAf, REPETITIONER, repetitionsKoe, startMsSession, type MsSession } from '../training/session';
 import { FindUdspil } from './FindUdspil';
+import type { AnalyseSvarVaerdi } from './Analysetrin';
+import { lavAnalyse } from '../model/analyse';
 import { Indstillinger } from './Indstillinger';
 import { eksporterAlt } from '../../app/dineData';
 import { DineDataLink } from '../../ui/DineDataLink';
@@ -102,6 +104,9 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
     setUdspilOpgave({ count: session.count, opgave: lavFindUdspil(udspilRef.niveau, udspilRef.seed, profilAf(saved), udspilData) });
   }, [session, udspilRef, udspilData, udspilOpgave, saved]);
   const aktuelUdspil = session && udspilRef && udspilOpgave?.count === session.count ? udspilOpgave.opgave : null;
+  // Analysens svar hører til sessionens aktuelle opgave.
+  const [analyse, setAnalyse] = useState<{ opgave: FindUdspilOpgave | null; svar: AnalyseSvarVaerdi[]; sprunget: boolean }>({ opgave: null, svar: [], sprunget: false });
+  const analyseNu = analyse.opgave === aktuelUdspil ? analyse : { opgave: aktuelUdspil, svar: [], sprunget: false };
 
   const update = useCallback(
     (next: MsSaved) => {
@@ -169,6 +174,16 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
     update(r.saved);
     setSession(r.session);
     setUdspilResultat({ svar: s, xp: r.xp });
+  }
+
+  /** Svartiden på udspillet regnes fra det øjeblik, analysen slutter, så den ikke gør svaret langsomt. */
+  const udspilletBegynder = () => setSession((x) => (x ? { ...x, shownAt: Date.now() } : x));
+
+  function svarAnalyse(v: AnalyseSvarVaerdi) {
+    if (!aktuelUdspil) return;
+    const svar = [...analyseNu.svar, v];
+    setAnalyse({ ...analyseNu, svar });
+    if (svar.length === lavAnalyse(aktuelUdspil).trin.length) udspilletBegynder();
   }
 
   function naeste() {
@@ -243,6 +258,20 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
               onSvar={svarUdspil}
               onNaeste={naeste}
               onIndstillinger={indstillinger}
+              analyse={{
+                til: saved.analysetrin !== false,
+                svar: analyseNu.svar,
+                sprunget: analyseNu.sprunget,
+                onSvar: svarAnalyse,
+                onSpring: () => {
+                  setAnalyse({ ...analyseNu, sprunget: true });
+                  udspilletBegynder();
+                },
+                onTil: (til) => {
+                  update({ ...saved, analysetrin: til });
+                  if (!til) udspilletBegynder();
+                },
+              }}
             />
           ) : udspilFejl ? (
             <section className="card">

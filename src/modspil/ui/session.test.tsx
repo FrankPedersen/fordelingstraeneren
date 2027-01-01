@@ -77,6 +77,7 @@ describe('En session fra start til status (accepttest 2, trin 2)', () => {
       if (rod.dataset.ovelse === 'find-udspil') {
         const o = lavFindUdspil(Number(rod.dataset.niveau) as Niveau, Number(rod.dataset.seed), standard, await hentDatasaet());
         const id = `find-udspil ${o.niveau} ${o.seed}`;
+        fireEvent.click(screen.getByRole('button', { name: 'Spring til udspillet' }));
         const forste = within(screen.getByRole('group', { name: 'Svar' }))
           .getAllByRole('button')
           .find((b) => !(b as HTMLButtonElement).disabled);
