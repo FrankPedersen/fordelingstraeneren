@@ -101,7 +101,7 @@ export const OT = {
   chanceTekst: (p: TaelSpil) => {
     const c = chance(p);
     const dame = `${TEGN[p.krit]}${tx('D', 'Q')}`;
-    if (p.svar === 'top') return tx(`${dame} falder under esset og kongen, fordi de ${c.alle} kort sidder ${p.laengder[0]}-${p.laengder[1]} (${c.procent} %).`, `The ${dame} drops under the ace and king, because the ${c.alle} cards split ${p.laengder[0]}-${p.laengder[1]} (${c.procent}%).`);
+    if (p.svar === 'top') return tx(`Længderne er talt: de ${c.alle} kort sidder ${p.laengder[0]}-${p.laengder[1]}. Derfor falder ${dame} under esset og kongen.`, `The lengths have been counted: the ${c.alle} cards split ${p.laengder[0]}-${p.laengder[1]}. So the ${dame} drops under the ace and king.`);
     const hos = navn(p.svar === 'vest' ? 'W' : 'E');
     return tx(`${dame} sidder hos ${hos} i ${c.gode} ud af ${c.alle} tilfælde (${c.procent} %). Den anden vej holder kun i ${100 - c.procent} %.`, `${hos} holds the ${dame} in ${c.gode} of ${c.alle} cases (${c.procent}%). The other way works only ${100 - c.procent}% of the time.`);
   },
