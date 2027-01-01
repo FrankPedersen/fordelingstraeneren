@@ -1,0 +1,48 @@
+# FORSØG (ikke et krav for fletning): telefontest i Apples Safari på en simuleret iPhone, tools/forsoeg_safari.mjs.
+name: Safari-forsøg
+
+on:
+  push:
+    branches: [claude/ios-safari-forsoeg]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        koersel: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: FrankPedersen/frankpedersen.github.io
+          path: _forside
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx vite build --base=/fordelingstraeneren/
+      - run: sudo safaridriver --enable
+      - name: iPhone SE
+        run: node tools/forsoeg_safari.mjs
+        env:
+          DEVICE: iPhone SE (3rd generation)
+          UD: safari-ud/se
+      - name: iPhone 16
+        if: ${{ !cancelled() }}
+        run: node tools/forsoeg_safari.mjs
+        env:
+          DEVICE: iPhone 16
+          UD: safari-ud/stor
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: safari-${{ matrix.koersel }}
+          path: safari-ud
+          retention-days: 7
