@@ -196,13 +196,15 @@ export function hvorfor(p: TravltSpil): Tekst[] {
     return [hovedsag[p.facit], { da: `${mangler.da} Det kommer i ${B}, og planen afgør, hvem der kan få stik på damen.`, en: `${mangler.en} It comes from the ${B}, and the plan decides who can win a trick with the queen.` }];
   }
   if (p.type === 'holdup') {
+    // Farven, der rejses, står sidst i planens navn; i den mangler esset. Det er ikke altid farven `B`.
+    const R = p.planer[p.plan].navn.da.slice(-1);
     const oest = laengde(p, 'E', p.farver.L);
     const antal = { 2: { da: 'to', en: 'two' }, 3: { da: 'tre', en: 'three' } }[oest as 2 | 3];
     if (p.facit === 0) {
       return [
         {
-          da: `Vest har kun fire ${L}. Modparten kan højst få tre stik i ${L} og ét på esset i ${B}, og det er ikke nok til at sætte kontrakten.`,
-          en: `West has only four ${L}. The opponents can take at most three ${L} tricks and one with the ${B} ace, which is not enough to beat the contract.`,
+          da: `Vest har kun fire ${L}. Modparten kan højst få tre stik i ${L} og ét på esset i ${R}, og det er ikke nok til at sætte kontrakten.`,
+          en: `West has only four ${L}. The opponents can take at most three ${L} tricks and one with the ${R} ace, which is not enough to beat the contract.`,
         },
         {
           da: `Venter du med esset, får modparten tid til at skifte til en farve, hvor de har flere stik. Derfor tages esset straks.`,
@@ -217,8 +219,8 @@ export function hvorfor(p: TravltSpil): Tekst[] {
         en: `West has five ${L}, so East has ${antal?.en}. Taking the ace the ${nr.en} time leaves East with no ${L}, so East cannot get West back into the suit.`,
       },
       {
-        da: `Har Øst esset i ${B}, holder kontrakten. Har Vest det, løber farven alligevel, og det kan du ikke gøre noget ved. ${mangler.da}`,
-        en: `If East holds the ${B} ace, the contract makes. If West holds it, the suit runs anyway and nothing can be done. ${mangler.en}`,
+        da: `Har Øst esset i ${R}, holder kontrakten. Har Vest det, løber farven alligevel, og det kan du ikke gøre noget ved. ${mangler.da}`,
+        en: `If East holds the ${R} ace, the contract makes. If West holds it, the suit runs anyway and nothing can be done. ${mangler.en}`,
       },
     ];
   }

@@ -91,7 +91,7 @@ export const FORKLARING: Record<string, { hvorfor: Tekst; plan: Tekst }> = {
   },
   v02: {
     hvorfor: { da: 'Der er ni sikre stik. Det tiende er en hjertertrumfning på bordet, hvor der kun er to hjertere.', en: 'There are nine sure tricks. The tenth is a heart ruff in dummy, which has only two hearts.' },
-    plan: { da: '♥E og en hjerter mere. Når hjerteren er væk på bordet, trumfes den tredje, og derefter trækkes trumf.', en: 'The ♥A and another heart. When dummy is out of hearts, the third one is ruffed, and then trumps are drawn.' },
+    plan: { da: '♥E og en hjerter mere. Hånden nås med ♦E eller en trumf, og den tredje hjerter trumfes på bordet. Derefter trækkes trumf.', en: 'The ♥A and another heart. Back to hand with the ♦A or a trump, and the third heart is ruffed in dummy. Then trumps are drawn.' },
   },
   v03: {
     hvorfor: { da: 'Bordet har kun én ruder. To rudertrumfninger på bordet giver de to manglende stik, men kun hvis trumferne stadig er der.', en: 'Dummy has only one diamond. Two diamond ruffs in dummy give the two missing tricks, but only while the trumps are still there.' },

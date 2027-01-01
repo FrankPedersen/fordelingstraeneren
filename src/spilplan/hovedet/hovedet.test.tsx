@@ -6,7 +6,7 @@ import { haender } from '../dds/dds';
 import { SVAR } from '../trumf/trumf';
 import { SPIL as BLOKADER } from '../blokade/blokade';
 import { defaultSpSaved, readSpSaved, type SpSaved } from '../storage';
-import { SPIL as TRAVLT } from '../travlt/travlt';
+import { SPIL as TRAVLT, alleHaender, hvorfor } from '../travlt/travlt';
 import { SPIL as TRUMF } from '../trumf/trumf';
 import { ALLE_SPIL, FARER, RUNDE, NYE, SPIL_EFTER_FARE, erFaren, fareFor, kendte, oplysning, vaelgRunde } from './hovedet';
 import { Hovedet, opgaveFor } from './ui/Hovedet';
@@ -62,6 +62,21 @@ describe('Med hovedet ved bordet: faren pr. spil', () => {
     let set = false;
     for (let seed = 1; seed < 200 && !set; seed++) set = vaelgRunde(fundet, seed).includes(sidste);
     expect(set).toBe(true);
+  });
+
+  it('lader de ekstra spil fylde omkring 30 % af pladserne', () => {
+    const pladser = Array.from({ length: 1000 }, (_, i) => vaelgRunde([], i + 1)).flat();
+    const andel = pladser.filter((s) => s.startsWith('ny:')).length / pladser.length;
+    expect(andel).toBeGreaterThan(0.27);
+    expect(andel).toBeLessThan(0.33);
+  });
+
+  it('forklarer hold-up med esset i den farve, der rejses', () => {
+    for (const p of TRAVLT.filter((x) => x.type === 'holdup')) {
+      const h = alleHaender(p);
+      const tekster = hvorfor(p).map((t) => t.da).join(' ');
+      for (const m of tekster.matchAll(/esset i ([♠♥♦♣])/g)) expect([...h.N, ...h.S], p.id).not.toContain(`${'SHDC'['♠♥♦♣'.indexOf(m[1])]}A`);
+    }
   });
 });
 

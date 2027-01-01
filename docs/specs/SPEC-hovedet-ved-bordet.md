@@ -13,7 +13,7 @@ Frank valgte navnet og bad om byggeriet 30. december 2026: en blandet runde oven
 ## Valg
 
 1. Faren er sat i hånden pr. spil ud fra spillets forklaring. Fra øvelserne er 54 spil med: 3 trumf, 15 farlig modspiller, 20 forbindelse, 9 modparten når sine stik først og 7 ingen fare. Spil, hvor mere end én fare kan forsvares (krydstrumfning, omvendt trumfning, trumfkontrol, rækkefølge af chancer, sikkerhedsspil, Morton's Fork og tempo med tid), er ikke med.
-2. Hver plads i runden trækker først faren med lige stor chance og derefter et spil. Så kan faren ikke regnes ud af de foregående spil. En lille bunke går derfor hurtigere igen end en stor.
+2. Hver plads i runden trækker først faren med lige stor chance og derefter et spil. Så kan faren ikke regnes ud af de foregående spil. En lille bunke går derfor hurtigere igen end en stor. Har faren både spil fra øvelserne og ekstra spil, vælges der lige tit mellem de to grupper, så de ekstra spil fylder ca. 30 % af pladserne og ikke 54 % (1. januar 2027, efter en gennemlæsning).
 3. Skitsens nedtonede sydhånd er udeladt: hånden skal kunne læses, når faren vurderes, og der er intet at spille endnu.
 4. Specens fjerde svar "Modparten får rejst sin farve først" hedder "Modparten får sine stik, før du har dine", så det også dækker spillene, hvor taberen skal kastes, før modparten kommer ind.
 

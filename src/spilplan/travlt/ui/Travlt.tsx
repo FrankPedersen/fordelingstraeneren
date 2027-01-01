@@ -191,6 +191,8 @@ export function Forklaring({ p }: { p: TravltSpil }) {
 
 /** Planerne med, hvor tit kontrakten holder. */
 export function Planer({ p }: { p: TravltSpil }) {
+  // Holder alle planer lige tit, er der ingen at anbefale.
+  const anbefaling = p.planer.some((x) => x.holdt < p.planer[p.plan].holdt);
   return (
     <section className="card sp-sektion" aria-labelledby="sp-travlt-planer">
       <h2 id="sp-travlt-planer">{TR.planer()}</h2>
@@ -203,9 +205,9 @@ export function Planer({ p }: { p: TravltSpil }) {
         </thead>
         <tbody>
           {p.planer.map((plan, i) => (
-            <tr key={i} data-anbefalet={i === p.plan}>
+            <tr key={i} data-anbefalet={anbefaling && i === p.plan}>
               <th scope="row">
-                {i === p.plan && <span className="eyebrow">{TR.anbefalet()}</span>}
+                {anbefaling && i === p.plan && <span className="eyebrow">{TR.anbefalet()}</span>}
                 <SuitText text={tekst(plan.navn)} />
               </th>
               <td className="sp-tal">{procent(p, plan)} %</td>
