@@ -711,6 +711,21 @@
   font-size: var(--type-note);
 }
 
+/* "Tæt på": neutral i stedet for rød; dommen er stadig forkert. */
+.ms-udspil .ms-dom[data-taet] h2 {
+  color: var(--text);
+}
+
+.ms-udspil .ms-dom[data-taet] .ms-dom-ikon,
+.ms-udspil .ms-dom[data-taet] ~ .ms-dit-svar .ms-pris {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.ms-taet-note {
+  margin: 0;
+}
+
 .ms-udspil-tabel {
   width: 100%;
   padding: var(--space-4) var(--space-8) var(--space-8);

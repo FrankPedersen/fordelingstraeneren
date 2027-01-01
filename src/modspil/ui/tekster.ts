@@ -275,6 +275,10 @@ const DA = {
     tabelNavn: 'Udspillene',
     bedst: 'bedst',
     ditSvarRaekke: 'dit svar',
+    domTaet: (bedste: string) => `Tæt på: ${bedste}`,
+    taetRaekke: 'tæt på',
+    taetTaellerIkke: 'Tæller ikke som rigtigt.',
+    taetNote: 'Dit udspil taber kun lidt i forhold til det bedste.',
     tableFeeling: 'table feeling',
     procent: (n: number) => `${n} %`,
     tabelNote: (kontrakt: string, n: number) =>
@@ -586,6 +590,10 @@ const EN: Tekster = {
     tabelNavn: 'The leads',
     bedst: 'best',
     ditSvarRaekke: 'your answer',
+    domTaet: (bedste: string) => `Close: ${bedste}`,
+    taetRaekke: 'close',
+    taetTaellerIkke: 'Does not count as correct.',
+    taetNote: 'Your lead loses only a little compared with the best one.',
     tableFeeling: 'table feeling',
     procent: (n: number) => `${n}%`,
     tabelNote: (kontrakt: string, n: number) =>
