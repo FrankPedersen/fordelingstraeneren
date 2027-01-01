@@ -2,6 +2,10 @@ import { getLang, tx } from '../i18n';
 import { useFold } from './fold';
 import DATA from './topbjaelke.json';
 
+// ©-linjens år: udgivelsesåret 2026 til og med i år, så linjen ikke skal rettes ved nytår.
+const NU = new Date().getFullYear();
+const AAR = NU > 2026 ? `2026–${NU}` : '2026';
+
 /**
  * Sidefoden: ens på alle sider på www.kontraktbridge.dk (kilden er assets/footer.js i Forside); under 1000 px åbnes
  * grupperne med et tryk. Logo og "Om mig og kontakt", trænerne efter emne, Analyse og opslag og ©-linjen; Om mig og Kontakt står på
@@ -50,7 +54,7 @@ export function Footer() {
           {column('site-footer-reference', DATA.grupper.opslag.fod[getLang()], DATA.opslag)}
         </div>
       </div>
-      <p className="site-footer-legal">© 2026 Frank Pedersen. {tx('Alle rettigheder forbeholdes', 'All rights reserved')}</p>
+      <p className="site-footer-legal">© {AAR} Frank Pedersen. {tx('Alle rettigheder forbeholdes', 'All rights reserved')}</p>
     </footer>
   );
 }

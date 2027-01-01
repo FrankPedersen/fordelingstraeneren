@@ -42,7 +42,7 @@ describe('Sidefoden', () => {
       ['Bridgeordbog', '/ordbog/'],
       ['Scoring i bridge', '/scoring/'],
     ]);
-    expect(document.querySelector('.site-footer-legal')?.textContent).toBe('© 2026 Frank Pedersen. Alle rettigheder forbeholdes');
+    expect(document.querySelector('.site-footer-legal')?.textContent).toBe(`© 2026–${new Date().getFullYear()} Frank Pedersen. Alle rettigheder forbeholdes`);
   });
 
   it('har ikke længere afsnittene Om mig og Kontakt; de står på om-mig-siden', () => {
