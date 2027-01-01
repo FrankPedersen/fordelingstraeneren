@@ -159,27 +159,31 @@ const findes = async (vaelger, tekst, sekunder) => {
 };
 
 if (process.env.DIAG) {
-  const handlinger = (pointerType, x, y, ekstra = {}) => ({ actions: [{ type: 'pointer', id: `p-${pointerType}`, parameters: { pointerType }, actions: [
-    { type: 'pointerMove', duration: 0, origin: 'viewport', x, y, ...ekstra }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 60 }, { type: 'pointerUp', button: 0 }] }] });
-  const ID = async (vaelger) => Object.values(await koer('return document.querySelector(arguments[0]);', vaelger))[0];
-  for (const rul of [0, 1000]) {
-    const proever = [
-      ['touch viewport (100,275)', () => wd('POST', `${S}/actions`, handlinger('touch', 100, 275))],
-      ['mouse viewport (100,275)', () => wd('POST', `${S}/actions`, handlinger('mouse', 100, 275))],
-      ['touch element', async () => wd('POST', `${S}/actions`, handlinger('touch', 0, 0, { origin: { 'element-6066-11e4-a52e-4f735466cecf': await ID(rul ? '#r25' : '#r5') } }))],
-      ['element click', async () => wd('POST', `${S}/element/${await ID(rul ? '#r25' : '#r5')}/click`, {})],
-    ];
-    for (const [navn, f] of proever) {
-      await gaa('about:blank');
-      await gaa('http://127.0.0.1:4173/diag');
-      await koer(`scrollTo(0, ${rul}); window.log = [];`);
-      await vent(1500);
-      let fejl = '';
-      try { await f(); } catch (e) { fejl = e.message; }
-      await vent(2000);
-      const m = await koer(`return [log.join(' '), innerWidth + 'x' + innerHeight, Math.round(scrollY), document.elementFromPoint(100, 275)?.id, Math.round(visualViewport.offsetTop), Math.round(visualViewport.height), devicePixelRatio];`);
-      console.log(`DIAG rul=${rul} ${navn} ${fejl}: ${JSON.stringify(m)}`);
-    }
+  const finger = (actions, id = 'finger') => wd('POST', `${S}/actions`, { actions: [{ type: 'pointer', id, parameters: { pointerType: 'touch' }, actions }] });
+  const move = (x, y, d = 0) => ({ type: 'pointerMove', duration: d, origin: 'viewport', x, y });
+  const ned = { type: 'pointerDown', button: 0 }, op = { type: 'pointerUp', button: 0 }, p = (d) => ({ type: 'pause', duration: d });
+  const ID = async (v) => Object.values(await koer('return document.querySelector(arguments[0]);', v))[0];
+  const proever = [
+    ['element click', async () => wd('POST', `${S}/element/${await ID('#r5')}/click`, {})],
+    ['element click igen', async () => wd('POST', `${S}/element/${await ID('#r7')}/click`, {})],
+    ['op + pause', () => finger([move(100, 275), ned, p(100), op, p(200)])],
+    ['ryk 1 px', () => finger([move(100, 275), ned, p(50), move(101, 275, 50), op])],
+    ['delete actions', async () => { await finger([move(100, 275), ned, p(100), op]); await wd('DELETE', `${S}/actions`); }],
+    ['ned og op hver for sig', async () => { await finger([move(100, 275), ned]); await vent(300); await finger([op]); }],
+    ['element click til sidst', async () => wd('POST', `${S}/element/${await ID('#r5')}/click`, {})],
+  ];
+  await gaa('http://127.0.0.1:4173/diag');
+  for (const [navn, f] of proever) {
+    await koer('window.log = [];');
+    let fejl = '';
+    const t = Date.now();
+    try { await f(); } catch (e) { fejl = e.message; }
+    const tid = Date.now() - t;
+    await vent(3000);
+    console.log(`DIAG ${navn} (${tid} ms) ${fejl}: ${await koer('return log.join(" ");')}`);
+    await wd('DELETE', `${S}/actions`).catch(() => {});
+    await vent(1000);
+    console.log(`DIAG   efter slip: ${await koer('return log.join(" ");')}`);
   }
   await slut(0);
 }
