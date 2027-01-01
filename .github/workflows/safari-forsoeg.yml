@@ -11,11 +11,12 @@ permissions:
 
 jobs:
   safari:
-    runs-on: macos-15
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
+        os: [macos-15-intel, macos-26]
         koersel: [1]
     steps:
       - uses: actions/checkout@v7
@@ -44,6 +45,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: safari-${{ matrix.koersel }}
+          name: safari-${{ matrix.os }}-${{ matrix.koersel }}
           path: safari-ud
           retention-days: 7
