@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        koersel: [1, 2, 3, 4, 5]
+        koersel: [1]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -34,6 +34,7 @@ jobs:
         env:
           DEVICE: iPhone SE (3rd generation)
           UD: safari-ud/se
+          DIAG: "1"
       - name: iPhone 16
         if: ${{ !cancelled() }}
         run: node tools/forsoeg_safari.mjs

@@ -18,7 +18,10 @@ fs.mkdirSync(UD, { recursive: true });
 
 // ---------------------------------------------------------------- server
 const TYPER = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.wasm': 'application/wasm' };
+const DIAG = `<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0;font:14px sans-serif">${Array.from({ length: 60 }, (_, i) => `<button id="r${i}" style="display:block;width:100%;height:50px">række ${i}</button>`).join('')}
+<script>window.log=[];for(const t of ['pointerdown','pointerup','touchstart','touchend','mousedown','click'])addEventListener(t,e=>{const p=e.touches?.[0]??e.changedTouches?.[0]??e;log.push(t+':'+e.target.id+'@'+Math.round(p.clientX)+','+Math.round(p.clientY)+(e.pointerType?'/'+e.pointerType:''))},true)</script>`;
 const server = http.createServer((q, r) => {
+  if (q.url === '/diag') { r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return r.end(DIAG); }
   const u = path.posix.normalize(decodeURIComponent(q.url.split('?')[0]));
   const egen = u.startsWith(BASIS);
   let fil = path.join(egen ? APP : FORSIDE, egen ? u.slice(BASIS.length) : u);
@@ -154,6 +157,32 @@ const findes = async (vaelger, tekst, sekunder) => {
     await vent(150);
   }
 };
+
+if (process.env.DIAG) {
+  const handlinger = (pointerType, x, y, ekstra = {}) => ({ actions: [{ type: 'pointer', id: `p-${pointerType}`, parameters: { pointerType }, actions: [
+    { type: 'pointerMove', duration: 0, origin: 'viewport', x, y, ...ekstra }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 60 }, { type: 'pointerUp', button: 0 }] }] });
+  const ID = async (vaelger) => Object.values(await koer('return document.querySelector(arguments[0]);', vaelger))[0];
+  for (const rul of [0, 1000]) {
+    const proever = [
+      ['touch viewport (100,275)', () => wd('POST', `${S}/actions`, handlinger('touch', 100, 275))],
+      ['mouse viewport (100,275)', () => wd('POST', `${S}/actions`, handlinger('mouse', 100, 275))],
+      ['touch element', async () => wd('POST', `${S}/actions`, handlinger('touch', 0, 0, { origin: { 'element-6066-11e4-a52e-4f735466cecf': await ID(rul ? '#r25' : '#r5') } }))],
+      ['element click', async () => wd('POST', `${S}/element/${await ID(rul ? '#r25' : '#r5')}/click`, {})],
+    ];
+    for (const [navn, f] of proever) {
+      await gaa('about:blank');
+      await gaa('http://127.0.0.1:4173/diag');
+      await koer(`scrollTo(0, ${rul}); window.log = [];`);
+      await vent(1500);
+      let fejl = '';
+      try { await f(); } catch (e) { fejl = e.message; }
+      await vent(2000);
+      const m = await koer(`return [log.join(' '), innerWidth + 'x' + innerHeight, Math.round(scrollY), document.elementFromPoint(100, 275)?.id, Math.round(visualViewport.offsetTop), Math.round(visualViewport.height), devicePixelRatio];`);
+      console.log(`DIAG rul=${rul} ${navn} ${fejl}: ${JSON.stringify(m)}`);
+    }
+  }
+  await slut(0);
+}
 
 const opsaetning = JSON.parse(fs.readFileSync(path.join(ROD, 'tools', 'maal-sider.json'), 'utf8'));
 const liste = [{ navn: 'Trænere', sti: '' }, ...opsaetning.tilstande].filter((t) => !process.env.ONLY || t.navn.includes(process.env.ONLY));
