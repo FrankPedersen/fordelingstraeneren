@@ -1,5 +1,6 @@
 import type { Card } from '../../domain/cards';
 import type { Seat } from '../../domain/dealer';
+import { useEffect, useRef } from 'react';
 import { getLang } from '../../i18n';
 import { Info } from '../../ui/Info';
 import { SuitText } from '../../ui/SuitText';
@@ -288,6 +289,18 @@ export function FindUdspil({ opgave: o, nummer, antal, svar, onSvar, onNaeste, o
       ? `${T.udspil.analyse.resultat(trin.trin.filter((t, i) => erRigtigtTrin(t, analyse!.svar[i])).length, trin.trin.length)}${trin.udeladt ? ` · ${T.udspil.analyse.udeladt[trin.udeladt]}` : ''}`
       : undefined;
 
+  // Efter sidste trin eller "Spring til udspillet" flyttes fokus til spørgsmålet, fordi knappen med fokus forsvinder.
+  const udspilSpm = useRef<HTMLHeadingElement>(null);
+  const koerte = useRef(kører);
+  useEffect(() => {
+    if (koerte.current && !kører) {
+      // tabindex sættes kun her: spørgsmålet skal ikke være med i tab-rækkefølgen.
+      udspilSpm.current?.setAttribute('tabindex', '-1');
+      udspilSpm.current?.focus();
+    }
+    koerte.current = kører;
+  }, [kører]);
+
   return (
     <article className="ms-opgave ms-udspil" data-ovelse={FIND_UDSPIL} data-niveau={o.niveau} data-seed={o.seed} data-svar={o.svar} data-facit={facit ? '' : undefined} data-analyse={kører ? '' : undefined}>
       <div className="ms-hoved">
@@ -327,7 +340,7 @@ export function FindUdspil({ opgave: o, nummer, antal, svar, onSvar, onNaeste, o
           </div>
           {trin && !analyse!.sprunget && <AnalyseBesvaret analyse={trin} svar={analyse!.svar} />}
           {kører && <Analysetrin analyse={trin} props={analyse!} />}
-          {!kører && <h1 className="ms-spm">{o.svar === 'farve' ? T.udspil.spmFarve : T.udspil.spmKort}</h1>}
+          {!kører && <h1 className="ms-spm" ref={udspilSpm}>{o.svar === 'farve' ? T.udspil.spmFarve : T.udspil.spmKort}</h1>}
           {kører ? null : o.svar === 'farve' ? (
             <div className="ms-farveknapper" role="group" aria-label={T.svar}>
               {[0, 1, 2, 3].map((f) => {

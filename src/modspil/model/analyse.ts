@@ -44,58 +44,58 @@ export interface Analyse {
   udeladt?: 'ingen' | 'meldt';
 }
 
-type Udsagn = readonly [da: string, en: string, facit: UdsagnSvar, forklaringDa: string, forklaringEn: string];
+type Udsagn = Pick<UdsagnTrin, 'udsagn' | 'facit' | 'forklaring'>;
 
 export const UDSAGN: Readonly<Record<SituationId, readonly Udsagn[]>> = {
   'S1-1nt-3nt': [
-    ['Nord har højst tre kort i hver major.', 'North has at most three cards in each major.', 'ja', 'Nord meldte 3NT uden at spørge efter major, så et majorudspil møder sjældent fire kort på bordet.', 'North bid 3NT without asking for a major, so a major lead seldom finds four cards in dummy.'],
-    ['Syd har højst 17 hp.', 'South has at most 17 HCP.', 'ja', '1NT viser 15–17 hp, og resten er delt mellem Nord og makker, så makker kan sjældent bære udspillet alene.', '1NT shows 15–17 HCP and the rest is split between North and partner, so partner can seldom carry the lead alone.'],
-    ['Nord har en firefarve i major.', 'North has a four-card major.', 'nej', 'Med en firefarve ville Nord have spurgt med Stayman, så majorfarverne er et oplagt sted at spille ud.', 'With a four-card major North would have used Stayman, so a major is a natural suit to lead.'],
+    { udsagn: { da: 'Nord har højst tre kort i hver major.', en: 'North has at most three cards in each major.' }, facit: 'ja', forklaring: { da: 'Nord meldte 3NT uden at spørge efter major, så et majorudspil møder sjældent fire kort på bordet.', en: 'North bid 3NT without asking for a major, so a major lead seldom finds four cards in dummy.' } },
+    { udsagn: { da: 'Syd har højst 17 hp.', en: 'South has at most 17 HCP.' }, facit: 'ja', forklaring: { da: '1NT viser 15–17 hp, og resten er delt mellem Nord og makker, så makker kan sjældent bære udspillet alene.', en: '1NT shows 15–17 HCP and the rest is split between North and partner, so partner can seldom carry the lead alone.' } },
+    { udsagn: { da: 'Nord har en firefarve i major.', en: 'North has a four-card major.' }, facit: 'nej', forklaring: { da: 'Med en firefarve ville Nord have spurgt med Stayman, så majorfarverne er et oplagt sted at spille ud.', en: 'With a four-card major North would have used Stayman, so a major is a natural suit to lead.' } },
   ],
   'S2-stayman': [
-    ['Syd har en firefarve i major.', 'South has a four-card major.', 'nej', '2♦ nægter en firefarve i major, så makker har ofte længde dér.', '2♦ denies a four-card major, so partner often has length there.'],
-    ['Nord har mindst én firefarve i major.', 'North has at least one four-card major.', 'ja', '2♣ spørger efter major, så et udspil i major kan ramme Nords firefarve.', '2♣ asks for a major, so a major lead may run into North’s four-card suit.'],
-    ['Spilfører har mindst fire ♣.', 'Declarer has at least four ♣.', 'ved-ikke', '2♦ siger intet om minorfarverne, så et udspil i ♣ afgøres af egne kort.', '2♦ says nothing about the minors, so a ♣ lead is decided by your own cards.'],
+    { udsagn: { da: 'Syd har en firefarve i major.', en: 'South has a four-card major.' }, facit: 'nej', forklaring: { da: '2♦ nægter en firefarve i major, så makker har ofte længde dér.', en: '2♦ denies a four-card major, so partner often has length there.' } },
+    { udsagn: { da: 'Nord har mindst én firefarve i major.', en: 'North has at least one four-card major.' }, facit: 'ja', forklaring: { da: '2♣ spørger efter major, så et udspil i major kan ramme Nords firefarve.', en: '2♣ asks for a major, so a major lead may run into North’s four-card suit.' } },
+    { udsagn: { da: 'Spilfører har mindst fire ♣.', en: 'Declarer has at least four ♣.' }, facit: 'ved-ikke', forklaring: { da: '2♦ siger intet om minorfarverne, så et udspil i ♣ afgøres af egne kort.', en: '2♦ says nothing about the minors, so a ♣ lead is decided by your own cards.' } },
   ],
   'S3-transfer': [
-    ['Nord har fem ♥.', 'North has five ♥.', 'ja', '2♦ overfører til ♥ og viser fem kort, så et udspil i ♥ løber ind i Nords længde.', '2♦ transfers to ♥ and shows five cards, so a ♥ lead runs into North’s length.'],
-    ['Syd har mindst tre ♥.', 'South has at least three ♥.', 'nej', 'Syd passer 3NT frem for at vælge 4♥ og har kun to ♥, så makker får ofte længde i ♥.', 'South passes 3NT instead of choosing 4♥ and has only two ♥, so partner often has length in ♥.'],
-    ['Bordet har fire ♠.', 'Dummy has four ♠.', 'nej', 'Med fire ♠ ville Nord have spurgt med Stayman, så ♠ er ikke bordets farve.', 'With four ♠ North would have used Stayman, so ♠ is not dummy’s suit.'],
+    { udsagn: { da: 'Nord har fem ♥.', en: 'North has five ♥.' }, facit: 'ja', forklaring: { da: '2♦ overfører til ♥ og viser fem kort, så et udspil i ♥ løber ind i Nords længde.', en: '2♦ transfers to ♥ and shows five cards, so a ♥ lead runs into North’s length.' } },
+    { udsagn: { da: 'Syd har mindst tre ♥.', en: 'South has at least three ♥.' }, facit: 'nej', forklaring: { da: 'Syd passer 3NT frem for at vælge 4♥ og har kun to ♥, så makker får ofte længde i ♥.', en: 'South passes 3NT instead of choosing 4♥ and has only two ♥, so partner often has length in ♥.' } },
+    { udsagn: { da: 'Bordet har fire ♠.', en: 'Dummy has four ♠.' }, facit: 'nej', forklaring: { da: 'Med fire ♠ ville Nord have spurgt med Stayman, så ♠ er ikke bordets farve.', en: 'With four ♠ North would have used Stayman, so ♠ is not dummy’s suit.' } },
   ],
   'S4-kun-en-farve': [
-    ['Syd har mindst fem ♥.', 'South has at least five ♥.', 'ja', '1♥ viser mindst fem kort, så stikkene mod 4♥ skal mest hentes i sidefarverne.', '1♥ shows at least five cards, so the tricks against 4♥ must mostly come from the side suits.'],
-    ['Bordet har fire ♥.', 'Dummy has four ♥.', 'ved-ikke', '2♥ viser tre eller fire ♥, så en ruff på bordet er mulig, men ikke sikker.', '2♥ shows three or four ♥, so a ruff in dummy is possible but not certain.'],
-    ['Nord har mindst 10 hp.', 'North has at least 10 HCP.', 'nej', '2♥ viser 6–9 hp, så en stor del af de manglende point kan ligge hos makker.', '2♥ shows 6–9 HCP, so much of the missing strength may be with partner.'],
+    { udsagn: { da: 'Syd har mindst fem ♥.', en: 'South has at least five ♥.' }, facit: 'ja', forklaring: { da: '1♥ viser mindst fem kort, så stikkene mod 4♥ skal mest hentes i sidefarverne.', en: '1♥ shows at least five cards, so the tricks against 4♥ must mostly come from the side suits.' } },
+    { udsagn: { da: 'Bordet har fire ♥.', en: 'Dummy has four ♥.' }, facit: 'ved-ikke', forklaring: { da: '2♥ viser tre eller fire ♥, så en ruff på bordet er mulig, men ikke sikker.', en: '2♥ shows three or four ♥, so a ruff in dummy is possible but not certain.' } },
+    { udsagn: { da: 'Nord har mindst 10 hp.', en: 'North has at least 10 HCP.' }, facit: 'nej', forklaring: { da: '2♥ viser 6–9 hp, så en stor del af de manglende point kan ligge hos makker.', en: '2♥ shows 6–9 HCP, so much of the missing strength may be with partner.' } },
   ],
   'S5-sidefarve': [
-    ['Syd har mindst tre ♥.', 'South has at least three ♥.', 'nej', 'Syd genmeldte ♠ og har højst to ♥, så Nords ♥ kan ofte ikke løbe, før spilfører har taget trumf.', 'South rebid ♠ and has at most two ♥, so North’s ♥ can seldom run before declarer draws trumps.'],
-    ['Parret har mindst otte ♠.', 'They have at least eight ♠.', 'ja', 'Syd viser fem ♠ og Nord tre, så trumfen er deres stærke side.', 'South shows five ♠ and North three, so trumps are their strong suit.'],
-    ['Nord har fire ♠.', 'North has four ♠.', 'nej', 'Nord meldte først ♥ og støttede så med tre ♠, så makker har ofte to eller tre ♠.', 'North bid ♥ first and then supported with three ♠, so partner often has two or three ♠.'],
+    { udsagn: { da: 'Syd har mindst tre ♥.', en: 'South has at least three ♥.' }, facit: 'nej', forklaring: { da: 'Syd genmeldte ♠ og har højst to ♥, så Nords ♥ kan ofte ikke løbe, før spilfører har taget trumf.', en: 'South rebid ♠ and has at most two ♥, so North’s ♥ can seldom run before declarer draws trumps.' } },
+    { udsagn: { da: 'Parret har mindst otte ♠.', en: 'They have at least eight ♠.' }, facit: 'ja', forklaring: { da: 'Syd viser fem ♠ og Nord tre, så trumfen er deres stærke side.', en: 'South shows five ♠ and North three, so trumps are their strong suit.' } },
+    { udsagn: { da: 'Nord har fire ♠.', en: 'North has four ♠.' }, facit: 'nej', forklaring: { da: 'Nord meldte først ♥ og støttede så med tre ♠, så makker har ofte to eller tre ♠.', en: 'North bid ♥ first and then supported with three ♠, so partner often has two or three ♠.' } },
   ],
   'S6-trumf': [
-    ['Syd har mindst fire ♣.', 'South has at least four ♣.', 'ja', '2♣ viser fire kort ved siden af fem ♥, så et trumfudspil kan tage bordets mulighed for at trumfe ♥.', '2♣ shows four cards besides five ♥, so a trump lead can cut down dummy’s ♥ ruffs.'],
-    ['Parret har mindst syv ♣.', 'They have at least seven ♣.', 'ja', 'Syd har mindst fire ♣ og Nord mindst tre, så trumfen kan bruges til at trumfe på bordet.', 'South has at least four ♣ and North at least three, so the trumps can be used for ruffs in dummy.'],
-    ['Syd har mindst fire ♠.', 'South has at least four ♠.', 'nej', 'Med fire ♠ ville Syd have støttet ♠, så makker har ofte længde eller styrke i ♠.', 'With four ♠ South would have raised ♠, so partner often has length or strength in ♠.'],
+    { udsagn: { da: 'Syd har mindst fire ♣.', en: 'South has at least four ♣.' }, facit: 'ja', forklaring: { da: '2♣ viser fire kort ved siden af fem ♥, så et trumfudspil kan tage bordets mulighed for at trumfe ♥.', en: '2♣ shows four cards besides five ♥, so a trump lead can cut down dummy’s ♥ ruffs.' } },
+    { udsagn: { da: 'Parret har mindst syv ♣.', en: 'They have at least seven ♣.' }, facit: 'ja', forklaring: { da: 'Syd har mindst fire ♣ og Nord mindst tre, så trumfen kan bruges til at trumfe på bordet.', en: 'South has at least four ♣ and North at least three, so the trumps can be used for ruffs in dummy.' } },
+    { udsagn: { da: 'Syd har mindst fire ♠.', en: 'South has at least four ♠.' }, facit: 'nej', forklaring: { da: 'Med fire ♠ ville Syd have støttet ♠, så makker har ofte længde eller styrke i ♠.', en: 'With four ♠ South would have raised ♠, so partner often has length or strength in ♠.' } },
   ],
   'S7-makker-aabnet': [
-    ['Syd har hold i ♥.', 'South has a stopper in ♥.', 'ja', '1NT efter 1♥ lover hold i ♥, så et ♥-udspil giver sjældent farven fri med det samme.', '1NT over 1♥ promises a ♥ stopper, so a ♥ lead seldom sets up the suit at once.'],
-    ['Nord har fire ♠.', 'North has four ♠.', 'ved-ikke', '3NT siger kun, at Nord vil spille udgang i sans, så ♠ kan stadig være en mulighed.', '3NT only says North wants game in notrump, so ♠ may still be an option.'],
-    ['Syd har fire ♠.', 'South has four ♠.', 'ved-ikke', '1NT viser en jævn hånd med hold i ♥, men ikke fordelingen i ♠.', '1NT shows a balanced hand with a ♥ stopper, but not the ♠ holding.'],
+    { udsagn: { da: 'Syd har hold i ♥.', en: 'South has a stopper in ♥.' }, facit: 'ja', forklaring: { da: '1NT efter 1♥ lover hold i ♥, så et ♥-udspil giver sjældent farven fri med det samme.', en: '1NT over 1♥ promises a ♥ stopper, so a ♥ lead seldom sets up the suit at once.' } },
+    { udsagn: { da: 'Nord har fire ♠.', en: 'North has four ♠.' }, facit: 'ved-ikke', forklaring: { da: '3NT siger kun, at Nord vil spille udgang i sans, så ♠ kan stadig være en mulighed.', en: '3NT only says North wants game in notrump, so ♠ may still be an option.' } },
+    { udsagn: { da: 'Syd har fire ♠.', en: 'South has four ♠.' }, facit: 'ved-ikke', forklaring: { da: '1NT viser en jævn hånd med hold i ♥, men ikke fordelingen i ♠.', en: '1NT shows a balanced hand with a ♥ stopper, but not the ♠ holding.' } },
   ],
   'S8-delkontrakt': [
-    ['Bordet har mindst fire ♠.', 'Dummy has at least four ♠.', 'ja', '3♠ støtter med mindst fire trumf, så en ruff på bordet er mulig.', '3♠ raises with at least four trumps, so a ruff in dummy is possible.'],
-    ['Parret har højst otte ♠.', 'They have at most eight ♠.', 'nej', 'Syd viser fem ♠ og Nord fire, så de har mindst ni, og makker har højst fire.', 'South shows five ♠ and North four, so they have at least nine and partner at most four.'],
-    ['Syd har mindst seks ♠.', 'South has at least six ♠.', 'ved-ikke', '1♠ lover kun fem kort, så antallet ud over fem kendes ikke.', '1♠ only promises five cards, so the number beyond five is unknown.'],
+    { udsagn: { da: 'Bordet har mindst fire ♠.', en: 'Dummy has at least four ♠.' }, facit: 'ja', forklaring: { da: '3♠ støtter med mindst fire trumf, så en ruff på bordet er mulig.', en: '3♠ raises with at least four trumps, so a ruff in dummy is possible.' } },
+    { udsagn: { da: 'Parret har højst otte ♠.', en: 'They have at most eight ♠.' }, facit: 'nej', forklaring: { da: 'Syd viser fem ♠ og Nord fire, så de har mindst ni, og makker har højst fire.', en: 'South shows five ♠ and North four, so they have at least nine and partner at most four.' } },
+    { udsagn: { da: 'Syd har mindst seks ♠.', en: 'South has at least six ♠.' }, facit: 'ved-ikke', forklaring: { da: '1♠ lover kun fem kort, så antallet ud over fem kendes ikke.', en: '1♠ only promises five cards, so the number beyond five is unknown.' } },
   ],
   'S9-slem-farve': [
-    ['Parret har alle fire esser.', 'They have all four aces.', 'ved-ikke', '5♣ viser et svar på 4NT, men esset, der mangler, kan ligge hos jer.', '5♣ answers 4NT, but the missing ace may be with your side.'],
-    ['Parret har mindst ni ♥.', 'They have at least nine ♥.', 'ja', '2NT lover mindst fire ♥ til Syds fem, så en ruff mod trumfen er usandsynlig.', '2NT promises at least four ♥ to South’s five, so a ruff against the trumps is unlikely.'],
-    ['Nord har mindst fem ♥.', 'North has at least five ♥.', 'ved-ikke', '2NT lover fire ♥ eller flere, så antallet ud over fire kendes ikke.', '2NT promises four or more ♥, so the number beyond four is unknown.'],
+    { udsagn: { da: 'Parret har alle fire esser.', en: 'They have all four aces.' }, facit: 'ved-ikke', forklaring: { da: '5♣ viser et svar på 4NT, men esset, der mangler, kan ligge hos jer.', en: '5♣ answers 4NT, but the missing ace may be with your side.' } },
+    { udsagn: { da: 'Parret har mindst ni ♥.', en: 'They have at least nine ♥.' }, facit: 'ja', forklaring: { da: '2NT lover mindst fire ♥ til Syds fem, så en ruff mod trumfen er usandsynlig.', en: '2NT promises at least four ♥ to South’s five, so a ruff against the trumps is unlikely.' } },
+    { udsagn: { da: 'Nord har mindst fem ♥.', en: 'North has at least five ♥.' }, facit: 'ved-ikke', forklaring: { da: '2NT lover fire ♥ eller flere, så antallet ud over fire kendes ikke.', en: '2NT promises four or more ♥, so the number beyond four is unknown.' } },
   ],
   'S10-slem-sidefarve': [
-    ['Bordet har mindst fem ♥.', 'Dummy has at least five ♥.', 'ja', '2♥ viser mindst fem, så ♥ kan give afkast, hvis stikkene ikke hentes hurtigt.', '2♥ shows at least five, so ♥ may give discards if the tricks are not cashed quickly.'],
-    ['Parret har mindst otte ♠.', 'They have at least eight ♠.', 'ja', 'Syd viser fem ♠ og Nord tre, så trumfen er deres stærke side.', 'South shows five ♠ and North three, so trumps are their strong suit.'],
-    ['Bordet har højst to ♠.', 'Dummy has at most two ♠.', 'nej', '3♠ viser tre trumf, så bordet kan trumfe, når det bliver kort i en sidefarve.', '3♠ shows three trumps, so dummy can ruff once it is short in a side suit.'],
+    { udsagn: { da: 'Bordet har mindst fem ♥.', en: 'Dummy has at least five ♥.' }, facit: 'ja', forklaring: { da: '2♥ viser mindst fem, så ♥ kan give afkast, hvis stikkene ikke hentes hurtigt.', en: '2♥ shows at least five, so ♥ may give discards if the tricks are not cashed quickly.' } },
+    { udsagn: { da: 'Parret har mindst otte ♠.', en: 'They have at least eight ♠.' }, facit: 'ja', forklaring: { da: 'Syd viser fem ♠ og Nord tre, så trumfen er deres stærke side.', en: 'South shows five ♠ and North three, so trumps are their strong suit.' } },
+    { udsagn: { da: 'Bordet har højst to ♠.', en: 'Dummy has at most two ♠.' }, facit: 'nej', forklaring: { da: '3♠ viser tre trumf, så bordet kan trumfe, når det bliver kort i en sidefarve.', en: '3♠ shows three trumps, so dummy can ruff once it is short in a side suit.' } },
   ],
 };
 
@@ -134,8 +134,7 @@ export function hpMuligheder(facit: number, medMax: number, seed: number): numbe
 }
 
 function udsagnTrin(o: Pick<FindUdspilOpgave, 'situation' | 'seed'>): UdsagnTrin {
-  const [da, en, facit, fda, fen] = UDSAGN[o.situation][mulberry32((o.seed ^ 0x5544) >>> 0).int(3)];
-  return { type: 'udsagn', udsagn: { da, en }, facit, forklaring: { da: fda, en: fen } };
+  return { type: 'udsagn', ...UDSAGN[o.situation][mulberry32((o.seed ^ 0x5544) >>> 0).int(3)] };
 }
 
 function antagelse(id: SituationId): Tekst {

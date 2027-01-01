@@ -21,7 +21,7 @@
     {"navn": "Håndevaluering, opgave", "sti": "#haandevaluering", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}], "vent": "button.key.ok"},
     {"navn": "Håndevaluering, facit", "sti": "#haandevaluering", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.key", "tekst": "1"}, "button.key.ok", {"vent": "button.btn", "tekst": "Næste"}]},
     {"navn": "Modspil, opgave", "sti": "#modspil", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}], "vent": "button.ms-valg"},
-    {"navn": "Modspil, facit", "sti": "#modspil", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"klik": "button.btn", "tekst": "Spring til udspillet", "valgfri": true}, "button.ms-valg", {"vent": "button.btn", "tekst": "Næste opgave"}]},
+    {"navn": "Modspil, facit", "sti": "#modspil", "klik": [{"klik": "button.btn.primary.wide", "tekst": "Start dagens"}, {"vent": "button.ms-valg"}, {"klik": "button.btn", "tekst": "Spring til udspillet", "valgfri": true}, "button.ms-valg", {"vent": "button.btn", "tekst": "Næste opgave"}]},
     {"navn": "Find udspillet, analyse", "sti": "#modspil", "klik": ["[aria-labelledby=ms-find-udspil] button[data-level=\"4\"]"], "vent": ".ms-analyse-trin"},
     {"navn": "Find udspillet, analyse besvaret", "sti": "#modspil", "klik": ["[aria-labelledby=ms-find-udspil] button[data-level=\"4\"]", ".ms-analyse-valg button", ".ms-analyse-valg button"], "vent": ".ms-analyse-liste"},
     {"navn": "Find udspillet, facit", "sti": "#modspil", "klik": ["[aria-labelledby=ms-find-udspil] button[data-level=\"4\"]", {"klik": "button.btn", "tekst": "Spring til udspillet"}, ".ms-kortknap", {"vent": "button.btn", "tekst": "Næste opgave"}]},

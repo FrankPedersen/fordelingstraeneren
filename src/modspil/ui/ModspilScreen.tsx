@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useRef, useMemo, useState } from 'react';
 import { dayOf } from '../../engine/dates';
 import { formatInt } from '../../engine/format';
 import { randomSeed } from '../../engine/rng';
@@ -107,6 +107,14 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
   // Analysens svar hører til sessionens aktuelle opgave.
   const [analyse, setAnalyse] = useState<{ opgave: FindUdspilOpgave | null; svar: AnalyseSvarVaerdi[]; sprunget: boolean }>({ opgave: null, svar: [], sprunget: false });
   const analyseNu = analyse.opgave === aktuelUdspil ? analyse : { opgave: aktuelUdspil, svar: [], sprunget: false };
+  // Svartiden på udspillet regnes fra det øjeblik, analysen slutter, så den ikke gør svaret langsomt.
+  const analyseKoerer =
+    aktuelUdspil !== null && !udspilResultat && saved.analysetrin !== false && !analyseNu.sprunget && analyseNu.svar.length < lavAnalyse(aktuelUdspil).trin.length;
+  const koerte = useRef(false);
+  useEffect(() => {
+    if (koerte.current && !analyseKoerer) setSession((x) => (x ? { ...x, shownAt: Date.now() } : x));
+    koerte.current = analyseKoerer;
+  }, [analyseKoerer]);
 
   const update = useCallback(
     (next: MsSaved) => {
@@ -145,6 +153,8 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
   const startValgt = (niveau: Niveau, kunUdspil?: boolean) => {
     setSession(nySession(saved, niveau, kunUdspil));
     setUdspilFejl(false);
+    setUdspilOpgave(null);
+    setAnalyse({ opgave: null, svar: [], sprunget: false });
     setResultat(null);
     setUdspilResultat(null);
     if (underAf(aktuelAdresse(), SPOR) !== 'session') aabn(`${SPOR}/session`);
@@ -153,6 +163,8 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
   const startSession = () => {
     setSession(nySession(saved));
     setUdspilFejl(false);
+    setUdspilOpgave(null);
+    setAnalyse({ opgave: null, svar: [], sprunget: false });
     setResultat(null);
     setUdspilResultat(null);
     aabn(`${SPOR}/session`);
@@ -176,14 +188,9 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
     setUdspilResultat({ svar: s, xp: r.xp });
   }
 
-  /** Svartiden på udspillet regnes fra det øjeblik, analysen slutter, så den ikke gør svaret langsomt. */
-  const udspilletBegynder = () => setSession((x) => (x ? { ...x, shownAt: Date.now() } : x));
-
   function svarAnalyse(v: AnalyseSvarVaerdi) {
     if (!aktuelUdspil) return;
-    const svar = [...analyseNu.svar, v];
-    setAnalyse({ ...analyseNu, svar });
-    if (svar.length === lavAnalyse(aktuelUdspil).trin.length) udspilletBegynder();
+    setAnalyse({ ...analyseNu, svar: [...analyseNu.svar, v] });
   }
 
   function naeste() {
@@ -263,14 +270,8 @@ export default function ModspilScreen({ start = false }: { start?: boolean }) {
                 svar: analyseNu.svar,
                 sprunget: analyseNu.sprunget,
                 onSvar: svarAnalyse,
-                onSpring: () => {
-                  setAnalyse({ ...analyseNu, sprunget: true });
-                  udspilletBegynder();
-                },
-                onTil: (til) => {
-                  update({ ...saved, analysetrin: til });
-                  if (!til) udspilletBegynder();
-                },
+                onSpring: () => setAnalyse({ ...analyseNu, sprunget: true }),
+                onTil: (til) => update({ ...saved, analysetrin: til }),
               }}
             />
           ) : udspilFejl ? (

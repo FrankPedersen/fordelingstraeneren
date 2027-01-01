@@ -52,7 +52,8 @@ describe('analysetrinene i Find udspillet', () => {
         }
       }
       expect(ialt).toBeGreaterThanOrEqual(2000);
-      UDSAGN[id].forEach(([tekst, , facit], i) => {
+      UDSAGN[id].forEach(({ udsagn, facit }, i) => {
+        const tekst = udsagn.da;
         antalSvar = { ...antalSvar, [facit]: antalSvar[facit] + 1 };
         if (id === 'S7-makker-aabnet' && i === 0) return; // hold i ♥ er et krav i situationsfilen (tjekket af generatoren)
         if (facit === 'ja') expect(sande[i], `${id}: ${tekst}`).toBe(ialt);
