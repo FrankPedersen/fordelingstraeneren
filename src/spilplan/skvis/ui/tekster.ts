@@ -62,7 +62,7 @@ export const SK = {
     [tx('Hvem kaster først?', 'Who discards first?'), tx('Vest kaster før bordet.', 'West discards before dummy.')],
     [tx('Kan man komme over?', 'Can you get across?'), tx('♠E er vejen til bordet.', 'The ♠A is the way to dummy.')],
   ],
-  l1Efter: () => tx('I lektion 2 pilles de ud én ad gangen. På engelsk huskes de på ordet BLUE.', 'Lesson 2 removes them one at a time. In English they are remembered by the word BLUE.'),
+  l1Efter: () => tx('I lektion 2 pilles de ud én ad gangen.', 'Lesson 2 removes them one at a time.'),
 
   // Lektion 2
   l2Intro: () => tx('Hvad sker der, hvis én mangler? Varianten vælges nedenfor, og stiktallet gættes, før der spilles.', 'What happens if one is missing? Choose a variant and guess before the play.'),
@@ -90,7 +90,7 @@ export const SK = {
   l3Spm: () => tx('Fire kort, to sikre stik. Hvilket kort spiller Syd ud for at få tre?', 'Four cards, two sure tricks. Which card does South lead to take three?'),
   l3Giver: (k: string, n: number) => tx(`${k} giver ${n} stik.`, `The ${k} gives ${n} ${n === 1 ? 'trick' : 'tricks'}.`),
   l3Rigtigt: () => tx('Efter det tabte stik har Vest ikke længere noget frit kort. Det hedder at rette tællingen.', 'After the lost trick West no longer has an idle card. This is called rectifying the count.'),
-  l3KlorEs: () => tx('Vest får et frit kort at kaste, så skvisen går tabt. Et andet udspil giver mere.', 'West gets an idle card to discard, so the squeeze is lost. Another lead does better.'),
+  l3KlorEs: () => tx('Vest har et frit kort at kaste, så skvisen går tabt. Et andet udspil giver mere.', 'West has an idle card to discard, so the squeeze is lost. Another lead does better.'),
   l3Andet: () => tx('Det giver ikke tre stik. Et andet udspil giver mere.', 'That does not give three tricks. Another lead does better.'),
 
   // Lektion 4

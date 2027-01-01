@@ -24,7 +24,7 @@ Forslag: eget kort, "Skvisskolen", på Spilplans forside ved siden af Avancerede
 1. **Gentagelse.** `teknikker.json` har allerede simpel skvis (t01–t03, t07) og automatisk skvis (t08–t09). Lektion 1 og 2 bruger samme grundstilling som t01; skolen må ikke blive en kopi, så lektion 5 henviser til dem i stedet for at lave nye.
 2. **"Kun én taber" er en forenkling.** Der findes skvis uden rettet tælling (fx kast-ind-skvis). Lektion 2 siger derfor "grundskvisen kræver".
 3. **Åbne kort.** Skolen lærer mekanikken. At se skvisen ved bordet uden modpartens kort (tælle afkast) er en senere opgave.
-4. **Huskeregel.** BLUE er engelsk; fire danske spørgsmål er lettere at bruge. BLUE nævnes én gang.
+4. **Huskeregel.** BLUE er engelsk; fire danske spørgsmål er lettere at bruge. BLUE nævnes ikke i appen (fjernet 1. januar 2027, fordi bogstaverne ikke blev forklaret).
 5. **Omfang.** Trin 1 er lektion 1–5. Resten bygges først, når trin 1 er prøvet.
 
 ## Stillinger (NT, Syd inde; hænder som N, Ø, S, V med ♠.♥.♦.♣)
